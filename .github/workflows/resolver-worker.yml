@@ -1,0 +1,42 @@
+name: resolver worker
+
+on:
+  push:
+    paths:
+      - "services/resolver-worker/**"
+      - ".github/workflows/resolver-worker.yml"
+  pull_request:
+    paths:
+      - "services/resolver-worker/**"
+      - ".github/workflows/resolver-worker.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: services/resolver-worker/package-lock.json
+
+      - name: Install pinned service dependencies
+        working-directory: services/resolver-worker
+        run: npm ci
+
+      - name: Test protocol and validate Worker deployment bundle
+        working-directory: services/resolver-worker
+        run: npm run check
+
+      - name: Build the resolver image
+        working-directory: services/resolver-worker
+        run: docker build -t pkgxray-resolver:local .
+
+      - name: Exercise quiet and credential-access scenarios
+        working-directory: services/resolver-worker
+        run: npm run test:container

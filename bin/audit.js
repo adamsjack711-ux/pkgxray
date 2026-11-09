@@ -3,7 +3,7 @@
 
 const fs = require("node:fs");
 const { auditEvidence, renderMarkdown } = require("../src/auditor");
-const { guardExtension } = require("../src/quarantine");
+const { guardExtension, parseReference, parseNpmSpecifier } = require("../src/quarantine");
 const { auditLockfile, renderLockfileMarkdown, sanitizeForTerminal } = require("../src/lockfile");
 const { triageLockfile } = require("../src/triage");
 const { recheckLockfile, renderRecheckText, recheckJson } = require("../src/recheck");
@@ -11,6 +11,8 @@ const { inspectMcpServer } = require("../src/mcp-audit");
 const { pinMcpManifest, recheckMcpManifest } = require("../src/mcp-pin");
 const { runMcpProxy } = require("../src/mcp-proxy");
 const { runCanarySandbox } = require("../src/sandbox");
+const { resolveGuardResult } = require("../src/automatic-resolution");
+const { createRemoteSandboxRunner } = require("../src/remote-sandbox-client");
 const cfg = require("../src/config");
 const { version: PACKAGE_VERSION } = require("../package.json");
 
@@ -30,6 +32,9 @@ function printUsage() {
     [
       "Usage: pkgxray <command> [options]",
       "",
+      "Try it offline:",
+      "  pkgxray demo [--format json]  # explain SAFE, REVIEW and BLOCK using bundled inert examples; exits 0",
+      "",
       "Common commands — vet before you install or connect:",
       "  pkgxray guard npm:<name>@<version> --archive <file.tgz> --integrity <SRI> [--receipt-only]",
       "  pkgxray guard <npm-package|npm:name@version|github:owner/repo[#ref]|./path> [--promote-to dir] [--no-source-scan] [--deps] [--typosquat]",
@@ -38,6 +43,10 @@ function printUsage() {
       "                     # --no-vulnerability-check skips the OSV lookup entirely (offline / air-gapped use).",
       "                     #   If OSV is merely unreachable you don't need this: the static scan still runs and",
       "                     #   the report cites the missing CVE check.",
+      "  pkgxray resolve npm:<name>@<exact-version> [--resolver-url https://host/v1/resolve] [--yes-run-untrusted-code] [--timeout ms] [--tls-mitm]",
+      "                     # 1.3 automatic pipeline: static REVIEW triggers sandbox execution, then returns only ALLOW or DENY.",
+      "                     # A configured remote resolver is disposable and automatic; local execution requires explicit acknowledgement.",
+      "                     # Set PKGXRAY_RESOLVER_TOKEN in the environment; tokens are never accepted as CLI arguments or sent to package code.",
       "  pkgxray install [project-dir] [--format json]  # install approved npm lockfile archives offline; lifecycle scripts disabled",
       "  pkgxray audit <package-lock.json|yarn.lock|pnpm-lock.yaml|package.json> [--deep|--deep-all]  # OSV; --deep scans blocked deps, --deep-all scans all resolved deps",
       "  pkgxray mcp [flags] <https-url | command [args...]>                       # enumerate an MCP server's tool manifest (read-only handshake)",
@@ -85,6 +94,18 @@ function printUsage() {
 
 function parseArgs(argv) {
   const options = { command: "audit", format: "markdown", file: null };
+  if (argv[0] === "demo") {
+    options.command = "demo";
+    for (let i = 1; i < argv.length; i += 1) {
+      const arg = argv[i];
+      if (arg === "--help" || arg === "-h") options.help = true;
+      else if (arg === "--format") {
+        options.format = argv[++i];
+        if (!["json", "markdown"].includes(options.format)) throw new Error("--format must be json or markdown");
+      } else throw new Error(`Unsupported demo option: ${arg}`);
+    }
+    return options;
+  }
   if (argv[0] === "install") {
     options.command = "install";
     argv = argv.slice(1);
@@ -105,6 +126,10 @@ function parseArgs(argv) {
     argv = argv.slice(1);
   } else if (argv[0] === "guard") {
     options.command = "guard";
+    options.reference = argv[1];
+    argv = argv.slice(2);
+  } else if (argv[0] === "resolve") {
+    options.command = "resolve";
     options.reference = argv[1];
     argv = argv.slice(2);
   } else if (argv[0] === "canary") {
@@ -267,6 +292,10 @@ function parseArgs(argv) {
       options.scanDependencies = true;
     } else if (arg === "--yes-run-untrusted-code") {
       options.allowExecution = true;
+    } else if (arg === "--resolver-url") {
+      if (options.command !== "resolve") throw new Error("--resolver-url is only valid with resolve");
+      options.resolverUrl = argv[++i];
+      if (!options.resolverUrl) throw new Error("--resolver-url requires an HTTPS URL");
     } else if (arg === "--keep-sandbox") {
       options.keepSandbox = true;
     } else if (arg === "--require-sandbox") {
@@ -321,6 +350,13 @@ function parseArgs(argv) {
   if (!["json", "markdown"].includes(options.format)) {
     throw new Error("--format must be json or markdown");
   }
+  if (options.command === "resolve" && options.reference) {
+    const parsed = parseReference(options.reference);
+    const identity = parsed.type === "npm" ? parseNpmSpecifier(parsed.specifier) : null;
+    if (!identity?.version || !/^\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$/.test(identity.version)) {
+      throw new Error("resolve requires an exact npm package version, for example npm:name@1.2.3");
+    }
+  }
   return options;
 }
 
@@ -359,6 +395,14 @@ async function main() {
   }
   if (options.help) {
     printUsage();
+    return;
+  }
+  if (options.command === "demo") {
+    // Educational examples use the scanner's defaults, independent of the
+    // current project's approval policy. No acquisition or execution occurs.
+    const { runDemo, renderDemoMarkdown } = require("../src/demo");
+    const demo = runDemo();
+    process.stdout.write(`${options.format === "json" ? JSON.stringify(demo, null, 2) : renderDemoMarkdown(demo)}\n`);
     return;
   }
 
@@ -450,6 +494,68 @@ async function main() {
       process.stdout.write(`${lines.join("\n")}\n`);
     }
     process.exitCode = cfg.exitCodeForVerdict(finalVerdict, config);
+    return;
+  }
+
+  if (options.command === "resolve") {
+    if (!options.reference) throw new Error("resolve requires a package reference");
+    const resolverUrl = options.resolverUrl || process.env.PKGXRAY_RESOLVER_URL || null;
+    if (resolverUrl && options.tlsMitm) throw new Error("--tls-mitm applies to the local sandbox only");
+    if (resolverUrl && options.keepSandbox) throw new Error("--keep-sandbox applies to the local sandbox only");
+    const allowExecution = Boolean(resolverUrl) || options.allowExecution === true || process.env.PKGXRAY_ALLOW_EXECUTION === "1";
+    const remoteRunner = resolverUrl ? createRemoteSandboxRunner({
+      url: resolverUrl,
+      token: process.env.PKGXRAY_RESOLVER_TOKEN,
+      timeoutMs: options.timeoutMs
+    }) : null;
+    let staged;
+    let resolved;
+    try {
+      staged = await guardExtension(options.reference, {
+        ...options,
+        config,
+        scanErrorPolicy: config.scanErrorPolicy,
+        keepStaging: true
+      });
+      resolved = await resolveGuardResult(staged, {
+        allowExecution,
+        backend: remoteRunner ? "cloudflare-sandbox" : "local-os",
+        runSandbox: remoteRunner || undefined,
+        timeoutMs: options.timeoutMs,
+        keepSandbox: options.keepSandbox,
+        tlsMitm: options.tlsMitm
+      });
+    } catch (error) {
+      resolved = {
+        schemaVersion: 1,
+        reference: options.reference,
+        staticDecision: "review",
+        resolutionState: "resolved",
+        decision: "deny",
+        automaticResolution: {
+          schemaVersion: 1,
+          mode: "automatic",
+          code: "pipeline-failed",
+          error: error.message,
+          terminalDecision: "deny"
+        }
+      };
+    } finally {
+      if (staged?.quarantinePath) {
+        await fs.promises.rm(staged.quarantinePath, { recursive: true, force: true }).catch(() => {});
+        if (resolved) {
+          resolved.quarantinePath = null;
+          resolved.stagedPath = null;
+        }
+      }
+    }
+    if (options.format === "json") {
+      const output = options.receiptOnly ? { ...resolved, sourceFiles: undefined } : resolved;
+      process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
+    } else {
+      process.stdout.write(`${renderResolutionMarkdown(resolved)}\n`);
+    }
+    process.exitCode = resolved.decision === "allow" ? 0 : 2;
     return;
   }
 
@@ -806,7 +912,7 @@ function renderGuardMarkdown(result) {
 
   if (result.assessment) {
     const checks = result.assessment.checks;
-    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}.`,
+    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; repository ${checks.repository || "legacy-unreported"}; direct dependencies ${checks.directDependencies}.`,
       "A passing verdict means no blocking findings within these checks; it is not proof of harmlessness.", "");
   }
 
@@ -842,6 +948,36 @@ function renderGuardMarkdown(result) {
   }
 
   lines.push(renderMarkdown(result.report));
+  return lines.join("\n");
+}
+
+function renderResolutionMarkdown(result) {
+  const resolution = result.automaticResolution || {};
+  const sandbox = resolution.sandbox || {};
+  const lines = [
+    `Decision: **${String(result.decision || "deny").toUpperCase()}**`,
+    `Security assessment: **${String(result.assessmentDecision || result.decision || "deny").toUpperCase()}**`,
+    `Static decision: **${String(result.staticDecision || "review").toUpperCase()}**`,
+    `Resolution: \`${sanitizeForTerminal(resolution.code || "unknown")}\``
+  ];
+  if (sandbox.attempted) {
+    lines.push(`Sandbox: ${sanitizeForTerminal(sandbox.status || "unknown")} (${sanitizeForTerminal(sandbox.backend || "unknown")})`);
+    if (sandbox.coverage) {
+      const c = sandbox.coverage;
+      lines.push(`Sandbox coverage: isolation ${c.isolation ? "complete" : "incomplete"}; install ${c.install ? "complete" : "incomplete"}; import ${c.import ? "complete" : "incomplete"}.`);
+    }
+  }
+  if (resolution.error) lines.push(`Error: ${sanitizeForTerminal(resolution.error)}`);
+  if (resolution.authorization?.basis === "pinned-risk-acceptance") {
+    lines.push(
+      "",
+      `Authorization: **ACCEPTED RISK** for \`${sanitizeForTerminal(resolution.authorization.package)}\``,
+      `Reason: ${sanitizeForTerminal(resolution.authorization.reason)}`,
+      `Artifact SHA-256: \`${sanitizeForTerminal(resolution.authorization.artifactSha256)}\``
+    );
+    if (resolution.authorization.expires) lines.push(`Expires: ${sanitizeForTerminal(resolution.authorization.expires)}`);
+  }
+  lines.push("", "The automatic resolver exposes only ALLOW or DENY; REVIEW is an internal escalation state.");
   return lines.join("\n");
 }
 

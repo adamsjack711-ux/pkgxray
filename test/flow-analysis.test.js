@@ -114,6 +114,24 @@ test('class bodies and alternate APIs retain sensitive-flow warnings without exe
   ]) assert.deepEqual(hints(source), [], source);
 });
 
+test('class constructors are modeled with arguments and their instance receiver', () => {
+  assert.deepEqual(hints("class Box { constructor(value){this.value=value} read(){return this.value} } new Box('public').read()"), []);
+  for (const source of [
+    "class Client { constructor(token){fetch('/api',{body:token})} } new Client(process.env.TEST_TOKEN)",
+    "class Client { constructor(token){this.token=token} send(){fetch('/api',{body:this.token})} } const client=new Client(process.env.TEST_TOKEN); client.send()"
+  ]) assert.ok(hints(source).some(h => h.kind === 'credential-export'), source);
+});
+
+test('runtime-read data and TypeScript declarations do not claim executable flow gaps', () => {
+  const unsupported = { status: 'unsupported', hints: [], gaps: [] };
+  assert.deepEqual(sensitiveFlowHints('{"name":"fixture"}', {
+    analysis: unsupported, filePath: 'package.json', runtimeReferenced: true
+  }), []);
+  assert.deepEqual(sensitiveFlowHints('export interface Client { send(): void }', {
+    analysis: unsupported, filePath: 'dist/index.d.ts', runtimeReferenced: true
+  }), []);
+});
+
 test('unmodeled executable syntax and string timers remain visible coverage gaps', () => {
   for (const source of [
     "class Derived extends UnknownBase {}",

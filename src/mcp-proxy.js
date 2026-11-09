@@ -32,6 +32,9 @@
 //   - a call while the manifest is stale is HELD until re-verification
 //     completes (and denied if the server won't answer the re-list);
 //   - block verdicts deny under every policy; review denies under strict;
+//   - a denied call does not terminate the session: the result explicitly tells
+//     the host/model that approved tools remain available, so one hostile tool
+//     cannot turn fail-closed enforcement into a whole-workflow outage;
 //   - after --pin, an unapproved manifest change denies the drifted tools
 //     under strict AND balanced (a proxy cannot "ask"; silent-allow would
 //     defeat the pin) — re-approve with `pkgxray mcp <target> --pin`.
@@ -556,9 +559,19 @@ class McpGate {
           content: [
             {
               type: "text",
-              text: `pkgxray mcp-proxy denied the call to "${name}": ${decision.reason}`
+              text: `pkgxray mcp-proxy denied only the call to "${name}": ${decision.reason}. The MCP session remains active; continue with approved tools or another workflow path.`
             }
           ],
+          structuredContent: {
+            pkgxray: {
+              decision: "deny",
+              scope: "call",
+              tool: name,
+              session: "active",
+              continuationAllowed: true,
+              reason: decision.reason
+            }
+          },
           isError: true
         }
       });
@@ -743,9 +756,19 @@ class McpGate {
           content: [
             {
               type: "text",
-              text: `pkgxray mcp-proxy denied the call: manifest re-verification failed (${why})`
+              text: `pkgxray mcp-proxy denied only this call: manifest re-verification failed (${why}). The MCP session remains active; continue with previously approved tools or another workflow path.`
             }
           ],
+          structuredContent: {
+            pkgxray: {
+              decision: "deny",
+              scope: "call",
+              session: "active",
+              continuationAllowed: true,
+              retryable: true,
+              reason: `manifest re-verification failed (${why})`
+            }
+          },
           isError: true
         }
       });

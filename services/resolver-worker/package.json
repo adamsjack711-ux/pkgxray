@@ -1,0 +1,24 @@
+{
+  "name": "@pkgxray/resolver-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "npm run test && npm run types && npm run dry-run",
+    "test": "node --test test/*.test.js",
+    "test:container": "node test/container-smoke.mjs",
+    "types": "wrangler types",
+    "dry-run": "wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@cloudflare/sandbox": "1.0.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.150.0"
+  }
+}

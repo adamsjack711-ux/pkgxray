@@ -8,6 +8,7 @@ start, and a tour of the capabilities. Everything deeper lives here.
 | Doc | What it covers |
 |---|---|
 | [architecture.md](architecture.md) | The analysis pipeline, the surfaces that share it, design principles, repo layout |
+| [automatic-resolution.md](automatic-resolution.md) | The 1.3 `resolve` pipeline: CVE + repository/provenance evidence, local or hosted sandbox escalation, terminal decisions, and MCP continuity |
 | [threat-model.md](threat-model.md) | What pkgxray defends against, the known blind spot, false-positive philosophy, the honest position on prompt injection |
 | [mcp.md](mcp.md) | The MCP server, connect-time vetting of MCP servers (`pkgxray mcp`), and the per-call runtime gate (`pkgxray mcp-proxy`) |
 | [mcp-registry.md](mcp-registry.md) | MCP Registry metadata, ownership, release verification, and manual publication checklist |

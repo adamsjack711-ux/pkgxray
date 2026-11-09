@@ -11,6 +11,13 @@ installing npm dependencies. A pinned MIT-licensed Acorn parser is bundled.
 Normal scans never execute package code; the opt-in canary is a separate,
 fail-closed execution surface with mandatory OS confinement.
 
+> **1.3 development:** [`pkgxray resolve`](docs/automatic-resolution.md) turns
+> static `REVIEW` into an automatic sandbox escalation and returns a terminal
+> `ALLOW` or `DENY`. Local detonation remains explicitly enabled because it
+> executes untrusted code. The repository now includes a separately deployed,
+> disposable [hosted resolver](services/resolver-worker/README.md) for unattended
+> automation with Internet disabled by default and per-request teardown.
+
 [![npm version](https://img.shields.io/npm/v/pkgxray)](https://www.npmjs.com/package/pkgxray)
 [![npm downloads](https://img.shields.io/npm/dm/pkgxray)](https://www.npmjs.com/package/pkgxray)
 [![tests](https://github.com/adamsjack711-ux/pkgxray/actions/workflows/pkgxray-test.yml/badge.svg)](https://github.com/adamsjack711-ux/pkgxray/actions/workflows/pkgxray-test.yml)
@@ -87,15 +94,24 @@ Notes:
 `SAFE` is not a proof that a package is harmless; static analysis cannot see a
 payload downloaded only at runtime. See the [threat model](docs/threat-model.md).
 
-**3. See a BLOCK on the supplied inert fixture:**
+**3. Try all three verdicts** (development checkout):
 
 ```bash
-npx --yes pkgxray@1.2.1 --file examples/onboarding-malicious.json --format markdown
+node bin/audit.js demo
+# Full reports, including cited evidence:
+node bin/audit.js demo --format json
 ```
 
-The fixture is inert source text that models a split-string SSH-key read and
-exfiltration. **It is never executed.** It returns `BLOCK` (exit `2`) with the
-cited file and evidence.
+The demo scans three bundled, fictional examples: a simple utility (`SAFE`), an
+install script (`REVIEW`), and a concealed credential read (`BLOCK`). Each result
+explains the next step and the default exit code for a real scan. It runs offline,
+never executes sample code, and uses default scanner rules rather than project
+configuration. Demo completion exits `0`; it does not approve a real package.
+
+Packaged builds include the same examples through `pkgxray demo`, with no checkout
+or fixture path required. To scan the original BLOCK fixture individually from
+this checkout, run `node bin/audit.js --file examples/onboarding-malicious.json`;
+that scan exits `2`.
 
 **4. Add it to your workflow** — [rechecks & CI](docs/reference.md#monitoring-pkgxray-recheck),
 [MCP](docs/mcp.md#the-pkgxray-mcp-server), [Hookshot install gate](examples/hookshot/).
@@ -146,6 +162,7 @@ behavior found in the shipped bytes.
 | Installation/proxy | Offline script-disabled lockfile installation, installed-file verification, or pull-through release of the exact approved snapshot | Direct registries, existing caches and other package managers require separate routing controls. |
 | MCP | Package-scan-first connect checks, manifest pins, bounded state, per-call verdicts, relist holds and model-visible result screening | Cross-call dataflow, unchanged-manifest implementation changes and opaque binary content remain outside complete coverage. |
 | Canary | Install and first-import behavior under mandatory filesystem/network confinement, decoys, egress capture and resource limits | Positive evidence can confirm malice; a quiet run can never clear a package. |
+| Automatic resolver (1.3 development) | Combines complete static, CVE and repository/provenance evidence with an exact-artifact sandbox run, then returns only ALLOW or DENY | The first allow rule is limited to install-hook-only reviews. Quiet behavior is supporting evidence, not proof of safety. |
 
 ## Verdicts
 
@@ -171,6 +188,8 @@ pkgxray audit package-lock.json [--deep-all]               # also: yarn.lock, pn
 pkgxray audit requirements.txt [--deep]                # PyPI: also poetry.lock, Pipfile.lock, pyproject.toml
 pkgxray recheck package-lock.json                      # scheduled: non-zero only on a regression
 pkgxray canary npm:some-package@1.2.3 --yes-run-untrusted-code # disposable host only
+pkgxray resolve npm:some-package@1.2.3 --yes-run-untrusted-code # local 1.3 resolver; terminal ALLOW or DENY
+PKGXRAY_RESOLVER_URL=https://resolver.example/v1/resolve PKGXRAY_RESOLVER_TOKEN='<secret>' pkgxray resolve npm:some-package@1.2.3 # hosted disposable resolver
 ```
 
 `audit` checks resolved dependencies against OSV. `--deep` adds source scans for
@@ -228,6 +247,9 @@ guide, not a vendor-endorsed integration.
 - Canary runs only lifecycle hooks and first import without installing package
   dependencies. Dormant, sandbox-aware, delayed and interaction-gated payloads
   may remain quiet; run it only on disposable infrastructure.
+- Automatic resolution currently clears only install-hook-only reviews, and
+  only after source, CVE, repository/provenance, artifact identity and sandbox
+  coverage are complete. Every other unresolved category remains denied.
 - MCP result screening is bounded and does not track information flow across
   multiple allowed calls. `mcp-proxy` wraps stdio children, not remote HTTP MCP
   servers, and does not interpret opaque binary media.

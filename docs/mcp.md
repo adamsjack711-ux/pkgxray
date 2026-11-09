@@ -208,7 +208,10 @@ exploits, CPU exhaustion, or malicious content returned through MCP stdout.
 Policies mirror the hookshot gate: `block` denies everywhere; `review` denies
 under `--policy strict`, passes with a warning under `balanced` (default) and
 `permissive`. A denied call never reaches the server — the agent gets an
-`isError` result naming the reason.
+`isError` result naming the reason. The denial is call-scoped, not
+session-scoped: its structured content reports `session: active` and
+`continuationAllowed: true`, so hosts and agents can continue the workflow with
+approved tools instead of treating one blocked capability as a dead connection.
 
 Result screening includes resource-link descriptions, media annotations,
 embedded-resource metadata, structured content, errors, initialization

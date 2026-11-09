@@ -8,6 +8,21 @@ see [compatibility.md](compatibility.md).
 
 ---
 
+## Offline demo: `pkgxray demo`
+
+Run `pkgxray demo` to see SAFE, REVIEW and BLOCK explained using three bundled
+fictional examples. In a development checkout, use `node bin/audit.js demo`.
+No package download, sample execution or file write occurs. The demo uses the
+real static scanner with default rules; it does not load project configuration
+or perform live vulnerability/provenance lookups.
+
+Each example includes a next step and its default scan exit code. The demo itself
+exits `0` on completion, including when an example produces BLOCK. It is an
+educational command, not an installation gate. `--format json` returns the full
+reports; `--format markdown` is the default. Other scan options are rejected.
+
+---
+
 ## Severity policy (what lands in block / review / info)
 
 **block** (HIGH). Any one of these:

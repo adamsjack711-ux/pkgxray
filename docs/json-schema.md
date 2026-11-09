@@ -24,7 +24,16 @@ don't recognize) rather than failing on unexpected keys.
 | `verdict` (analysis) | `safe` · `review` · `block` |
 | `decision` (install/promotion) | `allow` · `review` · `block` |
 | finding `severity` | `info` · `low` · `medium` · `high` |
-| exit code (all commands) | `0` safe/allow · `2` block · `3` review |
+| default scan exit code | `0` safe/allow · `2` block · `3` review |
+
+## `demo` — offline onboarding
+
+`pkgxray demo --format json` returns `{ schemaVersion: 1, mode: "demo", examples: [...] }`.
+Each example has `id`, `title`, `nextStep`, `scanExitCode`, and `report` (the full
+evidence-audit report described below). `scanExitCode` is the default exit code
+for that example's verdict, not the demo process status: demo completion exits
+`0`. Examples use default scanner rules, independent of project configuration,
+and never authorize installation of a real package.
 
 ## Shared objects
 

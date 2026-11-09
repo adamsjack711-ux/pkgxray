@@ -83,7 +83,13 @@ function property(object, key) {
   }
   if (object.kind === 'global' && ['process', 'Bun', 'fetch', 'WebSocket', 'Function', 'Proxy', 'Reflect', 'Map', 'Object', 'Array', 'setTimeout', 'setInterval'].includes(key)) return tagged(key);
   if (['process', 'Bun'].includes(object.kind) && key === 'env') return { bits: ENV, kind: 'env' };
-  if (object.props?.has(key)) return object.props.get(key);
+  if (object.props?.has(key)) {
+    const value = object.props.get(key);
+    // Preserve the receiver for ordinary method calls. Without it, a
+    // constructor could store a credential on `this` and a later method would
+    // be analyzed against a fresh empty object instead of that instance.
+    return value?.kind === 'function' ? { ...value, boundThis: object } : value;
+  }
   if (object.elements && /^\d+$/.test(String(key)) && Number(key) < object.elements.length) return object.elements[Number(key)] || clean();
   if (object.elements && ['at', 'pop', 'shift', 'push', 'unshift', 'slice', 'filter', 'map', 'forEach', 'find'].includes(key)) {
     return { bits: object.bits, kind: 'array-method', method: key, target: object };
@@ -191,7 +197,7 @@ function createFlowAnalysis(files) {
       }
       else if (pattern.type === 'ArrayPattern') pattern.elements.forEach((p, i) => bind(p, property(value, i), scope, declare));
     }
-    function invoke(fn, args, isolated = false) {
+    function invoke(fn, args, isolated = false, thisValue = null) {
       const signature = args.map(v => `${v.bits}:${v.kind || ''}`).join('|');
       const active = activeFunctions.get(fn.node) || new Set();
       // Revisit a recursive function when new taint arrives, but don't expand
@@ -202,7 +208,7 @@ function createFlowAnalysis(files) {
       const savedExports = result.exports;
       const local = new Scope(isolated ? fn.scope.clone(context) : fn.scope);
       if (isolated) result.exports = copyState(result.exports, context);
-      local.set('this', {bits:0,props:new Map()}, true);
+      local.set('this', thisValue || {bits:0,props:new Map()}, true);
       fn.node.params.forEach((p, i) => bind(p, args[i] || clean(), local));
       try { return fn.node.body.type === 'BlockStatement' ? stmt(fn.node.body, local) : expr(fn.node.body, local); }
       finally { active.delete(signature); if (isolated) result.exports = savedExports; }
@@ -302,8 +308,13 @@ function createFlowAnalysis(files) {
       }
       if (callee.kind === 'WebSocket') return tagged('websocket');
       if (callee.kind === 'vm' && value.bits & REMOTE) hint(node, 'remote-vm-code');
-      if (callee.kind === 'function') return invoke(callee, args);
-      if (callee.kind === 'class') return callee;
+      if (callee.kind === 'function') return invoke(callee, args, false, callee.boundThis);
+      if (callee.kind === 'class') {
+        const instance = { bits: callee.bits, kind: 'instance', props: new Map(callee.props || []) };
+        const constructor = callee.props?.get('constructor');
+        if (constructor?.kind === 'function') invoke(constructor, args, false, instance);
+        return instance;
+      }
       if (callee.kind === 'Proxy') {
         // Preserve the target's taint; arbitrary traps are not modeled.
         gap(); return args[0] || value;
@@ -335,7 +346,10 @@ function createFlowAnalysis(files) {
         const v = expr(member.value, local);
         value.props.set(key, v);
         value.bits |= v.bits;
-        if (member.kind === 'get' || member.kind === 'set' || member.kind === 'constructor') gap();
+        // Constructor bodies are inspected above and invoked with the real
+        // arguments/receiver when the class is instantiated. Accessors still
+        // need a property-read/write model before their effects can be cleared.
+        if (member.kind === 'get' || member.kind === 'set') gap();
       }
       return value;
     }

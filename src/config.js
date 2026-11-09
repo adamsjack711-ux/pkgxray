@@ -438,6 +438,7 @@ function applyConfig(report, context = {}) {
       effects.allowlisted = {
         pkg: allowHit.allow.pkg,
         reason: allowHit.allow.reason,
+        expires: allowHit.allow.expires,
         suppressedFindings: surviving.filter((f) => f.severity === "high" || f.severity === "medium").length
       };
       effects.notices.push(

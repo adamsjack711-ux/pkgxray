@@ -1881,13 +1881,13 @@ function resolveRelativeSpec(fromPath, spec, fileIndex) {
 
 // Pull the string values that name entry files out of a package.json field
 // (`main`, `bin`, `exports`) — exports/bin can be nested objects or a string.
-function collectEntryStrings(value, out) {
+function collectEntryStrings(value, out, condition = '') {
   if (typeof value === "string") {
-    out.push(value);
+    if (!/^(?:types|typings)$/i.test(condition)) out.push(value);
   } else if (Array.isArray(value)) {
-    for (const v of value) collectEntryStrings(v, out);
+    for (const v of value) collectEntryStrings(v, out, condition);
   } else if (value && typeof value === "object") {
-    for (const v of Object.values(value)) collectEntryStrings(v, out);
+    for (const [key, v] of Object.entries(value)) collectEntryStrings(v, out, key);
   }
 }
 
@@ -1927,8 +1927,13 @@ function collectLifecycleReferencedPaths(files) {
         SCRIPT_PATH_TOKEN_REGEX.lastIndex = 0;
         while ((m = SCRIPT_PATH_TOKEN_REGEX.exec(command)) !== null) {
           const seed = normalizeRelPath(m[1]);
-          lifecycleSeeds.push(seed);
-          if (AUTO_RUN_INSTALL_HOOKS.has(hook)) installSeeds.push(seed);
+          const resolved = resolveRelativeSpec("./", seed, fileIndex);
+          const install = AUTO_RUN_INSTALL_HOOKS.has(hook);
+          // Manual build/test scripts often point at files deliberately omitted
+          // from the published tarball. An absent file cannot execute there;
+          // retain missing targets only for npm's automatic install hooks.
+          if (resolved || install) lifecycleSeeds.push(resolved || seed);
+          if (install) installSeeds.push(resolved || seed);
         }
       }
     }

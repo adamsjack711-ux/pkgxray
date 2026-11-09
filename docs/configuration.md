@@ -119,6 +119,14 @@ from the working directory, so it applies to a whole repo/monorepo.
 An allow forces the verdict to `safe` — **except** when a `known-vulnerability`
 survives, in which case it is refused and the package still blocks.
 
+The 1.3 [`resolve`](automatic-resolution.md) pipeline treats this differently
+and more explicitly: the underlying security assessment is preserved, while a
+matching allow becomes a separate accepted-risk authorization. Automatic
+resolution requires a non-empty `reason`, completed CVE and
+repository/provenance checks, completed sandbox coverage, and an exact artifact
+hash. It cannot override a hard static block or sandbox-confirmed malicious
+behavior.
+
 ### `mute[]` — suppress a check in scope
 
 ```json

@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pkgxray-resolver",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-13",
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+  "upload_source_maps": true,
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "secrets": {
+    "required": ["RESOLVER_AUTH_TOKEN"]
+  },
+  "containers": [
+    {
+      "class_name": "ResolverSandbox",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "resolver": {
+          "dockerfile": "./Dockerfile",
+          "build_context": "."
+        }
+      },
+      "observability": {
+        "enabled": true
+      },
+      "ssh": {
+        "enabled": false
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RESOLVER_SANDBOX",
+        "class_name": "ResolverSandbox"
+      }
+    ]
+  },
+  "exports": {
+    "ResolverSandbox": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}

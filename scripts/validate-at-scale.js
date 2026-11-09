@@ -150,7 +150,16 @@ function guardOne(pkg, timeoutMs, scheme) {
         }
         rec.grade = r.grade ?? null;
         rec.score = r.score ?? null;
-        rec.findings = (r.findings || []).map((f) => ({ severity: f.severity, category: f.category }));
+        // Keep enough evidence to triage REVIEW causes from the raw artifact.
+        // Category-only records made it impossible to distinguish, for example,
+        // parser limits from an unsupported class construct without rescanning.
+        rec.findings = (r.findings || []).map((f) => ({
+          severity: f.severity,
+          category: f.category,
+          ...(f.file ? { file: String(f.file).slice(0, 500) } : {}),
+          ...(f.snippet ? { snippet: String(f.snippet).slice(0, 1000) } : {}),
+          ...(f.rationale ? { rationale: String(f.rationale).slice(0, 1000) } : {})
+        }));
       } catch {
         rec.error = (timedOut
           ? `timeout after ${timeoutMs}ms`

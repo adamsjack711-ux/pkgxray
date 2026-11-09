@@ -98,7 +98,10 @@ test('timeout kills the scanner process group including grandchildren', {
   let pid;
   try {
     await assert.rejects(runGuard(fixture, 'ignored@1.0.0', {
-      timeoutMs: 150,
+      // CI runs this file beside hundreds of tests. Give the fixture enough
+      // time to start and persist its grandchild PID before exercising the
+      // timeout path; 150 ms was shorter than observed scheduler stalls.
+      timeoutMs: 1000,
       env: { ...process.env, PKGXRAY_GRANDCHILD_PID_FILE: pidFile },
     }), err => err instanceof ScanError && err.timeout === true);
     pid = Number(await readFile(pidFile, 'utf8'));

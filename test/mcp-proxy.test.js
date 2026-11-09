@@ -9,12 +9,28 @@ const assert = require("node:assert");
 const path = require("node:path");
 const os = require("node:os");
 const fs = require("node:fs");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 
 const { McpGate, makeLineFeeder } = require("../src/mcp-proxy");
 
 const BIN = path.join(__dirname, "..", "bin", "audit.js");
 const FIXTURE = path.join(__dirname, "fixtures", "mcp-proxy-server.js");
+
+function nativeSandboxUsable() {
+  if (process.platform === "darwin") {
+    return spawnSync("/usr/bin/sandbox-exec", ["-p", "(version 1) (allow default)", "/usr/bin/true"], {
+      stdio: "ignore"
+    }).status === 0;
+  }
+  if (process.platform === "linux" && fs.existsSync("/usr/bin/bwrap")) {
+    return spawnSync("/usr/bin/bwrap", ["--unshare-all", "--die-with-parent", "--ro-bind", "/", "/", "--", "/usr/bin/true"], {
+      stdio: "ignore"
+    }).status === 0;
+  }
+  return false;
+}
+
+const NATIVE_SANDBOX_USABLE = nativeSandboxUsable();
 
 const CLEAN_TOOLS = [
   {
@@ -150,6 +166,8 @@ test("malicious tools are stripped from tools/list and their calls denied", asyn
   assert.equal(denial.id, 3);
   assert.equal(denial.result.isError, true);
   assert.match(denial.result.content[0].text, /denied/);
+  assert.equal(denial.result.structuredContent.pkgxray.session, "active");
+  assert.equal(denial.result.structuredContent.pkgxray.continuationAllowed, true);
 });
 
 test("injection in output schemas and annotations is stripped under strict policy", async () => {
@@ -253,6 +271,8 @@ test("failed re-verification denies held calls (fail closed)", async () => {
   assert.equal(denial.id, 4);
   assert.equal(denial.result.isError, true);
   assert.match(denial.result.content[0].text, /re-verification failed/);
+  assert.equal(denial.result.structuredContent.pkgxray.session, "active");
+  assert.equal(denial.result.structuredContent.pkgxray.retryable, true);
 });
 
 // ---------------------------------------------------------------------------
@@ -753,7 +773,7 @@ test("e2e: poisoned JSON-RPC error is withheld before reaching the client", asyn
 });
 
 test('e2e: protocol gating works inside the requested OS sandbox', {
-  skip: !(process.platform === 'darwin' || (process.platform === 'linux' && require('node:fs').existsSync('/usr/bin/bwrap')))
+  skip: !NATIVE_SANDBOX_USABLE
 }, async t => {
   const proxy = startProxy('malicious', ['--sandbox', '--sandbox-read', require('node:fs').realpathSync(process.execPath)]);
   t.after(() => proxy.child.kill());

@@ -70,6 +70,7 @@ test("documented entry points remain present in CLI help", () => {
   const help = `${result.stdout}\n${result.stderr}`;
   // Every command — common and advanced — must remain discoverable.
   for (const command of [
+    "demo",
     "guard",
     "audit",
     "recheck",

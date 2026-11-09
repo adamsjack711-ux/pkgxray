@@ -321,6 +321,11 @@ async function guardExtension(reference, options = {}) {
       checks: {
         source: options.sourceScan === false ? "disabled" : vulnerabilities.length ? "skipped" : sourceCoverage.complete ? "completed" : "partial",
         vulnerabilities: options.vulnerabilityCheck === false ? "disabled" : vulnerabilityScanError ? "failed" : "completed",
+        repository: options.githubMetadata === false ? "disabled" :
+          !resolved.npmMetadata?.repository ? "not-declared" :
+          githubMetadata?.found !== true ? "failed" :
+          options.githubDiff === false ? "metadata-only" :
+          npmVsGithubDiff?.compared === true ? "completed" : "partial",
         directDependencies: !options.scanDependencies ? "not-requested" : !dependencyAudit ? "skipped" : dependencyAudit.error ? "failed" : dependencyAudit.complete ? "completed" : "partial",
         provenance: provenanceAttestation?.verification?.status || "not-requested"
       },
