@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "purpose": "Aggregate operational testing of unlabelled historical popularity/reference controls; not a labelled accuracy evaluation.",
+  "sourceIdentity": {
+    "runnerCommit": "8e619ff4f643988f7f55877fb4170247a5fd6e4e",
+    "runner": {
+      "path": "scripts/validate-at-scale.js",
+      "sha256": "9a9ef753955abf3ff49fd0797f6c33a2c0732bcdabc92b9ad09ab14e2c31c0d2"
+    },
+    "inputMetadata": {
+      "path": "validation/top-pypi-1000.meta.json",
+      "sha256": "5c4b2e4d22cb083e862897a486c4acb6dbe5d286ef81f442ac902d750e90b54c"
+    },
+    "reportedEngineBuildMeaning": "Build ID recorded in every result row; distinct from runner commit and evidence commit."
+  },
+  "privacy": "Aggregate only: no package names, per-case rows, raw findings, artifact paths, private malicious samples or source snippets.",
+  "cohorts": [
+    {
+      "id": "npm-100-2026-11-29",
+      "execution": {
+        "ecosystem": "npm",
+        "limit": 100,
+        "concurrency": 2,
+        "timeoutMs": 90000,
+        "cohort": "npm-reference-testing",
+        "pypiArtifact": null,
+        "parametersSource": "Run commands supplied by operator; runner bytes unchanged since runs."
+      },
+      "selection": {
+        "inputList": {
+          "path": "src/data/top1000.txt",
+          "sha256": "461c0fb6b6a313985a59a8c5da428e7e9f27ffa3c651b5b64b97ce071e1fc6cb"
+        },
+        "selectedOrderedNamesSha256": "b84660a5c30ae39a09bc0e48eadae70df0e8297008b11ddde84ba061df628a70",
+        "selectedHashEncoding": "UTF-8 JSON.stringify(array of first limit trimmed nonempty non-comment lines), no trailing newline",
+        "selectedCount": 100,
+        "resultNamesMatchSelectedMultiset": true,
+        "resultOrder": "completion order; not selection order"
+      },
+      "results": {
+        "privateJsonlSha256": "d419ddaf4cf4f8d2bdd96cb78ed441663c10adf5f05afd6f0dc04e87b644f5c6",
+        "rows": 100,
+        "uniqueReferences": 100,
+        "decisions": {
+          "review": 87,
+          "block": 2,
+          "allow": 11
+        },
+        "exitCodes": {
+          "0": 11,
+          "2": 2,
+          "3": 87
+        },
+        "rowsWithError": 0,
+        "decisionErrors": 0,
+        "engines": {
+          "{\"name\":\"pkgxray\",\"version\":\"1.5.1\",\"buildId\":\"1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc\"}": 100
+        }
+      },
+      "coverage": {
+        "present": 100,
+        "collectionComplete": 49,
+        "collectionIncomplete": 51,
+        "totals": {
+          "scannedFiles": 10188,
+          "skippedFiles": 10371,
+          "truncatedFiles": 0,
+          "inventoryFiles": 21035
+        },
+        "behavioralScopes": {
+          "npm-static-heuristics": 100
+        },
+        "artifactScopes": {
+          "not-recorded": 100
+        },
+        "rowsWithBinaryRuntimeReason": 1,
+        "rowsWith600FileLimitReason": 6,
+        "rowsWithPythonPathStartupReason": 0,
+        "meaning": "Collection completeness within declared static scope; not complete behavioral analysis or safety."
+      },
+      "integrity": {
+        "reportedArtifactSha256": 98,
+        "missingArtifactSha256ByDecision": {
+          "block": 2
+        },
+        "reportedArtifactSha256MatchesArtifactField": 98,
+        "declaredRegistryIntegrityPresent": 100,
+        "registryIntegrityAlgorithms": {
+          "sha512": 100
+        },
+        "wheelRecordVerified": 0,
+        "wheelRecordFilesVerified": 0,
+        "wheelRecordAlgorithms": [],
+        "wheelRecordSignatureVerificationNotPerformed": 0,
+        "wheelPublisherAuthenticatedFalse": 0,
+        "meaning": "Reported artifact and RECORD integrity observations, not independent re-download verification, publisher authentication or trust."
+      },
+      "findings": {
+        "occurrencesByCategory": {
+          "lonely-maintainer": 14,
+          "incomplete-source-scan": 51,
+          "flow-analysis-gap": 6267,
+          "npm-vs-github-clean": 52,
+          "known-vulnerability": 2,
+          "supply-chain-signal": 10,
+          "github-stale": 5,
+          "missing-package-json": 2,
+          "missing-evidence": 2,
+          "unresolved-runtime-execution": 3092,
+          "provenance-attested": 33,
+          "network-access": 124,
+          "dynamic-require": 62,
+          "hidden-unicode": 5,
+          "structural-obfuscation": 1,
+          "github-archived": 10,
+          "npm-vs-github-divergence": 14,
+          "code-execution": 63,
+          "network-exfil-or-loader": 5,
+          "install-hook": 31,
+          "persistence": 1,
+          "environment-access": 3,
+          "injection-attempt": 5,
+          "native-build": 3,
+          "credential-export": 1,
+          "cloud-metadata-access": 4
+        },
+        "rowsByCategory": {
+          "lonely-maintainer": 14,
+          "incomplete-source-scan": 51,
+          "flow-analysis-gap": 81,
+          "npm-vs-github-clean": 52,
+          "known-vulnerability": 2,
+          "supply-chain-signal": 10,
+          "github-stale": 5,
+          "missing-package-json": 2,
+          "missing-evidence": 2,
+          "unresolved-runtime-execution": 35,
+          "provenance-attested": 33,
+          "network-access": 25,
+          "dynamic-require": 26,
+          "hidden-unicode": 1,
+          "structural-obfuscation": 1,
+          "github-archived": 10,
+          "npm-vs-github-divergence": 13,
+          "code-execution": 18,
+          "network-exfil-or-loader": 3,
+          "install-hook": 29,
+          "persistence": 1,
+          "environment-access": 3,
+          "injection-attempt": 1,
+          "native-build": 1,
+          "credential-export": 1,
+          "cloud-metadata-access": 1
+        },
+        "occurrencesBySeverity": {
+          "medium": 9538,
+          "info": 312,
+          "high": 2,
+          "low": 10
+        }
+      },
+      "blockObservations": {
+        "rows": 2,
+        "occurrencesByCategory": {
+          "known-vulnerability": 2,
+          "incomplete-source-scan": 2,
+          "supply-chain-signal": 2,
+          "github-stale": 1,
+          "missing-package-json": 2,
+          "missing-evidence": 2,
+          "github-archived": 1
+        },
+        "rowsByCategory": {
+          "known-vulnerability": 2,
+          "incomplete-source-scan": 2,
+          "supply-chain-signal": 2,
+          "github-stale": 1,
+          "missing-package-json": 2,
+          "missing-evidence": 2,
+          "github-archived": 1
+        },
+        "occurrencesBySeverity": {
+          "high": 2,
+          "medium": 3,
+          "low": 2,
+          "info": 5
+        },
+        "rowsWithHighOrCriticalKnownVulnerability": 2,
+        "rowsWithHighOrCriticalOtherCategory": 0,
+        "adjudication": "Advisory/CVE observations were not independently adjudicated. Co-occurring lower-severity findings do not establish malware."
+      }
+    },
+    {
+      "id": "pypi-wheel-25-2026-11-29",
+      "execution": {
+        "ecosystem": "pypi",
+        "limit": 25,
+        "concurrency": 2,
+        "timeoutMs": 60000,
+        "cohort": "pypi-wheel-testing",
+        "pypiArtifact": "wheel",
+        "parametersSource": "Run commands supplied by operator; runner bytes unchanged since runs."
+      },
+      "selection": {
+        "inputList": {
+          "path": "validation/top-pypi-1000.txt",
+          "sha256": "3720904fabd275b553fa5f9c0c9439bfffc413128f49234c5c4bd5c967ad2774"
+        },
+        "selectedOrderedNamesSha256": "55e813e38dd8614395c976cac6499741cd6c186b7de690a7383a1b746335f78c",
+        "selectedHashEncoding": "UTF-8 JSON.stringify(array of first limit trimmed nonempty non-comment lines), no trailing newline",
+        "selectedCount": 25,
+        "resultNamesMatchSelectedMultiset": true,
+        "resultOrder": "completion order; not selection order"
+      },
+      "results": {
+        "privateJsonlSha256": "33abfab10ca96f90ac608ab41c2fe0a0adb0420d60c846703e6d9fcb2a2d20aa",
+        "rows": 25,
+        "uniqueReferences": 25,
+        "decisions": {
+          "review": 25
+        },
+        "exitCodes": {
+          "3": 25
+        },
+        "rowsWithError": 0,
+        "decisionErrors": 0,
+        "engines": {
+          "{\"name\":\"pkgxray\",\"version\":\"1.5.1\",\"buildId\":\"1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc\"}": 25
+        }
+      },
+      "coverage": {
+        "present": 25,
+        "collectionComplete": 19,
+        "collectionIncomplete": 6,
+        "totals": {
+          "scannedFiles": 2567,
+          "skippedFiles": 1600,
+          "truncatedFiles": 0,
+          "inventoryFiles": 4486
+        },
+        "behavioralScopes": {
+          "python-manifests-text-and-limited-source-signals": 25
+        },
+        "artifactScopes": {
+          "single-wheel": 25
+        },
+        "rowsWithBinaryRuntimeReason": 5,
+        "rowsWith600FileLimitReason": 2,
+        "rowsWithPythonPathStartupReason": 1,
+        "meaning": "Collection completeness within declared static scope; not complete behavioral analysis or safety."
+      },
+      "integrity": {
+        "reportedArtifactSha256": 25,
+        "missingArtifactSha256ByDecision": {},
+        "reportedArtifactSha256MatchesArtifactField": 25,
+        "declaredRegistryIntegrityPresent": 25,
+        "registryIntegrityAlgorithms": {
+          "sha256": 25
+        },
+        "wheelRecordVerified": 25,
+        "wheelRecordFilesVerified": 4461,
+        "wheelRecordAlgorithms": [
+          "sha256"
+        ],
+        "wheelRecordSignatureVerificationNotPerformed": 25,
+        "wheelPublisherAuthenticatedFalse": 25,
+        "meaning": "Reported artifact and RECORD integrity observations, not independent re-download verification, publisher authentication or trust."
+      },
+      "findings": {
+        "occurrencesByCategory": {
+          "unsupported-behavior": 29,
+          "missing-package-json": 24,
+          "lonely-maintainer": 7,
+          "python-startup-hook": 1,
+          "incomplete-source-scan": 6,
+          "hidden-unicode": 3
+        },
+        "rowsByCategory": {
+          "unsupported-behavior": 25,
+          "missing-package-json": 24,
+          "lonely-maintainer": 7,
+          "python-startup-hook": 1,
+          "incomplete-source-scan": 6,
+          "hidden-unicode": 1
+        },
+        "occurrencesBySeverity": {
+          "medium": 46,
+          "info": 24
+        }
+      },
+      "blockObservations": {
+        "rows": 0,
+        "occurrencesByCategory": {},
+        "rowsByCategory": {},
+        "occurrencesBySeverity": {},
+        "rowsWithHighOrCriticalKnownVulnerability": 0,
+        "rowsWithHighOrCriticalOtherCategory": 0,
+        "adjudication": "Advisory/CVE observations were not independently adjudicated. Co-occurring lower-severity findings do not establish malware."
+      }
+    }
+  ]
+}
