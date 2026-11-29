@@ -2,7 +2,7 @@
 // Frozen harmless contract variants, not independent specimens/platform proof.
 const test=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs/promises"),path=require("node:path"),os=require("node:os"),crypto=require("node:crypto");
-const {execFileSync}=require("node:child_process");
+const {portableArchive}=require("../benchmark/trusted-preparation-v1/fixtures");
 const bundle=require("../src/bundle"),{verifyInstalled}=require("../src/install"),artifact=require("../src/artifact"),{DEFAULTS}=require("../src/config");
 const contract=require("../ci/npm-optional-contract-v1/supplement-v1.1.json");
 const MODEL="npm-complete-optionals-v1",hash=b=>crypto.createHash("sha256").update(b).digest("hex");
@@ -38,7 +38,7 @@ async function archive(f,metadata={}){
  const packageDir=path.join(f.root,"archive-source/package");await fs.mkdir(packageDir,{recursive:true});
  await fs.writeFile(path.join(packageDir,"package.json"),JSON.stringify({name:"leaf",version:"1.0.0",license:"MIT",dependencies:{},...metadata}));
  await fs.writeFile(path.join(packageDir,"index.js"),"module.exports=42;\n");
- const tar=path.join(f.root,"leaf.tgz");execFileSync("tar",["-czf",tar,"-C",path.dirname(packageDir),"package"],{stdio:"pipe"});
+ const tar=path.join(f.root,"leaf.tgz");await fs.writeFile(tar,portableArchive(packageDir));
  f.lock.packages["node_modules/leaf"].integrity="sha512-"+crypto.createHash("sha512").update(await fs.readFile(tar)).digest("base64");await f.write();return tar;
 }
 async function prepared(f,metadata={}){
