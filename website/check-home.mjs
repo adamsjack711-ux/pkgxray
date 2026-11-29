@@ -8,17 +8,17 @@ import vm from 'node:vm';
 const root = new URL('./', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const html = read('index.html');
-const report = JSON.parse(read('assets/evidence/ms-2.1.3.json'));
+const report = JSON.parse(read('assets/evidence/ms-2.1.3-1.5.1.json'));
 
 test('homepage evidence and command agree with the captured report', () => {
   assert.equal(report.reference, 'npm:ms@2.1.3');
-  assert.equal(report.assessment.engine.version, '1.4.0');
+  assert.equal(report.assessment.engine.version, '1.5.1');
   assert.equal(report.report.verdict, 'safe');
   assert.equal(report.sourceCoverage.scannedFiles, 4);
   assert.equal(report.assessment.checks.directDependencies, 'not-requested');
   assert.equal(report.assessment.checks.provenance, 'absent');
   assert.ok(html.includes(report.approval.artifactSha256));
-  assert.ok(html.includes('npx --yes pkgxray@1.5.0 guard npm:ms@2.1.3'));
+  assert.ok(html.includes('npx --yes pkgxray@1.5.1 guard npm:ms@2.1.3'));
   assert.ok(html.includes('https://github.com/adamsjack711-ux/pkgxray/blob/main/docs/README.md'));
   assert.ok(html.includes('Dependencies were not scanned'));
   assert.ok(html.includes('not a live browser scan'));
@@ -61,7 +61,7 @@ function scene({ width = 1040, height = 310, displayedWidth = width, displayedHe
   hero.getBoundingClientRect = () => ({left:0,top:0,width,height});
   hero.querySelector = s => s.includes('__field') ? live : still;
   const button = new Element(), copy = new Element(), label = new Element(), status = new Element();
-  const command = { textContent: 'npx --yes pkgxray@1.5.0 guard npm:ms@2.1.3' };
+  const command = { textContent: 'npx --yes pkgxray@1.5.1 guard npm:ms@2.1.3' };
   copy.dataset = { copyTarget: 'scan-command' }; copy.querySelector = () => label;
   const motion = new Element(); motion.matches = reduced;
   let id = 0, copied, selected = false;

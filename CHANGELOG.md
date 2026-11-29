@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.1 (unreleased) — clearer first-run results
+## 1.5.1 (2026-11-29) — clearer first-run results
 
 - Explain incomplete source coverage using its actual reasons rather than implying
   package.json is missing. Coverage holds and verdicts remain enforced.

@@ -19,20 +19,20 @@ For complete package scans, use the [local MCP server](docs/mcp.md).
 
 ## First scan
 
-Published CLI **1.5.0**, Node.js 18+ and network access:
+Published CLI **1.5.1**, Node.js 18+ and network access:
 
 ```bash
-npx --yes pkgxray@1.5.0 guard npm:ms@2.1.3
+npx --yes pkgxray@1.5.1 guard npm:ms@2.1.3
 ```
 
 ## See it catch credential theft
 
-Captured from the published **1.4.0** archive on **2026-11-29**:
+Captured from the published **1.5.1** archive on **2026-11-29**:
 
 | SAFE: `ms@2.1.3` | BLOCK: inert credential-theft fixture |
 | --- | --- |
 | Exit **0**; source and OSV checks completed | Exit **2**; credential access and outbound network findings |
-| [Captured JSON](website/assets/evidence/ms-2.1.3.json) | [Captured JSON](website/assets/evidence/onboarding-block-1.4.0.json) |
+| [Captured JSON](website/assets/evidence/ms-2.1.3-1.5.1.json) | [Captured JSON](website/assets/evidence/onboarding-block-1.5.1.json) |
 
 The BLOCK example is synthetic source inspected as data, never executed.
 [Reproduce the BLOCK demo](docs/reference.md#synthetic-block-example).

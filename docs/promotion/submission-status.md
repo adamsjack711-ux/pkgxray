@@ -16,7 +16,7 @@ and npm metadata/advisories on Cloudflare; connecting it does not intercept inst
 | Smithery | Directory remains, but its [CLI, accounts and API retired on October 31](https://www.smithery.ai/future) | Re-establish a current curated-listing path; do not use the retired publishing CLI |
 | mcp.so | Current [submission form](https://mcp.so/submit?type=server) requires a $39 paid listing | No purchase made; a spending limit was not authorized |
 | Claude Code / Cursor listings | Not submitted in this pass | Authenticated submission and platform-specific review; direct MCP setup is already documented |
-| GitHub Actions Marketplace | [Published](https://github.com/marketplace/actions/pkgxray-package-security), tagged `v1`, and tested on three runners | Action release `action-v1.0.0` is latest so the Marketplace default points to code containing action.yml; npm latest remains 1.5.0 |
+| GitHub Actions Marketplace | [Published](https://github.com/marketplace/actions/pkgxray-package-security), tagged `v1`, and tested on three runners | Latest `v1.5.1` includes action.yml; the Action also has its own `action-v1.0.0` release and `v1` alias. npm latest is 1.5.1 |
 | GitHub profile pin | Verified already pinned on the public profile | No change required |
 | GitHub profile README | Updated | Agent-safety description and MCP setup link are live |
 

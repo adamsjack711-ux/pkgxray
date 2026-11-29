@@ -1,11 +1,11 @@
 # pkgxray status
 
-npm and GitHub **1.5.0 are published**. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
+npm and GitHub **1.5.1 are published**. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
 feedback from 5–10 human users before another feature announcement.
 
 ## Current work
 
-- Replace the obsolete Express SAFE demo with real 1.4.0 SAFE/BLOCK receipts.
+- Replace the obsolete Express SAFE demo with real 1.5.1 SAFE/BLOCK receipts.
 - Explain Express’s computed view-engine load and Chalk’s flow-analysis gaps.
   Coverage holds remain enforced; there is no package-name allowlist.
 - Published 100-package snapshot: 11 SAFE, 87 REVIEW, 2 BLOCK, zero errors;
@@ -40,3 +40,5 @@ feedback from 5–10 human users before another feature announcement.
 [Launch work](docs/adoption.md) · [Historical 1.3 evidence](docs/history/release-readiness-1.3.md).
 
 Website and hosted MCP deployed 2026-11-29: [exact revisions, live verification and reproduction](validation/deployment-2026-11-29/README.md). Hosted scanner and suggested CLI are 1.5.0; the Registry listing was subsequently published and verified at 1.5.0 ([receipt](validation/registry-1.5.0-2026-11-29/README.md)).
+
+The [1.5.1 release workflow](https://github.com/adamsjack711-ux/pkgxray/actions/runs/46283560874) passed archive validation, transfer verification, npm publication and downloaded-byte verification. Fresh published scans returned ms SAFE and Express/Chalk REVIEW; the Express summary now names its computed module load. The inert credential fixture returned BLOCK.

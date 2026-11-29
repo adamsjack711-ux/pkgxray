@@ -17,7 +17,7 @@ real-world detection accuracy. [Evaluation details](#recorded-synthetic-evaluati
 Use the published CLI without a global install:
 
 ```bash
-npx --yes pkgxray@1.5.0 guard npm:express@4.21.0 --jev-review-dry-run --format json
+npx --yes pkgxray@1.5.1 guard npm:express@4.21.0 --jev-review-dry-run --format json
 ```
 
 For live review, supply `TYPESAFE_API_KEY` through your secret manager or shell

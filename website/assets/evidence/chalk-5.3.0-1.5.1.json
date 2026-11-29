@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "decision": "review",
+  "reference": "npm:chalk@5.3.0",
+  "sourceCoverage": {
+    "complete": true,
+    "scannedFiles": 11,
+    "skippedFiles": 0,
+    "truncatedFiles": 0,
+    "inventoryFiles": 12,
+    "runtimeFiles": [
+      "source/index.js",
+      "source/vendor/ansi-styles/index.js",
+      "source/vendor/supports-color/index.js",
+      "source/vendor/supports-color/browser.js",
+      "source/utilities.js"
+    ],
+    "reasons": [],
+    "installTimeFiles": [],
+    "behavioralScope": "npm-static-heuristics"
+  },
+  "assessment": {
+    "engine": {
+      "name": "pkgxray",
+      "version": "1.5.1",
+      "buildId": "5aa3dafefdaa103cf3aa628ca732219cd58bc02f16979f93b9dbb7106e2e4ffe"
+    },
+    "artifact": {
+      "name": "chalk",
+      "version": "5.3.0",
+      "origin": "npm",
+      "resolved": "https://registry.npmjs.org/chalk/-/chalk-5.3.0.tgz",
+      "integrity": "sha512-dLitG79d+GV1Nb/VYcCDFivJeK1hiukt9QjRNVOsUtTy1rR1YJsmpGGTZ3qJos+uw7WmWF4wUwBd9jxjocFC2w==",
+      "sha256": "02ae1fe87987a93d08098699e0dd5a029ecd0f81466d497de5c9262077e232e9"
+    },
+    "effectivePolicy": "safe-only",
+    "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+    "checks": {
+      "source": "completed",
+      "vulnerabilities": "completed",
+      "directDependencies": "not-requested",
+      "provenance": "absent"
+    },
+    "rawVerdict": "review",
+    "authorization": {
+      "mandatoryHoldReasons": [
+        "flow-analysis-gap"
+      ],
+      "behavioralCoverage": "partial",
+      "explicitOverride": false
+    },
+    "decision": "review"
+  },
+  "report": {
+    "schemaVersion": 1,
+    "verdict": "review",
+    "grade": "C+",
+    "score": 79,
+    "parameters": {
+      "installHooks": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "codeExecution": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "dataAccess": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "networkExposure": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "persistence": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "obfuscation": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "knownVulnerabilities": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "provenance": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "injectionResistance": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "evidenceCompleteness": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.05,
+        "weightedScore": 5,
+        "findingCount": 0
+      }
+    },
+    "summary": "Manual review required: 2 medium-severity finding(s) or incomplete evidence prevent a safe verdict.",
+    "packageName": "chalk",
+    "riskBands": [
+      {
+        "band": "behavioral-coverage",
+        "label": "behavioral-coverage",
+        "severity": "medium",
+        "count": 2,
+        "examples": [
+          "source/index.js",
+          "source/vendor/ansi-styles/index.js"
+        ],
+        "rationale": "Behavioral analysis is incomplete; collected source bytes do not establish semantic coverage."
+      },
+      {
+        "band": "npm-vs-github-clean",
+        "label": "npm-vs-github-clean",
+        "severity": "info",
+        "count": 1,
+        "examples": [
+          "NPM_VS_GITHUB"
+        ],
+        "rationale": "npm tarball matches the linked GitHub repo at the published version."
+      }
+    ],
+    "findings": [
+      {
+        "severity": "medium",
+        "category": "flow-analysis-gap",
+        "file": "source/index.js",
+        "snippet": "import ansiStyles from '#ansi-styles'; import supportsColor from '#supports-color'; import",
+        "rationale": "Sensitive-flow analysis is incomplete: unmodeled. The cited location requires review."
+      },
+      {
+        "severity": "medium",
+        "category": "flow-analysis-gap",
+        "file": "source/vendor/ansi-styles/index.js",
+        "snippet": "m`, close: `\\u001B[${style[1]}m`, }; group[styleName] = styles[styleName]; codes.set(style[0], style[1]); } Object.defineProperty(styles, groupName, { value:",
+        "rationale": "Sensitive-flow analysis is incomplete: unmodeled executable semantics (CallExpression). The cited location requires review."
+      },
+      {
+        "severity": "info",
+        "category": "npm-vs-github-clean",
+        "file": "NPM_VS_GITHUB",
+        "snippet": "7/8 files match GitHub @v5.3.0",
+        "rationale": "npm tarball source files match the linked GitHub repo at the matching ref."
+      }
+    ],
+    "configEffects": {
+      "muted": [],
+      "mutedCount": 0,
+      "allowlisted": null,
+      "ignoredAllow": null,
+      "notices": []
+    }
+  },
+  "approval": {
+    "schemaVersion": 2,
+    "artifactSha256": "02ae1fe87987a93d08098699e0dd5a029ecd0f81466d497de5c9262077e232e9",
+    "name": "chalk",
+    "version": "5.3.0",
+    "scannerBuildId": "5aa3dafefdaa103cf3aa628ca732219cd58bc02f16979f93b9dbb7106e2e4ffe",
+    "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+    "analysisSha256": "a61b92673e69a67caf26d5c21ab919a5f1ccbb22e1d7771dec99df9da2d1df8a",
+    "evidenceSha256": "5466f15fb2e558d56b19067e66b74fe1b21ac3ceb534d76ef9ec896233aec81b",
+    "checks": {
+      "source": "completed",
+      "vulnerabilities": "completed",
+      "directDependencies": "not-requested",
+      "provenance": "absent"
+    },
+    "sourceComplete": true,
+    "authorization": {
+      "mandatoryHoldReasons": [
+        "flow-analysis-gap"
+      ],
+      "behavioralCoverage": "partial",
+      "explicitOverride": false
+    },
+    "decision": "review",
+    "issuedAt": "2026-11-29T16:27:15.028Z"
+  },
+  "capture": {
+    "date": "2026-11-29",
+    "fullReportSha256": "c78eb8f970b33f612a5cae2d619e4cd4fe61d3ec998f33ded94ab39431a9101e",
+    "omitted": "source contents, registry contacts, local paths and timings"
+  }
+}

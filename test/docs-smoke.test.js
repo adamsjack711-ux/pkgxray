@@ -34,7 +34,7 @@ test("README leads with the pkg x-ray wordmark and one pinned command", () => {
   assert.match(pin, /^\d+\.\d+\.\d+$/);
   // Published npm versions can be ahead of a divergent checkout's manifest.
   // Revalidate this pin online; do not infer publication from PACKAGE.version.
-  assert.equal(pin, "1.5.0", "release verified against npm on 2026-11-29");
+  assert.equal(pin, "1.5.1", "release verified against npm on 2026-11-29");
   assert.equal(commands[0][2], "guard npm:ms@2.1.3");
 });
 
@@ -63,7 +63,7 @@ test("README keeps current scoped SAFE and BLOCK receipts", () => {
   assert.match(README, /SAFE: `ms@2.1.3`/);
   assert.match(README, /BLOCK: inert credential-theft fixture/);
   assert.match(README, /runtime-fetched payloads/);
-  for (const filename of ["ms-2.1.3.json", "onboarding-block-1.4.0.json"]) {
+  for (const filename of ["ms-2.1.3-1.5.1.json", "onboarding-block-1.5.1.json"]) {
     assert.ok(README.includes(filename));
   }
   assert.match(REFERENCE, /Synthetic BLOCK example/);

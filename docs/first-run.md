@@ -2,7 +2,7 @@
 
 Start with `ms@2.1.3` for a small SAFE example and the inert credential-theft
 fixture for BLOCK. Both [captured reports](../README.md#see-it-catch-credential-theft)
-come from published 1.4.0 on 2026-11-29. Inspected package code was never executed.
+come from published 1.5.1 on 2026-11-29. Inspected package code was never executed.
 
 ## A REVIEW is a question to investigate
 
@@ -15,9 +15,9 @@ come from published 1.4.0 on 2026-11-29. Inspected package code was never execut
 
 Do not bypass a coverage hold solely because a package is popular. pkgxray does
 not currently offer a generic proof that dynamic plugin loading is harmless.
-The upcoming summary fix cites the actual coverage reasons; published 1.4.0
-still uses a misleading generic “missing or unparseable” summary for Express.
-Read `sourceCoverage.reasons` and `report.findings` in its JSON output.
+CLI 1.5.1 cites the actual coverage reasons in its summary. Versions 1.3.0 through
+1.5.0 used a misleading generic “missing or unparseable” summary for Express.
+The coverage hold and verdict are unchanged. [Express receipt](../website/assets/evidence/express-4.21.0-1.5.1.json) · [Chalk receipt](../website/assets/evidence/chalk-5.3.0-1.5.1.json).
 
 ## 100-package first-run snapshot
 

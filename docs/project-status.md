@@ -8,7 +8,7 @@ corpus gates it against regressions.
 
 ## Published release
 
-npm and GitHub **1.5.0** are published (verified 2026-11-29), adding experimental signed npm dependency bundles. The historical 1.4.0 GitHub release is now complete.
+npm and GitHub **1.5.1** are published (verified 2026-11-29), clarifying coverage summaries. Version 1.5 introduced experimental signed npm dependency bundles. The historical 1.4.0 GitHub release is now complete.
 Default source analysis remains local; optional hosted Jev never changes verdicts.
 The website and public MCP endpoint were deployed and verified on 2026-11-29.
 The hosted MCP reports 1.5.0 and suggests the verified npm 1.5.0 CLI;
