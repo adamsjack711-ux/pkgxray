@@ -1,8 +1,8 @@
 # GitHub Actions
 
-Explicit 1.5.0 commands below target the upcoming release; use them after npm publication completes.
+These commands target CLI 1.5.0; use them after npm publication completes.
 
-For testing before publication, use the [packed candidate instructions](../testing-1.3.md). The published npm version is 1.3.0.
+The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
 
 The lowest-maintenance integration is to run a version-pinned pkgxray release
 directly with `npx`. It needs no secret and no write permission. A reusable
@@ -43,7 +43,7 @@ jobs:
 
       - name: Scan dependency manifest
         env:
-          PKGXRAY_VERSION: "1.2.1"
+          PKGXRAY_VERSION: "1.4.0"
           TARGET: package-lock.json
         run: |
           set +e
@@ -126,7 +126,7 @@ jobs:
     uses: adamsjack711-ux/pkgxray/.github/workflows/pkgxray-audit.yml@<PINNED_COMMIT_SHA>
     with:
       fail-on: block
-      pkgxray-version: "1.2.1"
+      pkgxray-version: "1.4.0"
       output-format: json
 ```
 

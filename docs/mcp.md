@@ -24,10 +24,8 @@ you submit is processed on Cloudflare; do not submit secrets. See the
 For the full local MCP, use the configuration below. The official Registry
 descriptor advertises both the hosted URL and the local npm package.
 
-The configuration below targets release `pkgxray@1.5.0`; use it after npm
-publication completes. To test it now, use the extracted package and local
-configuration in [Testing the 1.3 candidate](testing-1.3.md). Published npm
-1.3.0 and the hosted endpoint are separate from this candidate.
+The configuration below targets CLI 1.5.0; use it after npm publication completes.
+The hosted endpoint is deployed separately; publishing the CLI does not upgrade that service.
 
 Use an exact npm version from any MCP-capable agent:
 

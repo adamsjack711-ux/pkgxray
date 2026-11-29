@@ -1,8 +1,8 @@
 # Coding-agent integrations
 
-These setup commands target release 1.5.0; use them after npm publication completes.
+These commands target CLI 1.5.0; use them after npm publication completes.
 
-For testing before publication, use the [packed candidate instructions](../testing-1.3.md). The published npm version is 1.3.0.
+The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
 
 pkgxray can be exposed as an MCP tool or called as a command. Those integrations
 are **advisory unless the host has an execution hook**: an instruction can ask

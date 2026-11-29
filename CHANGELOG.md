@@ -10,7 +10,7 @@
 - Document the one-runner pilot, unsupported cases and offline revocation limits. Retain frozen acceptance contracts and measured baseline/candidate results.
 
 
-## 1.4.0 (unreleased) — optional Jev review
+## 1.4.0 (2026-11-29) — optional Jev review
 
 - Exclude the configured API key from Jev source/filename uploads, expand
   credential exclusions, reject invalid header keys, and prevent FIFO key-file

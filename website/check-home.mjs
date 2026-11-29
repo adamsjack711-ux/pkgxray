@@ -22,7 +22,7 @@ test('homepage evidence and command agree with the captured report', () => {
   assert.equal(finding.file, 'lib/view.js');
   assert.ok(finding.snippet.includes('var fn = require(mod).__express'));
   assert.ok(html.includes(report.approval.artifactSha256));
-  assert.ok(html.includes('npx --yes pkgxray@1.2.1 guard npm:express@4.21.0'));
+  assert.ok(html.includes('npx --yes pkgxray@1.4.0 guard npm:express@4.21.0'));
   assert.ok(html.includes('https://github.com/adamsjack711-ux/pkgxray/blob/main/docs/README.md'));
   assert.ok(html.includes('Dependencies were not scanned'));
   assert.ok(html.includes('not a live browser scan'));
@@ -65,7 +65,7 @@ function scene({ width = 1040, height = 310, displayedWidth = width, displayedHe
   hero.getBoundingClientRect = () => ({left:0,top:0,width,height});
   hero.querySelector = s => s.includes('__field') ? live : still;
   const button = new Element(), copy = new Element(), label = new Element(), status = new Element();
-  const command = { textContent: 'npx --yes pkgxray@1.2.1 guard npm:express@4.21.0' };
+  const command = { textContent: 'npx --yes pkgxray@1.4.0 guard npm:express@4.21.0' };
   copy.dataset = { copyTarget: 'scan-command' }; copy.querySelector = () => label;
   const motion = new Element(); motion.matches = reduced;
   let id = 0, copied, selected = false;
