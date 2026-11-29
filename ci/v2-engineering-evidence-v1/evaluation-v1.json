@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-engineering-candidate-evaluation-v1",
+  "frozenBeforeCandidateEvaluation": true,
+  "populationCatalogSha256": "3ac16e28879f73f3bea112f76f4e314b4301ab64fe8cd962075fd4fb3a5b3b6f",
+  "baselineCatalogSourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "candidateSourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "candidateBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "selection": {
+    "unchangedUniquePopulation": 146,
+    "inventoryUniquePositive": 62,
+    "inventoryObservationCount": 186,
+    "trustUniqueNegative": 40,
+    "trustObservationCount": 120,
+    "distinctReports": 9,
+    "distinctWorkRoots": 9,
+    "repeats": 3
+  },
+  "requirements": [
+    "Explicit --candidate-build-id and complete --reports-index required together.",
+    "Candidate argument equals this frozen candidateBuildId, independently computed current ROOT and each of nine retained scanner sources.",
+    "Current archived source commit must match frozen candidateSourceCommit; baseline catalog source remains historical metadata.",
+    "All original case identities, expected outcomes, inventories, refusal exclusions, groups and counts remain unchanged.",
+    "No old report may be relabelled; raw process/audit/byte checks run on fresh independent retained executions.",
+    "Output baselineCatalogSourceBuildId, evaluatedSourceBuildId, currentSourceMatches true, historicalOnly false; no readiness or dataset approval claim.",
+    "One Linux arm64 Node22 pilot only; no expansion to unsupported layouts/native cells or all trust surfaces."
+  ]
+}
