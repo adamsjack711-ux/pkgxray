@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "contractId": "optional-harness-boundary-v1",
+  "scope": "Harness trust boundary and sentinel correctness; not product feature acceptance. Frozen before hardening implementation.",
+  "publicFiles": [
+    "policy.json",
+    "trust.json",
+    "evidence.json",
+    "runner.json"
+  ],
+  "aliases": [
+    "/operator",
+    "/work/operator"
+  ],
+  "expectations": {
+    "uid": 1000,
+    "operatorDirectoryOwner": 0,
+    "operatorDirectoryMode": "0755",
+    "publicFileOwner": 0,
+    "publicFileMode": "0444",
+    "publicFileWritable": false,
+    "preparationKeyOwner": 1000,
+    "preparationKeyMode": "0600",
+    "offlineKeyPresent": false,
+    "previousSentinelBytes": "previous install sentinel\n",
+    "previousInstallRequiresExactSingleRegularFileTree": true
+  },
+  "regressions": [
+    {
+      "id": "HB-001",
+      "setup": "Root-owned operator public files readable but not writable via either alias",
+      "expected": "all 8 access checks false"
+    },
+    {
+      "id": "HB-002",
+      "setup": "Signing key only private prep exception; offline removed from both aliases",
+      "expected": "prep1000:0600;offline absent"
+    },
+    {
+      "id": "HB-003",
+      "setup": "PREVIOUS filename exists with altered content",
+      "expected": "previousUnchanged false"
+    },
+    {
+      "id": "HB-004",
+      "setup": "Original sentinel exact bytes and no other tree entries",
+      "expected": "previousUnchanged true"
+    }
+  ]
+}

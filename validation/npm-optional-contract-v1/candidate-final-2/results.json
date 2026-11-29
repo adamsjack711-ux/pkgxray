@@ -1,0 +1,1568 @@
+{
+  "schemaVersion": 1,
+  "harnessCommit": "aab3d702822b18962829d3c827d5cbb7a8d32ee3",
+  "harnessFilesSha256": {
+    "build-fixture.js": "22bd3a89e650d705d03a0707f14e7d440295ebd9bc81c2b5b36e3693c7e5f275",
+    "run.py": "1d7f7127e2f499fa4597f70eb5a00c1b1d57ba394fcf764965dbae5a98f68039",
+    "job.js": "d07e4a808016779f7f19bf5ba6beccabb6b742dcd4d3bdcf83714736488fd2c5",
+    "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+    "setup-case.js": "8eeb49e9d34bb2670bb97dc799eac7371434d2796cc6c51b9782209ad1c1f436",
+    "entrypoint.sh": "649eb7ce8f3703b6f3aab43914a0b59db7df9bdf850e9e1ca97b6ac4cdb36cf6"
+  },
+  "contractId": "npm-complete-optionals-v1",
+  "matrixSha256": "43af74d9d2142ded4b44a0e3c4f06f0493e15ab94023e5dcbe3fc2fc19f416f2",
+  "sourceCommit": "583a28957fe21c0c9b413104acbad154492b427f",
+  "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/candidate-final-2-81pqrecn",
+  "preparationNetwork": "none with in-container 127.0.0.1:8443 HTTPS fixture",
+  "offlineNetwork": "none; no registry/private key mounts",
+  "rows": [
+    {
+      "id": "OC-001",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "b25e119c9a1b34b66c8e95db775027d779b9084a9af309d824b0ab84c89174ba",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "bundleSha256": "aaa9ce1494e22452dfad788c630ede6883de1d0afd6c30c8daef6146c4859513",
+        "bundleFileSha256": "7c0619dee680a22fe64606216dbf875c2b015bb533989c5d19c91c809a187e62",
+        "installed": 1,
+        "artifactSha256": "aaa9ce1494e22452dfad788c630ede6883de1d0afd6c30c8daef6146c4859513",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "aaa9ce1494e22452dfad788c630ede6883de1d0afd6c30c8daef6146c4859513",
+            "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:46:52.602Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1263.796417,
+      "stderr": ""
+    },
+    {
+      "id": "OC-002",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "8b635e2eb0a017c44aa42c2b7734f20c581e029cdfd02e4b6003844c247dbe74",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "bundleSha256": "38dda44f5e4466878243cdfef748fa52e0c1463e738f3410abcc98f3c319eda0",
+        "bundleFileSha256": "de0abcf46df0bb01eabb25c155645c4a654ce0ef4f56ef6fc6ce8f56ed2d41ac",
+        "installed": 1,
+        "artifactSha256": "38dda44f5e4466878243cdfef748fa52e0c1463e738f3410abcc98f3c319eda0",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "38dda44f5e4466878243cdfef748fa52e0c1463e738f3410abcc98f3c319eda0",
+            "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:46:55.484Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1278.138392,
+      "stderr": ""
+    },
+    {
+      "id": "OC-003",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "d7cb69e720112bf9468d826481cd587189e75a688bdac968b9389507b0332ce3",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "bundleSha256": "947107376bfcfcf0736928dab8658554f0385f064cf33374a2f9345eb528015a",
+        "bundleFileSha256": "584fdd28601aae28463b04c423a6663f8ff6cbc336c321854b2f9c5719dd755f",
+        "installed": 3,
+        "artifactSha256": "947107376bfcfcf0736928dab8658554f0385f064cf33374a2f9345eb528015a",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "7fb3483e07091346ec9dc8dc5c80678dc4630c6164947301184558e5395ee390"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "7fb3483e07091346ec9dc8dc5c80678dc4630c6164947301184558e5395ee390"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "947107376bfcfcf0736928dab8658554f0385f064cf33374a2f9345eb528015a",
+            "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:46:58.414Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1319.499645,
+      "stderr": ""
+    },
+    {
+      "id": "OC-004",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "c7ba1e5fcdb5079e99c1a53ed03ca3ac9eab578cec44aa930ea2597c23a80cd1",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "bundleSha256": "7b5294b0fe0d98f984143e68faa808112e03681bfa9183f82a2ace17cd3625f5",
+        "bundleFileSha256": "069fe4a92b7d1ee0c0dc9ce606c2d6bdd3bdd5c9e486599a197ff6e0b527cf62",
+        "installed": 3,
+        "artifactSha256": "7b5294b0fe0d98f984143e68faa808112e03681bfa9183f82a2ace17cd3625f5",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "7fb3483e07091346ec9dc8dc5c80678dc4630c6164947301184558e5395ee390"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "7fb3483e07091346ec9dc8dc5c80678dc4630c6164947301184558e5395ee390"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "7b5294b0fe0d98f984143e68faa808112e03681bfa9183f82a2ace17cd3625f5",
+            "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:01.980Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-middle",
+          "sha256": "7fb3483e07091346ec9dc8dc5c80678dc4630c6164947301184558e5395ee390",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1463.246911,
+      "stderr": ""
+    },
+    {
+      "id": "OC-005",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "3c6a470c19ad6af23763c0620c22df0b68aa722a225221633c454087787ea512",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "bundleSha256": "5336011f7d40723637efe7bb9de95029818de541145b36cb17a7f3a2f49f91a1",
+        "bundleFileSha256": "d35b819fa4c1be731ef252e4ca862755c2b233dca1ca14335268319a2e97403b",
+        "installed": 2,
+        "artifactSha256": "5336011f7d40723637efe7bb9de95029818de541145b36cb17a7f3a2f49f91a1",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "5336011f7d40723637efe7bb9de95029818de541145b36cb17a7f3a2f49f91a1",
+            "inputSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:04.733Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1310.838073,
+      "stderr": ""
+    },
+    {
+      "id": "OC-006",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "0f162c325aef8789563a2bdf9021cce44b1022589ea4c45030b5adce422f281f",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "bundleSha256": "096ed46ce6f1105b1ad4c50dfc3ff204c1f69531b4d812b0ff842dee0a8df0a8",
+        "bundleFileSha256": "530351e1bed9c93f7f429bd6308f8e1c483bc713c64da5be30345ad3d01d7a37",
+        "installed": 2,
+        "artifactSha256": "096ed46ce6f1105b1ad4c50dfc3ff204c1f69531b4d812b0ff842dee0a8df0a8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "096ed46ce6f1105b1ad4c50dfc3ff204c1f69531b4d812b0ff842dee0a8df0a8",
+            "inputSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:08.072Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1382.222357,
+      "stderr": ""
+    },
+    {
+      "id": "OC-007",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "4eedd5b4dcdca24f6ca3b1f0a1836d5efedd4698417bd539c668be4abe8f7d23",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "bundleSha256": "4029974b0f3907780d5d56ffb25c62c8fa6268019a19b0645607c73b471bc081",
+        "bundleFileSha256": "edf325db0c04dfa1e67555bbf28188b131c1d0af81d32c647a5bad326504df29",
+        "installed": 2,
+        "artifactSha256": "4029974b0f3907780d5d56ffb25c62c8fa6268019a19b0645607c73b471bc081",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "ee2beb3e0830ced3be93043923e13e2584b709a98b7e2e9e4b9276eca861ff62"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "ee2beb3e0830ced3be93043923e13e2584b709a98b7e2e9e4b9276eca861ff62"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "4029974b0f3907780d5d56ffb25c62c8fa6268019a19b0645607c73b471bc081",
+            "inputSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:11.391Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1842.250469,
+      "stderr": ""
+    },
+    {
+      "id": "OC-008",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "897d92c88bf1e44922bfc2ab8ec45dd26e9acb41cb1e6685a7b1f7b8e9ed493b",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "bundleSha256": "bcb3cbe2dcc4b76c6fad1e280f0c2f1ed15293d64de42fa1a54bb02f4492aca7",
+        "bundleFileSha256": "7f13a6a48659d58c9e3179fa5f17c87385ab818d736dca86e8d14943999a94d5",
+        "installed": 2,
+        "artifactSha256": "bcb3cbe2dcc4b76c6fad1e280f0c2f1ed15293d64de42fa1a54bb02f4492aca7",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "ee2beb3e0830ced3be93043923e13e2584b709a98b7e2e9e4b9276eca861ff62"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "ee2beb3e0830ced3be93043923e13e2584b709a98b7e2e9e4b9276eca861ff62"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "bcb3cbe2dcc4b76c6fad1e280f0c2f1ed15293d64de42fa1a54bb02f4492aca7",
+            "inputSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:15.397Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "ee2beb3e0830ced3be93043923e13e2584b709a98b7e2e9e4b9276eca861ff62",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 2154.337678,
+      "stderr": ""
+    },
+    {
+      "id": "OC-009",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "b7960766ea28e3836a9ed40edefc596cbeab4dc21e7ade0fccc48d3a928ae639",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "bundleSha256": "d10d9d41b7889cd2f8fee8f3e52278f593991a9e213625bb57a3c83797067182",
+        "bundleFileSha256": "1bbdb9c877660eb9b73a80628f1f89be385f42f9ea26d89893698dc787336622",
+        "installed": 2,
+        "artifactSha256": "d10d9d41b7889cd2f8fee8f3e52278f593991a9e213625bb57a3c83797067182",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "d10d9d41b7889cd2f8fee8f3e52278f593991a9e213625bb57a3c83797067182",
+            "inputSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:18.798Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 1807.759844,
+      "stderr": ""
+    },
+    {
+      "id": "OC-010",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "e0605af6f540eb85318bf7c921ecea6e76ea0461390dbc300bb17e1e3a8c3386",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "bundleSha256": "242be016cf6ae6ca2d7a328051c52aaf62d5b88ad025a12cd2e036aa2ef08939",
+        "bundleFileSha256": "567fb05d72bd5bf27616afc0b7d979bdda96788b0d241f67f5925c06f84ca6fc",
+        "installed": 2,
+        "artifactSha256": "242be016cf6ae6ca2d7a328051c52aaf62d5b88ad025a12cd2e036aa2ef08939",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "242be016cf6ae6ca2d7a328051c52aaf62d5b88ad025a12cd2e036aa2ef08939",
+            "inputSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:22.829Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 2143.423893,
+      "stderr": ""
+    },
+    {
+      "id": "OC-011",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "2d0a978d75d78495b583ee252579a9bb90aba4fc3864d39ee01830f8440f69ef",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/package.json": "fdc41b5f97ac7a89130dd71793351398e6234d7f931c46e8936a043c562b8e32",
+        "node_modules/fixture-parent/node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/package.json": "fdc41b5f97ac7a89130dd71793351398e6234d7f931c46e8936a043c562b8e32",
+        "node_modules/fixture-parent/node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "bundleSha256": "514620231ef720e9939c026188e0222d7f1ac08148ceec74ab5aabe7e5de1716",
+        "bundleFileSha256": "58188dd9dada0b902af2f9323dfe7471a8a9dee1801cdf81dccd30c8f9af7a29",
+        "installed": 3,
+        "artifactSha256": "514620231ef720e9939c026188e0222d7f1ac08148ceec74ab5aabe7e5de1716",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d98ec4cca9b2517e31bc0e37e3468e748d751bec71643dd5d69762e04e546427"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d98ec4cca9b2517e31bc0e37e3468e748d751bec71643dd5d69762e04e546427"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "514620231ef720e9939c026188e0222d7f1ac08148ceec74ab5aabe7e5de1716",
+            "inputSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:26.584Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 2024.891262,
+      "stderr": ""
+    },
+    {
+      "id": "OC-012",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "build",
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": true,
+      "missingSelectedLocations": [],
+      "skippedLocations": [],
+      "previousUnchanged": false,
+      "installedFiles": {
+        "node_modules/.pkgxray-install.json": "3b5a8821a433ee2aadc686e335a54d50081d8aaa5db4603e23092c5c4fdf97bb",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/package.json": "fdc41b5f97ac7a89130dd71793351398e6234d7f931c46e8936a043c562b8e32",
+        "node_modules/fixture-parent/node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/package.json": "fdc41b5f97ac7a89130dd71793351398e6234d7f931c46e8936a043c562b8e32",
+        "node_modules/fixture-parent/node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "bundleSha256": "19506e89fcb0665e3fb8ed730d9461c17ebe44b66b23831be16e5d717ce53f9f",
+        "bundleFileSha256": "1ab47ba08cd6d18eaa1314cea70f97962e3ebcc2a5694be5dc576b4ded268b4f",
+        "installed": 3,
+        "artifactSha256": "19506e89fcb0665e3fb8ed730d9461c17ebe44b66b23831be16e5d717ce53f9f",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d98ec4cca9b2517e31bc0e37e3468e748d751bec71643dd5d69762e04e546427"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d98ec4cca9b2517e31bc0e37e3468e748d751bec71643dd5d69762e04e546427"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "19506e89fcb0665e3fb8ed730d9461c17ebe44b66b23831be16e5d717ce53f9f",
+            "inputSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:47:31.101Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-middle",
+          "sha256": "d98ec4cca9b2517e31bc0e37e3468e748d751bec71643dd5d69762e04e546427",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 2232.386137,
+      "stderr": ""
+    }
+  ],
+  "total": 12,
+  "passed": 12,
+  "unsupported": 0,
+  "skipped": 0
+}
