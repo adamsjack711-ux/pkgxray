@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-internal-authenticated-risk-policy-v1.1",
+  "status": "FROZEN_BEFORE_SUPPLEMENT_RUNNER_AND_MEASUREMENT",
+  "baselineCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "labelSource": "Maintainer-labelled harmless exact-archive credential-read source and explicit policy actions; no independent detection labels.",
+  "invariants": [
+    "Original10 unchanged; entire156 inventory preserved.",
+    "No network, package or lifecycle execution; NodeAPI denial mocked, not kernel isolation.",
+    "Complete retained inputs, archives, signed snapshots and sourcefacts; fixture private keys deleted.",
+    "BLOCK and WARN are comparison outcomes only; installationApproved=false.",
+    "Two policy variants share one source lineage; no independent specimen count, dataset registration or readiness claim."
+  ],
+  "cases": [
+    {
+      "id": "ER-CREDENTIAL-BLOCK",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "riskGroups": [
+        "credentials"
+      ],
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "same-inert-credential-source-as-ER-IGNORE-INTRODUCED; policy-branch scenario, not independent specimen"
+    },
+    {
+      "id": "ER-CREDENTIAL-WARN",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "riskGroups": [
+        "credentials"
+      ],
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "same-inert-credential-source-as-ER-IGNORE-INTRODUCED; policy-branch scenario, not independent specimen"
+    }
+  ]
+}
