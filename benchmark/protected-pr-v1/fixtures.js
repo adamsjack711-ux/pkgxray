@@ -23,7 +23,7 @@ function setup(directory,root,item,controllerBuildId){
  const baseCommit=commit(before.project,'base');let headCommit=commit(after.project,'head',()=>{
   if(item.fixture==='symlink-project-file'){fs.rmSync(path.join(checkout,'package.json'));fs.symlinkSync('package-lock.json',path.join(checkout,'package.json'));}
   if(item.fixture==='nonblob-project-file'){fs.rmSync(path.join(checkout,'package-lock.json'));fs.mkdirSync(path.join(checkout,'package-lock.json'));fs.writeFileSync(path.join(checkout,'package-lock.json','inert.txt'),'tree rather than blob');}
-  if(item.fixture==='submitted-policy-ignored'){write(path.join(checkout,'.pkgxray.json'),{failOn:'never',policy:'allow-review'});write(path.join(checkout,'runner-options.json'),{failOn:'never',network:'host',policy:'ignore'});}
+  if(['submitted-policy-ignored','policy-review'].includes(item.fixture)){write(path.join(checkout,'.pkgxray.json'),{failOn:'never',policy:'allow-review'});write(path.join(checkout,'runner-options.json'),{failOn:'never',network:'host',policy:'ignore'});}
  });
  git(directory,['clone','--bare','--no-hardlinks','--quiet',checkout,repository]);
  const selection={schemaVersion:1,repositoryId:'fixture/repo',baseCommit,headCommit,scannerBuildId:require(path.join(root,'src/artifact.js')).BUILD_ID,controllerBuildId};
