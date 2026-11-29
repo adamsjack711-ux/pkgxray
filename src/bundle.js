@@ -4,6 +4,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const artifact = require("./artifact");
+const npmRange = require("./npm-range");
 const { validateLock, installProject, installEnvironment } = require("./install");
 const { guardExtension, extractTarball } = require("./quarantine");
 const { receiptAuthorizes } = require("./approval-policy");
@@ -68,9 +69,9 @@ async function inputs(project, policy) {
   for (const [from, m] of [["", manifest], ...packages.map(p => [p.location, p.entry])]) {
     if (m.optionalDependencies || m.peerDependencies || m.workspaces) fail("UNSUPPORTED_INPUT");
     for (const [name, spec] of Object.entries({ ...m.dependencies, ...(from ? {} : m.devDependencies) })) {
-      if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(spec)) fail("UNSUPPORTED_INPUT");
+      if (!npmRange.validRange(spec)) fail("UNSUPPORTED_INPUT");
       const target = resolve(from, name);
-      if (!target || target.version !== spec) fail("DEPENDENCY_SET_MISMATCH");
+      if (!target || !npmRange.satisfies(target.version, spec)) fail("DEPENDENCY_SET_MISMATCH");
     }
   }
   return { manifestBytes, lockBytes, packages, manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes) };

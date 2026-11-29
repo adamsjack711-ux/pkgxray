@@ -3,7 +3,7 @@
 // scripts, environment overrides or any executable name from submitted inputs.
 const fs = require("node:fs");
 const { spawnSync } = require("node:child_process");
-const args = ["/scanner/bin/bundle.js", "build", "/work/project", "--bundle", "/work/bundle",
+const args = ["/scanner/bin/audit.js", "bundle", "build", "/work/project", "--bundle", "/work/bundle",
   "--policy", "/operator/policy.json", "--trust", "/operator/trust.json",
   "--runner-config", "/operator/runner.json", "--audit", "/work/audit.jsonl"];
 const start = process.hrtime.bigint();

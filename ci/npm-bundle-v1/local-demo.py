@@ -14,7 +14,7 @@ for name in ['package.json','package-lock.json','.pkgxray.json']:shutil.copy2(so
 shutil.copytree(source/'bundle',work/'bundle');shutil.copytree(source/'operator',work/'operator')
 assert not (work/'operator/signing.key').exists()
 assert hashlib.sha256((source/'bundle/manifest.json').read_bytes()).digest()==hashlib.sha256((work/'bundle/manifest.json').read_bytes()).digest()
-args=['node','bin/bundle.js','verify',str(work/'project'),'--bundle',str(work/'bundle'),'--policy',str(work/'operator/policy.json'),'--trust',str(work/'operator/trust.json'),'--audit',str(work/'local-verify.jsonl')]
+args=['node','bin/audit.js','bundle','verify',str(work/'project'),'--bundle',str(work/'bundle'),'--policy',str(work/'operator/policy.json'),'--trust',str(work/'operator/trust.json'),'--audit',str(work/'local-verify.jsonl')]
 local=subprocess.run(args,cwd=root,text=True,capture_output=True);assert local.returncode==0,local.stderr+local.stdout
 local_receipt=json.loads(local.stdout);assert local_receipt['reason']=='VERIFY_APPROVED'
 scenario={'candidate':True,'command':'build','stage':'build','jevMode':'off'}

@@ -115,8 +115,10 @@ invoked by bundle preparation or build.
 
 ## Supported inputs and boundary
 
-Only npm lockfile v3, ordinary registry packages, exact semver declarations and
-POSIX npm installs are supported. Ranges, workspaces, Git/file/link/alias sources,
+The recorded v1 pilot supports exact semver declarations. This worktree now also
+validates npm ranges against pinned lockfile versions; see [the v2 guide](../npm-bundle-v2/README.md).
+Only npm lockfile v3, ordinary registry packages and POSIX npm installs are supported.
+Workspaces, Git/file/link/alias sources,
 peers, optional/platform-conditional dependencies, bundles, shrinkwrap and
 unsupported runtime behavior fail closed or are rejected by staging. Native
 builds that require lifecycle scripts are intentionally unsupported. Scanner build

@@ -7,7 +7,7 @@ const data = JSON.parse(fs.readFileSync("/registry/packages.json"));
 const tree = scenario.tree !== "direct";
 const names = tree ? ["fixture-parent", "fixture-middle", "fixture-leaf"] : ["fixture-direct"];
 fs.mkdirSync("/work/project", { recursive: true }); fs.mkdirSync("/work/home", { recursive: true });
-const dependencies = { [names[0]]: "1.0.0" };
+const dependencies = { [names[0]]: scenario.rootSpec || "1.0.0" };
 const manifest = { name: "fixture-project", version: "1.0.0", dependencies, scripts: { preinstall: "node -e \"require('fs').writeFileSync('/work/LIFECYCLE-RAN','root')\"" } };
 const lock = { name: manifest.name, version: manifest.version, lockfileVersion: 3, packages: { "": { ...manifest } } };
 for (const name of names) lock.packages[`node_modules/${name}`] = { version: "1.0.0", resolved: data[name].dist.tarball, integrity: data[name].dist.integrity,
@@ -27,10 +27,12 @@ if (scenario.cache === "warm") {
   const cache = "/work/home/.cache/pkgxray/npm-tarballs"; fs.mkdirSync(cache, { recursive: true });
   for (const name of names) {
     const key = data[name].dist.integrity.replace(/[^A-Za-z0-9._-]/g, "_");
-    const source = fs.readFileSync(`/registry/archives/${name}.tgz`);
+    const source = fs.readFileSync(`/registry/${scenario.v2 ? "archives-ranges" : "archives"}/${name}.tgz`);
+    if (`sha512-${crypto.createHash("sha512").update(source).digest("base64")}` !== data[name].dist.integrity) throw new Error("Warm fixture cache bytes do not match lock integrity");
     fs.writeFileSync(`${cache}/${key}.tgz`, scenario.mutation === "digest-mismatch" ? Buffer.concat([source, Buffer.from("corrupt")]) : source);
   }
 }
+if (scenario.cache === "warm") { const input = JSON.parse(fs.readFileSync("/work/fixture-inputs.json")); input.warmCacheVerified = true; fs.writeFileSync("/work/fixture-inputs.json", JSON.stringify(input)); }
 fs.writeFileSync("/registry/state.json", JSON.stringify({ registryOutage: scenario.mutation === "registry-outage", evidenceOutage: scenario.mutation === "evidence-outage", corruptArchive: scenario.mutation === "digest-mismatch" }));
 fs.writeFileSync("/registry/requests.jsonl", "");
 function own(root) { fs.chownSync(root, 1000, 1000); if (fs.statSync(root).isDirectory()) for (const f of fs.readdirSync(root)) own(path.join(root, f)); }

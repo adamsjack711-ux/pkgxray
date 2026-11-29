@@ -11,7 +11,7 @@ test("canonical signed payload binds identity and order without source data", ()
  p.signerId="other";
  assert.equal(crypto.verify(null,Buffer.from(canonical(p)),k.publicKey,Buffer.from(signature,"base64")),false);
 });
-test("bundle input graph fails before acquisition on omitted transitive, mismatch, ranges and unsupported lock", async t => {
+test("bundle input graph fails before acquisition on omitted transitive, mismatch, malformed ranges and unsupported lock", async t => {
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-bundle-unit-"));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
  const m={name:"x",version:"1.0.0",dependencies:{parent:"1.0.0"}};
  const e={version:"1.0.0",resolved:"https://registry.fixture/p.tgz",integrity:`sha512-${Buffer.alloc(64).toString("base64")}`,dependencies:{leaf:"1.0.0"}};
@@ -21,7 +21,7 @@ test("bundle input graph fails before acquisition on omitted transitive, mismatc
  lock.packages["node_modules/leaf"]={...e,dependencies:{},version:"2.0.0"};
  await fs.writeFile(path.join(dir,"package-lock.json"),JSON.stringify(lock));
  await assert.rejects(inputs(dir,{allowedRegistries:["https://registry.fixture"]}),{reason:"DEPENDENCY_SET_MISMATCH"});
- m.dependencies.parent="^1.0.0";await fs.writeFile(path.join(dir,"package.json"),JSON.stringify(m));await fs.writeFile(path.join(dir,"package-lock.json"),JSON.stringify(lock));
+ m.dependencies.parent="=>1.0.0";await fs.writeFile(path.join(dir,"package.json"),JSON.stringify(m));await fs.writeFile(path.join(dir,"package-lock.json"),JSON.stringify(lock));
  await assert.rejects(inputs(dir,{allowedRegistries:["https://registry.fixture"]}),{reason:"UNSUPPORTED_INPUT"});
  lock.lockfileVersion=2;await fs.writeFile(path.join(dir,"package-lock.json"),JSON.stringify(lock));
  await assert.rejects(inputs(dir,{allowedRegistries:["https://registry.fixture"]}),{reason:"UNSUPPORTED_INPUT"});
@@ -60,7 +60,7 @@ test("explicit Jev preparation renders advisory separately from signed authority
  const {spawnSync}=require("node:child_process");
  for(const optIn of [false,true]){
   const args=["prepare",dir,"--bundle",path.join(dir,"bundle"),"--policy",path.join(dir,"policy.json"),"--audit",path.join(dir,"audit-"+optIn+".jsonl"),...(optIn?["--jev-review","yes"]:[])];
-  const program=`const bundle=require(${JSON.stringify(path.resolve(__dirname,"../src/bundle"))}); bundle.prepare=async o=>{if(o.jev)o.onAdvice?.({reason:'ADVISORY_ONLY',status:'completed',references:[{file:'README.md',startLine:3,endLine:3,category:'injection-attempt'}]});return {reason:'PREPARE_APPROVED'};};process.argv=['node','bundle',...${JSON.stringify(args)}];require(${JSON.stringify(path.resolve(__dirname,"../bin/bundle.js"))});`;
+  const program=`const bundle=require(${JSON.stringify(path.resolve(__dirname,"../src/bundle"))}); bundle.prepare=async o=>{if(o.jev)o.onAdvice?.({reason:'ADVISORY_ONLY',status:'completed',references:[{file:'README.md',startLine:3,endLine:3,category:'injection-attempt'}]});return {reason:'PREPARE_APPROVED'};};process.argv=['node','bundle',...${JSON.stringify(args)}];require(${JSON.stringify(path.resolve(__dirname,"../bin/bundle.js"))}).main();`;
   const r=spawnSync(process.execPath,["-e",program],{encoding:"utf8"});assert.equal(r.status,0,r.stderr);
   assert.equal(r.stderr.includes("ADVISORY_ONLY"),optIn);
   assert.equal(JSON.parse(r.stdout).reason,"PREPARE_APPROVED");

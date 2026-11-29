@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const { spawnSync } = require("node:child_process");
 const scenario = JSON.parse(fs.readFileSync("/work/scenario.json"));
 const started = process.hrtime.bigint();
-const candidateArgs = ["/scanner/bin/bundle.js", scenario.command, "/work/project", "--bundle", "/work/bundle", "--policy", "/operator/policy.json", "--trust", "/operator/trust.json", "--audit", "/work/audit.jsonl"];
+const candidateArgs = [...(scenario.entry === "main" ? ["/scanner/bin/audit.js", "bundle"] : ["/scanner/bin/bundle.js"]), scenario.command, "/work/project", "--bundle", "/work/bundle", "--policy", "/operator/policy.json", "--trust", "/operator/trust.json", "--audit", "/work/audit.jsonl"];
 if (scenario.command === "prepare") candidateArgs.push("--evidence", "/operator/evidence.json", "--key", "/operator/signing.key", "--signer", "fixture");
 if (scenario.command === "build") candidateArgs.push("--runner-config", "/operator/runner.json");
 const args = scenario.timingBaseline ? ["/suite/timing-operation.js"] : scenario.baselineAdvice ? ["/suite/baseline-advice.js"] : scenario.candidate ? (scenario.command === "advice" ? ["/suite/advice-job.js", scenario.jevMode] : candidateArgs) : scenario.baselineBundle ? ["/scanner/bin/bundle.js", scenario.bundleCommand || "verify", "/work/project", "--bundle", "/work/bundle", "--policy", "/control/policy.json", "--trust", "/control/trust.json"]

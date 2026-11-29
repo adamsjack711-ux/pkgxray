@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent post-run check of persisted files, audit logs and strace evidence."""
-import hashlib,json,pathlib,re,subprocess,sys
+import hashlib,json,pathlib,re,subprocess,sys,os
 root=pathlib.Path(__file__).resolve().parents[2]
 labels=sys.argv[1:] or ['final-v2-1','final-v2-2','final-v2-3']
 rows=[]
@@ -38,7 +38,8 @@ for label in labels:
    body=json.loads((work/'bundle/manifest.json').read_text())['body']
    checks['transitiveTarget']=all(d['name']!='fixture-leaf' for d in body['dependencies']) and any(d['name']=='fixture-parent' for d in body['dependencies'])
   checks['runtime']=r['runtimePass']
+  checks['exactLockedFetchOnly']=r.get('exactLockedFetchOnly',True)
   rows.append({'run':label,'id':r['id'],'checks':checks,'passed':all(checks.values()),'skipped':False})
 result={'method':'Separate post-run checker reads retained scanner snapshots, actual filesystem, JSONL audit records and network system-call traces; no expected outcomes changed.','rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
-(root/'validation/npm-bundle-pilot-v1/independent-recheck.json').write_text(json.dumps(result,indent=2)+'\n')
+(root/os.environ.get('PKGXRAY_RECHECK_OUTPUT','validation/npm-bundle-pilot-v1/independent-recheck.json')).write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({k:v for k,v in result.items() if k!='rows'}));sys.exit(0 if result['passed']==result['total'] else 1)
