@@ -16,7 +16,7 @@ steps:
 For stronger reproducibility, replace `@v1` with a reviewed full commit SHA.
 The Action runs its own bundled scanner using Node 24. No npm install or
 caller-provided shell code runs. It supports Linux, macOS and Windows runners.
-`@v1` will be created only after this Action passes CI.
+The `v1` tag tracks reviewed Action releases; a full SHA pins immutable code.
 
 | Input | Default | Purpose |
 | --- | --- | --- |

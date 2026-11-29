@@ -1,3 +1,10 @@
+# Current agent-safety demo
+
+[30-second GIF](agent-safety-2026-11-29.gif) · [Transcript](agent-safety-2026-11-29.txt).
+Captured from published 1.5.0 on 2026-11-29. This is a terminal transcript replay,
+not a recording of an agent intercepting an install. The BLOCK fixture is
+synthetic; source was inspected as data and never executed.
+
 # Demo recordings
 
 Both recordings are real, unedited terminal sessions — nothing is mocked up

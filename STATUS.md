@@ -8,8 +8,8 @@ feedback from 5–10 human users before another feature announcement.
 - Replace the obsolete Express SAFE demo with real 1.4.0 SAFE/BLOCK receipts.
 - Explain Express’s computed view-engine load and Chalk’s flow-analysis gaps.
   Coverage holds remain enforced; there is no package-name allowlist.
-- Publish the complete 100-package SAFE/REVIEW/BLOCK/error split with its cohort
-  limitations. See [first-run results](docs/first-run.md).
+- Published 100-package snapshot: 11 SAFE, 87 REVIEW, 2 BLOCK, zero errors;
+  the historical ranking and missing artifact identities are disclosed. See [first-run results](docs/first-run.md).
 - 1.4.0 release points to `132be5c`, whose 82 packaged files match npm byte for byte.
 - Lead with agent install safety and no-key MCP setup. Keep optional hosted Jev
   in the integration docs with upload boundaries and affiliation disclosure.

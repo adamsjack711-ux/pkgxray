@@ -31,7 +31,7 @@ Captured from the published **1.4.0** archive on **2026-11-29**:
 
 | SAFE: `ms@2.1.3` | BLOCK: inert credential-theft fixture |
 | --- | --- |
-| Exit **0**; source and OSV checks completed | Exit **2**; credential access and exfiltration findings |
+| Exit **0**; source and OSV checks completed | Exit **2**; credential access and outbound network findings |
 | [Captured JSON](website/assets/evidence/ms-2.1.3.json) | [Captured JSON](website/assets/evidence/onboarding-block-1.4.0.json) |
 
 The BLOCK example is synthetic source inspected as data, never executed.
@@ -58,3 +58,5 @@ The maintainer has no commercial relationship with TypeSafe.
 [Threat model](docs/threat-model.md) · [Security](SECURITY.md) · [Website](https://pkgxray.ca)
 
 [Signed npm dependency bundles (experimental)](docs/npm-bundles.md) · [GitHub Action](docs/integrations/github-actions.md)
+
+[30-second demo (synthetic fixture, terminal replay)](docs/demo/agent-safety-2026-11-29.gif)

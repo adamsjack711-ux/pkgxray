@@ -1,0 +1,17 @@
+Published 1.5.0, captured 2026-11-29. Terminal transcript replay; not an agent screen recording.
+
+SAFE command: npx --yes pkgxray@1.5.0 guard npm:ms@2.1.3
+Checks: source completed; vulnerabilities completed; direct dependencies not-requested.
+Source coverage: complete; 4 files read, 0 skipped, 0 truncated.
+Verdict: SAFE
+Grade: A+ (100/100)
+Exit 0
+
+BLOCK command: npx --yes pkgxray@1.5.0 --file onboarding-malicious.json
+Verdict: BLOCK
+Grade: F (59/100)
+Block installation: 1 high-severity finding(s) require rejection or deep manual investigation.
+- HIGH credential-access — Reads a path to a credential / wallet / key store near a filesystem read. (index.js)
+Exit 2
+
+Fixture: examples/onboarding-malicious.json. Source inspected as data and never executed. Adding MCP alone does not intercept installations.
