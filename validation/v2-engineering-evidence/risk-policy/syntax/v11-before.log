@@ -1,0 +1,59 @@
+✔ HTTP-http-get (22.138459ms)
+✔ HTTP-http-request (1.73975ms)
+✔ HTTP-https-get (0.62325ms)
+✔ HTTP-https-request (0.607125ms)
+✔ HTTP-node-http-get (0.579459ms)
+✔ HTTP-node-http-request (0.524417ms)
+✔ HTTP-node-https-get (0.852875ms)
+✔ HTTP-node-https-request (0.565167ms)
+✔ HTTP-CONTROL-quoted (0.990542ms)
+✔ HTTP-CONTROL-comment (0.611166ms)
+✔ HTTP-CONTROL-block-comment (0.42425ms)
+✔ HTTP-CONTROL-local-object (1.200375ms)
+✔ HTTP-CONTROL-parameter-shadow (0.978917ms)
+✔ HTTP-CONTROL-arrow-shadow (0.759958ms)
+✔ HTTP-CONTROL-lexical-shadow (0.6655ms)
+✔ HTTP-CONTROL-hoisted-var-shadow (0.355958ms)
+✔ HTTP-CONTROL-function-shadow (0.517667ms)
+✔ HTTP-CONTROL-destructured-shadow (1.106125ms)
+✔ HTTP-CONTROL-catch-shadow (0.713334ms)
+✔ HTTP-CONTROL-assigned-global (0.497458ms)
+✔ HTTP-CONTROL-dynamic-module (0.543ms)
+✔ HTTP-CONTROL-computed-method (0.315375ms)
+✔ HTTP-CONTROL-other-module (0.28925ms)
+✔ HTTP-CONTROL-invalid-syntax (0.312667ms)
+✔ HTTP-SCOPED-SHADOW-ISOLATION (0.85125ms)
+✔ bounded source, AST nodes, depth and invalid syntax never establish a call (53.122125ms)
+✖ HTTP-CONTROL-ANNEX-B-SHADOW (0.854291ms)
+✔ HTTP-CONTROL-NON-JAVASCRIPT (0.529417ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.244333
+
+✖ failing tests:
+
+test at test/http-call-facts.test.js:37:109
+✖ HTTP-CONTROL-ANNEX-B-SHADOW (0.854291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/http-call-facts.test.js:38:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
