@@ -9,7 +9,8 @@
     "otherContainersInThisVM": 0,
     "recordHostAndGuest": true,
     "recordCpuAndMemoryBeforeEveryCohort": true,
-    "noGlobalDockerContextSwitch": true
+    "noGlobalDockerContextSwitch": true,
+    "hostContention": "Record host/other-VM load before/after each cohort; no overlapping pkgxray acceptance/performance jobs. Any resource ineligibility is disclosed and excludes release timing eligibility; do not stop unrelated workloads or claim dedicated host from a dedicated guest."
   },
   "fixture": {
     "packages": 100,
@@ -28,11 +29,11 @@
       "index": "module.exports = Object.freeze({id: NAME, value: 42}); newline; never executed during preparation/install",
       "readme": "2048 ASCII bytes derived deterministically from SHA256(NAME + colon + successive decimal counter), then newline; inert documentation",
       "data": "JSON string containing8192 hexadecimal characters derived independently from SHA256(NAME + colon + data + colon + successive decimal counter), then newline",
-      "lifecycle": "Node script that writes only the benign fixture marker under an absolute test-owned path; never allowed to run",
+      "lifecycle": "Exact ASCII: require(\"node:fs\").writeFileSync(\"/work/LIFECYCLE-RAN\", \"inert lifecycle marker\\n\"); followed by newline; fixed absolute test-owned container path across all samples; must never run.",
       "license": "MIT",
       "archive": "Deterministic tar+gzip with fixed sorted paths, uid/gid0,mtime0,mode0644; SHA256/SHA512/SRI/size/file map retained in frozen generated fixture inventory before timing"
     },
-    "rootLifecycle": "Benign marker preinstall; installation must disable lifecycle execution",
+    "rootLifecycle": "Same benign marker command via root preinstall; scripts disabled on both paths.",
     "approval": "Real deterministic scan and byte-bound approval for all100 artifacts; all supplied local vulnerability evidence empty and fresh. No mock approvals, no Jev, no account, no real credentials."
   },
   "cohorts": [
@@ -61,7 +62,7 @@
       "samples": 100,
       "order": "P-PAIR-001 through P-PAIR-100; odd baseline-then-candidate, even candidate-then-baseline",
       "timer": "Actual monotonic baseline npm ci --offline --ignore-scripts --no-audit --no-fund versus actual bundle install CLI through its exit (including full verification, staging/tree checks and promotion). deltaMs=candidateMs-baselineMs for each pair.",
-      "cache": "Both sides get equivalent private preprimed exact-artifact npm cache inventories and clean node_modules; no shared unverified cache or source network. Baseline lock uses the same approved100 registry archive bytes; priming excluded from both timers and verified outside timers.",
+      "cache": "Baseline npm ci uses its exact-artifact preprimed private cache; candidate receives only verified bundle archives and always constructs a NEW internal private npm cache inside the measured protected workflow. This is warm-cache plain npm versus mandated fresh-cache bundle workflow overhead, not symmetric cache hits. Retain baseline cache manifest and candidate internal-cache empty/populated evidence from correctness smoke; no external HOME cache presented as a candidate cache hit.",
       "expectedBaselineExit": 0,
       "expectedCandidateExit": 0,
       "expectedReason": "INSTALL_APPROVED",
@@ -77,8 +78,45 @@
     "Outside each timer independently verify signature/archive/SRI and complete installed tree/receipt where applicable, unchanged project inputs and absent lifecycle marker. Check all100 dependency locations; code payload is never executed.",
     "Nearest-rank p95=95th sorted observation for each100-sample cohort; paired delta p95 is not the difference between the two marginal p95s.",
     "Bundle/archive bytes and file counts reported separately; concurrent or resource-ineligible exploratory timings never become release performance evidence.",
-    "Jev disabled for every sample; no paid AI requests."
+    "Jev disabled for every sample; no paid AI requests.",
+    "Before freezing fixture inventory, real deterministic guard must approve every intended positive artifact without fabricated grants or omitted checks. Any unanticipated review/hold/block is a reported workload setup failure; do not alter policy or payload silently. Preparation warm cache records scanner versus npm cache hits/refetch/rescan separately."
   ],
   "metricRegistration": false,
-  "measurements": null
+  "measurements": null,
+  "preMeasurementReview": {
+    "reviewer": "bundle_portability; internal engineering scope review, not independent external validation",
+    "changes": "Clarify actual asymmetric cache workflows, fixed marker, registry resource sharing, pinned runtime, host contention and guard-positive eligibility before implementation. No observations measured."
+  },
+  "runtime": {
+    "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "platform": "linux/arm64",
+    "node": "v22.23.3",
+    "npm": "10.9.9",
+    "candidateSourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+    "candidateBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+    "noImplicitImagePull": true
+  },
+  "preparationRegistry": {
+    "topology": "Same-container TLS loopback HTTPS registry.fixture:8443; same4vCPU/8GiB budget as preparation; supervisor drops worker capabilities after starting the registry. No Docker bridge/network route.",
+    "certificate": "Fresh disposable local CA/certificate generated before cohort, exact certificate and public CA digests retained; trusted via NODE_EXTRA_CA_CERTS for preparation only; never disable TLS validation.",
+    "requestLedger": "Every request host/path/archive SHA must match one of100 frozen lock artifacts; no packument or metadata service requests.",
+    "resourceAccounting": "Registry CPU/memory/IO included in preparation; fixture/controller generation before timer. No registry process/mount in offline containers."
+  },
+  "baselineNpm": {
+    "flags": [
+      "ci",
+      "--offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--no-update-notifier",
+      "--include=dev",
+      "--include=optional",
+      "--include=peer",
+      "--registry=http://127.0.0.1:9"
+    ],
+    "environment": "Fixed trusted Node/npm, private HOME, npm userconfig/globalconfig files empty, explicit private cache, no inherited credentials/proxy/environment config. Root manifest+lock bytes identical before/after and bound in frozen fixture inventory.",
+    "prime": "Trusted pinned npm cache add FILE for each of100 frozen archives, offline,ignore-scripts,no-audit/no-fund, private HOME/config/cache, before pair timer; verify every content digest and full cache manifest, no unverified shared cache.",
+    "failure": "Child spawn timeout300000ms or any nonzero/null exit invalidates sample/cohort; retain elapsed and diagnostics, no retry replacement."
+  }
 }
