@@ -1,6 +1,6 @@
 # Optional Jev review
 
-pkgxray 1.4.0 supports experimental, hosted prompt-injection classification with
+pkgxray 1.5.0 supports experimental, hosted prompt-injection classification with
 TypeSafe's Jev. Add `--jev-review` to a CLI `guard` or evidence scan. It requires
 `TYPESAFE_API_KEY` in the process environment. There are no new dependencies.
 
@@ -20,7 +20,7 @@ extension do not. Setting an API key alone never enables it.
 Use the published CLI without a global install:
 
 ```bash
-npx --yes pkgxray@1.4.0 guard npm:express@4.21.0 --jev-review-dry-run --format json
+npx --yes pkgxray@1.5.0 guard npm:express@4.21.0 --jev-review-dry-run --format json
 ```
 
 For live review, supply `TYPESAFE_API_KEY` through your secret manager or shell
