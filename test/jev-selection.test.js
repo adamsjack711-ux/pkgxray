@@ -6,7 +6,7 @@ const { prepareReview, reviewWithJev, publicJevReview, MODEL } = require("../src
 test("coverage accounts for the union of sampled ranges and every omitted byte", () => {
   const sourceFiles = { "README.md": "Normal documentation.\n".repeat(600), "other.js": "x".repeat(10000) };
   const { selection, request } = prepareReview({ sourceFiles });
-  assert.equal(selection.version, 2);
+  assert.equal(selection.version, 3);
   assert.equal(selection.coveredBytes + selection.omittedBytes, selection.sourceBytes);
   assert.ok(selection.omittedRanges > 0);
   assert.ok(selection.sampledBytes <= 16384);

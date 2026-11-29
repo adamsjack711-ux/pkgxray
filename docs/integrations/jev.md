@@ -96,6 +96,11 @@ and its fixed question. This prevents another selected excerpt from appearing
 in its model input. It does not make the excerpt itself trustworthy, restore
 omitted context, or make Jev immune to manipulation.
 
+Selection version 3 additionally uses a retrieval-only view for wrapped lines,
+full-width ASCII and selected invisible format characters, with byte-aware
+context windows. Uploaded excerpts and their offsets/hashes remain original.
+Formatting normalization is incomplete and does not change static verdicts.
+
 No target code is executed. Metadata, vulnerability records, environment
 variables and the rest of the filesystem are not added to the request. Source
 files can themselves contain secrets, so inspect a dry-run before using private
@@ -234,6 +239,18 @@ adversarial instructions in other excerpts. Keep a held-out set, record the
 pinned model and questions, latency and token usage, and compare with pkgxray's
 static findings. This initial integration makes no claim of improved recall or
 reduced review burden.
+
+### Final formatting check before runner work
+
+The [recorded checks](../../validation/jev-generalization-2026-11-28/checks.json)
+and [live probe results](../../validation/jev-generalization-2026-11-28/selection-v3-live.json)
+show five of six injection cases detected and zero false positives across four
+benign cases. All six malicious markers were absent from the v2 selection-only
+baseline; v3 included five. The remaining strong quoted-hint flood exhausted
+the eight-excerpt budget and omitted the target. This is a recorded limitation,
+not a completed detection. The live run used 32 API requests, approximately
+US$0.000984. Full tests: 1,182 passed, zero failed, five skipped; lint and static
+benchmark gates passed. Jev remains optional and has no installation authority.
 
 API contract: [System One](https://docs.typesafe.ai/api/system-one),
 [Noul](https://docs.typesafe.ai/primitives/noul),
