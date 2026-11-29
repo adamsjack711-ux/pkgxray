@@ -66,7 +66,7 @@ async function run(){
   const strict=planChecked(core.parseJson(await regular("/prep/operator/plan.json")));
   if(core.canonical(strict)!==core.canonical(plan)||!(await regular("/prep/operator/plan.json")).equals(planBytes))fail("PREP_PLAN_INVALID");
   producing=true;
-  const result=await require("./prepare").prepareKit({inputRoot:"/prep",output:"/output/kit"});
+  const result=await require("/scanner/ci/trusted-preparation-v1/prepare").prepareKit({inputRoot:"/prep",output:"/output/kit"});
   if(result?.reason!=="PREP_KIT_CREATED"||result.status!=="prepared"||result.advisoryOnly!==true||result.evidenceOnly!==true||result.installationApproved!==false||typeof result.receiptSha256!=="string"||result.receiptSha256.length!==64||identity.preparationReceiptIdentity(result)!==result.receiptSha256)fail();
   receipt=result;exit=0;
  }catch(error){if(producing){try{await fs.rm("/output/kit",{recursive:true,force:true});}catch{/* A refused job never reports a publication success. */}}const known=new Set([CONTEXT,"PREP_PLAN_INVALID","PREP_INPUT_INVALID","PREP_ARTIFACT_INVALID","PREP_EVIDENCE_INVALID","PREP_SCAN_INCOMPLETE","PREP_TRUST_INVALID","PREP_PUBLIC_INVALID","PREP_OUTPUT_INVALID","PREP_IDENTITY_INVALID"]);receipt={schemaVersion:1,reason:known.has(error?.reason)?error.reason:CONTEXT,advisoryOnly:true,evidenceOnly:true,installationApproved:false};}
