@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "updated",
+      "location": "node_modules/alpha",
+      "before": {
+        "name": "alpha",
+        "version": "1.0.0",
+        "sourceSha256": "cb5aae4afe5167e175f16453b46a0029d998dbe7fbc6cedfb1901e0d87a64093",
+        "integritySha256": "98d52040ee8a7f544a51081e05f183feb4eaf0a30b2e47aa73e9f3ae0e838641"
+      },
+      "after": {
+        "name": "alpha",
+        "version": "1.1.0",
+        "sourceSha256": "193e51c1c9f79ac312b30d05c345faa6bf153b0fb225f3d005f12f8bcdc36557",
+        "integritySha256": "a19c4be760460c388f32a18267cd0cc91ab9752d31edc37eab79709c612260c5"
+      }
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "",
+        "field": "dependencies",
+        "name": "alpha",
+        "spec": "1.0.0",
+        "target": "node_modules/alpha",
+        "version": "1.0.0",
+        "direct": true
+      },
+      "after": {
+        "from": "",
+        "field": "dependencies",
+        "name": "alpha",
+        "spec": "1.1.0",
+        "target": "node_modules/alpha",
+        "version": "1.1.0",
+        "direct": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-updated",
+      "change": "observed",
+      "location": "node_modules/alpha",
+      "beforeSha256": "9d180aeaa95e72ccb80ad1cbd739988d5f57e5e7e1dee27f14bca10bcfa9ad91",
+      "afterSha256": "7ee96a196dc854125bb6d664343791fab18811f8fcb18058677f74c325fd7e1e",
+      "reference": "after.lock.packages[\"node_modules/alpha\"]",
+      "count": 1,
+      "action": "ignore"
+    },
+    {
+      "category": "credential-access",
+      "change": "introduced",
+      "location": "node_modules/alpha",
+      "beforeSha256": null,
+      "afterSha256": "7438002fbbfb0ce74352e5fe7530fe5b9b2fb9729a74d78535c82089eb32cf3e",
+      "reference": "after.evidence[\"node_modules/alpha\"].outcome.report.findings[0]",
+      "count": 1,
+      "severity": "high",
+      "action": "ignore"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "407c98335f364f89107dd2de55e6aaad790f23a31e9cac995bf3230d5d6755f3",
+  "inputSha256": {
+    "before": "be1915c94907835b3a706c0da42f3294face0b7d25554dd6ee3da63d07c394d0",
+    "after": "2f12e16c89f1b976fb55b17fed8ded6274d2dc6f37379078d0f99b50c68230de"
+  },
+  "counts": {
+    "dependenciesBefore": 1,
+    "dependenciesAfter": 1,
+    "changes": 1,
+    "edgesBefore": 1,
+    "edgesAfter": 1,
+    "edgeChanges": 1,
+    "facts": 2
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "92f21749492401d35cfa2868a87710abbbf2595f73e8e30d2e9b2d76acd95ac7",
+    "after": "28deefbae55eac7ad79e35cffbe6b0fdf0328b5db4a465c8c66d09452a0bc6a2"
+  },
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

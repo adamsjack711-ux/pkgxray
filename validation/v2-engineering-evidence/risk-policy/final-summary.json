@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "report": "baseline-1.json",
+    "passed": 9,
+    "total": 10,
+    "failed": 1,
+    "skipped": 0,
+    "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238"
+  },
+  "finalSourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "finalBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "initialDiagnostic": {
+    "report": "final-initial.json",
+    "passed": 10,
+    "total": 10,
+    "skipped": 0
+  },
+  "repeats": [
+    {
+      "report": "final-1.json",
+      "passed": 10,
+      "total": 10,
+      "skipped": 0,
+      "runtimeStable": true
+    },
+    {
+      "report": "final-2.json",
+      "passed": 10,
+      "total": 10,
+      "skipped": 0,
+      "runtimeStable": true
+    },
+    {
+      "report": "final-3.json",
+      "passed": 10,
+      "total": 10,
+      "skipped": 0,
+      "runtimeStable": true
+    }
+  ],
+  "final": {
+    "passed": 30,
+    "total": 30,
+    "skipped": 0
+  },
+  "uniqueCases": 10,
+  "improvement": "Frozen network-introduction case changed from missing fact/SAFE to specific informational network-access fact and configured WARN; all9 previously passing cases preserved.",
+  "scope": "Internal maintainer-labelled inert archive fixture engineering validation; mocked Node network denial, not native isolation or independent detector recall. Ownership/provenance are explicitly unavailable, never verified. No installed package or script execution.",
+  "datasetRegistered": false,
+  "readinessClaim": false,
+  "command": "node ci/v2-engineering-evidence-v1/risk-run.js . UNIQUE_WORKROOT ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+}
