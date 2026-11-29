@@ -266,6 +266,9 @@ async function installProject(project = ".", options = {}, deps = {}) {
     if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
         !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
     if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");
+    // A trusted caller may revalidate independently managed trust/policy and
+    // durable audit availability immediately before promotion.
+    await deps.beforePromote?.();
     // npm's hidden lock contains temporary file URLs that will no longer exist.
     await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
     const receipt = { schemaVersion: 1, command: "install", manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes),
