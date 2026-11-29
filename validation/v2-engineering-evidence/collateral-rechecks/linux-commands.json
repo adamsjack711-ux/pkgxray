@@ -1,0 +1,209 @@
+[
+  {
+    "label": "auth-linux-1",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--user",
+      "10001:10001",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001,mode=0700",
+      "--mount",
+      "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence,target=/scanner,readonly",
+      "--env",
+      "EXPECTED_BUILD_ID=ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "--env",
+      "LAUNCHER_SOURCE_COMMIT=4483472bd6cea8656ebd2a15126c4ab2a702f2c2",
+      "--entrypoint",
+      "node",
+      "pkgxray-bundle-pilot:local",
+      "/scanner/ci/npm-optional-contract-v1/recheck-auth-linux.js"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "protected-original-1",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/run.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/protected-original-1-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "protected-1",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/run-v1.1.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/protected-1-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "action-1",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/action-demo.js",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/action-1-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "preparation-1",
+    "command": [
+      "node",
+      "benchmark/trusted-preparation-v1/run.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/preparation-1-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "auth-linux-2",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--user",
+      "10001:10001",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001,mode=0700",
+      "--mount",
+      "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence,target=/scanner,readonly",
+      "--env",
+      "EXPECTED_BUILD_ID=ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "--env",
+      "LAUNCHER_SOURCE_COMMIT=4483472bd6cea8656ebd2a15126c4ab2a702f2c2",
+      "--entrypoint",
+      "node",
+      "pkgxray-bundle-pilot:local",
+      "/scanner/ci/npm-optional-contract-v1/recheck-auth-linux.js"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "protected-original-2",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/run.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/protected-original-2-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "protected-2",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/run-v1.1.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/protected-2-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "action-2",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/action-demo.js",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/action-2-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "preparation-2",
+    "command": [
+      "node",
+      "benchmark/trusted-preparation-v1/run.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/preparation-2-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "auth-linux-3",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--user",
+      "10001:10001",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001,mode=0700",
+      "--mount",
+      "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence,target=/scanner,readonly",
+      "--env",
+      "EXPECTED_BUILD_ID=ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "--env",
+      "LAUNCHER_SOURCE_COMMIT=4483472bd6cea8656ebd2a15126c4ab2a702f2c2",
+      "--entrypoint",
+      "node",
+      "pkgxray-bundle-pilot:local",
+      "/scanner/ci/npm-optional-contract-v1/recheck-auth-linux.js"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "protected-original-3",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/run.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/protected-original-3-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "protected-3",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/run-v1.1.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/protected-3-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "action-3",
+    "command": [
+      "node",
+      "benchmark/protected-pr-v1/action-demo.js",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/action-3-cases"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "preparation-3",
+    "command": [
+      "node",
+      "benchmark/trusted-preparation-v1/run.js",
+      "--output",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/preparation-3-cases"
+    ],
+    "exit": 0
+  }
+]

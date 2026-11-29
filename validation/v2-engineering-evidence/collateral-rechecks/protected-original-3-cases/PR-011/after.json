@@ -1,0 +1,218 @@
+{
+  "format": "pkgxray-change-snapshot-v1",
+  "purpose": "dependency-review",
+  "signerId": "local",
+  "body": {
+    "schemaVersion": 1,
+    "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+    "scanPolicySha256": "f49a2ca51e995a24125375318342e7b6b03fc0c97c346c1bb79f7780ecf0da7c",
+    "reviewPolicySha256": "8b0b1f59d4d945c56058c698b0fda25f777dbe41e2eae57f759be49f77606acc",
+    "manifestSha256": "79ecc80cacee2e29ebe2c73bfecc51f4c7416d44912cd4e6df80d59617f77bef",
+    "lockfileSha256": "9596df812d58209df1d5e76f4bda403d4eabafaa135428f9a3606a914399eb2b",
+    "issuedAt": "2026-11-29T23:55:13.009Z",
+    "validUntil": "2026-11-30T00:55:12.510Z",
+    "vulnerabilityEvidenceSha256": "79c5a5fde8fe8cdb1d98ebc3c4a92a3db7fb4eba9eb518839eb0d2fc77b08724",
+    "snapshot": {
+      "schemaVersion": 1,
+      "manifest": {
+        "dependencies": {
+          "alpha": "1.0.0"
+        }
+      },
+      "lock": {
+        "lockfileVersion": 3,
+        "packages": {
+          "": {
+            "dependencies": {
+              "alpha": "1.0.0"
+            }
+          },
+          "node_modules/alpha": {
+            "version": "1.0.0",
+            "resolved": "https://registry.npmjs.org/alpha/-/alpha-1.0.0.tgz",
+            "integrity": "sha512-KWxQETfhpXVXCXX141QnWVQrp47Zf3xjiAThdfJYkp17yygk1/D/X6Di0GoVazg4ZeKt24KBLrPBATX0bueDFQ==",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          },
+          "node_modules/leaf": {
+            "version": "1.0.0",
+            "resolved": "https://registry.npmjs.org/leaf/-/leaf-1.0.0.tgz",
+            "integrity": "sha512-hP+f6wLxUa8o5/LpxaX57xnBCu8QQjGNZXzT3jJtiookDllWH1C5ydOFfStmkKYOAi6xTiDzIwsGaJ/Ij13nTw=="
+          }
+        }
+      },
+      "evidence": {
+        "node_modules/alpha": {
+          "binding": {
+            "name": "alpha",
+            "version": "1.0.0",
+            "integrity": "sha512-KWxQETfhpXVXCXX141QnWVQrp47Zf3xjiAThdfJYkp17yygk1/D/X6Di0GoVazg4ZeKt24KBLrPBATX0bueDFQ==",
+            "artifactSha256": "aa2e68f58cde7120d1810b23ee540806a33f1126bd4242dc66ff35a614952b1b"
+          },
+          "observedAt": "2026-11-29T23:55:13.009Z",
+          "validUntil": "2026-11-30T00:55:12.510Z",
+          "manifest": {
+            "scripts": {
+              "postinstall": "sha256:43c17c9b393ade730c1559d55b2a8277274858609260cf3c5bf3756aeeb341d0"
+            },
+            "license": "MIT",
+            "maintainers": [],
+            "provenance": {
+              "status": "unavailable"
+            }
+          },
+          "outcome": {
+            "assessment": {
+              "engine": {
+                "name": "pkgxray",
+                "version": "1.5.1",
+                "buildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+              },
+              "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+              "checks": {
+                "source": "completed",
+                "vulnerabilities": "completed",
+                "directDependencies": "not-requested",
+                "provenance": "not-requested"
+              },
+              "authorization": {
+                "mandatoryHoldReasons": [],
+                "behavioralCoverage": "completed",
+                "explicitOverride": false
+              },
+              "decision": "review"
+            },
+            "report": {
+              "projectionVersion": 1,
+              "findings": [
+                {
+                  "category": "install-hook",
+                  "severity": "medium",
+                  "identitySha256": "6f4decb66483eb00983b05bc0af5879e0fa40166b18fdebbfa1bda8a88e580a1",
+                  "fileSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+                  "line": 1
+                },
+                {
+                  "category": "missing-metadata",
+                  "severity": "info",
+                  "identitySha256": "c7dd240e47b42aef22998638d6433c46b066bcf1deb6bfecc7e5c1bad25617de",
+                  "fileSha256": "6d0c40efd665a7f1867586cae85eaa662bdd4a071f7f580384735a6df1e6ffc1",
+                  "line": 1
+                },
+                {
+                  "category": "supply-chain-signal",
+                  "severity": "info",
+                  "identitySha256": "496dec31a080c6d8d5ad642826f499b75b3b911d0f27ea4f65904eda854b4e3c",
+                  "fileSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+                  "line": 1
+                }
+              ]
+            }
+          },
+          "observationReceipt": {
+            "analysisSha256": "a61b92673e69a67caf26d5c21ab919a5f1ccbb22e1d7771dec99df9da2d1df8a",
+            "evidenceSha256": "1e0d98ad52018abc9d1a35034c7e91ad354787701f1eddcfeb669d992e3b6b6f"
+          },
+          "metadataCoverage": {
+            "ownership": "unavailable",
+            "provenance": "unavailable"
+          }
+        },
+        "node_modules/leaf": {
+          "binding": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "integrity": "sha512-hP+f6wLxUa8o5/LpxaX57xnBCu8QQjGNZXzT3jJtiookDllWH1C5ydOFfStmkKYOAi6xTiDzIwsGaJ/Ij13nTw==",
+            "artifactSha256": "576ca3c58489493e0f9b39d9a08d8012e59567b4ae6083661f87f1eeea5f58d0"
+          },
+          "observedAt": "2026-11-29T23:55:13.009Z",
+          "validUntil": "2026-11-30T00:55:12.510Z",
+          "manifest": {
+            "scripts": {
+              "postinstall": "sha256:43c17c9b393ade730c1559d55b2a8277274858609260cf3c5bf3756aeeb341d0"
+            },
+            "license": "MIT",
+            "maintainers": [],
+            "provenance": {
+              "status": "unavailable"
+            }
+          },
+          "outcome": {
+            "assessment": {
+              "engine": {
+                "name": "pkgxray",
+                "version": "1.5.1",
+                "buildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+              },
+              "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+              "checks": {
+                "source": "completed",
+                "vulnerabilities": "completed",
+                "directDependencies": "not-requested",
+                "provenance": "not-requested"
+              },
+              "authorization": {
+                "mandatoryHoldReasons": [],
+                "behavioralCoverage": "completed",
+                "explicitOverride": false
+              },
+              "decision": "review"
+            },
+            "report": {
+              "projectionVersion": 1,
+              "findings": [
+                {
+                  "category": "install-hook",
+                  "severity": "medium",
+                  "identitySha256": "6f4decb66483eb00983b05bc0af5879e0fa40166b18fdebbfa1bda8a88e580a1",
+                  "fileSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+                  "line": 1
+                },
+                {
+                  "category": "missing-metadata",
+                  "severity": "info",
+                  "identitySha256": "c7dd240e47b42aef22998638d6433c46b066bcf1deb6bfecc7e5c1bad25617de",
+                  "fileSha256": "6d0c40efd665a7f1867586cae85eaa662bdd4a071f7f580384735a6df1e6ffc1",
+                  "line": 1
+                },
+                {
+                  "category": "supply-chain-signal",
+                  "severity": "info",
+                  "identitySha256": "496dec31a080c6d8d5ad642826f499b75b3b911d0f27ea4f65904eda854b4e3c",
+                  "fileSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+                  "line": 1
+                }
+              ]
+            }
+          },
+          "observationReceipt": {
+            "analysisSha256": "a61b92673e69a67caf26d5c21ab919a5f1ccbb22e1d7771dec99df9da2d1df8a",
+            "evidenceSha256": "fe541cb35dae1c5291ea66637aaf8665634df9da42dd0f9d5e47ca5efab3aafa"
+          },
+          "metadataCoverage": {
+            "ownership": "unavailable",
+            "provenance": "unavailable"
+          }
+        }
+      }
+    },
+    "artifacts": [
+      {
+        "location": "node_modules/alpha",
+        "name": "alpha",
+        "version": "1.0.0",
+        "integrity": "sha512-KWxQETfhpXVXCXX141QnWVQrp47Zf3xjiAThdfJYkp17yygk1/D/X6Di0GoVazg4ZeKt24KBLrPBATX0bueDFQ==",
+        "archiveSha256": "aa2e68f58cde7120d1810b23ee540806a33f1126bd4242dc66ff35a614952b1b"
+      },
+      {
+        "location": "node_modules/leaf",
+        "name": "leaf",
+        "version": "1.0.0",
+        "integrity": "sha512-hP+f6wLxUa8o5/LpxaX57xnBCu8QQjGNZXzT3jJtiookDllWH1C5ydOFfStmkKYOAi6xTiDzIwsGaJ/Ij13nTw==",
+        "archiveSha256": "576ca3c58489493e0f9b39d9a08d8012e59567b4ae6083661f87f1eeea5f58d0"
+      }
+    ]
+  },
+  "signature": "VQG6kYmlrVJW5uk4ZekA2SNQQA8XHCLcCAtDVuklOh1cact5/YP0wMVRQaJtctvPT7wNgGQHOOjd+Y/B5Lw1Ag=="
+}

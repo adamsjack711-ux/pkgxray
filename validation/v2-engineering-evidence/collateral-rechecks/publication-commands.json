@@ -1,0 +1,35 @@
+[
+  {
+    "label": "preparation-regressions-1",
+    "command": [
+      "node",
+      "--test",
+      "test/trusted-preparation-expiry.test.js",
+      "test/trusted-preparation-source-trust.test.js"
+    ],
+    "exit": 0,
+    "priorExpiryOnlyCapture": "preparation-expiry-only-1.log"
+  },
+  {
+    "label": "preparation-regressions-2",
+    "command": [
+      "node",
+      "--test",
+      "test/trusted-preparation-expiry.test.js",
+      "test/trusted-preparation-source-trust.test.js"
+    ],
+    "exit": 0,
+    "priorExpiryOnlyCapture": "preparation-expiry-only-2.log"
+  },
+  {
+    "label": "preparation-regressions-3",
+    "command": [
+      "node",
+      "--test",
+      "test/trusted-preparation-expiry.test.js",
+      "test/trusted-preparation-source-trust.test.js"
+    ],
+    "exit": 0,
+    "priorExpiryOnlyCapture": "preparation-expiry-only-3.log"
+  }
+]
