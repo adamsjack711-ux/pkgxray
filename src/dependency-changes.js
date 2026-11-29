@@ -139,7 +139,12 @@ function compareDependencyChanges(before, after, rawPolicy, { now = Date.now() }
   for (const item of result.facts) {
     // No-longer-observed findings are informative and never a proof of resolution.
     item.action = item.change === "not-observed" ? "monitor" : Object.hasOwn(policy.rules, item.category) ? policy.rules[item.category] : undefined;
-    if (!item.action) result.limitations.push({ code: "UPDATE_POLICY_UNAVAILABLE", reference: item.reference });
+    if (!item.action) {
+      result.limitations.push({ code: "UPDATE_POLICY_UNAVAILABLE", reference: item.reference });
+      // Even a syntactically valid unrecognized label can contain submitted
+      // text. Retain its identity as a digest, not an arbitrary output string.
+      item.categorySha256 = hash(item.category); item.category = "unmapped-category";
+    }
     blocked ||= item.action === "block"; warned ||= item.action === "warn";
   }
   if (result.truncated) result.limitations.push({ code: "UPDATE_EVIDENCE_INCOMPLETE", reference: "facts" });

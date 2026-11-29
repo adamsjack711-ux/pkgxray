@@ -45,3 +45,12 @@ test('only explicit own policy categories provide actions; prototype names canno
   delete item.policy.rules['network-access'];Object.setPrototypeOf(item.policy.rules,{'network-access':'ignore'});
   assert.equal(compareDependencyChanges(item.before,item.after,item.policy,{now}).reason,'UPDATE_POLICY_UNAVAILABLE');
 });
+
+test('unmapped well-formed category strings cannot become a submitted-text echo channel',()=>{
+  const item=require('../benchmark/update-review-v1/fixtures').fixtures().find(c=>c.id==='unmapped-category');
+  item.after.evidence['node_modules/alpha'].outcome.report.findings[0].category='private-marker-do-not-echo';
+  const result=compareDependencyChanges(item.before,item.after,item.policy);
+  assert.equal(result.verdict,'review');assert.equal(result.reason,'UPDATE_POLICY_UNAVAILABLE');
+  assert.doesNotMatch(JSON.stringify(result),/private-marker-do-not-echo/);
+  assert.match(result.facts.find(f=>f.change==='introduced').categorySha256,/^[a-f0-9]{64}$/);
+});
