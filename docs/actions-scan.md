@@ -3,6 +3,7 @@
 `scanGithubActions(projectPath, options)` in `src/actions-scan.js` inspects the
 project's immediate `.github/workflows/*.yml` and `*.yaml` files as data. It never
 runs a workflow, clones an action, downloads a container, or executes package code.
+Literal local `uses:` references are followed within the canonical project root.
 This is an experimental local scan, not a workflow execution approval.
 
 The first slice identifies:
@@ -15,7 +16,8 @@ The first slice identifies:
 - Run commands that pipe downloaded content straight into an interpreter.
 - Language-neutral prompt-injection and concealed-text findings from the shared engine.
 
-These checks follow GitHub's [secure use guidance](https://docs.github.com/en/actions/reference/security/secure-use)
+These checks follow GitHub's [action metadata reference](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax),
+[secure use guidance](https://docs.github.com/en/actions/reference/security/secure-use)
 and [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 A commit pin identifies immutable source; it does not prove that source is safe.
 A mutable reference or broad permission is a REVIEW signal, not a malware claim.
@@ -26,14 +28,14 @@ finding; safe handling still depends on the command that consumes it.
 The scanner handles a bounded subset of block-mapping YAML with single-line
 plain/quoted scalars and run block scalars. Flow collections, anchors, aliases,
 multiline action references, complex quoted escapes, and other unsupported syntax
-produce visible coverage reasons. It is not a general YAML parser. The workflow's
-referenced actions, local actions, reusable workflows, downloaded scripts,
-containers, repository settings, secret policy, and runtime behavior are not
-transitively audited. Names are not checked against a trusted catalog, so this
+produce visible coverage reasons. It is not a general YAML parser. Remote actions, downloaded scripts, containers, repository settings, secret
+policy, JavaScript imports/dependencies and runtime behavior are not transitively
+audited. Local reference collection is described below. Names are not checked against a trusted catalog, so this
 slice makes no typosquat or publisher-identity claims.
 
-Limits are 100 workflow files, 256 KiB per file, 4 MiB total source, and 1,000
-workflow-directory entries. Callers can lower these limits. Oversized files,
+Limits are 100 collected files shared by workflows and local targets, 256 KiB
+per file, 4 MiB total source, 1,000 workflow-directory entries, 200 local
+reference attempts and eight traversal levels. Callers can lower these limits. Oversized files,
 invalid UTF-8, missing workflows, links, unreadable files, and exhausted budgets
 remain visible as source gaps. The scanner refuses a symlink project root or
 workflow directory. It only reads regular workflow files with no-follow and
@@ -45,6 +47,41 @@ these limited checks cannot approve its execution. Source bytes and names are
 returned for local integrations and should be treated as potentially sensitive.
 MCP callers must apply operator-approved root enforcement and public response
 redaction before exposing this API.
+
+## Local action and reusable-workflow sources
+
+A workflow's literal `uses: ./path` can collect one `action.yml` or `action.yaml`
+from that directory; ambiguous pairs are omitted. Job-level reusable workflow
+references must name a file directly under `.github/workflows`. Local `uses`
+inside composite action steps remain workspace-relative, matching workflow
+checkout semantics. Fields named `uses` inside environment or input mappings
+and text inside `run` block scalars cannot create file-read requests.
+
+For JavaScript actions with a recognized `runs.using`, literal `main`, `pre` and
+`post` `.js`/`.cjs`/`.mjs` candidates are read relative to the action directory.
+They receive the shared JavaScript behavioral checks in addition to neutral text
+checks. The existing calibration still applies, including build-output finding
+downgrades; collecting an entrypoint does not establish complete JavaScript
+execution coverage or make these findings a comprehensive malware detector.
+Composite `run` steps and nested references use the same conservative YAML view.
+Docker actions can collect a literal `Dockerfile` (including names such as
+`build.Dockerfile`) as text, but no image, build context or referenced COPY/RUN
+file is fetched or executed. Unsupported runtime declarations remain explicit gaps.
+
+All target paths remain inside the canonical project root. Parent traversal,
+absolute paths, expression/expansion paths, links, special files, non-UTF-8 or
+binary text, oversized files and unstable reads are omitted with coverage reasons.
+No arbitrary directory tree is walked: only supported literal targets are read.
+The source budgets are shared with workflow collection; exhausted budgets and
+cycles remain visible. Repeated targets are read once. The `localReferences`
+coverage ledger records source file/line, declared reference, resolved target
+when available, kind and collected/omitted/cycle status. This is an evidence
+ledger, not an execution graph or a declaration that every possible reference
+was resolved. Quiet, fully collected local actions still require REVIEW.
+
+Collected local source participates in the same Jev excerpt selector as root
+workflow text. Live review is still explicit, bounded, secret-filtered and
+advisory; static BLOCK and coverage holds are not changed by Jev results.
 
 ## Jev advisory review
 

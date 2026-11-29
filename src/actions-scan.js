@@ -8,7 +8,7 @@ const path = require("node:path");
 const { TextDecoder } = require("node:util");
 const { auditEvidence, decideVerdict, normalizeEvidence, computeRiskBands } = require("./auditor");
 const { authorizationFor } = require("./approval-policy");
-const DEFAULT_LIMITS = Object.freeze({ maxFiles: 100, maxFileBytes: 256 * 1024, maxTotalBytes: 4 * 1024 * 1024 });
+const DEFAULT_LIMITS = Object.freeze({ maxFiles: 100, maxFileBytes: 256 * 1024, maxTotalBytes: 4 * 1024 * 1024, maxLocalReferences: 200, maxDepth: 8 });
 
 function finding(file, line, category, rationale, snippet, severity = "medium") {
   return { file, line, category, severity, rationale, snippet: snippet.slice(0, 512) };
@@ -36,7 +36,7 @@ function inspectUses(file, line, value, findings) {
   if (value.includes("${{")) {
     findings.push(finding(file, line, "actions-unresolved-reference", "An action reference contains an expression; its source could not be resolved statically.", value));
   } else if (value.startsWith("./")) {
-    findings.push(finding(file, line, "actions-local-source", "This local action or reusable workflow is not recursively inspected by this workflow scan.", value, "info"));
+    findings.push(finding(file, line, "actions-local-source", "This local action or reusable workflow is a source-collection candidate; inspect the local reference ledger for collected files and gaps.", value, "info"));
   } else if (value.startsWith("docker://")) {
     if (!/^docker:\/\/[^\s@]+@sha256:[a-f0-9]{64}$/i.test(value)) {
       findings.push(finding(file, line, "actions-unpinned-container", "The Docker action is not pinned to a SHA-256 image digest. Tags can change without a workflow edit.", value));
@@ -61,62 +61,231 @@ function inspectRun(file, line, script, findings) {
   }
 }
 
+// A shared conservative YAML view drives both findings and literal traversal.
+// Block scalar bodies are data here and can never invent metadata references.
+function yamlDeclarations(file, content, reasons) {
+  const declarations = [], lines = content.split(/\r?\n/), stack = [];
+  let block = null;
+  const flush = () => {
+    if (block) declarations.push({ ...block, value: block.lines.join("\n") });
+    block = null;
+  };
+  for (let index = 0; index < lines.length; index++) {
+    const text = lines[index];
+    if (/^\s*(?:#.*)?$/.test(text)) { if (block) block.lines.push(text); continue; }
+    const indent = text.match(/^ */)[0].length;
+    if (block && indent > block.indent) { block.lines.push(text); continue; }
+    flush();
+    if (/^ *\t/.test(text)) { reasons.add(`${file}:${index + 1}: tab indentation is unsupported`); continue; }
+    if (/^\s*(?:---|\.\.\.)\s*$/.test(text)) { reasons.add(`${file}:${index + 1}: document markers require YAML review`); continue; }
+    const entry = text.match(/^( *)(-\s+)?(?:([A-Za-z_][\w-]*)|'([^']+)'|"([^"\\]+)")\s*:\s*(.*)$/);
+    if (!entry) { reasons.add(`${file}:${index + 1}: YAML syntax outside the supported block-mapping subset`); continue; }
+    const effectiveIndent = indent + (entry[2] ? entry[2].length : 0);
+    while (stack.length && stack[stack.length - 1].indent >= effectiveIndent) stack.pop();
+    const key = entry[3] || entry[4] || entry[5], raw = entry[6], ancestors = stack.map(node => node.key);
+    const context = { file, line: index + 1, key, ancestors, indent: effectiveIndent };
+    if (/^[>|][1-9+-]*(?:\s+#.*)?$/.test(raw)) {
+      block = { ...context, multiline: true, lines: [] };
+      if (["uses", "permissions", "using", "main", "pre", "post", "image"].includes(key)) reasons.add(`${file}:${index + 1}: multiline ${key} scalar is unsupported`);
+    } else if (raw.trim()) {
+      const value = scalar(raw);
+      if (value === null) reasons.add(`${file}:${index + 1}: complex YAML scalar/flow/alias is unsupported`);
+      else declarations.push({ ...context, multiline: false, value });
+    }
+    stack.push({ key, indent: effectiveIndent });
+  }
+  flush();
+  return declarations;
+}
+function isStep(ancestors) { return ancestors[ancestors.length - 1] === "steps" && ["jobs", "runs"].includes(ancestors[0]); }
+function isJob(ancestors) { return ancestors.length === 2 && ancestors[0] === "jobs"; }
+function isYaml(file) { return /\.ya?ml$/i.test(file); }
 function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
   const findings = [], reasons = new Set(suppliedCoverage.reasons || []);
-  // Source collection and semantic coverage are separate. No result from this
-  // first slice authorizes executing workflows, even if all YAML was read.
-  reasons.add("Workflow execution, referenced action code, container contents and downloaded scripts are not fully modeled");
+  reasons.add("Workflow execution, remote action code, imports, container contents and downloaded scripts are not fully modeled");
   let references = 0, runSteps = 0;
   for (const [file, content] of Object.entries(sourceFiles)) {
-    const lines = content.split(/\r?\n/), stack = [];
-    let block = null;
-    const flush = () => { if (block?.run) { runSteps++; inspectRun(file, block.line, block.lines.join("\n"), findings); } block = null; };
-    for (let index = 0; index < lines.length; index++) {
-      const text = lines[index];
-      if (/^\s*(?:#.*)?$/.test(text)) { if (block) block.lines.push(text); continue; }
-      const indent = text.match(/^ */)[0].length;
-      if (block && indent > block.indent) { block.lines.push(text); continue; }
-      flush();
-      if (/^ *\t/.test(text)) { reasons.add(`${file}:${index + 1}: tab indentation is unsupported`); continue; }
-      if (/^\s*(?:---|\.\.\.)\s*$/.test(text)) { reasons.add(`${file}:${index + 1}: document markers require YAML review`); continue; }
-      const entry = text.match(/^( *)(-\s+)?(?:([A-Za-z_][\w-]*)|'([^']+)'|"([^"\\]+)")\s*:\s*(.*)$/);
-      if (!entry) { reasons.add(`${file}:${index + 1}: YAML syntax outside the supported block-mapping subset`); continue; }
-      const effectiveIndent = indent + (entry[2] ? entry[2].length : 0);
-      while (stack.length && stack[stack.length - 1].indent >= effectiveIndent) stack.pop();
-      const key = entry[3] || entry[4] || entry[5], raw = entry[6];
-      const ancestors = stack.map(node => node.key);
-      const job = ancestors.length === 2 && ancestors[0] === "jobs";
-      const step = ancestors.includes("steps") && ancestors[0] === "jobs";
-      if (/^[>|][1-9+-]*(?:\s+#.*)?$/.test(raw)) {
-        block = { indent: effectiveIndent, line: index + 1, run: key === "run" && step, lines: [] };
-        if (key === "uses" || key === "permissions") reasons.add(`${file}:${index + 1}: multiline ${key} scalar is unsupported`);
-      } else if (raw.trim()) {
-        const value = scalar(raw);
-        if (value === null) reasons.add(`${file}:${index + 1}: complex YAML scalar/flow/alias is unsupported`);
-        else if (key === "uses" && (job || step)) { references++; inspectUses(file, index + 1, value, findings); }
-        else if (key === "run" && step) { runSteps++; inspectRun(file, index + 1, value, findings); }
-        else if (key === "permissions" && value === "write-all" && (ancestors.length === 0 || job)) {
-          findings.push(finding(file, index + 1, "actions-excessive-permissions", "write-all grants every available GITHUB_TOKEN permission at this scope. Review whether specific permissions would suffice.", raw));
-        }
+    if (!isYaml(file)) continue;
+    for (const { key, value, ancestors, line, multiline } of yamlDeclarations(file, content, reasons)) {
+      const job = isJob(ancestors), step = isStep(ancestors);
+      if (key === "uses" && (job || step) && !multiline) { references++; inspectUses(file, line, value, findings); }
+      else if (key === "run" && step) { runSteps++; inspectRun(file, line, value, findings); }
+      else if (key === "image" && ancestors.length === 1 && ancestors[0] === "runs" && value.startsWith("docker://")) inspectUses(file, line, value, findings);
+      else if (key === "permissions" && value === "write-all" && (ancestors.length === 0 || job)) {
+        findings.push(finding(file, line, "actions-excessive-permissions", "write-all grants every available GITHUB_TOKEN permission at this scope. Review whether specific permissions would suffice.", value));
       }
-      stack.push({ key, indent: effectiveIndent });
     }
-    flush();
   }
-  const sourceCoverage = { ...suppliedCoverage, complete: false, behavioralScope: "github-actions-block-mapping-subset", reasons: [...reasons] };
+  const javascript = Object.fromEntries(Object.entries(sourceFiles).filter(([file]) => /\.(?:[cm]?js)$/i.test(file)));
+  const sourceCoverage = { ...suppliedCoverage, complete: false, behavioralScope: "github-actions-block-mapping-subset-and-local-entrypoints", runtimeFiles: Object.keys(javascript), reasons: [...reasons] };
   const evidence = { packageName: "GitHub Actions workflows", ecosystem: "GitHubActions", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence);
   // npm registry/manifest completeness does not describe this local workflow
   // scan. Retain neutral text findings and the explicit workflow coverage hold.
   report.findings = report.findings.filter(f => !["missing-package-json", "missing-metadata"].includes(f.category)).concat(findings);
+  if (Object.keys(javascript).length) {
+    const jsReport = auditEvidence({ packageName: "Local GitHub Action entrypoints", ecosystem: "npm", sourceFiles: javascript,
+      sourceCoverage: { ...sourceCoverage, runtimeFiles: Object.keys(javascript) } });
+    const seen = new Set(report.findings.map(f => JSON.stringify([f.file, f.category, f.snippet])));
+    for (const f of jsReport.findings) {
+      if (["missing-package-json", "missing-metadata", "incomplete-source-scan"].includes(f.category)) continue;
+      const key = JSON.stringify([f.file, f.category, f.snippet]);
+      if (!seen.has(key)) { report.findings.push(f); seen.add(key); }
+    }
+  }
   report.verdict = decideVerdict(report.findings, normalizeEvidence(evidence));
   report.riskBands = computeRiskBands(report.findings);
-  const counts = { references, runSteps, workflows: Object.keys(sourceFiles).length };
+  const counts = { references, runSteps, workflows: Object.keys(sourceFiles).filter(file => /^\.github\/workflows\/[^/]+\.ya?ml$/i.test(file)).length, collectedFiles: Object.keys(sourceFiles).length, localReferences: suppliedCoverage.localReferences?.length || 0 };
   report.summary = `Experimental GitHub Actions scan: ${report.verdict.toUpperCase()}; ${counts.workflows} workflow(s), ${references} action reference(s), ${runSteps} run step(s). Referenced code and runtime behavior require review.`;
   // Package-reputation grades are inapplicable to this specialized scan.
   report.grade = "N/A"; report.score = null; report.parameters = {};
   return { schemaVersion: 1, kind: "github-actions", report, sourceFiles, sourceCoverage, counts,
     assessment: { authorization: authorizationFor(report, { sourceCoverage }), sourceComplete: false }, allowed: false };
+}
+
+// Literal reference traversal is intentionally narrower than workflow execution.
+// Local uses paths are workspace-relative; JS/image fields are action-relative.
+async function collectLocalActions(root, sourceFiles, limits, state, signal) {
+  const reasons = new Set(state.reasons), references = [], visited = new Set();
+  const queue = Object.keys(sourceFiles).filter(isYaml).map(file => ({ file, depth: 0, ancestors: [] }));
+  let work = 0;
+  function resolveLiteral(base, raw) {
+    if (typeof raw !== "string" || !raw || raw.length > 1024 || /[\\:\x00-\x1f\x7f$*?{}]/.test(raw) || raw.startsWith("/") || raw.split("/").includes("..")) throw new Error("not a bounded literal path");
+    const relative = path.posix.normalize(path.posix.join(base, raw));
+    if (!relative || relative === ".." || relative.startsWith("../") || path.posix.isAbsolute(relative)) throw new Error("path escapes project");
+    return relative;
+  }
+  async function regular(relative, kind = "file") {
+    const absolute = path.join(root, relative);
+    const parts = relative.split("/");
+    for (let i = 1; i <= parts.length; i++) {
+      signal?.throwIfAborted();
+      const current = path.join(root, ...parts.slice(0, i)), stat = await fs.lstat(current);
+      if (await fs.realpath(current) !== current || (i < parts.length ? !stat.isDirectory() : kind === "directory" ? !stat.isDirectory() : !stat.isFile())) throw new Error("path contains a link or special file");
+    }
+    return absolute;
+  }
+  async function read(relative) {
+    if (Object.hasOwn(sourceFiles, relative)) return true;
+    if (Object.keys(sourceFiles).length >= limits.maxFiles || state.totalBytes >= limits.maxTotalBytes) throw new Error("shared source budget exhausted");
+    const absolute = await regular(relative);
+    const handle = await fs.open(absolute, constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
+    try {
+      const before = await handle.stat(), current = await fs.lstat(absolute);
+      if (!before.isFile() || before.dev !== current.dev || before.ino !== current.ino || await fs.realpath(absolute) !== absolute) throw new Error("source path changed before read");
+      const cap = Math.min(limits.maxFileBytes, limits.maxTotalBytes - state.totalBytes);
+      if (before.size > cap) throw new Error("local source is oversized");
+      const buffer = Buffer.alloc(before.size + 1);
+      let count = 0;
+      while (count < buffer.length) { const r = await handle.read(buffer, count, buffer.length - count, count); if (!r.bytesRead) break; count += r.bytesRead; }
+      const after = await handle.stat(), now = await fs.lstat(absolute);
+      if (count !== before.size || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs || now.dev !== before.dev || now.ino !== before.ino || await fs.realpath(absolute) !== absolute) throw new Error("local source changed during read");
+      const bytes = buffer.subarray(0, count);
+      if (bytes.includes(0)) throw new Error("binary local source is unsupported");
+      sourceFiles[relative] = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      state.totalBytes += count;
+      return true;
+    } finally { await handle.close(); }
+  }
+  async function collect(ref, target, kind, item) {
+    if (work >= limits.maxLocalReferences) { reasons.add("local reference limit reached"); return null; }
+    const edge = { file: item.file, line: ref.line, reference: ref.value, target, kind, status: "omitted" };
+    references.push(edge);
+    work++;
+    if (item.depth >= limits.maxDepth) { edge.reason = "local traversal depth limit reached"; reasons.add(edge.reason); return null; }
+    try {
+      if (item.ancestors.includes(target) || item.file === target) { edge.status = "cycle"; throw new Error("local reference cycle detected"); }
+      await read(target); edge.status = "collected";
+      return target;
+    } catch (error) {
+      signal?.throwIfAborted();
+      const safeReasons = new Set(["shared source budget exhausted", "local source is oversized", "path contains a link or special file",
+        "source path changed before read", "local source changed during read", "binary local source is unsupported", "local reference cycle detected"]);
+      edge.reason = error.code === "ENOENT" ? "local target is missing" : safeReasons.has(error.message) ? error.message : "local target could not be safely inspected";
+      reasons.add(`${item.file}:${ref.line}: ${edge.reason}`); state.skippedFiles++;
+      return null;
+    }
+  }
+  for (let cursor = 0; cursor < queue.length; cursor++) {
+    signal?.throwIfAborted();
+    const item = queue[cursor];
+    if (visited.has(item.file)) continue;
+    visited.add(item.file);
+    const declarations = yamlDeclarations(item.file, sourceFiles[item.file], reasons);
+    for (const ref of declarations) {
+      signal?.throwIfAborted();
+      if (ref.key !== "uses" || ref.multiline || !(isJob(ref.ancestors) || isStep(ref.ancestors)) || !ref.value.startsWith("./")) continue;
+      if (work >= limits.maxLocalReferences) { reasons.add("local reference limit reached"); break; }
+      let target;
+      try {
+        const relative = resolveLiteral("", ref.value);
+        if (isJob(ref.ancestors)) {
+          if (!/^\.github\/workflows\/[^/]+\.ya?ml$/i.test(relative)) throw new Error("local reusable workflow must be inside .github/workflows");
+          target = relative;
+        } else {
+          await regular(relative, "directory");
+          const candidates = [path.posix.join(relative, "action.yml"), path.posix.join(relative, "action.yaml")];
+          const present = [];
+          for (const candidate of candidates) {
+            try { await regular(candidate); present.push(candidate); }
+            catch (error) { if (error.code !== "ENOENT") throw error; }
+          }
+          if (present.length !== 1) throw new Error("local action needs exactly one action.yml or action.yaml");
+          target = present[0];
+        }
+      } catch (error) {
+        signal?.throwIfAborted();
+        work++; references.push({ file: item.file, line: ref.line, reference: ref.value, status: "omitted", reason: "unsafe, missing or ambiguous local action/workflow path" });
+        reasons.add(`${item.file}:${ref.line}: unsafe, missing or ambiguous local action/workflow path`); state.skippedFiles++; continue;
+      }
+      if (await collect(ref, target, isJob(ref.ancestors) ? "workflow" : "action", item)) queue.push({ file: target, depth: item.depth + 1, ancestors: [...item.ancestors, item.file] });
+    }
+    if (!/(?:^|\/)action\.ya?ml$/i.test(item.file)) continue;
+    const fields = declarations.filter(ref => ref.ancestors.length === 1 && ref.ancestors[0] === "runs" && !ref.multiline);
+    const using = fields.filter(ref => ref.key === "using");
+    if (using.length !== 1) { reasons.add(`${item.file}: action runtime is missing or ambiguous`); continue; }
+    if (/^node(?:12|16|20|24)$/.test(using[0].value)) {
+      const mains = fields.filter(ref => ref.key === "main");
+      if (mains.length !== 1) reasons.add(`${item.file}: JavaScript main entrypoint is missing or ambiguous`);
+      for (const ref of fields.filter(ref => ["main", "pre", "post"].includes(ref.key))) {
+        let target;
+        try {
+          target = resolveLiteral(path.posix.dirname(item.file), ref.value);
+          if (!/\.(?:[cm]?js)$/i.test(target)) throw new Error();
+        } catch { reasons.add(`${item.file}:${ref.line}: JavaScript entrypoint is not a supported literal path`); continue; }
+        await collect(ref, target, "javascript", item);
+      }
+      reasons.add(`${item.file}: JavaScript imports, dependencies and runtime behavior are not fully resolved`);
+    } else if (using[0].value === "docker") {
+      const images = fields.filter(ref => ref.key === "image");
+      if (images.length !== 1) { reasons.add(`${item.file}: Docker image declaration is missing or ambiguous`); continue; }
+      const ref = images[0];
+      if (ref.value.startsWith("docker://")) { reasons.add(`${item.file}: remote Docker image contents were not inspected`); continue; }
+      let target;
+      try { target = resolveLiteral(path.posix.dirname(item.file), ref.value); if (!/(?:^|\/)(?:[^/]+\.)?Dockerfile$/i.test(target)) throw new Error(); }
+      catch { reasons.add(`${item.file}:${ref.line}: Dockerfile path is not a supported literal path`); continue; }
+      await collect(ref, target, "dockerfile", item);
+      reasons.add(`${item.file}: Docker build context, base images and Dockerfile commands were not resolved or executed`);
+    } else if (using[0].value !== "composite") reasons.add(`${item.file}: unsupported action runtime declaration`);
+  }
+  const graph = new Map();
+  for (const edge of references.filter(edge => edge.status === "collected" && ["action", "workflow"].includes(edge.kind))) {
+    if (!graph.has(edge.file)) graph.set(edge.file, []);
+    graph.get(edge.file).push(edge.target);
+  }
+  // Reusable workflows are also initial roots, so queue de-duplication alone
+  // cannot identify their cycles. Analyze the bounded collected edge graph.
+  const done = new Set();
+  function cycle(file, active) {
+    if (active.has(file)) { reasons.add(`Local reference cycle detected: ${file}`); return; }
+    if (done.has(file)) return;
+    const next = new Set(active); next.add(file);
+    for (const target of graph.get(file) || []) cycle(target, next);
+    done.add(file);
+  }
+  for (const file of graph.keys()) cycle(file, new Set());
+  state.reasons = [...reasons];
+  return references;
 }
 
 async function scanGithubActions(projectPath, options = {}) {
@@ -172,7 +341,9 @@ async function scanGithubActions(projectPath, options = {}) {
     reasons.push(error.code === "ENOENT" ? "No .github/workflows directory found" : "Workflow directory or file could not be read safely");
   }
   if (!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
-  const result = inspectGithubActions(sourceFiles, { complete: false, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, scannedBytes: totalBytes, reasons });
+  const state = { totalBytes, skippedFiles, reasons };
+  const localReferences = await collectLocalActions(root, sourceFiles, limits, state, options.signal);
+  const result = inspectGithubActions(sourceFiles, { complete: false, scannedFiles: Object.keys(sourceFiles).length, skippedFiles: state.skippedFiles, scannedBytes: state.totalBytes, reasons: state.reasons, localReferences });
   if (options.jevReview) {
     const { reviewWithJev } = require("./jev-review");
     result.jevReview = await reviewWithJev({ sourceFiles, sourceCoverage: result.sourceCoverage }, result.report,
