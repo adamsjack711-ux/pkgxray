@@ -48,7 +48,7 @@ def resolve(packages,location,name,peer=False):
   parent=parent.rsplit('/node_modules/',1)[0]if'/node_modules/'in parent else''
 def graph(lock,manifest):
  packages=lock['packages'];need(''in packages,'Missing lock root');selected=set(packages)-{''};need(all(x.startswith('node_modules/')and'..'not in pathlib.PurePosixPath(x).parts and'\\'not in x for x in selected),'Unsafe locked path');seen=set();todo=[]
- for field in ['dependencies','devDependencies','optionalDependencies']:
+ for field in ['dependencies','devDependencies','optionalDependencies','peerDependencies']:
   need(manifest.get(field,{})==packages[''].get(field,{}),'Root/lock declaration mismatch')
   for name in manifest.get(field,{}):
    loc=resolve(packages,'',name);need(loc is not None,'Missing root edge');todo.append(loc)

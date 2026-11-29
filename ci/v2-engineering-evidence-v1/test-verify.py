@@ -8,6 +8,9 @@ class Checks(unittest.TestCase):
  def test_graph_orphan_refused(self):
   lock={'packages':{'':{'dependencies':{'parent':'1.0.0'}},'node_modules/parent':{},'node_modules/orphan':{}}}
   with self.assertRaisesRegex(ValueError,'Unreachable'):m.graph(lock,{'dependencies':{'parent':'1.0.0'}})
+ def test_root_peer_only_traversal(self):
+  lock={'packages':{'':{'peerDependencies':{'host':'1.0.0'}},'node_modules/host':{}}}
+  self.assertEqual(m.graph(lock,lock['packages']['']),{'node_modules/host'})
  def test_graph_required_peer_and_optional_closure(self):
   lock={'packages':{'':{'dependencies':{'parent':'1.0.0','host':'1.0.0'},'optionalDependencies':{'leaf':'1.0.0'}},'node_modules/parent':{'peerDependencies':{'host':'1.0.0'}},'node_modules/host':{},'node_modules/leaf':{}}}
   self.assertEqual(m.graph(lock,lock['packages']['']),set(lock['packages'])-{''})
