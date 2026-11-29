@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Post-discovery pinned npm reference semantics; not pre-frozen pkgxray acceptance",
+  "observedAt": "2026-11-29T22:24:46.369Z",
+  "scriptSha256": "162aee2e1fdc535fe644bb580e755cb366c52d144978876a2680066e7bbb8e0d",
+  "image": {
+    "id": "sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+    "repoDigests": [
+      "node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392"
+    ],
+    "os": "linux",
+    "architecture": "arm64"
+  },
+  "reproduction": "node ci/npm-optional-contract-v1/probe-npm-semantics.js > validation/npm-optional-contract-v1/npm-semantics.json",
+  "dockerCommand": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "-i",
+    "--network",
+    "none",
+    "--user",
+    "10001:10001",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "128",
+    "--memory",
+    "256m",
+    "--tmpfs",
+    "/tmp:rw,nosuid,size=64m,uid=10001,gid=10001,mode=0700",
+    "--entrypoint",
+    "/usr/local/bin/node",
+    "sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+    "-"
+  ],
+  "networkMode": "none",
+  "networkSyscallsMeasured": false,
+  "usesExternalRegistry": false,
+  "credentialsMounted": false,
+  "usesProductGate": false,
+  "sourceScope": "Inert local file: tgzs solely for npm semantics; file: remains unsupported by the product.",
+  "privateFixtureRetained": false,
+  "platform": "linux",
+  "node": "v22.23.3",
+  "npm": "10.9.9",
+  "uid": 10001,
+  "gid": 10001,
+  "networkInterfaces": [
+    "lo"
+  ],
+  "noNewPrivs": "1",
+  "capabilities": {
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "CapInh": "0000000000000000",
+    "CapBnd": "0000000000000000",
+    "CapAmb": "0000000000000000"
+  },
+  "completedObservations": 11,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "NS-01",
+      "kind": "root-optional",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-01/fixture-child.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-01/fixture-child.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-01/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": null,
+      "installExit": null,
+      "archiveRemovedBeforeInstall": false,
+      "installCache": null,
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-02",
+      "kind": "transitive-optional-subtree",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-02/fixture-parent.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-02/fixture-parent.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        },
+        "node_modules/fixture-parent": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {
+            "fixture-child": "file:<FIXTURE_ROOT>/NS-02/fixture-child.tgz"
+          }
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-02/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": null,
+      "installExit": null,
+      "archiveRemovedBeforeInstall": false,
+      "installCache": null,
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-03",
+      "kind": "shared-required-optional",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-03/fixture-child.tgz"
+        },
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-03/fixture-parent.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-03/fixture-child.tgz"
+        },
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-03/fixture-parent.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": false,
+            "value": null
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        },
+        "node_modules/fixture-parent": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {
+            "fixture-child": "file:<FIXTURE_ROOT>/NS-03/fixture-child.tgz"
+          }
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-03/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": null,
+      "installExit": null,
+      "archiveRemovedBeforeInstall": false,
+      "installCache": null,
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-04",
+      "kind": "same-name-optional-overrides",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "fixture-child": "99.0.0"
+        },
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-04/fixture-child.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-04/fixture-child.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-04/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": null,
+      "installExit": null,
+      "archiveRemovedBeforeInstall": false,
+      "installCache": null,
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-05",
+      "kind": "missing-optional",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-missing": "file:<FIXTURE_ROOT>/NS-05/absent.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-missing": "file:<FIXTURE_ROOT>/NS-05/absent.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {},
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-05/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": null,
+      "installExit": null,
+      "archiveRemovedBeforeInstall": false,
+      "installCache": null,
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-06",
+      "kind": "dev-shared-optional",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "devDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-06/fixture-child.tgz"
+        },
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-06/fixture-parent.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "devDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-06/fixture-child.tgz"
+        },
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-06/fixture-parent.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": false,
+            "value": null
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": true,
+            "value": true
+          },
+          "dependencies": {}
+        },
+        "node_modules/fixture-parent": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {
+            "fixture-child": "file:<FIXTURE_ROOT>/NS-06/fixture-child.tgz"
+          }
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-06/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": [
+        "/usr/local/bin/npm",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-06/fresh-ci-cache"
+      ],
+      "installExit": 254,
+      "archiveRemovedBeforeInstall": true,
+      "installCache": "new empty private cache",
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": [
+        "ENOENT"
+      ]
+    },
+    {
+      "id": "NS-07",
+      "kind": "optional-root-missing-cold",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-07/fixture-child.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-07/fixture-child.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-07/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": [
+        "/usr/local/bin/npm",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-07/fresh-ci-cache"
+      ],
+      "installExit": 0,
+      "archiveRemovedBeforeInstall": true,
+      "installCache": "new empty private cache",
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-08",
+      "kind": "optional-subtree-missing-cold",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-08/fixture-parent.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-08/fixture-parent.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        },
+        "node_modules/fixture-parent": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {
+            "fixture-child": "file:<FIXTURE_ROOT>/NS-08/fixture-child.tgz"
+          }
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-08/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": [
+        "/usr/local/bin/npm",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-08/fresh-ci-cache"
+      ],
+      "installExit": 0,
+      "archiveRemovedBeforeInstall": true,
+      "installCache": "new empty private cache",
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-09",
+      "kind": "required-shared-missing-cold",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-09/fixture-child.tgz"
+        },
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-09/fixture-parent.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-09/fixture-child.tgz"
+        },
+        "optionalDependencies": {
+          "fixture-parent": "file:<FIXTURE_ROOT>/NS-09/fixture-parent.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": false,
+            "value": null
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        },
+        "node_modules/fixture-parent": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {
+            "fixture-child": "file:<FIXTURE_ROOT>/NS-09/fixture-child.tgz"
+          }
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-09/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": [
+        "/usr/local/bin/npm",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-09/fresh-ci-cache"
+      ],
+      "installExit": 254,
+      "archiveRemovedBeforeInstall": true,
+      "installCache": "new empty private cache",
+      "installedLocations": [],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": [
+        "ENOENT"
+      ]
+    },
+    {
+      "id": "NS-10",
+      "kind": "optional-warm-cache-source-missing",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-10/fixture-child.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-10/fixture-child.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-10/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": [
+        "/usr/local/bin/npm",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-10/lock-cache"
+      ],
+      "installExit": 0,
+      "archiveRemovedBeforeInstall": true,
+      "installCache": "same private cache populated during lock generation",
+      "installedLocations": [
+        "node_modules/fixture-child"
+      ],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    },
+    {
+      "id": "NS-11",
+      "kind": "optional-root-present-cold",
+      "sourceProtocol": "file:",
+      "productSourceSupported": false,
+      "manifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-11/fixture-child.tgz"
+        }
+      },
+      "lockRoot": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "optionalDependencies": {
+          "fixture-child": "file:<FIXTURE_ROOT>/NS-11/fixture-child.tgz"
+        }
+      },
+      "lockfileVersion": 3,
+      "nodes": {
+        "node_modules/fixture-child": {
+          "optional": {
+            "present": true,
+            "value": true
+          },
+          "dev": {
+            "present": false,
+            "value": null
+          },
+          "devOptional": {
+            "present": false,
+            "value": null
+          },
+          "dependencies": {}
+        }
+      },
+      "lockCommand": [
+        "/usr/local/bin/npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-11/lock-cache"
+      ],
+      "lockExit": 0,
+      "installCommand": [
+        "/usr/local/bin/npm",
+        "ci",
+        "--ignore-scripts",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "<FIXTURE_ROOT>/NS-11/fresh-ci-cache"
+      ],
+      "installExit": 0,
+      "archiveRemovedBeforeInstall": false,
+      "installCache": "new empty private cache",
+      "installedLocations": [
+        "node_modules/fixture-child"
+      ],
+      "lifecycleMarkerPresent": false,
+      "observedNpmErrorCodes": []
+    }
+  ]
+}
