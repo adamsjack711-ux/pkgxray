@@ -42,6 +42,10 @@ record for source identity and separate npm release evidence.
 
 ## Experimental or opt-in
 
+- Development [Python wheel, GitHub Actions, agent skill/plugin and Rust/Go scans](scan-surfaces.md)
+  include optional Jev review. They retain mandatory behavioral holds and are
+  not in the published 1.5.1 archive. Existing VSIX prototype work remains separate.
+
 - [Jev review](integrations/jev.md) is an opt-in hosted advisory for CLI guard
   and evidence scans; it does not affect verdicts or installation authorization.
 - The Hookshot package-install gate is Experimental, because it depends on an

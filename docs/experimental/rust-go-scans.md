@@ -2,8 +2,8 @@
 
 `src/rust-go-scan.js` exports `scanRustGo(projectPathOrManifest, options)` for
 local projects, `Cargo.lock`, and `go.sum`. It does not run Cargo, Go, a shell,
-project commands, or dependency build scripts. Central CLI/MCP routing is a
-separate integration step.
+project commands, or dependency build scripts. CLI and opt-in local MCP routing
+are described in [experimental scan surfaces](../scan-surfaces.md).
 
 ```js
 const { scanRustGo } = require("../../src/rust-go-scan");

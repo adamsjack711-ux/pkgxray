@@ -1619,9 +1619,9 @@ function auditFiles(files, findings, evidence) {
   const envHarvestFiles = [];
   const exfilDomainFiles = [];
   const pythonModules = files.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
-  if (pythonModules.length) {
-    findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0].path,
-      snippet: `${pythonModules.length} Python source file(s) require behavioral review`,
+  if (pythonModules.length || evidence?.ecosystem === "PyPI") {
+    findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0]?.path || "PYTHON_ARTIFACT",
+      snippet: pythonModules.length ? `${pythonModules.length} Python source file(s) require behavioral review` : "Python artifact behavior requires review even without collected .py modules",
       rationale: "Python module behavior is not modeled. Manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
   }
 

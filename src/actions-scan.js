@@ -127,8 +127,9 @@ async function scanGithubActions(projectPath, options = {}) {
     limits[key] = options[key];
   }
   options.signal?.throwIfAborted();
-  const root = path.resolve(projectPath);
-  if (!(await fs.lstat(root)).isDirectory()) throw new Error("Project root must be a real directory, not a symlink");
+  const requested = path.resolve(projectPath);
+  if (!(await fs.lstat(requested)).isDirectory()) throw new Error("Project root must be a real directory, not a symlink");
+  const root = await fs.realpath(requested);
   const sourceFiles = Object.create(null), reasons = [];
   let totalBytes = 0, skippedFiles = 0;
   const workflows = path.join(root, ".github", "workflows");
@@ -149,11 +150,15 @@ async function scanGithubActions(projectPath, options = {}) {
         const handle = await fs.open(path.join(workflows, entry.name), constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
         try {
           const stat = await handle.stat();
+          const absolute = path.join(workflows, entry.name), current = await fs.lstat(absolute);
+          if (await fs.realpath(absolute) !== absolute || current.dev !== stat.dev || current.ino !== stat.ino) { reasons.push(`${file}: source traversed a link or changed during collection`); skippedFiles++; continue; }
           const cap = Math.min(limits.maxFileBytes, limits.maxTotalBytes - totalBytes);
           if (!stat.isFile() || stat.size > cap) { reasons.push(`${file}: oversized or non-regular workflow was omitted`); skippedFiles++; continue; }
           const buffer = Buffer.alloc(cap + 1);
           let read = 0;
           while (read < buffer.length) { const chunk = await handle.read(buffer, read, buffer.length - read, read); if (!chunk.bytesRead) break; read += chunk.bytesRead; }
+          const after = await handle.stat();
+          if (await fs.realpath(absolute) !== absolute || after.size !== stat.size || after.mtimeMs !== stat.mtimeMs || after.ctimeMs !== stat.ctimeMs) { reasons.push(`${file}: workflow changed during collection`); skippedFiles++; continue; }
           if (read > cap || read !== stat.size) { reasons.push(`${file}: workflow changed or exceeded budget while reading`); skippedFiles++; continue; }
           try { sourceFiles[file] = new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, read)); }
           catch { reasons.push(`${file}: workflow is not valid UTF-8`); skippedFiles++; continue; }

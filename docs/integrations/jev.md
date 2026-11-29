@@ -273,3 +273,13 @@ benchmark gates passed. Jev remains optional and has no installation authority.
 API contract: [System One](https://docs.typesafe.ai/api/system-one),
 [Noul](https://docs.typesafe.ai/primitives/noul),
 [models](https://docs.typesafe.ai/models).
+
+
+## Additional development scan surfaces
+
+Python wheels, local GitHub Actions, agent skills/plugins and Rust/Go inventory
+scans reuse this integration. See [experimental scan surfaces](../scan-surfaces.md)
+for CLI examples, explicit wheel selection, local MCP enablement and scope.
+Jev's question stays about sampled prompt-injection text; no language-behavior
+or installation-safety classifier is added. Static findings and mandatory holds
+remain independent of Jev probabilities and availability.

@@ -150,18 +150,21 @@ function pypiMetadataForEvidence(json) {
 // null when the version has no usable, un-yanked file with a sha256 digest.
 // ---------------------------------------------------------------------------
 
-function releaseFileForVersion(json, version) {
+function releaseFileForVersion(json, version, artifact = "auto") {
+  if (!["auto", "sdist", "wheel"].includes(artifact)) throw new Error("Invalid PyPI artifact selection");
   const releases = (json && json.releases) || {};
   // `version` may be omitted when the caller fetched the single-version
   // endpoint, which puts the files in top-level `urls`.
   let files = version && releases[version] ? releases[version] : json && json.urls;
   if (!Array.isArray(files)) files = [];
-  const usable = files.filter((f) => f && !f.yanked && f.url && f.digests && f.digests.sha256);
+  const usable = files.filter((f) => f && !f.yanked && f.url && f.digests && f.digests.sha256 &&
+    (artifact === "auto" || f.packagetype === (artifact === "wheel" ? "bdist_wheel" : "sdist")));
   if (usable.length === 0) return null;
   const chosen =
-    usable.find((f) => f.packagetype === "sdist") ||
-    usable.find((f) => f.packagetype === "bdist_wheel") ||
-    usable[0];
+    usable.find((f) => f.packagetype === "sdist" && /\.tar\.gz$/i.test(f.filename || "")) ||
+    usable.find((f) => f.packagetype === "bdist_wheel" && /-none-any\.whl$/i.test(f.filename || "")) ||
+    usable.find((f) => f.packagetype === "bdist_wheel" && /\.whl$/i.test(f.filename || ""));
+  if (!chosen) return null;
   return {
     url: chosen.url,
     filename: chosen.filename,

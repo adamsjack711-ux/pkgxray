@@ -48,7 +48,8 @@ async function scanAgentSkills(projectPath, options = {}) {
     if (!stat.isDirectory() || await fs.realpath(directory) !== directory || !within(root, directory)) {
       gaps.add("A directory changed or traversed a filesystem link during inventory"); continue;
     }
-    for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
+    const listing = await fs.opendir(directory);
+    for await (const entry of listing) {
       if (++entries > maxEntries) { gaps.add(`Inventory entry limit (${maxEntries}) reached`); break; }
       const absolute = path.join(directory, entry.name), relative = path.relative(root, absolute).split(path.sep).join("/");
       if (/[\x00-\x1f\x7f]/.test(relative)) { gaps.add("Unsupported control characters in a source path"); coverage.skippedFiles++; continue; }

@@ -1,0 +1,114 @@
+# Experimental scan surfaces
+
+These development scanners inspect local artifacts and report cited findings.
+They never execute project code or authorize installation. All new surfaces
+retain mandatory behavioral REVIEW holds; existing blocking evidence stays BLOCK.
+They are not included in the published 1.5.1 archive until a future release.
+
+## Python wheels
+
+```sh
+node bin/audit.js guard pypi:six@1.17.0 --pypi-artifact wheel --jev-review-dry-run
+```
+
+The existing PyPI guard defaults to a supported `.tar.gz` source distribution,
+falling back to a wheel when no supported sdist exists. `--pypi-artifact wheel`
+selects one wheel even when an sdist is available; `sdist` requires an sdist.
+Wheel selection prefers a `none-any` wheel and otherwise uses the first available
+wheel. It does not select for the current Python/platform, inspect every release
+artifact, compare wheel versus sdist, or follow wheel dependencies.
+
+Downloads retain the existing PyPI host restrictions and registry SHA-256 check.
+ZIP extraction preserves archive-relative paths inside a new private quarantine;
+it does not spread files into site-packages, install scripts, import modules,
+or run a Python interpreter. Stored/deflated single-disk ZIP32 is supported.
+Limits are 64 MiB compressed, 256 MiB expanded, 64 MiB per member and 20,000
+entries. Encryption, ZIP64, links, special files, unsafe/colliding paths,
+inconsistent headers, overlapping/unlisted data and CRC mismatches are rejected.
+Unsupported or malformed archives fail the scan rather than receive approval.
+
+The wheel's top-level `.dist-info/METADATA` identity must match the requested
+package/version, and `WHEEL` must declare version 1.0. Identity headers are
+case-insensitive; duplicates and folded identities are refused. Version matching
+is conservative and exact. The registry digest authenticates which bytes were
+scanned; internal RECORD hash verification and PEP 740 attestations are not added.
+
+Python source, wheel metadata, entry points, `.pth` and `.start` text reach the
+existing text checks and optional Jev selector. Native/bytecode payloads, startup
+configuration and bundled scripts receive explicit coverage holds. Python's
+module semantics remain unmodeled, including imports, dynamic execution and
+credential/network data flow. A complete byte collection is not complete behavior
+analysis. The hold applies even to wheels containing no collected `.py` files.
+
+## Local workflows, skills, Rust and Go
+
+```sh
+node bin/audit.js scan actions /path/to/project --jev-review-dry-run
+node bin/audit.js scan skills /path/to/skill-or-plugin --jev-review-dry-run
+node bin/audit.js scan rust-go /path/to/project --jev-review-dry-run
+node bin/audit.js scan rust-go /path/to/go.sum --no-vulnerability-check --format json
+```
+
+- **Actions:** scans `.github/workflows/*.yml` and `.yaml` with a bounded block
+  mapping subset, checking mutable refs, broad permissions, selected direct
+  event interpolation and download-to-interpreter commands. It does not resolve
+  referenced actions, containers, all YAML constructs or name ownership.
+  [Actions scope and API](actions-scan.md).
+- **Skills/plugins:** scans nested instruction files, supported bundled text and
+  plugin/hook/MCP command declarations. It reuses the existing prompt-injection
+  and JavaScript checks. It cannot determine every action an agent might take,
+  resolve remote content, or model every script language. Secret-path exclusions,
+  unreadable/unsupported files, links and budget omissions remain visible.
+- **Rust/Go:** parses ordinary Cargo v3/v4 registry pins and Go checksum inventory,
+  queries OSV by default, and highlights build/configuration/cgo/generation
+  surfaces. `go.sum` candidates can be stale or metadata-only; they do not prove
+  selected versions or symbol reachability. No dependency artifacts are fetched,
+  checksums verified, or build tools executed.
+  [Rust/Go scope and API](experimental/rust-go-scans.md).
+
+CLI exit codes are 2 for BLOCK, 3 for REVIEW or an incomplete scan, and 1 for
+invalid arguments. These scans do not support converting a REVIEW into an
+installation approval. `--format json` includes collected source and should be
+treated as source material.
+
+## Jev on every surface
+
+Default scans do not call Jev. `--jev-review-dry-run` previews selected source
+without sending it, and takes precedence if both Jev flags appear.
+`--jev-review` explicitly sends the selected source and filenames to the existing
+pinned TypeSafe endpoint/model using the existing operator key lookup. Excerpt
+budgets, secret exclusions, request isolation, timeouts and failure redaction
+are unchanged. Jev classifies prompt-injection attempts in sampled text; it does
+not establish Python/Rust/Go safety or change static verdicts or authority.
+[Full Jev contract and key setup](integrations/jev.md).
+
+The scanners are exposed on the **local stdio MCP server** only. Set trusted
+`PKGXRAY_SURFACE_SCANS=1` to enable `audit_local_supply_chain_surface`, with
+`surface: "actions" | "skills" | "rust-go"` and `targetPath` under the server's
+operator-approved roots. The tool follows the existing `audit` tool permission.
+Rust/Go can set `vulnerabilityCheck: false`. Optional `jevReview: "preview"`
+returns references, not source text; `"live"` also requires the existing trusted
+`PKGXRAY_JEV_REVIEW=1`. Source maps, finding snippets and Jev excerpt text are
+removed from MCP output. Callers cannot supply keys, endpoints or trusted test
+options. One surface scan runs at a time per MCP process.
+
+The PyPI guard accepts `pypiArtifact: "auto" | "sdist" | "wheel"` alongside its
+existing Jev option. The hosted MCP and website do not expose these local scans.
+Existing VSIX update-review work remains separate and is not replaced here.
+
+## Validation
+
+```sh
+node --test test/wheel.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
+```
+
+The integration checkout passed 1,287 tests with five existing optional/platform
+skips, repository lint, and the 84-case static benchmark gate.
+
+Tests use inert fixtures and mocked Jev/OSV transports. They establish integration,
+resource boundaries and unchanged authorization, not detection accuracy. A manual
+public `six==1.17.0` wheel scan exercised acquisition, static checks and Jev
+preview; no source was uploaded to Jev for that check.
+
+Format references: [wheel specification](https://packaging.python.org/en/latest/specifications/binary-distribution-format/)
+and [Python startup files](https://docs.python.org/3/library/site.html).

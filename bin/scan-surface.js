@@ -1,0 +1,35 @@
+"use strict";
+const { SURFACES, scanLocalSurface } = require("../src/surface-scans");
+const { renderMarkdown } = require("../src/auditor");
+const { renderJevReview } = require("../src/jev-review");
+async function main(argv = process.argv.slice(2)) {
+  if (argv.includes("--help") || argv.includes("-h")) {
+    process.stdout.write("Usage: pkgxray scan <actions|skills|rust-go> <local-path> [--format json|markdown] [--no-vulnerability-check] [--jev-review-dry-run|--jev-review]\nExperimental static scans; incomplete behavior remains REVIEW. Jev is optional and advisory.\n");
+    return;
+  }
+  const [surface, targetPath, ...args] = argv;
+  if (!SURFACES.includes(surface) || !targetPath || targetPath.startsWith("--")) throw new Error("scan requires actions, skills or rust-go and a local path");
+  let format = "markdown";
+  const options = {};
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--format") { format = args[++i]; if (!["json", "markdown"].includes(format)) throw new Error("--format requires json or markdown"); }
+    else if (args[i] === "--jev-review") { if (options.jevReview !== "preview") options.jevReview = "live"; }
+    else if (args[i] === "--jev-review-dry-run") options.jevReview = "preview";
+    else if (args[i] === "--no-vulnerability-check") options.vulnerabilityCheck = false;
+    else throw new Error(`Unknown scan argument: ${args[i]}`);
+  }
+  if (options.jevReview === "live") process.stderr.write("pkgxray: Jev review sends sampled source excerpts and file names to TypeSafe; advisory only.\n");
+  let result;
+  try { result = await scanLocalSurface(surface, targetPath, options); }
+  catch (error) {
+    result = { schemaVersion: 1, surface, scanError: error.message, decision: "review",
+      report: { verdict: "review", findings: [], bands: [] },
+      assessment: { authorization: { allowed: false, reason: "scan-incomplete" } } };
+  }
+  if (format === "json") process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  else if (result.scanError) process.stderr.write(`Scan requires REVIEW: ${result.scanError}\n`);
+  else process.stdout.write(renderMarkdown(result.report) + (result.jevReview ? renderJevReview(result.jevReview) : "") + "\n");
+  process.exitCode = result.report.verdict === "block" ? 2 : 3;
+}
+if (require.main === module) main().catch(error => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
+module.exports = { main };

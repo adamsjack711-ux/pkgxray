@@ -100,11 +100,19 @@ const TEXT_FILE_PATTERNS = [
   // at install, `gem install` runs extconf.rb, an agent runs .claude hooks,
   // and VS Code runs a folderOpen task — so they must reach the auditor.
   ".gyp",
-  ".gypi"
+  ".gypi",
+  ".pth",
+  ".start",
+  "/metadata",
+  "/wheel",
+  "/record"
 ];
 
 async function guardExtension(reference, options = {}) {
   options.signal?.throwIfAborted();
+  if (options.pypiArtifact !== undefined && (!["auto", "sdist", "wheel"].includes(options.pypiArtifact) || !String(reference).startsWith("pypi:"))) {
+    throw new Error("pypiArtifact requires a pypi: reference and auto, sdist or wheel");
+  }
   if (!reference) {
     throw new Error("Missing extension reference");
   }
@@ -200,7 +208,7 @@ async function guardExtension(reference, options = {}) {
   };
   if (vulnerabilities.length === 0 && !resolved.skipSourceScan && options.sourceScan !== false) {
     const scanStart = now();
-    const collected = await collectSourceEvidence(stagedPath, options);
+    const collected = await collectSourceEvidence(stagedPath, { ...options, pythonArtifact: resolved.ecosystem === "PyPI" });
     sourceFiles = collected.sourceFiles;
     sourceCoverage = collected.coverage;
     timings.sourceCollectionMs = elapsed(scanStart);
@@ -254,6 +262,7 @@ async function guardExtension(reference, options = {}) {
 
   sourceCoverage.behavioralScope = resolved.ecosystem === "PyPI"
     ? "python-manifests-and-text" : "npm-static-heuristics";
+  if (resolved.archiveFormat === "wheel") sourceCoverage.artifactScope = "single-wheel";
 
   // Finish every requested check before analysis, policy or promotion.
   let dependencyAudit = null;
@@ -860,8 +869,8 @@ async function resolveNpmPackage(specifier, options) {
 // downloadable sdist (a .tar.gz — the same format the npm download/extract path
 // already handles) so the whole acquisition + extraction pipeline is reused.
 // A 404 is the slopsquat/hallucination signal: a name PyPI never published.
-// Wheel-only or fileless versions fall back to a metadata-only audit (existence
-// + maintainers + repo cross-check + OSV) — wheel (ZIP) source inspection is v2.
+// Wheel-only releases use the bounded ZIP reader; fileless releases remain
+// metadata-only. The default still prefers sdists and scans one artifact only.
 async function resolvePyPIPackage(specifier, options) {
   const pypi = require("./pypi");
   const { name, version } = pypi.parsePypiSpecifier(specifier);
@@ -882,12 +891,15 @@ async function resolvePyPIPackage(specifier, options) {
 
   const info = (json && json.info) || {};
   const resolvedVersion = version || info.version || null;
+  if ((info.name && require("./lockfile").normalizePypiName(info.name) !== name) || (version && info.version && info.version !== version)) {
+    throw new Error("PyPI metadata identity does not match requested name/version");
+  }
   const evidenceMeta = pypi.pypiMetadataForEvidence(json);
-  const file = pypi.releaseFileForVersion(json, resolvedVersion);
+  const file = pypi.releaseFileForVersion(json, resolvedVersion, options.pypiArtifact);
 
-  // Only sdists are a .tar.gz we can extract and scan. Prefer them; wheel-only
-  // or fileless versions get a metadata-only audit.
-  if (file && file.packagetype === "sdist") {
+  if (!file && options.pypiArtifact && options.pypiArtifact !== "auto") throw new Error(`No supported ${options.pypiArtifact} artifact available for ${name}`);
+  if (file && ["sdist", "bdist_wheel"].includes(file.packagetype)) {
+    if (!/^[a-f0-9]{64}$/i.test(file.sha256)) throw new Error("PyPI artifact requires a valid SHA-256 digest");
     // Pin the download to PyPI's file host. Do NOT trust the URL's own host
     // (poisoned metadata could point it at an attacker) — mirror how the npm
     // path pins to the registry origin. Private indexes: PKGXRAY_TARBALL_HOSTS.
@@ -895,7 +907,7 @@ async function resolvePyPIPackage(specifier, options) {
     try {
       assertDownloadHostAllowed(new URL(file.url), { allowedHosts, strictHosts: true, originalUrl: file.url });
     } catch (err) {
-      throw new Error(`Unsafe PyPI sdist URL for ${name}: ${err.message}`);
+      throw new Error(`Unsafe PyPI artifact URL for ${name}: ${err.message}`);
     }
     return {
       type: "pypi",
@@ -904,6 +916,8 @@ async function resolvePyPIPackage(specifier, options) {
       version: resolvedVersion,
       needsDownload: true,
       tarballUrl: file.url,
+      archiveFormat: file.packagetype === "bdist_wheel" ? "wheel" : "tar",
+      artifactFilename: file.filename,
       allowedHosts,
       strictHosts: true,
       // PyPI publishes a hex sha256; sha256ToSri makes it the npm SRI form the
@@ -922,9 +936,7 @@ async function resolvePyPIPackage(specifier, options) {
     needsDownload: false,
     skipSourceScan: true,
     npmMetadata: evidenceMeta,
-    noSourceReason: file
-      ? "only a wheel is published for this version; sdist source inspection lands in v1, wheel unzip in v2"
-      : "no downloadable sdist/wheel for this version (yanked or fileless)"
+    noSourceReason: "no supported downloadable sdist/wheel for this version (yanked, unsupported or fileless)"
   };
 }
 
@@ -1044,9 +1056,45 @@ async function downloadResolvedPackage(resolved, stagedPath) {
     }
   }
 
-  await fsp.mkdir(stagedPath, { recursive: true, mode: 0o700 });
-  await extractTarball(archivePath, stagedPath);
+  if (resolved.archiveFormat === "wheel") {
+    await require("./wheel").extractWheel(archivePath, stagedPath);
+    await verifyWheelIdentity(resolved, stagedPath);
+  } else {
+    await fsp.mkdir(stagedPath, { recursive: true, mode: 0o700 });
+    await extractTarball(archivePath, stagedPath);
+  }
   await verifyStagedIdentity(resolved, stagedPath);
+}
+
+async function verifyWheelIdentity(resolved, stagedPath) {
+  const dirs = (await fsp.readdir(stagedPath, { withFileTypes: true }))
+    .filter(e => e.isDirectory() && e.name.endsWith(".dist-info"));
+  if (dirs.length !== 1) throw new Error("Wheel must contain one top-level .dist-info directory");
+  const root = path.join(stagedPath, dirs[0].name);
+  const metadata = await safeReadFile(path.join(root, "METADATA"));
+  const header = metadata.split(/\r?\n\r?\n/, 1)[0];
+  const values = (text, key) => {
+    // Core metadata uses email-style, case-insensitive headers. Refuse folded
+    // identities rather than accepting a different name than Python reads.
+    const lines = text.split(/\r?\n/);
+    let identity = false;
+    const found = [];
+    for (const line of lines) {
+      if (identity && /^[ \t]/.test(line)) throw new Error("Folded wheel identity headers are unsupported");
+      const match = line.match(new RegExp(`^${key}:([^\\r\\n]*)$`, "i"));
+      identity = Boolean(match);
+      if (match) found.push(match[1].trim());
+    }
+    return found;
+  };
+  const names = values(header, "Name"), versions = values(header, "Version");
+  const normalize = require("./lockfile").normalizePypiName;
+  if (names.length !== 1 || versions.length !== 1 || normalize(names[0]) !== normalize(resolved.packageName) || versions[0] !== resolved.version) {
+    throw new Error("Wheel metadata identity does not match requested name/version");
+  }
+  const wheel = await safeReadFile(path.join(root, "WHEEL"));
+  const wheelVersions = values(wheel.split(/\r?\n\r?\n/, 1)[0], "Wheel-Version");
+  if (wheelVersions.length !== 1 || wheelVersions[0] !== "1.0") throw new Error("Unsupported or missing Wheel-Version");
 }
 
 async function verifyStagedIdentity(resolved, stagedPath) {
@@ -1611,12 +1659,19 @@ async function collectSourceEvidence(root, options = {}) {
         break;
       }
       const full = path.join(directories[cursor], entry.name);
-      if (entry.isDirectory() && !SKIP_DIRS.has(entry.name)) directories.push(full);
+      if (entry.isDirectory() && (options.pythonArtifact || !SKIP_DIRS.has(entry.name))) directories.push(full);
       if (entry.isFile()) inventory.set(path.relative(root, full).replace(/\\/g, "/"), full);
     }
     if (entriesSeen > DEFAULT_TARBALL_MAX_ENTRIES) break;
   }
   coverage.inventoryFiles = inventory.size;
+  if (options.pythonArtifact) {
+    for (const file of inventory.keys()) {
+      if (/\.(?:so|pyd|dll|dylib|pyc|pyo|exe|wasm)$/i.test(file)) gaps.add(`unsupported Python binary runtime file: ${file}`);
+      if (/\.data\/scripts\//i.test(file)) gaps.add(`wheel script behavior requires review: ${file}`);
+      if (/\.(?:pth|start)$/i.test(file)) gaps.add(`Python path/startup configuration requires review: ${file}`);
+    }
+  }
   const plan = require("./source-plan").createSourcePlan(inventory);
   const sourceFiles = Object.create(null);
   const visited = new Set();
@@ -1639,7 +1694,9 @@ async function collectSourceEvidence(root, options = {}) {
     const relative = runtime || pending[cursor++];
     if (!relative || visited.has(relative)) continue;
     const full = inventory.get(relative);
+    if (options.pythonArtifact && /\.(?:so|pyd|dll|dylib|pyc|pyo|exe|wasm)$/i.test(relative)) { visited.add(relative); continue; }
     const eligible = Boolean(runtime) || looksTextLike(relative) ||
+      (options.pythonArtifact && /\.data\/scripts\//i.test(relative)) ||
       (!path.basename(relative).includes(".") && await startsWithShebang(full));
     // Optional non-source files remain available if a later import requires them.
     if (!eligible) continue;

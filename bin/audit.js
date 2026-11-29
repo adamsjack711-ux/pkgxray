@@ -28,6 +28,7 @@ function printUsage() {
       "Usage: pkgxray <command> [options]",
       "",
       "Common commands — vet before you install or connect:",
+      "  pkgxray scan <actions|skills|rust-go> <local-path> [--jev-review-dry-run] # experimental",
       "  pkgxray guard npm:<name>@<version> --archive <file.tgz> --integrity <SRI> [--receipt-only]",
       "  pkgxray guard <npm-package|npm:name@version|github:owner/repo[#ref]|./path> [--promote-to dir] [--no-source-scan] [--deps] [--typosquat]",
       "                     # vet a package before install (static; no package code runs).",
@@ -55,6 +56,7 @@ function printUsage() {
       "  pkgxray --format json < evidence.json",
       "  pkgxray --file evidence.json --format markdown",
       "  Add --jev-review to guard or evidence scans for optional hosted advisory text classification.",
+      "  guard pypi:name@version --pypi-artifact wheel selects one wheel (auto prefers the sdist).",
       "  --jev-review-dry-run previews the upload without sending it; live requests use TYPESAFE_API_KEY.",
       "",
       "Advanced:",
@@ -271,6 +273,9 @@ function parseArgs(argv) {
     } else if (arg === "--jev-review" || arg === "--jev-review-dry-run") {
       options.jevReview = true;
       if (arg === "--jev-review-dry-run") options.jevReviewDryRun = true;
+    } else if (arg === "--pypi-artifact") {
+      options.pypiArtifact = argv[++i];
+      if (options.command !== "guard" || !String(options.reference).startsWith("pypi:") || !["auto", "sdist", "wheel"].includes(options.pypiArtifact)) throw new Error("--pypi-artifact requires guard pypi:... and auto, sdist or wheel");
     } else if (arg === "--quarantine-root") {
       options.quarantineRoot = argv[++i];
     } else if (arg === "--promote-to") {
@@ -372,6 +377,10 @@ function readInput(file) {
 }
 
 async function main() {
+  if (process.argv[2] === "scan") {
+    await require("./scan-surface").main(process.argv.slice(3));
+    return;
+  }
   if (process.argv[2] === "bundle") {
     await require("./bundle").main(process.argv.slice(3));
     return;
@@ -482,7 +491,7 @@ async function main() {
       // A guard that crashes / times out must not exit to an unclear state.
       // Route it through the config's scan-error policy (fail-closed → review),
       // never a bare crash-to-1-or-silent-safe.
-      const verdict = cfg.verdictForScanError(config);
+      const verdict = String(options.reference).startsWith("pypi:") ? "review" : cfg.verdictForScanError(config);
       process.stderr.write(`pkgxray: guard failed to complete (${error.message}); treating as ${verdict}\n`);
       // Under --format json, a JSON consumer must still receive a parseable
       // verdict on stdout — otherwise the degraded review is indistinguishable
