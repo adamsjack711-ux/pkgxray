@@ -46,5 +46,4 @@ Checks supplied snippets and npm metadata/advisories on Cloudflare; no package e
 ## Documentation
 
 [Local signed bundles and npm ranges (unpublished prototype)](ci/npm-bundle-v2/README.md).
-
 [Compose (experimental, 1.3 candidate)](docs/compose.md) · [Docs index](docs/README.md) · [Reference](docs/reference.md) · [Threat model](docs/threat-model.md) · [BLOCK example](docs/reference.md#synthetic-block-example) · [Security](SECURITY.md) · [Website](https://pkgxray.ca)
