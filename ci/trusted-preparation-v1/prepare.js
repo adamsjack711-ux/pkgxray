@@ -91,7 +91,10 @@ async function prepareKit(options){
   // operator-owned0700 with an exclusive producer lock; untrusted same-UID/root
   // concurrent writers are outside this trusted-host publication model.
   await fs.rm(work,{recursive:true,force:true});work=null;
-  await assertAbsent(output);await fs.rename(kit,output);created=true;return receipt;
+  await assertAbsent(output);
+  // Long scans, inventories and cleanup must not publish an already expired kit.
+  core.fresh(receipt,"PREP_TRUST_INVALID");
+  await fs.rename(kit,output);created=true;return receipt;
  }catch(e){if(REASONS.has(e.reason))throw e;fail("PREP_INPUT_INVALID");}
  finally{
   if(stage){try{await fs.rm(stage,{recursive:true,force:true});}catch{/* No stage is selected by a verifier; committed output is complete. */}}
