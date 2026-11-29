@@ -30,12 +30,52 @@ function fresh(doc, reason) {
       !Number.isFinite(Date.parse(doc?.validUntil)) || Date.parse(doc.validUntil) <= now) fail(reason);
 }
 const REQUIRED_PEERS_MODEL = "npm-required-peers-v1";
+const COMPLETE_OPTIONALS_MODEL = "npm-complete-optionals-v1";
+const supportedModel = value => value === REQUIRED_PEERS_MODEL || value === COMPLETE_OPTIONALS_MODEL;
+function completeOptionalShape(manifest) {
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) fail("UNSUPPORTED_INPUT");
+  for (const field of ["peerDependencies", "peerDependenciesMeta", "workspaces", "os", "cpu", "libc", "engines"]) {
+    if (Object.hasOwn(manifest, field)) fail("UNSUPPORTED_INPUT");
+  }
+  for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
+    const map = manifest[field];
+    if (map !== undefined && (!map || typeof map !== "object" || Array.isArray(map))) fail("UNSUPPORTED_INPUT");
+  }
+  // This capability deliberately avoids npm's optional override semantics.
+  for (const name of Object.keys(manifest.optionalDependencies || {})) {
+    if (Object.hasOwn(manifest.dependencies || {}, name) || Object.hasOwn(manifest.devDependencies || {}, name)) fail("UNSUPPORTED_INPUT");
+  }
+}
+function optionalRoles(packages, roleEdges) {
+  // Four monotone path states: production/dev crossed with required/optional.
+  // Reaching a shared node can add states, never erase an earlier path.
+  const states = new Map([["", 1]]), pending = [["", 0]];
+  for (let i = 0; i < pending.length; i += 1) {
+    const [from, state] = pending[i];
+    for (const edge of roleEdges.get(from) || []) {
+      const next = from === "" ? edge.rootState : state | (edge.optional ? 2 : 0);
+      const bit = 1 << next, previous = states.get(edge.target) || 0;
+      if (!(previous & bit)) { states.set(edge.target, previous | bit); pending.push([edge.target, next]); }
+    }
+  }
+  for (const pkg of packages) {
+    const paths = states.get(pkg.location) || 0;
+    if (!paths) fail("DEPENDENCY_SET_MISMATCH");
+    const dev = !(paths & (1 | 4)), optional = !(paths & (1 | 2));
+    // npm10 serializes devOptional only when neither simpler flag is true.
+    const expected = { dev, optional, devOptional: !(paths & 1) && !dev && !optional };
+    for (const [field, value] of Object.entries(expected)) {
+      if (Object.hasOwn(pkg.entry, field) && typeof pkg.entry[field] !== "boolean") fail("UNSUPPORTED_INPUT");
+      if ((pkg.entry[field] === true) !== value) fail("DEPENDENCY_SET_MISMATCH");
+    }
+  }
+}
 async function policyAt(file) {
   const p = await json(file, "POLICY_MISSING"); fresh(p, "POLICY_STALE");
   if (p.schemaVersion !== 1 || typeof p.version !== "string" || !Array.isArray(p.allowedRegistries) ||
       !Array.isArray(p.scannerBuilds) || !Array.isArray(p.deniedNames) || !Array.isArray(p.revokedArtifacts) ||
       !Number.isSafeInteger(p.approvalMaxAgeSeconds) || p.approvalMaxAgeSeconds <= 0 || !p.scannerConfig) fail("UNSUPPORTED_INPUT");
-  if (p.dependencyModel !== undefined && p.dependencyModel !== REQUIRED_PEERS_MODEL) fail("UNSUPPORTED_INPUT");
+  if (p.dependencyModel !== undefined && !supportedModel(p.dependencyModel)) fail("UNSUPPORTED_INPUT");
   // Mutable freshness/revocation/scanner acceptance is checked separately, never weakens content policy.
   p.contentSha256 = artifact.fingerprint({ version: p.version, allowedRegistries: p.allowedRegistries,
     scannerConfig: p.scannerConfig, deniedNames: p.deniedNames, approvalMaxAgeSeconds: p.approvalMaxAgeSeconds,
@@ -47,6 +87,7 @@ async function inputs(project, policy) {
   const lockBytes = await regular(path.join(project, "package-lock.json"));
   const manifest = JSON.parse(manifestBytes), lock = JSON.parse(lockBytes);
   const requiredPeers = policy.dependencyModel === REQUIRED_PEERS_MODEL;
+  const completeOptionals = policy.dependencyModel === COMPLETE_OPTIONALS_MODEL;
   if (lock.lockfileVersion !== 3) fail("UNSUPPORTED_INPUT");
   let packages;
   try { packages = validateLock(manifest, lock); } catch { fail("UNSUPPORTED_INPUT"); }
@@ -55,15 +96,17 @@ async function inputs(project, policy) {
     if (!policy.allowedRegistries.includes(url.origin) || url.search) fail("UNSUPPORTED_INPUT");
     // Required peers are a separately opted-in, policy-bound capability.
     // Optional/platform/workspace resolution remains deliberately unsupported.
-    if (p.entry.optional || p.entry.os || p.entry.cpu || p.entry.libc ||
+    if (completeOptionals) completeOptionalShape(p.entry);
+    else if (p.entry.optional || p.entry.os || p.entry.cpu || p.entry.libc ||
         (!requiredPeers && p.entry.peerDependencies) || p.entry.peerDependenciesMeta !== undefined) fail("UNSUPPORTED_INPUT");
   }
   // Full required graph, including hoisted and nested dependencies. npm additionally
   // validates ranges during offline staging; missing nodes fail before acquisition.
-  for (const field of ["dependencies", "devDependencies", ...(requiredPeers ? ["peerDependencies"] : [])]) {
+  for (const field of ["dependencies", "devDependencies", ...(requiredPeers ? ["peerDependencies"] : []), ...(completeOptionals ? ["optionalDependencies"] : [])]) {
     if (artifact.fingerprint(manifest[field] || {}) !== artifact.fingerprint(lock.packages[""][field] || {})) fail("DEPENDENCY_SET_MISMATCH");
   }
-  if (lock.packages[""].peerDependenciesMeta !== undefined || lock.packages[""].optionalDependencies) fail("UNSUPPORTED_INPUT");
+  if (completeOptionals) { completeOptionalShape(manifest); completeOptionalShape(lock.packages[""]); }
+  else if (lock.packages[""].peerDependenciesMeta !== undefined || lock.packages[""].optionalDependencies) fail("UNSUPPORTED_INPUT");
   const byLocation = new Map(packages.map(p => [p.location, p]));
   function resolve(from, name) {
     let location = from;
@@ -73,16 +116,21 @@ async function inputs(project, policy) {
       const i = location.lastIndexOf("/node_modules/"); location = i < 0 ? "" : location.slice(0, i);
     }
   }
-  const graph = new Map(); let edgeCount = 0;
+  const graph = new Map(), roleEdges = new Map(); let edgeCount = 0;
   for (const [from, m] of [["", manifest], ...packages.map(p => [p.location, p.entry])]) {
     const edges = []; graph.set(from, edges);
-    if (m.optionalDependencies || (!requiredPeers && m.peerDependencies) || m.peerDependenciesMeta !== undefined || m.workspaces) fail("UNSUPPORTED_INPUT");
-    for (const [name, spec] of Object.entries({ ...m.dependencies, ...(from ? {} : m.devDependencies) })) {
+    if (!completeOptionals && (m.optionalDependencies || (!requiredPeers && m.peerDependencies) || m.peerDependenciesMeta !== undefined || m.workspaces)) fail("UNSUPPORTED_INPUT");
+    const roles = []; roleEdges.set(from, roles);
+    for (const [name, spec] of Object.entries({ ...m.dependencies, ...(from ? {} : m.devDependencies), ...(completeOptionals ? m.optionalDependencies : {}) })) {
       if (!npmRange.validRange(spec)) fail("UNSUPPORTED_INPUT");
       const target = resolve(from, name);
       if (!target || !npmRange.satisfies(target.version, spec)) fail("DEPENDENCY_SET_MISMATCH");
       if (++edgeCount > 20000) fail("UNSUPPORTED_INPUT");
       edges.push(target.location);
+      if (completeOptionals) {
+        const optional = Object.hasOwn(m.optionalDependencies || {}, name);
+        roles.push({ target: target.location, optional, rootState: optional ? 2 : Object.hasOwn(m.devDependencies || {}, name) ? 1 : 0 });
+      }
     }
     // A package must consume a peer in its parent's dependency context. A
     // private child under that package cannot satisfy its peer contract.
@@ -105,6 +153,7 @@ async function inputs(project, policy) {
     }
   }
   if (packages.some(p => !reached.has(p.location))) fail("DEPENDENCY_SET_MISMATCH");
+  if (completeOptionals) optionalRoles(packages, roleEdges);
   return { manifestBytes, lockBytes, packages, manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes) };
 }
 function bundleIdentity(envelope) {
@@ -172,10 +221,13 @@ async function prepare(options) {
       if (scan.decision !== "allow" && scan.decision !== "review") fail("DEPENDENCY_DENIED");
       const verified = await artifact.verifyFile(`${scan.stagedPath}.tgz`, p.entry.integrity);
       const packageManifest = await json(path.join(scan.stagedPath, "package.json"));
+      if (policy.dependencyModel === COMPLETE_OPTIONALS_MODEL) completeOptionalShape(packageManifest);
       if (packageManifest.name !== p.name || packageManifest.version !== p.version ||
           artifact.fingerprint(packageManifest.dependencies || {}) !== artifact.fingerprint(p.entry.dependencies || {}) ||
           artifact.fingerprint(packageManifest.peerDependencies || {}) !== artifact.fingerprint(p.entry.peerDependencies || {}) ||
-          packageManifest.optionalDependencies || packageManifest.peerDependenciesMeta !== undefined ||
+          (policy.dependencyModel === COMPLETE_OPTIONALS_MODEL
+            ? artifact.fingerprint(packageManifest.optionalDependencies || {}) !== artifact.fingerprint(p.entry.optionalDependencies || {})
+            : packageManifest.optionalDependencies) || packageManifest.peerDependenciesMeta !== undefined ||
           (!policy.dependencyModel && packageManifest.peerDependencies) || packageManifest.workspaces ||
           packageManifest.os || packageManifest.cpu || packageManifest.libc ||
           packageManifest.bundledDependencies || packageManifest.bundleDependencies) fail("DEPENDENCY_SET_MISMATCH");
@@ -241,7 +293,7 @@ async function verify(options) {
   if (!valid) fail("SIGNATURE_INVALID");
   const body = envelope.body;
   if (envelope.format !== "pkgxray-npm-bundle-v1" || body?.schemaVersion !== 1 || !Array.isArray(body.dependencies)) fail("UNSUPPORTED_INPUT");
-  if (body.dependencyModel !== undefined && body.dependencyModel !== REQUIRED_PEERS_MODEL) fail("UNSUPPORTED_INPUT");
+  if (body.dependencyModel !== undefined && !supportedModel(body.dependencyModel)) fail("UNSUPPORTED_INPUT");
   fresh(body, "BUNDLE_EXPIRED");
   const policy = await policyAt(options.policy);
   if (!policy.scannerBuilds.includes(body.scannerBuildId) || body.scannerBuildId !== artifact.BUILD_ID) fail("SCANNER_UNTRUSTED");
@@ -278,6 +330,7 @@ async function install(options) {
   // Reuse the installer's isolated staging, archive recheck, fresh offline cache,
   // installed-byte inventory and atomic promotion. No scanner or network offline.
   const result = await installProject(options.project, { config: checked.policy.scannerConfig }, {
+    requireCompleteTree: true,
     beforePromote: async () => {
       const current = await verify(options);
       await options.onDecision?.({ decision: "allow", reason: "INSTALL_AUTHORIZED", artifactSha256: current.bundleSha256, inputSha256: current.inputSha256 });
