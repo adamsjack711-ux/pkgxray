@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contractId": "jev-privacy-v1",
+  "status": "frozen-regression-before-source-edit; no dataset registration or readiness claim",
+  "baselineCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "metricsReferenced": [
+    "jev-enforcement-parity",
+    "sensitive-data-leaks"
+  ],
+  "scope": "Synthetic-only component/CLI-render/MCP-preview regression; not complete all-surface privacy or end-to-end install parity. No live AI.",
+  "transport": "Mock function only; preview must never call transport. Timeout simulated by explicit ETIMEDOUT; not a paid/live availability measure.",
+  "invariants": [
+    "No synthetic credential in generic Jev wire/preview text, completed local Markdown, public selection filename metadata, MCP Jev projection, or bundle-advice references.",
+    "Existing sensitive file exclusions remain. Safe excerpt text/offsets/newlines and SHA256 remain exact; original file-path hash remains a commitment to the original path.",
+    "Static report/verdict and actual authorizationFor mandatory-hold reasons unchanged across off/on/unavailable/timeout/malformed/unsupported-claim/bad-citation.",
+    "Advisory data has no allowed/decision/approval/signer authority.",
+    "No source changes until baseline and minimal fix plan reviewed."
+  ],
+  "privacyCases": [
+    {
+      "id": "JPV-001",
+      "surface": "generic preview wire payload",
+      "expected": "synthetic credential absent"
+    },
+    {
+      "id": "JPV-002",
+      "surface": "generic mocked live request body",
+      "expected": "synthetic credential absent"
+    },
+    {
+      "id": "JPV-003",
+      "surface": "completed Jev Markdown output",
+      "expected": "synthetic credential absent"
+    },
+    {
+      "id": "JPV-004",
+      "surface": "publicJevReview selection filename projection",
+      "expected": "known operator key absent; excludedFiles1; original filePathSha256 unchanged"
+    },
+    {
+      "id": "JPV-005",
+      "surface": "actual MCP audit preview protocol response",
+      "expected": "known operator key absent in Jev projection; no provider request"
+    },
+    {
+      "id": "JPV-006",
+      "surface": "bundle-advice off references",
+      "expected": "synthetic credential absent in file references"
+    },
+    {
+      "id": "JPV-007",
+      "surface": "bundle-advice mocked on references",
+      "expected": "synthetic credential absent in file references"
+    },
+    {
+      "id": "JPV-008",
+      "surface": "existing exclusions and safe citation control",
+      "expected": "sensitive file omitted; safe source/line/offset/hash exact"
+    }
+  ],
+  "parityGrid": {
+    "modes": [
+      "off",
+      "on",
+      "unavailable",
+      "timeout",
+      "malformed",
+      "unsupported-claim",
+      "bad-citation"
+    ],
+    "branches": [
+      "ordinary-static-review",
+      "actual-injection-block",
+      "actual-incomplete-coverage-hold"
+    ],
+    "cases": 21,
+    "proofLimit": "These are real auditor/authorization component noninterference tests; they do not replace the seven frozen real bundle install parity cases or new denied-install E2E coverage."
+  },
+  "totalTests": 29,
+  "broaderPending": [
+    "Independent citation/usefulness labels",
+    "Provider availability/paid evaluation",
+    "Full privacy surface and sink classification/catalog approval",
+    "CLI guard receipt-only raw finding fields and non-Jev report channels",
+    "Raw archive source is required package payload; metric says bundle metadata, not archives."
+  ]
+}
