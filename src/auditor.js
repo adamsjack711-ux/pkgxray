@@ -6,6 +6,7 @@ const { createExecutionGraph } = require("./execution-graph");
 const { compareProvenanceToRepository } = require("./attestation");
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("./credential-targets");
 const { inspectRuntimeLoaders } = require("./runtime-loaders");
+const { directHttpCalls } = require("./http-call-facts");
 const { withoutBlockListData } = require("./ip-policy-data");
 
 const VERDICT_ORDER = {
@@ -3266,7 +3267,9 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     contentEvalIndex >= 0 ? contentEvalIndex : normChanged ? findDynamicEval(normalized) : -1;
   const hasDynamicEval = dynamicEvalIndex >= 0;
   const hasLiteralEval = !hasDynamicEval && DYNAMIC_EVAL_REGEX.test(content);
+  const directHttp = directHttpCalls(content).calls[0];
   const hasNetwork =
+    Boolean(directHttp) ||
     testBoth(NETWORK_REGEX) ||
     SHELL_NETWORK_REGEX.test(content) ||
     testBoth(IMPORT_REMOTE_REGEX) ||
@@ -3425,7 +3428,8 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       severity: "info",
       category: "network-access",
       file: file.path,
-      snippet: snippetForPatterns(content, ["fetch(", "axios.", "http.request", "https.request"]),
+      snippet: directHttp ? clip(content.slice(directHttp.start, directHttp.end)) : snippetForPatterns(content, ["fetch(", "axios.", "http.request", "https.request"]),
+      ...(directHttp ? { line: directHttp.line } : {}),
       rationale: "Performs outbound network activity."
     });
   }
