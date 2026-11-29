@@ -1,7 +1,9 @@
-# Compatibility discovery checkpoint
+# Compatibility discovery checkpoint (historical)
 
-Product baseline: `116589c0adc6837e2fca06adeb48427d35d883cf`. This branch is a
-contract and discovery checkpoint, before optional-dependency implementation.
+Product baseline: `116589c0adc6837e2fca06adeb48427d35d883cf`. This file records the
+contract and discovery checkpoint before optional-dependency implementation.
+The implementation now lives on work/2.0-complete-optionals; its current results
+are recorded separately in ROOT-RESULTS.md.
 No `src/`, `bin/`, package version, runtime policy or deployed service changed.
 The existing core identity and six registered fixture gates remain unchanged.
 

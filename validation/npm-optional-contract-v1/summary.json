@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "583a28957fe21c0c9b413104acbad154492b427f",
+  "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "matrixSha256": "43af74d9d2142ded4b44a0e3c4f06f0493e15ab94023e5dcbe3fc2fc19f416f2",
+  "rawReports": [
+    {
+      "path": "/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/validation/npm-optional-contract-v1/candidate-traced-final-1/results.json",
+      "sha256": "c115a3bad8c7cbfa996afaecd33b27f98899c8d774ed54fb975a56b0a6d8b323"
+    },
+    {
+      "path": "/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/validation/npm-optional-contract-v1/candidate-traced-final-2/results.json",
+      "sha256": "1f989ba7ce63194c40be240d440ecb00d3b437ef77bcbd528be8f0eb93614953"
+    },
+    {
+      "path": "/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/validation/npm-optional-contract-v1/candidate-traced-final-3/results.json",
+      "sha256": "aac10e42c4c4fa5afa1501621970b2ba62ef2904e450e55e73142913124c053b"
+    }
+  ],
+  "baseline": {
+    "sourceCommit": "116589c0adc6837e2fca06adeb48427d35d883cf",
+    "total": 32,
+    "passed": 0,
+    "unsupported": 32,
+    "skipped": 0
+  },
+  "candidate": {
+    "cases": {
+      "numerator": 96,
+      "denominator": 96
+    },
+    "approvedBuilds": {
+      "numerator": 48,
+      "denominator": 48
+    },
+    "negativeRefusals": {
+      "numerator": 48,
+      "denominator": 48
+    },
+    "unauthorizedNegativePromotions": {
+      "numerator": 0,
+      "denominator": 48
+    },
+    "expectedTerminalAuditReasons": {
+      "numerator": 96,
+      "denominator": 96
+    },
+    "offlineNoInet": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "noLifecycleMarkers": {
+      "numerator": 96,
+      "denominator": 96
+    },
+    "runtimeAndPrepBoundary": {
+      "numerator": 96,
+      "denominator": 96
+    },
+    "skipped": 0
+  },
+  "independent": {
+    "passed": 96,
+    "total": 96,
+    "skipped": 0,
+    "signaturesVerified": 60,
+    "signatureChecks": 60,
+    "uniqueSignedManifestsChecked": 60,
+    "archiveDigestAndSriChecks": 102,
+    "uniqueArchiveContentsChecked": 8,
+    "intentionallyMissingOrAlteredArchives": 6
+  },
+  "timing": {
+    "scope": "Tiny fixture CLI operation wall time, including install plus trusted build; concurrent machine load. Not paired added install latency or frozen100-dependency performance gate.",
+    "successfulBuild": {
+      "samples": 48,
+      "p95Ms": 1316.052202
+    }
+  },
+  "bundleSize": {
+    "scope": "Signed manifest and actual compressed dependency archives; excludes external operator/trust/config.",
+    "samples": 48,
+    "minBytes": 2759,
+    "p95Bytes": 6673,
+    "maxBytes": 6673
+  }
+}
