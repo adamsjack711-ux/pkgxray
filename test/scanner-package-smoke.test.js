@@ -1,0 +1,50 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const os = require('node:os');
+const { EventEmitter } = require('node:events');
+const { PassThrough } = require('node:stream');
+const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, MODULES } = require('../scripts/validate-scanner-package');
+test('dry plan requires explicit run and argument parser rejects ambiguous input', async () => {
+  assert.deepEqual(parseArgs([]), { run: false });
+  assert.equal((await runSmoke()).mode, 'plan');
+  assert.equal(parseArgs(['--run']).run, true);
+  for (const args of [['--run', '--run'], ['--unknown'], ['--output'], ['--output', 'result.json']]) assert.throws(() => parseArgs(args));
+});
+test('all eleven runtime modules must be regular shipped files', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-test-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  assert.equal(MODULES.length, 11);
+  await assert.rejects(verifyRuntimeModules(root), { code: 'missing-runtime-module' });
+  for (const module of MODULES) { await fs.mkdir(path.dirname(path.join(root, module)), { recursive: true }); await fs.writeFile(path.join(root, module), ''); }
+  assert.deepEqual(await verifyRuntimeModules(root), MODULES);
+  await fs.unlink(path.join(root, MODULES[0])); await fs.symlink(path.join(root, MODULES[1]), path.join(root, MODULES[0]));
+  await assert.rejects(verifyRuntimeModules(root), { code: 'invalid-runtime-module' });
+});
+function fakeChild() { const child = new EventEmitter(); child.stdout = new PassThrough(); child.stderr = new PassThrough(); child.killed = false; child.kill = () => { child.killed = true; }; return child; }
+test('bounded subprocess terminates stalled children without returning their output', async () => {
+  const child = fakeChild();
+  const result = runBoundedCommand('trusted-node', [], { spawnImpl: () => child, timeoutMs: 10 });
+  child.stderr.write('private-error-marker');
+  await assert.rejects(result, error => error.code === 'subprocess-timeout' && !error.message.includes('private-error-marker'));
+  assert.equal(child.killed, true);
+});
+test('output cap kills child and does not include captured source in errors', async () => {
+  const child = fakeChild();
+  const result = runBoundedCommand('trusted-node', [], { spawnImpl: () => child, maxBytes: 8 });
+  child.stdout.write('private-source-marker');
+  await assert.rejects(result, { code: 'subprocess-output-limit' }); assert.equal(child.killed, true);
+});
+test('normal bounded command returns status and isolates stdout from stderr', async () => {
+  const child = fakeChild();
+  const result = runBoundedCommand('trusted-node', [], { spawnImpl: () => child });
+  child.stdout.write('{}'); child.stderr.write('diagnostic'); child.emit('close', 3, null);
+  assert.deepEqual(await result, { code: 3, signal: null, stdout: '{}', stderr: 'diagnostic' });
+});
+test('redaction assertion checks raw MCP envelope, nested fields and coverage claim', () => {
+  const good = { result: { structuredContent: { sourceEvidence: { contentReturned: false }, report: { verdict: 'review' } }, content: [{ text: 'safe summary' }] } };
+  assert.equal(assertRedacted(good, 'private-marker').report.verdict, 'review');
+  for (const bad of [ {}, { result: { structuredContent: { sourceEvidence: { contentReturned: true } } } }, { ...good, extra: 'private-marker' }, { ...good, extra: { nested: { snippet: 'hidden' } } } ]) assert.throws(() => assertRedacted(bad, 'private-marker'));
+});
