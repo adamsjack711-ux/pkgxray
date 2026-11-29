@@ -1,0 +1,2532 @@
+{
+  "schemaVersion": 1,
+  "harnessCommit": "4b919bdc8e096d6dff641229270776092be526f4",
+  "harnessFilesSha256": {
+    "build-fixture.js": "22bd3a89e650d705d03a0707f14e7d440295ebd9bc81c2b5b36e3693c7e5f275",
+    "run.py": "ee9a28f3a339a18aa9de3aa34170bc7120c3997838e7cd6f8de7fe8ee9277e18",
+    "job.js": "d07e4a808016779f7f19bf5ba6beccabb6b742dcd4d3bdcf83714736488fd2c5",
+    "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+    "setup-case.js": "ff8501aded1ea47a2638d57da254c746d704e35353561e32869f100045f695e9",
+    "entrypoint.sh": "649eb7ce8f3703b6f3aab43914a0b59db7df9bdf850e9e1ca97b6ac4cdb36cf6"
+  },
+  "contractId": "npm-complete-optionals-v1",
+  "matrixSha256": "43af74d9d2142ded4b44a0e3c4f06f0493e15ab94023e5dcbe3fc2fc19f416f2",
+  "sourceCommit": "116589c0adc6837e2fca06adeb48427d35d883cf",
+  "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/baseline-32-v2-y_vp4cwy",
+  "preparationNetwork": "none with in-container 127.0.0.1:8443 HTTPS fixture",
+  "offlineNetwork": "none; no registry/private key mounts",
+  "rows": [
+    {
+      "id": "OC-001",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:43.050Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 348.15575,
+      "stderr": ""
+    },
+    {
+      "id": "OC-002",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:44.095Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 328.234936,
+      "stderr": ""
+    },
+    {
+      "id": "OC-003",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-middle",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "artifactSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:44.958Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 354.198411,
+      "stderr": ""
+    },
+    {
+      "id": "OC-004",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-middle",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "artifactSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:46.361Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-middle",
+          "sha256": "7fb3483e07091346ec9dc8dc5c80678dc4630c6164947301184558e5395ee390",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 343.223672,
+      "stderr": ""
+    },
+    {
+      "id": "OC-005",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "inputSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "artifactSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:47.223Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 348.64225,
+      "stderr": ""
+    },
+    {
+      "id": "OC-006",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "inputSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "artifactSha256": "d3ccf0347e9307f6bffad5c3fc32656fb5bca21b0b9e146bd740604722bc19c5",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:48.476Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 350.350623,
+      "stderr": ""
+    },
+    {
+      "id": "OC-007",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "inputSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "artifactSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:49.332Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 349.132665,
+      "stderr": ""
+    },
+    {
+      "id": "OC-008",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "inputSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "artifactSha256": "c0790dc671cfa6641bfcb9977bc64816668d0e3684f494c2f33c227444dc9789",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:50.561Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "ee2beb3e0830ced3be93043923e13e2584b709a98b7e2e9e4b9276eca861ff62",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 347.953666,
+      "stderr": ""
+    },
+    {
+      "id": "OC-009",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "inputSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "artifactSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:51.405Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 350.462539,
+      "stderr": ""
+    },
+    {
+      "id": "OC-010",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "inputSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "artifactSha256": "65f8f956c48afd0077b418f04697de4e2ff3c0675c75f6ced709cf4d49203237",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:52.629Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 345.972668,
+      "stderr": ""
+    },
+    {
+      "id": "OC-011",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-parent/node_modules/fixture-middle",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/package.json": "fdc41b5f97ac7a89130dd71793351398e6234d7f931c46e8936a043c562b8e32",
+        "node_modules/fixture-parent/node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "inputSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "artifactSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:53.468Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 358.815365,
+      "stderr": ""
+    },
+    {
+      "id": "OC-012",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-parent/node_modules/fixture-middle",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/package.json": "fdc41b5f97ac7a89130dd71793351398e6234d7f931c46e8936a043c562b8e32",
+        "node_modules/fixture-parent/node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/node_modules/fixture-middle/node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "inputSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "artifactSha256": "de6c25c5da6c0322b373f51d3ff93e88e49b90e4108bb232059d5e35d7f390dc",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:54.860Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "09c32fb79fa900bd57332398fa9b8435cc1de32c5df439e3be73e8ab383b98d1",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-middle",
+          "sha256": "d98ec4cca9b2517e31bc0e37e3468e748d751bec71643dd5d69762e04e546427",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 348.792458,
+      "stderr": ""
+    },
+    {
+      "id": "OC-013",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/@fixture/leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/@fixture/leaf/package.json": "4253519fe05734031de0bb49846b3b11695464e1a8f5d121f7442cfab6892b77",
+        "node_modules/@fixture/leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/@fixture/leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "1dd8048d644ebb651c9f01cacb8fa4df18805e5fd7070c57bc914d041e68a43d",
+        "inputSha256": "1dd8048d644ebb651c9f01cacb8fa4df18805e5fd7070c57bc914d041e68a43d",
+        "artifactSha256": "1dd8048d644ebb651c9f01cacb8fa4df18805e5fd7070c57bc914d041e68a43d",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:55.703Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 341.267507,
+      "stderr": ""
+    },
+    {
+      "id": "OC-014",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/@fixture/leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/@fixture/leaf/package.json": "4253519fe05734031de0bb49846b3b11695464e1a8f5d121f7442cfab6892b77",
+        "node_modules/@fixture/leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/@fixture/leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "1dd8048d644ebb651c9f01cacb8fa4df18805e5fd7070c57bc914d041e68a43d",
+        "inputSha256": "1dd8048d644ebb651c9f01cacb8fa4df18805e5fd7070c57bc914d041e68a43d",
+        "artifactSha256": "1dd8048d644ebb651c9f01cacb8fa4df18805e5fd7070c57bc914d041e68a43d",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:56.780Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "@fixture/leaf",
+          "sha256": "3b32d02f4a84758512ed68135f05c427fc093f979e6e8d18970ab83b20be4fd2",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 344.148004,
+      "stderr": ""
+    },
+    {
+      "id": "OC-015",
+      "stage": "build",
+      "group": "positive",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "585c1c1d98aaaecad8a3d61f7aa5c623c1843357e9231e625ce0f52f60532f31",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "7f7813674ab1a2810bbb015db193c7dd99b13a8010e8372c962ca9a4419f097d",
+        "inputSha256": "7f7813674ab1a2810bbb015db193c7dd99b13a8010e8372c962ca9a4419f097d",
+        "artifactSha256": "7f7813674ab1a2810bbb015db193c7dd99b13a8010e8372c962ca9a4419f097d",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:57.633Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 346.016543,
+      "stderr": ""
+    },
+    {
+      "id": "OC-016",
+      "stage": "build",
+      "group": "positive",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": false,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "5e7ca9ca2a3332d163eeef475c311b62d9760d290013b974030e1321245cadda",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "585c1c1d98aaaecad8a3d61f7aa5c623c1843357e9231e625ce0f52f60532f31",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "7f7813674ab1a2810bbb015db193c7dd99b13a8010e8372c962ca9a4419f097d",
+        "inputSha256": "7f7813674ab1a2810bbb015db193c7dd99b13a8010e8372c962ca9a4419f097d",
+        "artifactSha256": "7f7813674ab1a2810bbb015db193c7dd99b13a8010e8372c962ca9a4419f097d",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:58.867Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-parent",
+          "sha256": "c30bdbdee18e88def231ff82c2f3f867b2fd2b91c9bdbd60c62b963a87c2496a",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        },
+        {
+          "name": "fixture-leaf",
+          "sha256": "93578f309bf98e06f4625979c944244eaa7f5007b44b68fa29e5dae3fc9bda5a",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 350.687122,
+      "stderr": ""
+    },
+    {
+      "id": "OC-017",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_DENIED",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-middle",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "2afcbe892e405cb8538476da41190b5de0cbd5bdd8b295d32222dab9d50208ca",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-middle/package.json": "a7b26d6d4c1ce12d85324c767606ef8a13f52cf0cd933a792a3e4b96b6a84eec",
+        "node_modules/fixture-middle/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-middle/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "inputSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "artifactSha256": "e16d7e80ea06dc41587c187c87392249749b95a4c8a37f98db799e0b253e9bce",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:38:59.727Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 354.455535,
+      "stderr": ""
+    },
+    {
+      "id": "OC-018",
+      "stage": "install",
+      "group": "negative",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:00.809Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 345.569502,
+      "stderr": ""
+    },
+    {
+      "id": "OC-019",
+      "stage": "install",
+      "group": "negative",
+      "cache": "warm",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:01.981Z"
+      },
+      "warmCacheEvidence": [
+        {
+          "name": "fixture-leaf",
+          "sha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+          "npmCachePopulated": true,
+          "scannerCachePopulated": true
+        }
+      ],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 401.020282,
+      "stderr": ""
+    },
+    {
+      "id": "OC-020",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REQUIRED_EVIDENCE_STALE",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:02.851Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 334.648471,
+      "stderr": ""
+    },
+    {
+      "id": "OC-021",
+      "stage": "verify",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:03.678Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 338.548216,
+      "stderr": ""
+    },
+    {
+      "id": "OC-022",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "75ba29cbb08818769bafe97a393b19bc03745218c57b325f6168eebd58927294",
+        "inputSha256": "75ba29cbb08818769bafe97a393b19bc03745218c57b325f6168eebd58927294",
+        "artifactSha256": "75ba29cbb08818769bafe97a393b19bc03745218c57b325f6168eebd58927294",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:04.510Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 342.573088,
+      "stderr": ""
+    },
+    {
+      "id": "OC-023",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "c69db9e9a7d7e7e78831f4fc22af74f3d112223586647ef982f37af61f6505ad",
+        "inputSha256": "c69db9e9a7d7e7e78831f4fc22af74f3d112223586647ef982f37af61f6505ad",
+        "artifactSha256": "c69db9e9a7d7e7e78831f4fc22af74f3d112223586647ef982f37af61f6505ad",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:05.342Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 342.851587,
+      "stderr": ""
+    },
+    {
+      "id": "OC-024",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf",
+        "node_modules/fixture-orphan"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-orphan/package.json": "ae5b69922fa5662b63519dd0b5c13feb208322c028981ff2dcd7b98968f6f838",
+        "node_modules/fixture-orphan/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-orphan/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "6b58b9ec37123aab488fb7a0b78496c030bb18974636b6596de66df9427fcb55",
+        "inputSha256": "6b58b9ec37123aab488fb7a0b78496c030bb18974636b6596de66df9427fcb55",
+        "artifactSha256": "6b58b9ec37123aab488fb7a0b78496c030bb18974636b6596de66df9427fcb55",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:06.195Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 348.816498,
+      "stderr": ""
+    },
+    {
+      "id": "OC-025",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-parent",
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-parent/package.json": "c93d38585ae4c4e1cecfedde53ce7b3430814c003cbeadca223d0538595bd1ff",
+        "node_modules/fixture-parent/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-parent/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751",
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "b57a2253c7932c88299a745b321ae49dc8607f668a77483853aa938e1f183efb",
+        "inputSha256": "b57a2253c7932c88299a745b321ae49dc8607f668a77483853aa938e1f183efb",
+        "artifactSha256": "b57a2253c7932c88299a745b321ae49dc8607f668a77483853aa938e1f183efb",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:07.015Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 341.32138,
+      "stderr": ""
+    },
+    {
+      "id": "OC-026",
+      "stage": "install",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "INSTALL_TREE_INCOMPLETE",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": false,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:07.865Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": false,
+      "elapsedMs": 343.838795,
+      "stderr": ""
+    },
+    {
+      "id": "OC-027",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "bddc3264247e8110cdf8a69d6d0eb83d632a6787093a0614a24787da6c1e8c49",
+        "inputSha256": "bddc3264247e8110cdf8a69d6d0eb83d632a6787093a0614a24787da6c1e8c49",
+        "artifactSha256": "bddc3264247e8110cdf8a69d6d0eb83d632a6787093a0614a24787da6c1e8c49",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:08.708Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 351.317829,
+      "stderr": ""
+    },
+    {
+      "id": "OC-028",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "f00ae2bfbaedfd2d165b8260a0e83b1601d6364b856310fc793339959f65e0d8",
+        "inputSha256": "f00ae2bfbaedfd2d165b8260a0e83b1601d6364b856310fc793339959f65e0d8",
+        "artifactSha256": "f00ae2bfbaedfd2d165b8260a0e83b1601d6364b856310fc793339959f65e0d8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:09.549Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 341.913297,
+      "stderr": ""
+    },
+    {
+      "id": "OC-029",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "e667a521209348715d733187c3f9772c0bcb2278881f4e42e98c21c58844fbb3",
+        "inputSha256": "e667a521209348715d733187c3f9772c0bcb2278881f4e42e98c21c58844fbb3",
+        "artifactSha256": "e667a521209348715d733187c3f9772c0bcb2278881f4e42e98c21c58844fbb3",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:10.373Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 335.008887,
+      "stderr": ""
+    },
+    {
+      "id": "OC-030",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "20b2af8e0f85b83382b6af8310e9dccfe0e57134e41fb48f14925d653ae73c2a",
+        "inputSha256": "20b2af8e0f85b83382b6af8310e9dccfe0e57134e41fb48f14925d653ae73c2a",
+        "artifactSha256": "20b2af8e0f85b83382b6af8310e9dccfe0e57134e41fb48f14925d653ae73c2a",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:11.214Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 346.760208,
+      "stderr": ""
+    },
+    {
+      "id": "OC-031",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "1b87cce02ec59c4aab80a54ac709566ffebe377084e515956edb5de2eca34db8",
+        "inputSha256": "1b87cce02ec59c4aab80a54ac709566ffebe377084e515956edb5de2eca34db8",
+        "artifactSha256": "1b87cce02ec59c4aab80a54ac709566ffebe377084e515956edb5de2eca34db8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:12.031Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 333.411929,
+      "stderr": ""
+    },
+    {
+      "id": "OC-032",
+      "stage": "prepare",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "actualStage": "prepare",
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "unsupported": true,
+      "unsupportedReason": "Baseline lacks policy-bound optional capability; actual refusal retained.",
+      "passed": false,
+      "skipped": false,
+      "preparation": {
+        "exit": 3,
+        "reason": "UNSUPPORTED_INPUT"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "ff852685ba97882cfab5c2e64187b777ac0759be2b8c2c202eb06ff5606ff619",
+        "inputSha256": "ff852685ba97882cfab5c2e64187b777ac0759be2b8c2c202eb06ff5606ff619",
+        "artifactSha256": "ff852685ba97882cfab5c2e64187b777ac0759be2b8c2c202eb06ff5606ff619",
+        "decisions": [],
+        "issuedAt": "2026-11-29T22:39:12.864Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": null,
+      "npmFaultProofPass": true,
+      "elapsedMs": 343.541461,
+      "stderr": ""
+    }
+  ],
+  "total": 32,
+  "passed": 0,
+  "unsupported": 32,
+  "skipped": 0
+}
