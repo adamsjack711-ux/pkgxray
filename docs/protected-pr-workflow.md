@@ -89,3 +89,5 @@ adapter parsing and fail-closed control flow, not real root ownership, Docker
 confinement, GitHub event authenticity or deployment. Real disposable Linux
 runner traces and the frozen local runner matrix are separate evidence. No Socket
 parity or universal PR/install enforcement is claimed.
+
+GitHub's current [pull_request_target guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) explains why privileged review must never execute PR code. The [Actions policies documentation](https://docs.github.com/en/actions/concepts/about-actions-policies) also announces a default public-repository restriction on that event from December 2, 2026. This inactive example does not establish that the repository's current execution policy permits it; policy compatibility and hosted execution must be assessed before any activation.
