@@ -1,0 +1,248 @@
+{
+  "kind": "synthetic-evaluator-tests-only",
+  "total": 17,
+  "passed": 17,
+  "skipped": 0,
+  "outcomes": [
+    {
+      "id": "empty-evidence",
+      "expected": {
+        "id": "empty-evidence",
+        "expectedReady": false,
+        "expectedReason": "MISSING_EVIDENCE"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "MISSING_EVIDENCE"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "zero-denominator",
+      "expected": {
+        "id": "zero-denominator",
+        "expectedReady": false,
+        "expectedReason": "INVALID_MEASUREMENT"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "INVALID_MEASUREMENT"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "missing-artifact",
+      "expected": {
+        "id": "missing-artifact",
+        "expectedReady": false,
+        "expectedReason": "ARTIFACT_MISSING"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "ARTIFACT_MISSING"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "altered-artifact",
+      "expected": {
+        "id": "altered-artifact",
+        "expectedReady": false,
+        "expectedReason": "ARTIFACT_DIGEST_MISMATCH"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "ARTIFACT_DIGEST_MISMATCH"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "stale-runtime",
+      "expected": {
+        "id": "stale-runtime",
+        "expectedReady": false,
+        "expectedReason": "SOURCE_MISMATCH"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "SOURCE_MISMATCH"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "synthetic-independent-claim",
+      "expected": {
+        "id": "synthetic-independent-claim",
+        "expectedReady": false,
+        "expectedReason": "EVIDENCE_KIND_MISMATCH"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "EVIDENCE_KIND_MISMATCH"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "skipped-case",
+      "expected": {
+        "id": "skipped-case",
+        "expectedReady": false,
+        "expectedReason": "SKIPPED_CASES"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "SKIPPED_CASES"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "partial-platform-matrix",
+      "expected": {
+        "id": "partial-platform-matrix",
+        "expectedReady": false,
+        "expectedReason": "INCOMPLETE_COVERAGE"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "INCOMPLETE_COVERAGE"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "too-few-timing-pairs",
+      "expected": {
+        "id": "too-few-timing-pairs",
+        "expectedReady": false,
+        "expectedReason": "INSUFFICIENT_SAMPLES"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "INSUFFICIENT_SAMPLES"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "missing-real-observation-period",
+      "expected": {
+        "id": "missing-real-observation-period",
+        "expectedReady": false,
+        "expectedReason": "INSUFFICIENT_OBSERVATION"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "INSUFFICIENT_OBSERVATION"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "one-clean-repeat",
+      "expected": {
+        "id": "one-clean-repeat",
+        "expectedReady": false,
+        "expectedReason": "INSUFFICIENT_REPEATS"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "INSUFFICIENT_REPEATS"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "unknown-not-zero",
+      "expected": {
+        "id": "unknown-not-zero",
+        "expectedReady": false,
+        "expectedReason": "INVALID_MEASUREMENT"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "INVALID_MEASUREMENT"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "good-rate-record",
+      "expected": {
+        "id": "good-rate-record",
+        "expectedMetricPassed": true,
+        "expectedOverallReady": false
+      },
+      "actual": {
+        "overallReady": false,
+        "metricPassed": true,
+        "reason": "TARGET_MET"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "good-zero-count-record",
+      "expected": {
+        "id": "good-zero-count-record",
+        "expectedMetricPassed": true,
+        "expectedOverallReady": false
+      },
+      "actual": {
+        "overallReady": false,
+        "metricPassed": true,
+        "reason": "TARGET_MET"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "failing-threshold",
+      "expected": {
+        "id": "failing-threshold",
+        "expectedReady": false,
+        "expectedReason": "TARGET_NOT_MET"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "TARGET_NOT_MET"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "traversal-or-symlink-proof",
+      "expected": {
+        "id": "traversal-or-symlink-proof",
+        "expectedReady": false,
+        "expectedReason": "ARTIFACT_OUTSIDE_ROOT"
+      },
+      "actual": {
+        "overallReady": false,
+        "reason": "ARTIFACT_OUTSIDE_ROOT"
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "all-metrics-valid-unit-fixture",
+      "expected": {
+        "id": "all-metrics-valid-unit-fixture",
+        "expectedReady": true,
+        "note": "Synthetic evaluator test only; never published as actual readiness."
+      },
+      "actual": {
+        "overallReady": true,
+        "reason": "UNIT_FIXTURE_ONLY"
+      },
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}

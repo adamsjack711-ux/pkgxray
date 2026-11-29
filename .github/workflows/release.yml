@@ -24,6 +24,9 @@ on:
       - "scripts/verify-release.js"
       - "scripts/check-packed-runtime.js"
       - "test/release-checks.test.js"
+      - "scripts/v2-readiness.mjs"
+      - "ci/v2-readiness-v1/**"
+      - "test/v2-readiness.test.mjs"
       - "package.json"
       - "server.json"
   release:
@@ -52,6 +55,9 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: "22"
+      - name: Require measured readiness for major version 2 and later
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
+        run: node scripts/v2-readiness.mjs --for-release
       - name: Tests
         run: |
           npm run lint

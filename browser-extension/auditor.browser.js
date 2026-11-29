@@ -6425,7 +6425,17 @@ const SECRET = 1, REMOTE = 2, ENV = 4;
 const clean = () => ({ bits: 0 });
 const tagged = kind => ({ bits: 0, kind });
 const literal = value => ({ bits: 0, value });
-const secretKey = key => /TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL/i.test(key);
+// Existing credential spellings remain recognized. Additional credential names
+// use a terminal component boundary: API_KEY_ID / AUTHORIZATION_MODE describe
+// metadata, while provider prefixes and camelCase API keys remain detectable.
+function isSensitiveEnvironmentKey(key) {
+  if (/TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL/i.test(key)) return true;
+  // New spellings are terminal components (at most 26 characters). Bound the
+  // extra normalization work even when a source literal has a huge key.
+  const terminal = String(key).slice(-128);
+  const normalized = terminal.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase();
+  return /(?:^|[_-])(?:API[_-]?KEY|AUTHORIZATION|PASSPHRASE|PRIVATE[_-](?:SIGNING|ENCRYPTION)[_-]KEY)$/.test(normalized);
+}
 function stateContext() { return { copies: new Map(), joins: new Map(), work: 0 }; }
 function stateTick(context, depth) {
   if (++context.work > 40000 || depth > 128) throw new Error('flow state budget');
@@ -6536,7 +6546,7 @@ function property(object, key) {
   if (typeof object.value === 'string' && ['toLowerCase', 'toUpperCase'].includes(key)) {
     return { bits: object.bits, kind: 'string-method', method: key, target: object };
   }
-  if (object.kind === 'env') return key === undefined || secretKey(String(key)) ? { bits: SECRET } : clean();
+  if (object.kind === 'env') return key === undefined || isSensitiveEnvironmentKey(key) ? { bits: SECRET } : clean();
   if (object.kind === 'map' && ['get', 'set'].includes(key)) return { bits: object.bits, kind: `map-${key}`, target: object };
   if (object.kind === 'Object' && ['values', 'entries'].includes(key)) return tagged(`object-${key}`);
   if (object.kind === 'Array' && ['of', 'from'].includes(key)) return tagged(`array-${key}`);
@@ -6695,8 +6705,10 @@ function createFlowAnalysis(files) {
           Boolean((callee.bits | value.bits) & (SECRET | ENV | REMOTE)));
         return merge(...callee.alternatives.map(fn => callValue(node, fn, args)));
       }
-      if (callee.kind === 'require') return load(args[0]?.value);
-      if (callee.kind === 'builtin-loader') return load(args[0]?.value);
+      if (['require', 'builtin-loader'].includes(callee.kind)) {
+        if (typeof args[0]?.value !== 'string') gap('dynamic module load', node);
+        return load(args[0]?.value);
+      }
       if (callee.kind === 'require-factory') return tagged('require');
       if (callee.kind === 'reflect-get') return property(args[0] || clean(), args[1]?.value);
       if (['reflect-apply', 'reflect-construct'].includes(callee.kind)) {
@@ -7187,12 +7199,12 @@ function createFlowAnalysis(files) {
   }
   return { analyze };
 }
-module.exports = { createFlowAnalysis };
+module.exports = { createFlowAnalysis, isSensitiveEnvironmentKey };
 
 return module.exports; })();
 pure["./sensitive-flows"] = (() => { const module = {exports:{}}; const exports = module.exports; const require = key => pure[key];
 "use strict";
-const { createFlowAnalysis } = pure['./flow-analysis'];
+const { createFlowAnalysis, isSensitiveEnvironmentKey } = require("./flow-analysis");
 const { shellUploadHints } = require("./shell-flows");
 
 // Bounded lexical flow hints, not a JavaScript parser or proof of exfiltration.
@@ -7258,7 +7270,7 @@ function lexicalFlowHints(source) {
       if (v(comma) !== ',' || tokens[comma + 1]?.kind !== 'string' || v(comma + 2) !== ')') return null;
       const key = v(comma + 1);
       end = comma + 3;
-      if (objectProperty?.name === 'env') return { kind: /(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL)/i.test(key) ? 'secret' : 'public', end };
+      if (objectProperty?.name === 'env') return { kind: isSensitiveEnvironmentKey(key) ? 'secret' : 'public', end };
       if (key !== 'env') return { kind: 'public', end };
     }
     else if (v(n) === 'process') { const p = property(n + 1); if (p?.name !== 'env') return null; end = p.end; }
@@ -7267,7 +7279,7 @@ function lexicalFlowHints(source) {
     else return null;
     const p = property(end);
     if (!p) return { kind: 'env', end };
-    return { kind: /(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL)/i.test(p.name) ? 'secret' : 'public', end: p.end };
+    return { kind: isSensitiveEnvironmentKey(p.name) ? 'secret' : 'public', end: p.end };
   }
   function taint(start, end) {
     for (let n = start; n < end; n++) {
@@ -7309,7 +7321,7 @@ function lexicalFlowHints(source) {
           bindings.push([key, name]);
         }
         if (k === end) for (const [key, name] of bindings) {
-          if (!declarations.has(name) && /(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL)/i.test(key)) aliases.set(name, 'secret');
+          if (!declarations.has(name) && isSensitiveEnvironmentKey(key)) aliases.set(name, 'secret');
         }
       }
     }
