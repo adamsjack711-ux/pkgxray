@@ -61,7 +61,9 @@ input and creates `~/.config/pkgxray/typesafe-api-key` with mode 0600. Set the
 operator environment variable `PKGXRAY_JEV_KEY_FILE` to that absolute path.
 Group/world-readable files, symlinks and files owned by another user are refused
 on platforms supporting those filesystem checks. `TYPESAFE_API_KEY` takes
-precedence over the key file.
+precedence over the key file. On Windows, use `TYPESAFE_API_KEY`: Node does not
+expose the POSIX private-file permissions required by this key-file reader, so
+that path fails closed.
 Key-file opens are nonblocking and reads are capped at 8 KiB, including if a
 file grows during the read. Non-regular files are refused. Invalid header
 characters and oversized API keys are rejected before any request.

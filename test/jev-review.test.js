@@ -119,8 +119,12 @@ test("operator key file is private, regular and cannot be supplied by package ev
     assert.equal(options.headers.Authorization, "Bearer private-test-key");
     return answer(JSON.parse(options.body));
   };
-  assert.equal((await reviewWithJev(evidence, {}, { request })).status, "completed");
-  if (process.platform !== "win32") {
+  // Windows does not expose POSIX private-file permissions through Node.
+  // Keep the credential reader fail-closed and verify that no request is made.
+  if (process.platform === "win32") {
+    assert.equal((await reviewWithJev(evidence, {}, { request: () => assert.fail("unverifiable private key file sent") })).reason, "missing-or-invalid-api-key");
+  } else {
+    assert.equal((await reviewWithJev(evidence, {}, { request })).status, "completed");
     fs.chmodSync(file, 0o644);
     assert.equal((await reviewWithJev(evidence, {}, { request })).reason, "missing-or-invalid-api-key");
     fs.chmodSync(file, 0o600);
