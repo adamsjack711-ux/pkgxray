@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.2",
+  "frozenAt": "2026-11-29",
+  "baselineCommit": "9b1bc47",
+  "labelSource": "Harmless own-audit policy-map prototype regression, separate from frozen v1/v1.1 cases.",
+  "cases": [
+    ["unmapped-constructor-category","review",3,"UPDATE_POLICY_UNAVAILABLE"],
+    ["explicit-constructor-category-block","block",2,"UPDATE_POLICY_BLOCK"]
+  ],
+  "invariant": "Only explicitly configured own category properties can provide a policy action; inherited Object.prototype properties are never policy."
+}
