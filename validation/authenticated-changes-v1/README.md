@@ -1,6 +1,6 @@
 # Authenticated changes local acceptance evidence
 
-Frozen contracts precede runtime implementation or the corresponding requested correction: v1 `5696ea2`, v1.1 `957de93`, v1.2 `60a0b95`. Baseline `bafd45ba3789118887c93288ca07a5bbfca885e9`, exported with git archive, has runtime build `3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0`. Final runtime build `b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73` was tested at `c3ab0b40bb90a3d3739b69dd79dc692e1f9b2fed`; all three main reports confirm runtime bytes remained stable.
+Frozen contract commits are v1 `5696ea2`, v1.1 `957de93`, and v1.2 `60a0b95`. Original v1 preceded runtime implementation; v1.2 preceded its measured corrections. The v1.1 identity correction was already being authored in parallel when its contract was frozen, so no test-first implementation-order claim is made for that fix. Baseline `bafd45ba3789118887c93288ca07a5bbfca885e9`, exported with git archive, has runtime build `3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0`. Final runtime build `b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73` was tested at `c3ab0b40bb90a3d3739b69dd79dc692e1f9b2fed`; all three main reports confirm runtime bytes remained stable.
 
 | Group | Baseline | Final | Skips |
 |---|---:|---:|---:|
