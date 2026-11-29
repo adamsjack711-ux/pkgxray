@@ -10,7 +10,7 @@
 // the list was captured) are recorded as `error`, never counted as a block.
 //
 // Usage:
-//   node scripts/validate-at-scale.js [--ecosystem <npm|pypi>] [--list <file>]
+//   node scripts/validate-at-scale.js [--ecosystem <npm|pypi>] [--pypi-artifact auto|sdist|wheel] [--list <file>]
 //        [--limit N] [--concurrency N] [--timeout-ms N] [--out-dir <dir>]
 //        [--cohort <name>] [--emit-stats <file> --run-id <id>]
 //
@@ -48,6 +48,7 @@ const ECOSYSTEMS = {
 function parseArgs(argv) {
   const a = {
     ecosystem: 'npm',
+    pypiArtifact: null,
     list: null, // resolved from --ecosystem after the loop unless overridden
     limit: Infinity,
     concurrency: 6,
@@ -61,6 +62,7 @@ function parseArgs(argv) {
     const v = argv[i + 1];
     switch (argv[i]) {
       case '--ecosystem': a.ecosystem = String(v).toLowerCase(); i++; break;
+      case '--pypi-artifact': a.pypiArtifact = v; i++; break;
       case '--list': a.list = path.resolve(v); i++; break;
       case '--limit': a.limit = Number(v); i++; break;
       case '--concurrency': a.concurrency = Number(v); i++; break;
@@ -70,7 +72,7 @@ function parseArgs(argv) {
       case '--emit-stats': a.emitStats = path.resolve(v); i++; break;
       case '--run-id': a.runId = v; i++; break;
       case '--help': case '-h':
-        console.log('node scripts/validate-at-scale.js [--ecosystem npm|pypi] [--list f] [--limit N] [--concurrency N] [--timeout-ms N] [--out-dir d] [--cohort name] [--emit-stats f --run-id id]');
+        console.log('node scripts/validate-at-scale.js [--ecosystem npm|pypi] [--pypi-artifact auto|sdist|wheel] [--list f] [--limit N] [--concurrency N] [--timeout-ms N] [--out-dir d] [--cohort name] [--emit-stats f --run-id id]');
         process.exit(0);
       default:
         console.error('unknown arg:', argv[i]); process.exit(2);
@@ -81,6 +83,8 @@ function parseArgs(argv) {
     console.error(`unknown --ecosystem "${a.ecosystem}" (expected: ${Object.keys(ECOSYSTEMS).join(', ')})`);
     process.exit(2);
   }
+  if (a.pypiArtifact !== null && (a.ecosystem !== 'pypi' || !['auto','sdist','wheel'].includes(a.pypiArtifact))) throw new Error('--pypi-artifact requires --ecosystem pypi and auto, sdist or wheel');
+  if ((a.limit !== Infinity && (!Number.isInteger(a.limit) || a.limit < 1)) || !Number.isInteger(a.concurrency) || a.concurrency < 1 || a.concurrency > 16 || !Number.isInteger(a.timeoutMs) || a.timeoutMs < 1) throw new Error('Invalid bounded scan count, concurrency or timeout');
   a.scheme = eco.scheme;
   // Default the corpus list to the ecosystem's canonical top-list unless the
   // caller passed an explicit --list.
@@ -112,16 +116,24 @@ function readList(file, limit) {
 }
 
 // Run one guard, resolve to a normalized result record.
-function guardOne(pkg, timeoutMs, scheme) {
+function guardArguments(pkg, scheme, pypiArtifact) {
+  const args = [AUDIT, 'guard', `${scheme}:${pkg}`, '--format', 'json', '--receipt-only'];
+  if (pypiArtifact) {
+    if (scheme !== 'pypi' || !['auto','sdist','wheel'].includes(pypiArtifact)) throw new Error('Invalid PyPI artifact selection');
+    args.push('--pypi-artifact',pypiArtifact);
+  }
+  return args;
+}
+function guardOne(pkg, timeoutMs, scheme, scanOptions = {}) {
   return new Promise((resolve) => {
     const started = Date.now();
-    const child = spawn(process.execPath, [AUDIT, 'guard', `${scheme}:${pkg}`, '--format', 'json'], {
+    const child = spawn(process.execPath, guardArguments(pkg,scheme,scanOptions.pypiArtifact), {
       cwd: ROOT,
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: process.platform !== 'win32',
     });
-    let out = '', err = '';
-    let timedOut = false;
+    let out = '', err = '', outputBytes = 0;
+    let timedOut = false, outputExceeded = false;
     const killer = setTimeout(() => {
       timedOut = true;
       try {
@@ -129,13 +141,23 @@ function guardOne(pkg, timeoutMs, scheme) {
         else process.kill(-child.pid, 'SIGKILL');
       } catch {}
     }, timeoutMs);
-    child.stdout.on('data', (c) => { out += c; });
-    child.stderr.on('data', (c) => { err += c; });
+    child.stdout.setEncoding('utf8'); child.stderr.setEncoding('utf8');
+    child.stdout.on('data', c => {
+      outputBytes += Buffer.byteLength(c);
+      if (outputBytes > 16 * 1024 * 1024) {
+        outputExceeded = true;
+        try { if (process.platform === 'win32') child.kill('SIGKILL'); else process.kill(-child.pid,'SIGKILL'); } catch {}
+        return;
+      }
+      if (!outputExceeded) out += c;
+    });
+    child.stderr.on('data', c => { err = (err+c).slice(-64*1024); });
     child.on('close', (code, signal) => {
       clearTimeout(killer);
       const ms = Date.now() - started;
       let rec = { package: pkg, decision: 'error', grade: null, score: null, findings: [], ms, exit: code, error: null };
       try {
+        if (timedOut || outputExceeded) throw new Error("Guard capture did not complete within bounds");
         const j = JSON.parse(out);
         const r = j.report || {};
         rec.reference = j.reference || `${scheme}:${pkg}`;
@@ -143,6 +165,10 @@ function guardOne(pkg, timeoutMs, scheme) {
         rec.artifactSha256 = j.approval?.artifactSha256 || j.resolved?.sha256 || null;
         rec.engine = j.assessment?.engine || null;
         rec.sourceCoverage = j.sourceCoverage || null;
+        rec.artifactSelection = scanOptions.pypiArtifact || (scheme === 'pypi' ? 'auto' : null);
+        rec.artifact = j.resolved ? { filename:j.resolved.artifactFilename || null, format:j.resolved.archiveFormat || null,
+          integrity:j.resolved.integrity || null, sha256:j.resolved.sha256 || null,
+          wheelRecord:j.resolved.wheelRecordIntegrity || null } : null;
         // A verdict that carries scanError is guard failing CLOSED (fetch/OSV
         // outage -> review), not an analyzed package. Counting it as a real
         // review would silently inflate the calibration denominator — record
@@ -157,7 +183,7 @@ function guardOne(pkg, timeoutMs, scheme) {
         rec.score = r.score ?? null;
         rec.findings = (r.findings || []).map((f) => ({ severity: f.severity, category: f.category, file: f.file, rationale: f.rationale }));
       } catch {
-        rec.error = (timedOut
+        rec.error = (outputExceeded ? 'guard output exceeded 16MiB capture bound' : timedOut
           ? `timeout after ${timeoutMs}ms`
           : err.trim().split('\n').pop() || `no-json (exit ${code}, signal ${signal || 'none'})`).slice(0, 200);
       }
@@ -171,13 +197,13 @@ function guardOne(pkg, timeoutMs, scheme) {
 }
 
 // Bounded-concurrency pool with a live progress line.
-async function runPool(pkgs, concurrency, timeoutMs, scheme, onResult) {
+async function runPool(pkgs, concurrency, timeoutMs, scheme, onResult, scanOptions = {}) {
   let idx = 0, done = 0;
   const total = pkgs.length;
   async function worker() {
     while (idx < total) {
       const my = idx++;
-      const rec = await guardOne(pkgs[my], timeoutMs, scheme);
+      const rec = await guardOne(pkgs[my], timeoutMs, scheme, scanOptions);
       done++;
       onResult(rec);
       if (done % 10 === 0 || done === total) {
@@ -405,7 +431,8 @@ async function main() {
   fs.mkdirSync(a.outDir, { recursive: true });
   const jsonlPath = path.join(a.outDir, 'results.jsonl');
   const reportPath = path.join(a.outDir, 'report.md');
-  const stream = fs.createWriteStream(jsonlPath);
+  if (fs.existsSync(reportPath)) throw new Error('Output directory already contains a report; choose a new run directory');
+  const stream = fs.createWriteStream(null,{fd:fs.openSync(jsonlPath,'wx',0o600),autoClose:true});
 
   console.error(`validating ${pkgs.length} ${a.ecosystem} packages (concurrency ${a.concurrency}, timeout ${a.timeoutMs}ms) …`);
   const results = [];
@@ -413,7 +440,7 @@ async function main() {
   await runPool(pkgs, a.concurrency, a.timeoutMs, a.scheme, (rec) => {
     results.push(rec);
     stream.write(JSON.stringify(rec) + '\n');
-  });
+  }, a);
   await new Promise((res) => stream.end(res));
   const wallMs = Date.now() - t0;
 
@@ -445,4 +472,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(2); });
-module.exports = { buildReport };
+module.exports = { buildReport, guardArguments };
