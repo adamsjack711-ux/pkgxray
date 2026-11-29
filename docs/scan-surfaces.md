@@ -52,7 +52,7 @@ Full module semantics, import resolution, general dynamic execution and
 credential/network data flow remain unmodeled. A complete byte collection is
 not complete behavior analysis. The hold applies even to wheels containing no collected `.py` files.
 
-## Local workflows, skills, Rust and Go
+## Local workflows, skills, Rust/Go and VSIX updates
 
 ```sh
 node bin/audit.js scan actions /path/to/project --jev-review-dry-run
@@ -60,6 +60,8 @@ node bin/audit.js scan skills /path/to/skill-or-plugin --jev-review-dry-run
 node bin/audit.js scan rust-go /path/to/project --jev-review-dry-run
 node bin/audit.js scan rust-go /path/to/go.mod --no-vulnerability-check --format json
 node bin/audit.js scan rust-go /path/to/go.sum --no-vulnerability-check --format json
+node bin/audit.js scan rust-go /path/to/rust-project --verify-artifacts --jev-review-dry-run
+node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix --jev-review-dry-run
 ```
 
 - **Actions:** scans `.github/workflows/*.yml` and `.yaml` with a bounded block
@@ -86,9 +88,18 @@ node bin/audit.js scan rust-go /path/to/go.sum --no-vulnerability-check --format
   candidates and retain unmatched `go.sum` records as separate inventory.
   Replacement, exclusion, workspace and unsupported syntax leave identities
   unresolved. Explicit `go.sum` scans retain inventory semantics: candidates can
-  be stale or metadata-only. Neither mode proves selected versions or symbol reachability. No dependency artifacts are fetched,
-  checksums verified, or build tools executed.
+  be stale or metadata-only. Neither mode proves selected versions or symbol reachability.
+  Default scans do not download dependency artifacts. Explicit `--verify-artifacts`
+  downloads selected public Cargo archives, verifies Cargo.lock SHA-256 and
+  declared manifest identity, and inspects bounded source. Go h1 verification and
+  native semantics remain unresolved. No build tools or target code execute.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
+- **VSIX updates:** reuses the existing offline comparison core on a before/after
+  archive pair. The adapter preserves static comparison identity, floors prototype
+  SAFE to REVIEW, preserves BLOCK, and optionally samples before/after source for
+  Jev outside the offline workers. It does not install/load an extension or verify
+  publisher trust. Full raw prototype diffs/manifest values are omitted from the
+  remote result. [VSIX/Jev boundary](experimental/vsix-jev-adapter.md).
 
 CLI exit codes are 2 for BLOCK, 3 for REVIEW or an incomplete scan, and 1 for
 invalid arguments. These scans do not support converting a REVIEW into an
@@ -118,11 +129,15 @@ failures with no returned excerpts mark exact marker coverage as unknown rather
 than inventing a sampling miss. Explicit `--live` is limited to committed
 synthetic strings and bounded API work. [Evaluation scope](experimental/jev-surface-evaluation.md).
 
-The scanners are exposed on the **local stdio MCP server** only. Set trusted
+These filesystem-backed scans are available through the CLI and opt-in
+**local stdio MCP server**. Set trusted
 `PKGXRAY_SURFACE_SCANS=1` to enable `audit_local_supply_chain_surface`, with
-`surface: "actions" | "skills" | "rust-go"` and `targetPath` under the server's
+`surface: "actions" | "skills" | "rust-go" | "vsix"` and `targetPath` under the server's
 operator-approved roots. The tool follows the existing `audit` tool permission.
-Rust/Go can set `vulnerabilityCheck: false`. Optional `jevReview: "preview"`
+Rust/Go can set `vulnerabilityCheck: false` and explicitly request
+`verifyArtifacts: true` for bounded Cargo acquisition. VSIX uses `targetPath`
+for the after archive and requires `baselinePath` for the before archive; both
+must be regular files under operator-approved roots. Optional `jevReview: "preview"`
 returns references, not source text; `"live"` also requires the existing trusted
 `PKGXRAY_JEV_REVIEW=1`. Source maps, finding snippets and Jev excerpt text are
 removed from MCP output. Callers cannot supply keys, endpoints or trusted test
@@ -130,7 +145,7 @@ options. One surface scan runs at a time per MCP process.
 
 The PyPI guard accepts `pypiArtifact: "auto" | "sdist" | "wheel"` alongside its
 existing Jev option. The hosted MCP and website do not expose these local scans.
-Existing VSIX update-review work remains separate and is not replaced here.
+The original VSIX offline UI remains separate; its core is reused by the new adapter.
 
 ## Validation
 
@@ -138,9 +153,26 @@ Existing VSIX update-review work remains separate and is not replaced here.
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The expanded integration checkout passed 1,361 tests with five existing
+The expanded integration checkout passed 1,392 tests with five existing
 optional/platform skips, repository lint, and the 88-case static benchmark gate.
-The focused Python/Actions/Jev/browser/CLI/MCP set passed 72 tests.
+The suite includes VSIX pair/root/redaction tests, Cargo checksum/archive/identity
+checks, and offline validation-runner tests.
+
+Real-world checks are recorded separately from automated tests:
+
+- [Eight public Python wheels](../validation/python-public-2026-11-29/README.md):
+  registry/RECORD verification completed; all REVIEW, no high findings; one Python
+  analysis-token bound. Controls are unlabelled, not accuracy ground truth.
+- [Live 19-case Jev synthetic pass](../validation/jev-surfaces-2026-11-29/README.md):
+  31 requests, one sampled injection below the unvalidated 0.8 threshold, three
+  unscored selection/privacy probes. Static authority unchanged.
+- [Historical third-party source check](../validation/external-static-2026-11-29/README.md):
+  seven malicious-labeled REVIEW holds, zero BLOCK, one extraction-bound rejection.
+  REVIEW is not a confirmed malware detection. Per-case malicious details are private.
+- [One public Cargo artifact](../validation/cargo-artifact-2026-11-29/README.md):
+  exact registry/checksum/manifest consistency and bounded source collection;
+  semantic REVIEW retained. One unlabelled control does not establish accuracy.
+
 
 Tests use inert fixtures and mocked Jev/OSV transports. They establish integration,
 resource boundaries and unchanged authorization, not detection accuracy. A manual

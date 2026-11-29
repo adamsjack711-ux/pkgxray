@@ -152,3 +152,78 @@ test("explicit go.mod requirements work through CLI and local MCP without select
     assert.equal(result.result.structuredContent.jevReview.contentReturned,false);
   } finally { await client.close(); }
 });
+
+test("VSIX update CLI/MCP keeps both roots constrained and Jev independent of comparison identity", async t => {
+  const f = await fixture(t);
+  const { fixtures } = require("./helpers/vsix-fixture");
+  const sample = fixtures(), before = path.join(f.root,"before.vsix"), after = path.join(f.root,"after.vsix");
+  fs.writeFileSync(before,sample.old); fs.writeFileSync(after,sample.benign);
+  const cli = spawnSync(process.execPath,["--require",f.preload,path.resolve(__dirname,"../bin/audit.js"),"scan","vsix",after,"--baseline",before,"--format","json","--jev-review-dry-run"],{cwd:f.root,env:f.env,encoding:"utf8",timeout:20000});
+  assert.equal(cli.status,3,cli.stdout+cli.stderr);
+  const scan = JSON.parse(cli.stdout);
+  assert.equal(scan.scanError,undefined,cli.stdout);
+  assert.equal(scan.decision,"review");
+  assert.equal(scan.comparison.rawVerdict,"safe");
+  assert.equal(scan.comparison.installationAuthorized,false);
+  assert.equal(scan.jevReview.status,"preview");
+  const client = start("static",{cwd:f.root,execArgv:["--require",f.preload],env:f.env});
+  try {
+    await client.init();
+    const args = {surface:"vsix",targetPath:after,baselinePath:before,outputFormat:"json"};
+    const call = extra => client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:{...args,...extra}});
+    const plain = (await call({})).result.structuredContent;
+    assert.equal(plain.comparison.reviewId,scan.comparison.reviewId);
+    for (const mode of ["preview","live"]) {
+      const reply = await call({jevReview:mode});
+      const result = reply.result.structuredContent;
+      assert.equal(result.comparison.reviewId,plain.comparison.reviewId);
+      assert.equal(result.decision,plain.decision);
+      assert.deepEqual(result.assessment.authorization,plain.assessment.authorization);
+      assert.equal(result.jevReview.status,mode === "preview" ? "preview" : "completed");
+      assert.equal(result.sourceEvidence.contentReturned,false);
+      assert.ok(!JSON.stringify(reply).includes("Synthetic offline fixture"));
+      assert.equal(result.comparison.inventory,undefined);
+      assert.equal(result.comparison.scans,undefined);
+    }
+    for (const extra of [{baselinePath:path.dirname(f.root)},{baselinePath:undefined},{baselinePath:f.root},{targetPath:f.root},{surface:"skills"},{verifyArtifacts:true}]) {
+      const rejected = await call(extra);
+      assert.equal(rejected.error.code,-32602);
+    }
+  } finally { await client.close(); }
+  const missing = spawnSync(process.execPath,[path.resolve(__dirname,"../bin/audit.js"),"scan","vsix",after,"--format","json"],{cwd:f.root,env:f.env,encoding:"utf8"});
+  assert.equal(missing.status,1);
+});
+
+test("Cargo artifact verification is explicit through CLI/MCP and missing checksums never authorize downloads", async t => {
+  const f = await fixture(t);
+  const cliPath = path.resolve(__dirname,"../bin/audit.js");
+  const run = extra => spawnSync(process.execPath,["--require",f.preload,cliPath,"scan","rust-go",f.root,"--format","json","--no-vulnerability-check",...extra],{cwd:f.root,env:f.env,encoding:"utf8",timeout:15000});
+  const defaultScan = JSON.parse(run([]).stdout);
+  assert.equal(defaultScan.artifactCoverage,undefined);
+  const verified = run(["--verify-artifacts","--jev-review-dry-run"]);
+  assert.equal(verified.status,3,verified.stdout+verified.stderr);
+  const scan = JSON.parse(verified.stdout);
+  assert.equal(scan.artifactCoverage.requested,true);
+  assert.equal(scan.artifactCoverage.verified,0);
+  assert.equal(scan.artifactCoverage.complete,false);
+  assert.ok(scan.artifacts.every(a=>a.checksumStatus === "not-verified" && a.sourceStatus === "not-inspected"));
+  assert.ok(scan.artifactCoverage.reasons.some(r=>/missing valid Cargo.lock/.test(r)));
+  assert.equal(scan.decision,"review");
+  assert.equal(scan.jevReview.status,"preview");
+  const client = start("static",{cwd:f.root,execArgv:["--require",f.preload],env:f.env});
+  try {
+    await client.init();
+    const args={surface:"rust-go",targetPath:f.root,vulnerabilityCheck:false,outputFormat:"json"};
+    const result = await client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:{...args,verifyArtifacts:true,jevReview:"preview"}});
+    assert.equal(result.result.structuredContent.artifactCoverage.requested,true);
+    assert.equal(result.result.structuredContent.decision,"review");
+    assert.equal(result.result.structuredContent.artifactCoverage.goChecksumsVerified,false);
+    const defaults = await client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:{...args,surface:"skills",verifyArtifacts:false}});
+    assert.equal(defaults.result.structuredContent.decision,"review");
+    const rejected=await client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:{...args,surface:"skills",verifyArtifacts:true}});
+    assert.equal(rejected.error.code,-32602);
+  } finally { await client.close(); }
+  const invalid = spawnSync(process.execPath,[cliPath,"scan","skills",f.root,"--verify-artifacts"],{cwd:f.root,env:f.env,encoding:"utf8"});
+  assert.equal(invalid.status,1);
+  assert.equal(fs.existsSync(f.calls),false);
+});

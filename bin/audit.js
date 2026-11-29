@@ -28,7 +28,7 @@ function printUsage() {
       "Usage: pkgxray <command> [options]",
       "",
       "Common commands — vet before you install or connect:",
-      "  pkgxray scan <actions|skills|rust-go> <local-path> [--jev-review-dry-run] # experimental",
+      "  pkgxray scan <actions|skills|rust-go|vsix> <local-path> [--jev-review-dry-run] # experimental",
       "  pkgxray guard npm:<name>@<version> --archive <file.tgz> --integrity <SRI> [--receipt-only]",
       "  pkgxray guard <npm-package|npm:name@version|github:owner/repo[#ref]|./path> [--promote-to dir] [--no-source-scan] [--deps] [--typosquat]",
       "                     # vet a package before install (static; no package code runs).",

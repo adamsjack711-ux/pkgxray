@@ -83,7 +83,7 @@ review, complete import semantics and publisher authentication remain outstandin
 
 ## Provenance and checks
 
-The minimal core snapshot is under `examples/vsix-review/`; its original file
+The minimal core snapshot is packaged under `src/vsix/`; its original file
 hashes and local adaptations are recorded in `SNAPSHOT.json`. No UI, local server,
 watcher, history store or desktop packaging was copied. The existing dirty source
 worktree was read only and remains untouched.
@@ -97,3 +97,9 @@ extensions. They cover copied-prototype behavior, deterministic comparison IDs,
 mandatory holds, retained BLOCK, both source sides in preview, redaction, malformed
 inputs, links, budgets, cancellation and extreme/advisory failure isolation.
 These checks establish adapter behavior, not extension detection accuracy.
+
+
+The copied core now lives under `src/` so normal package inclusion and recursive
+scanner build identities cover every shipped worker/archive module. The original
+snapshot paths remain recorded in `src/vsix/SNAPSHOT.json`. The original offline
+UI stays in its separate worktree.

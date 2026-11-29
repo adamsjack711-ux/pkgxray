@@ -4,11 +4,11 @@ const { renderMarkdown } = require("../src/auditor");
 const { renderJevReview } = require("../src/jev-review");
 async function main(argv = process.argv.slice(2)) {
   if (argv.includes("--help") || argv.includes("-h")) {
-    process.stdout.write("Usage: pkgxray scan <actions|skills|rust-go> <local-path> [--format json|markdown] [--no-vulnerability-check] [--jev-review-dry-run|--jev-review]\nExperimental static scans; incomplete behavior remains REVIEW. Jev is optional and advisory.\n");
+    process.stdout.write("Usage: pkgxray scan <actions|skills|rust-go|vsix> <local-path> [--format json|markdown] [--no-vulnerability-check] [--verify-artifacts] [--baseline before.vsix] [--jev-review-dry-run|--jev-review]\nExperimental static scans; incomplete behavior remains REVIEW. Jev is optional and advisory.\n");
     return;
   }
   const [surface, targetPath, ...args] = argv;
-  if (!SURFACES.includes(surface) || !targetPath || targetPath.startsWith("--")) throw new Error("scan requires actions, skills or rust-go and a local path");
+  if (!SURFACES.includes(surface) || !targetPath || targetPath.startsWith("--")) throw new Error("scan requires actions, skills, rust-go or vsix and a local path");
   let format = "markdown";
   const options = {};
   for (let i = 0; i < args.length; i++) {
@@ -16,8 +16,16 @@ async function main(argv = process.argv.slice(2)) {
     else if (args[i] === "--jev-review") { if (options.jevReview !== "preview") options.jevReview = "live"; }
     else if (args[i] === "--jev-review-dry-run") options.jevReview = "preview";
     else if (args[i] === "--no-vulnerability-check") options.vulnerabilityCheck = false;
+    else if (args[i] === "--verify-artifacts") {
+      if (surface !== "rust-go") throw new Error("--verify-artifacts requires rust-go");
+      options.verifyArtifacts = true;
+    } else if (args[i] === "--baseline") {
+      options.baselinePath = args[++i];
+      if (surface !== "vsix" || !options.baselinePath || options.baselinePath.startsWith("--")) throw new Error("--baseline requires vsix and a baseline archive path");
+    }
     else throw new Error(`Unknown scan argument: ${args[i]}`);
   }
+  if (surface === "vsix" && !options.baselinePath) throw new Error("vsix requires --baseline before.vsix");
   if (options.jevReview === "live") process.stderr.write("pkgxray: Jev review sends sampled source excerpts and file names to TypeSafe; advisory only.\n");
   let result;
   try { result = await scanLocalSurface(surface, targetPath, options); }

@@ -1,6 +1,6 @@
 'use strict';
 const zlib = require('node:zlib');
-const { crc32 } = require('../../examples/vsix-review/archive');
+const { crc32 } = require('../../src/vsix/archive');
 // Synthetic ZIP builder, deliberately not used for reading target archives.
 function zip(files, { deflate = false } = {}) {
   const local = [], central = []; let offset = 0;

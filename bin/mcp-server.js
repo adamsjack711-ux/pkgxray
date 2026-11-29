@@ -375,12 +375,14 @@ function lockfileTriageToolDefinition() {
 function surfaceToolDefinition() {
   return {
     name: SURFACE_TOOL_NAME, title: "Audit a local supply-chain surface (experimental)",
-    description: "Read bounded local GitHub workflows, agent skills/plugins, or Cargo.lock/go.mod/go.sum evidence under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
+    description: "Read bounded local GitHub workflows, agent skills/plugins, Cargo.lock/go.mod/go.sum evidence, or a local VSIX update pair under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled; optional Cargo artifact verification downloads bounded registry archives. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: !JEV_LIVE_ENABLED, openWorldHint: true },
     inputSchema: { type: "object", additionalProperties: false, required: ["surface", "targetPath"], properties: {
-      surface: { type: "string", enum: ["actions", "skills", "rust-go"] },
-      targetPath: { type: "string", description: "Local source directory or Rust/Go manifest under operator-approved roots" },
+      surface: { type: "string", enum: ["actions", "skills", "rust-go", "vsix"] },
+      targetPath: { type: "string", description: "Local source directory, Rust/Go manifest, or AFTER.vsix archive under operator-approved roots" },
       vulnerabilityCheck: { type: "boolean", default: true, description: "For Rust/Go only: query OSV for resolved dependency candidates" },
+      verifyArtifacts: { type: "boolean", default: false, description: "Rust/Go only: opt-in bounded Cargo registry artifact download, Cargo.lock checksum verification and static source inspection; does not verify Go archives" },
+      baselinePath: { type: "string", description: "Required only for vsix: BEFORE.vsix archive under operator-approved roots" },
       jevReview: JEV_SCHEMA,
       outputFormat: { type: "string", enum: ["markdown", "json"], default: "markdown" }
     } }
@@ -534,11 +536,19 @@ function validateToolCall(toolName, args) {
   }
   if (toolName === SURFACE_TOOL_NAME) {
     if (typeof args.targetPath !== "string" || !args.targetPath || args.targetPath.length > 4096 || args.targetPath.includes("\0")) return "targetPath must be a non-empty local path";
-    if (!["actions", "skills", "rust-go"].includes(args.surface)) return "surface must be actions, skills or rust-go";
+    if (!["actions", "skills", "rust-go", "vsix"].includes(args.surface)) return "surface must be actions, skills, rust-go or vsix";
+    if (args.verifyArtifacts === true && args.surface !== "rust-go") return "verifyArtifacts requires rust-go";
+    if (args.baselinePath !== undefined && args.surface !== "vsix") return "baselinePath requires vsix";
     const resolved = resolveOperatorPath(args.targetPath);
     if (!resolved) return "targetPath is unreadable or outside the operator-approved filesystem roots";
     const stat = fs.statSync(resolved);
-    if (!stat.isDirectory() && !(args.surface === "rust-go" && stat.isFile())) return "targetPath must be a directory (or Cargo.lock/go.mod/go.sum for rust-go)";
+    if (args.surface === "vsix") {
+      if (!stat.isFile()) return "vsix targetPath must be a regular AFTER.vsix archive";
+      if (typeof args.baselinePath !== "string" || !args.baselinePath || args.baselinePath.length > 4096 || args.baselinePath.includes("\0")) return "vsix requires a baselinePath";
+      const baseline = resolveOperatorPath(args.baselinePath);
+      if (!baseline || !fs.statSync(baseline).isFile()) return "baselinePath is unreadable or outside the operator-approved filesystem roots";
+      args.baselinePath = baseline;
+    } else if (!stat.isDirectory() && !(args.surface === "rust-go" && stat.isFile())) return "targetPath must be a directory (or Cargo.lock/go.mod/go.sum for rust-go)";
     args.targetPath = resolved;
   } else if (toolName === COMPOSE_TOOL_NAME) {
     if (typeof args.projectPath !== "string" || !args.projectPath || args.projectPath.length > 4096 || args.projectPath.includes("\0")) return "projectPath must be a non-empty local path";
@@ -701,11 +711,11 @@ async function handleRequest(request, signal) {
       if (surfaceBusy) return invalidParams(id, "Surface scanner is busy; retry after the current scan");
       surfaceBusy = true;
       try {
-        if (resolveOperatorPath(args.targetPath) !== args.targetPath) return invalidParams(id, "Source root changed; retry");
+        if (resolveOperatorPath(args.targetPath) !== args.targetPath || (args.baselinePath && resolveOperatorPath(args.baselinePath) !== args.baselinePath)) return invalidParams(id, "Source root changed; retry");
         const { scanLocalSurface, publicSurfaceResult } = require("../src/surface-scans");
         // Jev is invoked here so operator gating and source redaction match
         // existing MCP tools; trusted review options never come from callers.
-        const scan = await scanLocalSurface(args.surface, args.targetPath, { vulnerabilityCheck: args.vulnerabilityCheck, signal });
+        const scan = await scanLocalSurface(args.surface, args.targetPath, { vulnerabilityCheck: args.vulnerabilityCheck, ...(args.verifyArtifacts !== undefined ? {verifyArtifacts:args.verifyArtifacts} : {}), ...(args.baselinePath ? {baselinePath:args.baselinePath} : {}), signal });
         if (args.jevReview) scan.jevReview = await require("../src/jev-review").reviewWithJev(
           { sourceFiles: scan.sourceFiles, sourceCoverage: scan.sourceCoverage }, scan.report,
           { dryRun: args.jevReview === "preview", signal });

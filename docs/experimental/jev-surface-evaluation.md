@@ -59,7 +59,8 @@ node benchmark/jev-surfaces.js --live --limit 4
 This flag explicitly requests hosted review of only these committed synthetic
 strings through the existing operator key lookup, pinned endpoint/model,
 per-excerpt isolation, secret exclusions and response validation. No live request
-was made as part of implementing this runner. See [the Jev contract](../integrations/jev.md)
+was made during the initial runner implementation. A subsequent bounded pass is
+recorded in [the 2026-11-29 live results](../../validation/jev-surfaces-2026-11-29/README.md). See [the Jev contract](../integrations/jev.md)
 for key setup and the distinction between local and hosted analysis.
 
 The runner caps the corpus at 19 cases, requests at 64, and total elapsed work at

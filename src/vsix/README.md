@@ -10,3 +10,8 @@ The static comparison/analysis workers stay offline; optional Jev calls occur
 only in the host adapter after static comparison finishes.
 
 See [adapter scope and validation](../../docs/experimental/vsix-jev-adapter.md).
+
+
+The integration packages these modules under `src/vsix/`, which also makes them
+part of the recursive scanner build fingerprint. `SNAPSHOT.json` retains the
+original prototype location and hashes, separately from this runtime location.

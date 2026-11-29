@@ -5,9 +5,9 @@
 // may use the network, after static workers and comparison identity finish.
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { readVsixBytes, readZip } = require("../examples/vsix-review/archive");
-const { Comparisons } = require("../examples/vsix-review/jobs");
-const { text, SOURCE_LIMITS } = require("../examples/vsix-review/compare");
+const { readVsixBytes, readZip } = require("./vsix/archive");
+const { Comparisons } = require("./vsix/jobs");
+const { text, SOURCE_LIMITS } = require("./vsix/compare");
 const { computeRiskBands } = require("./auditor");
 const { authorizationFor } = require("./approval-policy");
 const comparisons = new Comparisons();

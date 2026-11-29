@@ -299,3 +299,19 @@ Explicit `--live` sends only these committed synthetic strings under bounded
 request, token and elapsed-time limits. It reuses the pinned model and advisory
 contract. Cases share paired context and are not held-out or independent package
 observations. See [scope, commands and limits](../experimental/jev-surface-evaluation.md).
+
+
+## Recorded cross-surface live pass
+
+The [2026-11-29 record](../../validation/jev-surfaces-2026-11-29/README.md)
+contains one live pass over the 19-case corpus: 31 requests, 20,341 input tokens,
+682 output tokens, and unchanged static authority. Sixteen target markers were
+sampled; one injection scored 0.79, below the existing unvalidated 0.8 threshold.
+Two sampling omissions and one sensitive-source exclusion remained unscored.
+These synthetic paired observations do not establish real-world detection accuracy.
+
+The existing offline VSIX comparison now has a separate optional Jev host
+adapter; the workers remain offline and both archive roots are constrained.
+Selected Cargo source can also reach the same reviewer after opt-in checksum
+verification. Neither path uploads source by default or grants installation
+approval. See [current commands and limits](../scan-surfaces.md).
