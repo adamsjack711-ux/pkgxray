@@ -39,3 +39,19 @@ test("redaction preserves citation offsets and keeps secrets out of advisory res
  assert.equal(redact(source).length,source.length);
  let called=false;await advice(input,report,{request:async()=>{called=true;}});assert.equal(called,false);
 });
+test("bundle revocation survives equivalent JSON reformatting", async t => {
+ const { verify, bundleIdentity }=require("../src/bundle");
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-revocation-unit-"));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const key=crypto.generateKeyPairSync("ed25519");
+ const issuedAt=new Date(Date.now()-1000).toISOString(),validUntil=new Date(Date.now()+60000).toISOString();
+ const envelope=signed({schemaVersion:1,issuedAt,validUntil,dependencies:[]},"operator",key.privateKey);
+ const identity=bundleIdentity(envelope);
+ const trust={schemaVersion:1,issuedAt,validUntil,signers:{operator:{status:"active",issuedAt,validUntil,publicKey:key.publicKey.export({type:"spki",format:"pem"})}},revokedBundles:[identity]};
+ await fs.writeFile(path.join(dir,"trust.json"),JSON.stringify(trust));
+ for(const bytes of [JSON.stringify(envelope),"\n  "+JSON.stringify(envelope,null,4)+"\n"]){
+  await fs.writeFile(path.join(dir,"manifest.json"),bytes);
+  assert.equal(bundleIdentity(JSON.parse(bytes)),identity);
+  await assert.rejects(verify({project:dir,bundle:dir,trust:path.join(dir,"trust.json"),policy:path.join(dir,"policy.json")}),{reason:"BUNDLE_REVOKED"});
+ }
+ assert.notEqual(bundleIdentity({...envelope,body:{...envelope.body,validUntil:issuedAt}}),identity);
+});

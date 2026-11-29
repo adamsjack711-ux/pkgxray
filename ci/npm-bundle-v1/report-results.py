@@ -3,8 +3,11 @@
 import collections,json,math,pathlib
 root=pathlib.Path(__file__).resolve().parents[2];out=root/'validation/npm-bundle-pilot-v1'
 matrix=json.loads((root/'ci/npm-bundle-v1/matrix-v1.json').read_text())
+regressions=json.loads((root/'ci/npm-bundle-v1/regressions-v1.1.json').read_text())
+matrix={**matrix,'cases':matrix['cases']+regressions['cases']}
 base=json.loads((out/'baseline-equivalent/results.json').read_text());b={r['id']:r for r in base['rows'] if r['family']=='bundle'}
-reports=[json.loads((out/f'protected-final-{i}/results.json').read_text()) for i in range(3,6)];maps=[{r['id']:r for r in x['rows']} for x in reports]
+b.update({r['id']:r for r in json.loads((out/'baseline-regressions/results.json').read_text())['rows']})
+reports=[json.loads((out/f'release-final-{i}/results.json').read_text()) for i in range(1,4)];maps=[{r['id']:r for r in x['rows']} for x in reports]
 rows=[]
 for c in matrix['cases']:
  command='node bin/bundle.js '+c['command']+' /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/audit.jsonl'

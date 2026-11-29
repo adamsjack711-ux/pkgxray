@@ -29,7 +29,7 @@ async function main() {
   } catch (error) {
     let inputSha256 = null, bundleSha256 = null;
     try { inputSha256 = bundle.hash(await fs.readFile(path.join(options.project, "package-lock.json"))); } catch {}
-    try { bundleSha256 = bundle.hash(await fs.readFile(path.join(options.bundle, "manifest.json"))); } catch {}
+    try { bundleSha256 = bundle.bundleIdentity(JSON.parse(await fs.readFile(path.join(options.bundle, "manifest.json")))); } catch {}
     result = { decision: "deny", bundleSha256, reason: error.reason || "UNSUPPORTED_INPUT", artifactDigest: error.artifactDigest || inputSha256, inputSha256 };
     process.exitCode = 3;
   }

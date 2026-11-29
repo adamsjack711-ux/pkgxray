@@ -8,6 +8,8 @@ ROOT,SUITE,IMAGE,run,frozen=base.ROOT,base.SUITE,base.IMAGE,base.run,base.frozen
 
 def main():
  matrix=frozen(SUITE/'matrix-v1.json');frozen(SUITE/'jev-labels-v1.json')
+ regressions=frozen(SUITE/'regressions-v1.1.json')
+ matrix={**matrix,'cases':regressions['cases'] if os.environ.get('PKGXRAY_REGRESSION_ONLY') else matrix['cases']+regressions['cases']}
  label=sys.argv[1] if len(sys.argv)>1 else 'iteration-1'
  reportdir=ROOT/'validation/npm-bundle-pilot-v1'/label;reportdir.mkdir(parents=True,exist_ok=True)
  assert not (reportdir/'results.json').exists(),'Do not overwrite evidence'

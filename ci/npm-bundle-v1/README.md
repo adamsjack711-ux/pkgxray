@@ -93,11 +93,11 @@ grant (`--review-grants` JSON list), not a quiet canary or AI opinion.
 
 Policy separates stable content identity from current mutable revocations and
 accepted scanner builds. Missing/expired policy or trust fails closed. Receipt
-age, bundle expiry, signer validity/status, revoked bundle hashes and revoked
+age, bundle expiry, signer validity/status, revoked canonical signed-payload identities and revoked
 artifact hashes are checked offline, including immediately before promotion.
 To rotate, independently add the new public key, re-sign with its ID and revoke
 or expire the old key. To revoke an artifact, update the protected policy's
-`revokedArtifacts`; to revoke a signer or bundle update the protected trust
+`revokedArtifacts`; bundle identity is the receipt’s `bundleSha256` (SHA256 of the canonical signed payload without the signature), never a hash of formatted JSON. `bundleFileSha256` separately records exact manifest file bytes. To revoke a signer or bundle update the protected trust
 snapshot. Distribute those updates to builders. Offline verification **cannot
 know a revocation it has not received**. `validUntil` limits exposure but does
 not prove data is globally latest. Clock integrity, snapshot refresh and rollback
@@ -155,3 +155,30 @@ under `validation/jev-generalization-2026-11-28/` and are not counted here.
 The two frozen labelled examples measure citation accuracy and rubric usefulness;
 they cannot establish broad model accuracy. Local grounded templates can improve
 citation range detail without establishing an incremental benefit from Jev.
+
+
+The original 57-case contract remains unchanged. The separately frozen
+`regressions-v1.1.json` adds two bundle revocation identity cases, for 59 total.
+They were measured against the pre-fix candidate (both incorrectly accepted),
+then fixed by canonical payload identity. Earlier prototype/runner repetitions
+remain recorded, but final release counts use only `release-final-1/2/3`, after
+the fixed protected entrypoint and actual transitive fixture targets were in place.
+The protected build ignores writable scenario fields entirely; `job.js` is a
+fixture launcher for individual CLI stages and is not the protected build path.
+
+Reproduce three clean acceptances and a local-to-Linux offline build demo with
+fresh labels (the first command also builds the local test image):
+
+```
+python3 ci/npm-bundle-v1/demo.py replay-1
+python3 ci/npm-bundle-v1/run-candidate.py replay-2
+python3 ci/npm-bundle-v1/run-candidate.py replay-3
+python3 ci/npm-bundle-v1/recheck-results.py replay-1 replay-2 replay-3
+python3 ci/npm-bundle-v1/local-demo.py replay-3 replay-offline-demo
+```
+
+For timing on an otherwise idle runner:
+`python3 ci/npm-bundle-v1/run-timing.py my-timing-run`. This compares the
+baseline installer's offline staging with real pre-scanned receipts through its
+existing trusted guard seam, against signed-bundle install. Preparation is
+excluded. It is a measurement comparator, not a baseline bundle implementation.

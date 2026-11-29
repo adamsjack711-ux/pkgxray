@@ -32,7 +32,12 @@ if(id==="verify-rotated-signer"){
  const k=crypto.generateKeyPairSync("ed25519");key=k.privateKey;signer="rotated";
  t.signers.rotated={...t.signers.fixture,publicKey:k.publicKey.export({type:"spki",format:"pem"})};t.signers.fixture.status="revoked";resign=true;
 }
+if(id==="verify-bundle-revoked"||id==="verify-bundle-revoked-reformatted") {
+ const {signature,...payload}=e;
+ t.revokedBundles=[require("/scanner/src/artifact").fingerprint(payload)];
+}
 write(file,resign?signed(b,signer,key):e);
+if(id==="verify-bundle-revoked-reformatted")fs.writeFileSync(file,"\n  "+JSON.stringify(e,null,4)+"\n");
 write("/work/operator/policy.json",p);write("/work/operator/trust.json",t);
 if(id==="verify-trust-missing")fs.unlinkSync("/work/operator/trust.json");
 if(id==="verify-policy-missing")fs.unlinkSync("/work/operator/policy.json");

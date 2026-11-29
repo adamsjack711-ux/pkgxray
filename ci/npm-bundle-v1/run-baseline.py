@@ -14,6 +14,9 @@ def frozen(path):
  return json.loads(path.read_text())
 def main():
  old=frozen(ROOT/"ci/managed-npm-v1/acceptance-v1.json"); matrix=frozen(SUITE/"matrix-v1.json")
+ regressions=frozen(SUITE/"regressions-v1.1.json")
+ regression_only=os.environ.get("PKGXRAY_REGRESSION_ONLY")
+ matrix={**matrix,"cases":regressions["cases"] if regression_only else matrix["cases"]+regressions["cases"]}
  label=sys.argv[1] if len(sys.argv)>1 else "baseline"
  report_dir=ROOT/"validation/npm-bundle-pilot-v1"/label; report_dir.mkdir(parents=True,exist_ok=True)
  assert not (report_dir/"results.json").exists(),"Do not overwrite recorded baseline results"
@@ -39,7 +42,7 @@ def main():
   # Prove the rejected endpoint exists on its own network.
   probe=run(["docker","run","--rm","--network",rogue,*mount(control,"/control",True),"-e","NODE_EXTRA_CA_CERTS=/control/ca.pem","--entrypoint","node",IMAGE,"-e","require('https').get('https://rogue.fixture/unapproved.tgz',r=>{console.log(r.statusCode);r.resume()}).on('error',()=>process.exit(1))"])
   assert probe.stdout.strip()=="404","Rogue fixture must be reachable from its own network"
-  for family,cases in [("legacy",old["cases"]),("bundle",matrix["cases"])]:
+  for family,cases in ([("bundle",matrix["cases"])] if regression_only else [("legacy",old["cases"]),("bundle",matrix["cases"])]):
    for c in cases:
     work=out/family/c["id"];work.mkdir(parents=True);(work/"home").mkdir()
     scenario=c.copy()

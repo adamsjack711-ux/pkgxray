@@ -75,6 +75,13 @@ async function inputs(project, policy) {
   }
   return { manifestBytes, lockBytes, packages, manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes) };
 }
+function bundleIdentity(envelope) {
+  // Revocation identifies signed claims, independent of JSON whitespace or a
+  // different textual encoding of the same signature. Signature is verified
+  // separately. Keep the raw file digest as distinct audit evidence.
+  const { signature, ...payload } = envelope;
+  return artifact.fingerprint(payload);
+}
 function signed(body, signerId, key) {
   const payload = { format: "pkgxray-npm-bundle-v1", signerId, body };
   return { ...payload, signature: crypto.sign(null, Buffer.from(canonical(payload)), key).toString("base64") };
@@ -176,18 +183,19 @@ async function prepare(options) {
     if (!(await regular(options.policy)).equals(policyBytes)) fail("POLICY_MISMATCH");
     fresh(policy, "POLICY_STALE"); fresh(evidence, "REQUIRED_EVIDENCE_STALE");
     await fs.rename(output, options.bundle);
-    return { reason: "PREPARE_APPROVED", inputSha256: input.lockfileSha256, bundleSha256: hash(await regular(path.join(options.bundle, "manifest.json"))) };
+    return { reason: "PREPARE_APPROVED", inputSha256: input.lockfileSha256, bundleSha256: bundleIdentity(await json(path.join(options.bundle, "manifest.json"))), bundleFileSha256: hash(await regular(path.join(options.bundle, "manifest.json"))) };
   } finally { await fs.rm(workspace, { recursive: true, force: true }); }
 }
 async function verify(options) {
   const manifestBytes = await regular(path.join(options.bundle, "manifest.json"), "BUNDLE_MISSING");
-  const bundleSha256 = hash(manifestBytes);
   const envelope = JSON.parse(manifestBytes);
+  const bundleSha256 = bundleIdentity(envelope);
   const trust = await json(options.trust, "TRUST_MISSING"); fresh(trust, "TRUST_STALE");
   if (trust.schemaVersion !== 1 || !trust.signers || !Array.isArray(trust.revokedBundles)) fail("UNSUPPORTED_INPUT");
   const signer = trust.signers[envelope.signerId];
   if (!signer) fail("SIGNER_UNKNOWN");
-  if (signer.status !== "active" || trust.revokedBundles.includes(bundleSha256)) fail("SIGNER_REVOKED");
+  if (signer.status !== "active") fail("SIGNER_REVOKED");
+  if (trust.revokedBundles.includes(bundleSha256)) fail("BUNDLE_REVOKED");
   fresh(signer, "SIGNER_REVOKED");
   let valid = false;
   try {
@@ -227,7 +235,7 @@ async function verify(options) {
     await options.onDecision?.({ decision: "allow", reason: "ARTIFACT_VERIFIED", artifactSha256: d.archiveSha256 });
     } catch (e) { e.artifactDigest = d.archiveSha256; throw e; }
   }
-  return { reason: "VERIFY_APPROVED", inputSha256: input.lockfileSha256, bundleSha256, body, policy };
+  return { reason: "VERIFY_APPROVED", inputSha256: input.lockfileSha256, bundleSha256, bundleFileSha256: hash(manifestBytes), body, policy };
 }
 async function install(options) {
   const checked = await verify(options);
@@ -251,7 +259,7 @@ async function install(options) {
         review: d.reviewGrant ? { choice: "Proceed" } : null };
     }
   });
-  return { reason: "INSTALL_APPROVED", inputSha256: checked.inputSha256, bundleSha256: checked.bundleSha256, installed: result.installed };
+  return { reason: "INSTALL_APPROVED", inputSha256: checked.inputSha256, bundleSha256: checked.bundleSha256, bundleFileSha256: checked.bundleFileSha256, installed: result.installed };
 }
 async function build(options) {
   // Build command comes from independently provisioned runner configuration.
@@ -262,4 +270,4 @@ async function build(options) {
     spawnOptions: { cwd: options.project, env: installEnvironment(path.dirname(options.project)) } });
   return { ...result, reason: "BUILD_APPROVED" };
 }
-module.exports = { prepare, verify, install, build, canonical, signed, hash, inputs, policyAt };
+module.exports = { prepare, verify, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };
