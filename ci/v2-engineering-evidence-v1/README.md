@@ -46,3 +46,18 @@ The explicit source root is hashed independently and must equal the unchanged fr
 `evaluation-v1.json` freezes the separately selected final73241f8/ac673 runtime before candidate evaluation. It references the unchanged catalog (including its c457 baseline metadata). New candidate reports require both `--candidate-build-id ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb` and `--reports-index NINE-PATHS.json`. The argument must equal this evaluation contract, independently hashed current runtime, and all nine retained scanner roots. Each raw report must identify source commit73241f89d1ad289234dac6042a7afd4802035036, complete original cases/expectations and a distinct workroot. No report-selected or automatically adopted build identity is accepted.
 
 Candidate output retains `baselineCatalogSourceBuildId:c457...` separately from `evaluatedSourceBuildId:ac673...`, with `currentSourceMatches:true` and `historicalOnly:false`; `ready:false`, dataset approval and readiness claims remain false pending review. Old c457 reports cannot pass fresh candidate mode, even with a correct candidate argument. Historical and candidate modes are mutually exclusive.
+
+## Proposed proof compilation (not dataset registration)
+
+Separate `inventory-coverage-expected-v1.json` and `trust-tampering-rejection-expected-v1.json` freeze186 and120 expected observations, including exact case/run/stage/reason/group and full146-ledger digest. The compiler accepts only explicit fresh candidate inputs:
+
+```sh
+node ci/v2-engineering-evidence-v1/compile.mjs \
+  --reports-index validation/v2-engineering-evidence/candidate-reports-index.json \
+  --byte-check validation/v2-engineering-evidence/candidate-final-byte-recheck.json \
+  --checks-directory validation/v2-engineering-base-release \
+  --optional-check validation/v2-engineering-evidence/optional-final-byte-recheck.json \
+  --output-directory validation/v2-engineering-evidence/proposed-metrics-NEW
+```
+
+It requires all four original342-case checkers (`legacy-independent.json`, `peers-independent.json`, `artifact-independent.json`, `boundary-independent.json`), exact source/report-byte and row-set bindings, mandatory audit/boundary checks, optional96-case proof and the independent306-case byte result. Raw observations are joined to the separate immutable proposed manifests. No expected value is treated as measured evidence. Expiry uses the earliest original audit plus seven days; compilation does not refresh it. Input bytes and current runtime are checked again before output. An existing output directory is refused. The compiler emits only two internal proof records and their index, with explicit `datasetApproved:false` and `readinessGateClaim:false`; an independent review and separately authorized catalogue registration are still required.
