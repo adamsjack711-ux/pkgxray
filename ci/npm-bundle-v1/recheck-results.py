@@ -2,7 +2,7 @@
 """Independent post-run check of persisted files, audit logs and strace evidence."""
 import hashlib,json,pathlib,re,subprocess,sys
 root=pathlib.Path(__file__).resolve().parents[2]
-labels=sys.argv[1:] or ['release-final-1','release-final-2','release-final-3']
+labels=sys.argv[1:] or ['final-v2-1','final-v2-2','final-v2-3']
 rows=[]
 for label in labels:
  report=json.loads((root/f'validation/npm-bundle-pilot-v1/{label}/results.json').read_text())

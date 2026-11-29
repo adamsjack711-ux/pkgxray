@@ -55,3 +55,15 @@ test("bundle revocation survives equivalent JSON reformatting", async t => {
  }
  assert.notEqual(bundleIdentity({...envelope,body:{...envelope.body,validUntil:issuedAt}}),identity);
 });
+test("explicit Jev preparation renders advisory separately from signed authority", async t => {
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-advisory-cli-"));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+ const {spawnSync}=require("node:child_process");
+ for(const optIn of [false,true]){
+  const args=["prepare",dir,"--bundle",path.join(dir,"bundle"),"--policy",path.join(dir,"policy.json"),"--audit",path.join(dir,"audit-"+optIn+".jsonl"),...(optIn?["--jev-review","yes"]:[])];
+  const program=`const bundle=require(${JSON.stringify(path.resolve(__dirname,"../src/bundle"))}); bundle.prepare=async o=>{if(o.jev)o.onAdvice?.({reason:'ADVISORY_ONLY',status:'completed',references:[{file:'README.md',startLine:3,endLine:3,category:'injection-attempt'}]});return {reason:'PREPARE_APPROVED'};};process.argv=['node','bundle',...${JSON.stringify(args)}];require(${JSON.stringify(path.resolve(__dirname,"../bin/bundle.js"))});`;
+  const r=spawnSync(process.execPath,["-e",program],{encoding:"utf8"});assert.equal(r.status,0,r.stderr);
+  assert.equal(r.stderr.includes("ADVISORY_ONLY"),optIn);
+  assert.equal(JSON.parse(r.stdout).reason,"PREPARE_APPROVED");
+  assert.ok(!(await fs.readFile(path.join(dir,"audit-"+optIn+".jsonl"),"utf8")).includes("ADVISORY_ONLY"));
+ }
+});

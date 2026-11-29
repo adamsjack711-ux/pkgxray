@@ -161,7 +161,7 @@ The original 57-case contract remains unchanged. The separately frozen
 `regressions-v1.1.json` adds two bundle revocation identity cases, for 59 total.
 They were measured against the pre-fix candidate (both incorrectly accepted),
 then fixed by canonical payload identity. Earlier prototype/runner repetitions
-remain recorded, but final release counts use only `release-final-1/2/3`, after
+remain recorded, but final release counts use only `final-v2-1/2/3`, after
 the fixed protected entrypoint and actual transitive fixture targets were in place.
 The protected build ignores writable scenario fields entirely; `job.js` is a
 fixture launcher for individual CLI stages and is not the protected build path.
@@ -182,3 +182,5 @@ For timing on an otherwise idle runner:
 baseline installer's offline staging with real pre-scanned receipts through its
 existing trusted guard seam, against signed-bundle install. Preparation is
 excluded. It is a measurement comparator, not a baseline bundle implementation.
+
+Opted-in Jev advisory status, grounded references and classifications are rendered to stderr separately from authorization receipts. They are excluded from signed metadata and decision JSONL.

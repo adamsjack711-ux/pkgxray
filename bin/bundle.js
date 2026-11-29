@@ -12,6 +12,12 @@ async function main() {
     options[names[args[i]]] = args[i+1];
   }
   if (options.jev && options.jev !== "yes") throw new Error("Use --jev-review yes for explicit redacted excerpt opt-in");
+  // Advisory output is explicitly requested, separate from signed/exported and
+  // authorization records. The adapter supplies grounded references, no snippets.
+  options.onAdvice = advisory => {
+    const { reason, status, model, requests, references, classifications } = advisory;
+    process.stderr.write(JSON.stringify({ advisoryOnly: true, reason, status, model, requests, references, classifications }) + "\n");
+  };
   const decisions = [];
   // Establish durable, non-symlink audit output before acquiring/installing.
   const flags = require("node:fs").constants;
