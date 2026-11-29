@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Host-only benign public-document-gate mutation sensitivity",
+  "sourceCommit": "36f30402b14c6e661fd2bb39a871bb78e8b3970f",
+  "contractSha256": "033f51826482e9d41e99e3c75b17e91a7780c838b3192c459e99711872440594",
+  "fixtureModuleSha256": "2f220dff115c75be30e69078c6933cd2382b6458039fb73967d9d90e16d05bfc",
+  "originalPublicGateSha256": "6d4798cceb7ab82aec4225cd7d6d056b1c575841d923dafe3c684275aee52ba3",
+  "mutantPublicGateSha256": "029313c9cd46a9ec73fcb8936732dd1c03dbc3993b6d18e619bb74ea7c448ba1",
+  "platform": "darwin",
+  "uid": 501,
+  "observedAt": "2026-11-29T20:57:55.462Z",
+  "networkConfinementMeasured": false,
+  "linuxRunnerEvidence": false,
+  "frozenContractModified": false,
+  "rootSourceModified": false,
+  "controls": {
+    "passed": 1,
+    "total": 1
+  },
+  "mutants": {
+    "detected": 1,
+    "total": 1,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "mode": "current",
+      "caseId": "TP-018",
+      "preparerBuildId": "de56edbd1847415f9159e2fa1e2d4b214d7ddc40eea4a1707972c99a11b5102b",
+      "expected": {
+        "exit": 3,
+        "reason": "PREP_PUBLIC_INVALID",
+        "outputExists": false,
+        "privateMaterialPublished": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PREP_PUBLIC_INVALID",
+        "kitExists": false,
+        "privateSentinelPublished": false,
+        "installationApproved": false,
+        "evidenceOnly": true,
+        "structuredStdout": true,
+        "stderrEmpty": true
+      },
+      "expectedMatched": true,
+      "inputTreeUnchanged": true,
+      "rawStdoutRetained": false,
+      "privateFixtureRetained": false
+    },
+    {
+      "mode": "public-document-gate-removed",
+      "caseId": "TP-018",
+      "preparerBuildId": "270f8a8172af6c2fc615c3345effc22b1004fa30ba57b24a6c2afcbb2152a587",
+      "expected": {
+        "exit": 3,
+        "reason": "PREP_PUBLIC_INVALID",
+        "outputExists": false,
+        "privateMaterialPublished": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PREP_KIT_CREATED",
+        "kitExists": true,
+        "privateSentinelPublished": true,
+        "installationApproved": false,
+        "evidenceOnly": true,
+        "structuredStdout": true,
+        "stderrEmpty": true
+      },
+      "expectedMatched": false,
+      "inputTreeUnchanged": true,
+      "rawStdoutRetained": false,
+      "privateFixtureRetained": false
+    }
+  ],
+  "harnessIterations": [
+    {
+      "attempt": 1,
+      "status": "harness-error-before-case-execution",
+      "reason": "Disposable git archive exceeded the initial 32 MiB capture limit; no product verdict measured."
+    },
+    {
+      "attempt": 2,
+      "status": "completed",
+      "reason": "Archive capture limit raised to 128 MiB; frozen expectation and mutant unchanged."
+    }
+  ]
+}
