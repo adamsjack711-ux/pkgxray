@@ -73,12 +73,16 @@ async function inputs(project, policy) {
       const i = location.lastIndexOf("/node_modules/"); location = i < 0 ? "" : location.slice(0, i);
     }
   }
+  const graph = new Map(); let edgeCount = 0;
   for (const [from, m] of [["", manifest], ...packages.map(p => [p.location, p.entry])]) {
+    const edges = []; graph.set(from, edges);
     if (m.optionalDependencies || (!requiredPeers && m.peerDependencies) || m.peerDependenciesMeta !== undefined || m.workspaces) fail("UNSUPPORTED_INPUT");
     for (const [name, spec] of Object.entries({ ...m.dependencies, ...(from ? {} : m.devDependencies) })) {
       if (!npmRange.validRange(spec)) fail("UNSUPPORTED_INPUT");
       const target = resolve(from, name);
       if (!target || !npmRange.satisfies(target.version, spec)) fail("DEPENDENCY_SET_MISMATCH");
+      if (++edgeCount > 20000) fail("UNSUPPORTED_INPUT");
+      edges.push(target.location);
     }
     // A package must consume a peer in its parent's dependency context. A
     // private child under that package cannot satisfy its peer contract.
@@ -88,8 +92,19 @@ async function inputs(project, policy) {
       if (!npmRange.validRange(spec)) fail("UNSUPPORTED_INPUT");
       const target = resolve(peerContext, name);
       if (!target || !npmRange.satisfies(target.version, spec)) fail("DEPENDENCY_SET_MISMATCH");
+      if (++edgeCount > 20000) fail("UNSUPPORTED_INPUT");
+      edges.push(target.location);
     }
   }
+  // Every acquired artifact must belong to the root's required closure. In
+  // particular, an orphan lock entry must not trigger a fetch or an approval.
+  const reached = new Set([""]), pending = [""];
+  for (let i = 0; i < pending.length; i += 1) {
+    for (const location of graph.get(pending[i]) || []) {
+      if (!reached.has(location)) { reached.add(location); pending.push(location); }
+    }
+  }
+  if (packages.some(p => !reached.has(p.location))) fail("DEPENDENCY_SET_MISMATCH");
   return { manifestBytes, lockBytes, packages, manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes) };
 }
 function bundleIdentity(envelope) {

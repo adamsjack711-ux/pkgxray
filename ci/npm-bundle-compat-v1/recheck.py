@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independent archive-byte/filesystem/audit/trace check; never trusts passed flag."""
 import hashlib,json,pathlib,re,subprocess,sys,tarfile
+from collections import Counter
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 rows=[]
 for label in sys.argv[1:]:
@@ -35,6 +36,21 @@ for label in sys.argv[1:]:
   checks['decisionDigests']=all(re.fullmatch('[a-f0-9]{64}',r.get('artifactSha256','')) for r in records)
   allowed={'ARTIFACT_APPROVED'} if row['stage']=='prepare' else {'ARTIFACT_VERIFIED','INSTALL_AUTHORIZED'}
   checks['artifactReasons']=all(r['reason'] in allowed for r in records[:-1])
+  events=records[:-1]
+  if expected['exitCode']==0:
+   envelope=json.loads((work/'bundle/manifest.json').read_text());body=envelope['body']
+   per_archive=Counter(d['archiveSha256'] for d in body['dependencies'])
+   event_reason='ARTIFACT_APPROVED' if row['stage']=='prepare' else 'ARTIFACT_VERIFIED'
+   actual_events=Counter(e['artifactSha256'] for e in events if e['reason']==event_reason)
+   multiplier=2 if row['stage'] in ['install','build'] else 1
+   checks['completeArtifactDecisions']=actual_events==Counter({digest:count*multiplier for digest,count in per_archive.items()})
+   authorizations=[e for e in events if e['reason']=='INSTALL_AUTHORIZED']
+   checks['authorizationCount']=len(authorizations)==(1 if row['stage'] in ['install','build'] else 0)
+  else:
+   # All frozen negative peer cases fail before authorizing the first artifact.
+   checks['completeArtifactDecisions']=not events
+   checks['authorizationCount']=not events
+
   checks['runtime']=process['uid']==1000 and process['capabilities']=='0000000000000000' and process['noNewPrivileges']=='1' and process['operatorMountReadOnly'] and (row['stage']=='prepare' or process['signingKeyAbsent'])
   checks['exactLockedFetchOnly']=row['exactLockedFetchOnly']
   checks['preflightNoFetch']=row.get('preflightNoFetch',True)

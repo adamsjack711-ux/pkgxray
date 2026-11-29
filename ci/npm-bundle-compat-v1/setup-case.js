@@ -33,6 +33,7 @@ if(phase==='registry'){
  if(s.kind==='root')manifest.peerDependencies={'fixture-leaf':'^1.0.0'};
  const host=s.kind==='scoped'?'@fixture/host':'fixture-host';
  if(data[host])names.push(host);
+ if(s.kind==='orphan')names.push('fixture-direct');
  function entry(name){const p=data[name];return {version:p.version,resolved:p.dist.tarball,integrity:p.dist.integrity,dependencies:p.dependencies,hasInstallScript:true,...(p.peerDependencies?{peerDependencies:p.peerDependencies}:{}),...(p.peerDependenciesMeta?{peerDependenciesMeta:p.peerDependenciesMeta}:{})};}
  lock.packages={'':{...manifest}};for(const name of names)lock.packages['node_modules/'+name]=entry(name);
  if(s.kind==='nested'||s.kind==='nearest-shadow'){

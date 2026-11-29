@@ -24,7 +24,8 @@ test("tags, aliases, URLs, malformed and over-budget declarations remain unsuppo
 });
 test("nearest locked version must satisfy the range; never fall through to a satisfying ancestor",async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"bundle-nearest-"));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
- const manifest={name:"root",version:"1.0.0",dependencies:{parent:"^1.0.0"}};
+ // The root ancestor remains required independently of the nested edge.
+ const manifest={name:"root",version:"1.0.0",dependencies:{parent:"^1.0.0"},devDependencies:{leaf:"1.2.3"}};
  const e=v=>({version:v,resolved:"https://registry.fixture/archive.tgz",integrity:`sha512-${Buffer.alloc(64).toString("base64")}`});
  const lock={lockfileVersion:3,packages:{"":manifest,"node_modules/parent":{...e("1.0.0"),dependencies:{leaf:"^1.0.0"}},"node_modules/leaf":e("1.2.3"),"node_modules/parent/node_modules/leaf":e("2.0.0")}};
  const write=async()=>{await fs.writeFile(path.join(dir,"package.json"),JSON.stringify(manifest));await fs.writeFile(path.join(dir,"package-lock.json"),JSON.stringify(lock));};

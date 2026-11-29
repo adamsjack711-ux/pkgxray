@@ -49,3 +49,14 @@ test('policy capability is content-bound and unknown dependency models fail clos
  p.dependencyModel=model;await fs.writeFile(file,JSON.stringify(p));const peers=await policyAt(file);assert.notEqual(peers.contentSha256,legacy.contentSha256);
  p.dependencyModel='future-unimplemented';await fs.writeFile(file,JSON.stringify(p));await assert.rejects(policyAt(file),{reason:'UNSUPPORTED_INPUT'});
 });
+test('unreachable locked packages are refused before acquiring unrelated artifacts',async t=>{
+ const f=await fixture(t);f.lock.packages['node_modules/unreachable']=f.entry('unreachable');await f.write();
+ await assert.rejects(inputs(f.dir,f.policy),{reason:'DEPENDENCY_SET_MISMATCH'});
+});
+test('graph traversal has an explicit edge budget in addition to the package-count bound',async t=>{
+ const f=await fixture(t);f.manifest.dependencies={};f.lock.packages={'':f.manifest};
+ const hosts=Object.fromEntries(Array.from({length:300},(_,i)=>['host'+i,'1.0.0']));
+ for(let i=0;i<80;i++){f.manifest.dependencies['parent'+i]='1.0.0';f.lock.packages['node_modules/parent'+i]=f.entry('parent'+i,{dependencies:hosts});}
+ for(const name of Object.keys(hosts))f.lock.packages['node_modules/'+name]=f.entry(name);
+ await f.write();await assert.rejects(inputs(f.dir,f.policy),{reason:'UNSUPPORTED_INPUT'});
+});

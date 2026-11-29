@@ -9,6 +9,11 @@ ROOT,SUITE,IMAGE,run,frozen=base.ROOT,base.SUITE,base.IMAGE,base.run,base.frozen
 def main():
  matrix_path=ROOT/'ci/npm-bundle-compat-v1'/('timing-v1.json' if os.environ.get('PKGXRAY_COMPAT_TIMING')=='1' else 'matrix-v1.json')
  matrix=frozen(matrix_path)
+ extension_path=ROOT/"ci/npm-bundle-compat-v1/regressions-v1.1.json"
+ if os.environ.get("PKGXRAY_COMPAT_TIMING")!="1":
+  extension=frozen(extension_path);matrix={**matrix,"cases":matrix["cases"]+extension["cases"]}
+ if os.environ.get("PKGXRAY_COMPAT_CASE"):
+  case_id=os.environ["PKGXRAY_COMPAT_CASE"];assert any(c["id"]==case_id for c in matrix["cases"]);matrix={**matrix,"cases":[c for c in matrix["cases"] if c["id"]==case_id]}
  matrix={**matrix,'cases':[{**c,'compat':True,'jevMode':'off','entry':'main'}for c in matrix['cases']]}
  source_override=os.environ.get('PKGXRAY_SOURCE_COMMIT')
  label=sys.argv[1] if len(sys.argv)>1 else 'iteration-1'
@@ -127,7 +132,7 @@ def main():
    from urllib.parse import urlparse
    allowed_paths={urlparse(e['resolved']).path for loc,e in lock_json['packages'].items() if loc and 'resolved'in e}
    exact_fetch=all(req['path'] in allowed_paths for req in registry_requests) if c.get('compat') else True
-   preflight_no_fetch=not registry_requests if c['stage']=='prepare' and (c['kind'] in ['missing','incompatible','nearest-shadow','private-child','optional','workspace','platform'] or not c['capability']) else True
+   preflight_no_fetch=not registry_requests if c['stage']=='prepare' and (c['kind'] in ['missing','incompatible','nearest-shadow','private-child','orphan','optional','workspace','platform'] or not c['capability']) else True
    reasonpass=receipt.get('reason')==expected['reason']
    runtimepass=result.get('uid')==1000 and result.get('capabilities')=='0000000000000000' and result.get('noNewPrivileges')=='1' and result.get('operatorMountReadOnly') is True
    if c['stage'] not in ['prepare','jev']:runtimepass=runtimepass and result.get('signingKeyAbsent') is True
@@ -140,9 +145,9 @@ def main():
    if (work/'bundle').exists():row['bundleBytes']=sum(p.stat().st_size for p in (work/'bundle').rglob('*') if p.is_file())
    rows.append(row);print(json.dumps({'id':c['id'],'passed':row['passed'],'reason':row['actualReason'],'exit':row['actualExit']}),flush=True)
    # Persist partial evidence even if a subsequent fixture fails.
-   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256(matrix_path.read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'regressionsSha256':hashlib.sha256(extension_path.read_bytes()).hexdigest() if os.environ.get('PKGXRAY_COMPAT_TIMING')!='1' else None,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256(matrix_path.read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
    (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
-   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'matrixSha256':hashlib.sha256(matrix_path.read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'regressionsSha256':hashlib.sha256(extension_path.read_bytes()).hexdigest() if os.environ.get('PKGXRAY_COMPAT_TIMING')!='1' else None,'matrixSha256':hashlib.sha256(matrix_path.read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
   (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
  finally:
   if cid:run(['docker','rm','-f',cid],check=False)
