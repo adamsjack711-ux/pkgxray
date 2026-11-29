@@ -138,7 +138,7 @@ cd examples/pkgxray-guard
 go build -o pkgxray-guard .
 
 # 3. Install an exact pkgxray version for the long-lived hook process.
-npm install --global pkgxray@1.5.0
+npm install --global pkgxray@1.5.1
 pkgxray --version
 
 # 4. From the Hookshot repository root, build its installer and merge hooks.

@@ -37,7 +37,7 @@ Use an exact npm version from any MCP-capable agent:
       "args": [
         "--yes",
         "--package",
-        "pkgxray@1.5.0",
+        "pkgxray@1.5.1",
         "pkgxray-mcp"
       ],
       "env": {
@@ -49,7 +49,7 @@ Use an exact npm version from any MCP-capable agent:
 ```
 
 If pkgxray is already installed, `"command": "pkgxray-mcp"` also works. The
-`pkgxray@1.5.0` package also exposes `pkgxray mcp-server` — the same
+`pkgxray@1.5.1` package also exposes `pkgxray mcp-server` — the same
 stdio server, launched as a subcommand — which is the entry point the MCP
 Registry entry uses.
 
