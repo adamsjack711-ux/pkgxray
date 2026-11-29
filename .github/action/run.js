@@ -38,7 +38,7 @@ function run(env = process.env, execute = spawnSync) {
   let result;
   try {
     result = execute(process.execPath, [cli, ...args], {
-      cwd: workspace, env, shell: false, timeout: 240000,
+      cwd: workspace, env: { ...env, PKGXRAY_FAIL_ON: "review" }, shell: false, timeout: 240000,
       stdio: ["ignore", fd, "pipe"], maxBuffer: 1024 * 1024
     });
   } finally { fs.closeSync(fd); }
