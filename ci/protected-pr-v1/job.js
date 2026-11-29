@@ -43,6 +43,7 @@ function selectionChecked(s){
 async function run(){
  let workspace,exit=3;
  const receipt={schemaVersion:1,reason:"PR_REVIEW_CONTEXT_INVALID",verdict:"review",status:"unavailable",advisoryOnly:true,installationApproved:false,selection:null,scannerBuildId:null,controllerBuildId:null,snapshots:{before:null,after:null},inputDigests:{beforeManifest:null,beforeLock:null,afterManifest:null,afterLock:null},envelopeFileDigests:{before:null,after:null},reviewReason:null};
+ try{receipt.controllerBuildId=controllerBuildId("/scanner");receipt.scannerBuildId=scannerBuildId("/scanner");}catch{/* Unknown identities remain null on a refused context. */}
  try{
   await boundary();
   try{await fs.lstat("/output/result.json");fail("PR_REVIEW_OUTPUT_INVALID");}catch(e){if(e.code!=="ENOENT")throw e;}
