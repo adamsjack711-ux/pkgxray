@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "labelSource": "maintainer-authored synthetic regression cases; not independently labelled malware",
+  "total": 10,
+  "passed": 10,
+  "missedAddedSignals": 0,
+  "unexpectedAddedSignals": 0,
+  "results": [
+    {
+      "name": "benign-arithmetic-update",
+      "label": "benign",
+      "added": [],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "benign-http-client",
+      "label": "benign",
+      "added": [],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "new-install-hook",
+      "label": "risk-change",
+      "added": [
+        "install-hook"
+      ],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "unchanged-install-hook",
+      "label": "benign",
+      "added": [],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "credential-reader-added",
+      "label": "risk-change",
+      "added": [
+        "credential-access"
+      ],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "credential-reader-no-longer-observed",
+      "label": "risk-change",
+      "added": [],
+      "notObserved": [
+        "credential-access"
+      ],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "hook-plus-credential-reader",
+      "label": "risk-change",
+      "added": [
+        "credential-access"
+      ],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "install-hook-removed",
+      "label": "risk-change",
+      "added": [],
+      "notObserved": [
+        "install-hook"
+      ],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "comment-lookalike",
+      "label": "benign",
+      "added": [],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    },
+    {
+      "name": "new-remote-shell",
+      "label": "risk-change",
+      "added": [
+        "remote-code-load"
+      ],
+      "notObserved": [],
+      "missed": [],
+      "unexpected": [],
+      "passed": true
+    }
+  ]
+}

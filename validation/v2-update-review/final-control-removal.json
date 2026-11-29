@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "total": 11,
+  "detected": 11,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "range-edge-check",
+      "detected": true,
+      "failedCaseIds": [
+        "range-target-mismatch"
+      ],
+      "mutantSha256": "e46d883b52485f6771168d40bf8479e114ba551e12f7dbc3996fad9d27da802c"
+    },
+    {
+      "id": "artifact-evidence-binding",
+      "detected": true,
+      "failedCaseIds": [
+        "binding-name-mismatch",
+        "binding-version-mismatch",
+        "binding-integrity-mismatch"
+      ],
+      "mutantSha256": "c8e937b97a0e519e2e63a2386b89c7361212245c2a4af3984be76747f4da391d"
+    },
+    {
+      "id": "missing-evidence-verdict",
+      "detected": true,
+      "failedCaseIds": [
+        "missing-candidate-evidence",
+        "missing-baseline-evidence",
+        "binding-name-mismatch",
+        "binding-version-mismatch",
+        "binding-integrity-mismatch",
+        "expired-evidence",
+        "missing-source-check",
+        "scanner-build-differs",
+        "scan-policy-differs",
+        "malformed-findings",
+        "ignore-cannot-clear-missing-evidence",
+        "unmapped-category",
+        "required-provenance-contradicts-invalid",
+        "required-provenance-contradicts-absent",
+        "malformed-finding-category-control",
+        "empty-license-unknown",
+        "unmapped-constructor-category"
+      ],
+      "mutantSha256": "9f3fc294690a1e6c1ef2591164713c721568afdfa3f92329a0bb774312e1d081"
+    },
+    {
+      "id": "added-hook-evaluation",
+      "detected": true,
+      "failedCaseIds": [
+        "added-lifecycle-policy-block",
+        "added-lifecycle-policy-warn"
+      ],
+      "mutantSha256": "c4afbe08cfe1376425493bfd98fa7ab790d78722396432219cd49b1c5de5bd8d"
+    },
+    {
+      "id": "required-provenance-consistency",
+      "detected": true,
+      "failedCaseIds": [
+        "required-provenance-contradicts-invalid",
+        "required-provenance-contradicts-absent"
+      ],
+      "mutantSha256": "86f8eaa5fed1532d2a40c76c86297b24839bdc7be891c5dac35c2693d08fac0e"
+    },
+    {
+      "id": "explicit-license-denial",
+      "detected": true,
+      "failedCaseIds": [
+        "added-denied-license",
+        "unchanged-denied-license",
+        "changed-denied-license"
+      ],
+      "mutantSha256": "6f36ee5fac6a500115f045f791ae74a9a46d435334d582c0268451c56a70f900"
+    },
+    {
+      "id": "finding-category-validation",
+      "detected": true,
+      "failedCaseIds": [
+        "malformed-finding-category-control"
+      ],
+      "mutantSha256": "e8e66145ea77e78f500c42f6349cabe932f427f1dbb3643116d8038452666a30"
+    },
+    {
+      "id": "explicit-own-policy-action",
+      "detected": true,
+      "failedCaseIds": [
+        "unmapped-constructor-category"
+      ],
+      "mutantSha256": "8962bb7fe3d993f92c8121af6ccb6e6ed63c04808ab6881c1180f004bd0c50aa"
+    },
+    {
+      "id": "action-incomplete-threshold",
+      "detected": true,
+      "expected": 1,
+      "actual": 0,
+      "mutantSha256": "bdc7424fdcaff82f01d562d5232c7473ef3b1b6ea199ea0c2ba1e891081b3740"
+    },
+    {
+      "id": "removed-label-redaction",
+      "detected": true,
+      "unsafeOutputDetected": true,
+      "mutantSha256": "056b5fbf8f0636236da1d913bd0e575a3935562b9d2d0fb7217f1f87e9f19223"
+    },
+    {
+      "id": "markdown-category-defense",
+      "detected": true,
+      "unsafeOutputDetected": true,
+      "mutantSha256": "685287089528519aa09f8acdd3db4860c11a876e67fc3c4163bcfcbcc54929ef"
+    }
+  ]
+}

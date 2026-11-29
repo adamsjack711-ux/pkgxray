@@ -1,0 +1,59 @@
+✔ frozen update-review contract preserves verdicts, reasons, graph changes and evidence references (23.167ms)
+✔ offline changes CLI performs no network, lifecycle execution, staging or mutation and never prints submitted command text (92.757334ms)
+✔ changes CLI rejects unknown/duplicate arguments and documents non-approval semantics (315.788459ms)
+✔ independent v1.1 root-review cases close added-package, provenance, license and malformed-category false passes (13.483708ms)
+✔ Markdown renderer rejects malformed category fields independently of report validation (0.109417ms)
+✔ only explicit own policy categories provide actions; prototype names cannot silently clear review (2.818792ms)
+pkgxray: SAFE
+pkgxray: BLOCK
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: BLOCK
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: BLOCK
+✔ Action applies both verdict policies and fails closed on scanner errors (7.467208ms)
+✔ Action rejects manifest symlinks outside the workspace (2.132375ms)
+✔ Action audits an auto-detected manifest with the real bundled CLI (81.907292ms)
+✔ Action owns its threshold when a project disables CLI failures (150.892667ms)
+✔ Action change-review mode owns its policy result and cannot clear missing evidence (6.162ms)
+✔ Action executes real offline change-review CLI and holds missing evidence despite workspace failOn never (261.397125ms)
+✔ a dep with a newer flagged version surfaces in updateAvailableFlagged, exit unchanged (5.737334ms)
+✔ --fail-on-available-updates makes a flagged update count toward the exit code (1.86475ms)
+✔ --fail-on-available-updates with a review-only flagged update yields exit 3 (1.950916ms)
+✔ a dep already on latest reports nothing for version drift (1.472833ms)
+✔ a newer version that guards clean is updateAvailableSafe (1.209292ms)
+✔ registry error puts the dep in version-drift unknown, not a false 'no update' (1.344ms)
+✔ when EVERY newer candidate's guard errors, it is NOT reported as a clean update (1.580083ms)
+✔ version drift can be turned off entirely (0.926208ms)
+✔ one SAFE candidate cannot mask an unknown candidate in either order (4.162625ms)
+✔ known BLOCK is retained alongside unknown candidates and wins the strict exit (1.954459ms)
+✔ upgrade finding deltas use the fresh pinned scan, survive JSON, and do not auto-approve (2.546709ms)
+✔ unknown registry is informational normally but fails an explicitly strict update check (1.785709ms)
+✔ invalid evaluator verdict cannot replace the pinned verdict baseline (3.183875ms)
+✔ SAFE cannot contradict mandatory assessment coverage for candidates or pinned baselines (7.547959ms)
+✔ a new cited finding is surfaced even when both verdicts stay REVIEW (1.394958ms)
+✔ line movement, rationale edits and finding order do not invent changes (0.150458ms)
+✔ severity changes, different cited bytes and duplicate instances remain visible (0.189625ms)
+✔ incomplete, unmatched or missing assessment context cannot claim disappearance (0.169458ms)
+✔ partial baseline still yields new observations, without claiming removed risk (0.101833ms)
+✔ behavioral coverage and mandatory holds cannot be hidden by completed source/CVE checks (0.140791ms)
+✔ missing and malformed finding arrays remain unavailable, not empty (0.109375ms)
+✔ finding detail caps retain totals and declare truncation (7.701708ms)
+✔ authored upgrade calibration gates real scanner findings and benign lookalikes (24.697167ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 571.968667

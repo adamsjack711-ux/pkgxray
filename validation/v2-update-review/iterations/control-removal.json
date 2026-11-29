@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "total": 4,
+  "detected": 4,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "range-edge-check",
+      "detected": true,
+      "failedCaseIds": [
+        "range-target-mismatch"
+      ],
+      "mutantSha256": "a14bd6f9cac552454365d8de32f667520ce7d956d15ddb5db7a9db6bd2c676e2"
+    },
+    {
+      "id": "artifact-evidence-binding",
+      "detected": true,
+      "failedCaseIds": [
+        "binding-name-mismatch",
+        "binding-version-mismatch",
+        "binding-integrity-mismatch"
+      ],
+      "mutantSha256": "3557eac7c2f04c924487e46324ea93db01aa74eb2575db0b77cb41c9291fe02d"
+    },
+    {
+      "id": "missing-evidence-verdict",
+      "detected": true,
+      "failedCaseIds": [
+        "missing-candidate-evidence",
+        "missing-baseline-evidence",
+        "binding-name-mismatch",
+        "binding-version-mismatch",
+        "binding-integrity-mismatch",
+        "expired-evidence",
+        "missing-source-check",
+        "scanner-build-differs",
+        "scan-policy-differs",
+        "malformed-findings",
+        "ignore-cannot-clear-missing-evidence",
+        "unmapped-category"
+      ],
+      "mutantSha256": "9ea86955175f2d01a4ec88ccd677f0b635e0973aacff14f38c25ed3dd5f1cc1e"
+    },
+    {
+      "id": "action-incomplete-threshold",
+      "detected": true,
+      "expected": 1,
+      "actual": 0,
+      "mutantSha256": "bdc7424fdcaff82f01d562d5232c7473ef3b1b6ea199ea0c2ba1e891081b3740"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ function run(){
   ['required-provenance-consistency','if (policy.requiredEvidence.includes("provenance") && manifest.provenance.status !== "verified") return fail();',''],
   ['explicit-license-denial','if (policy.deniedLicenses?.includes(newEvidence.manifest.license))','if (false && policy.deniedLicenses?.includes(newEvidence.manifest.license))'],
   ['finding-category-validation','!/^[a-z][a-z0-9-]{0,127}$/.test(finding?.category)','false'],
-  ['explicit-own-policy-action','Object.hasOwn(policy.rules, item.category) ? policy.rules[item.category] : undefined','policy.rules[item.category]']
+  ['explicit-own-policy-action','const configured = Object.hasOwn(policy.rules, item.category);','const configured = true;']
  ]){
   if(!source.includes(from))throw Error(`Mutation did not match: ${id}`);const mutated=source.replace(from,to);const candidate=load(mutated,file);
   const failures=cases.filter(item=>{const r=candidate.compareDependencyChanges(item.before,item.after,item.policy,{now});return r.verdict!==item.expected.verdict||r.reason!==item.expected.reason||!structural(item,r);}).map(item=>item.id);
@@ -21,6 +21,12 @@ function run(){
  const actionFile=path.resolve(__dirname,'../../.github/action/run.js'),actionSource=fs.readFileSync(actionFile,'utf8');const from='(changesMode && json.status !== "compared") ||';if(!actionSource.includes(from))throw Error('Action mutation did not match');
  const modified=actionSource.replace(from,'');const action=load(modified,actionFile);const root=fs.mkdtempSync(path.join(os.tmpdir(),'pkgxray-action-mutant-'));
  try{for(const name of ['before','after','policy'])fs.writeFileSync(path.join(root,name+'.json'),'{}');const actual=action.run({GITHUB_WORKSPACE:root,RUNNER_TEMP:root,'INPUT_CHANGES-BEFORE':'before.json','INPUT_CHANGES-AFTER':'after.json','INPUT_CHANGES-POLICY':'policy.json'},(_node,_args,options)=>{fs.writeSync(options.stdio[1],JSON.stringify({verdict:'review',status:'partial',advisoryOnly:true,installationApproved:false}));return {status:3};});rows.push({id:'action-incomplete-threshold',detected:actual!==1,expected:1,actual,mutantSha256:crypto.createHash('sha256').update(modified).digest('hex')});}finally{fs.rmSync(root,{recursive:true,force:true});}
+ const redactionFrom='if (!configured) { item.categorySha256 = hash(item.category); item.category = "unmapped-category"; }';
+ if(!source.includes(redactionFrom))throw Error('Removed-label mutation did not match');
+ const redactionMutant=source.replace(redactionFrom,'if (!configured && !item.action) { item.categorySha256 = hash(item.category); item.category = "unmapped-category"; }');
+ const removed=fixtures(now).find(c=>c.id==='finding-not-observed');removed.before.evidence['node_modules/alpha'].outcome.report.findings[0].category='private-removed-marker-do-not-echo';
+ const redactionResult=load(redactionMutant,file).compareDependencyChanges(removed.before,removed.after,removed.policy,{now});
+ rows.push({id:'removed-label-redaction',detected:JSON.stringify(redactionResult).includes('private-removed-marker-do-not-echo'),unsafeOutputDetected:JSON.stringify(redactionResult).includes('private-removed-marker-do-not-echo'),mutantSha256:crypto.createHash('sha256').update(redactionMutant).digest('hex')});
  const rendererFile=path.resolve(__dirname,'../../bin/changes.js'),rendererSource=fs.readFileSync(rendererFile,'utf8');
  const rendererFrom='const category = value => /^[a-z][a-z0-9-]{0,127}$/.test(value) ? value : "invalid-category";';
  if(!rendererSource.includes(rendererFrom))throw Error('Renderer mutation did not match');

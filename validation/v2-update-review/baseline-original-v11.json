@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.1",
+  "sourceCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+  "runtimeBuildId": "5aa3dafefdaa103cf3aa628ca732219cd58bc02f16979f93b9dbb7106e2e4ffe",
+  "matrixSha256": "fcb639c9fb314aa9e692041d101073742a9d24b6b8fffba31ef3b202c9a2a051",
+  "passed": 0,
+  "total": 12,
+  "unsupported": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "added-lifecycle-policy-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-lifecycle-policy-warn",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "required-provenance-contradicts-invalid",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "required-provenance-contradicts-absent",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-invalid-provenance-policy-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-absent-provenance-policy-warn",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "unchanged-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "changed-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "malformed-finding-category-control",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-allowed-license-positive",
+      "expected": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "empty-license-unknown",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    }
+  ]
+}

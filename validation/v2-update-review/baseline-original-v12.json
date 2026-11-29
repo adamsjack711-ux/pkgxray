@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.2",
+  "sourceCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+  "runtimeBuildId": "5aa3dafefdaa103cf3aa628ca732219cd58bc02f16979f93b9dbb7106e2e4ffe",
+  "matrixSha256": "df6ad250986cc6428e444a8818f742e2798e6c681364d869b151d64ee6dfcb4d",
+  "passed": 0,
+  "total": 2,
+  "unsupported": 2,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "unmapped-constructor-category",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_UNAVAILABLE"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "explicit-constructor-category-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": null,
+        "exitCode": 1,
+        "reason": null
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 1,
+      "passed": false,
+      "skipped": false
+    }
+  ]
+}

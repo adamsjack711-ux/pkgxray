@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "lane": "offline-update-review",
+  "sourceCommit": "97ee36d772d0c9726e6d16a311b48aa6be8f61fd",
+  "runtimeBuildId": "1ca55f38e4bf4fd645a455e157f7e19296887477c0f8ebe900cf48dbd00c6ad1",
+  "environment": {
+    "node": "v26.8.2",
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "baseline": {
+    "sourceCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+    "passed": 0,
+    "total": 62,
+    "unsupported": 62,
+    "skipped": 0,
+    "existingFocusedTests": {
+      "passed": 27,
+      "total": 27
+    }
+  },
+  "candidate": {
+    "passed": 186,
+    "total": 186,
+    "skipped": 0,
+    "repeats": 3,
+    "networkPass": 186,
+    "filesystemPass": 186,
+    "installationAuthorizationNeverGranted": true,
+    "focusedTests": {
+      "passed": 37,
+      "total": 37,
+      "skipped": 0
+    },
+    "generalTests": {
+      "passed": 1234,
+      "total": 1239,
+      "failed": 0,
+      "skipped": 5
+    },
+    "existingUpgradeCorpus": {
+      "passed": 10,
+      "total": 10
+    }
+  },
+  "iterationRegressionResults": {
+    "v1.1": {
+      "beforePassed": 1,
+      "afterPassed": 12,
+      "total": 12
+    },
+    "v1.2": {
+      "beforePassed": 1,
+      "afterPassed": 2,
+      "total": 2
+    }
+  },
+  "controlRemoval": {
+    "detected": 11,
+    "total": 11,
+    "skipped": 0
+  },
+  "releaseReady": false,
+  "unmet": [
+    "200 independently labelled PR fixtures",
+    "authenticated receipt ingestion and trusted evidence preparation",
+    "protected maintainer-controlled policy production for untrusted PRs",
+    "workspace/peer/optional/platform inputs",
+    "SPDX-expression license compatibility",
+    "independent usefulness evaluation",
+    "matched Socket comparison",
+    "cross-platform release matrix"
+  ]
+}

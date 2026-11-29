@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.1",
+  "sourceCommit": "9b1bc47cc98a897af8f355d67984be7e11e161b7",
+  "runtimeBuildId": "fea21cba92a5ef62b4b2f96e762f6a74b8a1d34693bacde791fcc375177943bb",
+  "matrixSha256": "fcb639c9fb314aa9e692041d101073742a9d24b6b8fffba31ef3b202c9a2a051",
+  "passed": 12,
+  "total": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "added-lifecycle-policy-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 2,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "added-lifecycle-policy-warn",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 3,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "required-provenance-contradicts-invalid",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 3,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "required-provenance-contradicts-absent",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 3,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "added-invalid-provenance-policy-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 2,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "added-absent-provenance-policy-warn",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 3,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "added-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 2,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "unchanged-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 2,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "changed-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 2,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "malformed-finding-category-control",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 3,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "added-allowed-license-positive",
+      "expected": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "empty-license-unknown",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "filesystemPass": true,
+      "networkPass": true,
+      "markdownExit": 3,
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+✔ frozen update-review contract preserves verdicts, reasons, graph changes and evidence references (20.629583ms)
+✔ offline changes CLI performs no network, lifecycle execution, staging or mutation and never prints submitted command text (86.822125ms)
+✔ changes CLI rejects unknown/duplicate arguments and documents non-approval semantics (298.355459ms)
+✔ independent v1.1 root-review cases close added-package, provenance, license and malformed-category false passes (12.279417ms)
+✔ Markdown renderer rejects malformed category fields independently of report validation (0.086042ms)
+✔ only explicit own policy categories provide actions; prototype names cannot silently clear review (2.48075ms)
+✔ unmapped well-formed category strings cannot become a submitted-text echo channel (1.088958ms)
+✖ not-observed unmapped categories remain informational without echoing submitted labels (1.411125ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.105792
+
+✖ failing tests:
+
+test at test/dependency-changes.test.js:58:1
+✖ not-observed unmapped categories remain informational without echoing submitted labels (1.411125ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /private-removed-marker-do-not-echo/. Input:
+  
+  '{"schemaVersion":1,"advisoryOnly":true,"installationApproved":false,"evidenceTrust":"Caller-supplied observations; this comparison does not authenticate receipts or inspect archives.","changes":[],"edgeChanges":[],"facts":[{"category":"private-removed-marker-do-not-echo","change":"not-observed","location":"node_modules/alpha","beforeSha256":"5bf1a9718dd13b12e9060304176610ff32ba6d3fb662b7f39efc45707faedc4e","afterSha256":null,"reference":"before.evidence[\\"node_modules/alpha\\"].outcome.report.findings[0]","count":1,"severity":"medium","action":"monitor"}],"limitations":[],"truncated":false,"policySha256":"a4cfe97d611c83cccc9d73e6ccbab92a02079da25c61672b3a44116ae3ca6aa3","inputSha256":{"before":"f6b1168325b247c5ced77b6c03f67b5454ac152e61b60038e7036cf2bbe63b40","after":"1c969679a7c6fe2ae704288d21fc273815b6ca7fa170bfa86d711be562deb9b9"},"counts":{"dependenciesBefore":1,"dependenciesAfter":1,"changes":0,"edgesBefore":1,"edgesAfter":1,"edgeChanges":0,"facts":1},"status":"compared","verdict":"safe","reason":"UPDATE_REVIEW_COMPLETE"}'
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-update-review/test/dependency-changes.test.js:63:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"schemaVersion":1,"advisoryOnly":true,"installationApproved":false,"evidenceTrust":"Caller-supplied observations; this comparison does not authenticate receipts or inspect archives.","changes":[],"edgeChanges":[],"facts":[{"category":"private-removed-marker-do-not-echo","change":"not-observed","location":"node_modules/alpha","beforeSha256":"5bf1a9718dd13b12e9060304176610ff32ba6d3fb662b7f39efc45707faedc4e","afterSha256":null,"reference":"before.evidence[\\"node_modules/alpha\\"].outcome.report.findings[0]","count":1,"severity":"medium","action":"monitor"}],"limitations":[],"truncated":false,"policySha256":"a4cfe97d611c83cccc9d73e6ccbab92a02079da25c61672b3a44116ae3ca6aa3","inputSha256":{"before":"f6b1168325b247c5ced77b6c03f67b5454ac152e61b60038e7036cf2bbe63b40","after":"1c969679a7c6fe2ae704288d21fc273815b6ca7fa170bfa86d711be562deb9b9"},"counts":{"dependenciesBefore":1,"dependenciesAfter":1,"changes":0,"edgesBefore":1,"edgesAfter":1,"edgeChanges":0,"facts":1},"status":"compared","verdict":"safe","reason":"UPDATE_REVIEW_COMPLETE"}',
+    expected: /private-removed-marker-do-not-echo/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

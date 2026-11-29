@@ -1,0 +1,38 @@
+✔ frozen update-review contract preserves verdicts, reasons, graph changes and evidence references (44.461666ms)
+✔ offline changes CLI performs no network, lifecycle execution, staging or mutation and never prints submitted command text (128.650334ms)
+✔ changes CLI rejects unknown/duplicate arguments and documents non-approval semantics (409.029125ms)
+✔ independent v1.1 root-review cases close added-package, provenance, license and malformed-category false passes (13.807792ms)
+✔ Markdown renderer rejects malformed category fields independently of report validation (0.11125ms)
+✔ only explicit own policy categories provide actions; prototype names cannot silently clear review (2.761958ms)
+✖ unmapped well-formed category strings cannot become a submitted-text echo channel (1.808167ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 703.4355
+
+✖ failing tests:
+
+test at test/dependency-changes.test.js:49:1
+✖ unmapped well-formed category strings cannot become a submitted-text echo channel (1.808167ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /private-marker-do-not-echo/. Input:
+  
+  '{"schemaVersion":1,"advisoryOnly":true,"installationApproved":false,"evidenceTrust":"Caller-supplied observations; this comparison does not authenticate receipts or inspect archives.","changes":[],"edgeChanges":[],"facts":[{"category":"private-marker-do-not-echo","change":"introduced","location":"node_modules/alpha","beforeSha256":null,"afterSha256":"ff8e5bfb0de79168027f0a76270b59780c65d1d4215fcfeff901ca3ba0b27108","reference":"after.evidence[\\"node_modules/alpha\\"].outcome.report.findings[0]","count":1,"severity":"medium"}],"limitations":[{"code":"UPDATE_POLICY_UNAVAILABLE","reference":"after.evidence[\\"node_modules/alpha\\"].outcome.report.findings[0]"}],"truncated":false,"policySha256":"a4cfe97d611c83cccc9d73e6ccbab92a02079da25c61672b3a44116ae3ca6aa3","inputSha256":{"before":"4fa8d4ee81d211f6e3796790b8d0cbb1dc7ec99424e2280806d30881691d7315","after":"5084ddeef3c2bbf30994e9025122de0a203ac41aa53a65269bf60f88e61c0633"},"counts":{"dependenciesBefore":1,"dependenciesAfter":1,"changes":0,"edgesBefore":1,"edgesAfter":1,"edgeChanges":0,"facts":1},"status":"partial","verdict":"review","reason":"UPDATE_POLICY_UNAVAILABLE"}'
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-update-review/test/dependency-changes.test.js:54:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"schemaVersion":1,"advisoryOnly":true,"installationApproved":false,"evidenceTrust":"Caller-supplied observations; this comparison does not authenticate receipts or inspect archives.","changes":[],"edgeChanges":[],"facts":[{"category":"private-marker-do-not-echo","change":"introduced","location":"node_modules/alpha","beforeSha256":null,"afterSha256":"ff8e5bfb0de79168027f0a76270b59780c65d1d4215fcfeff901ca3ba0b27108","reference":"after.evidence[\\"node_modules/alpha\\"].outcome.report.findings[0]","count":1,"severity":"medium"}],"limitations":[{"code":"UPDATE_POLICY_UNAVAILABLE","reference":"after.evidence[\\"node_modules/alpha\\"].outcome.report.findings[0]"}],"truncated":false,"policySha256":"a4cfe97d611c83cccc9d73e6ccbab92a02079da25c61672b3a44116ae3ca6aa3","inputSha256":{"before":"4fa8d4ee81d211f6e3796790b8d0cbb1dc7ec99424e2280806d30881691d7315","after":"5084ddeef3c2bbf30994e9025122de0a203ac41aa53a65269bf60f88e61c0633"},"counts":{"dependenciesBefore":1,"dependenciesAfter":1,"changes":0,"edgesBefore":1,"edgesAfter":1,"edgeChanges":0,"facts":1},"status":"partial","verdict":"review","reason":"UPDATE_POLICY_UNAVAILABLE"}',
+    expected: /private-marker-do-not-echo/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

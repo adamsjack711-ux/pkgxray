@@ -105,3 +105,5 @@ These are maintainer-authored harmless regression fixtures, not the proposed
 200 independent PR cases, production detection accuracy or Socket parity.
 
 Independent root review found added-package lifecycle/metadata false passes, contradictory provenance and unsafe malformed-category output. The separately frozen v1.1 contract adds 12 regressions without changing the original48 expectations: `node benchmark/update-review-v1/run-v1.1.js`.
+
+Policy actions use only explicitly configured own properties. Unknown category text is represented by a digest (including informational not-observed entries), not echoed as arbitrary report text. The separate v1.2 contract covers prototype-key policy lookup: `node benchmark/update-review-v1/run-v1.2.js`.
