@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-bundles/ci/npm-bundle-compat-v1/run.py", line 165, in <module>
+    if __name__=='__main__':sys.exit(main())
+                                     ~~~~^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-bundles/ci/npm-bundle-compat-v1/run.py", line 130, in main
+    networkpass=not attempts if expected['network']=='none' else True
+                                ~~~~~~~~^^^^^^^^^^^
+KeyError: 'network'

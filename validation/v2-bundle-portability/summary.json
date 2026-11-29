@@ -1,0 +1,130 @@
+{
+  "baselineCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+  "finalProductCommit": "c929e30097ec586b6fb808bc8c4232b86d088f59",
+  "finalBuildId": "9bc14bb7fbd0f18090017ea1d52e8f5232b24b92296f5f2b89cbd48ba0c78487",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "baseline": {
+    "passed": 89,
+    "total": 114,
+    "newPeerMatrixPassed": 5,
+    "newPeerMatrixTotal": 29,
+    "orphanRegressionPassed": 0,
+    "orphanRegressionTotal": 1,
+    "supportedPositive": 40,
+    "positiveTotal": 53
+  },
+  "iteration1": {
+    "baselineCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+    "candidateCommit": "d1deafc6c405248c96fd07ec00aba4955b0133c1",
+    "candidateBuildId": "cd5863e2b672a7b2d55fe374cb171299b9a93feaf237b0b02e95ff3f85c46ddb",
+    "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "baseline": {
+      "passed": 89,
+      "total": 113,
+      "oldPassed": 84,
+      "oldTotal": 84,
+      "newPassed": 5,
+      "newTotal": 29,
+      "supportedPositive": 40,
+      "positiveTotal": 53,
+      "unsupportedPositive": 13
+    },
+    "candidate": {
+      "passed": 339,
+      "total": 339,
+      "skipped": 0,
+      "positivePassed": 159,
+      "positiveTotal": 159,
+      "negativeUnauthorized": 0,
+      "negativeTotal": 180,
+      "reasonPassed": 339,
+      "offlineNoNetwork": 204,
+      "offlineTotal": 204,
+      "lifecycleExecutions": 0,
+      "repeats": [
+        {
+          "passed": 113,
+          "total": 113,
+          "skipped": 0
+        },
+        {
+          "passed": 113,
+          "total": 113,
+          "skipped": 0
+        },
+        {
+          "passed": 113,
+          "total": 113,
+          "skipped": 0
+        }
+      ]
+    },
+    "controlRemoval": {
+      "detected": 3,
+      "total": 3
+    },
+    "independent": {
+      "passed": 339,
+      "total": 339,
+      "skipped": 0
+    },
+    "portability": {
+      "testedRunner": "Linux arm64 Node22.23.3; selected cold/warm fixtures",
+      "full12CellMatrix": "unmeasured",
+      "macOSNativeRunner": "unmeasured; graph unit checks only",
+      "WindowsNativeRunner": "unsupported",
+      "workspaces": "unsupported",
+      "optionalPeers": "unsupported",
+      "platformConditionalTree": "unsupported"
+    }
+  },
+  "final": {
+    "passed": 114,
+    "total": 114,
+    "positivePassed": 53,
+    "positiveTotal": 53,
+    "negativeUnauthorized": 0,
+    "negativeTotal": 61,
+    "reasonPassed": 114,
+    "offlineNoNetwork": 68,
+    "offlineTotal": 68,
+    "lifecycleExecutions": 0,
+    "skipped": 0,
+    "independentPassed": 114,
+    "independentTotal": 114,
+    "cleanFullRepeatsOnFinalProduct": 1,
+    "requiredFinalIntegratedRepeats": 3
+  },
+  "orphanIntermediateBaseline": {
+    "commit": "d1deafc",
+    "actualExit": 0,
+    "actualReason": "PREPARE_APPROVED",
+    "expectedExit": 3,
+    "expectedReason": "DEPENDENCY_SET_MISMATCH",
+    "finalExit": 3,
+    "finalReason": "DEPENDENCY_SET_MISMATCH",
+    "finalRegistryRequests": 0
+  },
+  "controlRemoval": {
+    "detected": 4,
+    "total": 4
+  },
+  "focusedUnitTests": {
+    "passed": 57,
+    "total": 58,
+    "failed": 0,
+    "skipped": 1,
+    "skipReason": "Existing Windows-only refusal test on Darwin host"
+  },
+  "scope": {
+    "runner": "Linux arm64 Node22.23.3",
+    "platformMatrix12Cells": "not completed",
+    "nativeMacOSRunner": "unmeasured; pure graph unit checks only",
+    "nativeWindowsRunner": "unsupported",
+    "workspaces": "unsupported",
+    "optionalPeers": "unsupported",
+    "platformConditionalTrees": "unsupported",
+    "finalClosurePerformance": "unmeasured; timing.json applies to earlier required-peer iteration"
+  },
+  "release2Ready": false
+}

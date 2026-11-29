@@ -31,10 +31,11 @@ def main():
   subprocess.run(['tar','-xf','-','-C',str(scanner)],input=archive,check=True)
  mutant=os.environ.get('PKGXRAY_COMPAT_MUTANT')
  if mutant:
-  targets={'peer-context':'peer-refuse-private-child','peer-range':'peer-refuse-incompatible','peer-metadata':'peer-archive-lock-metadata-mismatch'}
+  targets={'peer-context':'peer-refuse-private-child','peer-range':'peer-refuse-incompatible','peer-metadata':'peer-archive-lock-metadata-mismatch','closure':'peer-refuse-orphan'}
   assert mutant in targets
   file=scanner/'src/bundle.js';text=file.read_text()
   changes={
+   'closure':('if (packages.some(p => !reached.has(p.location))) fail("DEPENDENCY_SET_MISMATCH");','if (false) fail("DEPENDENCY_SET_MISMATCH");'),
    'peer-context':('const target = resolve(peerContext, name);','const target = resolve(from, name);'),
    'peer-range':('const target = resolve(peerContext, name);\n      if (!target || !npmRange.satisfies(target.version, spec))','const target = resolve(peerContext, name);\n      if (!target)'),
    'peer-metadata':('artifact.fingerprint(packageManifest.peerDependencies || {}) !== artifact.fingerprint(p.entry.peerDependencies || {}) ||','false ||')

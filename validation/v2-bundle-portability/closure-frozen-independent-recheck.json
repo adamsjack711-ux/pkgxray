@@ -1,0 +1,1501 @@
+{
+  "method": "Separate post-run checker reads retained scanner snapshots, actual filesystem, JSONL audit records and network system-call traces; no expected outcomes changed.",
+  "rows": [
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-denied-transitive",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-missing-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-stale-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-registry-outage",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-unsupported-source",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "prepare-unsupported-lock-v2",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-approved",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-lock-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-manifest-input-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-policy-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-archive-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-archive-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-receipt-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-receipt-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-receipt-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-manifest-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-signature-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-signer-unknown",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-signer-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-trust-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-trust-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-policy-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-policy-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-incomplete-bundle",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-bundle-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-scanner-untrusted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-approval-policy-binding",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-receipt-unsupported",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-archive-symlink",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-rotated-signer",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "install-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "install-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "install-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "install-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "install-failure-preserves-previous",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "install-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "build-approved-offline",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "build-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "build-denied-input",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "jev-install-parity-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-bundle-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "verify-bundle-revoked-reformatted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-caret",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-tilde",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-x-range",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-comparators",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-union",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-hyphen",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-prerelease-floor",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-wildcard",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-direct-outside",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-transitive-outside",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-dist-tag",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-alias",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-root-lock-mismatch",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-archive-lock-mismatch",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-denied-transitive",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "range-peer-unsupported",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-prepare",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-verify",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-install",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-build",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-install-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-build-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "v2-portability-closure",
+      "id": "cli-install-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true,
+        "exactLockedFetchOnly": true
+      },
+      "passed": true,
+      "skipped": false
+    }
+  ],
+  "passed": 84,
+  "total": 84,
+  "skipped": 0
+}

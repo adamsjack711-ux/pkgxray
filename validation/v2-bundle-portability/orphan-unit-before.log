@@ -1,0 +1,32 @@
+✔ required peers need an explicit independent policy capability; legacy default remains refused (8.739708ms)
+✔ a peer resolves in its parent context, never to a private dependency child (2.4025ms)
+✔ nearest parent-context peer cannot fall through to a compatible root peer (2.269917ms)
+✔ nested sibling peer and cycles are finite pinned graph edges, without resolution (2.514958ms)
+✔ root peer declarations bind to the root lock entry (2.240125ms)
+✔ optional-peer metadata and platform-conditional trees stay unsupported (2.181792ms)
+✔ policy capability is content-bound and unknown dependency models fail closed (2.626291ms)
+✖ unreachable locked packages are refused before acquiring unrelated artifacts (2.083209ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.782375
+
+✖ failing tests:
+
+test at test/bundle-required-peers.test.js:52:1
+✖ unreachable locked packages are refused before acquiring unrelated artifacts (2.083209ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-bundles/test/bundle-required-peers.test.js:54:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { reason: 'DEPENDENCY_SET_MISMATCH' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

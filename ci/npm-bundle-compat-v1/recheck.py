@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent archive-byte/filesystem/audit/trace check; never trusts passed flag."""
-import hashlib,json,pathlib,re,subprocess,sys,tarfile
+import hashlib,json,pathlib,re,subprocess,sys,tarfile,os
 from collections import Counter
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 rows=[]
@@ -57,4 +57,4 @@ for label in sys.argv[1:]:
   checks['redaction']='PRIVATE KEY' not in json.dumps(records)
   rows.append({'run':label,'id':row['id'],'checks':checks,'passed':all(checks.values()),'skipped':False})
 result={'method':'Independent persisted signed archive bytes, installed filesystem, process records, audit and syscall traces','rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
-file=ROOT/'validation/v2-bundle-portability/independent-recheck.json';assert not file.exists(),'Do not overwrite evidence';file.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='rows'}));sys.exit(0 if result['passed']==result['total'] else 1)
+file=ROOT/os.environ.get('PKGXRAY_COMPAT_RECHECK_OUTPUT','validation/v2-bundle-portability/independent-recheck.json');assert not file.exists(),'Do not overwrite evidence';file.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='rows'}));sys.exit(0 if result['passed']==result['total'] else 1)
