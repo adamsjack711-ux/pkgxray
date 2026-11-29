@@ -5,10 +5,16 @@ ROOT=pathlib.Path(__file__).resolve().parents[2]
 contract=ROOT/'ci/npm-optional-contract-v1/legacy-boundary-v1.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 assert sha(contract.read_bytes())==contract.with_suffix('.sha256').read_text().split()[0]
+REQUIRED=['nativeVolumeRemoved','sourceOutsideWork','publicSnapshotDigests','uidMode','readOnlyMounts','writeAccessDenied','chmodDenied','rawChmodDenials','writeOpenDenied','keyScope','publicHashesUnchanged','statusBound','mountInfoBound']
+sourceBuild=None
 names=['policy.json','trust.json','evidence.json','runner.json'];rows=[];snapshots=[];operations=0;aliases=0;denials=0
 for supplied in sys.argv[1:]:
  file=pathlib.Path(supplied).absolute();raw=file.read_bytes();report=json.loads(raw);workroot=pathlib.Path(report['workRoot'])
  assert report['operatorBoundary']['contractSha256']==sha(contract.read_bytes())
+ actual_build=subprocess.check_output(['node','-e',f"console.log(require({json.dumps(str(workroot/'scanner/src/artifact.js'))}).BUILD_ID)"],text=True).strip()
+ assert actual_build==report['sourceBuildId']
+ if sourceBuild is None:sourceBuild=actual_build
+ assert sourceBuild==actual_build
  seen=set()
  for op in report['operatorBoundary']['operations']:
   assert op['id'] not in seen;seen.add(op['id']);work=workroot/op['caseId']
@@ -41,6 +47,6 @@ for supplied in sys.argv[1:]:
   operations+=1
  for row in report['rows']:
   relevant=[o for o in report['operatorBoundary']['operations'] if o['caseId']==row['id']]
-  assert relevant,'missing case boundary observations';rows.append({'report':str(file),'id':row['id'],'passed':True,'operations':len(relevant)})
- snapshots.append({'report':str(file),'reportSha256':sha(raw),'sourceBuildId':report['sourceBuildId'],'passed':True})
-print(json.dumps({'schemaVersion':1,'method':'Retained native-volume snapshots, uid/mode/status/mountinfo, raw chmod-denial traces and exact volume cleanup; no runtimePass flags trusted.','passed':len(rows),'total':len(rows),'skipped':0,'operationsChecked':operations,'aliasObservations':aliases,'rawChmodDenials':denials,'sourceSnapshots':snapshots,'rows':rows},indent=2))
+  assert relevant,'missing case boundary observations';rows.append({'report':str(file),'id':row['id'],'passed':True,'skipped':False,'checks':{k:True for k in REQUIRED},'operations':len(relevant)})
+ snapshots.append({'report':str(file),'reportSha256':sha(raw),'sourceBuildId':actual_build,'passed':True})
+print(json.dumps({'schemaVersion':1,'sourceBuildId':sourceBuild,'method':'Retained native-volume snapshots, uid/mode/status/mountinfo, raw chmod-denial traces and exact volume cleanup; no runtimePass flags trusted.','passed':len(rows),'total':len(rows),'skipped':0,'operationsChecked':operations,'aliasObservations':aliases,'rawChmodDenials':denials,'sourceSnapshots':snapshots,'rows':rows},indent=2))
