@@ -23,7 +23,8 @@ Run from a trusted checkout:
 node scripts/v2-readiness.mjs validation/v2-release/evidence.json
 ```
 
-No evidence has been submitted for the integrated candidate yet. Missing records
+Six reviewed internal Linux bundle measurements are submitted for the integrated
+candidate in `validation/v2-release/evidence.json` (6/34 gates, not release ready). Missing records
 remain `MISSING_EVIDENCE`, not zero or success. Exit0 means every submitted metric
 meets the frozen numerical/format gates; exit3 means readiness is unmet or input
 invalid. The release workflow uses `--for-release`: 1.x publishes are unaffected;
@@ -67,8 +68,9 @@ metadata. Every reported rate includes numerator, denominator and Wilson95%
 interval. Confidence does not repair biased or correlated labels.
 
 Production evidence also needs a maintainer-reviewed entry in
-`approved-datasets.json`. The catalogue starts empty: a proof cannot approve its
-own dataset. Each entry binds its case manifest by path/SHA256 and, for independent
+`approved-datasets.json`. The catalogue registers only six frozen internal bundle case inventories;
+independent labels, people and matched comparisons remain unapproved. A proof
+cannot approve its own dataset. Each entry binds its case manifest by path/SHA256 and, for independent
 measurements, the reviewed population digest. Every expected case and its scope,
 group, repeat and cell attributes must be present exactly. Core accuracy metrics
 must use one reviewed population. Per-category recall requires at least25cases
@@ -109,4 +111,20 @@ Readiness unit checks:
 
 ```sh
 node --test test/v2-readiness.test.mjs
+```
+
+## Retained bundle evidence binding
+
+`scripts/collect-v2-bundle-evidence.mjs` requires all three independent rechecks
+before compiling the six registered measurements. Each checker binds an exact
+set of report paths, runtime BUILD_IDs and SHA256s of the same bytes it parsed.
+The compiler refuses changed reports, duplicate/missing bindings and mismatched
+source identities. Measurement freshness comes from the original bound audit
+window; recompiling does not reset the seven-day validity period. This guards
+against stale or accidentally substituted results, not a dishonest maintainer
+who rewrites both records and proofs. The case inventories were frozen from the
+original acceptance expectations, not inferred from successful outcomes.
+
+```sh
+node --test test/v2-evidence-bindings.test.mjs test/v2-readiness.test.mjs
 ```
