@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.3",
+  "frozenAt": "2026-11-29",
+  "baselineCommit": "b51fd29c2008875324526372bc548b9a921cd267",
+  "labelSource": "Harmless independent root-review unsupported-platform regressions with explicit benign control; does not alter prior62 expectations.",
+  "cases": [
+    ["project-os-constraint","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["lock-root-cpu-constraint","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["locked-package-libc-constraint","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["locked-package-os-empty","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["locked-package-cpu-null","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["project-libc-wrong-type","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["lock-root-os-null","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["lock-root-libc-empty","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["locked-package-cpu-empty","review",3,"UPDATE_INPUT_UNSUPPORTED"],
+    ["ordinary-platform-unconstrained-positive","safe",0,"UPDATE_REVIEW_COMPLETE"]
+  ],
+  "invariant": "Because platform-specific graphs are unsupported in this review lane, an own os/cpu/libc field on the project manifest or any lock entry is refused regardless of nonempty/empty/null/wrong-type value. Absent fields remain supported. No platform compatibility is inferred from the host."
+}
