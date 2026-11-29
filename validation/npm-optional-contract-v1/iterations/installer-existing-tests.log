@@ -1,0 +1,29 @@
+✔ enforced install uses real approved archives for direct and transitive dependencies (315.6095ms)
+✔ lifecycle scripts and hostile npm configuration cannot override the installer (283.600708ms)
+✔ unbound, incomplete and modified approvals stop before npm or replacing node_modules (111.571708ms)
+✔ requiring provenance refuses an earlier complete approval before npm runs (29.374042ms)
+✔ post-install mutations and project lockfile changes prevent promotion (540.995ms)
+✔ rejects lockfile path escapes, missing integrity and non-registry sources (15.899541ms)
+✔ npm cannot fall back to a registry when a snapshot disappears (262.436791ms)
+✔ inconsistent dependency locks cannot install an unapproved missing package (249.22275ms)
+✔ rejects unsafe executable links before invoking npm (14.775958ms)
+✔ changed policy and concurrent installs cannot replace the existing tree (278.220917ms)
+✔ nested dependencies and executable links retain approved bytes after promotion (290.506917ms)
+✔ CLI installs an empty locked project and emits a receipt without network acquisition (305.195625ms)
+﹣ enforced install explicitly rejects Windows instead of silently weakening checks (0.081458ms) # SKIP
+✔ project PATH shims and Node preloads cannot hijack npm installation (278.423084ms)
+✔ trusted npm discovery supports split Node/npm prefixes and skips PATH shims (16.551708ms)
+✔ trusted npm discovery rejects a project-controlled npm package (14.659ms)
+✔ review promotion requires a bound choice and remembers it only for that developer (126.255083ms)
+✔ Decline and changed archive bytes never promote a previously reviewed artifact (67.130666ms)
+✔ cancellation during promotion preparation preserves the existing destination and removes temporary copies (29.710209ms)
+✔ safe-only install accepts only action-bound explicit reviews (321.830834ms)
+✔ allow-review promotes an ordinary review with a bound allow receipt and unchanged raw evidence (63.062333ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 3705.323416

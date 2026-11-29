@@ -155,13 +155,21 @@ async function resolveTrustedNpmCli(project, options = {}) {
   throw new Error("Trusted npm CLI not found: install npm or expose its npm-cli.js through the Node prefix, npm_execpath, or PATH");
 }
 
-async function verifyInstalled(root, packages) {
+async function verifyInstalled(root, packages, { requireCompleteTree = false } = {}) {
   const expected = new Map();
   const installed = [];
   const skipped = [];
   for (const pkg of packages) {
     try { await fs.lstat(path.join(root, pkg.location)); }
     catch (error) {
+      // Signed bundles select an exact complete tree. npm may exit successfully
+      // after omitting an optional package, which cannot satisfy that proof.
+      if (error.code === "ENOENT" && requireCompleteTree) {
+        const incomplete = new Error(`Selected package missing after install: ${pkg.location}`);
+        incomplete.reason = "INSTALL_TREE_INCOMPLETE";
+        if (pkg.artifactSha256) incomplete.artifactDigest = pkg.artifactSha256;
+        throw incomplete;
+      }
       if (error.code === "ENOENT" && pkg.entry.optional === true) { skipped.push(pkg.location); continue; }
       throw error;
     }
@@ -185,7 +193,11 @@ async function verifyInstalled(root, packages) {
     }
   }
   await walk("node_modules");
-  for (const file of expected.keys()) if (!seen.has(file)) throw new Error(`Approved file missing after install: ${file}`);
+  for (const file of expected.keys()) if (!seen.has(file)) {
+    const incomplete = new Error(`Approved file missing after install: ${file}`);
+    if (requireCompleteTree) incomplete.reason = "INSTALL_TREE_INCOMPLETE";
+    throw incomplete;
+  }
   return { installed, skipped };
 }
 
@@ -234,6 +246,7 @@ async function installProject(project = ".", options = {}, deps = {}) {
       const archive = `${scan.stagedPath}.tgz`;
       const verified = await artifact.verifyFile(archive, pkg.entry.integrity);
       if (verified.sha256 !== a.artifactSha256) throw new Error("Approved archive changed after scanning");
+      pkg.artifactSha256 = verified.sha256;
       compressedBytes += verified.size;
       if (compressedBytes > 512 * 1024 * 1024) throw new Error("Install archive-byte budget exceeded");
       const packageManifest = JSON.parse(await readRegular(path.join(scan.stagedPath, "package.json")));
@@ -263,7 +276,9 @@ async function installProject(project = ".", options = {}, deps = {}) {
       `--cache=${path.join(workspace, "cache")}`, `--userconfig=${userconfig}`, `--globalconfig=${globalconfig}`],
     { timeoutMs: 300000, maxBytes: 4 * 1024 * 1024, spawnOptions: { cwd: stage, env: installEnvironment(home) } });
     await fs.mkdir(path.join(stage, "node_modules"), { recursive: true });
-    const checked = await verifyInstalled(stage, packages);
+    // This tightening is supplied by the trusted bundle caller, never project
+    // config or npm flags. The ordinary installer retains optional semantics.
+    const checked = await verifyInstalled(stage, packages, { requireCompleteTree: deps.requireCompleteTree === true });
     if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
         !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
     if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");

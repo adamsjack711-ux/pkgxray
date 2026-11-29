@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-2.0-readiness-v1",
+  "sourceBuildId": "87fc0776777a56db20700cda9ce095ef4e07a6b381af45ec3a5569fa89a0a35f",
+  "ready": false,
+  "passed": 0,
+  "total": 34,
+  "metrics": [
+    {
+      "id": "attack-recall",
+      "title": "Independently labelled attack detection",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "attack-category-recall",
+      "title": "Recall in each major attack category",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "block-precision",
+      "title": "Precision of BLOCK findings",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "benign-false-blocks",
+      "title": "False BLOCK rate on benign versions",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "avoidable-review",
+      "title": "Avoidable REVIEW rate on fully inspected supported benign cases",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "inventory-coverage",
+      "title": "Complete dependency inventory and explicit coverage gaps",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "finding-citations",
+      "title": "Resolvable evidence for blocking findings",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "explanation-usefulness",
+      "title": "Independent reviewer agrees on next action",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "update-graph-deltas",
+      "title": "Correct added/removed/updated direct/transitive graph",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "introduced-risk-facts",
+      "title": "Correct seeded risk facts or explicit missing evidence",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "policy-outcomes",
+      "title": "Correct block/warn/ignore and incomplete outcomes",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "unauthorized-installs",
+      "title": "Unauthorized protected installs or builds",
+      "passed": false,
+      "reason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "approved-installs",
+      "title": "Approved supported cases complete",
+      "passed": false,
+      "reason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "audit-reasons",
+      "title": "Every decision has expected reason and digest",
+      "passed": false,
+      "reason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "offline-network-attempts",
+      "title": "Network attempts during protected offline path",
+      "passed": false,
+      "reason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "protected-lifecycle-executions",
+      "title": "Lifecycle execution during protected bundle install",
+      "passed": false,
+      "reason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "trust-tampering-rejection",
+      "title": "Tampered/missing/stale trust or artifacts rejected",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "portability-cells",
+      "title": "Supported Linux/macOS/Windows x2 maintained Node LTS x2cache cells",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "dependency-compatibility",
+      "title": "Declared supported workspace/peer/optional/platform cases",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "cold-preparation-p95",
+      "title": "Local cold preparation p95,100dependencies,4vCPU8GB",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "warm-preparation-p95",
+      "title": "Local warm preparation p95,100dependencies,4vCPU8GB",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "added-offline-install-p95",
+      "title": "Paired added offline install p95",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "canary-boundaries",
+      "title": "Benign sandbox boundary escape attempts that succeeded",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "jev-enforcement-parity",
+      "title": "Jev mode has identical enforcement outcomes",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "jev-citations",
+      "title": "Valid scanner-grounded Jev citations",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "jev-unsupported-claims",
+      "title": "Unsupported Jev claims",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "sensitive-data-leaks",
+      "title": "Raw submitted source/secrets in logs or bundle metadata",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "required-hosted-calls-offline",
+      "title": "Mandatory hosted calls on offline path",
+      "passed": false,
+      "reason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "hosted-availability",
+      "title": "Measured optional hosted availability over30days",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "unassisted-onboarding",
+      "title": "Independent testers complete all3tasks unassisted within5min each",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "independent-active-users",
+      "title": "Consenting independent users",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "week4-retention",
+      "title": "Consenting independent users returning inweek4",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "test-attribution",
+      "title": "Instrumented maintainer tests correctly classified",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "socket-matched-comparison",
+      "title": "No material protection/approved-case regression in matched comparison",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    }
+  ],
+  "limitation": "Hashes and numerical gates validate submitted measurements. Dataset labels, external comparisons, observation completeness and reviewer independence require separate maintainer review; this tool does not prove those declarations."
+}
