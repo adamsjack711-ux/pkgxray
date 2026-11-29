@@ -1,4 +1,4 @@
-# Signed npm dependency bundles (experimental, CLI 1.5)
+# Signed npm dependency bundles (experimental)
 
 Prepare approved dependency archives online, then move the signed bundle to a
 configured offline builder. No required account, hosted scanner, subscription or
@@ -47,6 +47,9 @@ Policy schema 1 contains:
 - `scannerConfig`: the complete trusted scanner configuration used for scanning,
   normally derived from `/path/to/pkgxray/src/config` defaults and reviewed by
   the operator. Source and vulnerability checks must complete.
+- `dependencyModel`: an optional, independently selected capability described
+  below. It is bound into both policy identity and the signed bundle. A package
+  cannot enable a capability through its own metadata.
 
 Required local vulnerability evidence has schema version 1, `issuedAt`,
 `validUntil` and a `packages` map keyed by exact `name@version`. Each entry has
@@ -80,9 +83,41 @@ A range only validates the exact nearest version already in the lockfile.
 Preparation never selects a newer version or queries a range for resolution.
 Every supported direct/dev/transitive archive is verified and scanned, including
 when shared caches exist. Project/lock bytes and archive dependency declarations
-remain bound exactly. Tags, aliases, Git/file/link sources, workspaces, peers,
-bundled packages, optional/platform-specific trees and lifecycle-dependent native
-builds are unsupported. Unsupported inputs fail closed.
+remain bound exactly. Tags, aliases, Git/file/link sources, workspaces, bundled
+packages, platform-specific trees and lifecycle-dependent native builds are
+unsupported. Unsupported inputs fail closed.
+
+### Explicit dependency capabilities in the local 2.0 candidate
+
+These describe the local candidate checkout, not a capability promised by an
+earlier published CLI. With no `dependencyModel`, peer and optional trees remain
+unsupported. Unknown model identifiers fail closed.
+
+`npm-required-peers-v1` supports complete locked required-peer graphs. A peer
+resolves in the consuming package's parent context; a private child cannot
+satisfy it, and an incompatible nearer peer cannot fall through to a root peer.
+Optional dependencies and optional-peer metadata remain unsupported in this mode.
+
+`npm-complete-optionals-v1` supports the complete locked dependency/dev/optional
+closure. Every selected optional package and its required descendants must have
+verified archives, complete evidence and valid approvals, and must be present
+after installation. Shared required/dev paths determine package roles; lockfile
+flags cannot grant permission to omit a package. Missing or denied optionals
+abort the operation, including when warm caches contain valid bytes. This mode
+does not use npm's best-effort optional omission semantics.
+
+The first complete-optionals slice refuses peers and peer metadata, workspaces,
+and any defined `os`, `cpu`, `libc` or `engines` field in root, lock or archive
+metadata, even empty/null declarations. It also refuses same-manifest names
+shared between optional and dependency/dev maps. These combinations need
+separately tested resolution rules. The two model identifiers cannot be combined.
+Graph bounds remain 1000 packages and 20000 edges. Root/lock and archive/lock
+optional declarations must agree exactly. The tested boundary is one Linux
+Node22/npm10.9.9 fixture runner; other native platform cells remain unmeasured.
+
+This capability applies to the bundle commands. It does not enable optional
+graphs in authenticated snapshot, protected-review or observation-preparation
+commands, which retain their own input contracts.
 
 ## Offline install and protected build
 
@@ -91,7 +126,11 @@ checks the independent signer store, current local policy, validity, expected
 project/lock inputs, complete supported dependency set, approval receipts and all
 archive bytes. npm runs in a clean private stage with `--offline --ignore-scripts`
 and a fresh cache; no unverified shared cache or plain npm fallback is used.
-Installed file inventory must match approved archives before safe promotion.
+Every bundle install requires the complete selected package/file inventory before
+safe promotion. A missing selected package or file returns
+`INSTALL_TREE_INCOMPLETE`, even when npm itself exited successfully. Successful
+bundle installation cannot report skipped packages. Ordinary `pkgxray install`
+retains its separate legacy optional-package semantics.
 Audit records identify the input/bundle and artifact digests with reason codes.
 Raw submitted excerpts, API keys and model output are excluded from signed
 metadata and authorization logs. Archives necessarily contain package source.
@@ -102,6 +141,15 @@ configuration, a clean writable work directory, no credentials on the builder,
 and network isolation for both install and build. `runner.json` schema 1 supplies
 `buildArgs`, an independently configured fixed Node script/arguments with an
 absolute first path. The bundle does not choose the build program.
+
+Keep operator inputs outside the writable project/work area. A read-only
+`/operator` mount is insufficient if the same backing files are also writable
+through another path. Every exposed alias must be read-only. The local managed
+runner pilot uses sealed native Linux volumes at both operator paths and checks
+actual unprivileged write/chmod denial plus unchanged public configuration hashes.
+This avoids relying on ownership remapping across virtualized host bind mounts.
+Only the preparation operation receives the signing key; offline volumes are
+keyless. These OS controls belong to the configured runner, not the CLI alone.
 
 The recorded pilot uses one disposable Linux arm64 Node22/npm10 runner, no
 network during verification/install/build, no effective capabilities and no new
