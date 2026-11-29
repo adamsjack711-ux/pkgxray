@@ -73,7 +73,7 @@ function evidence(snapshot, location, node, policy, now, side, limitations) {
   if (!object(manifest) || !object(manifest.scripts) || !Object.values(manifest.scripts).every(value => typeof value === "string" && value.length <= 16384) ||
     typeof manifest.license !== "string" || !manifest.license.trim() || manifest.license.length > 4096 || !Array.isArray(manifest.maintainers) || manifest.maintainers.length > 100 ||
     manifest.maintainers.some(value => typeof value !== "string" || value.length > 256) || !object(manifest.provenance) ||
-    !["verified","absent","invalid"].includes(manifest.provenance.status)) return fail();
+    !["verified","absent","invalid",...(supplied.outcome?.report?.projectionVersion === 1 ? ["unavailable"] : [])].includes(manifest.provenance.status)) return fail();
   if (policy.requiredEvidence.includes("provenance") && manifest.provenance.status !== "verified") return fail();
   if (!Array.isArray(supplied.outcome?.report?.findings) || supplied.outcome.report.findings.some(finding =>
     !/^[a-z][a-z0-9-]{0,127}$/.test(finding?.category))) return fail();
@@ -119,11 +119,11 @@ function compareDependencyChanges(before, after, rawPolicy, { now = Date.now() }
       const delta = compareUpgradeFindings(oldEvidence?.outcome || empty, newEvidence.outcome);
       if (delta.status !== "compared") result.limitations.push({ code: "UPDATE_EVIDENCE_INCOMPLETE", reference: newEvidence.reference });
       for (const item of delta.added) {
-        const index = newEvidence.outcome.report.findings.findIndex(f => hash([f.category,f.severity,f.file,f.snippet]) === item.fingerprint);
+        const index = newEvidence.outcome.report.findings.findIndex(f => (newEvidence.outcome.report.projectionVersion === 1 ? f.identitySha256 : hash([f.category,f.severity,f.file,f.snippet])) === item.fingerprint);
         fact(item.category, oldEvidence || !a ? "introduced" : "observed", location, undefined, item.fingerprint, `${newEvidence.reference}.outcome.report.findings[${index}]`, item.count).severity = item.severity;
       }
       for (const item of delta.notObserved || []) {
-        const index = oldEvidence.outcome.report.findings.findIndex(f => hash([f.category,f.severity,f.file,f.snippet]) === item.fingerprint);
+        const index = oldEvidence.outcome.report.findings.findIndex(f => (oldEvidence.outcome.report.projectionVersion === 1 ? f.identitySha256 : hash([f.category,f.severity,f.file,f.snippet])) === item.fingerprint);
         fact(item.category, "not-observed", location, item.fingerprint, undefined, `${oldEvidence.reference}.outcome.report.findings[${index}]`, item.count).severity = item.severity;
       }
       result.truncated ||= delta.truncated;
@@ -155,4 +155,4 @@ function compareDependencyChanges(before, after, rawPolicy, { now = Date.now() }
   result.reason = blocked ? "UPDATE_POLICY_BLOCK" : result.limitations.some(item => item.code === "UPDATE_POLICY_UNAVAILABLE") ? "UPDATE_POLICY_UNAVAILABLE" : result.limitations.length ? "UPDATE_EVIDENCE_INCOMPLETE" : warned ? "UPDATE_POLICY_WARN" : "UPDATE_REVIEW_COMPLETE";
   return result;
 }
-module.exports = { compareDependencyChanges, canonical };
+module.exports = { compareDependencyChanges, canonical, checkedGraph: graph, checkedPolicy: policyChecked };

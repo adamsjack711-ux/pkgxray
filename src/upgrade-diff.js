@@ -15,16 +15,17 @@ function indexFindings(outcome) {
   const findings = outcome?.report?.findings;
   if (!Array.isArray(findings) || findings.length > MAX_FINDINGS) return null;
   const index = new Map();
+  const projected = outcome?.report?.projectionVersion === 1;
   for (const finding of findings) {
     if (!finding || !SEVERITIES.has(finding.severity)) return null;
     const fields = [finding.category, finding.severity, finding.file, finding.snippet];
-    if (fields.some(field => typeof field !== "string" || field.length > MAX_FIELD)) return null;
-    const fingerprint = crypto.createHash("sha256").update(JSON.stringify(fields)).digest("hex");
+    if (projected ? typeof finding.category !== "string" || !/^[a-f0-9]{64}$/.test(finding.identitySha256) || !/^[a-f0-9]{64}$/.test(finding.fileSha256) : fields.some(field => typeof field !== "string" || field.length > MAX_FIELD)) return null;
+    const fingerprint = projected ? finding.identitySha256 : crypto.createHash("sha256").update(JSON.stringify(fields)).digest("hex");
     const entry = index.get(fingerprint);
     if (entry) entry.count += 1;
     else index.set(fingerprint, {
       fingerprint, category: finding.category, severity: finding.severity,
-      file: finding.file, count: 1
+      file: projected ? `sha256:${finding.fileSha256}` : finding.file, count: 1
     });
   }
   return index;
