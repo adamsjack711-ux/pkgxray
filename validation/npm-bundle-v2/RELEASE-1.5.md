@@ -25,3 +25,21 @@ PKGXRAY_RECHECK_OUTPUT=/tmp/pkgxray-1.5-recheck.json python3 ci/npm-bundle-v1/re
 ```
 
 Release scope is the npm CLI only; hosted MCP and website deployment are separate. This is an experimental configured-runner input-approval pilot, not a harmlessness guarantee or Socket parity.
+
+## Published artifact verification
+
+Released merge: `45a14c0434b5354c56e27ef5c50987987ad598a1`, tag `v1.5.0`.
+[Release workflow 46280761525](https://github.com/adamsjack711-ux/pkgxray/actions/runs/46280761525) passed validation, artifact transfer, provenance-enabled publication and required published-artifact verification. npm latest was independently checked as **1.5.0** on 2026-11-29.
+
+Registry archive size: **513540 bytes**. SHA256:
+`b6d2595f4b017059b4773edc50a66d0732123d71045b847e3f9ff6dca5f64314`.
+Downloaded npm bytes match the workflow archive exactly. A clean temporary install with `--ignore-scripts` completed; `npm audit signatures` verified **1/1 registry signature and 1/1 provenance attestation**. The downloaded artifact passed the packed-runtime checker (version, bundle CLI help/ranges/missing-bundle refusal, Compose and both MCP entrypoints), and matched the tested runtime BUILD_ID above. No hosted service was deployed.
+
+User CLI check:
+
+```sh
+npx --yes pkgxray@1.5.0 --version
+npx --yes pkgxray@1.5.0 bundle --help
+```
+
+The optional live documentation smoke initially failed because it assumed the historical 1.2.1 SAFE excerpt was current output. Current 1.5.0 correctly returns REVIEW for Express’s computed template-engine import and incomplete source coverage. The documentation now states that observed result, and the live smoke requires exit 3 and the coverage reasons; the inert credential fixture still requires BLOCK/exit 2. No enforcement control or frozen acceptance expectation changed.

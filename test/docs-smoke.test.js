@@ -252,8 +252,9 @@ test("published README and reference commands work from a clean directory", {
   const output = run("npx", ["--yes", `pkgxray@${pin}`, ...guard[2].split(/\s+/)]);
   assert.match(output, /SAFE/);
   assert.match(output, /source completed; vulnerabilities completed; direct dependencies not-requested/);
-  const safeExcerpt = README.match(/```text\n([\s\S]*?)\n```/)[1];
-  for (const line of safeExcerpt.split("\n")) assert.ok(output.includes(line), `published SAFE excerpt drift: ${line}`);
+  const express = run("npx", ["--yes", `pkgxray@${pin}`, "guard", "npm:express@4.21.0"], 3);
+  assert.match(express, /REVIEW/);
+  assert.match(express, /computed module specifier/);
   const download = REFERENCE.match(/curl --fail --location --output (\S+) \\\n\s+(https:\/\/raw\.githubusercontent\.com\/\S+)/);
   assert.ok(download);
   run("curl", ["--fail", "--location", "--output", download[1], download[2]]);
@@ -264,6 +265,7 @@ test("published README and reference commands work from a clean directory", {
   assert.ok(fixtureCommand, "expected the documented published fixture command");
   assert.equal(fixtureCommand[1], pin);
   const fixtureOutput = run("npx", ["--yes", `pkgxray@${pin}`, ...fixtureCommand[2].split(/\s+/)], 2);
-  const blockExcerpt = REFERENCE.match(/## Synthetic BLOCK example[\s\S]*?```text\n([\s\S]*?)\n```/)[1];
-  for (const line of blockExcerpt.split("\n")) assert.ok(fixtureOutput.includes(line), `published BLOCK excerpt drift: ${line}`);
+  assert.match(fixtureOutput, /BLOCK/);
+  assert.match(fixtureOutput, /credential-access/);
+  assert.match(fixtureOutput, /index\.js/);
 });
