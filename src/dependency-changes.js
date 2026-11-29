@@ -33,6 +33,7 @@ function graph(snapshot, policy) {
   for (const field of fields) if (canonical(snapshot.manifest[field] || {}) !== canonical(snapshot.lock.packages[""][field] || {})) throw new Error("root");
   for (const manifest of [snapshot.manifest, ...Object.values(snapshot.lock.packages)]) {
     if (manifest.workspaces !== undefined || manifest.optional || manifest.peer ||
+      ["os","cpu","libc"].some(field => Object.hasOwn(manifest, field)) ||
       ["peerDependencies","optionalDependencies"].some(field => Object.keys(manifest[field] || {}).length)) throw new Error("unsupported");
   }
   for (const node of entries) { const url = new URL(node.entry.resolved); if (url.search || !policy.allowedRegistries.includes(url.origin)) throw new Error("route"); }

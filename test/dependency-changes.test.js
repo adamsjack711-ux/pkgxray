@@ -64,3 +64,14 @@ test('not-observed unmapped categories remain informational without echoing subm
   assert.doesNotMatch(require('../bin/changes').render(result),/private-removed-marker-do-not-echo/);
   const fact=result.facts.find(f=>f.change==='not-observed');assert.equal(fact.action,'monitor');assert.match(fact.categorySha256,/^[a-f0-9]{64}$/);
 });
+
+test('unsupported platform fields are refused consistently while an unconstrained graph remains supported',()=>{
+  const now=Date.now();for(const item of require('../benchmark/update-review-v1/fixtures-v1.3').cases(now)){
+    const result=compareDependencyChanges(item.before,item.after,item.policy,{now});assert.equal(result.verdict,item.expected.verdict,item.id);assert.equal(result.reason,item.expected.reason,item.id);
+  }
+  for(const side of ['before','after'])for(const position of ['manifest','root','package'])for(const field of ['os','cpu','libc'])for(const value of [[],null,['fixture-platform'],'fixture-platform',false,{},undefined]){
+    const item=require('../benchmark/update-review-v1/fixtures').fixtures(now).find(c=>c.id==='no-change');
+    const target=position==='manifest'?item[side].manifest:position==='root'?item[side].lock.packages['']:item[side].lock.packages['node_modules/alpha'];target[field]=value;
+    assert.equal(compareDependencyChanges(item.before,item.after,item.policy,{now}).reason,'UPDATE_INPUT_UNSUPPORTED',`${side}/${position}/${field}/${JSON.stringify(value)}`);
+  }
+});

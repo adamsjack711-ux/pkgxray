@@ -90,7 +90,10 @@ work; the current lane provides offline change intelligence and explicit holds.
 v1 supports npm lockfile **v3**, registry semver edges, scoped/nested/dev packages,
 complete resolved trees and approved HTTPS origins. Workspaces, aliases,
 peer/optional dependencies and platform-specific trees are **unsupported** here;
-they are not silently dropped or counted as passes. Inputs are bounded regular
+they are not silently dropped or counted as passes. Any own `os`, `cpu` or
+`libc` field on the project manifest or any lock entry is explicitly refused,
+including empty, null or malformed values; absent fields remain supported. No
+host-platform compatibility is inferred. Inputs are bounded regular
 UTF-8 JSON files under 8 MiB. This review scope is independent of future bundle
 capability expansion.
 
@@ -107,3 +110,5 @@ These are maintainer-authored harmless regression fixtures, not the proposed
 Independent root review found added-package lifecycle/metadata false passes, contradictory provenance and unsafe malformed-category output. The separately frozen v1.1 contract adds 12 regressions without changing the original48 expectations: `node benchmark/update-review-v1/run-v1.1.js`.
 
 Policy actions use only explicitly configured own properties. Unknown category text is represented by a digest (including informational not-observed entries), not echoed as arbitrary report text. The separate v1.2 contract covers prototype-key policy lookup: `node benchmark/update-review-v1/run-v1.2.js`.
+
+The separate v1.3 contract covers explicit platform-field refusal and a benign unconstrained control: `node benchmark/update-review-v1/run-v1.3.js`.
