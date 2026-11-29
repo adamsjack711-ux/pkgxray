@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "contractId": "authenticated-changes-v1",
+  "frozenBaseline": "bafd45ba3789118887c93288ca07a5bbfca885e9",
+  "scope": "Local CLI producer and authenticated comparison only; signed observations never authorize installation.",
+  "commands": {
+    "snapshot": "node bin/audit.js changes snapshot --project PROJECT --archives INDEX --evidence VULNS --scan-policy SCAN_POLICY --policy REVIEW_POLICY --key KEY --signer ID --output OUT",
+    "authenticated-compare": "node bin/audit.js changes --before BEFORE --after AFTER --before-project BEFORE_PROJECT --after-project AFTER_PROJECT --scan-policy SCAN_POLICY --trust TRUST --policy REVIEW_POLICY --format json"
+  },
+  "invariants": [
+    "No network requests or lifecycle scripts; inert local archives only.",
+    "Producer failures leave output absent; no install or project file changes.",
+    "Verifier failures return status unavailable, verdict review, installationApproved false.",
+    "Successful comparisons remain advisoryOnly true and installationApproved false.",
+    "Raw caller-supplied comparison behavior remains unchanged and is tested by its existing frozen suite.",
+    "Unknown ownership/provenance stays unavailable; no fabricated verified evidence.",
+    "Explicit independent trust and project inputs; no trust keys supplied by an envelope."
+  ],
+  "unsupported": [
+    "Protected pull-request Action integration and same-user tamper-proof key storage.",
+    "Hosted service, registry acquisition, installation enforcement or automatic approval.",
+    "Native OS compatibility matrix, network namespace proof outside managed Linux runner.",
+    "Live Jev calls; all authenticated decisions remain independent of Jev.",
+    "A trusted malicious signer can fabricate internally consistent observations; authenticity does not prove package safety.",
+    "Offline verifier cannot discover revocation absent from its locally current trust data."
+  ],
+  "cases": [
+    {
+      "id": "ACS-001",
+      "stage": "produce",
+      "fixture": "direct",
+      "setup": "Exact local direct archive; complete fresh local vulnerability evidence; protected Ed25519 key.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 0,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-002",
+      "stage": "produce",
+      "fixture": "transitive",
+      "setup": "Exact local direct and transitive archives; complete fresh local evidence.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 0,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-003",
+      "stage": "compare",
+      "fixture": "unchanged",
+      "setup": "Independently selected identical before/after project bytes and valid signed complete observations.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-004",
+      "stage": "compare",
+      "fixture": "introduced-finding",
+      "setup": "After archive introduces inert static credential-access finding; deterministic review policy blocks category.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 2,
+        "reason": "UPDATE_POLICY_BLOCK",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-005",
+      "stage": "compare",
+      "fixture": "rotated-key",
+      "setup": "Before and after use different active explicitly trusted dependency-review signers.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-006",
+      "stage": "produce",
+      "fixture": "redaction",
+      "setup": "Source and package metadata contain benign unique marker; snapshot/logs contain neither raw source nor marker, scripts are digests; maintainer/provenance remain unavailable.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 0,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-007",
+      "stage": "produce",
+      "fixture": "missing-evidence",
+      "setup": "Required local vulnerability evidence file missing.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-008",
+      "stage": "produce",
+      "fixture": "stale-evidence",
+      "setup": "Required vulnerability snapshot expired.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-009",
+      "stage": "produce",
+      "fixture": "missing-archive",
+      "setup": "Archive index maps required location to absent local file.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-010",
+      "stage": "produce",
+      "fixture": "digest-mismatch",
+      "setup": "Local archive bytes differ from lockfile SRI.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-011",
+      "stage": "produce",
+      "fixture": "unsupported-source",
+      "setup": "Lockfile includes unsupported nonregistry dependency source.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-012",
+      "stage": "produce",
+      "fixture": "incomplete-cve-scan",
+      "setup": "Vulnerability precheck produces a block that skips source scanning.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-013",
+      "stage": "produce",
+      "fixture": "bad-key",
+      "setup": "Signing key cannot be parsed as supported protected signing key.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SIGNING_INVALID",
+        "outputWritten": false,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-014",
+      "stage": "compare",
+      "fixture": "missing-envelope",
+      "setup": "Before signed envelope absent.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_MISSING",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-015",
+      "stage": "compare",
+      "fixture": "tampered-body",
+      "setup": "Change a signed body byte without resigning.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-016",
+      "stage": "compare",
+      "fixture": "bad-signature",
+      "setup": "Replace signature bytes with invalid signature of same encoding.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-017",
+      "stage": "compare",
+      "fixture": "unknown-signer",
+      "setup": "Envelope signer absent from independently configured trust.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-018",
+      "stage": "compare",
+      "fixture": "revoked-signer",
+      "setup": "Signer explicitly revoked in current local trust.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-019",
+      "stage": "compare",
+      "fixture": "wrong-purpose",
+      "setup": "Trusted key lacks dependency-review purpose.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-020",
+      "stage": "compare",
+      "fixture": "revoked-snapshot",
+      "setup": "Valid snapshot digest listed in local revokedSnapshots.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_REVOKED",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-021",
+      "stage": "compare",
+      "fixture": "expired-snapshot",
+      "setup": "Signed observation validity expired.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_STALE",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-022",
+      "stage": "compare",
+      "fixture": "stale-trust",
+      "setup": "Independently supplied trust validity expired.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-023",
+      "stage": "compare",
+      "fixture": "missing-trust",
+      "setup": "Required independent trust file missing.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-024",
+      "stage": "compare",
+      "fixture": "build-mismatch",
+      "setup": "Validly signed observation records unsupported scanner build.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_BUILD_MISMATCH",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-025",
+      "stage": "compare",
+      "fixture": "scan-policy-change",
+      "setup": "Independently supplied valid scan policy bytes differ from signed binding.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-026",
+      "stage": "compare",
+      "fixture": "review-policy-change",
+      "setup": "Independently supplied valid review policy bytes differ from signed binding.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-027",
+      "stage": "compare",
+      "fixture": "before-input-change",
+      "setup": "Independently selected before package.json byte content differs from signed digest.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    },
+    {
+      "id": "ACS-028",
+      "stage": "compare",
+      "fixture": "after-input-change",
+      "setup": "Independently selected after package-lock.json byte content differs from signed digest.",
+      "command": "authenticated-compare",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+        "outputWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Authenticated snapshot producer and verifier absent at baseline; not passed or skipped."
+      }
+    }
+  ]
+}
