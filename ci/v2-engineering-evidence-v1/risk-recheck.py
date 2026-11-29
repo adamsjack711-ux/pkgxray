@@ -2,18 +2,40 @@
 """Independent retained inert fixture input/signature/output checks (not scan recall).
 Does not import the scanner, execute package code or contact any service.
 """
-import argparse,base64,hashlib,json,pathlib,re,subprocess,tarfile
-p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('reports',type=pathlib.Path,nargs='+');a=p.parse_args()
+import argparse,base64,hashlib,json,pathlib,re,stat,subprocess,tarfile
+p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--expected-build',required=True);p.add_argument('--source-root',type=pathlib.Path,required=True);p.add_argument('reports',type=pathlib.Path,nargs='+');a=p.parse_args()
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 contractPath=ROOT/'ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json'
 rawContract=contractPath.read_bytes();digest=lambda b:hashlib.sha256(b).hexdigest()
 assert digest(rawContract)==pathlib.Path(str(contractPath)+'.sha256').read_text().split()[0]
 contract=json.loads(rawContract);cases=contract['cases'];signatures=[];rows=[]
+def source_build(root):
+ names=['package.json'];size=0
+ prefixes=['src','bin']
+ if (root/'components/compose').exists():
+  prefixes+=['components/compose/src','components/compose/bin'];names+=['components/compose/package.json','components/compose/LICENSE']
+ for prefix in prefixes:
+  current=root
+  for part in pathlib.PurePosixPath(prefix).parts:
+   current=current/part;assert current.is_dir()and not current.is_symlink(),'Unsafe source prefix'
+  for file in current.rglob('*'):
+   assert not file.is_symlink(),'Unsafe source symlink'
+   if file.is_file():names.append(file.relative_to(root).as_posix())
+ assert len(names)<10000
+ h=hashlib.sha256()
+ for name in sorted(names):
+  file=root/name;assert stat.S_ISREG(file.lstat().st_mode)and not file.is_symlink()
+  b=file.read_bytes();size+=len(b);assert size<=128*1024*1024
+  h.update((name+'\0'+str(len(b))+'\0').encode());h.update(b)
+ return h.hexdigest()
+assert re.fullmatch('[a-f0-9]{64}',a.expected_build)and source_build(a.source_root)==a.expected_build,'Expected source build mismatch'
+
 for reportPath in a.reports:
  report=json.loads(reportPath.read_bytes());retained=reportPath.with_suffix('');retained=retained.with_name(retained.name+'-retained')
  inventory=json.loads(pathlib.Path(str(retained)+'.inventory.json').read_bytes())
  assert inventory['inputReportSha256']==digest(reportPath.read_bytes())
  assert report['contractSha256']==digest(rawContract) and report['runtimeStable']is True
+ assert report['scannerBuildId']==a.expected_build==inventory['scannerBuildId'],'Report source binding mismatch'
  assert [r['id']for r in report['rows']]==[c['id']for c in cases]
  files={x['path']:x for x in inventory['files']};actual={x.relative_to(retained).as_posix():x for x in retained.rglob('*')if x.is_file()}
  assert len(files)==len(inventory['files'])and set(files)==set(actual)
@@ -60,5 +82,5 @@ for reportPath in a.reports:
   rows.append({'report':str(reportPath),'reportSha256':digest(reportPath.read_bytes()),'id':case['id'],'passed':True,'skipped':False})
 code="const c=require('crypto'),f=require('fs');console.log(JSON.stringify(JSON.parse(f.readFileSync(0)).map(x=>c.verify(null,Buffer.from(x.payload),c.createPublicKey(x.publicKey),Buffer.from(x.signature,'base64')))));"
 verified=json.loads(subprocess.check_output(['node','-e',code],input=json.dumps(signatures).encode()));assert len(verified)==len(signatures)and all(verified)
-out={'schemaVersion':1,'contractSha256':digest(rawContract),'passed':len(rows),'total':len(cases)*len(a.reports),'skipped':0,'signaturesVerified':len(verified),'method':'Independent retained file SHA/SRI/tar inputs, exact inert source construction, public signature mathematics, structured facts and honest unavailable metadata; no product imports.','limits':'No independent labels, scanner implementation proof, kernel network isolation or package harmlessness claim. Mock network/marker observations remain harness-scoped.','rows':rows}
+out={'schemaVersion':1,'expectedBuildId':a.expected_build,'sourceRoot':str(a.source_root.resolve()),'sourceContentVerified':True,'contractSha256':digest(rawContract),'passed':len(rows),'total':len(cases)*len(a.reports),'skipped':0,'signaturesVerified':len(verified),'method':'Independent retained file SHA/SRI/tar inputs, exact inert source construction, public signature mathematics, structured facts and honest unavailable metadata; no product imports.','limits':'No independent labels, scanner implementation proof, kernel network isolation or package harmlessness claim. Mock network/marker observations remain harness-scoped.','rows':rows}
 assert not a.output.exists();a.output.write_text(json.dumps(out,indent=2)+'\n');print(json.dumps({k:v for k,v in out.items()if k!='rows'}))
