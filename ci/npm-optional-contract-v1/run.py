@@ -54,8 +54,8 @@ def main():
    missing=[loc for loc in info['locations']if not(work/'project'/loc).is_dir()];skipped=installed_receipt.get('skipped',[])if installed_receipt else[]
    lifecycle=(work/'LIFECYCLE-RAN').exists();built=(work/'BUILD-RAN').exists();invoked=(work/'BUILD-INVOKED').exists()
    traces={name:(work/(name+'.trace')).read_text()for name in ['prepare',c['stage']]if(work/(name+'.trace')).exists()}
-   trace=traces.get(stage,'');inet=[l for l in trace.splitlines()if re.search(r'(?:socket|connect|sendto|sendmsg)\(.*(?:AF_INET|sin_port)',l)]
-   addresses=re.findall(r'inet_addr\("([^"]+)"\)',trace);prep_network=all(ip=='127.0.0.1'for ip in addresses)and'AF_INET6'not in trace
+   trace=traces.get(stage,'');inet=[l for l in trace.splitlines()if re.search(r'\b(?:socket|bind|connect|sendto|sendmsg)\(.*(?:AF_INET|sin_port)',l)]
+   addresses=re.findall(r'inet_addr\("([^"]+)"\)', '\n'.join(inet));prep_network=all(ip=='127.0.0.1'for ip in addresses)and not any('AF_INET6'in line for line in inet)
    network=(prep_network if stage=='prepare'else not inet)and actual.get('networkInterfaces')==['lo']
    auditfile=work/(stage+'-audit.jsonl');audits=[json.loads(line)for line in auditfile.read_text().splitlines()]if auditfile.exists()else[]
    audit_ok=bool(audits)and audits[-1]==receipt and all(isinstance(d.get('artifactSha256'),str)and re.fullmatch('[a-f0-9]{64}',d['artifactSha256'])for d in receipt.get('decisions',[]))
