@@ -36,3 +36,12 @@ test('Markdown renderer rejects malformed category fields independently of repor
   const report={verdict:'review',reason:'UPDATE_EVIDENCE_INCOMPLETE',changes:[],facts:[{category:'\u001b[31mDO_NOT_ECHO_SUBMITTED_SOURCE\n',action:'warn',change:'observed',count:1,reference:'after.evidence'}],limitations:[]};
   assert.doesNotMatch(require('../bin/changes').render(report),/DO_NOT_ECHO_SUBMITTED_SOURCE|\u001b/);
 });
+
+test('only explicit own policy categories provide actions; prototype names cannot silently clear review',()=>{
+  const now=Date.now();for(const item of require('../benchmark/update-review-v1/fixtures-v1.2').cases(now)){
+    const result=compareDependencyChanges(item.before,item.after,item.policy,{now});assert.equal(result.verdict,item.expected.verdict,item.id);assert.equal(result.reason,item.expected.reason,item.id);
+  }
+  const item=require('../benchmark/update-review-v1/fixtures').fixtures(now).find(c=>c.id==='network-finding-added');
+  delete item.policy.rules['network-access'];Object.setPrototypeOf(item.policy.rules,{'network-access':'ignore'});
+  assert.equal(compareDependencyChanges(item.before,item.after,item.policy,{now}).reason,'UPDATE_POLICY_UNAVAILABLE');
+});

@@ -138,7 +138,7 @@ function compareDependencyChanges(before, after, rawPolicy, { now = Date.now() }
   let blocked = false, warned = false;
   for (const item of result.facts) {
     // No-longer-observed findings are informative and never a proof of resolution.
-    item.action = item.change === "not-observed" ? "monitor" : policy.rules[item.category];
+    item.action = item.change === "not-observed" ? "monitor" : Object.hasOwn(policy.rules, item.category) ? policy.rules[item.category] : undefined;
     if (!item.action) result.limitations.push({ code: "UPDATE_POLICY_UNAVAILABLE", reference: item.reference });
     blocked ||= item.action === "block"; warned ||= item.action === "warn";
   }
