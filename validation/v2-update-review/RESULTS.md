@@ -4,7 +4,7 @@ This lane adds local `pkgxray changes` and explicit Action change-review inputs.
 
 ## Source and reproduction
 
-Final tested implementation: `97ee36d772d0c9726e6d16a311b48aa6be8f61fd`.
+Prior62-case tested implementation: `97ee36d772d0c9726e6d16a311b48aa6be8f61fd`.
 Runtime BUILD_ID: `1ca55f38e4bf4fd645a455e157f7e19296887477c0f8ebe900cf48dbd00c6ad1`.
 Environment: Darwin arm64, Node v26.8.2.
 
@@ -54,3 +54,25 @@ Deliberately removing graph range validation, exact evidence binding, required-e
 The proposed200 independently labelled PR fixtures are not met: these62 cases are deterministic maintainer-authored harmless regressions, including separate-agent code-review reproductions, not independent real-world adoption/detection labels. Workspaces, aliases, peers, optional/platform-specific inputs are explicitly refused in this lane. Broader support, actual protected PR snapshot production/receipt verification, SPDX expressions, independent usefulness evaluation and direct Socket comparison remain unmeasured or unsupported. **2.0 launch remains blocked by the broader scorecard.**
 
 See `summary.json` for machine-readable counts and `docs/dependency-changes.md` for input, output, policy and Action contracts.
+
+## Follow-up v1.3: platform input refusal
+
+After the62-case proof above, root read-only triage confirmed platform-specific
+inputs could be reported compared/SAFE despite the declared unsupported scope.
+A separate v1.3 contract was frozen before fixing this gap. It improves **1/10
+to10/10**: nine platform presence/type negatives and one ordinary unconstrained
+positive. Project manifest and lock-root/package `os`, `cpu` and `libc` own
+fields are refused consistently, including empty, null, malformed and undefined
+API values. An exhaustive focused test checks126 API combinations (2sides ×
+3positions ×3fields ×7values). The complete focused group passes38/38.
+
+Fix implementation: `a758bdb04b8ac2fdc4e4f3e0444880880dac7016`; frozen contract
+commit `d3d9fd8`. There are now **72 frozen CLI cases** (48+12+2+10).
+Root integration must rerun the expanded suite and general checks on its final
+combined runtime; earlier62-case and full-suite evidence above remains bound to
+its recorded source and is not relabelled as expanded72-case proof.
+
+The maintainer-order noise hypothesis did not reproduce: maintainers are already
+normalized as a sorted deduplicated member set, and reordering the same names
+with ownership-change:block produces SAFE/no new fact. No runtime change was
+made for that hypothesis.
