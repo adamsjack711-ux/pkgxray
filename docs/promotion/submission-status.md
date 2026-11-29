@@ -8,7 +8,8 @@ and npm metadata/advisories on Cloudflare; connecting it does not intercept inst
 | --- | --- | --- |
 | sbilly/awesome-security | [PR #872](https://github.com/sbilly/awesome-security/pull/872) open | Maintainer review |
 | appcypher/awesome-mcp-servers | Prepared fork branch; GitHub rejected PR creation because upstream is archived | No submission possible while archived |
-| punkpeye/awesome-mcp-servers | Not submitted | Contribution rules require a verified Glama listing backlink in the source project |
+| punkpeye/awesome-remote-mcp-servers | [PR #6463](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6463) open; submission CI passed | Correct destination for the hosted endpoint; verified connector backlink included |
+| punkpeye/awesome-mcp-servers | Not submitted | Separate source-server listing required; that Glama page currently returns 404 |
 | sindresorhus/awesome-nodejs | Not submitted | Contribution rules require at least 100 stars; repository currently falls below that gate |
 | Glama | [Existing public connector verified](https://glama.ai/mcp/connectors/io.github.adamsjack711-ux/pkgxray) | README now links to it; the separate source-server page returns 404 |
 | PulseMCP | New submissions and changes are [temporarily paused](https://www.pulsemcp.com/submit) | Official Registry import is their recommended route; pkgxray already has a descriptor |

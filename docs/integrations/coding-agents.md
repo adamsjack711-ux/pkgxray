@@ -1,5 +1,24 @@
 # Coding-agent integrations
 
+Connect the public MCP in one command, with no API key:
+
+```bash
+claude mcp add --transport http pkgxray https://mcp.pkgxray.ca/mcp
+```
+
+For Cursor, merge this into `.cursor/mcp.json`:
+
+```json
+{"mcpServers":{"pkgxray":{"url":"https://mcp.pkgxray.ca/mcp"}}}
+```
+
+These remote tools inspect supplied snippets and npm metadata/advisories on
+Cloudflare; submitted source leaves your machine. They do not scan a full archive
+or intercept every install. Use the local setup below for full guard analysis.
+Configuration checked against [Claude Code docs](https://code.claude.com/docs/en/mcp)
+and [Cursor docs](https://cursor.com/docs/mcp) on 2026-11-29; human setup sessions
+remain an open usability gate.
+
 These commands pin CLI 1.5.0, verified on npm on 2026-11-29.
 
 The hosted MCP service is deployed separately; see its guide for the deployed version and limits.

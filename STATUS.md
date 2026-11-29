@@ -23,7 +23,8 @@ feedback from 5–10 human users before another feature announcement.
 - Discussions is enabled, five contributor issues are open, the profile README
   is updated, and the existing profile pin was verified.
 - The [awesome-security PR](https://github.com/sbilly/awesome-security/pull/872)
-  is open. Other directory requirements are in [submission status](docs/promotion/submission-status.md).
+  and [remote MCP PR](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6463)
+  are open. Other directory requirements are in [submission status](docs/promotion/submission-status.md).
 
 ## Open launch gates
 

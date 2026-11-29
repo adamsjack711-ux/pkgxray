@@ -20,14 +20,20 @@ URLs, shell commands and user policy changes are not exposed here.
 
 ## Connect
 
-For clients supporting remote MCP configuration:
+Claude Code:
 
-```json
-{"mcpServers":{"pkgxray":{"url":"https://mcp.pkgxray.ca/mcp"}}}
+```bash
+claude mcp add --transport http pkgxray https://mcp.pkgxray.ca/mcp
 ```
 
-Some clients require `"type":"http"` alongside `url`; others provide an Add
-remote MCP form. Choose Streamable HTTP and no authentication. The `/mcp` URL
+For clients supporting remote MCP configuration (Cursor can omit `type`):
+
+```json
+{"mcpServers":{"pkgxray":{"type":"http","url":"https://mcp.pkgxray.ca/mcp"}}}
+```
+
+Claude Code requires the explicit `type` for URL entries. Other clients provide
+an Add remote MCP form. Choose Streamable HTTP and no authentication. The `/mcp` URL
 is a protocol endpoint; opening it in a browser returns HTTP 405. `/health`
 returns service information.
 
@@ -37,7 +43,7 @@ deployment. They do not claim that the same version is published on npm.
 Local alternative:
 
 ```json
-{"mcpServers":{"pkgxray":{"command":"npx","args":["--yes","--package","pkgxray@1.2.1","pkgxray-mcp"],"env":{"PKGXRAY_MCP_ALLOWED_ROOTS":"/absolute/path/to/project"}}}}
+{"mcpServers":{"pkgxray":{"command":"npx","args":["--yes","--package","pkgxray@1.5.0","pkgxray-mcp"],"env":{"PKGXRAY_MCP_ALLOWED_ROOTS":"/absolute/path/to/project"}}}}
 ```
 
 ## Privacy and limits
