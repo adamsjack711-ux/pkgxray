@@ -338,6 +338,7 @@ async function guardExtension(reference, options = {}) {
         source: options.sourceScan === false ? "disabled" : vulnerabilities.length ? "skipped" : sourceCoverage.complete ? "completed" : "partial",
         vulnerabilities: options.vulnerabilityCheck === false ? "disabled" : vulnerabilityScanError ? "failed" : "completed",
         directDependencies: !options.scanDependencies ? "not-requested" : !dependencyAudit ? "skipped" : dependencyAudit.error ? "failed" : dependencyAudit.complete ? "completed" : "partial",
+        ...(resolved.archiveFormat === "wheel" ? { wheelRecord: resolved.wheelRecordIntegrity?.status || "not-completed" } : {}),
         provenance: provenanceAttestation?.verification?.status || "not-requested"
       },
       rawVerdict: rawReport.verdict,
@@ -1057,7 +1058,8 @@ async function downloadResolvedPackage(resolved, stagedPath) {
   }
 
   if (resolved.archiveFormat === "wheel") {
-    await require("./wheel").extractWheel(archivePath, stagedPath);
+    const inspection = await require("./wheel").extractWheel(archivePath, stagedPath, { verifyRecord: true });
+    resolved.wheelRecordIntegrity = inspection.recordIntegrity;
     await verifyWheelIdentity(resolved, stagedPath);
   } else {
     await fsp.mkdir(stagedPath, { recursive: true, mode: 0o700 });

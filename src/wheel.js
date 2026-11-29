@@ -90,6 +90,13 @@ function members(bytes, options = {}) {
   return result;
 }
 
+function decodeMember(bytes, member) {
+  const input = bytes.subarray(member.start, member.finish);
+  const output = member.method === 0 ? input : zlib.inflateRawSync(input, { maxOutputLength: Math.max(1, member.length) });
+  if (output.length !== member.length || crc32(output) !== member.crc) reject("entry size or CRC mismatch");
+  return output;
+}
+
 async function extractWheel(archivePath, destination, options = {}) {
   const handle = await fs.open(archivePath, "r");
   let bytes;
@@ -105,6 +112,14 @@ async function extractWheel(archivePath, destination, options = {}) {
     bytes = buffer.subarray(0, read);
   } finally { await handle.close(); }
   const entries = members(bytes, options);
+  let record;
+  if (options.verifyRecord) {
+    const records = entries.filter(e => !e.directory && /^[^/]+\.dist-info\/RECORD$/.test(e.name));
+    if (records.length !== 1) reject("exactly one top-level .dist-info/RECORD is required");
+    const { parseWheelRecord, RECORD_MAX_BYTES } = require("./wheel-record");
+    if (records[0].length > RECORD_MAX_BYTES) reject("record byte limit exceeded");
+    record = parseWheelRecord(decodeMember(bytes, records[0]), entries, records[0].name);
+  }
   // A new private directory prevents pre-existing symlinks from redirecting
   // writes. Archive mode bits are never applied and wheel paths aren't spread
   // into the host's site-packages or script directories.
@@ -112,12 +127,12 @@ async function extractWheel(archivePath, destination, options = {}) {
   for (const member of entries) {
     const target = path.join(destination, member.name);
     if (member.directory) { await fs.mkdir(target, { recursive: true, mode: 0o700 }); continue; }
-    const input = bytes.subarray(member.start, member.finish);
-    const output = member.method === 0 ? input : zlib.inflateRawSync(input, { maxOutputLength: Math.max(1, member.length) });
-    if (output.length !== member.length || crc32(output) !== member.crc) reject("entry size or CRC mismatch");
+    const output = decodeMember(bytes, member);
+    if (record) require("./wheel-record").verifyRecordMember(record.records, member, output);
     await fs.mkdir(path.dirname(target), { recursive: true, mode: 0o700 });
     await fs.writeFile(target, output, { flag: "wx", mode: 0o600 });
   }
+  return { recordIntegrity: record ? { ...record.summary, status: "verified" } : { status: "not-requested" } };
 }
 
 module.exports = { extractWheel, crc32 };

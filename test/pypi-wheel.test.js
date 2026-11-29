@@ -6,7 +6,7 @@ const path = require("node:path");
 const os = require("node:os");
 const crypto = require("node:crypto");
 const { spawnSync } = require("node:child_process");
-const { wheel, zip } = require("./helpers/wheel-fixture");
+const { wheel, recordedZip, zip } = require("./helpers/wheel-fixture");
 const { start } = require("./helpers/mcp-load-client");
 async function fixture(t, entries) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-pypi-wheel-"));
@@ -45,6 +45,8 @@ test("wheel guard reaches source, metadata and Jev preview while preserving stat
   const plain = f.cli(["--pypi-artifact", "wheel"]);
   assert.equal(plain.status, 2); assert.equal(plain.output.decision, "block");
   assert.equal(plain.output.resolved.archiveFormat, "wheel");
+  assert.equal(plain.output.assessment.checks.wheelRecord, "verified");
+  assert.equal(plain.output.resolved.wheelRecordIntegrity.publisherAuthenticated, false);
   assert.equal(plain.output.sourceCoverage.artifactScope, "single-wheel");
   assert.equal(plain.output.sourceCoverage.complete, true);
   assert.ok(Object.keys(plain.output.sourceFiles).some(x => x.endsWith("/METADATA")));
@@ -128,13 +130,34 @@ test("wheel identities reject mixed-case duplicates and folded email headers", a
     ["Name: wheel_demo\nVersion: 1.0.0", "wheel-version: 2.0\nWheel-Version: 1.0"]
   ]) {
     const f = await fixture(t, []);
-    const bytes = zip([
+    const bytes = recordedZip([
       {name:"wheel_demo-1.0.0.dist-info/METADATA", content:metadata+"\n\n"},
       {name:"wheel_demo-1.0.0.dist-info/WHEEL", content:wheelHeader+"\n"}
-    ]);
+    ], "wheel_demo-1.0.0.dist-info/RECORD");
     fs.writeFileSync(f.archive, bytes);
     f.metadata.urls[0].digests.sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
     fs.writeFileSync(f.meta, JSON.stringify(f.metadata));
-    const result = f.cli(); assert.equal(result.output.decision, "review"); assert.ok(result.output.scanError);
+    const result = f.cli(); assert.equal(result.output.decision, "review"); assert.match(result.output.scanError, /identity|Wheel-Version/);
   }
+});
+
+
+test("registry-matching wheel with bad RECORD cannot reach Jev or clear under fail-open", async t => {
+  const f = await fixture(t, []);
+  const meta = "Name: wheel_demo\nVersion: 1.0.0\n\n", header = "Wheel-Version: 1.0\n";
+  const record = "wheel_demo-1.0.0.dist-info/RECORD";
+  const metadataPath = "wheel_demo-1.0.0.dist-info/METADATA", wheelPath = "wheel_demo-1.0.0.dist-info/WHEEL";
+  const digest = crypto.createHash("sha256").update("different metadata").digest("base64url");
+  const wheelDigest = crypto.createHash("sha256").update(header).digest("base64url");
+  const bytes = zip([{name:metadataPath,content:meta},{name:wheelPath,content:header},
+    {name:record,content:`${metadataPath},sha256=${digest},${Buffer.byteLength(meta)}\n${wheelPath},sha256=${wheelDigest},${Buffer.byteLength(header)}\n${record},,\n`}]);
+  fs.writeFileSync(f.archive,bytes);
+  f.metadata.urls[0].digests.sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+  fs.writeFileSync(f.meta,JSON.stringify(f.metadata));
+  fs.writeFileSync(path.join(f.root,".pkgxray.json"),JSON.stringify({scanErrorPolicy:"fail-open"}));
+  const result = f.cli(["--jev-review"]);
+  assert.equal(result.status,3);
+  assert.equal(result.output.decision,"review");
+  assert.match(result.output.scanError,/RECORD.*hash mismatch/);
+  assert.equal(fs.existsSync(path.join(f.root,"jev-calls")),false);
 });

@@ -1,5 +1,6 @@
 "use strict";
 const zlib = require("node:zlib");
+const crypto = require("node:crypto");
 const { crc32 } = require("../../src/wheel");
 // Inert ZIP32 bytes, never an executable fixture.
 function zip(entries) {
@@ -31,11 +32,20 @@ function zip(entries) {
   return Buffer.concat([...locals, directory, end]);
 }
 function wheel(extra = [], name = "wheel_demo", version = "1.0.0") {
-  return zip([
+  const entries = [
     { name: `${name}-${version}.dist-info/METADATA`, content: `Metadata-Version: 2.1\nName: ${name}\nVersion: ${version}\n\nExample description\n` },
     { name: `${name}-${version}.dist-info/WHEEL`, content: "Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n" },
-    { name: `${name}-${version}.dist-info/RECORD`, content: "" },
     ...extra
-  ]);
+  ];
+  return recordedZip(entries, `${name}-${version}.dist-info/RECORD`);
 }
-module.exports = { zip, wheel };
+function recordedZip(entries, recordPath) {
+  const csv = value => /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+  const record = entries.map(e => {
+    const bytes = Buffer.from(e.content || "");
+    return `${csv(e.name)},sha256=${crypto.createHash("sha256").update(bytes).digest("base64url")},${bytes.length}`;
+  }).concat(`${recordPath},,`).join("\n") + "\n";
+  return zip([...entries, {name:recordPath, content:record}]);
+}
+
+module.exports = { zip, wheel, recordedZip };

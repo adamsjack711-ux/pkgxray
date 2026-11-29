@@ -30,8 +30,16 @@ Unsupported or malformed archives fail the scan rather than receive approval.
 The wheel's top-level `.dist-info/METADATA` identity must match the requested
 package/version, and `WHEEL` must declare version 1.0. Identity headers are
 case-insensitive; duplicates and folded identities are refused. Version matching
-is conservative and exact. The registry digest authenticates which bytes were
-scanned; internal RECORD hash verification and PEP 740 attestations are not added.
+is conservative and exact. The registry digest binds which bytes were scanned.
+The guard also requires RECORD consistency: every non-signature member must
+appear exactly once, with a supported SHA-256/384/512 hash and matching decimal
+size; RECORD itself has empty hash/size fields. CSV names are matched exactly
+against the validated archive inventory. RECORD text is capped at 8 MiB.
+Legacy RECORD.jws/RECORD.p7s files are surfaced as unverified signatures and must
+not be listed in RECORD. These internal, package-authored hashes do not
+establish publisher trust. PEP 740 attestations are not added. Guard assessment
+checks expose `wheelRecord: "verified"` only after every member hash passes.
+Malformed or mismatching records stop the guard before source/Jev review.
 
 Python source, wheel metadata, entry points, `.pth` and `.start` text reach the
 existing text checks and optional Jev selector. Native/bytecode payloads, startup
@@ -99,7 +107,7 @@ Existing VSIX update-review work remains separate and is not replaced here.
 ## Validation
 
 ```sh
-node --test test/wheel.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
+node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
 The integration checkout passed 1,287 tests with five existing optional/platform
@@ -107,8 +115,8 @@ skips, repository lint, and the 84-case static benchmark gate.
 
 Tests use inert fixtures and mocked Jev/OSV transports. They establish integration,
 resource boundaries and unchanged authorization, not detection accuracy. A manual
-public `six==1.17.0` wheel scan exercised acquisition, static checks and Jev
-preview; no source was uploaded to Jev for that check.
+public `six==1.17.0` wheel scan exercised acquisition, all five RECORD member
+hashes, static checks and Jev preview; no source was uploaded to Jev for that check.
 
 Format references: [wheel specification](https://packaging.python.org/en/latest/specifications/binary-distribution-format/)
 and [Python startup files](https://docs.python.org/3/library/site.html).
