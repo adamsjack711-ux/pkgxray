@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "fb32739433a71a2630a8ce4a166997b64669f234",
+  "sourceBuildId": "3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0",
+  "contractSha256": "839ecb35773195f0289fffee371bdb32e7b5c03679113de0a0e6779f669aeb7f",
+  "detected": 2,
+  "total": 2,
+  "skipped": 0,
+  "fixtureExecution": false,
+  "checkoutFilesChanged": false,
+  "rows": [
+    {
+      "id": "new-key-classification-removed",
+      "detected": true,
+      "failedCases": 14,
+      "totalCases": 25,
+      "failed": [
+        "provider-openai",
+        "provider-anthropic",
+        "api-bracket",
+        "api-camel-case",
+        "api-reflection",
+        "api-destructuring",
+        "api-cross-module",
+        "private-signing-key",
+        "private-encryption-key",
+        "authorization-value",
+        "passphrase-value",
+        "legitimate-api-auth",
+        "typescript-fallback",
+        "dynamic-module-gap"
+      ]
+    },
+    {
+      "id": "dynamic-require-gap-removed",
+      "detected": true,
+      "failedCases": 1,
+      "totalCases": 25,
+      "failed": [
+        "dynamic-module-gap"
+      ]
+    }
+  ]
+}

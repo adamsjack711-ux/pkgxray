@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "total": 12,
+  "detected": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "range-edge-check",
+      "detected": true,
+      "failedCaseIds": [
+        "range-target-mismatch"
+      ],
+      "mutantSha256": "5c8daffd8b1ffeaea0601cf42bedb59adb1b825c7c4fcf1fc5a563f60fb0cf0e"
+    },
+    {
+      "id": "artifact-evidence-binding",
+      "detected": true,
+      "failedCaseIds": [
+        "binding-name-mismatch",
+        "binding-version-mismatch",
+        "binding-integrity-mismatch"
+      ],
+      "mutantSha256": "de49ccfcb72907ea4e0ae34185f19f94bc752347447b0a0d74308568452c107b"
+    },
+    {
+      "id": "missing-evidence-verdict",
+      "detected": true,
+      "failedCaseIds": [
+        "missing-candidate-evidence",
+        "missing-baseline-evidence",
+        "binding-name-mismatch",
+        "binding-version-mismatch",
+        "binding-integrity-mismatch",
+        "expired-evidence",
+        "missing-source-check",
+        "scanner-build-differs",
+        "scan-policy-differs",
+        "malformed-findings",
+        "ignore-cannot-clear-missing-evidence",
+        "unmapped-category",
+        "required-provenance-contradicts-invalid",
+        "required-provenance-contradicts-absent",
+        "malformed-finding-category-control",
+        "empty-license-unknown",
+        "unmapped-constructor-category"
+      ],
+      "mutantSha256": "5015f80f227dcc3474d66d99aef79d9ce2b634fc6b51a88c7c30eb6a6bd1fb9a"
+    },
+    {
+      "id": "added-hook-evaluation",
+      "detected": true,
+      "failedCaseIds": [
+        "added-lifecycle-policy-block",
+        "added-lifecycle-policy-warn"
+      ],
+      "mutantSha256": "fc6cb4f22d87766213822ad59a104134d87917d89d434dd6e2035c78c6cb2df5"
+    },
+    {
+      "id": "required-provenance-consistency",
+      "detected": true,
+      "failedCaseIds": [
+        "required-provenance-contradicts-invalid",
+        "required-provenance-contradicts-absent"
+      ],
+      "mutantSha256": "0d9d28da1be26e7958a26b7785e2230d9629623f649275f42336842a9d988b58"
+    },
+    {
+      "id": "explicit-license-denial",
+      "detected": true,
+      "failedCaseIds": [
+        "added-denied-license",
+        "unchanged-denied-license",
+        "changed-denied-license"
+      ],
+      "mutantSha256": "543aabb814d3dffcb071c659a1326fcdb6ab3d898ffcfba10b608b33eca611d3"
+    },
+    {
+      "id": "finding-category-validation",
+      "detected": true,
+      "failedCaseIds": [
+        "malformed-finding-category-control"
+      ],
+      "mutantSha256": "871a6465f6245f89322dc1096f4cba7277bf56fbad6b513eb95142997b3c323c"
+    },
+    {
+      "id": "explicit-own-policy-action",
+      "detected": true,
+      "failedCaseIds": [
+        "unmapped-constructor-category"
+      ],
+      "mutantSha256": "dfa37f3a4abc037c72a4f452b8f77b887d4a1946f0037f475901daff33f39693"
+    },
+    {
+      "id": "unsupported-platform-guard",
+      "detected": true,
+      "failedCaseIds": [
+        "project-os-constraint",
+        "lock-root-cpu-constraint",
+        "locked-package-libc-constraint",
+        "locked-package-os-empty",
+        "locked-package-cpu-null",
+        "project-libc-wrong-type",
+        "lock-root-os-null",
+        "lock-root-libc-empty",
+        "locked-package-cpu-empty"
+      ],
+      "mutantSha256": "ca47d4cad695521097616878764ae724b6b3b997f7f9da5f1249e51c9f73e9bf"
+    },
+    {
+      "id": "action-incomplete-threshold",
+      "detected": true,
+      "expected": 1,
+      "actual": 0,
+      "mutantSha256": "bdc7424fdcaff82f01d562d5232c7473ef3b1b6ea199ea0c2ba1e891081b3740"
+    },
+    {
+      "id": "removed-label-redaction",
+      "detected": true,
+      "unsafeOutputDetected": true,
+      "mutantSha256": "1464d0c7ae4399eeb4d4146ef0f1c3b4bab1b39b010682842df6b601599b2ed3"
+    },
+    {
+      "id": "markdown-category-defense",
+      "detected": true,
+      "unsafeOutputDetected": true,
+      "mutantSha256": "685287089528519aa09f8acdd3db4860c11a876e67fc3c4163bcfcbcc54929ef"
+    }
+  ]
+}

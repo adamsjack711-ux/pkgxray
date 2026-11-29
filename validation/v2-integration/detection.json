@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "credential-flow-v1",
+  "contractSha256": "839ecb35773195f0289fffee371bdb32e7b5c03679113de0a0e6779f669aeb7f",
+  "sourceCommit": "fb32739433a71a2630a8ce4a166997b64669f234",
+  "sourceBuildId": "3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0",
+  "fixtureExecution": "none: source is provided only as strings to auditEvidence",
+  "passed": 25,
+  "total": 25,
+  "skipped": 0,
+  "groups": {
+    "sensitive-flow": {
+      "passed": 12,
+      "total": 12,
+      "skipped": 0
+    },
+    "benign-contrast": {
+      "passed": 10,
+      "total": 10,
+      "skipped": 0
+    },
+    "legitimate-auth-review": {
+      "passed": 1,
+      "total": 1,
+      "skipped": 0
+    },
+    "coverage-and-signal": {
+      "passed": 2,
+      "total": 2,
+      "skipped": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "provider-openai",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "provider-anthropic",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "api-bracket",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "api-camel-case",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "api-reflection",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "api-destructuring",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "api-cross-module",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "private-signing-key",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "private-encryption-key",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "authorization-value",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "passphrase-value",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "existing-token-control",
+      "group": "sensitive-flow",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "public-verification-key",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export",
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "api-key-identifier",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export",
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "auth-mode",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export",
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "runtime-mode",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export",
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "local-only-key",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "quoted-source",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "comment-example",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "reassigned-key",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "shadowed-process",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "local-fetch-function",
+      "group": "benign-contrast",
+      "expectedVerdict": "safe",
+      "requiredCategories": [],
+      "forbiddenCategories": [
+        "credential-export"
+      ],
+      "actualVerdict": "safe",
+      "categories": [
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "legitimate-api-auth",
+      "group": "legitimate-auth-review",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "typescript-fallback",
+      "group": "coverage-and-signal",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "flow-analysis-gap",
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "flow-analysis-gap",
+        "missing-metadata",
+        "network-access"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "dynamic-module-gap",
+      "group": "coverage-and-signal",
+      "expectedVerdict": "review",
+      "requiredCategories": [
+        "flow-analysis-gap",
+        "credential-export"
+      ],
+      "forbiddenCategories": [
+        "network-exfil-or-loader"
+      ],
+      "actualVerdict": "review",
+      "categories": [
+        "credential-export",
+        "dynamic-require",
+        "flow-analysis-gap",
+        "missing-metadata",
+        "network-access",
+        "unresolved-runtime-execution"
+      ],
+      "verdictPass": true,
+      "requiredPass": true,
+      "forbiddenPass": true,
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}
