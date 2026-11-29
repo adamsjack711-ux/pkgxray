@@ -16,10 +16,10 @@
 
 ## First scan
 
-Published CLI: **1.4.0**. Node.js 18+ and network access; no global install.
+Published CLI: **1.5.0**. Node.js 18+ and network access; no global install.
 
 ```bash
-npx --yes pkgxray@1.4.0 guard npm:express@4.21.0
+npx --yes pkgxray@1.5.0 guard npm:express@4.21.0
 ```
 
 ## In a recorded scan

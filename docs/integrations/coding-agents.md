@@ -1,6 +1,6 @@
 # Coding-agent integrations
 
-These commands target CLI 1.5.0; use them after npm publication completes.
+These commands pin CLI 1.5.0, verified on npm on 2026-11-29.
 
 The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
 

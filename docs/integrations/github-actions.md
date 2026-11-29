@@ -1,6 +1,6 @@
 # GitHub Actions
 
-These commands target CLI 1.5.0; use them after npm publication completes.
+These commands pin CLI 1.5.0, verified on npm on 2026-11-29.
 
 The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Scan dependency manifest
         env:
-          PKGXRAY_VERSION: "1.4.0"
+          PKGXRAY_VERSION: "1.5.0"
           TARGET: package-lock.json
         run: |
           set +e
@@ -126,7 +126,7 @@ jobs:
     uses: adamsjack711-ux/pkgxray/.github/workflows/pkgxray-audit.yml@<PINNED_COMMIT_SHA>
     with:
       fail-on: block
-      pkgxray-version: "1.4.0"
+      pkgxray-version: "1.5.0"
       output-format: json
 ```
 
