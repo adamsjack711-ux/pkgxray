@@ -60,8 +60,8 @@ Before adding identifiers, document consent, rotation, retention and opt-out;
 aggregate without storing source, package names, API keys or raw IPs.
 
 npm public download totals include automation and cannot identify our own CI.
-Avoid fetching pkgxray from npm in this repository’s CI when a local checkout or
-validated archive is available. Track unavoidable CI downloads separately and
+The reusable audit workflow now uses the matching local checkout in this
+repository’s CI. The new Action also uses its bundled scanner. Track unavoidable CI downloads separately and
 label any subtraction as an estimate. Stars are context, not adoption.
 
 Keep existing worktrees with unmerged or uncommitted work. Audit their status

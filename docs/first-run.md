@@ -24,9 +24,9 @@ Read `sourceCoverage.reasons` and `report.findings` in its JSON output.
 The scan in `validation/first-run-2026-11-29/` runs the first 100 names from the
 committed most-depended-upon list. That ranking was captured in 2019; this is a
 named convenience cohort, **not today's top 100 by downloads**. Each name resolves
-to its current npm version at scan time. The legacy runner records outcomes and
-finding categories, but does not save resolved archive identities, so this run
-cannot support exact-artifact comparisons. Failed scans stay in the denominator.
+to its current npm version at scan time. The legacy runner recorded outcomes and
+finding categories but did not save resolved archive identities, so this run
+cannot support exact-artifact comparisons. The runner now retains identities for future runs. Failed scans stay in the denominator.
 
 **11 SAFE · 87 REVIEW · 2 BLOCK · 0 errors**, out of 100 attempted scans.
 

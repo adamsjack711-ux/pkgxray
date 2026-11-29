@@ -1,10 +1,11 @@
 # pkgxray promotion package
 
-Publication-ready source material for a technically credible pkgxray launch.
+Current positioning and launch gates are in [adoption](../adoption.md).
+The material below is an older planning package; recheck claims and versions before use.
 Nothing in this directory authorizes posting, outreach, account creation,
 advertising, or submission. Every public asset requires maintainer review.
 
-Primary positioning: **Inspect what gets installed before it executes.**
+Primary positioning: **A pre-install firewall for AI coding agents.**
 
 ## Contents
 
