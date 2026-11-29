@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "56abfd6",
+  "privateCleanCheckout": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/linux-existing-checks-1dy7f25f",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,mode=1777",
+    "--tmpfs",
+    "/home/node:rw,nosuid,nodev,uid=1000,gid=1000,mode=700",
+    "-v",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/linux-existing-checks-1dy7f25f:/scanner",
+    "-w",
+    "/scanner",
+    "--entrypoint",
+    "node",
+    "pkgxray-bundle-pilot:local",
+    "scripts/run-tests.js"
+  ],
+  "exitCode": 1
+}

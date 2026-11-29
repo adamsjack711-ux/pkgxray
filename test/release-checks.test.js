@@ -54,3 +54,23 @@ test('release checks accept a real scanned benign archive with an offline provid
   });
   assert.equal(verifyReleaseScan(scan, hash).verified, true);
 });
+
+test('published verification waits for npm processing but remains digest-bound', async () => {
+  const { verifyPublishedWithRetry } = require('../scripts/verify-release');
+  let calls=0,waits=0;
+  const result=await verifyPublishedWithRetry(async()=>{
+    calls++;
+    if(calls===1)throw Object.assign(new Error('HTTP 404'),{statusCode:404});
+    if(calls===2)throw new Error('Version not found for npm package: inert-fixture@1.0.0');
+    return fixture();
+  },digest,{attempts:3,delayMs:0,wait:async()=>{waits++;}});
+  assert.equal(result.sha256,digest);assert.equal(calls,3);assert.equal(waits,2);
+});
+test('published verification never retries mismatched bytes or incomplete required checks', async()=>{
+  const { verifyPublishedWithRetry } = require('../scripts/verify-release');
+  for(const bad of [()=>({...fixture(),resolved:{sha256:'b'.repeat(64)}}),()=>({...fixture(),vulnerabilityPrecheck:{enabled:true,completed:false,error:'outage'}})]){
+    let calls=0;await assert.rejects(verifyPublishedWithRetry(async()=>{calls++;return bad();},digest,{attempts:3,delayMs:0,wait:()=>assert.fail('unexpected retry')}));assert.equal(calls,1);
+  }
+  let calls=0;
+  await assert.rejects(verifyPublishedWithRetry(async()=>{calls++;throw new Error('Version not found for npm package: inert-fixture@1.0.0');},digest,{attempts:2,delayMs:0,wait:async()=>{}}));assert.equal(calls,2);
+});

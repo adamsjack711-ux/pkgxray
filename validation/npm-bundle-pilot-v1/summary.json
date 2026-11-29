@@ -1,0 +1,351 @@
+{
+  "criteria": {
+    "unauthorizedInstallsOrBuilds": {
+      "numerator": 0,
+      "denominator": 102
+    },
+    "supportedPositiveSuccess": {
+      "numerator": 75,
+      "denominator": 75
+    },
+    "expectedReasons": {
+      "numerator": 177,
+      "denominator": 177
+    },
+    "enforcementSummaryDigests": {
+      "numerator": 156,
+      "denominator": 156
+    },
+    "offlineNoNetwork": {
+      "numerator": 147,
+      "denominator": 147
+    },
+    "jevInstallParity": {
+      "numerator": 21,
+      "denominator": 21
+    },
+    "skipped": 0
+  },
+  "groups": [
+    {
+      "stage": "prepare",
+      "casesPerRun": 10,
+      "baselineUnsupported": 10,
+      "baselinePassed": 0,
+      "candidatePassed": 30,
+      "candidateTotal": 30,
+      "candidateSkipped": 0
+    },
+    {
+      "stage": "verify",
+      "casesPerRun": 26,
+      "baselineUnsupported": 26,
+      "baselinePassed": 0,
+      "candidatePassed": 78,
+      "candidateTotal": 78,
+      "candidateSkipped": 0
+    },
+    {
+      "stage": "install",
+      "casesPerRun": 13,
+      "baselineUnsupported": 13,
+      "baselinePassed": 0,
+      "candidatePassed": 39,
+      "candidateTotal": 39,
+      "candidateSkipped": 0
+    },
+    {
+      "stage": "build",
+      "casesPerRun": 3,
+      "baselineUnsupported": 3,
+      "baselinePassed": 0,
+      "candidatePassed": 9,
+      "candidateTotal": 9,
+      "candidateSkipped": 0
+    },
+    {
+      "stage": "jev",
+      "casesPerRun": 7,
+      "baselineUnsupported": 0,
+      "baselinePassed": 0,
+      "candidatePassed": 21,
+      "candidateTotal": 21,
+      "candidateSkipped": 0
+    }
+  ],
+  "sourceCommit": "56abfd691f28580692a9d9af6eba5fea518fb5c7",
+  "sourceBuildId": "cd39b3191b998a9ab9624116646c7771998695a49af7cb35e587b0cc8c354f1b",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "independentRecheck": {
+    "passed": 177,
+    "total": 177
+  },
+  "artifactDecisionRecords": 270,
+  "auditRecordsTotal": 426,
+  "explanationScores": {
+    "citationAccurate": 42,
+    "useful": 42,
+    "examples": 42,
+    "acceptedUnsupportedClaims": 0,
+    "mockRequests": 36
+  },
+  "sizes": [
+    {
+      "fixture": "prepare-direct-clean",
+      "archiveBytes": 435,
+      "manifestBytes": 2346,
+      "bundleBytes": 2781
+    },
+    {
+      "fixture": "prepare-transitive-clean",
+      "archiveBytes": 1341,
+      "manifestBytes": 5390,
+      "bundleBytes": 6731
+    }
+  ],
+  "timing": {
+    "method": "12 matched fixture installs, same pinned Linux runner with no network, sequential idle workload. Baseline is existing installProject staging with real pre-scanned baseline receipts through its trusted guard seam; candidate adds signed bundle verification. Preparation excluded and separately recorded. Small inert fixtures only; not production performance.",
+    "baselineCommit": "f153d56b6d109ded6a4a0c0dfdecb0b124f26b34",
+    "candidateCommit": "bbeafa4ce6abc40932a249e075d855e7eb3d495d",
+    "baselineBuildId": "105a4db1047f1170fb9670a8e52a1ff0b71b9cdc44a45c3d55dcbf6870d299ab",
+    "candidateBuildId": "cd39b3191b998a9ab9624116646c7771998695a49af7cb35e587b0cc8c354f1b",
+    "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "samplesPerSide": 12,
+    "baselineP95Ms": 1742.115473,
+    "candidateP95Ms": 1947.678819,
+    "p95PairedAddedMs": 210.9081349999999,
+    "pairs": [
+      {
+        "id": "install-direct-clean-repeat-1",
+        "baselineMs": 1642.723217,
+        "candidateMs": 1725.808087,
+        "addedMs": 83.08486999999991,
+        "bundleBytes": 2327
+      },
+      {
+        "id": "install-direct-warm-repeat-1",
+        "baselineMs": 1625.480547,
+        "candidateMs": 1705.81625,
+        "addedMs": 80.3357030000002,
+        "bundleBytes": 2327
+      },
+      {
+        "id": "install-transitive-clean-repeat-1",
+        "baselineMs": 1725.077267,
+        "candidateMs": 1898.678898,
+        "addedMs": 173.601631,
+        "bundleBytes": 5539
+      },
+      {
+        "id": "install-transitive-warm-repeat-1",
+        "baselineMs": 1736.770684,
+        "candidateMs": 1947.678819,
+        "addedMs": 210.9081349999999,
+        "bundleBytes": 5539
+      },
+      {
+        "id": "install-direct-clean-repeat-2",
+        "baselineMs": 1637.826921,
+        "candidateMs": 1704.009955,
+        "addedMs": 66.1830339999999,
+        "bundleBytes": 2327
+      },
+      {
+        "id": "install-direct-warm-repeat-2",
+        "baselineMs": 1633.019418,
+        "candidateMs": 1713.178663,
+        "addedMs": 80.15924499999983,
+        "bundleBytes": 2327
+      },
+      {
+        "id": "install-transitive-clean-repeat-2",
+        "baselineMs": 1742.115473,
+        "candidateMs": 1920.396353,
+        "addedMs": 178.28088000000002,
+        "bundleBytes": 5539
+      },
+      {
+        "id": "install-transitive-warm-repeat-2",
+        "baselineMs": 1727.207553,
+        "candidateMs": 1927.249853,
+        "addedMs": 200.04230000000007,
+        "bundleBytes": 5539
+      },
+      {
+        "id": "install-direct-clean-repeat-3",
+        "baselineMs": 1615.059162,
+        "candidateMs": 1716.906702,
+        "addedMs": 101.84753999999998,
+        "bundleBytes": 2327
+      },
+      {
+        "id": "install-direct-warm-repeat-3",
+        "baselineMs": 1648.302625,
+        "candidateMs": 1705.780365,
+        "addedMs": 57.47774000000004,
+        "bundleBytes": 2327
+      },
+      {
+        "id": "install-transitive-clean-repeat-3",
+        "baselineMs": 1724.742174,
+        "candidateMs": 1925.826931,
+        "addedMs": 201.08475700000008,
+        "bundleBytes": 5539
+      },
+      {
+        "id": "install-transitive-warm-repeat-3",
+        "baselineMs": 1721.526464,
+        "candidateMs": 1922.784888,
+        "addedMs": 201.25842399999988,
+        "bundleBytes": 5539
+      }
+    ]
+  },
+  "linuxExistingTests": {
+    "sourceCommit": "bbeafa4ce6abc40932a249e075d855e7eb3d495d",
+    "privateCleanCheckout": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/linux-existing-retry-ksirbuid",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--init",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--user",
+      "1000:1000",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,mode=1777",
+      "--tmpfs",
+      "/home/node:rw,nosuid,nodev,uid=1000,gid=1000,mode=700",
+      "-v",
+      "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/linux-existing-retry-ksirbuid:/scanner",
+      "-w",
+      "/scanner",
+      "--entrypoint",
+      "node",
+      "pkgxray-bundle-pilot:local",
+      "scripts/run-tests.js"
+    ],
+    "exitCode": 0,
+    "counts": {
+      "tests": 1192,
+      "pass": 1166,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 26
+    },
+    "skips": [
+      {
+        "test": "proxies a real tarball from registry.npmjs.org",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "published README and reference commands work from a clean directory",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "bounded ZIP reader emits only the selected TGZ to a controlled filename",
+        "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+      },
+      {
+        "test": "bounded ZIP reader rejects traversal, links, duplicate tarballs and destination replacement",
+        "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+      },
+      {
+        "test": "derived-tree reader materializes only one package subtree with non-executable files",
+        "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+      },
+      {
+        "test": "derived-tree reader rejects ambiguous roots and preserves an existing destination",
+        "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+      },
+      {
+        "test": "derived-tree reader refuses duplicate, case-collision, traversal and link members before materializing",
+        "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+      },
+      {
+        "test": "enforced install explicitly rejects Windows instead of silently weakening checks",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "connect-time enumeration uses the explicitly requested OS sandbox",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "connect-time audit forwards confinement instead of silently discarding it",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "e2e: protocol gating works inside the requested OS sandbox",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "real OS sandbox blocks private files, symlink escapes, writes and network while allowing explicit grants",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "explicit network grant permits localhost while private files remain denied",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "real Sigstore accepts signed historical bundle and rejects mutated signature and signer policy",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "held historical npm archive supplies signer policy from acquired package bytes",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "\\#6 a post-settle delayed beacon is still captured during the egress grace window",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 import phase catches a payload that fires on require, not on install",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 lifecycle-only run does NOT observe the import-time payload (the gap import phase closes)",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 import phase of a benign package yields no findings",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 import phase skips cleanly when the package has no resolvable entry",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 a package that monkeypatches global.fetch at import is caught as behavioral-runtime-hook (block)",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 a clipper that floods stdout and forges a stdout marker is still caught (file+nonce channel)",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 a clipper that patches global.fetch in a microtask is still caught (post-import settle)",
+        "reason": "Required canary OS/network backend unavailable"
+      },
+      {
+        "test": "\\#6 macOS sandbox-exec profile confines network to loopback",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "\\#6 macOS sandbox-exec denies external egress but permits loopback (runtime)",
+        "reason": "Existing opt-in/platform condition; see test source"
+      },
+      {
+        "test": "\\#6 real canary confines private reads, symlink escapes, writes and unrelated loopback services",
+        "reason": "Required canary OS/network backend unavailable"
+      }
+    ],
+    "failures": []
+  },
+  "demoPassed": true
+}

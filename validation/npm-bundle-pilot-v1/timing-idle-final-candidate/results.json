@@ -1,0 +1,948 @@
+{
+  "timingComparator": "candidate",
+  "mutant": null,
+  "sourceCommit": "bbeafa4ce6abc40932a249e075d855e7eb3d495d",
+  "sourceBuildId": "cd39b3191b998a9ab9624116646c7771998695a49af7cb35e587b0cc8c354f1b",
+  "sourceDirty": true,
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/timing-idle-final-candidate-os5kg0ci",
+  "rows": [
+    {
+      "id": "install-direct-clean-repeat-1",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1725.808087,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "705f28fe4c36cfdf6fffb4d6b44e42e9e1b786471c075fb0a87aca81fccf2977",
+        "bundleFileSha256": "ee616bd10fd5ad9a2d4df4cfa65289676c30050a0e4b8922ac20e3a3933d6f82",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "705f28fe4c36cfdf6fffb4d6b44e42e9e1b786471c075fb0a87aca81fccf2977",
+        "bundleFileSha256": "c8dce7f1f16cd9d4beb7bfb7bfcb5716989c152b4dbc1d72996a030083c010d6",
+        "installed": 1,
+        "artifactSha256": "705f28fe4c36cfdf6fffb4d6b44e42e9e1b786471c075fb0a87aca81fccf2977",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "705f28fe4c36cfdf6fffb4d6b44e42e9e1b786471c075fb0a87aca81fccf2977",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:04:42.156Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm-repeat-1",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1705.81625,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "bd50451f0d52804a5d2462b5fc8a8cfd966e5874c51222dd2d40249e0ba35420",
+        "bundleFileSha256": "7a7cd9b1c0a5a8e9ade18bfc010d2537cc91b44be38e2709f665bf12056191bd",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "bd50451f0d52804a5d2462b5fc8a8cfd966e5874c51222dd2d40249e0ba35420",
+        "bundleFileSha256": "cd2525df92f8f9de6632f8414af15a083b1bf07baa362cfd545e1991c317f10b",
+        "installed": 1,
+        "artifactSha256": "bd50451f0d52804a5d2462b5fc8a8cfd966e5874c51222dd2d40249e0ba35420",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "bd50451f0d52804a5d2462b5fc8a8cfd966e5874c51222dd2d40249e0ba35420",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:04:45.093Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean-repeat-1",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1898.678898,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "117d73b78a53ddb27e3655ee1ea17b71434b15f76a6e8f6b6d4e5c15516fdec2",
+        "bundleFileSha256": "52840afc82eaba7f325f6045eadbe3ef7980ec51aa11c048968d26b74663a29f",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "117d73b78a53ddb27e3655ee1ea17b71434b15f76a6e8f6b6d4e5c15516fdec2",
+        "bundleFileSha256": "f879b53d47039ffc268acf6294c8341fbc6bc71483781ea121f99beecc4d36df",
+        "installed": 3,
+        "artifactSha256": "117d73b78a53ddb27e3655ee1ea17b71434b15f76a6e8f6b6d4e5c15516fdec2",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "117d73b78a53ddb27e3655ee1ea17b71434b15f76a6e8f6b6d4e5c15516fdec2",
+            "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:04:48.271Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm-repeat-1",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1947.678819,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "82c5370695a86f41ff9d3c83219894776015d98bdae7ba993ad26e5ab3ee2c51",
+        "bundleFileSha256": "13d8f6b11a2c1be4d07e611a74a01c2b067557af68072a95a62d31a192fc6d5b",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "82c5370695a86f41ff9d3c83219894776015d98bdae7ba993ad26e5ab3ee2c51",
+        "bundleFileSha256": "56514e05c72b5bdce7f5a79712ac4010bc8b86cba6ec30c9020cff7c25f5aca0",
+        "installed": 3,
+        "artifactSha256": "82c5370695a86f41ff9d3c83219894776015d98bdae7ba993ad26e5ab3ee2c51",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "82c5370695a86f41ff9d3c83219894776015d98bdae7ba993ad26e5ab3ee2c51",
+            "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:04:51.525Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-direct-clean-repeat-2",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1704.009955,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "2f1b107d1ddf1c8ce711bbe9608c6550f58dce3a31c2803ba45476a9b3d4caf6",
+        "bundleFileSha256": "fee5c5f01a274b5edafe114f047a05a32d007f85d122eee9baeaa0c698cb0417",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "2f1b107d1ddf1c8ce711bbe9608c6550f58dce3a31c2803ba45476a9b3d4caf6",
+        "bundleFileSha256": "15e8501f3b4c2a244708f58190f7103ff5bde9503b373926b602f9e86457f209",
+        "installed": 1,
+        "artifactSha256": "2f1b107d1ddf1c8ce711bbe9608c6550f58dce3a31c2803ba45476a9b3d4caf6",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "2f1b107d1ddf1c8ce711bbe9608c6550f58dce3a31c2803ba45476a9b3d4caf6",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:04:54.458Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm-repeat-2",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1713.178663,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "b6ea34e367d03c000886ae8a2a4080bb417b6919ceaee7e8e4f3f0c6857d107a",
+        "bundleFileSha256": "14ba70f7012b65f6c8692df6128d8fa44e47bfb1a52617a1a1577e9a9218c075",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "b6ea34e367d03c000886ae8a2a4080bb417b6919ceaee7e8e4f3f0c6857d107a",
+        "bundleFileSha256": "8432ed33d95f32e37acf83ce4314d124a93347c270ba18131f36e32be8c88247",
+        "installed": 1,
+        "artifactSha256": "b6ea34e367d03c000886ae8a2a4080bb417b6919ceaee7e8e4f3f0c6857d107a",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "b6ea34e367d03c000886ae8a2a4080bb417b6919ceaee7e8e4f3f0c6857d107a",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:04:57.420Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean-repeat-2",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1920.396353,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "3f63259dfc2afac0ff2eea51d10f2fbf46cd623073198c08a8c4b068408b5ccf",
+        "bundleFileSha256": "a1dc674da0bd5134c9d477bedfab39b01158c78275db42ba593c459823f2f38e",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "3f63259dfc2afac0ff2eea51d10f2fbf46cd623073198c08a8c4b068408b5ccf",
+        "bundleFileSha256": "f321fcd77394e038695243c282170a26b0b0a510f6f5e274ad0b875c7f0b12c8",
+        "installed": 3,
+        "artifactSha256": "3f63259dfc2afac0ff2eea51d10f2fbf46cd623073198c08a8c4b068408b5ccf",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "3f63259dfc2afac0ff2eea51d10f2fbf46cd623073198c08a8c4b068408b5ccf",
+            "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:05:00.632Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm-repeat-2",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1927.249853,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "7c8ec57f9d1ec8a445eee34efaf37d78b8a92204a1a651fdb78d0dc2038a3d8c",
+        "bundleFileSha256": "e6ad8c4262052a9dd44b0ba99bb713e195640b156bd9b1b56ed57f6f21e03912",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "7c8ec57f9d1ec8a445eee34efaf37d78b8a92204a1a651fdb78d0dc2038a3d8c",
+        "bundleFileSha256": "9896a9f520a95853fa81fe5e98d015b83035cb62db4b1841eaa60787375c441c",
+        "installed": 3,
+        "artifactSha256": "7c8ec57f9d1ec8a445eee34efaf37d78b8a92204a1a651fdb78d0dc2038a3d8c",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "7c8ec57f9d1ec8a445eee34efaf37d78b8a92204a1a651fdb78d0dc2038a3d8c",
+            "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:05:03.839Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-direct-clean-repeat-3",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1716.906702,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "d42156391deb3e6f9aed5d76119351687ec57b695efc1b17ee790b420dc6e183",
+        "bundleFileSha256": "fbc0f7d599764a38bdfda2369908206e2fc169d809564fd5701eb70c4213b0db",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "d42156391deb3e6f9aed5d76119351687ec57b695efc1b17ee790b420dc6e183",
+        "bundleFileSha256": "352a4941e80299df9bf92b784795caad0b265d20e70042233f27b9ef1225bc03",
+        "installed": 1,
+        "artifactSha256": "d42156391deb3e6f9aed5d76119351687ec57b695efc1b17ee790b420dc6e183",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "d42156391deb3e6f9aed5d76119351687ec57b695efc1b17ee790b420dc6e183",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:05:06.797Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm-repeat-3",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1705.780365,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "c118833f228a07888053d410647777c389a3c4e2b6a2e47e9f16b0fdcee52f77",
+        "bundleFileSha256": "44504930d4a8cf770a07c47042b1e6e04305f2675bdf478c73957c3d4c73b828",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "c118833f228a07888053d410647777c389a3c4e2b6a2e47e9f16b0fdcee52f77",
+        "bundleFileSha256": "2fff357ad9091ab5c2ee9a75ac0c9a75d9cb801ec88b06ddbf11e1a2727e28e6",
+        "installed": 1,
+        "artifactSha256": "c118833f228a07888053d410647777c389a3c4e2b6a2e47e9f16b0fdcee52f77",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "c118833f228a07888053d410647777c389a3c4e2b6a2e47e9f16b0fdcee52f77",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:05:09.713Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean-repeat-3",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1925.826931,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "34549dea0f3202981e3967523da7437924b81f093404226dd43d8c57defbe504",
+        "bundleFileSha256": "25beee9508cc6cacd17c2f8de9c89b5b6ed6dea09b2029e6589f41d14b66331b",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "34549dea0f3202981e3967523da7437924b81f093404226dd43d8c57defbe504",
+        "bundleFileSha256": "45bd82167f17d7c1a5f89c911411ada9c36f0c8ffdad21fe0e1e6b6cd8cec9c1",
+        "installed": 3,
+        "artifactSha256": "34549dea0f3202981e3967523da7437924b81f093404226dd43d8c57defbe504",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "34549dea0f3202981e3967523da7437924b81f093404226dd43d8c57defbe504",
+            "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:05:12.924Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm-repeat-3",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1922.784888,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "7e1723883688bf22c70fceb97d886ee782753c29c4f0c18acdd95a9f816fdaf3",
+        "bundleFileSha256": "a43aaeaf30643fecaa5bcb78db4d454552750069a8ff2a7c8f45ccdd0fce2497",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "7e1723883688bf22c70fceb97d886ee782753c29c4f0c18acdd95a9f816fdaf3",
+        "bundleFileSha256": "6e4fdc652e0994ba0dce9cf195b8f7527d5fba1828d3b1ab572007074185691f",
+        "installed": 3,
+        "artifactSha256": "7e1723883688bf22c70fceb97d886ee782753c29c4f0c18acdd95a9f816fdaf3",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "7e1723883688bf22c70fceb97d886ee782753c29c4f0c18acdd95a9f816fdaf3",
+            "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+          }
+        ],
+        "issuedAt": "2026-11-29T02:05:16.127Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    }
+  ]
+}

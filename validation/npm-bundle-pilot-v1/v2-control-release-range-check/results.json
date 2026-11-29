@@ -1,0 +1,90 @@
+{
+  "timingComparator": null,
+  "mutant": "range-check",
+  "sourceCommit": "8564d49213dba5fb861d5152361057bad43def90",
+  "sourceBuildId": "afa91d8f1cc72ed745ab7bc0e6d6ef3dd6073f0684832cae2cddf7e5bef089a7",
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "v2MatrixSha256": "32e8fe15e605d3c1b3ae5b11eeadc0859fa833b7d17faf7052d8566899d2beb7",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/v2-control-release-range-check-bvv2k2ja",
+  "rows": [
+    {
+      "id": "range-direct-outside",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": false,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/ranges/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/ranges/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/ranges/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 6,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": false,
+      "skipped": false,
+      "elapsedMs": 661.769223,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "51853142a01c7fec1334b75727be9f7b81be5c8b89b76421b381107ad40d4d43",
+        "bundleSha256": "36314bb3dc1f58922dc6cc36db4172323eaf4f1f77381abeb88b9d300317d4e4",
+        "bundleFileSha256": "83e0461189f6b976746ea3b3d435b1ab93c86175d6856b33666c877439bc3394",
+        "artifactSha256": "36314bb3dc1f58922dc6cc36db4172323eaf4f1f77381abeb88b9d300317d4e4",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          }
+        ],
+        "issuedAt": "2026-11-29T15:13:15.369Z"
+      },
+      "stderr": "",
+      "bundleBytes": 6759
+    }
+  ]
+}

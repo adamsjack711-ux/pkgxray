@@ -1,0 +1,67 @@
+[
+  {
+    "check": "control-signature",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-final-signature"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-archive",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-final-archive"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-revocation",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-final-revocation"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-absent-bundle",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-final-absent-bundle"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-range-check",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-final-range-check"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "tests",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 1,
+    "expectedExit": 0,
+    "passed": false
+  }
+]

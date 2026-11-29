@@ -1,0 +1,146 @@
+{
+  "sourceCommit": "bbeafa4ce6abc40932a249e075d855e7eb3d495d",
+  "privateCleanCheckout": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/linux-existing-retry-ksirbuid",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--init",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,mode=1777",
+    "--tmpfs",
+    "/home/node:rw,nosuid,nodev,uid=1000,gid=1000,mode=700",
+    "-v",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/linux-existing-retry-ksirbuid:/scanner",
+    "-w",
+    "/scanner",
+    "--entrypoint",
+    "node",
+    "pkgxray-bundle-pilot:local",
+    "scripts/run-tests.js"
+  ],
+  "exitCode": 0,
+  "counts": {
+    "tests": 1192,
+    "pass": 1166,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 26
+  },
+  "skips": [
+    {
+      "test": "proxies a real tarball from registry.npmjs.org",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "published README and reference commands work from a clean directory",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "bounded ZIP reader emits only the selected TGZ to a controlled filename",
+      "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+    },
+    {
+      "test": "bounded ZIP reader rejects traversal, links, duplicate tarballs and destination replacement",
+      "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+    },
+    {
+      "test": "derived-tree reader materializes only one package subtree with non-executable files",
+      "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+    },
+    {
+      "test": "derived-tree reader rejects ambiguous roots and preserves an existing destination",
+      "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+    },
+    {
+      "test": "derived-tree reader refuses duplicate, case-collision, traversal and link members before materializing",
+      "reason": "Requires POSIX Python 3 with O_NOFOLLOW; CLI refuses without it"
+    },
+    {
+      "test": "enforced install explicitly rejects Windows instead of silently weakening checks",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "connect-time enumeration uses the explicitly requested OS sandbox",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "connect-time audit forwards confinement instead of silently discarding it",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "e2e: protocol gating works inside the requested OS sandbox",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "real OS sandbox blocks private files, symlink escapes, writes and network while allowing explicit grants",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "explicit network grant permits localhost while private files remain denied",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "real Sigstore accepts signed historical bundle and rejects mutated signature and signer policy",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "held historical npm archive supplies signer policy from acquired package bytes",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "\\#6 a post-settle delayed beacon is still captured during the egress grace window",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 import phase catches a payload that fires on require, not on install",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 lifecycle-only run does NOT observe the import-time payload (the gap import phase closes)",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 import phase of a benign package yields no findings",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 import phase skips cleanly when the package has no resolvable entry",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 a package that monkeypatches global.fetch at import is caught as behavioral-runtime-hook (block)",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 a clipper that floods stdout and forges a stdout marker is still caught (file+nonce channel)",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 a clipper that patches global.fetch in a microtask is still caught (post-import settle)",
+      "reason": "Required canary OS/network backend unavailable"
+    },
+    {
+      "test": "\\#6 macOS sandbox-exec profile confines network to loopback",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "\\#6 macOS sandbox-exec denies external egress but permits loopback (runtime)",
+      "reason": "Existing opt-in/platform condition; see test source"
+    },
+    {
+      "test": "\\#6 real canary confines private reads, symlink escapes, writes and unrelated loopback services",
+      "reason": "Required canary OS/network backend unavailable"
+    }
+  ],
+  "failures": []
+}

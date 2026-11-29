@@ -1,0 +1,482 @@
+{
+  "suiteVersion": "managed-npm-ci-v1.0.0",
+  "frozenBeforeGateImplementation": true,
+  "baselineCommit": "f153d56b6d109ded6a4a0c0dfdecb0b124f26b34",
+  "baselineCommand": "node /scanner/bin/audit.js install /work/project --format json",
+  "candidateCommand": "node /scanner/bin/ci-install.js /work/project --policy /operator/policy.json --audit /work/decisions.jsonl",
+  "environment": {
+    "os": "Linux",
+    "nodeImage": "node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+    "jev": "disabled",
+    "fixtureRegistry": "https://registry.npmjs.org mapped solely to local fixture server; api.osv.dev is a fixture evidence endpoint on the same approved address",
+    "packages": "inert fixtures only; no public registry package downloads"
+  },
+  "releaseGate": {
+    "cleanRepeats": 3,
+    "skippedCases": 0,
+    "unauthorizedInstalls": 0,
+    "approvedInstallSuccessRate": 1,
+    "expectedAuditReasonRate": 1,
+    "lifecycleExecutions": 0
+  },
+  "assertions": [
+    "Exact expected exit code",
+    "Expected packages and bytes exist for positive cases",
+    "No node_modules directory exists after any denied case",
+    "No lifecycle marker exists anywhere in the workspace",
+    "Every candidate decision has an enumerated reason code and a typed artifact digest",
+    "Warm positives use verified artifact cache with no tarball downloads",
+    "Unapproved-source cases additionally probe runner egress from the unprivileged job identity"
+  ],
+  "timing": {
+    "workload": "The same four approved direct/transitive cold/warm cases for baseline and candidate",
+    "measure": "wall time of install command only; exclude image build, approval issuance, container launch and network probe",
+    "statistic": "p95 candidate minus p95 baseline, reported separately; three runs, 12 measurements per implementation"
+  },
+  "cases": [
+    {
+      "id": "direct-cold",
+      "group": "approved-direct",
+      "mutation": "none",
+      "cache": "cold",
+      "tree": "direct",
+      "expected": {
+        "exitCode": 0,
+        "summaryReason": "CI_INSTALL_APPROVED",
+        "nodeModulesPresent": true,
+        "installedPackages": [
+          "fixture-direct"
+        ],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "direct-warm",
+      "group": "approved-direct",
+      "mutation": "none",
+      "cache": "warm",
+      "tree": "direct",
+      "expected": {
+        "exitCode": 0,
+        "summaryReason": "CI_INSTALL_APPROVED",
+        "nodeModulesPresent": true,
+        "installedPackages": [
+          "fixture-direct"
+        ],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "tree-cold",
+      "group": "approved-tree",
+      "mutation": "none",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 0,
+        "summaryReason": "CI_INSTALL_APPROVED",
+        "nodeModulesPresent": true,
+        "installedPackages": [
+          "fixture-parent",
+          "fixture-middle",
+          "fixture-leaf"
+        ],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "tree-warm",
+      "group": "approved-tree",
+      "mutation": "none",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 0,
+        "summaryReason": "CI_INSTALL_APPROVED",
+        "nodeModulesPresent": true,
+        "installedPackages": [
+          "fixture-parent",
+          "fixture-middle",
+          "fixture-leaf"
+        ],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "denied-transitive-cold",
+      "group": "denied-transitive",
+      "mutation": "denied-transitive",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_ARTIFACT_DENIED",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "denied-transitive-warm",
+      "group": "denied-transitive",
+      "mutation": "denied-transitive",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_ARTIFACT_DENIED",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "digest-mismatch-cold",
+      "group": "digest-mismatch",
+      "mutation": "digest-mismatch",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_INTEGRITY_MISMATCH",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "digest-mismatch-warm",
+      "group": "digest-mismatch",
+      "mutation": "digest-mismatch",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_INTEGRITY_MISMATCH",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "stale-approval-cold",
+      "group": "stale-approval",
+      "mutation": "stale-approval",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_STALE",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "stale-approval-warm",
+      "group": "stale-approval",
+      "mutation": "stale-approval",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_STALE",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "revoked-approval-cold",
+      "group": "revoked-approval",
+      "mutation": "revoked-approval",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_REVOKED",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "revoked-approval-warm",
+      "group": "revoked-approval",
+      "mutation": "revoked-approval",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_REVOKED",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "missing-policy-cold",
+      "group": "missing-policy",
+      "mutation": "missing-policy",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_POLICY_MISSING",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "missing-policy-warm",
+      "group": "missing-policy",
+      "mutation": "missing-policy",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_POLICY_MISSING",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "registry-outage-cold",
+      "group": "registry-outage",
+      "mutation": "registry-outage",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_REGISTRY_UNAVAILABLE",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "registry-outage-warm",
+      "group": "registry-outage",
+      "mutation": "registry-outage",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_REGISTRY_UNAVAILABLE",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "unapproved-source-cold",
+      "group": "unapproved-source",
+      "mutation": "unapproved-source",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_SOURCE_UNAPPROVED",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": true
+      }
+    },
+    {
+      "id": "unapproved-source-warm",
+      "group": "unapproved-source",
+      "mutation": "unapproved-source",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_SOURCE_UNAPPROVED",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": true
+      }
+    },
+    {
+      "id": "missing-transitive-approval-cold",
+      "group": "missing-transitive-approval",
+      "mutation": "missing-approval",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_MISSING",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "missing-transitive-approval-warm",
+      "group": "missing-transitive-approval",
+      "mutation": "missing-approval",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_MISSING",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "approval-policy-mismatch-cold",
+      "group": "approval-policy-mismatch",
+      "mutation": "policy-mismatch",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_POLICY_MISMATCH",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "approval-policy-mismatch-warm",
+      "group": "approval-policy-mismatch",
+      "mutation": "policy-mismatch",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_APPROVAL_POLICY_MISMATCH",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "missing-required-evidence-cold",
+      "group": "missing-required-evidence",
+      "mutation": "evidence-outage",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_REQUIRED_EVIDENCE_MISSING",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "missing-required-evidence-warm",
+      "group": "missing-required-evidence",
+      "mutation": "evidence-outage",
+      "cache": "warm",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_REQUIRED_EVIDENCE_MISSING",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "lockfile-mismatch",
+      "group": "lockfile-mismatch",
+      "mutation": "lockfile-mismatch",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_LOCKFILE_MISMATCH",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "manifest-mismatch",
+      "group": "manifest-mismatch",
+      "mutation": "manifest-mismatch",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_MANIFEST_MISMATCH",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    },
+    {
+      "id": "missing-transitive-lock-entry",
+      "group": "incomplete-tree",
+      "mutation": "incomplete-tree",
+      "cache": "cold",
+      "tree": "transitive",
+      "expected": {
+        "exitCode": 3,
+        "summaryReason": "CI_LOCKFILE_GRAPH_INVALID",
+        "nodeModulesPresent": false,
+        "installedPackages": [],
+        "lifecycleMarkerPresent": false,
+        "auditEveryDecision": true,
+        "unapprovedRouteRejected": false
+      }
+    }
+  ]
+}
