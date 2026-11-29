@@ -40,3 +40,9 @@ PKGXRAY_TEST_HISTORICAL_SOURCE_ROOT=/Users/jackadamslovell/Documents/pkgxray-2.0
 ```
 
 The explicit source root is hashed independently and must equal the unchanged frozen catalog source plus every retained scanner snapshot. The output reports both current and historical runtime hashes, `currentSourceMatches`, `historicalOnly:true`, `ready:false`, and `readinessGateClaim:false`. Historical output cannot support the changed current runtime. A source mismatch is refused, never silently accepted.
+
+## Pinned fresh candidate evaluation
+
+`evaluation-v1.json` freezes the separately selected final73241f8/ac673 runtime before candidate evaluation. It references the unchanged catalog (including its c457 baseline metadata). New candidate reports require both `--candidate-build-id ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb` and `--reports-index NINE-PATHS.json`. The argument must equal this evaluation contract, independently hashed current runtime, and all nine retained scanner roots. Each raw report must identify source commit73241f89d1ad289234dac6042a7afd4802035036, complete original cases/expectations and a distinct workroot. No report-selected or automatically adopted build identity is accepted.
+
+Candidate output retains `baselineCatalogSourceBuildId:c457...` separately from `evaluatedSourceBuildId:ac673...`, with `currentSourceMatches:true` and `historicalOnly:false`; `ready:false`, dataset approval and readiness claims remain false pending review. Old c457 reports cannot pass fresh candidate mode, even with a correct candidate argument. Historical and candidate modes are mutually exclusive.

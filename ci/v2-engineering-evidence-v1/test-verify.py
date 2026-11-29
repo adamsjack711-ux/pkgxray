@@ -5,6 +5,14 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];SCRIPT=ROOT/'ci/v2-engineering-
 spec=importlib.util.spec_from_file_location('evidence_checker',SCRIPT);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def original(run,suite):return ROOT/(f'validation/npm-optional-contract-v1/candidate-traced-final-{run}/results.json'if suite=='optionals'else f'validation/{"npm-bundle-pilot-v1"if suite=="legacy"else"v2-bundle-portability"}/v2-optionals-hardened-candidate-{run}-{suite}/results.json')
 class Checks(unittest.TestCase):
+ def test_candidate_requires_index(self):
+  with tempfile.TemporaryDirectory()as d:
+   p=subprocess.run(['python3',str(SCRIPT),'--candidate-build-id','a'*64,'--output',d+'/out.json'],capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn('requires explicit reports index',p.stderr)
+ def test_candidate_refuses_wrong_id_and_old_reports(self):
+  with tempfile.TemporaryDirectory()as d:
+   root=pathlib.Path(d);idx=root/'index.json';idx.write_text(json.dumps({f'{r}/{s}':str(original(r,s))for r in[1,2,3]for s in['legacy','peers','optionals']}));expected=json.loads((ROOT/'ci/v2-engineering-evidence-v1/evaluation-v1.json').read_text())['candidateBuildId']
+   for value,message in[('a'*64,'Candidate runtime mismatch'),(expected,'Archived source mismatch')]:
+    p=subprocess.run(['python3',str(SCRIPT),'--candidate-build-id',value,'--reports-index',str(idx),'--output',d+'/out.json'],capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn(message,p.stderr);self.assertFalse((root/'out.json').exists())
  def test_wrong_historical_source_refused(self):
   with tempfile.TemporaryDirectory(prefix='pkgxray-wrong-historical-')as name:
    root=pathlib.Path(name);(root/'package.json').write_text('{}');out=root/'result.json';p=subprocess.run(['python3',str(SCRIPT),'--historical-source-root',str(root),'--output',str(out)],capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn('Historical runtime mismatch',p.stderr);self.assertFalse(out.exists())
