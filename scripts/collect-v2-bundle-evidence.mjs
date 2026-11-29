@@ -6,7 +6,7 @@ import {isDeepStrictEqual} from 'node:util';
 import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
-import {validateSourceBindings,validateCleanRuns} from './v2-evidence-bindings.mjs';
+import {validateSourceBindings,validateCleanRuns,validateRequiredChecks} from './v2-evidence-bindings.mjs';
 const require=createRequire(import.meta.url),root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 const build=require('../src/artifact').BUILD_ID;
 const prefix=process.argv[2]||'v2-release-candidate';
@@ -48,6 +48,7 @@ for(let repeat=1;repeat<=3;repeat++)for(const suite of ['legacy','peers']){
   const frozenCase=expectedCases[suite].find(c=>c.id===row.id);
   if(!frozenCase||frozenCase.stage!==row.stage||!isDeepStrictEqual(frozenCase.expected,row.expected))throw Error('Unreviewed case or changed complete expectation');
   const audit=checks.get(label+'/'+row.id),physical=bytesChecks.get(file+'/'+row.id);
+  validateRequiredChecks(audit?.checks,suite,row.stage);
   if(!audit?.passed||!physical?.passed||row.passed!==true||row.skipped!==false||row.runtimePass!==true||row.exactLockedFetchOnly!==true||row.metadataRedacted!==true)throw Error('Raw case lacks complete independent corroboration');
   if(!['installedApprovedTree','buildRan','buildInvoked','lifecycleRan','previousUnchanged'].every(k=>typeof row[k]==='boolean')||!Number.isSafeInteger(row.inetAttempts)||row.inetAttempts<0)throw Error('Unknown observations must not become zero');
   if(row.stage!=='jev'){const issued=Date.parse(row.audit?.issuedAt);if(!Number.isFinite(issued)||issued>Date.now())throw Error('Invalid original audit timestamp');observedTimes.push(issued);}

@@ -118,8 +118,9 @@ node --test test/v2-readiness.test.mjs
 `scripts/collect-v2-bundle-evidence.mjs` requires all three independent rechecks
 before compiling the six registered measurements. Each checker binds an exact
 set of report paths, runtime BUILD_IDs and SHA256s of the same bytes it parsed.
-The compiler refuses changed reports, duplicate/missing bindings and mismatched
-source identities. Measurement freshness comes from the original bound audit
+The compiler refuses changed reports, duplicate/missing bindings, mismatched
+source identities, reused workspaces and omitted mandatory check fields. Every
+original case expectation, including advisory Jev cases, must remain intact. Measurement freshness comes from the original bound audit
 window; recompiling does not reset the seven-day validity period. This guards
 against stale or accidentally substituted results, not a dishonest maintainer
 who rewrites both records and proofs. The case inventories were frozen from the

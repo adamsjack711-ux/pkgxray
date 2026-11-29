@@ -65,9 +65,9 @@ the signature/archive/installed-byte checker passes 342/342. These verify retain
 historical bytes, not renewed production approval or undisclosed current revocation.
 
 The runtime general suite originally passed 1284/1289 with zero failures; final
-readiness/binding-only additions bring this to **1291/1296, zero failures**,
+readiness/binding-only additions bring this to **1293/1298, zero failures**,
 recorded in `logs/final-general-tests.log`. Focused readiness/binding checks pass
-44/44, Python checker binding methods 4/4 (both checkers per method), and
+46/46, Python checker binding methods 4/4 (both checkers per method), and
 artifact checker regressions 17/17, all with zero skips.
 Five existing general-test skips remain: opt-in real registry proxy, published
 README smoke, two real Sigstore/provenance checks, and a Windows-only refusal
@@ -86,7 +86,7 @@ are detected: detection 2/2, update review 12/12, peers/closure 4/4.
 
 Independent review also caught validation weaknesses: input/key-set and attestation
 format gaps in the readiness evaluator, missing raw-report SHA/source bindings,
-refreshable audit timestamps after recheck, and copied reports counted as repeats.
+refreshable audit timestamps after recheck, copied reports counted as repeats, and omitted mandatory independent-check fields.
 The final compiler requires exact independent report-byte bindings, distinct real
 run workspaces, complete original frozen expectations and original measurement
 windows. Regression tests exercise those refusals. This validates consistency;

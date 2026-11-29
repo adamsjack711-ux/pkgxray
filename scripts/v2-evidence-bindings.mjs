@@ -1,6 +1,17 @@
 import path from 'node:path';
 import crypto from 'node:crypto';
 
+export function validateRequiredChecks(checks, suite, stage) {
+  const common=['network','lifecycle','build','filesystem','runtime','exactLockedFetchOnly'];
+  const decision=['audit','decisionDigests','artifactReasons','redaction'];
+  if(!['legacy','peers'].includes(suite))throw Error('Unknown independent check suite');
+  const required=[...common,...(stage==='jev'?['advice']:decision),...(suite==='peers'?['completeArtifactDecisions','authorizationCount','preflightNoFetch']:[])];
+  if(!checks||typeof checks!=='object'||required.some(k=>!Object.hasOwn(checks,k)||checks[k]!==true)||Object.values(checks).some(v=>v!==true)) {
+    throw Error('Independent evidence omits or fails a mandatory check');
+  }
+  return true;
+}
+
 export function validateCleanRuns(reports) {
   const roots = new Set(), digests = new Set();
   for (const r of reports) {

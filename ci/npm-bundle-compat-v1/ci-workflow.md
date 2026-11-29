@@ -83,3 +83,7 @@ The job does not modify branch protection. Before 2.0, maintainers must decide
 which reviewed acceptance check is required for merges and observe its run on
 the integrated candidate. Passing this one-runner workflow cannot clear unrelated
 accuracy, real-user, performance or cross-platform readiness gates.
+
+The summary also requires every stage-specific mandatory check key; an omitted
+network, lifecycle, filesystem, runtime or artifact-decision check is a failure,
+even when all remaining supplied check values are true.

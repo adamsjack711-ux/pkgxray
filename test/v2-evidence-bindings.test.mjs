@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import {validateSourceBindings,validateCleanRuns} from '../scripts/v2-evidence-bindings.mjs';
+import {validateSourceBindings,validateCleanRuns,validateRequiredChecks} from '../scripts/v2-evidence-bindings.mjs';
 
 const build = 'a'.repeat(64);
 function fixture() {
@@ -45,4 +45,17 @@ test('duplicate raw report bytes and unlabelled run roots are refused', () => {
   assert.throws(()=>validateCleanRuns(reports),/distinct retained/);
   reports[1].bytes=Buffer.from('different');reports[1].workRoot=path.resolve('fixture','wrong-label');
   assert.throws(()=>validateCleanRuns(reports),/distinct retained/);
+});
+test('removing a required independent check never means it succeeded', () => {
+  const common=['network','lifecycle','build','filesystem','runtime','exactLockedFetchOnly'];
+  const decision=['audit','decisionDigests','artifactReasons','redaction'];
+  for(const [suite,stage,keys] of [['legacy','prepare',[...common,...decision]],['legacy','jev',[...common,'advice']],['peers','install',[...common,...decision,'completeArtifactDecisions','authorizationCount','preflightNoFetch']]]) {
+    const checks=Object.fromEntries(keys.map(k=>[k,true]));
+    assert.equal(validateRequiredChecks(checks,suite,stage),true);
+    for(const key of keys){const incomplete={...checks};delete incomplete[key];assert.throws(()=>validateRequiredChecks(incomplete,suite,stage),/mandatory check/);}
+  }
+});
+test('empty or contradictory independent check objects are refused', () => {
+  for(const checks of [{},null,{audit:true,decisionDigests:true},{network:false}])assert.throws(()=>validateRequiredChecks(checks,'legacy','install'));
+  assert.throws(()=>validateRequiredChecks({},'unknown','install'));
 });

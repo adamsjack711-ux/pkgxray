@@ -162,6 +162,12 @@ jobs:
               assert all(row.get('passed')is True and row.get('skipped')is False for row in checked),'Unknown or failed independent row flags'
               if name!='artifacts':
                 assert all(isinstance(row.get('checks'),dict) and row['checks'] and all(value is True for value in row['checks'].values())for row in checked),'Independent checks are not boolean true'
+                stages={case['id']:case['stage'] for case in (frozen if name=='frozen' else peers)}
+                for row in checked:
+                  required={'network','lifecycle','build','filesystem','runtime','exactLockedFetchOnly'}
+                  required|={'advice'} if stages[row['id']]=='jev' else {'audit','decisionDigests','artifactReasons','redaction'}
+                  if name=='peer':required|={'completeArtifactDecisions','authorizationCount','preflightNoFetch'}
+                  assert required<=set(row['checks']),'Independent evidence omitted a mandatory check'
               observed=[(row.get('report')if name=='artifacts'else row.get('run'),row.get('id'))for row in checked]
               assert len(set(observed))==total and set(observed)==identifiers[name],'Independent case identities mismatch'
               snapshots=report['sourceSnapshots'];assert isinstance(snapshots,list) and len(snapshots)==len(bindings[name]),'Independent source snapshot count mismatch'
