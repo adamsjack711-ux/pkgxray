@@ -8,13 +8,14 @@ const { verifyCargoArtifacts, validateDownload, manifestIdentity, LIMITS } = req
 const { crate } = require("./helpers/cargo-fixture");
 
 test("Cargo artifact fetch verifies checksum and manifest identity before collecting namespaced text",async t=>{
-  const f=await crate(t,{files:{"build.rs":"fn main() {}\n","README.md":"Inert crate fixture docs\n"}});
+  const f=await crate(t,{files:{"build.rs":"fn main() {}\n","README.md":"Inert crate fixture docs\n",".cargo/config.toml":"[build]\ntarget=\"inert-target\"\n"}});
   const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
   assert.equal(result.coverage.complete,true);assert.equal(result.coverage.verified,1);
   assert.equal(result.artifacts[0].checksumStatus,"verified");assert.equal(result.artifacts[0].identityStatus,"matched");
   assert.equal(result.artifacts[0].publisherAuthenticated,false);
   assert.ok(result.sourceFiles["cargo/sample@1.2.3/src/lib.rs"]);
   assert.ok(result.sourceFiles["cargo/sample@1.2.3/build.rs"]);
+  assert.ok(result.sourceFiles["cargo/sample@1.2.3/.cargo/config.toml"]);
   assert.equal(result.coverage.goChecksumsVerified,false);assert.equal(result.coverage.nativeBehaviorModeled,false);
   assert.equal(f.calls.length,1);assert.equal(f.calls[0].url,"https://crates.io/api/v1/crates/sample/1.2.3/download");
   await assert.rejects(fs.access(path.dirname(f.calls[0].destination)));
@@ -82,4 +83,44 @@ test("crate URL policy pins HTTPS origins, exact identity paths and public socke
   for(const url of ["http://crates.io/api/v1/crates/sample/1.2.3/download","https://evil.invalid/fixture","https://static.crates.io/crates/other/other-1.2.3.crate","https://crates.io:444/api/v1/crates/sample/1.2.3/download","https://user:pass@crates.io/api/v1/crates/sample/1.2.3/download","https://crates.io/api/v1/crates/sample/1.2.3/download?token=secret","https://127.0.0.1/fixture"])assert.throws(()=>validateDownload(url,dep),/policy/);
   const checked=validateDownload("https://static.crates.io/crates/sample/sample-1.2.3.crate",dep,(_,options,callback)=>callback(null,[{address:"127.0.0.1",family:4}]));
   await assert.rejects(new Promise((resolve,reject)=>checked.lookup("static.crates.io",{},(error,value)=>error?reject(error):resolve(value))),/non-public/);
+});
+
+function tarBytes(entries) {
+  const chunks = [];
+  for (const [name,body] of entries) {
+    const data = Buffer.from(body),header = Buffer.alloc(512);
+    if (Buffer.byteLength(name) > 100) throw Error("Fixture name too long");
+    header.write(name,0,100,"utf8");header.write("0000644\0",100,8,"ascii");
+    header.write("0000000\0",108,8,"ascii");header.write("0000000\0",116,8,"ascii");
+    header.write(data.length.toString(8).padStart(11,"0")+"\0",124,12,"ascii");
+    header.write("00000000000\0",136,12,"ascii");header.fill(32,148,156);header[156]=48;
+    header.write("ustar\0",257,6,"ascii");header.write("00",263,2,"ascii");
+    let sum=0;for(const byte of header)sum+=byte;
+    header.write(sum.toString(8).padStart(6,"0")+"\0 ",148,8,"ascii");
+    chunks.push(header,data,Buffer.alloc((512-data.length%512)%512));
+  }
+  return require("node:zlib").gzipSync(Buffer.concat([...chunks,Buffer.alloc(1024)]));
+}
+test("Cargo portable paths reject Windows aliases, controls and dot/empty components",()=>{
+  const {assertPortableMemberPath}=require("../src/cargo-artifacts");
+  for (const name of ["sample-1.2.3/src/lib.rs","sample-1.2.3/.cargo/config.toml","sample-1.2.3/"]) assert.ok(assertPortableMemberPath(name));
+  for (const name of ["sample-1.2.3/a\\b.rs","sample-1.2.3/a:stream","sample-1.2.3/CON.rs","sample-1.2.3/CONOUT$","sample-1.2.3/COM¹.rs","sample-1.2.3/lpt1.txt","sample-1.2.3/dir./file.rs","sample-1.2.3/trailing ","sample-1.2.3/trailing.","sample-1.2.3//a","sample-1.2.3/./a","sample-1.2.3/../a","sample-1.2.3/a\tfile","sample-1.2.3/a\u0085file","sample-1.2.3/a?b"]){
+    assert.throws(()=>assertPortableMemberPath(name),/portable path subset/,JSON.stringify(name));
+  }
+});
+test("hostile portable member names are rejected from inert tar bytes before extraction",async()=>{
+  const prefix="sample-1.2.3",manifest='[package]\nname="sample"\nversion="1.2.3"\n';
+  for(const suffix of ["a\\b.rs","a:stream","CON.rs","dir./file.rs","trailing ","trailing.","dir//file.rs","./file.rs","a\tfile.rs"]){
+    const bytes=tarBytes([[prefix+"/Cargo.toml",manifest],[prefix+"/"+suffix,"inert source bytes"]]);
+    const dep={ecosystem:"crates.io",name:"sample",version:"1.2.3",source:"sparse+https://index.crates.io/",checksum:require("node:crypto").createHash("sha256").update(bytes).digest("hex")};
+    const result=await verifyCargoArtifacts([dep],{downloadFile:async(url,destination,options)=>{options.validate(url);await fs.writeFile(destination,bytes);}});
+    assert.equal(result.coverage.complete,false,suffix);assert.equal(result.artifacts[0].checksumStatus,"verified",suffix);
+    assert.equal(result.artifacts[0].sourceStatus,"not-inspected",suffix);assert.deepEqual(Object.keys(result.sourceFiles),[],suffix);
+  }
+});
+test("multiline TOML metadata cannot impersonate package identity declarations",()=>{
+  const fake=`package.name = "wrong"\npackage.version = "9.9.9"\ndescription = '''\n[package]\nname="sample"\nversion="1.2.3"\n'''\n`;
+  assert.equal(manifestIdentity(fake,{name:"sample",version:"1.2.3"}),false);
+  const basic='[package]\nname="sample"\nversion="1.2.3"\ndescription = """multiline example"""\n';
+  assert.equal(manifestIdentity(basic,{name:"sample",version:"1.2.3"}),false);
 });

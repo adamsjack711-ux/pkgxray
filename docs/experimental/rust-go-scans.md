@@ -140,11 +140,16 @@ The existing bounded trusted tar subprocess inspects/extracts package data only.
 
 The archive's SHA-256 must match before extraction. A mismatch adds a blocking
 `artifact-integrity-mismatch` finding and supplies no crate source to Jev. Tar
-links, special files, unsafe paths, duplicate/case-colliding members, unexpected
+links, special files, unsafe/nonportable paths (including backslashes, colons,
+control characters, Windows device names, dot/empty components and trailing dots
+or spaces), duplicate/case-colliding members, unexpected
 root directories and missing Cargo.toml are refused. The archive root and the
 normalized generated Cargo.toml package name/version must match the pin. The
 manifest check supports ordinary double-quoted generated identity fields, not a
-full TOML grammar; unsupported identity declarations stay REVIEW.
+full TOML grammar; unsupported identity declarations stay REVIEW. Manifests
+containing triple-quoted multiline strings are conservatively refused for identity
+matching, so metadata strings cannot impersonate package declarations. This can
+leave otherwise legitimate generated manifests unresolved.
 
 After validation, supported UTF-8 text is collected in virtual provenance paths
 such as `cargo/itoa@1.0.14/src/lib.rs`. A different virtual namespace is allocated

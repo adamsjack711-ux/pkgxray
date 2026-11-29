@@ -79,16 +79,29 @@ async function tarCapture(args,options) {
     env:{SystemRoot:root,WINDIR:root,PATH:path.win32.join(root,"System32"),LANG:"C",LC_ALL:"C"}}});
 }
 
+function assertPortableMemberPath(value) {
+  if (typeof value !== "string" || !value || value.length > 1024 || /[\\:\x00-\x1f\x7f-\x9f<>"|?*]/.test(value)) {
+    throw new Error("Crate member path is outside the portable path subset");
+  }
+  const name = value.endsWith("/") ? value.slice(0,-1) : value;
+  const parts = name.split("/");
+  if (parts.some(part=>!part || part === "." || part === ".." || /[. ]$/.test(part) ||
+    /^(?:con|prn|aux|nul|clock\$|conin\$|conout\$|com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3])(?:\.|$)/i.test(part))) throw new Error("Crate member path is outside the portable path subset");
+  return name;
+}
 async function unpack(archive, destination, dep, limits, deadline, signal) {
   const quarantine = require("./quarantine");
   const listing = await tarCapture(["-tvzf",archive],{timeoutMs:remaining(deadline,signal),maxLines:limits.maxEntries,spawnOptions:{signal}});
   const lines = quarantine.splitTarListing(listing);
+  // The generic listing parser trims trailing whitespace. Refuse it here so
+  // a trailing-space member cannot acquire a different Windows path meaning.
+  if (lines.some(line=>/[\s\x00-\x1f\x7f-\x9f]$/.test(line))) throw new Error("Crate member path is outside the portable path subset");
   quarantine.validateTarListing(lines,limits.maxExpandedBytes,limits.maxEntries);
   const prefix = `${dep.name}-${dep.version}`, seen = new Set();
   let manifest = false;
   for (const line of lines) {
     const entry = quarantine.parseTarListingLine(line);
-    const name = entry.path.replace(/\/$/,"");
+    const name = assertPortableMemberPath(entry.path);
     if (name !== prefix && !name.startsWith(prefix+"/")) throw new Error("Crate archive root does not match pinned package identity");
     const key = name.normalize("NFC").toLowerCase();
     if (seen.has(key)) throw new Error("Crate archive contains ambiguous duplicate member paths");
@@ -119,6 +132,9 @@ async function readText(file, cap, deadline, signal) {
   } finally { await handle.close(); }
 }
 function manifestIdentity(content,dep) {
+  // Matching identity-like lines inside multiline metadata would be ambiguous.
+  // Generated manifests outside this conservative subset stay unresolved.
+  if (content.includes('"""') || content.includes("'''")) return false;
   const fields = new Map(); let inPackage = false;
   for (const line of content.split(/\r?\n/)) {
     const header = /^\s*\[([^\]]+)\]\s*(?:#.*)?$/.exec(line);
@@ -228,4 +244,4 @@ async function verifyCargoArtifacts(dependencies,options = {}) {
     candidates:candidates.length,selected:selected.length,verified,sourceFiles:budget.files,sourceBytes:budget.bytes,omitted:candidates.length-selected.length,reasons:[...reasons],
     checksumAuthority:"Cargo.lock asserted SHA-256; no publisher authentication",goChecksumsVerified:false,nativeBehaviorModeled:false,limits}};
 }
-module.exports = {verifyCargoArtifacts,validateDownload,manifestIdentity,LIMITS};
+module.exports = {verifyCargoArtifacts,validateDownload,manifestIdentity,assertPortableMemberPath,LIMITS};
