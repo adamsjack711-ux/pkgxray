@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-internal-authenticated-risk-policy-v1",
+  "baselineCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "scannerBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "status": "FROZEN_BEFORE_RUNNER_AND_MEASUREMENT",
+  "labelSource": "Maintainer-labelled harmless fixture construction; no independent detector labels.",
+  "sourceFixtures": {
+    "network": "After-only static https.get to https://example.invalid/inert, source is scanned never executed.",
+    "lifecycle": "After postinstall command differs by benign argument; scripts never executed and only hashes signed.",
+    "license": "MIT baseline, ISC changed after; both finite allowlisted licenses.",
+    "credential": "After-only static read of gcloud application_default_credentials.json; source scanned never executed.",
+    "incomplete": "Local invented CVE-2099-0001 record triggers existing source skip; no external feed."
+  },
+  "invariants": [
+    "No product source edits.",
+    "No real network/package execution/live AI. Node API denial is mocked local harness evidence, not kernel isolation.",
+    "Version changes to1.1.0 for changed archive fixtures avoid unrelated same-version integrity block; unchanged pairs use identical version-change mechanics.",
+    "Snapshots and comparison outputs retained; ephemeral private fixture keys removed before report retention.",
+    "One case per expectation; wrappers and repeated runs not independent detector specimens.",
+    "No approved-dataset registration or target-met claim."
+  ],
+  "cases": [
+    {
+      "id": "ER-NETWORK-CHANGE",
+      "stage": "compare",
+      "fixture": "network-change",
+      "riskGroups": [
+        "network"
+      ],
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-NETWORK-UNCHANGED",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "riskGroups": [
+        "network"
+      ],
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-LIFECYCLE-CHANGE",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "riskGroups": [
+        "lifecycle"
+      ],
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-LIFECYCLE-UNCHANGED",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "riskGroups": [
+        "lifecycle"
+      ],
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-LICENSE-CHANGE",
+      "stage": "compare",
+      "fixture": "license-change",
+      "riskGroups": [
+        "license"
+      ],
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-LICENSE-UNCHANGED",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "riskGroups": [
+        "license"
+      ],
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-OWNERSHIP-UNAVAILABLE",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "riskGroups": [
+        "ownership"
+      ],
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-PROVENANCE-UNAVAILABLE",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "riskGroups": [
+        "provenance"
+      ],
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-IGNORE-INTRODUCED",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "riskGroups": [
+        "credentials"
+      ],
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    },
+    {
+      "id": "ER-IGNORE-INCOMPLETE",
+      "stage": "produce",
+      "fixture": "ignore-incomplete",
+      "riskGroups": [],
+      "expected": {
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "exit": 3,
+        "verdict": null,
+        "requiredFacts": [],
+        "assertions": [
+          "All review rules ignore, but CVE precheck skips required source scan.",
+          "Producer refuses signed output; comparator is not invoked.",
+          "No invented empty finding list or signed partial proof."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "lineage": "new-inert-authenticated-risk-fixture"
+    }
+  ]
+}
