@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "contractId": "trusted-preparation-v1.1-expiry",
+  "frozenBaseline": "7df428d6e2be10ad70d9823d7d0b3c2994c95f85",
+  "scope": "One real inert preparation fixture with a benign clock advance after final verification; unit regression, not new Linux confinement evidence.",
+  "cases": [
+    {
+      "id": "TPR-001",
+      "stage": "final-publication",
+      "fixture": "direct-with-final-cleanup-expiry",
+      "setup": "Generate actual local Git inputs, inert archives and disposable signing key; run prepareKit normally; advance Date.now beyond trust expiry when final private-work cleanup begins; restore clock and filesystem method in finally.",
+      "command": "node --test test/trusted-preparation-expiry.test.js",
+      "expected": {
+        "reason": "PREP_TRUST_INVALID",
+        "publicKitPublished": false,
+        "outputExists": false,
+        "inputTreeUnchanged": true,
+        "clockRestored": true,
+        "skipped": false
+      }
+    }
+  ]
+}
