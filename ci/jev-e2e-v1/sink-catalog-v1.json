@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "jev-e2e-sinks-v1",
+  "scope": "Synthetic-only channel inventory; expected coverage contract, not measured all-surface privacy or independent provider quality evidence",
+  "frozenBeforeE2EMeasurement": true,
+  "sensitiveClasses": [
+    "fake sk-proj credential in ordinary README",
+    "explicit synthetic operator key in text or filenames",
+    "synthetic provider error body",
+    "raw submitted fixture source excerpt"
+  ],
+  "channels": [
+    {
+      "id": "JS-001",
+      "sink": "generic CLI preview JSON request/requests and Markdown preview",
+      "source": "bin/audit.js; src/jev-review.js",
+      "expectation": "Known synthetic credentials absent from excerpt/path displays; explicit preview may contain masked caller-requested source; original path commitments and wire-text hashes labelled",
+      "coverage": "frozen29 regression; broader CLI matrix planned"
+    },
+    {
+      "id": "JS-002",
+      "sink": "generic completed CLI JSON/results and Markdown excerpt/status/error stdout/stderr",
+      "source": "src/jev-review.js; bin/audit.js",
+      "expectation": "Known credentials/provider error bodies absent; local explicitly requested excerpt is expected content, not durable audit; no terminal controls",
+      "coverage": "frozen29 plus existing unit tests; broad output invocation inventory planned"
+    },
+    {
+      "id": "JS-003",
+      "sink": "MCP JSON-RPC content and structuredContent for Jev review",
+      "source": "bin/mcp-server.js mcpJevReview; publicJevReview",
+      "expectation": "No excerpt text/request body; known-key filename masked before truncation; original path hash preserved; redacted display explicitly flagged",
+      "coverage": "frozen29 actual MCP preview; completed MCP modes require followup"
+    },
+    {
+      "id": "JS-004",
+      "sink": "MCP guard public projection",
+      "source": "bin/mcp-server.js publicGuardResult",
+      "expectation": "sourceFiles/staging paths removed; finding filename/snippet redaction coverage not assumed from Jev result projection",
+      "coverage": "inventory only; not all-surface passed"
+    },
+    {
+      "id": "JS-005",
+      "sink": "bundle CLI stdout receipt and stderr advisory lines",
+      "source": "bin/bundle.js onAdvice; src/bundle-advice.js",
+      "expectation": "No raw excerpts/operator credentials/provider response prose; reference filename mask and source/wire hash meaning explicit",
+      "coverage": "new real prepare E2E capture"
+    },
+    {
+      "id": "JS-006",
+      "sink": "bundle append-only JSONL prepare/verify/install/build audit",
+      "source": "bin/bundle.js onDecision and terminal receipt",
+      "expectation": "Structured reason/digests only; no raw submitted source, credentials, provider prose; expected per-artifact and terminal reasons",
+      "coverage": "new real prepare/verify/install E2E capture"
+    },
+    {
+      "id": "JS-007",
+      "sink": "signed bundle manifest approval evidence/reviewGrant/artifact ledger",
+      "source": "src/bundle.js manifest.json",
+      "expectation": "Jev data never signed as approval; known credential/source sentinels absent from metadata; all dependency/archive commitments retained",
+      "coverage": "new E2E manifest-byte scan; approval findings need explicitly inventoried fields"
+    },
+    {
+      "id": "JS-008",
+      "sink": "Jev outbound body/selected-path metadata/classification callback",
+      "source": "src/jev-selection.js; src/jev-review.js; src/bundle-advice.js",
+      "expectation": "One isolated excerpt/question per request; known credentials masked or sensitive file excluded before masking; original evidence immutable; hash of wire text, offsets original UTF16 coordinates",
+      "coverage": "mock only; no real external provider/network quality claim"
+    },
+    {
+      "id": "JS-009",
+      "sink": "explicit local scanner/evidence report sourceFiles/finding snippets/guard JSON",
+      "source": "bin/audit.js evidence/guard; MCP audit_agent_extension_supply_chain",
+      "expectation": "User-requested local source/report content is expected source-returning channel; do not silently omit from scope or call source-free; secrets require separate per-field expected sentinels",
+      "coverage": "inventory only; source-returning channel not clean by Jev29"
+    },
+    {
+      "id": "JS-010",
+      "sink": "bundle archives/*.tgz payload",
+      "source": "src/bundle.js artifact copy",
+      "expectation": "Contains exact approved package bytes, including source. Payload explicitly distinguished from manifest metadata; no claim whole bundle source-free",
+      "coverage": "integrity/install checks, not metadata privacy numerator"
+    }
+  ],
+  "prohibitedClaims": [
+    "independent provider quality",
+    "all CLI/MCP channels source-free",
+    "all arbitrary secrets detected",
+    "advice-only rows count as installs",
+    "blocked preflight rows exercised Jev transport",
+    "archive payload absence of source"
+  ],
+  "priorCounts": {
+    "frozenPrivacyCases": 8,
+    "frozenComponentParityCells": 21,
+    "oldAdviceOnlyCases": 7,
+    "oldAdviceOnlyLabelObservations": 14,
+    "oldInstallParityCases": 7,
+    "note": "21 old observations =14 advice label observations +7 install cases; component21 is a different suite and not E2E install proof"
+  }
+}
