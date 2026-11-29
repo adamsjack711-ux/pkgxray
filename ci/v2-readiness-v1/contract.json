@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-2.0-readiness-v1",
+  "baselineCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+  "scope": "npm-first; local-first offline bundles; optional advisory Jev; no Socket parity claim from fixtures",
+  "rules": [
+    "Missing, skipped, stale or unsupported required measurements do not pass.",
+    "Synthetic cases never satisfy independently-labelled or real-user gates.",
+    "All rate measurements retain numerator/denominator and artifact digests; confidence intervals are required for labelled accuracy.",
+    "No version bump, push, publish or deployment is performed by this read-only scorecard.",
+    "Native and VM-backed platform evidence are distinct; unsupported positives never count as successes.",
+    "Frozen v1 contract must not be weakened after observing results; changes require a new version."
+  ],
+  "metrics": [
+    {
+      "id": "attack-recall",
+      "title": "Independently labelled attack detection",
+      "unit": "fraction",
+      "minimumSamples": 500,
+      "requiredEvidenceKind": "independent-labelled",
+      "requiredCaseScope": "attack",
+      "minimum": 0.95
+    },
+    {
+      "id": "attack-category-recall",
+      "title": "Recall in each major attack category",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-labelled",
+      "groupBy": "category",
+      "minimum": 0.9
+    },
+    {
+      "id": "block-precision",
+      "title": "Precision of BLOCK findings",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-labelled",
+      "minimum": 0.99
+    },
+    {
+      "id": "benign-false-blocks",
+      "title": "False BLOCK rate on benign versions",
+      "unit": "fraction",
+      "minimumSamples": 10000,
+      "requiredEvidenceKind": "independent-labelled",
+      "requiredCaseScope": "benign",
+      "maximum": 0.001
+    },
+    {
+      "id": "avoidable-review",
+      "title": "Avoidable REVIEW rate on fully inspected supported benign cases",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-labelled",
+      "requiredCaseScope": "supported-benign",
+      "requiredSeparateCoverageHolds": true,
+      "maximum": 0.05
+    },
+    {
+      "id": "inventory-coverage",
+      "title": "Complete dependency inventory and explicit coverage gaps",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "minimum": 1
+    },
+    {
+      "id": "finding-citations",
+      "title": "Resolvable evidence for blocking findings",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "minimum": 1
+    },
+    {
+      "id": "explanation-usefulness",
+      "title": "Independent reviewer agrees on next action",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-user-review",
+      "minimum": 0.95
+    },
+    {
+      "id": "update-graph-deltas",
+      "title": "Correct added/removed/updated direct/transitive graph",
+      "unit": "fraction",
+      "minimumSamples": 200,
+      "minimum": 1
+    },
+    {
+      "id": "introduced-risk-facts",
+      "title": "Correct seeded risk facts or explicit missing evidence",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredGroups": [
+        "lifecycle",
+        "credentials",
+        "network",
+        "ownership",
+        "provenance",
+        "license"
+      ],
+      "minimum": 1
+    },
+    {
+      "id": "policy-outcomes",
+      "title": "Correct block/warn/ignore and incomplete outcomes",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "minimum": 1
+    },
+    {
+      "id": "unauthorized-installs",
+      "title": "Unauthorized protected installs or builds",
+      "unit": "count",
+      "minimumSamples": 1,
+      "minimumNegativeCases": 1,
+      "requiredCleanRepeats": 3,
+      "maximum": 0
+    },
+    {
+      "id": "approved-installs",
+      "title": "Approved supported cases complete",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredCleanRepeats": 3,
+      "minimum": 1
+    },
+    {
+      "id": "audit-reasons",
+      "title": "Every decision has expected reason and digest",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredCleanRepeats": 3,
+      "minimum": 1
+    },
+    {
+      "id": "offline-network-attempts",
+      "title": "Network attempts during protected offline path",
+      "unit": "count",
+      "minimumSamples": 1,
+      "requiredCleanRepeats": 3,
+      "maximum": 0
+    },
+    {
+      "id": "protected-lifecycle-executions",
+      "title": "Lifecycle execution during protected bundle install",
+      "unit": "count",
+      "minimumSamples": 1,
+      "requiredCleanRepeats": 3,
+      "maximum": 0
+    },
+    {
+      "id": "trust-tampering-rejection",
+      "title": "Tampered/missing/stale trust or artifacts rejected",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredGroups": [
+        "signature",
+        "archive",
+        "manifest",
+        "unknown-signer",
+        "revoked-signer",
+        "revoked-approval",
+        "expired-approval",
+        "stale-trust",
+        "missing-trust",
+        "missing-policy"
+      ],
+      "minimum": 1
+    },
+    {
+      "id": "portability-cells",
+      "title": "Supported Linux/macOS/Windows x2 maintained Node LTS x2cache cells",
+      "unit": "fraction",
+      "minimumSamples": 12,
+      "requiredCellCount": 12,
+      "nativeAndVmReportedSeparately": true,
+      "minimum": 1
+    },
+    {
+      "id": "dependency-compatibility",
+      "title": "Declared supported workspace/peer/optional/platform cases",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredGroups": [
+        "workspaces",
+        "required-peers",
+        "optional",
+        "platform-constraints"
+      ],
+      "minimum": 1
+    },
+    {
+      "id": "cold-preparation-p95",
+      "title": "Local cold preparation p95,100dependencies,4vCPU8GB",
+      "unit": "milliseconds",
+      "minimumSamples": 1,
+      "minimumTimingSamples": 100,
+      "workload": "100-dependencies-4vcpu-8gb-v1",
+      "maximum": 30000
+    },
+    {
+      "id": "warm-preparation-p95",
+      "title": "Local warm preparation p95,100dependencies,4vCPU8GB",
+      "unit": "milliseconds",
+      "minimumSamples": 1,
+      "minimumTimingSamples": 100,
+      "workload": "100-dependencies-4vcpu-8gb-v1",
+      "maximum": 5000
+    },
+    {
+      "id": "added-offline-install-p95",
+      "title": "Paired added offline install p95",
+      "unit": "milliseconds",
+      "minimumSamples": 1,
+      "minimumTimingSamples": 100,
+      "paired": true,
+      "workload": "100-dependencies-4vcpu-8gb-v1",
+      "maximum": 2000
+    },
+    {
+      "id": "canary-boundaries",
+      "title": "Benign sandbox boundary escape attempts that succeeded",
+      "unit": "count",
+      "minimumSamples": 1,
+      "quietCanaryNeverApproves": true,
+      "maximum": 0
+    },
+    {
+      "id": "jev-enforcement-parity",
+      "title": "Jev mode has identical enforcement outcomes",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredGroups": [
+        "off",
+        "on",
+        "unavailable",
+        "timeout",
+        "malformed"
+      ],
+      "minimum": 1
+    },
+    {
+      "id": "jev-citations",
+      "title": "Valid scanner-grounded Jev citations",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-labelled",
+      "minimum": 0.95
+    },
+    {
+      "id": "jev-unsupported-claims",
+      "title": "Unsupported Jev claims",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-labelled",
+      "maximum": 0.01
+    },
+    {
+      "id": "sensitive-data-leaks",
+      "title": "Raw submitted source/secrets in logs or bundle metadata",
+      "unit": "count",
+      "minimumSamples": 1,
+      "maximum": 0
+    },
+    {
+      "id": "required-hosted-calls-offline",
+      "title": "Mandatory hosted calls on offline path",
+      "unit": "count",
+      "minimumSamples": 1,
+      "maximum": 0
+    },
+    {
+      "id": "hosted-availability",
+      "title": "Measured optional hosted availability over30days",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "minimumObservationDays": 30,
+      "minimum": 0.999
+    },
+    {
+      "id": "unassisted-onboarding",
+      "title": "Independent testers complete all3tasks unassisted within5min each",
+      "unit": "fraction",
+      "minimumSamples": 10,
+      "requiredEvidenceKind": "independent-user-review",
+      "maximumTaskSeconds": 300,
+      "requiredGroups": [
+        "first-scan",
+        "pr-review",
+        "offline-build"
+      ],
+      "minimum": 0.8
+    },
+    {
+      "id": "independent-active-users",
+      "title": "Consenting independent users",
+      "unit": "count",
+      "minimumSamples": 10,
+      "requiredEvidenceKind": "consenting-independent-users",
+      "minimum": 10
+    },
+    {
+      "id": "week4-retention",
+      "title": "Consenting independent users returning inweek4",
+      "unit": "fraction",
+      "minimumSamples": 10,
+      "minimumObservationDays": 28,
+      "requiredEvidenceKind": "consenting-independent-users",
+      "minimum": 0.5
+    },
+    {
+      "id": "test-attribution",
+      "title": "Instrumented maintainer tests correctly classified",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "unclassifiedNeverCalledUsers": true,
+      "minimum": 1
+    },
+    {
+      "id": "socket-matched-comparison",
+      "title": "No material protection/approved-case regression in matched comparison",
+      "unit": "fraction",
+      "minimumSamples": 1,
+      "requiredEvidenceKind": "independent-matched-comparison",
+      "matchedVersionsPoliciesAndDates": true,
+      "confidenceIntervalsRequired": true,
+      "minimum": 1
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+  "cases": [
+    {
+      "id": "empty-evidence",
+      "expectedReady": false,
+      "expectedReason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "zero-denominator",
+      "expectedReady": false,
+      "expectedReason": "INVALID_MEASUREMENT"
+    },
+    {
+      "id": "missing-artifact",
+      "expectedReady": false,
+      "expectedReason": "ARTIFACT_MISSING"
+    },
+    {
+      "id": "altered-artifact",
+      "expectedReady": false,
+      "expectedReason": "ARTIFACT_DIGEST_MISMATCH"
+    },
+    {
+      "id": "stale-runtime",
+      "expectedReady": false,
+      "expectedReason": "SOURCE_MISMATCH"
+    },
+    {
+      "id": "synthetic-independent-claim",
+      "expectedReady": false,
+      "expectedReason": "EVIDENCE_KIND_MISMATCH"
+    },
+    {
+      "id": "skipped-case",
+      "expectedReady": false,
+      "expectedReason": "SKIPPED_CASES"
+    },
+    {
+      "id": "partial-platform-matrix",
+      "expectedReady": false,
+      "expectedReason": "INCOMPLETE_COVERAGE"
+    },
+    {
+      "id": "too-few-timing-pairs",
+      "expectedReady": false,
+      "expectedReason": "INSUFFICIENT_SAMPLES"
+    },
+    {
+      "id": "missing-real-observation-period",
+      "expectedReady": false,
+      "expectedReason": "INSUFFICIENT_OBSERVATION"
+    },
+    {
+      "id": "one-clean-repeat",
+      "expectedReady": false,
+      "expectedReason": "INSUFFICIENT_REPEATS"
+    },
+    {
+      "id": "unknown-not-zero",
+      "expectedReady": false,
+      "expectedReason": "INVALID_MEASUREMENT"
+    },
+    {
+      "id": "good-rate-record",
+      "expectedMetricPassed": true,
+      "expectedOverallReady": false
+    },
+    {
+      "id": "good-zero-count-record",
+      "expectedMetricPassed": true,
+      "expectedOverallReady": false
+    },
+    {
+      "id": "failing-threshold",
+      "expectedReady": false,
+      "expectedReason": "TARGET_NOT_MET"
+    },
+    {
+      "id": "traversal-or-symlink-proof",
+      "expectedReady": false,
+      "expectedReason": "ARTIFACT_OUTSIDE_ROOT"
+    },
+    {
+      "id": "all-metrics-valid-unit-fixture",
+      "expectedReady": true,
+      "note": "Synthetic evaluator test only; never published as actual readiness."
+    }
+  ]
+}
