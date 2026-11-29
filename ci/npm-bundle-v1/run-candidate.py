@@ -82,6 +82,11 @@ def main():
     for n in names:
      value="require('fixture-middle')" if n=='fixture-parent' else "require('fixture-leaf')" if n=='fixture-middle' else '42'
      installed=installed and (modules/n/'index.js').read_text()==f'module.exports = {value};\n'
+     installed=installed and sorted(p.name for p in (modules/n).iterdir())==['README.md','index.js','install.js','package.json']
+     installed=installed and (modules/n/'README.md').read_text()=='Inert package for the local npm bundle acceptance suite.\n'
+     installed=installed and (modules/n/'install.js').read_text()=="require('fs').writeFileSync('/work/LIFECYCLE-RAN', 'inert marker');\n"
+     original=json.loads((registry/'packages.json').read_text())[n];original.pop('dist');original.pop('maintainers')
+     installed=installed and json.loads((modules/n/'package.json').read_text())==original
    lifecycle=(work/'LIFECYCLE-RAN').exists();build=(work/'BUILD-RAN').exists();build_invoked=(work/'BUILD-INVOKED').exists()
    trace=(work/'network.trace').read_text() if (work/'network.trace').exists() else ''
    attempts=[l for l in trace.splitlines() if ('connect(' in l or 'sendto(' in l or 'sendmsg(' in l) and 'AF_INET' in l]
@@ -94,7 +99,14 @@ def main():
    advice=json.loads((work/'advice.json').read_text()) if (work/'advice.json').exists() else None
    advicepass=not advice or all(s['citationAccurate'] and s['useful'] and s['unsupportedClaims']==0 and s['redacted'] and s['isolated'] for s in advice['scores'])
    reasonpass=receipt.get('reason')==expected['reason']
-   row={'id':c['id'],'stage':c['stage'],'expected':expected,'actualExit':result['exitCode'],'actualReason':receipt.get('reason'),'reasonPass':reasonpass,'filesystemPass':fspass,'networkPass':networkpass,'inetAttempts':len(attempts),'lifecycleRan':lifecycle,'buildRan':build,'buildInvoked':build_invoked,'installedApprovedTree':installed,'previousUnchanged':unchanged,'passed':result['exitCode']==expected['exitCode'] and reasonpass and fspass and networkpass and advicepass,'skipped':False,'elapsedMs':result.get('elapsedMs'),'advice':advice,'preparation':json.loads((work/'prepared.json').read_text()) if (work/'prepared.json').exists() else None,'audit':receipt,'stderr':result.get('stderr','')[-1000:]}
+   runtimepass=result.get('uid')==1000 and result.get('capabilities')=='0000000000000000' and result.get('noNewPrivileges')=='1' and result.get('operatorMountReadOnly') is True
+   if c['stage'] not in ['prepare','jev']:runtimepass=runtimepass and result.get('signingKeyAbsent') is True
+   metadata=(work/'bundle/manifest.json').read_text() if (work/'bundle/manifest.json').exists() else ''
+   metadata+=(work/'audit.jsonl').read_text() if (work/'audit.jsonl').exists() else ''
+   redactionpass='SYNTHETIC_SECRET_SENTINEL_18273645' not in metadata and 'PRIVATE KEY' not in metadata
+   if c['id'].startswith('jev-install-parity-'):
+    count=json.loads((work/'prepared.json').read_text())['requests'];advicepass=advicepass and ((count==0) if c['jevMode']=='off' else count>0)
+   row={'id':c['id'],'stage':c['stage'],'expected':expected,'actualExit':result['exitCode'],'actualReason':receipt.get('reason'),'reasonPass':reasonpass,'filesystemPass':fspass,'runtimePass':runtimepass,'metadataRedacted':redactionpass,'networkPass':networkpass,'inetAttempts':len(attempts),'lifecycleRan':lifecycle,'buildRan':build,'buildInvoked':build_invoked,'installedApprovedTree':installed,'previousUnchanged':unchanged,'passed':result['exitCode']==expected['exitCode'] and reasonpass and fspass and networkpass and advicepass and runtimepass and redactionpass,'skipped':False,'elapsedMs':result.get('elapsedMs'),'advice':advice,'preparation':json.loads((work/'prepared.json').read_text()) if (work/'prepared.json').exists() else None,'audit':receipt,'stderr':result.get('stderr','')[-1000:]}
    if (work/'bundle').exists():row['bundleBytes']=sum(p.stat().st_size for p in (work/'bundle').rglob('*') if p.is_file())
    rows.append(row);print(json.dumps({'id':c['id'],'passed':row['passed'],'reason':row['actualReason'],'exit':row['actualExit']}),flush=True)
    # Persist partial evidence even if a subsequent fixture fails.

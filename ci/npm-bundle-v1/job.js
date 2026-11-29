@@ -11,7 +11,9 @@ const args = scenario.baselineAdvice ? ["/suite/baseline-advice.js"] : scenario.
 const result = spawnSync(process.execPath, args, { cwd: "/work/project", encoding: "utf8", timeout: 60000, maxBuffer: 2 * 1024 * 1024 });
 const elapsedMs = Number(process.hrtime.bigint() - started) / 1e6;
 const status = fs.readFileSync("/proc/self/status", "utf8");
-const output = { exitCode: result.status, error: result.error?.code || null,
+const mounts=fs.readFileSync("/proc/self/mountinfo","utf8").split("\n");
+const operatorMountReadOnly=mounts.some(line=>{const fields=line.split(" ");return fields[4]==="/operator"&&fields[5].split(",").includes("ro");});
+const output = { operatorMountReadOnly, signingKeyAbsent: !fs.existsSync("/operator/signing.key"), exitCode: result.status, error: result.error?.code || null,
   elapsedMs, stdout: result.stdout, stderr: result.stderr, uid: process.getuid(),
   capabilities: status.match(/^CapEff:\s*(.*)$/m)?.[1], noNewPrivileges: status.match(/^NoNewPrivs:\s*(.*)$/m)?.[1] };
 async function finish() {
