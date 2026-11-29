@@ -7,7 +7,8 @@ label=sys.argv[2] if len(sys.argv)>2 else 'portable-demo-'+uuid.uuid4().hex[:8]
 reportdir=root/'validation/npm-bundle-pilot-v1'/label;reportdir.mkdir(parents=True,exist_ok=True)
 assert not (reportdir/'results.json').exists(),'Do not overwrite evidence'
 origin=json.loads((root/f'validation/npm-bundle-pilot-v1/{source_label}/results.json').read_text())
-source=pathlib.Path(origin['workRoot'])/'build-approved-offline'
+source_case='cli-build' if any(r['id']=='cli-build'for r in origin['rows'])else 'build-approved-offline'
+source=pathlib.Path(origin['workRoot'])/source_case
 shared=pathlib.Path.home()/'.cache/pkgxray-bundle-pilot';shared.mkdir(parents=True,exist_ok=True)
 work=pathlib.Path(tempfile.mkdtemp(prefix='portable-demo-',dir=shared));(work/'project').mkdir();(work/'home').mkdir();(work/'public').mkdir()
 for name in ['package.json','package-lock.json','.pkgxray.json']:shutil.copy2(source/'project'/name,work/'project'/name)
@@ -29,6 +30,6 @@ process=json.loads((work/'process.json').read_text());receipt=json.loads(process
 assert (work/'BUILD-RAN').read_text()=='approved offline build: 42\n' and not (work/'LIFECYCLE-RAN').exists()
 trace=(work/'network.trace').read_text();attempts=[l for l in trace.splitlines() if any(x in l for x in ['connect(','sendto(','sendmsg(','sendmmsg(']) and 'AF_INET' in l];assert not attempts
 assert receipt['bundleSha256']==local_receipt['bundleSha256']
-result={'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'sourceBuildId':origin['sourceBuildId'],'originRun':source_label,'workRoot':str(work),'localVerificationCommand':args,'runnerCommand':cmd,'localVerification':local_receipt,'offlineBuild':receipt,'installedPackages':3,'buildValue':42,'lifecycleScriptsRun':0,'offlineInetAttempts':0,'privateSigningKeyPresent':False,'passed':True}
+result={'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'sourceBuildId':origin['sourceBuildId'],'originRun':source_label,'originCase':source_case,'workRoot':str(work),'localVerificationCommand':args,'runnerCommand':cmd,'localVerification':local_receipt,'offlineBuild':receipt,'installedPackages':3,'buildValue':42,'lifecycleScriptsRun':0,'offlineInetAttempts':0,'privateSigningKeyPresent':False,'passed':True}
 (reportdir/'results.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({'passed':True,'localVerify':local_receipt['reason'],'offlineBuild':receipt['reason'],'bundleSha256':receipt['bundleSha256'],'installedPackages':3,'offlineInetAttempts':0,'report':str(reportdir/'results.json')}))

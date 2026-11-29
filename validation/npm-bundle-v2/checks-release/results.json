@@ -1,0 +1,168 @@
+[
+  {
+    "check": "control-signature",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-release-signature"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-archive",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-release-archive"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-revocation",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-release-revocation"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-absent-bundle",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-release-absent-bundle"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-range-check",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-control-release-range-check"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "tests",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "benchmark",
+    "command": [
+      "npm",
+      "run",
+      "benchmark"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "linux-tests",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-linux-checks.py",
+      "v2-linux-existing"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "v2-final-1",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-final-1"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "v2-final-2",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-final-2"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "v2-final-3",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "v2-final-3"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "independent",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/recheck-results.py",
+      "v2-final-1",
+      "v2-final-2",
+      "v2-final-3"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "timing",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v2/timing.py"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "portable-demo",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/local-demo.py",
+      "v2-final-3",
+      "v2-portable-demo"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  }
+]

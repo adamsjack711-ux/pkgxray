@@ -28,7 +28,7 @@ Examples: `^1.2.3`, `~1.2.3`, `1.x`, `>=1 <2`, `^1 || ^3`, `1.2.3 - 2.3.4`,
 and explicit prerelease ranges. `*` is supported; blank declarations are not.
 The strict npm node-semver 7.8.5 parser is vendored with its ISC license and a
 SHA256 file inventory. Runtime dependency installation is still unnecessary.
-Declarations are bounded to 4096 bytes. npm's default prerelease exclusion and
+Declarations are bounded to 4096 bytes; the existing 1000-locked-package budget remains. npm's default prerelease exclusion and
 zero-major caret semantics apply; build metadata does not affect semver
 precedence. Exact package identity and archive digests remain separately bound.
 
