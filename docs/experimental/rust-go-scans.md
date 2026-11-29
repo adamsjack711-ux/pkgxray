@@ -17,8 +17,9 @@ The default vulnerability check sends parsed package names, exact versions, and
 ecosystem identifiers to OSV. `vulnerabilityCheck: false` disables those
 requests and reports that missing coverage. Ordinary Cargo v3/v4 package records
 from crates.io are queried with ecosystem `crates.io`; workspace, Git and private
-registry identities are retained as unresolved. No artifact is downloaded and
-Cargo checksums are not verified.
+registry identities are retained as unresolved. By default no artifact is downloaded
+and Cargo checksums are not verified. The opt-in Cargo artifact path below checks
+selected public registry archives against exact lockfile SHA-256 values.
 
 Go records are queried with ecosystem `Go`. For a project with a root `go.mod`,
 or an explicitly selected `go.mod`, the scanner reads single-line and block
@@ -69,7 +70,7 @@ dependency counts, OSV response sizes, pagination and query elapsed time are
 bounded. Defaults may be lowered through the exported API, never increased
 past its hard ceilings.
 
-Rust and Go semantics, native code and third-party source are not modeled.
+Rust and Go semantics, native code and the full third-party dependency graph are not modeled.
 The result always includes an `unsupported-behavior` finding and never grants
 installation approval. A clean inventory remains REVIEW. Published advisory
 findings and the existing engine's blocking text findings remain BLOCK.
@@ -110,3 +111,81 @@ Primary format references:
 - [Go module reference: go.sum files](https://go.dev/ref/mod#go-sum-files)
 - [OSV package/version queries](https://google.github.io/osv.dev/post-v1-query/)
 - [OSV ecosystem identifiers](https://ossf.github.io/osv-schema/#affectedpackage-field)
+
+
+## Opt-in Cargo artifact verification
+
+```js
+const result = await scanRustGo("/absolute/project/Cargo.lock", {
+  verifyArtifacts: true,
+  jevReview: "preview" // optional; no source upload
+});
+```
+
+Default scans remain inventory/text/advisory scans. `verifyArtifacts: true` adds
+bounded acquisition of supported exact crates.io registry candidates. The
+library requires a valid Cargo.lock SHA-256 for each selected artifact; a missing
+checksum, unsupported registry identity or conflicting lock record is an explicit
+review gap and is not downloaded. Malformed/unsupported Cargo.lock syntax does
+not feed the artifact acquisition path. Git/private registries, source replacement
+configuration and effective Cargo build selection are not resolved.
+
+Downloads use the pinned crates.io API endpoint and permit only corresponding
+crates.io/static.crates.io HTTPS identity paths. Credentials, extra ports, query
+strings, alternate origins and private/reserved socket DNS addresses are refused.
+Every redirect re-applies that policy; no project-controlled registry URL or
+insecure-download environment setting can broaden it. No Cargo executable,
+compiler, package manager, interpreter, lifecycle hook or target source is run.
+The existing bounded trusted tar subprocess inspects/extracts package data only.
+
+The archive's SHA-256 must match before extraction. A mismatch adds a blocking
+`artifact-integrity-mismatch` finding and supplies no crate source to Jev. Tar
+links, special files, unsafe paths, duplicate/case-colliding members, unexpected
+root directories and missing Cargo.toml are refused. The archive root and the
+normalized generated Cargo.toml package name/version must match the pin. The
+manifest check supports ordinary double-quoted generated identity fields, not a
+full TOML grammar; unsupported identity declarations stay REVIEW.
+
+After validation, supported UTF-8 text is collected in virtual provenance paths
+such as `cargo/itoa@1.0.14/src/lib.rs`. A different virtual namespace is allocated
+if a local file would collide, preserving both bodies. Oversized, binary,
+unreadable or budget-omitted source remains visible as a gap. The text reaches
+the existing static source auditor and, only when requested, the existing Jev
+selector. No source text is placed in the artifact metadata ledger. MCP callers
+must retain the shared source/snippet/Jev redaction.
+
+Defaults and hard ceilings (trusted library callers may lower them):
+
+| Bound | Limit |
+| --- | --- |
+| Artifacts | First five supported candidates; no substitution on error |
+| Compressed archive | 8 MiB each |
+| Expanded archive | 32 MiB and 2,000 entries each |
+| Collected artifact source | 200 files and 8 MiB total across the artifact phase |
+| Source file | 256 KiB; oversized files are omitted with a coverage gap |
+| Artifact phase | Shared 15-second deadline; maximum two redirects per download |
+
+`artifactCoverage` and `artifacts` expose per-crate checksum, manifest identity,
+source collection and omission status. `sourceCoverage.scannedFiles/scannedBytes`
+include returned artifact text; separate local/artifact counts remain available.
+A `verified` checksum establishes consistency with package-controlled lock data,
+not publisher authentication or harmless behavior. The overall dependency
+coverage retains `graphResolved: false`, `checksumsVerified: false` and
+`sourceArtifactsScanned: false`; selected crate outcomes do not establish those
+claims for the complete project. Go h1 checksums, replacement/workspace graphs,
+private sources, native behavior, dependency execution and publisher attestations
+remain unverified. All semantic REVIEW holds remain mandatory and existing BLOCK
+findings cannot be cleared by Jev.
+
+`artifactOptions` is a trusted in-process integration/test seam for lowering
+limits and substituting the download transport. It must never be populated from
+project evidence or forwarded from arbitrary MCP arguments. There is no target
+filesystem/staging-root or registry override option.
+
+Offline validation:
+
+```sh
+node --test test/cargo-artifacts.test.js test/rust-go-scan.test.js test/jev-review.test.js
+```
+
+Primary format reference: [Cargo registry index/download/checksum format](https://doc.rust-lang.org/cargo/reference/registry-index.html).

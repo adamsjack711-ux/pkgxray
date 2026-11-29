@@ -34,7 +34,7 @@ function parseCargoLock(text) {
     } else if (!CRATES_SOURCES.has(entry.source)) {
       unresolved.push({ ecosystem: "crates.io", name: entry.name, version: entry.version, reason: entry.source ? "Git/private registry source is not a crates.io package identity" : "Local/workspace package source is not registry-audited" });
     } else {
-      dependencies.push({ ecosystem: "crates.io", name: entry.name, version: entry.version, source: entry.source, manifest: "Cargo.lock" });
+      dependencies.push({ ecosystem: "crates.io", name: entry.name, version: entry.version, source: entry.source, checksum: entry.checksum || null, manifest: "Cargo.lock" });
     }
     entry = null;
   }
@@ -72,7 +72,13 @@ function parseCargoLock(text) {
   finish();
   if (depth || unsupported || !lockVersion) reasons.push("Cargo.lock uses malformed or unsupported syntax; only ordinary Cargo v3/v4 package records are parsed");
   if (!dependencies.length && !unresolved.length) reasons.push("No exact Cargo package records found");
-  const unique = new Map(dependencies.map(dep => [`${dep.name}@${dep.version}`, dep]));
+  const unique = new Map(), conflicts = new Set();
+  for (const dep of dependencies) {
+    const key = `${dep.name}@${dep.version}`, previous = unique.get(key);
+    if (previous && (previous.source !== dep.source || previous.checksum !== dep.checksum)) conflicts.add(key);
+    else unique.set(key,dep);
+  }
+  for (const key of conflicts) { const dep = unique.get(key); unique.delete(key); unresolved.push({...dep,reason:"Conflicting Cargo records for the same package/version"}); }
   return { dependencies: [...unique.values()], unresolved, reasons };
 }
 
@@ -358,6 +364,7 @@ async function queryDependency(dep, options, deadline) {
 }
 
 async function scanRustGo(projectPathOrManifest, options = {}) {
+  if (options.verifyArtifacts !== undefined && typeof options.verifyArtifacts !== "boolean") throw new Error("verifyArtifacts must be a boolean");
   if (options.jevReview !== undefined && !["preview", "live"].includes(options.jevReview)) throw new Error("jevReview must be preview or live");
   const limits = boundedOptions(options);
   options.signal?.throwIfAborted();
@@ -371,12 +378,15 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const manifests = explicit ? [explicit] : ["Cargo.lock", present.has("go.mod") ? "go.mod" : "go.sum"].filter(file => present.has(file));
   const dependencies = [], unresolved = [], parserReasons = [];
   const completelyRead = file => Object.hasOwn(sourceFiles, file) && !sourceCoverage.reasons.includes(`Source file exceeds read limit: ${file}`);
-  let goInventory = null;
+  let goInventory = null, cargoArtifactsEligible = [];
   for (const manifest of manifests) {
     if (!["Cargo.lock", "go.sum", "go.mod"].includes(manifest)) { parserReasons.push(`Unsupported dependency manifest: ${manifest}`); continue; }
     if (!completelyRead(manifest)) { parserReasons.push(`Dependency manifest was not completely read: ${manifest}`); continue; }
     let parsed;
-    if (manifest === "Cargo.lock") parsed = parseCargoLock(sourceFiles[manifest]);
+    if (manifest === "Cargo.lock") {
+      parsed = parseCargoLock(sourceFiles[manifest]);
+      if (!parsed.reasons.length) cargoArtifactsEligible.push(...parsed.dependencies);
+    }
     else if (manifest === "go.sum") {
       parsed = parseGoSum(sourceFiles[manifest]);
       parsed.dependencies = parsed.dependencies.map(dep => ({ ...dep, candidateScope: "checksum-inventory" }));
@@ -418,15 +428,48 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
     scanned: results.length, candidates: dependencies.length, unresolved, reasons: [...new Set([...parserReasons, ...(disabled ? ["Vulnerability queries disabled"] : []), ...results.filter(result => !result.complete).map(result => result.reason)])],
     graphResolved: false, checksumsVerified: false, sourceArtifactsScanned: false
   };
+  let artifactInspection = null;
+  if (options.verifyArtifacts) {
+    artifactInspection = await require("./cargo-artifacts").verifyCargoArtifacts(cargoArtifactsEligible, {
+      ...options.artifactOptions, signal: options.signal,
+      timeoutMs: Math.min(options.artifactOptions?.timeoutMs ?? limits.timeoutMs, limits.timeoutMs)
+    });
+    // Artifact source keys are virtual provenance paths, not local paths.
+    // Allocate a namespace that cannot overwrite a local project file.
+    const artifactEntries = Object.entries(artifactInspection.sourceFiles);
+    let namespace = "cargo", attempt = 0;
+    while (artifactEntries.some(([file]) => Object.hasOwn(sourceFiles,namespace+file.slice(5)))) namespace = `cargo-artifacts-${++attempt}`;
+    for (const [file,content] of artifactEntries) sourceFiles[namespace+file.slice(5)] = content;
+    sourceCoverage.artifactNamespace = namespace;
+    sourceCoverage.artifactSourceFiles = artifactInspection.coverage.sourceFiles;
+    sourceCoverage.artifactSourceBytes = artifactInspection.coverage.sourceBytes;
+    sourceCoverage.localScannedFiles = sourceCoverage.scannedFiles;
+    sourceCoverage.localScannedBytes = sourceCoverage.scannedBytes;
+    sourceCoverage.scannedFiles += artifactInspection.coverage.sourceFiles;
+    sourceCoverage.scannedBytes += artifactInspection.coverage.sourceBytes;
+    sourceCoverage.skippedFiles += artifactInspection.artifacts.reduce((sum,artifact)=>sum+(artifact.sourceCoverage?.skippedFiles||0),0);
+    sourceCoverage.dependencySourcesInspected = artifactInspection.artifacts.some(artifact => artifact.sourceStatus === "completed" || artifact.sourceStatus === "partial");
+    sourceCoverage.reasons.push(...artifactInspection.coverage.reasons.map(reason=>`Cargo artifacts: ${reason}`));
+    if (!artifactInspection.coverage.complete) sourceCoverage.complete = false;
+    // Overall Go/native/graph claims remain false. Exact per-crate integrity
+    // outcomes live in the separate artifact ledger and coverage scope.
+    if (dependencies.some(dep=>dep.ecosystem === "Go")) artifactInspection.coverage.reasons.push("Go artifacts and h1 checksums were not verified");
+    if (dependencies.some(dep=>dep.ecosystem === "Go") || unresolved.length) artifactInspection.coverage.complete = false;
+  }
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence);
+  if (artifactInspection) {
+    report.findings.push(...artifactInspection.findings);
+    if (!artifactInspection.coverage.complete) report.findings.push({severity:"medium",category:"incomplete-dependency-scan",file:"Cargo.lock",
+      snippet:artifactInspection.coverage.reasons.join("; ").slice(0,600),rationale:"Requested Cargo artifact checks were incomplete. Unsupported sources and Go checksums are not cleared by checking selected crates."});
+  }
   // package.json is irrelevant to these explicitly parsed ecosystems. Preserve
   // other engine findings, including text-level injection and scan gaps.
   report.findings = report.findings.filter(f => f.category !== "missing-package-json");
   report.findings.push(...buildFindings(sourceFiles), {
     severity: "medium", category: "unsupported-behavior", file: "RUST_GO_BEHAVIOR",
-    snippet: "Rust/Go behavior and third-party source artifacts were not analyzed",
-    rationale: "This experimental scan inspects local text and dependency inventory only. It does not model Rust/Go execution, native code, dependency build scripts or artifact integrity and cannot authorize installation."
+    snippet: options.verifyArtifacts ? "Rust/Go execution and full dependency graph remain unmodeled; selected Cargo artifact text was requested" : "Rust/Go behavior and third-party source artifacts were not analyzed",
+    rationale: "This experimental scan inspects bounded text and dependency inventory, with optional checks of selected Cargo artifact bytes. It does not model Rust/Go execution, native code, dependency build-script behavior, publisher identity or the complete dependency graph and cannot authorize installation."
   });
   if (!dependencyCoverage.complete) report.findings.push({ severity: "medium", category: "incomplete-dependency-scan", file: manifests.join(", ") || "DEPENDENCY_INVENTORY", snippet: [...dependencyCoverage.reasons, ...unresolved.map(dep => dep.reason)].join("; ").slice(0, 600), rationale: "Dependency coverage is incomplete. Findings identify inventory candidates, not a resolved or reachable build graph." });
   for (const result of results) {
@@ -435,7 +478,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   report.verdict = decideVerdict(report.findings, normalizeEvidence(evidence));
   const grading = gradeEvidence(report.findings, normalizeEvidence(evidence));
   Object.assign(report, { grade: grading.grade, score: grading.score, parameters: grading.parameters, riskBands: computeRiskBands(report.findings), summary: report.verdict === "block" ? "Rust/Go inventory or local text contains blocking findings; inspect the cited scope and evidence." : "Rust/Go inventory and text review completed with mandatory behavioral and coverage limitations." });
-  const result = { schemaVersion: 1, scanType: "rust-go", report, decision: report.verdict === "block" ? "block" : "review", sourceFiles, sourceCoverage, dependencyCoverage, dependencies: results, ...(goInventory ? { goInventory } : {}), installationApproval: false };
+  const result = { schemaVersion: 1, scanType: "rust-go", report, decision: report.verdict === "block" ? "block" : "review", sourceFiles, sourceCoverage, dependencyCoverage, dependencies: results, ...(goInventory ? { goInventory } : {}), ...(artifactInspection ? { artifactCoverage: artifactInspection.coverage, artifacts: artifactInspection.artifacts } : {}), installationApproval: false };
   if (options.jevReview) result.jevReview = await require("./jev-review").reviewWithJev({ sourceFiles, sourceCoverage }, report, { ...options.jevOptions, dryRun: options.jevReview === "preview", signal: options.signal });
   return result;
 }

@@ -1,0 +1,85 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const os = require("node:os");
+const { verifyCargoArtifacts, validateDownload, manifestIdentity, LIMITS } = require("../src/cargo-artifacts");
+const { crate } = require("./helpers/cargo-fixture");
+
+test("Cargo artifact fetch verifies checksum and manifest identity before collecting namespaced text",async t=>{
+  const f=await crate(t,{files:{"build.rs":"fn main() {}\n","README.md":"Inert crate fixture docs\n"}});
+  const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+  assert.equal(result.coverage.complete,true);assert.equal(result.coverage.verified,1);
+  assert.equal(result.artifacts[0].checksumStatus,"verified");assert.equal(result.artifacts[0].identityStatus,"matched");
+  assert.equal(result.artifacts[0].publisherAuthenticated,false);
+  assert.ok(result.sourceFiles["cargo/sample@1.2.3/src/lib.rs"]);
+  assert.ok(result.sourceFiles["cargo/sample@1.2.3/build.rs"]);
+  assert.equal(result.coverage.goChecksumsVerified,false);assert.equal(result.coverage.nativeBehaviorModeled,false);
+  assert.equal(f.calls.length,1);assert.equal(f.calls[0].url,"https://crates.io/api/v1/crates/sample/1.2.3/download");
+  await assert.rejects(fs.access(path.dirname(f.calls[0].destination)));
+});
+test("crate checksum mismatch preserves a BLOCK finding without extracting or returning source",async t=>{
+  const f=await crate(t);
+  const result=await verifyCargoArtifacts([{...f.dep,checksum:"0".repeat(64)}],{downloadFile:f.downloadFile});
+  assert.equal(result.coverage.complete,false);assert.equal(result.artifacts[0].checksumStatus,"mismatch");
+  assert.equal(result.findings[0].severity,"high");assert.equal(result.findings[0].category,"artifact-integrity-mismatch");
+  assert.deepEqual(Object.keys(result.sourceFiles),[]);await assert.rejects(fs.access(path.dirname(f.calls[0].destination)));
+});
+test("missing checksum, private registries and Go candidates do not trigger artifact downloads",async()=>{
+  const downloadFile=()=>assert.fail("unexpected artifact download");
+  const pin={ecosystem:"crates.io",name:"sample",version:"1.0.0",source:"registry+https://github.com/rust-lang/crates.io-index"};
+  for(const dep of [pin,{...pin,checksum:"short"},{...pin,checksum:"0".repeat(64),source:"registry+https://private.invalid"}]){
+    const result=await verifyCargoArtifacts([dep],{downloadFile});assert.equal(result.coverage.complete,false);assert.match(result.artifacts[0].reason,/identity|SHA-256/);
+  }
+  const go=await verifyCargoArtifacts([{ecosystem:"Go",name:"example.com/a",version:"v1.0.0"}],{downloadFile});
+  assert.equal(go.coverage.complete,false);assert.equal(go.artifacts.length,0);assert.match(go.coverage.reasons.join(" "),/Go.*not verified/);
+});
+test("crate archive links, wrong roots and mismatched/ambiguous manifest identities fail closed",async t=>{
+  for(const options of [...(process.platform === "win32" ? [] : [{link:"/etc/passwd"}]),{prefix:"wrong-9.9.9"},{manifestName:"different"},{files:{"Cargo.toml":"[package]\nname='other'\nname=\"sample\"\nversion=\"1.2.3\"\n"}}]){
+    const f=await crate(t,options),result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+    assert.equal(result.coverage.complete,false);assert.equal(result.artifacts[0].checksumStatus,"verified");assert.equal(result.artifacts[0].status,"review");
+    assert.deepEqual(Object.keys(result.sourceFiles),[]);await assert.rejects(fs.access(path.dirname(f.calls[0].destination)));
+  }
+  assert.equal(manifestIdentity('[package]\nname="sample"\nversion="1.2.3"\n',{name:"sample",version:"1.2.3"}),true);
+  assert.equal(manifestIdentity('[package]\nname="sample"\nname="sample"\nversion="1.2.3"\n',{name:"sample",version:"1.2.3"}),false);
+});
+test("artifact archive, expanded bytes, entry counts and source budgets are bounded",async t=>{
+  const f=await crate(t,{files:{"src/big.rs":"// inert padding\n".repeat(100)}});
+  for(const options of [{maxArchiveBytes:32},{maxExpandedBytes:32},{maxEntries:1}]){
+    const result=await verifyCargoArtifacts([f.dep],{...options,downloadFile:f.downloadFile});assert.equal(result.coverage.complete,false);assert.equal(Object.keys(result.sourceFiles).length,0);
+  }
+  for(const options of [{maxSourceFileBytes:128},{maxSourceFiles:1},{maxSourceBytes:128}]){
+    const result=await verifyCargoArtifacts([f.dep],{...options,downloadFile:f.downloadFile});assert.equal(result.coverage.complete,false);assert.ok(result.coverage.reasons.length);
+  }
+  const count=await verifyCargoArtifacts([f.dep,f.dep],{maxArtifacts:1,downloadFile:f.downloadFile});
+  assert.equal(count.artifacts.length,1);assert.equal(count.coverage.omitted,1);assert.equal(count.coverage.complete,false);
+  for(const key of Object.keys(LIMITS)) await assert.rejects(verifyCargoArtifacts([f.dep],{[key]:LIMITS[key]+1,downloadFile:()=>assert.fail("called")}),/must be an integer/);
+});
+test("artifact inspection is static-only and ignores executable package code",async t=>{
+  const temp=await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-crate-sentinel-"));t.after(()=>fs.rm(temp,{recursive:true,force:true}));
+  const sentinel=path.join(temp,"executed");
+  const f=await crate(t,{files:{"build.rs":`fn main() { panic!("must never run"); }\n`,"script.sh":`#!/bin/sh\nprintf executed > '${sentinel}'\n`}});
+  const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+  assert.ok(result.sourceFiles["cargo/sample@1.2.3/script.sh"]);await assert.rejects(fs.access(sentinel));
+});
+test("artifact deadlines and cancellation stop work and reap private staging",async t=>{
+  const f=await crate(t);
+  const timed=await verifyCargoArtifacts([f.dep],{timeoutMs:1,downloadFile:async(url,destination,options)=>{await new Promise(r=>setTimeout(r,8));return f.downloadFile(url,destination,options);}});
+  assert.equal(timed.coverage.complete,false);
+  const pre=new AbortController();pre.abort();await assert.rejects(verifyCargoArtifacts([f.dep],{signal:pre.signal,downloadFile:()=>assert.fail("called")}));
+  const active=new AbortController();let stage;
+  await assert.rejects(verifyCargoArtifacts([f.dep],{signal:active.signal,downloadFile:async(url,destination,options)=>{stage=path.dirname(destination);await f.downloadFile(url,destination,options);active.abort();}}));
+  await assert.rejects(fs.access(stage));
+});
+test("download failures redact external errors and preserve visible review limitations",async()=>{
+  const result=await verifyCargoArtifacts([{ecosystem:"crates.io",name:"sample",version:"1.0.0",source:"sparse+https://index.crates.io/",checksum:"0".repeat(64)}],{downloadFile:async()=>{throw Error("private token error body");}});
+  assert.equal(result.coverage.complete,false);assert.equal(result.artifacts[0].status,"review");assert.ok(!JSON.stringify(result).includes("private token"));
+});
+test("crate URL policy pins HTTPS origins, exact identity paths and public socket DNS",async()=>{
+  const dep={ecosystem:"crates.io",name:"sample",version:"1.2.3",source:"sparse+https://index.crates.io/"};
+  for(const url of ["https://crates.io/api/v1/crates/sample/1.2.3/download","https://static.crates.io/crates/sample/sample-1.2.3.crate","https://static.crates.io/crates/sample/1.2.3/download"])assert.ok(validateDownload(url,dep).lookup);
+  for(const url of ["http://crates.io/api/v1/crates/sample/1.2.3/download","https://evil.invalid/fixture","https://static.crates.io/crates/other/other-1.2.3.crate","https://crates.io:444/api/v1/crates/sample/1.2.3/download","https://user:pass@crates.io/api/v1/crates/sample/1.2.3/download","https://crates.io/api/v1/crates/sample/1.2.3/download?token=secret","https://127.0.0.1/fixture"])assert.throws(()=>validateDownload(url,dep),/policy/);
+  const checked=validateDownload("https://static.crates.io/crates/sample/sample-1.2.3.crate",dep,(_,options,callback)=>callback(null,[{address:"127.0.0.1",family:4}]));
+  await assert.rejects(new Promise((resolve,reject)=>checked.lookup("static.crates.io",{},(error,value)=>error?reject(error):resolve(value))),/non-public/);
+});
