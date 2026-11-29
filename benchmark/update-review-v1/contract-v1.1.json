@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.1",
+  "frozenAt": "2026-11-29",
+  "baselineCommit": "0dde248bffbed8cf68755d3a83ddeebf96790957",
+  "labelSource": "Harmless independent-root-review regressions plus explicitly labelled adjacent controls; does not replace or weaken v1's48 cases.",
+  "cases": [
+    ["added-lifecycle-policy-block","block",2,"UPDATE_POLICY_BLOCK"],
+    ["added-lifecycle-policy-warn","review",3,"UPDATE_POLICY_WARN"],
+    ["required-provenance-contradicts-invalid","review",3,"UPDATE_EVIDENCE_INCOMPLETE"],
+    ["required-provenance-contradicts-absent","review",3,"UPDATE_EVIDENCE_INCOMPLETE"],
+    ["added-invalid-provenance-policy-block","block",2,"UPDATE_POLICY_BLOCK"],
+    ["added-absent-provenance-policy-warn","review",3,"UPDATE_POLICY_WARN"],
+    ["added-denied-license","block",2,"UPDATE_POLICY_BLOCK"],
+    ["unchanged-denied-license","block",2,"UPDATE_POLICY_BLOCK"],
+    ["changed-denied-license","block",2,"UPDATE_POLICY_BLOCK"],
+    ["malformed-finding-category-control","review",3,"UPDATE_EVIDENCE_INCOMPLETE"],
+    ["added-allowed-license-positive","safe",0,"UPDATE_REVIEW_COMPLETE"],
+    ["empty-license-unknown","review",3,"UPDATE_EVIDENCE_INCOMPLETE"]
+  ],
+  "invariants": [
+    "All48 v1 expectations remain unchanged.",
+    "A new package's nonempty lifecycle hooks are evaluated by explicit policy.",
+    "Required verified provenance cannot be satisfied by contradictory invalid or absent observations.",
+    "Explicit denied license strings are checked on added and existing packages without inferring SPDX expression compatibility.",
+    "Malformed/control-character finding categories remain unavailable and never become raw report or terminal text.",
+    "Passing comparison still never authorizes installation."
+  ]
+}

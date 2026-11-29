@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": "1.1",
+  "sourceCommit": "0dde248bffbed8cf68755d3a83ddeebf96790957",
+  "runtimeBuildId": "b4a65ac8f8fb50d8a34e1dc399a1bc86039522ad30171967a9cca03a04bd98aa",
+  "matrixSha256": "fcb639c9fb314aa9e692041d101073742a9d24b6b8fffba31ef3b202c9a2a051",
+  "passed": 1,
+  "total": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "added-lifecycle-policy-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-lifecycle-policy-warn",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "required-provenance-contradicts-invalid",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "required-provenance-contradicts-absent",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-invalid-provenance-policy-block",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-absent-provenance-policy-warn",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "unchanged-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "changed-denied-license",
+      "expected": {
+        "verdict": "block",
+        "exitCode": 2,
+        "reason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "malformed-finding-category-control",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_UNAVAILABLE"
+      },
+      "rawSourceLeaked": true,
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "added-allowed-license-positive",
+      "expected": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "verdict": "safe",
+        "exitCode": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "rawSourceLeaked": false,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "empty-license-unknown",
+      "expected": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_EVIDENCE_INCOMPLETE"
+      },
+      "actual": {
+        "verdict": "review",
+        "exitCode": 3,
+        "reason": "UPDATE_POLICY_WARN"
+      },
+      "rawSourceLeaked": false,
+      "passed": false,
+      "skipped": false
+    }
+  ]
+}
