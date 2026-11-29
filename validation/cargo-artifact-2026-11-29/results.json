@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T23:22:05.729Z",
+  "scannerBuildId": "fc4ca53a72d00bc9ac0880c7e87b8a506e2ca8ba41742705edf4db8e0d297a3c",
+  "node": "v26.8.2",
+  "scope": "One public crates.io artifact smoke check; checksum copied from an exact registry index record into a synthetic Cargo.lock. No independent package label or publisher-authentication claim. No target code executed and no Jev source upload.",
+  "source": {
+    "index": "https://index.crates.io/it/oa/itoa",
+    "package": "itoa",
+    "version": "1.0.14",
+    "indexRecordSha256": "ade16351c26e2a58d587e7cdd274cf38a813efd89f0807ae80f6ecb7e72c1c5e",
+    "expectedArchiveSha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674"
+  },
+  "options": {
+    "verifyArtifacts": true,
+    "vulnerabilityCheck": false,
+    "jevReview": false
+  },
+  "verdict": "review",
+  "installationApproval": false,
+  "artifactCoverage": {
+    "requested": true,
+    "complete": true,
+    "candidates": 1,
+    "selected": 1,
+    "verified": 1,
+    "sourceFiles": 10,
+    "sourceBytes": 24160,
+    "omitted": 0,
+    "reasons": [],
+    "checksumAuthority": "Cargo.lock asserted SHA-256; no publisher authentication",
+    "goChecksumsVerified": false,
+    "nativeBehaviorModeled": false,
+    "limits": {
+      "maxArtifacts": 5,
+      "maxArchiveBytes": 8388608,
+      "maxExpandedBytes": 33554432,
+      "maxEntries": 2000,
+      "maxSourceFiles": 200,
+      "maxSourceFileBytes": 262144,
+      "maxSourceBytes": 8388608,
+      "timeoutMs": 15000
+    }
+  },
+  "artifacts": [
+    {
+      "name": "itoa",
+      "version": "1.0.14",
+      "manifest": "Cargo.lock",
+      "status": "verified",
+      "checksumStatus": "verified",
+      "sourceStatus": "completed",
+      "publisherAuthenticated": false,
+      "expectedSha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674",
+      "sha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674",
+      "archiveBytes": 11210,
+      "identityStatus": "matched",
+      "sourceCoverage": {
+        "complete": true,
+        "scannedFiles": 10,
+        "scannedBytes": 24160,
+        "skippedFiles": 0,
+        "inventoryEntries": 19,
+        "reasons": [],
+        "behavioralScope": "cargo-artifact-supported-text",
+        "nativeBehaviorModeled": false
+      }
+    }
+  ],
+  "findings": [
+    {
+      "category": "missing-metadata",
+      "severity": "info",
+      "file": "GITHUB_METADATA",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "category": "missing-metadata",
+      "severity": "info",
+      "file": "NPM_METADATA",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "category": "unsupported-behavior",
+      "severity": "medium",
+      "file": "RUST_GO_BEHAVIOR",
+      "rationale": "This experimental scan inspects bounded text and dependency inventory, with optional checks of selected Cargo artifact bytes. It does not model Rust/Go execution, native code, dependency build-script behavior, publisher identity or the complete dependency graph and cannot authorize installation."
+    },
+    {
+      "category": "incomplete-dependency-scan",
+      "severity": "medium",
+      "file": "Cargo.lock",
+      "rationale": "Dependency coverage is incomplete. Findings identify inventory candidates, not a resolved or reachable build graph."
+    }
+  ],
+  "codeExecuted": false,
+  "sourceUploaded": false,
+  "sourceRevision": "a8324892aeb30a85cfca163d1a4c71d1e97f664b",
+  "checks": {
+    "localAndArtifactSourceFiles": 11,
+    "artifactSourceFiles": 10,
+    "artifactSourceBytes": 24160
+  }
+}
