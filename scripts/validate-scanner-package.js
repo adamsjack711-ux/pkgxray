@@ -52,7 +52,7 @@ function assertRedacted(response, marker) {
   const visit = value => {
     if (!value || typeof value !== 'object') return;
     for (const [key, child] of Object.entries(value)) {
-      if (['sourceFiles', 'snippet', 'sourceText', 'excerpt'].includes(key)) throw fail('mcp-source-field');
+      if (key === 'sourceFiles' || (['snippet', 'sourceText', 'excerpt', 'content'].includes(key) && typeof child === 'string' && child !== '<redacted>')) throw fail('mcp-source-field');
       visit(child);
     }
   };
