@@ -35,6 +35,7 @@ function printUsage() {
       "                     # --no-vulnerability-check skips the OSV lookup entirely (offline / air-gapped use).",
       "                     #   If OSV is merely unreachable you don't need this: the static scan still runs and",
       "                     #   the report cites the missing CVE check.",
+      "  pkgxray bundle <prepare|verify|install|build> [project-dir] [options]  # signed dependency bundles; see bundle --help",
       "  pkgxray install [project-dir] [--format json]  # install approved npm lockfile archives offline; lifecycle scripts disabled",
       "  pkgxray audit <package-lock.json|yarn.lock|pnpm-lock.yaml|package.json> [--deep|--deep-all]  # OSV; --deep scans blocked deps, --deep-all scans all resolved deps",
       "  pkgxray mcp [flags] <https-url | command [args...]>                       # enumerate an MCP server's tool manifest (read-only handshake)",
@@ -47,6 +48,7 @@ function printUsage() {
       "",
       "  REVIEW: inspect evidence, then --review-id <id> --review-choice Proceed|Decline.",
       "  Exit codes: 0 safe/allow · 2 block · 3 review.",
+      "  Bundle commands: 0 completed · 3 refused; see bundle --help.",
       "",
       "Evidence in / out (no acquisition, just render a verdict):",
       "  pkgxray < evidence.json",
@@ -370,6 +372,10 @@ function readInput(file) {
 }
 
 async function main() {
+  if (process.argv[2] === "bundle") {
+    await require("./bundle").main(process.argv.slice(3));
+    return;
+  }
   if (process.argv[2] === "compose") {
     await require("./compose").main(process.argv.slice(3));
     return;

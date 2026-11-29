@@ -1,0 +1,59 @@
+{
+  "mutant": "absent-bundle",
+  "sourceCommit": "0f6316b9d11898743b4f73242309dc48461bba52",
+  "sourceBuildId": "419f4f1f4642ec0183dfc43b1ae016fe1420fa3fdfdde97b88d25dfdb8c07928",
+  "sourceDirty": true,
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/control-absent-bundle-igj0d70i",
+  "rows": [
+    {
+      "id": "build-bundle-missing",
+      "stage": "build",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": false,
+      "filesystemPass": false,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": true,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": false,
+      "skipped": false,
+      "elapsedMs": 255.705137,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "fe4125e12ce5af2d9a107c69e68f7f500f6155f4305c504d1d6f08d7dd67ddfb",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:36:18.041Z"
+      },
+      "stderr": ""
+    }
+  ]
+}

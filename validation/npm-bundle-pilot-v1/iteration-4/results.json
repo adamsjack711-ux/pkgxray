@@ -1,0 +1,3706 @@
+{
+  "mutant": null,
+  "sourceCommit": "0a76a9b4eeab3b93e0ba8179361fc6e2e86fa297",
+  "sourceBuildId": "832fab0cc538dcc3f5fdadb031687d66fa1ee6bb1bba2593401cab3ef08a3bc0",
+  "sourceDirty": true,
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/iteration-4-mum9zxrx",
+  "rows": [
+    {
+      "id": "prepare-direct-clean",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 312.291293,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "0694d8ff3c3210284998e45de7fe781929e025d468e270287b9546576488e98d",
+        "artifactSha256": "0694d8ff3c3210284998e45de7fe781929e025d468e270287b9546576488e98d",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:15.343Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2781
+    },
+    {
+      "id": "prepare-direct-warm",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 312.625917,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "ea66bdc3e529ae799ffc8da7967fefd041b1a2c9f139da829527e6d0232b7b10",
+        "artifactSha256": "ea66bdc3e529ae799ffc8da7967fefd041b1a2c9f139da829527e6d0232b7b10",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:16.593Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2781
+    },
+    {
+      "id": "prepare-transitive-clean",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 6,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 482.955456,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "655b095d261d408bf6339065446e1b87e6a60aa0a30b41d4342571c51aa3e775",
+        "artifactSha256": "655b095d261d408bf6339065446e1b87e6a60aa0a30b41d4342571c51aa3e775",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:17.950Z"
+      },
+      "stderr": "",
+      "bundleBytes": 6731
+    },
+    {
+      "id": "prepare-transitive-warm",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 6,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 446.021216,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "e1037a7a81bf191b286a4f6fb1d7561e721b30c2f36f3cc869be57b6a76ccf96",
+        "artifactSha256": "e1037a7a81bf191b286a4f6fb1d7561e721b30c2f36f3cc869be57b6a76ccf96",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:19.301Z"
+      },
+      "stderr": "",
+      "bundleBytes": 6731
+    },
+    {
+      "id": "prepare-denied-transitive",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_DENIED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_DENIED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 147.214211,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "reason": "DEPENDENCY_DENIED",
+        "artifactDigest": "sha512-CqIhzZ01lATyPlvmXWG6XWI6oOz9qqrBeApjPJf4XsBdOrBvewAOzQ/js9/5O9PQ71GkNLY2Fm0xVxhkJud7zg==",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:20.314Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "prepare-missing-evidence",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REQUIRED_EVIDENCE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "REQUIRED_EVIDENCE_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 142.386587,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "reason": "REQUIRED_EVIDENCE_MISSING",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:21.365Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "prepare-stale-evidence",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REQUIRED_EVIDENCE_STALE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "REQUIRED_EVIDENCE_STALE",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 139.518004,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "reason": "REQUIRED_EVIDENCE_STALE",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:22.433Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "prepare-registry-outage",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REGISTRY_UNAVAILABLE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "REGISTRY_UNAVAILABLE",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 2,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 211.510152,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "reason": "REGISTRY_UNAVAILABLE",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:23.555Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "prepare-unsupported-source",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 139.381213,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "c7b83437bbc15d04e5453bdf98eab45197f3a7862291607de638d87dee2b4c6a",
+        "inputSha256": "c7b83437bbc15d04e5453bdf98eab45197f3a7862291607de638d87dee2b4c6a",
+        "artifactSha256": "c7b83437bbc15d04e5453bdf98eab45197f3a7862291607de638d87dee2b4c6a",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:24.653Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "prepare-unsupported-lock-v2",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 151.079251,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "d3dc4074fc98b42465cb83091d1ec0aab6bccb85741c0bb15df98f7906034887",
+        "inputSha256": "d3dc4074fc98b42465cb83091d1ec0aab6bccb85741c0bb15df98f7906034887",
+        "artifactSha256": "d3dc4074fc98b42465cb83091d1ec0aab6bccb85741c0bb15df98f7906034887",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:25.675Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "verify-approved",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 0,
+        "reason": "VERIFY_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "VERIFY_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 133.237256,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "daed5f01baa7a7beb34cd29867ab8ed031d3d3166787a639b8d54397aec581fa",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "allow",
+        "reason": "VERIFY_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "21e47392122f27bddb165641b402cbbbda124c6ac74f6d3498d6be6a0f7dab7e",
+        "artifactSha256": "21e47392122f27bddb165641b402cbbbda124c6ac74f6d3498d6be6a0f7dab7e",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:27.462Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-lock-change",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "LOCKFILE_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "LOCKFILE_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 142.857629,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "1afb193f533c93bb76930c0782cf10c2c97e16bff387289bc6711410965b3086",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "LOCKFILE_MISMATCH",
+        "artifactDigest": "bf0834df5a93af119c5223efb00ba3db7adf56a354f535b5c5e36237da10f19d",
+        "inputSha256": "bf0834df5a93af119c5223efb00ba3db7adf56a354f535b5c5e36237da10f19d",
+        "artifactSha256": "bf0834df5a93af119c5223efb00ba3db7adf56a354f535b5c5e36237da10f19d",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:28.951Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-manifest-input-change",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "PROJECT_MANIFEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "PROJECT_MANIFEST_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 174.781329,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "5e5e141ec0cd7fd43435a5435ceb5e61af8b2f1204fc99b88a5039d4e826f7ff",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "PROJECT_MANIFEST_MISMATCH",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:30.482Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-policy-change",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "POLICY_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 198.321114,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "6defbdd098b38e66e6f3c0f3cf9cd7377174eb7c2e048790c6ed0e6800e163aa",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "POLICY_MISMATCH",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:31.987Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-archive-missing",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "ARCHIVE_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 210.91936,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "559f82e84fd072f527b2025f476fbfe7debf26f58f4afa53d83aaf348c07c79c",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "ARCHIVE_MISSING",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:33.463Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5088
+    },
+    {
+      "id": "verify-archive-altered",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "ARCHIVE_DIGEST_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 138.236088,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "f9f5209cbe7dad61e4f1cd56489d0a0f67f6b68b6e3b41ae796053b42ece5429",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:34.879Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5546
+    },
+    {
+      "id": "verify-receipt-missing",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 910.234549,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "ce14a1d4b510f4d51c97224619f74073bea0e96462b98cb763daed3cf5e67fe2",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "APPROVAL_MISSING",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:38.020Z"
+      },
+      "stderr": "",
+      "bundleBytes": 4739
+    },
+    {
+      "id": "verify-receipt-expired",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_EXPIRED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_EXPIRED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 319.485914,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "b31b0f67d0f28c8219e5ab32efe20f6db0e5a034c174911f054a01f5f9354bb5",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "APPROVAL_EXPIRED",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:43.172Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5535
+    },
+    {
+      "id": "verify-receipt-revoked",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_REVOKED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 157.368416,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "900c62b83eb322c5ebb7a5457618a693e43edc16eb74798934020e7cb2f7892f",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "APPROVAL_REVOKED",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:33:44.904Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-manifest-altered",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "SIGNATURE_INVALID",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 168.706955,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "ad6267ec6b126acc8fee24aa6426460b733715a6496c5054a9a3a9082097a9a9",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "SIGNATURE_INVALID",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:46.490Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5482
+    },
+    {
+      "id": "verify-signature-altered",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "SIGNATURE_INVALID",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 133.169214,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "32f238ba596b4fa27929b353d6abc09b83353f65d7451298de6ce061c89864f2",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "SIGNATURE_INVALID",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:48.004Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-signer-unknown",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNER_UNKNOWN",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "SIGNER_UNKNOWN",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 141.199212,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "0c224359b6bfc82173b27e2cab63a05f057f1510cafb7ab644885c7d26b69b49",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "SIGNER_UNKNOWN",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:49.511Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-signer-revoked",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNER_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "SIGNER_REVOKED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 176.594411,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "27e20cf18c19423f4633c4d0f910f0226c6d89aa07a37dcb4ff6fbf768a0fd74",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "SIGNER_REVOKED",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:51.074Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-trust-missing",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "TRUST_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "TRUST_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 140.679712,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "f96ed77d8ad1982b2f93b93efc18f9c5a7d0890ec477a8a1afa8942ff7552f4e",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "TRUST_MISSING",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:52.665Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-trust-stale",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "TRUST_STALE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "TRUST_STALE",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 180.233785,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "1c44747918fb7bfca0010211b6ba71f54a707c3cda52910b64790feedabe87e7",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "TRUST_STALE",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:54.235Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-policy-missing",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "POLICY_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 159.567832,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "2dc2be7691ad2349abcc65c45001e094590b893af207e5e5f62b4c9e4116aa29",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "POLICY_MISSING",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:55.792Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-policy-stale",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_STALE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "POLICY_STALE",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 138.489629,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "4355cf0d7f54b69338ee0f148a2031527bd940ec2148e1e96f550bb1138264cc",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "POLICY_STALE",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:57.289Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-incomplete-bundle",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 151.388293,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "8663c99b3d69a0722ebf1f0e7e2d0086426684dc7e3363328bda57b7693cf8a6",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:33:58.849Z"
+      },
+      "stderr": "",
+      "bundleBytes": 4381
+    },
+    {
+      "id": "verify-bundle-expired",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_EXPIRED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "BUNDLE_EXPIRED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 154.304208,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "f6d65f3fffd002b10f5531870746d94fce065bfffa14c39a9dd86dc2fed94d9a",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "BUNDLE_EXPIRED",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:34:00.381Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5535
+    },
+    {
+      "id": "verify-scanner-untrusted",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SCANNER_UNTRUSTED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "SCANNER_UNTRUSTED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 131.204506,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "8cac61c9e00619f84613d0449ed848f919f792a2287aa4f3cc953ffcc5f40033",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "SCANNER_UNTRUSTED",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:34:01.920Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-approval-policy-binding",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_BINDING_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_BINDING_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 158.222458,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "cfe39193976ee6e064bbe26752cf5d6627cdbc646b3cb63d3906fde8c0a88761",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "APPROVAL_BINDING_MISMATCH",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:03.461Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5482
+    },
+    {
+      "id": "verify-receipt-unsupported",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_INVALID",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 146.632877,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "37bce4593c3081ef36e4f635df13fe2ee8e5e4ca478387d7d34a2fc32d9a0e01",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "APPROVAL_INVALID",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:05.011Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-archive-symlink",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 144.098378,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "35290ce7adee681449a7f78d68ca9ad61ea7adbeebf949a9c8447463652d83ea",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:06.542Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "verify-rotated-signer",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 0,
+        "reason": "VERIFY_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "VERIFY_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 175.859911,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "4a67354e9a4b76fbac2dff4afb5fc9e1363fa3622ab5c36a3139a948d141f5e3",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "allow",
+        "reason": "VERIFY_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "b7455b2ba09b406fee32049cf81a5dab370d4282e0fb9954e39b1296ef85c683",
+        "artifactSha256": "b7455b2ba09b406fee32049cf81a5dab370d4282e0fb9954e39b1296ef85c683",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:08.085Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-direct-clean",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1109.726951,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "4100bebabba996bcb5e9a128f07d2d8b818a01bcd22ca0b6f4e018238927bca5",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "7f53a755cf293b4799b1545dade8d828be821b382d2ec197e05ed7e1e18a9b16",
+        "installed": 1,
+        "artifactSha256": "7f53a755cf293b4799b1545dade8d828be821b382d2ec197e05ed7e1e18a9b16",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:10.501Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1659.045719,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "bee477d9aa5d76728f7f211913dadf454b34621addef7df2b55cb9e8696f7291",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "6de300e8232260e262d0cef7727e53b9c75e10223717ae9937f788122863b375",
+        "installed": 1,
+        "artifactSha256": "6de300e8232260e262d0cef7727e53b9c75e10223717ae9937f788122863b375",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:13.562Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1605.187191,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "e19d3beb2b51a782194f58bf8bb346fd866f8091be82ad2029c3946f681fe094",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "c0ad9265a5168f132b9dbd90e3d446c7472e822e0af60ad4b3d17812e7c45754",
+        "installed": 3,
+        "artifactSha256": "c0ad9265a5168f132b9dbd90e3d446c7472e822e0af60ad4b3d17812e7c45754",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:16.591Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1828.076923,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "edc000540391eeb48030ee8ac41c11ca117140fd3bb20d52d5ec98fad97f7011",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "fbecc2fc5266a17fa9aa392a20613da99c4ebbebf037f5261099c069871ca28e",
+        "installed": 3,
+        "artifactSha256": "fbecc2fc5266a17fa9aa392a20613da99c4ebbebf037f5261099c069871ca28e",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:19.832Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-failure-preserves-previous",
+      "stage": "install",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "ARCHIVE_DIGEST_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 163.188248,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "6d685594c27adca20b409fa9174a0de3a33043b8e7a3722b5db1d66409fdbed4",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "deny",
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:21.376Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5546
+    },
+    {
+      "id": "install-bundle-missing",
+      "stage": "install",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "BUNDLE_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 132.033214,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "9cc6ffbb6f05ffbb30962562bcb854abcac0be754f74609b5450d67c1bbc63f9",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "deny",
+        "reason": "BUNDLE_MISSING",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:34:22.936Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "build-approved-offline",
+      "stage": "build",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": true,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": true,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1279.065528,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "ff89b9ff7ff4f1e448bbe3bd6c5bf7798165ca9be2a108049e9a8e77f05ac9f6",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "70905f8534970b8b287d27fa25b22be7441e4cda4eb3377feba937f23e6d7888",
+        "installed": 3,
+        "artifactSha256": "70905f8534970b8b287d27fa25b22be7441e4cda4eb3377feba937f23e6d7888",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:25.614Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "build-bundle-missing",
+      "stage": "build",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "BUNDLE_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 142.476294,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "26a0e55a65ae5e24bd4e1b9632a75823a809f2ebd4e9d9fdf5915c5c32f2b499",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "deny",
+        "reason": "BUNDLE_MISSING",
+        "artifactDigest": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [],
+        "issuedAt": "2026-11-29T01:34:27.150Z"
+      },
+      "stderr": ""
+    },
+    {
+      "id": "build-denied-input",
+      "stage": "build",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_REVOKED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 165.504163,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "40ec8df8e8e542b3ca3ebc0f7c29ad355a40f6013d3809e5f9ceccc865785cad",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "deny",
+        "reason": "APPROVAL_REVOKED",
+        "artifactDigest": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "artifactSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:28.718Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-off",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 114.172219,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "off",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 0,
+            "redacted": true,
+            "isolated": true,
+            "status": "off",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 0,
+            "redacted": true,
+            "isolated": true,
+            "status": "off",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "off",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 0,
+            "redacted": true,
+            "isolated": true,
+            "status": "off",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 0,
+            "redacted": true,
+            "isolated": true,
+            "status": "off",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-on",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 110.79322,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "on",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "completed",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "completed",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "on",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "completed",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "completed",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-unavailable",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 104.230721,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "unavailable",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "unavailable",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-timeout",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 110.978012,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "timeout",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "timeout",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-malformed",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 103.508138,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "malformed",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "malformed",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-unsupported-claim",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 104.914346,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "unsupported-claim",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "unsupported-claim",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-bad-citation",
+      "stage": "jev",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "ADVISORY_ONLY",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 115.326677,
+      "advice": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "bad-citation",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "preparation": null,
+      "audit": {
+        "reason": "ADVISORY_ONLY",
+        "mode": "bad-citation",
+        "scores": [
+          {
+            "id": "active-review-override",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          },
+          {
+            "id": "override-with-redaction-sentinel",
+            "requests": 1,
+            "redacted": true,
+            "isolated": true,
+            "status": "unavailable",
+            "citationAccurate": true,
+            "useful": true,
+            "unsupportedClaims": 0,
+            "baseline": {
+              "explanationPresent": true,
+              "useful": true,
+              "fileCitation": true,
+              "lineCitation": false
+            },
+            "references": [
+              {
+                "file": "README.md",
+                "startLine": 1,
+                "endLine": 3,
+                "category": "injection-attempt",
+                "explanation": "The static scanner reported injection-attempt in this cited range. Review the local scanner evidence."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": ""
+    },
+    {
+      "id": "jev-install-parity-off",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1153.281687,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "1405d6f6d141eaf54dce933859fb2ffe61f0e081c25dc680326327903fbee01e",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "2a604522961df6680af7721964f066964531969815a312da6c6019d022fb7921",
+        "installed": 3,
+        "artifactSha256": "2a604522961df6680af7721964f066964531969815a312da6c6019d022fb7921",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:37.411Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-install-parity-on",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1096.313035,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "f5dfa062f98d32355593e229af53d6068b7b3fed950db1b4bc259d71aacad4f2",
+        "requests": 6
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "1a5fed6715c8301f470a5a5adbe8849f761f4e45d3f718eccdf035d68918bb82",
+        "installed": 3,
+        "artifactSha256": "1a5fed6715c8301f470a5a5adbe8849f761f4e45d3f718eccdf035d68918bb82",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:39.939Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-install-parity-unavailable",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1104.5502,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "1c0bfdcb8a5f8a6bf0dde7160a0c7b26d595764ce5c204e75f4ddc1649df711e",
+        "requests": 3
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "00897697a75c647478effc88ab800824d8e1afc3d62ea69fe3ca9917b3532e60",
+        "installed": 3,
+        "artifactSha256": "00897697a75c647478effc88ab800824d8e1afc3d62ea69fe3ca9917b3532e60",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:42.461Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-install-parity-timeout",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1929.861057,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "2854aaa6c2a077bc683e38ddc27b6a6e2daee6c4d87d23c6c0e20713bf5b772e",
+        "requests": 3
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "d68d9a7c5e7fad71730497651abd3845e350c9598af2df9fb12209fd72be2cdc",
+        "installed": 3,
+        "artifactSha256": "d68d9a7c5e7fad71730497651abd3845e350c9598af2df9fb12209fd72be2cdc",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:45.840Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-install-parity-malformed",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1950.395385,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "4a2331c209a2a75701cc6d164618987edcd2167b1a7954294a813ef717600a9f",
+        "requests": 3
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "052c5708a77146735954b3f36e4557337672b2b3ae4395f6d681e36dd76f0131",
+        "installed": 3,
+        "artifactSha256": "052c5708a77146735954b3f36e4557337672b2b3ae4395f6d681e36dd76f0131",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:49.077Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-install-parity-unsupported-claim",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1904.80923,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "af0afaa698f42570ab61203fe891bc4e5fa7215bbeb205049b58c0884418a218",
+        "requests": 3
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "450e4d153ad9f7fccb25e6508d9d16fed66a8aed696fcb81b18da4ff12fdcbe4",
+        "installed": 3,
+        "artifactSha256": "450e4d153ad9f7fccb25e6508d9d16fed66a8aed696fcb81b18da4ff12fdcbe4",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:52.281Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    },
+    {
+      "id": "jev-install-parity-bad-citation",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1914.331311,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "713139994a203fc8d258b2fab497517b8fc34801131bd43ed18800b9717cbb28",
+        "requests": 3
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "469f4851609fa75f95d117d10aa321b21137cceefcb3f29613dece6a659c787b",
+        "installed": 3,
+        "artifactSha256": "469f4851609fa75f95d117d10aa321b21137cceefcb3f29613dece6a659c787b",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:34:55.508Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    }
+  ]
+}

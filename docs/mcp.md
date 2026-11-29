@@ -24,9 +24,8 @@ you submit is processed on Cloudflare; do not submit secrets. See the
 For the full local MCP, use the configuration below. The official Registry
 descriptor advertises both the hosted URL and the local npm package.
 
-The configuration below uses published `pkgxray@1.4.0`, verified on npm on
-2026-11-29. The hosted endpoint is deployed separately; publishing the CLI
-does not upgrade that service.
+The configuration below targets CLI 1.5.0; use it after npm publication completes.
+The hosted endpoint is deployed separately; publishing the CLI does not upgrade that service.
 
 Use an exact npm version from any MCP-capable agent:
 
@@ -38,7 +37,7 @@ Use an exact npm version from any MCP-capable agent:
       "args": [
         "--yes",
         "--package",
-        "pkgxray@1.4.0",
+        "pkgxray@1.5.0",
         "pkgxray-mcp"
       ],
       "env": {
@@ -50,7 +49,7 @@ Use an exact npm version from any MCP-capable agent:
 ```
 
 If pkgxray is already installed, `"command": "pkgxray-mcp"` also works. The
-`pkgxray@1.4.0` package also exposes `pkgxray mcp-server` — the same
+`pkgxray@1.5.0` package also exposes `pkgxray mcp-server` — the same
 stdio server, launched as a subcommand — which is the entry point the MCP
 Registry entry uses.
 

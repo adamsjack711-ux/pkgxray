@@ -1,0 +1,15 @@
+"use strict";
+const fs=require("node:fs");
+const s=JSON.parse(fs.readFileSync("/work/scenario.json"));
+const lock=JSON.parse(fs.readFileSync("/work/project/package-lock.json"));
+const manifest=JSON.parse(fs.readFileSync("/work/project/package.json"));
+const policy=JSON.parse(fs.readFileSync("/work/operator/policy.json"));
+const mutation=s.mutation;
+if(mutation==="transitive-outside")lock.packages["node_modules/fixture-middle"].dependencies["fixture-leaf"]="^2.0.0";
+if(mutation==="root-lock-mismatch")lock.packages[""].dependencies["fixture-parent"]="~1.0.0";
+if(mutation==="archive-lock-mismatch")lock.packages["node_modules/fixture-middle"].dependencies["fixture-leaf"]="^1.0.0";
+if(mutation==="denied-transitive")policy.deniedNames=["fixture-leaf"];
+if(mutation==="peer-unsupported")lock.packages["node_modules/fixture-parent"].peerDependencies={"fixture-leaf":"^1.0.0"};
+fs.writeFileSync("/work/project/package-lock.json",JSON.stringify(lock));
+fs.writeFileSync("/work/project/package.json",JSON.stringify(manifest));
+fs.writeFileSync("/work/operator/policy.json",JSON.stringify(policy));

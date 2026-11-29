@@ -1,0 +1,39 @@
+✔ README leads with the pkg x-ray wordmark and one pinned command (0.633833ms)
+✔ README and canonical documentation relative links and image paths exist (2.173333ms)
+✖ README stays short and keeps one scoped real result (0.440542ms)
+✔ documented onboarding fixture is inert evidence that produces BLOCK (93.9115ms)
+✔ detailed BLOCK walkthrough works from a fresh directory with the packed CLI (515.18925ms)
+✔ documented entry points remain present in CLI help (73.136833ms)
+✔ CLI exit-code contract stays SAFE=0, REVIEW=3, BLOCK=2 (91.837542ms)
+✔ pkgxray --version reports the package version (69.511458ms)
+✔ GitHub Actions documentation covers every supported manifest and package guard (0.178166ms)
+✔ GitHub Actions examples pin dependencies and avoid global installs (0.554209ms)
+﹣ published README and reference commands work from a clean directory (0.068084ms) # SKIP
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 910.376083
+
+✖ failing tests:
+
+test at test/docs-smoke.test.js:58:1
+✖ README stays short and keeps one scoped real result (0.440542ms)
+  AssertionError [ERR_ASSERTION]: keep the README a compact front door
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-bundle-cli/test/docs-smoke.test.js:59:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

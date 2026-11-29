@@ -30,6 +30,25 @@ function verifyReleaseScan(scan, expectedSha256) {
   return { verified: true, sha256: expectedSha256, vulnerabilities: "completed", source: "intentionally-disabled" };
 }
 
+// npm may acknowledge publication before its metadata/tarball replicas are ready.
+// Retry only missing-publication evidence; a digest or check failure never retries.
+async function verifyPublishedWithRetry(scan, expectedSha256, {
+  attempts = 21, delayMs = 15000,
+  wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+} = {}) {
+  if (!/^[a-f0-9]{64}$/.test(expectedSha256 || "")) throw new Error("Expected release SHA-256 is required");
+  if (!Number.isSafeInteger(attempts) || attempts < 1 || attempts > 21 ||
+      !Number.isSafeInteger(delayMs) || delayMs < 0 || delayMs > 15000) throw new Error("Invalid publication retry bound");
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try { return verifyReleaseScan(await scan(), expectedSha256); }
+    catch (error) {
+      const notVisible = error.statusCode === 404 || /^Version not found for npm package:/.test(error.message || "") || /^HTTP 404\b/.test(error.message || "");
+      if (!notVisible || attempt === attempts) throw error;
+      await wait(delayMs);
+    }
+  }
+}
+
 async function main() {
   const [mode, target, expectedArgument] = process.argv.slice(2);
   if (!["archive", "published"].includes(mode) || !target) throw new Error("Usage: verify-release.js archive <file.tgz> | published <sha256>");
@@ -48,11 +67,12 @@ async function main() {
     expected = hash.digest("hex");
     artifact = { archivePath: target, integrity: `sha256-${Buffer.from(expected, "hex").toString("base64")}` };
   }
-  const scan = await guardExtension(`npm:${name}@${version}`, {
+  const scan = () => guardExtension(`npm:${name}@${version}`, {
     config: DEFAULTS, artifact, sourceScan: false, vulnerabilityCheck: true,
     githubMetadata: false, githubDiff: false, provenance: false, keepStaging: false
   });
-  process.stdout.write(`${JSON.stringify(verifyReleaseScan(scan, expected), null, 2)}\n`);
+  const verified = mode === "published" ? await verifyPublishedWithRetry(scan, expected) : verifyReleaseScan(await scan(), expected);
+  process.stdout.write(`${JSON.stringify(verified, null, 2)}\n`);
 }
 if (require.main === module) main().catch(error => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
-module.exports = { verifyReleaseScan, verifyReleaseMetadata };
+module.exports = { verifyReleaseScan, verifyReleaseMetadata, verifyPublishedWithRetry };

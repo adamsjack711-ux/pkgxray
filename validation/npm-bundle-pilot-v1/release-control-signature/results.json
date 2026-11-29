@@ -1,0 +1,78 @@
+{
+  "timingComparator": null,
+  "mutant": "signature",
+  "sourceCommit": "bc9aa8d77839bd6d6ab6a96f647601d81f7c303b",
+  "sourceBuildId": "afebc33313adfb83028241e8060763db62eb0f6667d9c192fdb5a9f6af980f14",
+  "sourceDirty": true,
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/release-control-signature-5oiwkvug",
+  "rows": [
+    {
+      "id": "verify-signature-altered",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "VERIFY_APPROVED",
+      "reasonPass": false,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": false,
+      "skipped": false,
+      "elapsedMs": 200.454346,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "c9bc9ed548f43ba22b46534d24e43385ff227437470a131545c55343eae74991",
+        "bundleFileSha256": "1c5c1685d9b7e2646fb5e19fe6bdce5514f3453bb597121ca995fe910d7f217e",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "allow",
+        "reason": "VERIFY_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "c9bc9ed548f43ba22b46534d24e43385ff227437470a131545c55343eae74991",
+        "bundleFileSha256": "dfb186cb29be8aa1542285c3e4567add259171bdb8efa74301073d6735151b29",
+        "artifactSha256": "c9bc9ed548f43ba22b46534d24e43385ff227437470a131545c55343eae74991",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:50:25.770Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5539
+    }
+  ]
+}

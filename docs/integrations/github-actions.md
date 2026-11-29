@@ -1,6 +1,6 @@
 # GitHub Actions
 
-These commands use published pkgxray 1.4.0, verified on npm on 2026-11-29.
+These commands target CLI 1.5.0; use them after npm publication completes.
 
 The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
 
@@ -66,12 +66,12 @@ Dependabot pull requests. Do not replace them with mutable `@main`, `@v4`, or
 
 | What to scan | Command |
 |---|---|
-| npm lockfile | `npx --yes pkgxray@1.4.0 audit package-lock.json` |
-| npm shrinkwrap | `npx --yes pkgxray@1.4.0 audit npm-shrinkwrap.json` |
-| pnpm lockfile | `npx --yes pkgxray@1.4.0 audit pnpm-lock.yaml` |
-| Yarn lockfile | `npx --yes pkgxray@1.4.0 audit yarn.lock` |
-| package manifest | `npx --yes pkgxray@1.4.0 audit package.json` |
-| one exact npm package | `npx --yes pkgxray@1.4.0 guard npm:express@4.21.0` |
+| npm lockfile | `npx --yes pkgxray@1.5.0 audit package-lock.json` |
+| npm shrinkwrap | `npx --yes pkgxray@1.5.0 audit npm-shrinkwrap.json` |
+| pnpm lockfile | `npx --yes pkgxray@1.5.0 audit pnpm-lock.yaml` |
+| Yarn lockfile | `npx --yes pkgxray@1.5.0 audit yarn.lock` |
+| package manifest | `npx --yes pkgxray@1.5.0 audit package.json` |
+| one exact npm package | `npx --yes pkgxray@1.5.0 guard npm:express@4.21.0` |
 
 Prefer a lockfile when one exists: it contains resolved versions. A
 `package.json` range cannot prove which version is installed, so incomplete
@@ -108,7 +108,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "20"
-      - run: npx --yes pkgxray@1.4.0 recheck package-lock.json --format json
+      - run: npx --yes pkgxray@1.5.0 recheck package-lock.json --format json
 ```
 
 ## Reusable workflow

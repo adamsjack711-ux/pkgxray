@@ -72,6 +72,7 @@ async function main() {
   if (process.argv.length !== 3) throw new Error("Usage: check-packed-runtime.js <trusted-unpacked-package-directory>");
   const root = path.resolve(process.argv[2]);
   const pkg = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
+  assert.equal(require(path.join(root, "src/artifact")).BUILD_ID, require("../src/artifact").BUILD_ID, "Packed runtime differs from the validated source build");
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-packed-runtime-"));
   try {
     await fs.writeFile(path.join(cwd, ".pkgxray.json"), "{}\n");
@@ -85,8 +86,20 @@ async function main() {
     const composition = JSON.parse(compose.stdout);
     assert.equal(composition.authorization.installAllowed, false);
     assert.equal(composition.pkgxray.status, "completed");
+    await fs.access(path.join(root, "docs/npm-bundles.md"));
+    const range = require(path.join(root, "src/npm-range"));
+    assert.equal(range.satisfies("1.9.0", "^1.0.0"), true);
+    assert.equal(range.satisfies("2.0.0", "^1.0.0"), false);
+    const bundleHelp = spawnSync(process.execPath, [path.join(root, pkg.bin.pkgxray), "bundle", "--help"], { cwd, env: cleanEnv, encoding: "utf8", timeout: 10000 });
+    assert.equal(bundleHelp.status, 0, bundleHelp.stderr);
+    assert.match(bundleHelp.stderr, /prepare.*verify.*install.*build/);
+    const absent = spawnSync(process.execPath, [path.join(root, pkg.bin.pkgxray), "bundle", "verify", cwd,
+      "--bundle", path.join(cwd, "absent-bundle"), "--policy", path.join(cwd, "absent-policy"),
+      "--trust", path.join(cwd, "absent-trust"), "--audit", path.join(cwd, "bundle-audit.jsonl")], { cwd, env: cleanEnv, encoding: "utf8", timeout: 10000 });
+    assert.equal(absent.status, 3, absent.stderr);
+    assert.equal(JSON.parse(absent.stdout).reason, "BUNDLE_MISSING");
     const launchers = [await checkMcp(root, cwd, pkg.bin["pkgxray-mcp"], [], pkg.version), await checkMcp(root, cwd, pkg.bin.pkgxray, ["mcp-server"], pkg.version)];
-    console.log(JSON.stringify({ version: pkg.version, compose: "review-without-installation-approval", launchers }, null, 2));
+    console.log(JSON.stringify({ version: pkg.version, compose: "review-without-installation-approval", bundle: "help-ranges-and-missing-bundle-refusal", launchers }, null, 2));
   } finally { await fs.rm(cwd, { recursive: true, force: true }); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

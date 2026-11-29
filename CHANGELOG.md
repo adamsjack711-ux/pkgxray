@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0 (2026-11-29) — experimental signed npm dependency bundles
+
+- Add `pkgxray bundle prepare`, `verify`, `install` and `build`, retaining the standalone entrypoint.
+- Export versioned Ed25519 manifests binding project/lock inputs, complete supported dependency sets, archive digests, scanner/policy identity and existing approval receipts.
+- Verify independent signer trust, expiry, revocation and current local policy before offline staged installation; keep lifecycle scripts disabled and verify installed bytes before promotion.
+- Validate npm semver ranges against nearest pinned lockfile versions without resolving new versions; vendor npm node-semver 7.8.5 with ISC license and file-digest inventory.
+- Keep Jev explicitly opted in and advisory, with locally redacted excerpts and scanner-grounded references; never use model output as signing or installation authority.
+- Document the one-runner pilot, unsupported cases and offline revocation limits. Retain frozen acceptance contracts and measured baseline/candidate results.
+
+
 ## 1.4.0 (2026-11-29) — optional Jev review
 
 - Exclude the configured API key from Jev source/filename uploads, expand

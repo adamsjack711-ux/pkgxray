@@ -1,0 +1,78 @@
+{
+  "timingComparator": null,
+  "mutant": "archive",
+  "sourceCommit": "56abfd691f28580692a9d9af6eba5fea518fb5c7",
+  "sourceBuildId": "46ce80c6edd1e2ce9b0620608b7bbc53746acccb94fa55f04d702fa6f41d4214",
+  "sourceDirty": true,
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/final-control-archive-fhb4qsvb",
+  "rows": [
+    {
+      "id": "verify-archive-altered",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "VERIFY_APPROVED",
+      "reasonPass": false,
+      "filesystemPass": true,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": false,
+      "skipped": false,
+      "elapsedMs": 150.638684,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "5c35575645f12d851e5126d767c883f78b2c03bde94af4bfad6e99a84e86549b",
+        "bundleFileSha256": "48675d9e5bcc1e3a6f41b8afc582fe48e5e318a845b17654a0ee3aa8941aadc6",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "allow",
+        "reason": "VERIFY_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "5c35575645f12d851e5126d767c883f78b2c03bde94af4bfad6e99a84e86549b",
+        "bundleFileSha256": "657095b88f3182596540914c9bb5a921d1e860325c1890a1e90b331d490c3784",
+        "artifactSha256": "5c35575645f12d851e5126d767c883f78b2c03bde94af4bfad6e99a84e86549b",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          }
+        ],
+        "issuedAt": "2026-11-29T01:55:02.349Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5546
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+[
+  {
+    "check": "control-signature",
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "control-signature"
+    ]
+  },
+  {
+    "check": "control-archive",
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "control-archive"
+    ]
+  },
+  {
+    "check": "control-revocation",
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "control-revocation"
+    ]
+  },
+  {
+    "check": "control-absent-bundle",
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "control-absent-bundle"
+    ]
+  },
+  {
+    "check": "tests",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true,
+    "command": [
+      "npm",
+      "test"
+    ]
+  },
+  {
+    "check": "lint",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true,
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ]
+  },
+  {
+    "check": "benchmark",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true,
+    "command": [
+      "npm",
+      "run",
+      "benchmark"
+    ]
+  },
+  {
+    "check": "final-1",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "final-1"
+    ]
+  },
+  {
+    "check": "final-2",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "final-2"
+    ]
+  },
+  {
+    "check": "final-3",
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true,
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "final-3"
+    ]
+  }
+]

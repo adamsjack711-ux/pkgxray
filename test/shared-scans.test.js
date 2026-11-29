@@ -30,7 +30,7 @@ test('shared jobs retain resources through owner cancellation and release every 
 });
 
 test('100 actual MCP stdio cold requests share exactly one scan; warm requests share evidence', async t => {
-  const client = start(); t.after(() => client.close()); await client.init();
+  const client = start('static-barrier'); t.after(() => client.close()); await client.init();
   const batch = await Promise.all(Array.from({ length: 100 }, () => call(client, evidence())));
   assert.ok(batch.every(r => r.result?.structuredContent));
   const stats = await client.stats(); assert.equal(stats.scans.scans, 1);

@@ -1,0 +1,9 @@
+{
+  "qualifying": "timing-idle-final.json",
+  "conditions": "Sequential 12 baseline then 12 candidate offline installs with no concurrent test workload; both full platform test runs completed before starting.",
+  "exploratory": [
+    "timing.json",
+    "timing-v2.json"
+  ],
+  "excludedReason": "Exploratory timing overlapped later ancillary validation. Raw measurements are retained, but their static method text is superseded by this conditions record; they are not used for final latency claims."
+}

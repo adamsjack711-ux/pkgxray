@@ -1,0 +1,22 @@
+npm notice run pkgxray@1.3.0 benchmark
+npm notice run node ./benchmark/run.js
+pkgxray calibration benchmark
+=============================
+corpus: 84 cases (36 malicious, 48 benign)
+
+confusion matrix (rows = expected, cols = actual verdict):
+            safe   review  block
+  safe        25       9      0
+  review       1      13      0
+  block        0       0     36
+
+block precision : 100.0%   (of everything blocked, how much is truly malicious)
+block recall    : 100.0%   (of malicious cases, how much got blocked)
+block F1        : 100.0%
+false blocks    : 0   (benign cases wrongly blocked — must be 0)
+full misses     : 0   (malicious cases that passed as safe — must be 0)
+recall drops    : 0   (malware demoted block->review, non-allowlisted — must be 0)
+recall floor    : 36/23 malicious blocking ✓
+known FPs (xfail): 0   (documented heuristic misfires, not yet retuned — tracked, non-gating)
+
+All hard-gate checks passed ✓

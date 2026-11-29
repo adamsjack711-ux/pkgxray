@@ -1,0 +1,2960 @@
+{
+  "method": "Separate post-run checker reads retained scanner snapshots, actual filesystem, JSONL audit records and network system-call traces; no expected outcomes changed.",
+  "rows": [
+    {
+      "run": "final-v2-1",
+      "id": "prepare-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-denied-transitive",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-missing-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-stale-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-registry-outage",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-unsupported-source",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "prepare-unsupported-lock-v2",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-approved",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-lock-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-manifest-input-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-policy-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-archive-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-archive-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-receipt-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-receipt-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-receipt-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-manifest-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-signature-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-signer-unknown",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-signer-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-trust-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-trust-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-policy-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-policy-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-incomplete-bundle",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-bundle-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-scanner-untrusted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-approval-policy-binding",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-receipt-unsupported",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-archive-symlink",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-rotated-signer",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "install-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "install-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "install-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "install-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "install-failure-preserves-previous",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "install-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "build-approved-offline",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "build-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "build-denied-input",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "jev-install-parity-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-bundle-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-1",
+      "id": "verify-bundle-revoked-reformatted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-denied-transitive",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-missing-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-stale-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-registry-outage",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-unsupported-source",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "prepare-unsupported-lock-v2",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-approved",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-lock-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-manifest-input-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-policy-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-archive-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-archive-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-receipt-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-receipt-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-receipt-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-manifest-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-signature-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-signer-unknown",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-signer-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-trust-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-trust-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-policy-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-policy-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-incomplete-bundle",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-bundle-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-scanner-untrusted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-approval-policy-binding",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-receipt-unsupported",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-archive-symlink",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-rotated-signer",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "install-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "install-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "install-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "install-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "install-failure-preserves-previous",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "install-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "build-approved-offline",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "build-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "build-denied-input",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "jev-install-parity-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-bundle-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-2",
+      "id": "verify-bundle-revoked-reformatted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-denied-transitive",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-missing-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-stale-evidence",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-registry-outage",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-unsupported-source",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "prepare-unsupported-lock-v2",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-approved",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-lock-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-manifest-input-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-policy-change",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-archive-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-archive-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-receipt-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-receipt-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-receipt-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-manifest-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-signature-altered",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-signer-unknown",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-signer-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-trust-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-trust-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-policy-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-policy-stale",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-incomplete-bundle",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-bundle-expired",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-scanner-untrusted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-approval-policy-binding",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-receipt-unsupported",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-archive-symlink",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-rotated-signer",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "install-direct-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "install-direct-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "install-transitive-clean",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "install-transitive-warm",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "install-failure-preserves-previous",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "install-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "build-approved-offline",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "build-bundle-missing",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "build-denied-input",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "transitiveTarget": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "advice": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-off",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-on",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-unavailable",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-timeout",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-malformed",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-unsupported-claim",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "jev-install-parity-bad-citation",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-bundle-revoked",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "run": "final-v2-3",
+      "id": "verify-bundle-revoked-reformatted",
+      "checks": {
+        "network": true,
+        "lifecycle": true,
+        "build": true,
+        "filesystem": true,
+        "audit": true,
+        "decisionDigests": true,
+        "artifactReasons": true,
+        "redaction": true,
+        "runtime": true
+      },
+      "passed": true,
+      "skipped": false
+    }
+  ],
+  "passed": 177,
+  "total": 177,
+  "skipped": 0
+}

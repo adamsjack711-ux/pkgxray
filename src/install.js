@@ -6,6 +6,7 @@ const crypto = require("node:crypto");
 const { pathToFileURL } = require("node:url");
 const artifact = require("./artifact");
 const cfg = require("./config");
+const npmRange = require("./npm-range");
 const { guardExtension } = require("./quarantine");
 const { runCapture } = require("./bounded-process");
 
@@ -36,7 +37,7 @@ function validateSpecs(manifest) {
     if (manifest[field] === undefined) continue;
     if (!object(manifest[field])) throw new Error(`Invalid ${field}`);
     for (const [name, spec] of Object.entries(manifest[field])) {
-      if (!NAME.test(name) || typeof spec !== "string" || !spec.trim() || !/^[0-9vVxX*^~<>=| .+-]+$/.test(spec)) {
+      if (!NAME.test(name) || !npmRange.validRange(spec)) {
         throw new Error(`Only registry semver dependencies are supported: ${name}`);
       }
     }
@@ -59,7 +60,7 @@ function validateLock(manifest, lock) {
     // Require exact separators: a package may nest only through node_modules.
     const names = segments.map((part, i) => i === segments.length - 1 ? part : part.slice(0, -1));
     if (names.map(n => `node_modules/${n}`).join("/") !== location) throw new Error(`Invalid locked package path: ${location}`);
-    if (!object(entry) || entry.link || entry.inBundle || !VERSION.test(entry.version)) throw new Error(`Unsupported locked package: ${location}`);
+    if (!object(entry) || entry.link || entry.inBundle || (!VERSION.test(entry.version) || !npmRange.validVersion(entry.version))) throw new Error(`Unsupported locked package: ${location}`);
     const name = entry.name || names.at(-1);
     if (!NAME.test(name) || name !== names.at(-1)) throw new Error("Aliases are not yet supported by enforced install");
     validateSpecs(entry);
@@ -266,6 +267,9 @@ async function installProject(project = ".", options = {}, deps = {}) {
     if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
         !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
     if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");
+    // A trusted caller may revalidate independently managed trust/policy and
+    // durable audit availability immediately before promotion.
+    await deps.beforePromote?.();
     // npm's hidden lock contains temporary file URLs that will no longer exist.
     await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
     const receipt = { schemaVersion: 1, command: "install", manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes),

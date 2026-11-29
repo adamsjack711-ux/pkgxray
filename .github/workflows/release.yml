@@ -132,6 +132,7 @@ jobs:
           npm publish ./release/package.tgz --ignore-scripts --provenance --access public --registry=https://registry.npmjs.org
 
   verify:
+    timeout-minutes: 10
     needs: [validate, publish]
     runs-on: ubuntu-latest
     permissions:

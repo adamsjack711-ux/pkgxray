@@ -178,7 +178,7 @@ async function guardExtension(reference, options = {}) {
   let vulnerabilityScanError = null;
   if (options.vulnerabilityCheck !== false) {
     try {
-      vulnerabilities = await precheckVulnerabilities(resolved, stagedPath);
+      vulnerabilities = await precheckVulnerabilities(resolved, stagedPath, options.vulnerabilityProvider);
     } catch (error) {
       vulnerabilityScanError = error.message;
     }
@@ -1170,7 +1170,13 @@ function fetchJson(url) {
   return require("./http-client").requestJson(url, { headers: { "user-agent": USER_AGENT }, agent: HTTPS_AGENT });
 }
 
-async function precheckVulnerabilities(resolved, stagedPath) {
+async function precheckVulnerabilities(resolved, stagedPath, provider) {
+  // Trusted in-process adapter only; never accepted from submitted package data.
+  if (provider) {
+    const result = await provider(resolved.packageName, resolved.version);
+    if (!Array.isArray(result)) throw new Error("Incomplete local vulnerability evidence");
+    return result;
+  }
   if (Array.isArray(resolved.precheckedVulnerabilities)) {
     return resolved.precheckedVulnerabilities;
   }
