@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "contractId": "trusted-preparation-v1",
+  "contractSha256": "033f51826482e9d41e99e3c75b17e91a7780c838b3192c459e99711872440594",
+  "sourceCommit": "1c5c6e68714674083f2c11a6e976fc90f5f5bf6a",
+  "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+  "preparerBuildId": null,
+  "scannerStable": true,
+  "controllerStable": true,
+  "preparerStable": true,
+  "images": {
+    "producer": {
+      "name": "pkgxray-trusted-preparation:local",
+      "id": "sha256:b570237461fa4288f544f4f28f763ccb68175a778d6c562914c43244d72dcdd4",
+      "architecture": "arm64"
+    },
+    "verifier": {
+      "name": "pkgxray-protected-pr:local",
+      "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+      "architecture": "arm64"
+    }
+  },
+  "scope": "Actual Linux keyed producer and keyless verifier containers on one host; no native host matrix or hosted workflow claim.",
+  "total": 20,
+  "passed": 0,
+  "unsupported": 20,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "TP-001",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-002",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-003",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-004",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 2,
+        "verifyReason": "PR_REVIEW_BLOCKED",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-005",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 3,
+        "verifyReason": "PR_REVIEW_REQUIRED",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-006",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PLAN_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-007",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_INPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-008",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-009",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-010",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-011",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-012",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-013",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_SCAN_INCOMPLETE",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-014",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-015",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-016",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-017",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-018",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-019",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": true,
+        "existingOutputUnchanged": true,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    },
+    {
+      "id": "TP-020",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": true,
+        "existingOutputUnchanged": true,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": null,
+        "prepareReason": null,
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": false,
+      "unsupported": true,
+      "skipped": false,
+      "passed": false,
+      "failure": "Preparation command absent on selected baseline."
+    }
+  ]
+}
