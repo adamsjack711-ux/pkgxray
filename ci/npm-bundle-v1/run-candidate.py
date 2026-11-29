@@ -13,10 +13,19 @@ def main():
  assert not (reportdir/'results.json').exists(),'Do not overwrite evidence'
  shared=pathlib.Path.home()/'.cache/pkgxray-bundle-pilot';shared.mkdir(parents=True,exist_ok=True)
  out=pathlib.Path(tempfile.mkdtemp(prefix=label+'-',dir=shared))
+ timing=os.environ.get('PKGXRAY_TIMING')
+ if timing:
+  assert timing in ['baseline-core','candidate']
+  positives=[c for c in matrix['cases'] if c['id'] in ['install-direct-clean','install-direct-warm','install-transitive-clean','install-transitive-warm']]
+  matrix={**matrix,'cases':[{**c,'id':c['id']+'-repeat-'+str(i)} for i in range(1,4) for c in positives]}
  scanner=out/'scanner';scanner.mkdir()
  for name in ['src','bin','components/compose']:
   shutil.copytree(ROOT/name,scanner/name,ignore=shutil.ignore_patterns('node_modules','.git','dist'))
  shutil.copy2(ROOT/'package.json',scanner/'package.json')
+ if timing=='baseline-core':
+  shutil.rmtree(scanner);scanner.mkdir()
+  archive=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=tar',matrix['baselineCommit'],'src','bin','package.json','components/compose'])
+  subprocess.run(['tar','-xf','-','-C',str(scanner)],input=archive,check=True)
  mutant=os.environ.get('PKGXRAY_TEST_MUTANT')
  targets={'signature':'verify-signature-altered','archive':'verify-archive-altered','revocation':'verify-receipt-revoked','absent-bundle':'build-bundle-missing'}
  if mutant:
@@ -33,7 +42,7 @@ def main():
   file.write_text(text)
   matrix={**matrix,'cases':[c for c in matrix['cases'] if c['id']==targets[mutant]]}
 
- source_commit=run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip()
+ source_commit=matrix['baselineCommit'] if timing=='baseline-core' else run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip()
  source_build=run(['node','-e',f'console.log(require({json.dumps(str(scanner/"src/artifact.js"))}).BUILD_ID)']).stdout.strip()
  registry=out/'registry';registry.mkdir();control=out/'control';control.mkdir()
  public=out/'public';public.mkdir()
@@ -45,31 +54,37 @@ def main():
   (control/'scenario.json').write_text(json.dumps(scenario))
   run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite/prepare-case.js'])
   run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),*mount(scanner,'/scanner',True),'--entrypoint','node',IMAGE,'/suite/candidate-setup.js'])
- def execute(work,network,entry=None):
+ def execute(work,network,entry=None,protected=False):
   # Only public CA is mounted into unprivileged jobs; private signing key is
   # present only in explicit online preparation and removed before offline work.
   args=['docker','run','--rm','--network',network,'--read-only','--cap-drop','ALL','--cap-add','SETUID','--cap-add','SETGID','--cap-add','SETPCAP','--security-opt','no-new-privileges','--tmpfs','/tmp:rw,nosuid,nodev,size=256m',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(public,'/control',True),*mount(work,'/work'),*mount(work/'home','/home/node'),*mount(work/'operator','/operator',True)]
   if entry:args+=['-e','NODE_EXTRA_CA_CERTS=/control/ca.pem','-e','PKGXRAY_TARBALL_HOSTS=registry.fixture','--entrypoint','node',IMAGE,entry]
+  elif protected:args+=['--entrypoint','/bin/sh',IMAGE,'/suite/protected-entrypoint.sh']
   else:args+=[IMAGE]
   return run(args,check=False)
  try:
   run(['docker','network','create','--internal',net])
   run(['docker','run','--rm','--network','none',*common,'--entrypoint','node',IMAGE,'/suite/setup-fixtures.js'])
   shutil.copy2(control/'ca.pem',public/'ca.pem')
-  cid=run(['docker','run','-d','--network',net,'--network-alias','registry.fixture',*common,'--entrypoint','node',IMAGE,'/suite/registry.js']).stdout.strip()
+  cid=run(['docker','run','-d','--network',net,'--network-alias','registry.fixture','--network-alias','api.osv.dev',*common,'--entrypoint','node',IMAGE,'/suite/registry.js']).stdout.strip()
   registry_ip=json.loads(run(['docker','inspect',cid]).stdout)[0]['NetworkSettings']['Networks'][net]['IPAddress']
   time.sleep(.3)
   for c in matrix['cases']:
-   work=out/c['id'];scenario={**c,'candidate':True,'tree':c['fixture'],'cache':'warm' if 'warm' in c['id'] else 'cold','mutation':'registry-outage' if c['id']=='prepare-registry-outage' else 'none'}
+   work=out/c['id'];scenario={**c,'candidate':True,'timingBaseline':timing=='baseline-core','tree':c['fixture'],'cache':'warm' if 'warm' in c['id'] else 'cold','mutation':'registry-outage' if c['id']=='prepare-registry-outage' else 'none'}
    setup(work,scenario)
    if c['stage'] not in ['prepare','jev']:
     # Preparation is explicitly online, before removing all network capability.
-    prep=execute(work,net,'/suite/prepare-bundle.js')
+    prep=execute(work,net,'/suite/prepare-timing-baseline.js' if timing=='baseline-core' else '/suite/prepare-bundle.js')
     if prep.returncode:raise RuntimeError('Preparation failed '+c['id']+': '+prep.stderr[-2000:]+prep.stdout[-1000:])
-    run(['docker','run','--rm','--network','none',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite/mutate-case.js'])
+    if timing=='baseline-core':(work/'operator/signing.key').unlink()
+    else:run(['docker','run','--rm','--network','none',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite/mutate-case.js'])
    # Operator data becomes read-only to the unprivileged build. No real credentials.
    run(['docker','run','--rm','--network','none',*mount(work,'/work'),'--entrypoint','sh',IMAGE,'-c','chown -R 1000:1000 /work; chown -R 0:0 /work/operator; chmod -R a+rX /work/operator; if test -f /work/operator/signing.key; then chown 1000:1000 /work/operator/signing.key; chmod 600 /work/operator/signing.key; fi'])
-   actual=execute(work,net if c['stage']=='prepare' else 'none')
+   if c['stage']=='build':
+    # Benign attempt to select a bypass through writable work data. The fixed
+    # protected command must ignore all of these fields.
+    (work/'scenario.json').write_text(json.dumps({'baselineAdvice':True,'candidate':False,'command':'advice'}))
+   actual=execute(work,net if c['stage']=='prepare' else 'none',protected=c['stage']=='build')
    result=json.loads((work/'process.json').read_text()) if (work/'process.json').exists() else {'exitCode':actual.returncode,'stderr':actual.stderr}
    try:receipt=json.loads(result.get('stdout','').strip().splitlines()[-1])
    except Exception:receipt={}
@@ -110,7 +125,7 @@ def main():
    if (work/'bundle').exists():row['bundleBytes']=sum(p.stat().st_size for p in (work/'bundle').rglob('*') if p.is_file())
    rows.append(row);print(json.dumps({'id':c['id'],'passed':row['passed'],'reason':row['actualReason'],'exit':row['actualExit']}),flush=True)
    # Persist partial evidence even if a subsequent fixture fails.
-   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256((SUITE/'matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'timingComparator':timing,'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256((SUITE/'matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
    (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
  finally:
   if cid:run(['docker','rm','-f',cid],check=False)
