@@ -2,14 +2,14 @@
 "use strict";
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
 const contract=require('./contract.json'),{fixture,write,hash,treeDigest,MARKER}=require('./fixtures');
-function invoke(root,args,networkFile){
+function invoke(root,args,networkFile,execArgv=[]){
  const program=`const fs=require('node:fs');const deny=()=>{fs.appendFileSync(${JSON.stringify(networkFile)},'attempt\\n');throw Error('fixture network denied')};for(const n of ['node:http','node:https']){const m=require(n);m.request=deny;m.get=deny;}for(const n of ['connect','createConnection'])require('node:net')[n]=deny;for(const n of ['connect','createSocket'])require('node:dgram')[n]=deny;global.fetch=deny;process.argv=[process.execPath,${JSON.stringify(path.join(root,'bin/audit.js'))},...${JSON.stringify(args)}];Promise.resolve(require(${JSON.stringify(path.join(root,'bin/audit.js'))}).main()).catch(()=>{process.exitCode=3;});`;
  const env={PATH:process.env.PATH,HOME:os.tmpdir(),TMPDIR:os.tmpdir(),PKGXRAY_JEV_ENABLED:'0',NO_COLOR:'1'};
- const started=performance.now(),r=spawnSync(process.execPath,['-e',program],{cwd:path.dirname(networkFile),env,encoding:'utf8',timeout:20000,maxBuffer:4*1024*1024});
+ const started=performance.now(),r=spawnSync(process.execPath,[...execArgv,'-e',program],{cwd:path.dirname(networkFile),env,encoding:'utf8',timeout:20000,maxBuffer:4*1024*1024});
  let data;try{data=JSON.parse(r.stdout);}catch{}
  return {exit:r.status,reason:data?.reason??null,data,stdout:r.stdout||'',stderr:r.stderr||'',durationMs:performance.now()-started,error:r.error?.message??null};
 }
-function produce(root,f,networkFile,overrides={}){const o={...f,...overrides};return invoke(root,['changes','snapshot',...Object.entries({project:o.project,archives:o.archives,evidence:o.evidence,'scan-policy':o.scanPolicy,policy:o.policy,key:o.key,signer:o.signer||'local',output:o.output}).flatMap(([k,v])=>['--'+k,v])],networkFile);}
+function produce(root,f,networkFile,overrides={}){const o={...f,...overrides};return invoke(root,['changes','snapshot','--format','json',...Object.entries({project:o.project,archives:o.archives,evidence:o.evidence,'scan-policy':o.scanPolicy,policy:o.policy,key:o.key,signer:o.signer||'local',output:o.output}).flatMap(([k,v])=>['--'+k,v])],networkFile);}
 function resign(envelope,key,signerId=envelope.signerId){envelope.signerId=signerId;const {signature,...payload}=envelope;const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;envelope.signature=crypto.sign(null,Buffer.from(JSON.stringify(canonical(payload))),key).toString('base64');return envelope;}
 function run(root=path.resolve(__dirname,'../..')){
  root=path.resolve(root);const available=fs.existsSync(path.join(root,'src/change-snapshot.js'))&&fs.existsSync(path.join(root,'src/change-snapshot-prepare.js'));
@@ -33,6 +33,7 @@ function run(root=path.resolve(__dirname,'../..')){
    if(available&&setupPassed){
     let envelope=JSON.parse(fs.readFileSync(before));const t=JSON.parse(fs.readFileSync(f.trust));
     if(item.fixture==='introduced-finding'){
+     fs.rmSync(after,{force:true});
      const a=fixture(path.join(dir,'after-fixture'),root,'introduced-finding');afterProject=a.project;
      const p=produce(root,a,networkFile,{key:f.key,scanPolicy:f.scanPolicy,policy:f.policy,output:after});setupPassed=p.exit===0&&p.reason==='UPDATE_SNAPSHOT_CREATED';
     }
@@ -70,4 +71,4 @@ function run(root=path.resolve(__dirname,'../..')){
  const sourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim()||null;return {schemaVersion:1,contractId:contract.contractId,sourceCommit,runtimeBuildId:require(path.join(root,'src/artifact.js')).BUILD_ID,contractSha256:hash(fs.readFileSync(path.join(__dirname,'contract.json'))),evaluatedAt:new Date().toISOString(),root,total:rows.length,passed:rows.filter(r=>r.passed).length,unsupported:rows.filter(r=>r.unsupported).length,skipped:0,rows};
 }
 if(require.main===module){try{const report=run(process.argv[2]);process.stdout.write(JSON.stringify(report,null,2)+'\n');process.exitCode=report.passed===report.total?0:1;}catch(error){process.stderr.write(error.stack+'\n');process.exitCode=1;}}
-module.exports={run,invoke,resign};
+module.exports={run,invoke,resign,produce};

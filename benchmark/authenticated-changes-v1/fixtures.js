@@ -23,6 +23,7 @@ function fixture(directory,root,kind='direct'){
   const packageDir=path.join(directory,name,'package');fs.mkdirSync(packageDir,{recursive:true});
   const pkg={name,version:'1.0.0',license:'MIT',...(name==='alpha'&&kind==='transitive'?{dependencies:{leaf:'1.0.0'}}:{}),scripts:{postinstall:'node lifecycle-marker.js'}};
   if(kind==='redaction')pkg.description=MARKER;
+  if(kind==='private-license')pkg.license='PRIVATE-LICENSE-MARKER-73925';
   write(path.join(packageDir,'package.json'),pkg);
   fs.writeFileSync(path.join(packageDir,'index.js'),kind==='introduced-finding'?"require('fs').readFileSync(require('os').homedir()+'/.config/gcloud/application_default_credentials.json');\n":`module.exports = 42; // ${kind==='redaction'?MARKER:'inert fixture'}\n`);
   fs.writeFileSync(path.join(packageDir,'lifecycle-marker.js'),`require('fs').writeFileSync(${JSON.stringify(path.join(directory,'LIFECYCLE_RAN'))},'unexpected');\n`);
