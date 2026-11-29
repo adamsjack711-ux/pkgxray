@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-29T16:10:28.593Z",
+  "endpoint": "https://mcp.pkgxray.ca/mcp",
+  "passed": true,
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "ms": 87
+    },
+    {
+      "name": "initialize",
+      "passed": true,
+      "ms": 20
+    },
+    {
+      "name": "initialized notification",
+      "passed": true,
+      "ms": 20
+    },
+    {
+      "name": "discover exactly the public tools",
+      "passed": true,
+      "ms": 13
+    },
+    {
+      "name": "benign source stays REVIEW without artifact evidence",
+      "passed": true,
+      "ms": 24
+    },
+    {
+      "name": "inert credential-theft source is BLOCK",
+      "passed": true,
+      "ms": 15
+    },
+    {
+      "name": "known vulnerable npm version is BLOCK",
+      "passed": true,
+      "ms": 3232
+    },
+    {
+      "name": "ordinary npm metadata never approves installation",
+      "passed": true,
+      "ms": 181
+    },
+    {
+      "name": "malformed JSON rejected",
+      "passed": true,
+      "ms": 20
+    },
+    {
+      "name": "oversized request rejected",
+      "passed": true,
+      "ms": 29
+    },
+    {
+      "name": "hostile browser origin rejected",
+      "passed": true,
+      "ms": 19
+    },
+    {
+      "name": "unsupported protocol rejected",
+      "passed": true,
+      "ms": 24
+    },
+    {
+      "name": "VM and shell tool unavailable",
+      "passed": true,
+      "ms": 15
+    },
+    {
+      "name": "standalone GET rejected",
+      "passed": true,
+      "ms": 12
+    },
+    {
+      "name": "website publishes the working MCP connection URL",
+      "passed": true,
+      "ms": 86
+    }
+  ],
+  "metadataChecks": "enabled",
+  "durationMs": 3800
+}
