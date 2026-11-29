@@ -5,5 +5,10 @@
   "completedRows": 20,
   "expectedRows": 32,
   "rawResultsSha256": "11215d705fc9a3453cb42a8a3b882a8830da647e31411e5ea6baab852ccaa160",
-  "rawResultsModified": false
+  "rawResultsModified": false,
+  "remainingRowsUnreported": 12,
+  "releaseGateEligible": false,
+  "driverExit": 1,
+  "infrastructureFailure": "node:fs:2430\n    return binding.writeFileUtf8(\n                   ^\n\nError: EACCES: permission denied, open '/work/operator/policy.json'\n    at Object.writeFileSync (node:fs:2430:20)\n    at write (/optional/setup-case.js:4:62)\n    at Object.<anonymous> (/optional/setup-case.js:56:216)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49 {\n  errno: -13,\n  code: 'EACCES',\n  syscall: 'open',\n  path: '/work/operator/policy.json'\n}\n\nNode.js v22.23.3\n",
+  "runtimeChecksFailed": 0
 }

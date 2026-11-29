@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "Benign source-control removal sensitivity, not original runtime acceptance",
+  "sourceMutated": true,
+  "originalSourceCommit": "583a28957fe21c0c9b413104acbad154492b427f",
+  "originalSourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "mutantSourceCommit": "79b90053a34eb994102702257715c24e9de04361",
+  "mutantSourceBuildId": "0bab5a972c02e1eb2c4261420e990505161e88db0a28fd7b4fb31d5359e366c9",
+  "harnessSnapshotCommit": "0b009010bbe93e2300c7afdfdf1c06d5c73f73ce",
+  "harnessFilesSha256": {
+    "build-fixture.js": "22bd3a89e650d705d03a0707f14e7d440295ebd9bc81c2b5b36e3693c7e5f275",
+    "run.py": "7b38c0857d2e522b1b27fcc5704a2f82230f43baef3838f255ed28b7f4748ae1",
+    "job.js": "81e700bfd2c40fd2927d6c9345331beeabf815035450279ab61d9af1c245d599",
+    "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+    "setup-case.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+    "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+  },
+  "retainedMutantRepository": "/Users/jackadamslovell/.cache/pkgxray-optional-mutants/remove-complete-tree-6y8zgtaa",
+  "controlledChange": {
+    "file": "src/bundle.js",
+    "before": "requireCompleteTree: true,",
+    "after": "requireCompleteTree: false,",
+    "beforeFileSha256": "71135479b97059963424c8eca4a49f00c6d4985aeb7d16e2424b071eb0e12ff7",
+    "afterFileSha256": "67c705252ebc27817d4cafcd7f07972f9b81f961bb54211158469803578f4af4"
+  },
+  "rootSourceModified": false,
+  "finalHarnessModified": false,
+  "frozenContractModified": false,
+  "rawReportFile": "raw-results.json",
+  "rawReportSha256": "0b31290fa502cf91bca634bee33882f998c3b9518b4291d7a592fd2fc8595a58",
+  "childHarnessExit": 1,
+  "detected": 1,
+  "total": 1,
+  "skipped": 0,
+  "releaseGateEligible": false,
+  "actual": {
+    "exit": 0,
+    "reason": "INSTALL_APPROVED",
+    "previousUnchanged": false,
+    "completeSelectedTree": false,
+    "missingSelectedLocations": [
+      "node_modules/fixture-leaf"
+    ],
+    "npmFaultProof": {
+      "realNpmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "realNpmExit": 0,
+      "selectedBefore": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "present": true
+        }
+      ],
+      "removed": "node_modules/fixture-leaf",
+      "missingAfter": true,
+      "selectedAfter": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "present": false
+        }
+      ]
+    },
+    "inetAttempts": 0,
+    "lifecycleRan": false
+  },
+  "privateKeyBytesOrHashesRetainedInReport": false
+}
