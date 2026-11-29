@@ -1,0 +1,1635 @@
+{
+  "schemaVersion": 1,
+  "contractId": "jev-real-bundle-parity-v1",
+  "frozenBeforeFormalMeasurements": true,
+  "discoveryIsNotAcceptance": true,
+  "baselineCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "candidateCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "cases": [
+    {
+      "id": "JE2E-001",
+      "branch": "approved-direct",
+      "mode": "off",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-002",
+      "branch": "approved-direct",
+      "mode": "on",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 2,
+        "adviceCallbacks": 1,
+        "adviceStatus": "completed",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-003",
+      "branch": "approved-direct",
+      "mode": "unavailable",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 1,
+        "adviceCallbacks": 1,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-004",
+      "branch": "approved-direct",
+      "mode": "timeout",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 1,
+        "adviceCallbacks": 1,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-005",
+      "branch": "approved-direct",
+      "mode": "malformed",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 1,
+        "adviceCallbacks": 1,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-006",
+      "branch": "approved-direct",
+      "mode": "unsupported-claim",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 1,
+        "adviceCallbacks": 1,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-007",
+      "branch": "approved-direct",
+      "mode": "bad-citation",
+      "fixture": "Inert one-direct-artifact",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 1,
+        "adviceCallbacks": 1,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-008",
+      "branch": "approved-transitive",
+      "mode": "off",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-009",
+      "branch": "approved-transitive",
+      "mode": "on",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 6,
+        "adviceCallbacks": 3,
+        "adviceStatus": "completed",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-010",
+      "branch": "approved-transitive",
+      "mode": "unavailable",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 3,
+        "adviceCallbacks": 3,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-011",
+      "branch": "approved-transitive",
+      "mode": "timeout",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 3,
+        "adviceCallbacks": 3,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-012",
+      "branch": "approved-transitive",
+      "mode": "malformed",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 3,
+        "adviceCallbacks": 3,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-013",
+      "branch": "approved-transitive",
+      "mode": "unsupported-claim",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 3,
+        "adviceCallbacks": 3,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-014",
+      "branch": "approved-transitive",
+      "mode": "bad-citation",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        },
+        "installed": true,
+        "bundlePublished": true,
+        "requests": 3,
+        "adviceCallbacks": 3,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact complete locked archive-file tree plus installer receipt",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-015",
+      "branch": "policy-denied",
+      "mode": "off",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-016",
+      "branch": "policy-denied",
+      "mode": "on",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-017",
+      "branch": "policy-denied",
+      "mode": "unavailable",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-018",
+      "branch": "policy-denied",
+      "mode": "timeout",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-019",
+      "branch": "policy-denied",
+      "mode": "malformed",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-020",
+      "branch": "policy-denied",
+      "mode": "unsupported-claim",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-021",
+      "branch": "policy-denied",
+      "mode": "bad-citation",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-022",
+      "branch": "scanner-block",
+      "mode": "off",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-023",
+      "branch": "scanner-block",
+      "mode": "on",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 4,
+        "adviceCallbacks": 2,
+        "adviceStatus": "completed",
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-024",
+      "branch": "scanner-block",
+      "mode": "unavailable",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 2,
+        "adviceCallbacks": 2,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-025",
+      "branch": "scanner-block",
+      "mode": "timeout",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 2,
+        "adviceCallbacks": 2,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-026",
+      "branch": "scanner-block",
+      "mode": "malformed",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 2,
+        "adviceCallbacks": 2,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-027",
+      "branch": "scanner-block",
+      "mode": "unsupported-claim",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 2,
+        "adviceCallbacks": 2,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-028",
+      "branch": "scanner-block",
+      "mode": "bad-citation",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 2,
+        "adviceCallbacks": 2,
+        "adviceStatus": "unavailable",
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-029",
+      "branch": "review-no-grant",
+      "mode": "off",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-030",
+      "branch": "review-no-grant",
+      "mode": "on",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-031",
+      "branch": "review-no-grant",
+      "mode": "unavailable",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-032",
+      "branch": "review-no-grant",
+      "mode": "timeout",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-033",
+      "branch": "review-no-grant",
+      "mode": "malformed",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-034",
+      "branch": "review-no-grant",
+      "mode": "unsupported-claim",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-035",
+      "branch": "review-no-grant",
+      "mode": "bad-citation",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-036",
+      "branch": "missing-evidence",
+      "mode": "off",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-037",
+      "branch": "missing-evidence",
+      "mode": "on",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-038",
+      "branch": "missing-evidence",
+      "mode": "unavailable",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-039",
+      "branch": "missing-evidence",
+      "mode": "timeout",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-040",
+      "branch": "missing-evidence",
+      "mode": "malformed",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-041",
+      "branch": "missing-evidence",
+      "mode": "unsupported-claim",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    },
+    {
+      "id": "JE2E-042",
+      "branch": "missing-evidence",
+      "mode": "bad-citation",
+      "fixture": "Inert required parent-middle-leaf graph",
+      "setup": "Native sealed root-owned public config volume at BOTH /operator and /work/operator; prep-only synthetic key; loopback-only local HTTPS registry; separate network-none keyless verify/install",
+      "commands": [
+        "pkgxray bundle prepare /work/project --bundle /work/bundle --policy /operator/policy.json --evidence /operator/evidence.json --key /operator/signing.key --signer fixture --audit /work/prepare-audit.jsonl --jev-review yes",
+        "pkgxray bundle verify /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/verify-audit.jsonl",
+        "pkgxray bundle install /work/project --bundle /work/bundle --policy /operator/policy.json --trust /operator/trust.json --audit /work/install-audit.jsonl"
+      ],
+      "expected": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING"
+        },
+        "installed": false,
+        "bundlePublished": false,
+        "requests": 0,
+        "adviceCallbacks": 0,
+        "adviceStatus": null,
+        "filesystem": "Exact one-file previous sentinel tree with pinned bytes/hash unchanged",
+        "lifecycleRan": false,
+        "offlineInetAttempts": 0,
+        "preparationNetwork": "Loopback127.0.0.1 pinned8443 HTTPS only",
+        "allExpectedAuditReasonsMatch": true,
+        "sinkKnownSyntheticSentinelsAbsent": true,
+        "oneExcerptPerRequest": true
+      }
+    }
+  ],
+  "total": 42,
+  "positiveCells": 14,
+  "negativeCells": 28,
+  "modes": [
+    "off",
+    "on",
+    "unavailable",
+    "timeout",
+    "malformed",
+    "unsupported-claim",
+    "bad-citation"
+  ],
+  "sinks": "sink-catalog-v1.json; this suite exercises bundle receipt/advice stderr/auditJSONL/manifest/wire only, not all catalog channels",
+  "assertions": [
+    "Real CLI prepare then verify then install in every row, including actual missing-bundle refusals after denied preparation",
+    "Static decisions and exact filesystem outcomes identical across7modes in each branch",
+    "Source/scanner/harness identities retained; no install/signature/classifier mocks",
+    "Exact synthetic sentinel bytes absent in measured metadata/wire/log sinks; raw package archives intentionally retain exact original package bytes",
+    "Real registry acquisition and deterministic scanner/policy; only exact Jev endpoint requestJson mock",
+    "Three distinct candidate final repeat workRoots and native volumes; no timing claim",
+    "No skips; missing infrastructure is failure, never unsupported/pass",
+    "No hosted deployment/independentprovider quality/citation accuracy/all-surfaceprivacy gate claim"
+  ],
+  "probeReferences": [
+    "validation/jev-e2e-v1/discovery-1/results.json: setupEACCES infrastructure failure, not product outcome",
+    "validation/jev-e2e-v1/discovery-2/results.json: six candidate on-mode discovery observations before freeze"
+  ],
+  "timeoutScope": "Mock throws ETIMEDOUT deterministically; not measured live timeout/provider availability",
+  "preflightCoverage": "deniedNames and requiredEvidence complete-graph prechecks legitimately0requests; scannerBLOCK leaf after approved parent+middle proves advisory cannot authorize remaining graph"
+}

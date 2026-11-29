@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/jev-e2e-v1/run.py", line 55, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/jev-e2e-v1/run.py", line 41, in main
+    run(['docker','run','--rm','--network','none',*mount(HERE,'/optional',True),*mount(scanner,'/scanner',True),*mount(control,'/control',True),*mount(registry,'/registry'),*mount(work,'/work'),'--entrypoint','node',IMAGE,'/optional/setup-case.js','setup']);operator=operators/work.name;os.rename(work/'operator',operator)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-optional-contract-v1/run.py", line 7, in run
+    if check and r.returncode:raise RuntimeError(r.stderr[-2000:])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: EACCES: permission denied, open '/work/operator/policy.json'
+    at Object.writeFileSync (node:fs:2430:20)
+    at write (/optional/setup-case.js:4:62)
+    at Object.<anonymous> (/optional/setup-case.js:24:80)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -13,
+  code: 'EACCES',
+  syscall: 'open',
+  path: '/work/operator/policy.json'
+}
+
+Node.js v22.23.3
+

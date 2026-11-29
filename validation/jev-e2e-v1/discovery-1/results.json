@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "discovery probes, not frozen acceptance results",
+  "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "launcherCommit": "1fed8df0a8f7909adea75d64b5254d257ce1d3d3",
+  "contractSha256": null,
+  "harnessFilesSha256": {
+    "run.py": "e8dfbc3a6c40aee76592817655e803a1399122503d7458f669601baeb1356126",
+    "job.js": "1350ea7b0dd07a5d1eefc6d383dcdee6717cce60eb829c168f93d382e27d2e92",
+    "sink-catalog-v1.json": "43b018b50c136dbc63d364bcc62643de57b5cee88005d491786d6a06e7e7206a",
+    "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+    "setup-case.js": "364838794e3a9f941fa3b2cfe5cd89efe0fcd32b93cac32c78c5591a10c92929",
+    "setup-base.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+    "mock-provider.js": "9666e239407acbcf67529807ad18048d5bd5a1e55b42bd9bd24ea2be9c50d994",
+    "sink-catalog-v1.sha256": "bf58379bfb4a00b52802828565f1231555292471a910b066b9921de7321026ea",
+    "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+  },
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/discovery-1-8cvhl8v1",
+  "rows": [],
+  "operatorVolumes": {},
+  "infrastructureFailure": "node:fs:2430\n    return binding.writeFileUtf8(\n                   ^\n\nError: EACCES: permission denied, open '/work/operator/policy.json'\n    at Object.writeFileSync (node:fs:2430:20)\n    at write (/optional/setup-case.js:4:62)\n    at Object.<anonymous> (/optional/setup-case.js:24:80)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49 {\n  errno: -13,\n  code: 'EACCES',\n  syscall: 'open',\n  path: '/work/operator/policy.json'\n}\n\nNode.js v22.23.3\n",
+  "total": 0,
+  "passed": null,
+  "skipped": 0
+}
