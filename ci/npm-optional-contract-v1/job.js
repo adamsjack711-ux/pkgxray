@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),{spawnSync,fork}=require('node:child_process');
+const scenario=JSON.parse(fs.readFileSync('/work/scenario.json')),command=process.argv[2];
+async function main(){let registry;try{
+ if(command==='prepare'){registry=fork('/optional/registry.js',[],{stdio:['ignore','ignore','ignore','ipc']});await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Registry unavailable')),5000);registry.on('message',m=>{if(m==='ready'){clearTimeout(timer);resolve();}});registry.on('exit',()=>{clearTimeout(timer);reject(Error('Registry failed'));});});}
+ const args=['/scanner/bin/audit.js','bundle',command,'/work/project','--bundle','/work/bundle','--policy','/operator/policy.json','--trust','/operator/trust.json','--audit','/work/'+command+'-audit.jsonl'];if(command==='prepare')args.push('--evidence','/operator/evidence.json','--key','/operator/signing.key','--signer','fixture');if(command==='build')args.push('--runner-config','/operator/runner.json');
+ const start=process.hrtime.bigint(),result=spawnSync(process.execPath,args,{cwd:'/work/project',encoding:'utf8',timeout:60000,maxBuffer:2*1024*1024});const status=fs.readFileSync('/proc/self/status','utf8'),mounts=fs.readFileSync('/proc/self/mountinfo','utf8');
+ const value={exitCode:result.status,error:result.error?.code??null,stdout:result.stdout,stderr:result.stderr,elapsedMs:Number(process.hrtime.bigint()-start)/1e6,uid:process.getuid(),capabilities:status.match(/^CapEff:\s*(\S+)/m)?.[1],noNewPrivileges:status.match(/^NoNewPrivs:\s*(\S+)/m)?.[1],operatorMountReadOnly:mounts.split('\n').some(l=>{const p=l.split(' ');return p[4]==='/operator'&&p[5].split(',').includes('ro');}),signingKeyAbsent:!fs.existsSync('/operator/signing.key'),networkInterfaces:Object.keys(require('node:os').networkInterfaces()),command:args};fs.writeFileSync('/work/'+command+'-process.json',JSON.stringify(value));process.exitCode=result.status??1;
+ }finally{registry?.kill();}}
+main().catch(()=>{fs.writeFileSync('/work/'+command+'-infrastructure-error','trusted fixture operation unavailable');process.exitCode=1;});

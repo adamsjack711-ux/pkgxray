@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');fs.writeFileSync('/work/BUILD-INVOKED','trusted build entered');const lock=JSON.parse(fs.readFileSync(path.join(process.cwd(),'package-lock.json')));for(const location of Object.keys(lock.packages).filter(Boolean))if(require(path.join(process.cwd(),location))!==42)throw Error('Wrong fixture bytes');fs.writeFileSync('/work/BUILD-RAN','complete approved offline tree');
