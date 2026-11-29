@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "contractId": "authenticated-changes-v1.1",
+  "frozenBeforeFix": "6616e04",
+  "cases": [
+    {
+      "id": "ACS-029",
+      "stage": "compare",
+      "fixture": "revoke-producer-identity",
+      "setup": "Produce a complete snapshot using CLI; take exact returned snapshotSha256 (do not recompute it), add that string to independently supplied current trust.revokedSnapshots; compare the snapshot.",
+      "command": "snapshot then authenticated-compare",
+      "expected": {
+        "producerExit": 0,
+        "producerReason": "UPDATE_SNAPSHOT_CREATED",
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_REVOKED",
+        "status": "unavailable",
+        "verdict": "review",
+        "installationApproved": false,
+        "projectFilesChanged": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "No authenticated producer at bafd45b; not passed or skipped."
+      }
+    }
+  ]
+}
