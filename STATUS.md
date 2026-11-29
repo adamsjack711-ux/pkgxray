@@ -14,6 +14,18 @@ feedback from 5–10 human users before another feature announcement.
 - Lead with agent install safety and no-key MCP setup. Keep optional hosted Jev
   in the integration docs with upload boundaries and affiliation disclosure.
 
+## Shipped in this pass
+
+- [PR #119](https://github.com/adamsjack711-ux/pkgxray/pull/119) merged the first-run,
+  documentation and Action changes. The corrected website is deployed.
+- The real GitHub Action is available as `adamsjack711-ux/pkgxray@v1`; CI smoke
+  passed on Linux, macOS and Windows. The [Marketplace listing](https://github.com/marketplace/actions/pkgxray-package-security) is published.
+- Discussions is enabled, five contributor issues are open, the profile README
+  is updated, and the existing profile pin was verified.
+- The [awesome-security PR](https://github.com/sbilly/awesome-security/pull/872)
+  and [remote MCP PR](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6463)
+  are open. Other directory requirements are in [submission status](docs/promotion/submission-status.md).
+
 ## Open launch gates
 
 - Observe 5–10 real users connecting MCP and handling SAFE, REVIEW and BLOCK.
