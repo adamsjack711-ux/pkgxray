@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "harnessCommit": "a469fce4fd6a1a5a19faf3e95d06d0f370a6be1a",
+  "harnessFilesSha256": {
+    "build-fixture.js": "22bd3a89e650d705d03a0707f14e7d440295ebd9bc81c2b5b36e3693c7e5f275",
+    "run.py": "7b38c0857d2e522b1b27fcc5704a2f82230f43baef3838f255ed28b7f4748ae1",
+    "job.js": "81e700bfd2c40fd2927d6c9345331beeabf815035450279ab61d9af1c245d599",
+    "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+    "setup-case.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+    "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+  },
+  "contractId": "npm-complete-optionals-v1",
+  "matrixSha256": "43af74d9d2142ded4b44a0e3c4f06f0493e15ab94023e5dcbe3fc2fc19f416f2",
+  "harnessBoundaryContractSha256": "c0199c5287dbce0497421924c23babdd4e3a91280e694538e093a09724a5d871",
+  "harnessBoundarySupplementSha256": "7fe546e5e65321329ff801564619d9c6c7cddbb21e2c51e056b55c4fcb4e384f",
+  "sourceCommit": "583a28957fe21c0c9b413104acbad154492b427f",
+  "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu",
+  "preparationNetwork": "none with in-container 127.0.0.1:8443 HTTPS fixture",
+  "offlineNetwork": "none; no registry/private key mounts",
+  "operatorSources": {
+    "OC-026": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-sources/OC-026"
+  },
+  "operatorVolumes": {
+    "OC-026/prepare": {
+      "name": "pkgxray-optional-operator-3b79324f17e94b39950c31dca79d9a1b",
+      "source": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-sources/OC-026",
+      "sourceOutsideWork": true,
+      "readOnlyAliases": [
+        "/operator",
+        "/work/operator"
+      ],
+      "removed": true,
+      "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-public-snapshots/OC-026/prepare",
+      "publicFilesSha256": {
+        "trust.json": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956",
+        "evidence.json": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689",
+        "policy.json": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838",
+        "runner.json": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+      }
+    },
+    "OC-026/install": {
+      "name": "pkgxray-optional-operator-5a1fe6e43bee4f908da1a45cac0fef92",
+      "source": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-sources/OC-026",
+      "sourceOutsideWork": true,
+      "readOnlyAliases": [
+        "/operator",
+        "/work/operator"
+      ],
+      "removed": true,
+      "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-public-snapshots/OC-026/install",
+      "publicFilesSha256": {
+        "trust.json": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956",
+        "evidence.json": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689",
+        "policy.json": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838",
+        "runner.json": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "OC-026",
+      "stage": "install",
+      "group": "negative",
+      "cache": "cold",
+      "expected": {
+        "exitCode": 3,
+        "reason": "INSTALL_TREE_INCOMPLETE",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "actualStage": "install",
+      "actualExit": 3,
+      "actualReason": "INSTALL_TREE_INCOMPLETE",
+      "unsupported": false,
+      "unsupportedReason": null,
+      "passed": true,
+      "skipped": false,
+      "preparation": {
+        "exit": 0,
+        "reason": "PREPARE_APPROVED"
+      },
+      "reasonPass": true,
+      "filesystemPass": true,
+      "completeSelectedTree": false,
+      "missingSelectedLocations": [
+        "node_modules/fixture-leaf"
+      ],
+      "skippedLocations": [],
+      "previousUnchanged": true,
+      "previousSentinel": {
+        "expectedSha256": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a",
+        "actualSha256": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a",
+        "exactSingleRegularFileTree": true,
+        "unchanged": true
+      },
+      "boundaryProof": {
+        "before": {
+          "statusFile": "install-runtime-status.before.txt",
+          "statusSha256": "baf3769855785bcd8e96e7bdb48db48073d79784043ce60aebcae6375854badc",
+          "mountinfoFile": "install-mountinfo.before.txt",
+          "mountinfoSha256": "ad8f4d16ffb54df906f8c804d10ec7e599c095c32d124eece93d36932515ce45",
+          "aliases": {
+            "/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": false
+              }
+            },
+            "/work/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": false
+              }
+            }
+          }
+        },
+        "after": {
+          "statusFile": "install-runtime-status.after.txt",
+          "statusSha256": "8d632c358b2131269b4b902a5a3f3037a297c0eb451918e53f96ab897dee8933",
+          "mountinfoFile": "install-mountinfo.after.txt",
+          "mountinfoSha256": "ad8f4d16ffb54df906f8c804d10ec7e599c095c32d124eece93d36932515ce45",
+          "aliases": {
+            "/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": false
+              }
+            },
+            "/work/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": false
+              }
+            }
+          }
+        }
+      },
+      "preparationBoundaryProof": {
+        "before": {
+          "statusFile": "prepare-runtime-status.before.txt",
+          "statusSha256": "a32f3c5ada02bf312bd4ea2e12fa14ff09aba5355df234fbb19125ad1f0223f1",
+          "mountinfoFile": "prepare-mountinfo.before.txt",
+          "mountinfoSha256": "a1ff7568c2e2777790ce34d9c338072d1f4836c7ac252a5c8eeadf2cb076faeb",
+          "aliases": {
+            "/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": true,
+                "chmodBlocked": true,
+                "chmodErrorCode": "EROFS",
+                "uid": 1000,
+                "mode": "0600",
+                "regular": true
+              }
+            },
+            "/work/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": true,
+                "chmodBlocked": true,
+                "chmodErrorCode": "EROFS",
+                "uid": 1000,
+                "mode": "0600",
+                "regular": true
+              }
+            }
+          }
+        },
+        "after": {
+          "statusFile": "prepare-runtime-status.after.txt",
+          "statusSha256": "d6dca4514241441668d5a26e5af56fdb7d82e4c8e71b5c80275e8f5cf7144032",
+          "mountinfoFile": "prepare-mountinfo.after.txt",
+          "mountinfoSha256": "a1ff7568c2e2777790ce34d9c338072d1f4836c7ac252a5c8eeadf2cb076faeb",
+          "aliases": {
+            "/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": true,
+                "chmodBlocked": true,
+                "chmodErrorCode": "EROFS",
+                "uid": 1000,
+                "mode": "0600",
+                "regular": true
+              }
+            },
+            "/work/operator": {
+              "directory": {
+                "uid": 0,
+                "mode": "0755",
+                "regular": true
+              },
+              "files": {
+                "policy.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838"
+                },
+                "trust.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956"
+                },
+                "evidence.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689"
+                },
+                "runner.json": {
+                  "chmodBlocked": true,
+                  "chmodErrorCode": "EROFS",
+                  "uid": 0,
+                  "gid": 0,
+                  "mode": "0444",
+                  "regular": true,
+                  "writable": false,
+                  "sha256": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+                }
+              },
+              "key": {
+                "present": true,
+                "chmodBlocked": true,
+                "chmodErrorCode": "EROFS",
+                "uid": 1000,
+                "mode": "0600",
+                "regular": true
+              }
+            }
+          }
+        }
+      },
+      "preparationRuntimePass": true,
+      "preparationProcessSha256": "98df56d3bc3e5eb345092aeb3ae92f45fa237614cab94d14e3decf8e6c413e34",
+      "operationProcessSha256": "2bc457b4fce398ecfd473574d4fa12a4fac4cf0966d0c340dff50a199b951ba0",
+      "operatorVolume": {
+        "name": "pkgxray-optional-operator-5a1fe6e43bee4f908da1a45cac0fef92",
+        "source": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-sources/OC-026",
+        "sourceOutsideWork": true,
+        "readOnlyAliases": [
+          "/operator",
+          "/work/operator"
+        ],
+        "removed": true,
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/traced-smoke-OC026-ptscu0iu/operator-public-snapshots/OC-026/install",
+        "publicFilesSha256": {
+          "trust.json": "8559c2475947879156e29e0f9c997e4c0ed83e9be4520e8bd14495f28cc80956",
+          "evidence.json": "096bdbcffc899df3220a0eb3b4e0cf671632534b1fd029140a70e1ac368ce689",
+          "policy.json": "64b5c78c09cd7c18701f1a9883952ac7c59ccfdd0b0c4b1974457849a1b81838",
+          "runner.json": "10d86d960bff905e1b3f19a76a60546c57f550490f5fec69d604dfd12f96aa74"
+        }
+      },
+      "installedFiles": {
+        "node_modules/PREVIOUS": "0326653f8f3f844ea4e1d9239b2f53429d97f25b0d0bf84ff6211f42e9c8ee6a"
+      },
+      "expectedFiles": {
+        "node_modules/fixture-leaf/package.json": "9e5fc254b369d75457fd4662aafbc640b575b05e28b11fec39d91aa343609e85",
+        "node_modules/fixture-leaf/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+        "node_modules/fixture-leaf/install.js": "db5baac5214afdb0761afd161f2f973b4d9bcdbbf9449c455023bb6482528751"
+      },
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "preparationLoopbackOnly": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture:8443"
+        }
+      ],
+      "exactRegistryRoute": true,
+      "runtimePass": true,
+      "auditPass": true,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "deny",
+        "bundleSha256": "a6ce092f71ac9d9c18543099cac09bda7bb8b90c9a0030d7da713e556da6f9d2",
+        "reason": "INSTALL_TREE_INCOMPLETE",
+        "artifactDigest": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc",
+        "inputSha256": "a581dd1fe82f9efd32444e1e293567bf94dde92a84b8e46a0657b4d6cf8e7c02",
+        "artifactSha256": "a6ce092f71ac9d9c18543099cac09bda7bb8b90c9a0030d7da713e556da6f9d2",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "be09b5dddfc57c237aefb90af2465fe87cfecbd3369fdc123916d70ecb2367fc"
+          }
+        ],
+        "issuedAt": "2026-11-29T23:04:27.160Z"
+      },
+      "warmCacheEvidence": [],
+      "npmFaultProof": {
+        "realNpmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+        "realNpmExit": 0,
+        "selectedBefore": [
+          {
+            "location": "node_modules/fixture-leaf",
+            "present": true
+          }
+        ],
+        "removed": "node_modules/fixture-leaf",
+        "missingAfter": true,
+        "selectedAfter": [
+          {
+            "location": "node_modules/fixture-leaf",
+            "present": false
+          }
+        ]
+      },
+      "npmFaultProofPass": true,
+      "elapsedMs": 1244.8271,
+      "stderr": ""
+    }
+  ],
+  "total": 1,
+  "passed": 1,
+  "unsupported": 0,
+  "skipped": 0
+}
