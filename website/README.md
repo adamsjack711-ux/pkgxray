@@ -69,7 +69,10 @@ npx wrangler pages deploy . --project-name=pkgxray --branch=main
 The preparation step adds Cloudflare `email_off` comments to generated HTML
 that does not already have them. This preserves npm `package@version` examples
 on the custom domain without changing frozen historical source pages or data.
-Use a new empty release directory for each run.
+Use a new empty release directory for each run. The mirror’s Cloudflare Git
+build command is `node prepare-deploy.mjs _site`, with output directory `_site`;
+this keeps automatic and direct deployments consistent. The staging helper
+excludes Git metadata, dependency directories and previous release output.
 
 Custom domains attach under the project's **Custom domains** tab in the
 Cloudflare dashboard.
