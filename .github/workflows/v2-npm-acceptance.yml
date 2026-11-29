@@ -1,0 +1,177 @@
+name: v2 npm bundle acceptance
+
+# One managed Linux/Node22 pilot. This is not the native 12-cell OS/Node matrix.
+# No publish credentials, accounts, production services or target packages enter
+# the test containers. Online image construction precedes isolated fixture jobs.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/**"
+      - "bin/**"
+      - "components/compose/**"
+      - "package.json"
+      - "ci/npm-bundle-v1/**"
+      - "ci/npm-bundle-v2/**"
+      - "ci/npm-bundle-compat-v1/**"
+      - ".github/workflows/v2-npm-acceptance.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  one-linux-node22-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PKGXRAY_V2_PREFIX: ci-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      PKGXRAY_EXPECTED_SOURCE: ${{ github.sha }}
+      PKGXRAY_JEV_REVIEW: "0"
+      TYPESAFE_API_KEY: ""
+      PKGXRAY_JEV_KEY_FILE: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+
+      - name: Build fixture image (explicit online preparation)
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation/v2-ci
+          docker build --pull --tag pkgxray-bundle-pilot:local ci/npm-bundle-v1 2>&1 | tee validation/v2-ci/image-build.log
+          docker image inspect pkgxray-bundle-pilot:local > validation/v2-ci/image.json
+          docker run --rm --network none --entrypoint node pkgxray-bundle-pilot:local -e 'const value={platform:process.platform,arch:process.arch,node:process.version};console.log(JSON.stringify(value));if(value.platform!=="linux"||!value.node.startsWith("v22."))process.exit(1)' | tee validation/v2-ci/runner.json
+
+      - name: Run unchanged84 and peer30 cases three times
+        timeout-minutes: 21
+        shell: bash
+        run: |
+          set -euo pipefail
+          failures=0
+          for iteration in 1 2 3; do
+            frozen_label="${PKGXRAY_V2_PREFIX}-r${iteration}-frozen"
+            peer_label="${PKGXRAY_V2_PREFIX}-r${iteration}-peers"
+            if ! PKGXRAY_BUNDLE_V2=all python3 ci/npm-bundle-v1/run-candidate.py "$frozen_label" 2>&1 | tee "validation/v2-ci/${frozen_label}.log"; then
+              failures=1
+            fi
+            if ! python3 ci/npm-bundle-compat-v1/run.py "$peer_label" 2>&1 | tee "validation/v2-ci/${peer_label}.log"; then
+              failures=1
+            fi
+          done
+          # Collect all three repetitions, but never turn a failed suite green.
+          exit "$failures"
+
+      - name: Independently recheck audit, network and artifact bytes
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation/v2-ci
+          failures=0
+          frozen_labels=()
+          peer_labels=()
+          reports=()
+          for iteration in 1 2 3; do
+            frozen_label="${PKGXRAY_V2_PREFIX}-r${iteration}-frozen"
+            peer_label="${PKGXRAY_V2_PREFIX}-r${iteration}-peers"
+            frozen_labels+=("$frozen_label")
+            peer_labels+=("$peer_label")
+            reports+=("validation/npm-bundle-pilot-v1/${frozen_label}/results.json" "validation/v2-bundle-portability/${peer_label}/results.json")
+          done
+          if ! PKGXRAY_RECHECK_OUTPUT=validation/v2-ci/frozen-independent.json python3 ci/npm-bundle-v1/recheck-results.py "${frozen_labels[@]}" 2>&1 | tee validation/v2-ci/frozen-independent.log; then
+            failures=1
+          fi
+          if ! PKGXRAY_COMPAT_RECHECK_OUTPUT=validation/v2-ci/peer-independent.json python3 ci/npm-bundle-compat-v1/recheck.py "${peer_labels[@]}" 2>&1 | tee validation/v2-ci/peer-independent.log; then
+            failures=1
+          fi
+          # Required root-owned helper: a missing helper is a failed check,
+          # never an optional skip or a duplicate implementation in this job.
+          if ! python3 ci/npm-bundle-v1/recheck-artifacts-v2.py --output validation/v2-ci/artifacts-independent.json "${reports[@]}" 2>&1 | tee validation/v2-ci/artifacts-independent.log; then
+            failures=1
+          fi
+          exit "$failures"
+
+      - name: Require exact342 outcomes and zero skipped acceptance cases
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,sys
+          root=pathlib.Path('.'); output=root/'validation/v2-ci'; output.mkdir(parents=True,exist_ok=True)
+          def contract(file):
+            path=root/file
+            assert hashlib.sha256(path.read_bytes()).hexdigest()==path.with_suffix('.sha256').read_text().split()[0],f'Frozen contract changed: {file}'
+            return json.loads(path.read_text())['cases']
+          frozen=contract('ci/npm-bundle-v1/matrix-v1.json')+contract('ci/npm-bundle-v1/regressions-v1.1.json')+contract('ci/npm-bundle-v2/matrix-v2.json')
+          peers=contract('ci/npm-bundle-compat-v1/matrix-v1.json')+contract('ci/npm-bundle-compat-v1/regressions-v1.1.json')
+          assert len(frozen)==84 and len(peers)==30
+          errors=[];rows=[];builds=set();workroots=set()
+          for iteration in range(1,4):
+            for kind,cases,directory in [('frozen',frozen,'npm-bundle-pilot-v1'),('peers',peers,'v2-bundle-portability')]:
+              label=f"{os.environ['PKGXRAY_V2_PREFIX']}-r{iteration}-{kind}"
+              file=root/'validation'/directory/label/'results.json'
+              try:
+                report=json.loads(file.read_text());actual=report['rows'];builds.add(report['sourceBuildId'])
+                workroot=report['workRoot'];assert pathlib.Path(workroot).is_absolute() and pathlib.Path(workroot).name.startswith(label+'-'),'Unexpected retained workspace'
+                assert workroot not in workroots,'Repeated workspace cannot count as a clean repeat';workroots.add(workroot)
+                assert report['sourceCommit']==os.environ['PKGXRAY_EXPECTED_SOURCE'],'Wrong tested source commit'
+                assert len(actual)==len(cases) and {r['id']for r in actual}=={c['id']for c in cases},'Missing, duplicated or unexpected case'
+                expected={c['id']:c['expected']for c in cases}
+                for row in actual:
+                  assert row['expected']==expected[row['id']],'Expected outcome changed'
+                rows.extend(actual)
+              except (OSError,ValueError,KeyError,AssertionError) as error:
+                errors.append(f'{label}: {error}')
+          if len(builds)!=1:errors.append('Source snapshots do not share one runtime build identity')
+          if len(workroots)!=6:errors.append('Six distinct fresh suite workspaces are required')
+          for name,total in [('frozen',252),('peer',90),('artifacts',342)]:
+            try:
+              report=json.loads((output/f'{name}-independent.json').read_text())
+              assert report['passed']==total and report['total']==total and report['skipped']==0,'Independent denominator/result mismatch'
+              if name=='artifacts':
+                assert report['ready'] is True and not report['inputErrors'],'Artifact byte recheck incomplete'
+                assert report['positiveInstalledCases']=={'passed':66,'total':66},'Installed-byte denominator mismatch'
+                assert report['previousInstallCases']=={'passed':276,'total':276},'Previous-install denominator mismatch'
+                assert len(report['sourceSnapshots'])==6 and all(s['passed'] and s['sourceBuildId'] in builds for s in report['sourceSnapshots']),'Artifact snapshots incomplete'
+            except (OSError,ValueError,KeyError,AssertionError) as error:errors.append(f'{name} independent: {error}')
+          positive=[r for r in rows if r['expected']['exitCode']==0]
+          negative=[r for r in rows if r['expected']['exitCode']!=0]
+          offline=[r for r in rows if r['expected']['network']=='none']
+          result={'scope':'One managed Linux/Node22 pilot; architecture in runner.json; native OS12-cell matrix unmeasured',
+            'sourceCommit':os.environ['PKGXRAY_EXPECTED_SOURCE'],'sourceBuildIds':sorted(builds),'expectedCases':342,
+            'passed':sum(r.get('passed') is True for r in rows),'total':len(rows),'skipped':sum(r.get('skipped',False) for r in rows),
+            'positivePassed':sum(r.get('passed') is True for r in positive),'positiveTotal':len(positive),
+            'unauthorizedNegativeOutcomes':sum(bool(r.get('installedApprovedTree') or r.get('buildInvoked')) for r in negative),'negativeTotal':len(negative),
+            'expectedReasonsMatched':sum(r.get('reasonPass') is True for r in rows),
+            'offlineNoNetwork':sum(r.get('networkPass') is True and r.get('inetAttempts')==0 for r in offline),'offlineTotal':len(offline),
+            'lifecycleExecutions':sum(r.get('lifecycleRan',False) for r in rows),'errors':errors}
+          result['ready']=not errors and result['passed']==342 and result['total']==342 and result['skipped']==0 and result['positivePassed']==159 and result['positiveTotal']==159 and result['negativeTotal']==183 and result['unauthorizedNegativeOutcomes']==0 and result['expectedReasonsMatched']==342 and result['offlineNoNetwork']==204 and result['offlineTotal']==204 and result['lifecycleExecutions']==0
+          (output/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a')as summary:
+            summary.write('## One Linux/Node22 npm bundle pilot\n\n```json\n'+json.dumps(result,indent=2)+'\n```\n')
+          sys.exit(0 if result['ready'] else 1)
+          PY
+
+      - name: Retain raw results, logs and inert fixture proof
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: v2-npm-linux-node22-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            validation/v2-ci/**
+            validation/npm-bundle-pilot-v1/ci-v2-*/**
+            validation/v2-bundle-portability/ci-v2-*/**
+            ~/.cache/pkgxray-bundle-pilot/ci-v2-*/**
+            !~/.cache/pkgxray-bundle-pilot/ci-v2-*/**/signing.key
+            !~/.cache/pkgxray-bundle-pilot/ci-v2-*/**/server.key
