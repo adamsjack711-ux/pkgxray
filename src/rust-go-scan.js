@@ -115,16 +115,24 @@ function within(root, candidate) {
 
 async function readBounded(root, relative, cap) {
   const file = path.join(root, relative);
-  if (!within(root, await fs.realpath(file))) throw new Error("Source path escapes the project root");
+  if (!within(root, file) || await fs.realpath(file) !== file) throw new Error("Source path traverses a filesystem link or escapes the project root");
   const handle = await fs.open(file, constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
   try {
     const before = await handle.stat();
-    if (!before.isFile()) throw new Error("Source is not a regular file");
+    // O_NOFOLLOW covers only the final component. Before reading, bind the
+    // opened descriptor to the expected canonical path and its current inode
+    // so a changed intermediate directory cannot supply outside-root content.
+    const canonical = await fs.realpath(file), current = await fs.lstat(file);
+    if (!before.isFile() || !current.isFile() || canonical !== file || !within(root, canonical) ||
+        current.dev !== before.dev || current.ino !== before.ino) throw new Error("Source changed or traversed a filesystem link before read");
     const buffer = Buffer.alloc(Math.min(before.size, cap) + 1);
     let count = 0;
     while (count < buffer.length) { const read = await handle.read(buffer, count, buffer.length - count, count); if (!read.bytesRead) break; count += read.bytesRead; }
     const after = await handle.stat();
-    if (before.size !== after.size || before.mtimeMs !== after.mtimeMs) throw new Error("Source changed during collection");
+    const afterCanonical = await fs.realpath(file), afterPath = await fs.lstat(file);
+    if (before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs ||
+        afterCanonical !== file || !afterPath.isFile() || afterPath.dev !== before.dev || afterPath.ino !== before.ino ||
+        afterPath.size !== after.size || afterPath.mtimeMs !== after.mtimeMs || afterPath.ctimeMs !== after.ctimeMs) throw new Error("Source changed during collection");
     const truncated = count > cap || before.size > cap;
     const bytes = buffer.subarray(0, Math.min(count, cap));
     if (bytes.includes(0)) throw new Error("Binary content is not inspected as source text");
@@ -138,8 +146,14 @@ async function collectProject(root, explicit, limits, signal) {
   for (let cursor = 0; cursor < directories.length; cursor++) {
     signal?.throwIfAborted();
     const relative = directories[cursor];
-    if (!within(root, await fs.realpath(path.join(root, relative)))) { reasons.push(`Directory escapes the project root: ${relative}`); continue; }
-    for await (const entry of await fs.opendir(path.join(root, relative))) {
+    const directory = path.join(root, relative);
+    try {
+      const stat = await fs.lstat(directory);
+      if (!stat.isDirectory() || !within(root, directory) || await fs.realpath(directory) !== directory) {
+        reasons.push(`Directory changed or traversed a filesystem link: ${relative}`); continue;
+      }
+    } catch { reasons.push(`Directory could not be safely inventoried: ${relative}`); continue; }
+    for await (const entry of await fs.opendir(directory)) {
       if (++entries > limits.maxEntries) { inventoryComplete = false; break; }
       const file = path.posix.join(relative.replace(/\\/g, "/"), entry.name);
       if (entry.isSymbolicLink()) { reasons.push(`Link was not followed: ${file}`); continue; }

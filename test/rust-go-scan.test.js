@@ -14,7 +14,7 @@ async function project(t, files) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-rust-go-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   for (const [name, content] of Object.entries(files)) { await fs.mkdir(path.dirname(path.join(root, name)), { recursive: true }); await fs.writeFile(path.join(root, name), content); }
-  return root;
+  return fs.realpath(root);
 }
 const noAdvisories = async () => ({ vulns: [] });
 const rejectsNetwork = async () => assert.fail("unexpected network call");
@@ -189,4 +189,127 @@ test("cancelled and invalid Jev requests are rejected before reading/querying", 
   await assert.rejects(scanRustGo(root, { jevReview: true, osvRequest: rejectsNetwork }), /jevReview/);
   const controller = new AbortController(); controller.abort();
   await assert.rejects(scanRustGo(root, { signal: controller.signal, osvRequest: rejectsNetwork }), /abort/i);
+});
+
+test("an intermediate directory swapped before open cannot supply outside-root source to Jev", async t => {
+  const root = await project(t, { "Cargo.lock": cargo(), "src/mod.rs": "pub const VALUE: u8 = 1;" });
+  const outside = await project(t, { "mod.rs": "outside-open-swap-secret-marker" });
+  const target = path.join(root, "src/mod.rs"), realOpen = fs.open;
+  let intercepted = false, sourceReads = 0;
+  t.mock.method(fs, "open", async (file, ...args) => {
+    if (file === target && !intercepted) {
+      intercepted = true;
+      await fs.rename(path.join(root, "src"), path.join(root, "original-src"));
+      await fs.symlink(outside, path.join(root, "src"));
+      const handle = await realOpen(file, ...args), read = handle.read.bind(handle);
+      t.mock.method(handle, "read", async (...readArgs) => { sourceReads++; return read(...readArgs); });
+      return handle;
+    }
+    return realOpen(file, ...args);
+  });
+  const result = await scanRustGo(root, { vulnerabilityCheck: false, jevReview: "preview", jevOptions: { request: rejectsNetwork } });
+  assert.equal(intercepted, true);
+  assert.equal(sourceReads, 0);
+  assert.equal(result.sourceCoverage.complete, false);
+  assert.equal(result.sourceFiles["src/mod.rs"], undefined);
+  assert.ok(!JSON.stringify(result).includes("outside-open-swap-secret-marker"));
+});
+
+test("a replaced canonical file inode is rejected before its descriptor is read", async t => {
+  const root = await project(t, { "Cargo.lock": cargo(), "mod.rs": "pub const VALUE: u8 = 1;" });
+  const target = path.join(root, "mod.rs"), realOpen = fs.open;
+  let intercepted = false, sourceReads = 0;
+  t.mock.method(fs, "open", async (file, ...args) => {
+    const handle = await realOpen(file, ...args);
+    if (file === target && !intercepted) {
+      intercepted = true;
+      await fs.rename(target, path.join(root, "old-mod.rs"));
+      await fs.writeFile(target, "replacement-source-marker");
+      const read = handle.read.bind(handle);
+      t.mock.method(handle, "read", async (...readArgs) => { sourceReads++; return read(...readArgs); });
+    }
+    return handle;
+  });
+  const result = await scanRustGo(root, { vulnerabilityCheck: false });
+  assert.equal(intercepted, true);
+  assert.equal(sourceReads, 0);
+  assert.equal(result.sourceFiles["mod.rs"], undefined);
+  assert.equal(result.sourceCoverage.complete, false);
+});
+
+test("an intermediate directory swapped during read excludes captured text and leaves a coverage gap", async t => {
+  const root = await project(t, { "Cargo.lock": cargo(), "src/mod.rs": "original-source-read-marker" });
+  const outside = await project(t, { "mod.rs": "outside-after-read-secret-marker" });
+  const target = path.join(root, "src/mod.rs"), realOpen = fs.open;
+  let swapped = false;
+  t.mock.method(fs, "open", async (file, ...args) => {
+    const handle = await realOpen(file, ...args);
+    if (file === target) {
+      const read = handle.read.bind(handle);
+      t.mock.method(handle, "read", async (...readArgs) => {
+        const result = await read(...readArgs);
+        if (!swapped && result.bytesRead) {
+          swapped = true;
+          await fs.rename(path.join(root, "src"), path.join(root, "original-src"));
+          await fs.symlink(outside, path.join(root, "src"));
+        }
+        return result;
+      });
+    }
+    return handle;
+  });
+  const result = await scanRustGo(root, { vulnerabilityCheck: false, jevReview: "preview", jevOptions: { request: rejectsNetwork } });
+  assert.equal(swapped, true);
+  assert.equal(result.sourceFiles["src/mod.rs"], undefined);
+  assert.equal(result.sourceCoverage.complete, false);
+  assert.ok(!JSON.stringify(result).includes("original-source-read-marker"));
+  assert.ok(!JSON.stringify(result).includes("outside-after-read-secret-marker"));
+});
+
+test("same-size mutation with restored mtime is detected through descriptor ctime", async t => {
+  const root = await project(t, { "Cargo.lock": cargo(), "mod.rs": "original-source-marker" });
+  const target = path.join(root, "mod.rs"), realOpen = fs.open;
+  let changed = false;
+  t.mock.method(fs, "open", async (file, ...args) => {
+    const handle = await realOpen(file, ...args);
+    if (file === target) {
+      const initial = await handle.stat(), read = handle.read.bind(handle);
+      t.mock.method(handle, "read", async (...readArgs) => {
+        const result = await read(...readArgs);
+        if (!changed && result.bytesRead) {
+          changed = true;
+          await fs.writeFile(target, "changed!-source-marker");
+          await fs.utimes(target, initial.atime, initial.mtime);
+        }
+        return result;
+      });
+    }
+    return handle;
+  });
+  const result = await scanRustGo(root, { vulnerabilityCheck: false });
+  assert.equal(changed, true);
+  assert.equal(result.sourceFiles["mod.rs"], undefined);
+  assert.equal(result.sourceCoverage.complete, false);
+});
+
+test("queued directory changed into an intermediate link is not inventoried", async t => {
+  const root = await project(t, { "Cargo.lock": cargo(), "src/mod.rs": "pub fn local() {}" });
+  const outside = await project(t, { "outside.rs": "outside-inventory-secret-marker" });
+  const target = path.join(root, "src"), realPath = fs.realpath, realOpendir = fs.opendir;
+  let swapped = false, opened = false;
+  t.mock.method(fs, "realpath", async (file, ...args) => {
+    if (file === target && !swapped) {
+      swapped = true;
+      await fs.rename(target, path.join(root, "original-src"));
+      await fs.symlink(outside, target);
+    }
+    return realPath(file, ...args);
+  });
+  t.mock.method(fs, "opendir", async (file, ...args) => { if (file === target) opened = true; return realOpendir(file, ...args); });
+  const result = await scanRustGo(root, { vulnerabilityCheck: false, jevReview: "preview", jevOptions: { request: rejectsNetwork } });
+  assert.equal(swapped, true);
+  assert.equal(opened, false);
+  assert.equal(result.sourceCoverage.complete, false);
+  assert.ok(!JSON.stringify(result).includes("outside-inventory-secret-marker"));
+  assert.ok(result.sourceCoverage.reasons.some(r => /Directory changed or traversed/.test(r)));
 });
