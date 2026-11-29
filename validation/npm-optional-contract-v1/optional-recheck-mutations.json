@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "scope": "Copied inert retained OC-001 artifacts, not modifying measured originals; diagnostic only. Mutation variants must be refused even while original harness passed remains true.",
+  "passed": 5,
+  "total": 5,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "signature",
+      "checkerExit": 1,
+      "detected": true,
+      "actualPassed": 0,
+      "actualTotal": 1,
+      "error": "Retained manifest signature invalid"
+    },
+    {
+      "variant": "installed-byte",
+      "checkerExit": 1,
+      "detected": true,
+      "actualPassed": 0,
+      "actualTotal": 1,
+      "error": "Installed byte mismatch"
+    },
+    {
+      "variant": "offline-inet",
+      "checkerExit": 1,
+      "detected": true,
+      "actualPassed": 0,
+      "actualTotal": 1,
+      "error": "Unexpected offline INET syscall"
+    },
+    {
+      "variant": "raw-chmod-missing",
+      "checkerExit": 1,
+      "detected": true,
+      "actualPassed": 0,
+      "actualTotal": 1,
+      "error": "Missing raw blocked chmod probes"
+    },
+    {
+      "variant": "unknown-case-boolean",
+      "checkerExit": 1,
+      "detected": true,
+      "actualPassed": 0,
+      "actualTotal": 1,
+      "error": "Unknown/skipped case flags"
+    }
+  ]
+}
