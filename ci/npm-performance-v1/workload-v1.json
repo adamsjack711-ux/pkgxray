@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "workloadId": "100-dependencies-4vcpu-8gb-v1",
+  "status": "proposed-unapproved; expected outcomes and populations fixed before generator/measurement; no metric registration",
+  "scope": "One dedicated disposable Linux arm64 VM configured with 4 vCPU and 8 GiB RAM; inert npm-lockfile-v3 fixture only. Not a representative real-world project or a native multi-platform result.",
+  "referenceMachine": {
+    "cpus": 4,
+    "configuredMemoryBytes": 8589934592,
+    "otherContainersInThisVM": 0,
+    "recordHostAndGuest": true,
+    "recordCpuAndMemoryBeforeEveryCohort": true,
+    "noGlobalDockerContextSwitch": true
+  },
+  "fixture": {
+    "packages": 100,
+    "directPackages": 10,
+    "transitivePackages": 90,
+    "graph": "Root depends on px-perf-parent-00 through px-perf-parent-09 at exact1.0.0. Each parent depends on nine uniquely named px-perf-leaf-NN-J at exact1.0.0; leaf packages have no dependencies. All100 unique selected locations are flat node_modules entries.",
+    "format": "npm package-lock version3 only; registry HTTPS artifacts only; no peers/optionals/workspaces/platform declarations",
+    "packageFiles": [
+      "package.json",
+      "index.js",
+      "README.md",
+      "data.json",
+      "lifecycle-marker.js"
+    ],
+    "payloadRecipe": {
+      "index": "module.exports = Object.freeze({id: NAME, value: 42}); newline; never executed during preparation/install",
+      "readme": "2048 ASCII bytes derived deterministically from SHA256(NAME + colon + successive decimal counter), then newline; inert documentation",
+      "data": "JSON string containing8192 hexadecimal characters derived independently from SHA256(NAME + colon + data + colon + successive decimal counter), then newline",
+      "lifecycle": "Node script that writes only the benign fixture marker under an absolute test-owned path; never allowed to run",
+      "license": "MIT",
+      "archive": "Deterministic tar+gzip with fixed sorted paths, uid/gid0,mtime0,mode0644; SHA256/SHA512/SRI/size/file map retained in frozen generated fixture inventory before timing"
+    },
+    "rootLifecycle": "Benign marker preinstall; installation must disable lifecycle execution",
+    "approval": "Real deterministic scan and byte-bound approval for all100 artifacts; all supplied local vulnerability evidence empty and fresh. No mock approvals, no Jev, no account, no real credentials."
+  },
+  "cohorts": [
+    {
+      "id": "cold-preparation",
+      "samples": 100,
+      "order": "P-COLD-001 through P-COLD-100",
+      "timer": "Monotonic wall clock immediately before spawn of real bundle prepare CLI to its exit; includes fetch, byte verification, scanning, exact approvals, manifest signing and atomic export; excludes fixture/controller/server setup only",
+      "cache": "New private HOME/XDG/npm/pkgxray cache roots and quarantine per sample; retained empty-before file inventory. No shared application cache. OS page cache state recorded but not represented as a cold OS cache.",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED",
+      "p95MaximumMs": 30000
+    },
+    {
+      "id": "warm-preparation",
+      "samples": 100,
+      "order": "P-WARM-001 through P-WARM-100",
+      "timer": "Same full real bundle prepare CLI boundary as cold",
+      "cache": "Each sample primes its own private cache using a successful untimed identical full preparation, verifies exact supported cache content digests, then uses that cache unchanged for the timed fresh export. A mode that currently refetches or rescans is recorded honestly; no inferred cache hit or skipped required check.",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED",
+      "p95MaximumMs": 5000
+    },
+    {
+      "id": "added-offline-install",
+      "samples": 100,
+      "order": "P-PAIR-001 through P-PAIR-100; odd baseline-then-candidate, even candidate-then-baseline",
+      "timer": "Actual monotonic baseline npm ci --offline --ignore-scripts --no-audit --no-fund versus actual bundle install CLI through its exit (including full verification, staging/tree checks and promotion). deltaMs=candidateMs-baselineMs for each pair.",
+      "cache": "Both sides get equivalent private preprimed exact-artifact npm cache inventories and clean node_modules; no shared unverified cache or source network. Baseline lock uses the same approved100 registry archive bytes; priming excluded from both timers and verified outside timers.",
+      "expectedBaselineExit": 0,
+      "expectedCandidateExit": 0,
+      "expectedReason": "INSTALL_APPROVED",
+      "p95AddedMaximumMs": 2000
+    }
+  ],
+  "invariants": [
+    "Record every attempted sample, exit, stderr digest, monotonic times and complete cache manifest; a failure invalidates the cohort and remains reported. Never omit/retry until passing, replace failure with zero, or reduce the denominator.",
+    "Freeze generator, fixture bytes, pinned image/runtime/npm/controller and complete100-location inventory before any timing. Root and independent reviewer approve workload eligibility before any gate claim.",
+    "Preparation may reach only its same-VM local fixture registry during the explicit preparation step; every request is compared with exact lock artifact routes. No other online services.",
+    "Offline install has no network interfaces besides loopback, no registry process/mount, no real credentials, no fallback, lifecycle marker absent; separate instrumented correctness smoke first.",
+    "Uninstrumented timings exclude strace on BOTH sides; correctness instrumented proof and its hashes are separate. Network-none VM/container boundary remains active for timing.",
+    "Outside each timer independently verify signature/archive/SRI and complete installed tree/receipt where applicable, unchanged project inputs and absent lifecycle marker. Check all100 dependency locations; code payload is never executed.",
+    "Nearest-rank p95=95th sorted observation for each100-sample cohort; paired delta p95 is not the difference between the two marginal p95s.",
+    "Bundle/archive bytes and file counts reported separately; concurrent or resource-ineligible exploratory timings never become release performance evidence.",
+    "Jev disabled for every sample; no paid AI requests."
+  ],
+  "metricRegistration": false,
+  "measurements": null
+}
