@@ -16,5 +16,5 @@ for(const [id,changed]of [['new-key-classification-removed',source.replace(bound
  const failed=cases.filter(c=>{const r=auditEvidence(c.evidence);const categories=r.findings.map(f=>f.category);return r.verdict!==c.expectedVerdict||c.requiredCategories.some(category=>!categories.includes(category))||c.forbiddenCategories.some(category=>categories.includes(category));}).map(c=>c.id);
  rows.push({id,detected:failed.length>0,failedCases:failed.length,totalCases:cases.length,failed});
 }
-console.log(JSON.stringify({detected:rows.filter(r=>r.detected).length,total:rows.length,skipped:0,fixtureExecution:false,checkoutFilesChanged:false,rows},null,2));
+console.log(JSON.stringify({sourceCommit:require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceBuildId:require(path.join(root,'src/artifact')).BUILD_ID,contractSha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'cases-v1.json'))).digest('hex'),detected:rows.filter(r=>r.detected).length,total:rows.length,skipped:0,fixtureExecution:false,checkoutFilesChanged:false,rows},null,2));
 process.exitCode=rows.every(r=>r.detected)?0:1;
