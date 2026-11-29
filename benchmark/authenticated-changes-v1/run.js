@@ -13,7 +13,7 @@ function produce(root,f,networkFile,overrides={}){const o={...f,...overrides};re
 function resign(envelope,key,signerId=envelope.signerId){envelope.signerId=signerId;const {signature,...payload}=envelope;const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;envelope.signature=crypto.sign(null,Buffer.from(JSON.stringify(canonical(payload))),key).toString('base64');return envelope;}
 function run(root=path.resolve(__dirname,'../..')){
  root=path.resolve(root);const available=fs.existsSync(path.join(root,'src/change-snapshot.js'))&&fs.existsSync(path.join(root,'src/change-snapshot-prepare.js'));
- const startSourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim()||null;
+ const startSourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout?.trim()||null;
  const startRuntimeBuildId=require(path.join(root,'src/artifact.js')).BUILD_ID;
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'pkgxray-authenticated-acceptance-')),rows=[];
  try{for(const item of contract.cases){
@@ -72,7 +72,7 @@ function run(root=path.resolve(__dirname,'../..')){
   const passed=available&&setupPassed&&result.exit===item.expected.exit&&result.reason===item.expected.reason&&projectUnchanged&&lifecycleAbsent&&networkAbsent&&outputPass&&privacyPass&&projectionPass&&exactArtifactsPass&&findingProjectionPass&&advisoryPass;
   rows.push({id:item.id,stage:item.stage,fixture:item.fixture,expected:item.expected,actual:{exit:result.exit,reason:result.reason,outputWritten},supported:available,unsupported:!available,skipped:false,setupPassed,projectUnchanged,lifecycleAbsent,networkAbsent,outputPass,privacyPass,projectionPass,exactArtifactsPass,findingProjectionPass,advisoryPass,passed,durationMs:result.durationMs,stderr:result.stderr.slice(0,300),error:result.error});
  }}finally{fs.rmSync(directory,{recursive:true,force:true});}
- const sourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim()||null;return {schemaVersion:1,contractId:contract.contractId,sourceCommit:startSourceCommit,endSourceCommit:sourceCommit,runtimeBuildId:startRuntimeBuildId,runtimeStable:require(path.join(root,'src/artifact.js')).computeBuildId(root)===startRuntimeBuildId,contractSha256:hash(fs.readFileSync(path.join(__dirname,'contract.json'))),evaluatedAt:new Date().toISOString(),root,total:rows.length,passed:rows.filter(r=>r.passed).length,unsupported:rows.filter(r=>r.unsupported).length,skipped:0,rows};
+ const sourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout?.trim()||null;return {schemaVersion:1,contractId:contract.contractId,sourceCommit:startSourceCommit,endSourceCommit:sourceCommit,runtimeBuildId:startRuntimeBuildId,runtimeStable:require(path.join(root,'src/artifact.js')).computeBuildId(root)===startRuntimeBuildId,contractSha256:hash(fs.readFileSync(path.join(__dirname,'contract.json'))),evaluatedAt:new Date().toISOString(),root,total:rows.length,passed:rows.filter(r=>r.passed).length,unsupported:rows.filter(r=>r.unsupported).length,skipped:0,rows};
 }
 if(require.main===module){try{const report=run(process.argv[2]);process.stdout.write(JSON.stringify(report,null,2)+'\n');process.exitCode=report.passed===report.total?0:1;}catch(error){process.stderr.write(error.stack+'\n');process.exitCode=1;}}
 module.exports={run,invoke,resign,produce};
