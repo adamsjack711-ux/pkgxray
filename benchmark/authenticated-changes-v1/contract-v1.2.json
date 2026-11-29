@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "contractId": "authenticated-changes-v1.2",
+  "frozenBeforeFix": "957de93",
+  "cases": [
+    {
+      "id": "ACS-030",
+      "stage": "produce",
+      "fixture": "private-license",
+      "setup": "Archive package.json license is PRIVATE-LICENSE-MARKER-73925, a syntactically license-shaped arbitrary private string; update lockfile SRI to exact archive.",
+      "command": "snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+        "outputWritten": false,
+        "markerAbsent": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0
+      },
+      "baseline": {
+        "status": "unsupported"
+      }
+    },
+    {
+      "id": "ACS-031",
+      "stage": "compare",
+      "fixture": "exec-argv-preload",
+      "setup": "Invoke authenticated compare using --require of an inert local preload. Assert preload marker DID execute before runtime guard; authenticated result must refuse contaminated context. This cannot prevent preload execution.",
+      "command": "node --require INERT_PRELOAD bin/audit.js changes AUTH_FLAGS",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_CONTEXT_INVALID",
+        "status": "unavailable",
+        "verdict": "review",
+        "installationApproved": false,
+        "preloadMarkerExists": true,
+        "lifecycleExecutions": 0
+      },
+      "baseline": {
+        "status": "unsupported"
+      }
+    }
+  ]
+}
