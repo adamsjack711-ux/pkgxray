@@ -8,6 +8,8 @@ function setup(directory,root,item,controllerBuildId){
  const preparation=path.join(directory,'preparation');const kind=item.fixture==='transitive'?'transitive':'direct';
  const before=fixture(path.join(preparation,'before'),root,kind);let after=before;
  if(['safe-change','policy-block','policy-review','submitted-policy-ignored'].includes(item.fixture))after=fixture(path.join(preparation,'after'),root,item.fixture==='safe-change'?'transitive':'introduced-finding');
+ {const policy=JSON.parse(fs.readFileSync(before.policy));policy.rules['missing-metadata']='monitor';policy.rules['supply-chain-signal']='monitor';write(before.policy,policy);}
+ for(const f of new Set([before,after])){f.manifest.scripts={preinstall:"node -e \"require('fs').writeFileSync('/output/ROOT_LIFECYCLE_RAN','inert marker')\""};f.lock.packages['']=f.manifest;write(path.join(f.project,'package.json'),f.manifest);write(path.join(f.project,'package-lock.json'),f.lock);}
  if(item.fixture==='policy-review'){const policy=JSON.parse(fs.readFileSync(before.policy));policy.rules['credential-access']='warn';write(before.policy,policy);}
  const prepareNetwork=path.join(preparation,'PREPARATION_NETWORK');const b=produce(root,before,prepareNetwork);
  if(b.exit!==0||b.reason!=='UPDATE_SNAPSHOT_CREATED')throw Error('before fixture snapshot failed '+JSON.stringify(b));
@@ -37,7 +39,7 @@ function setup(directory,root,item,controllerBuildId){
  if(item.fixture==='missing-trust')fs.rmSync(path.join(operator,'trust.json'));
  if(item.fixture==='signing-key-present')fs.copyFileSync(before.key,path.join(operator,'signing.key'));
  if(item.fixture==='hostile-git-config'){
-  fs.appendFileSync(path.join(repository,'config'),'\n[core]\n hooksPath = /output/hooks\n sshCommand = /bin/sh -c "touch /output/GIT_CONFIG_RAN"\n[alias]\n cat-file = !touch /output/GIT_ALIAS_RAN\n[core]\n fsmonitor = /bin/sh -c "touch /output/GIT_CONFIG_RAN"\n');
+  fs.appendFileSync(path.join(repository,'config'),'\n[core]\n hooksPath = /repository/hooks\n sshCommand = /bin/sh -c "touch /output/GIT_CONFIG_RAN"\n[alias]\n cat-file = !touch /output/GIT_ALIAS_RAN\n[core]\n fsmonitor = /bin/sh -c "touch /output/GIT_CONFIG_RAN"\n');
   fs.mkdirSync(path.join(repository,'hooks'),{recursive:true});fs.writeFileSync(path.join(repository,'hooks','post-checkout'),'#!/bin/sh\ntouch /output/GIT_HOOK_RAN\n',{mode:0o755});
  }
  write(path.join(operator,'selection.json'),selection);
