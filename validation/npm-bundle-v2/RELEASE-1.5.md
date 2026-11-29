@@ -41,3 +41,5 @@ User CLI check:
 npx --yes pkgxray@1.5.0 --version
 npx --yes pkgxray@1.5.0 bundle --help
 ```
+
+The optional live documentation smoke initially failed because it assumed the historical 1.2.1 SAFE excerpt was current output. Current 1.5.0 correctly returns REVIEW for Express’s computed template-engine import and incomplete source coverage. The documentation now states that observed result, and the live smoke requires exit 3 and the coverage reasons; the inert credential fixture still requires BLOCK/exit 2. No enforcement control or frozen acceptance expectation changed.
