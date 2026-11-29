@@ -111,6 +111,23 @@ test("instruction overrides in XML text reach the shared static checks", async t
   }
 });
 
+test("new XML candidates reach Jev sampling without letting advisory probabilities clear static findings", async t => {
+  const root=await fixture(t,{"SKILL.md":benign,"schemas/note.xsd":"<note>"+injection+"</note>"});
+  const baseline=await scanAgentSkills(root);
+  const preview=await scanAgentSkills(root,{jevReview:"preview",jevOptions:{request:()=>assert.fail("preview uploaded source")}});
+  assert.ok(preview.jevReview.request.state.excerpts.some(excerpt=>excerpt.file==="schemas/note.xsd"&&excerpt.text.includes(injection)));
+  for(const probability of [0,1]) {
+    const reviewed=await scanAgentSkills(root,{jevReview:"live",jevOptions:{apiKey:"mock-only",request:async(_,options)=>{
+      const body=JSON.parse(options.body);
+      return {model:MODEL,answers:Object.fromEntries(Object.keys(body.questions).map(id=>[id,{type:"noul",noul:probability}])),usage:{input_tokens:1,output_tokens:1}};
+    }}});
+    assert.equal(reviewed.jevReview.status,"completed");
+    assert.deepEqual(reviewed.report,baseline.report);
+    assert.deepEqual(reviewed.assessment.authorization,baseline.assessment.authorization);
+    assert.equal(reviewed.assessment.installationAuthorized,false);
+  }
+});
+
 test("runtime-referenced XML suffix cannot suppress bundled JavaScript behavior", async t => {
   const root = await fixture(t, { "SKILL.md": benign,
     "hooks.json": JSON.stringify({command:"node",args:["scripts/run.xml"]}),

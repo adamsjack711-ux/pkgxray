@@ -13,10 +13,10 @@ test('dry plan requires explicit run and argument parser rejects ambiguous input
   assert.equal(parseArgs(['--run']).run, true);
   for (const args of [['--run', '--run'], ['--unknown'], ['--output'], ['--output', 'result.json']]) assert.throws(() => parseArgs(args));
 });
-test('all eleven runtime modules must be regular shipped files', async t => {
+test('all expanded-surface runtime modules must be regular shipped files', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
-  assert.equal(MODULES.length, 11);
+  assert.ok(MODULES.includes('src/cargo-toml-identity.js'));
   await assert.rejects(verifyRuntimeModules(root), { code: 'missing-runtime-module' });
   for (const module of MODULES) { await fs.mkdir(path.dirname(path.join(root, module)), { recursive: true }); await fs.writeFile(path.join(root, module), ''); }
   assert.deepEqual(await verifyRuntimeModules(root), MODULES);

@@ -70,6 +70,14 @@ separately. Source maps, snippets, raw commands, original paths, request bodies
 and parser error messages are not returned. Failure categories are generic.
 Temporary snapshots are deleted after worker completion or termination.
 
+The `coverage.complete` projection preserves the scanner's own combined flag;
+it is not a uniform collection-only metric across surfaces. Actions and VSIX
+retain false for unsupported runtime semantics even when selected reads finish.
+Skipped counts may count reference attempts rather than distinct physical files.
+VSIX additionally reports fixed-category omission counts, separating hash-only
+inventory from budget, format and unsupported-language omissions without source
+paths or text. Do not convert these flags/counts into detection or safety rates.
+
 `expectedLabel` is optional and defaults to `unlabelled`. `benign` and `malicious`
 are **manifest assertions**, not independently verified ground truth. Counts by
 declared label remain observations: an unlabelled BLOCK is not a false positive,
