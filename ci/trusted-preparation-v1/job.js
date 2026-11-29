@@ -60,7 +60,7 @@ async function run(){
   const planBytes=await regular("/prep/operator/plan.json"),plan=planChecked(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(planBytes)));
   // This helper is mounted trusted controller code. Scanner/producer code is
   // not imported until all three independently expected byte identities match.
-  const identity=require("./identity");
+  const identity=require("/scanner/ci/trusted-preparation-v1/identity");
   if(identity.scannerBuildId("/scanner")!==plan.scannerBuildId||identity.controllerBuildId("/scanner")!==plan.controllerBuildId||identity.preparerBuildId("/scanner")!==plan.preparerBuildId)fail();
   const core=require("/scanner/src/change-snapshot");
   const strict=planChecked(core.parseJson(await regular("/prep/operator/plan.json")));
