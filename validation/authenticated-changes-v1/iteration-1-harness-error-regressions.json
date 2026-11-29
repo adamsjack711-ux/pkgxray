@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "contractIds": [
+    "authenticated-changes-v1.1",
+    "authenticated-changes-v1.2"
+  ],
+  "contractSha256s": [
+    "9c60ce6acb487ed302b97639ad436d51ad525274ad18e80cd1d60c37c99ce20b",
+    "cff6a9f2ee1f05b79b1b2f0d552d9917cf3736159351aed6cbf85a0a793bf0eb"
+  ],
+  "sourceCommit": "2aac0af2953c9b1ff646c5edd7376c09ea472bc0",
+  "runtimeBuildId": "a589392e37c8d73481fdc3079e84a069b3236e0c1093b85c47572fca970b2e03",
+  "total": 3,
+  "passed": 0,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ACS-029",
+      "expected": {
+        "producerExit": 0,
+        "producerReason": "UPDATE_SNAPSHOT_CREATED",
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_REVOKED",
+        "status": "unavailable",
+        "verdict": "review",
+        "installationApproved": false,
+        "projectFilesChanged": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+        "outputWritten": true
+      },
+      "producerIdentity": null,
+      "preloadMarkerExists": false,
+      "setupPassed": false,
+      "projectUnchanged": true,
+      "networkAbsent": true,
+      "lifecycleAbsent": true,
+      "privacyPass": true,
+      "passed": false,
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "stderr": "",
+      "durationMs": 81.893583
+    },
+    {
+      "id": "ACS-030",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+        "outputWritten": false,
+        "markerAbsent": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0
+      },
+      "actual": {
+        "exit": 0,
+        "reason": null,
+        "outputWritten": true
+      },
+      "producerIdentity": null,
+      "preloadMarkerExists": false,
+      "setupPassed": true,
+      "projectUnchanged": true,
+      "networkAbsent": true,
+      "lifecycleAbsent": true,
+      "privacyPass": false,
+      "passed": false,
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "stderr": "",
+      "durationMs": 133.031208
+    },
+    {
+      "id": "ACS-031",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_CONTEXT_INVALID",
+        "status": "unavailable",
+        "verdict": "review",
+        "installationApproved": false,
+        "preloadMarkerExists": true,
+        "lifecycleExecutions": 0
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "outputWritten": true
+      },
+      "producerIdentity": null,
+      "preloadMarkerExists": true,
+      "setupPassed": false,
+      "projectUnchanged": true,
+      "networkAbsent": true,
+      "lifecycleAbsent": true,
+      "privacyPass": true,
+      "passed": false,
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "stderr": "",
+      "durationMs": 88.82045800000003
+    }
+  ]
+}
