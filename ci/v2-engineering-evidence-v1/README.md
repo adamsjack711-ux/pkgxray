@@ -26,3 +26,17 @@ The40 trust-negative scenarios are ALL original refusals whose predeclared stage
 Conversely legacy `verify-incomplete-bundle` (`DEPENDENCY_SET_MISMATCH`) is included because its original stage is offline verify. The same reason code does not make different stages interchangeable. The ledger preserves every excluded case and exact original expectation; the scoped120-observation result must never be described as complete coverage of all trust/preparation/model-tampering surfaces.
 
 Peer review identified that the independent graph traversal seeded dependency/dev/optional roots but omitted root-only peer declarations. The checker now includes root peer declarations and a dedicated root-peer-only regression. Current-source rechecks must still match the frozen catalog BUILD_ID; a later runtime change cannot be covered by relabeling these historical runs.
+
+## Explicit historical-source mode
+
+When runtime source has changed, the default command refuses the old catalog rather than re-labeling old measurements. To independently recheck c457 historical bytes explicitly:
+
+```sh
+python3 ci/v2-engineering-evidence-v1/verify.py \
+  --historical-source-root /Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract \
+  --output validation/v2-engineering-evidence/historical-replay-NEW.json
+PKGXRAY_TEST_HISTORICAL_SOURCE_ROOT=/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract \
+  python3 ci/v2-engineering-evidence-v1/test-verify.py
+```
+
+The explicit source root is hashed independently and must equal the unchanged frozen catalog source plus every retained scanner snapshot. The output reports both current and historical runtime hashes, `currentSourceMatches`, `historicalOnly:true`, `ready:false`, and `readinessGateClaim:false`. Historical output cannot support the changed current runtime. A source mismatch is refused, never silently accepted.

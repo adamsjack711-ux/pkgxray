@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Benign copied-artifact regression tests; measured originals are never changed."""
-import importlib.util,json,pathlib,shutil,subprocess,tempfile,unittest,hashlib
+import importlib.util,json,pathlib,shutil,subprocess,tempfile,unittest,hashlib,os
 ROOT=pathlib.Path(__file__).resolve().parents[2];SCRIPT=ROOT/'ci/v2-engineering-evidence-v1/verify.py'
 spec=importlib.util.spec_from_file_location('evidence_checker',SCRIPT);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def original(run,suite):return ROOT/(f'validation/npm-optional-contract-v1/candidate-traced-final-{run}/results.json'if suite=='optionals'else f'validation/{"npm-bundle-pilot-v1"if suite=="legacy"else"v2-bundle-portability"}/v2-optionals-hardened-candidate-{run}-{suite}/results.json')
 class Checks(unittest.TestCase):
+ def test_wrong_historical_source_refused(self):
+  with tempfile.TemporaryDirectory(prefix='pkgxray-wrong-historical-')as name:
+   root=pathlib.Path(name);(root/'package.json').write_text('{}');out=root/'result.json';p=subprocess.run(['python3',str(SCRIPT),'--historical-source-root',str(root),'--output',str(out)],capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn('Historical runtime mismatch',p.stderr);self.assertFalse(out.exists())
  def test_graph_orphan_refused(self):
   lock={'packages':{'':{'dependencies':{'parent':'1.0.0'}},'node_modules/parent':{},'node_modules/orphan':{}}}
   with self.assertRaisesRegex(ValueError,'Unreachable'):m.graph(lock,{'dependencies':{'parent':'1.0.0'}})
@@ -30,7 +33,7 @@ class Checks(unittest.TestCase):
    elif variant=='hidden-trust-file':
     record=[x for x in report['operatorBoundary']['operations']if x['caseId']==case][-1];snapshot=temp/'public';shutil.copytree(record['publicSnapshot'],snapshot);(snapshot/'trust.json').write_text('{}');record['publicSnapshot']=str(snapshot)
    elif variant=='unknown-skipped':report['rows'][0]['skipped']=None
-   path=temp/'report.json';path.write_text(json.dumps(report));index['1/legacy']=str(path);idx=temp/'index.json';idx.write_text(json.dumps(index));out=temp/'result.json';child=subprocess.run(['python3',str(SCRIPT),'--reports-index',str(idx),'--output',str(out)],text=True,capture_output=True);self.assertNotEqual(child.returncode,0)
+   path=temp/'report.json';path.write_text(json.dumps(report));index['1/legacy']=str(path);idx=temp/'index.json';idx.write_text(json.dumps(index));out=temp/'result.json';command=['python3',str(SCRIPT),'--reports-index',str(idx),'--output',str(out)];historical=os.environ.get('PKGXRAY_TEST_HISTORICAL_SOURCE_ROOT');command+=['--historical-source-root',historical]if historical else[];child=subprocess.run(command,text=True,capture_output=True);self.assertNotEqual(child.returncode,0)
    if variant!='unknown-skipped':
     d=json.loads(out.read_text());r=next(x for x in d['rows']if x['id']=='run-1/legacy/'+case);self.assertFalse(r['passed']);return r['error']
  def test_changed_prepare_archive_refused(self):self.assertIn('Archive SHA/SRI mismatch',self.mutate('prepare-archive'))
