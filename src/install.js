@@ -157,6 +157,7 @@ async function resolveTrustedNpmCli(project, options = {}) {
 
 async function verifyInstalled(root, packages, { requireCompleteTree = false } = {}) {
   const expected = new Map();
+  const expectedArtifacts = new Map();
   const installed = [];
   const skipped = [];
   for (const pkg of packages) {
@@ -174,7 +175,11 @@ async function verifyInstalled(root, packages, { requireCompleteTree = false } =
       throw error;
     }
     installed.push(pkg.location);
-    for (const [rel, digest] of pkg.files) expected.set(`${pkg.location}/${rel}`, digest);
+    for (const [rel, digest] of pkg.files) {
+      const file = `${pkg.location}/${rel}`;
+      expected.set(file, digest);
+      expectedArtifacts.set(file, pkg.artifactSha256);
+    }
   }
   const seen = new Set();
   async function walk(rel) {
@@ -195,7 +200,11 @@ async function verifyInstalled(root, packages, { requireCompleteTree = false } =
   await walk("node_modules");
   for (const file of expected.keys()) if (!seen.has(file)) {
     const incomplete = new Error(`Approved file missing after install: ${file}`);
-    if (requireCompleteTree) incomplete.reason = "INSTALL_TREE_INCOMPLETE";
+    if (requireCompleteTree) {
+      incomplete.reason = "INSTALL_TREE_INCOMPLETE";
+      const digest = expectedArtifacts.get(file);
+      if (typeof digest === "string" && /^[a-f0-9]{64}$/.test(digest)) incomplete.artifactDigest = digest;
+    }
     throw incomplete;
   }
   return { installed, skipped };

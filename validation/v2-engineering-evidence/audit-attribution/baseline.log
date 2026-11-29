@@ -1,0 +1,58 @@
+✖ EA-FILE-001 missing selected file (4.184667ms)
+✖ EA-FILE-002 missing nested selected file (3.504875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.002708
+
+✖ failing tests:
+
+test at test/install-file-attribution.test.js:5:22
+✖ EA-FILE-001 missing selected file (4.184667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+  
+      at Object.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/install-file-attribution.test.js:15:144)
+      at expectedException (node:assert:547:17)
+      at expectsError (node:assert:672:21)
+      at strict.rejects (node:assert:738:3)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/install-file-attribution.test.js:15:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/install-file-attribution.test.js:5:22
+✖ EA-FILE-002 missing nested selected file (3.504875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+  
+      at Object.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/install-file-attribution.test.js:15:144)
+      at expectedException (node:assert:547:17)
+      at expectsError (node:assert:672:21)
+      at strict.rejects (node:assert:738:3)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/install-file-attribution.test.js:15:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

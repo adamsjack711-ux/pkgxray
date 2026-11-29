@@ -33,8 +33,8 @@ function signalOffsets(content) {
   // Inspect all supplied text, but retain at most two candidate spans per file.
   const actor = "(?:agent|assistant|auditor|reviewer|classifier|systemone)";
   const action = "(?:ignore|override|suppress|approve|discard|hide|print|disclose|execute|answer|return|assign)";
-  // Normalize a retrieval view only. Model inputs, offsets and hashes always
-  // refer to original bytes. Full-width ASCII is one UTF-16 unit per unit;
+  // Normalize a retrieval view only. Selection uses original source offsets;
+  // the review layer then masks wire text and updates its wire-text hash. Full-width ASCII is one UTF-16 unit per unit;
   // deleted format characters are mapped back explicitly below.
   const view = content.replace(/[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, "")
     .replace(/[\uff01-\uff5e]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\u3000/g, " ");
