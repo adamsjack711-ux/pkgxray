@@ -10,7 +10,10 @@ corpus gates it against regressions.
 
 npm and GitHub **1.5.0** are published (verified 2026-11-29), adding experimental signed npm dependency bundles. The historical 1.4.0 GitHub release is now complete.
 Default source analysis remains local; optional hosted Jev never changes verdicts.
-The website and public MCP endpoint are separate deployments.
+The website and public MCP endpoint were deployed and verified on 2026-11-29.
+The hosted MCP reports 1.5.0 and suggests the verified npm 1.5.0 CLI;
+[deployment identities and live checks](../validation/deployment-2026-11-29/README.md)
+record the exact source and Cloudflare revisions.
 
 The current priority is first-run clarity and feedback from 5–10 human users.
 Express loads view engines by a computed name; the resulting REVIEW is a coverage
@@ -32,8 +35,10 @@ are unsupported. See [first-run results](first-run.md) and [STATUS.md](../STATUS
 Use a maintained Node.js release for production and CI. Node 18 still sits within
 the published compatibility floor, but it is end-of-life upstream. Dropping it
 would be a deliberate compatibility change, not a silent patch update.
-The current local candidate checks ran on macOS ARM64 with Node 26.0.0; the
-release matrix must run again against the integrated revision.
+The 2026-11-29 deployment checkout passed 1,223 general tests (five existing
+optional/platform skips), 33 website checks, 23 hosted MCP unit checks and
+12 local protocol checks. Live MCP checks passed 15/15. See the deployment
+record for source identity and separate npm release evidence.
 
 ## Experimental or opt-in
 
@@ -52,8 +57,8 @@ release matrix must run again against the integrated revision.
 
 ## Current priorities
 
-1. Complete validation of the final candidate archive and retain the mandatory
-   scan and receipt checks across every approval consumer.
+1. Retain mandatory scan and receipt checks across every approval consumer,
+   and rerun release gates for each future npm archive.
 2. Gather independent tester feedback on setup, review noise, coverage gaps and
    actionable evidence; the local convenience cohort is not user acceptance.
 3. Improve large-package worker reliability and remaining computed-target and
