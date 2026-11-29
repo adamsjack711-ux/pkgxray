@@ -1,0 +1,98 @@
+{
+  "method": "12 matched fixture installs, same pinned Linux runner with no network, sequential idle workload. Baseline is existing installProject staging with real pre-scanned baseline receipts through its trusted guard seam; candidate adds signed bundle verification. Preparation excluded and separately recorded. Small inert fixtures only; not production performance.",
+  "baselineCommit": "f153d56b6d109ded6a4a0c0dfdecb0b124f26b34",
+  "candidateCommit": "bbeafa4ce6abc40932a249e075d855e7eb3d495d",
+  "baselineBuildId": "105a4db1047f1170fb9670a8e52a1ff0b71b9cdc44a45c3d55dcbf6870d299ab",
+  "candidateBuildId": "cd39b3191b998a9ab9624116646c7771998695a49af7cb35e587b0cc8c354f1b",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "samplesPerSide": 12,
+  "baselineP95Ms": 1742.115473,
+  "candidateP95Ms": 1947.678819,
+  "p95PairedAddedMs": 210.9081349999999,
+  "pairs": [
+    {
+      "id": "install-direct-clean-repeat-1",
+      "baselineMs": 1642.723217,
+      "candidateMs": 1725.808087,
+      "addedMs": 83.08486999999991,
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm-repeat-1",
+      "baselineMs": 1625.480547,
+      "candidateMs": 1705.81625,
+      "addedMs": 80.3357030000002,
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean-repeat-1",
+      "baselineMs": 1725.077267,
+      "candidateMs": 1898.678898,
+      "addedMs": 173.601631,
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm-repeat-1",
+      "baselineMs": 1736.770684,
+      "candidateMs": 1947.678819,
+      "addedMs": 210.9081349999999,
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-direct-clean-repeat-2",
+      "baselineMs": 1637.826921,
+      "candidateMs": 1704.009955,
+      "addedMs": 66.1830339999999,
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm-repeat-2",
+      "baselineMs": 1633.019418,
+      "candidateMs": 1713.178663,
+      "addedMs": 80.15924499999983,
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean-repeat-2",
+      "baselineMs": 1742.115473,
+      "candidateMs": 1920.396353,
+      "addedMs": 178.28088000000002,
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm-repeat-2",
+      "baselineMs": 1727.207553,
+      "candidateMs": 1927.249853,
+      "addedMs": 200.04230000000007,
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-direct-clean-repeat-3",
+      "baselineMs": 1615.059162,
+      "candidateMs": 1716.906702,
+      "addedMs": 101.84753999999998,
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-direct-warm-repeat-3",
+      "baselineMs": 1648.302625,
+      "candidateMs": 1705.780365,
+      "addedMs": 57.47774000000004,
+      "bundleBytes": 2327
+    },
+    {
+      "id": "install-transitive-clean-repeat-3",
+      "baselineMs": 1724.742174,
+      "candidateMs": 1925.826931,
+      "addedMs": 201.08475700000008,
+      "bundleBytes": 5539
+    },
+    {
+      "id": "install-transitive-warm-repeat-3",
+      "baselineMs": 1721.526464,
+      "candidateMs": 1922.784888,
+      "addedMs": 201.25842399999988,
+      "bundleBytes": 5539
+    }
+  ]
+}

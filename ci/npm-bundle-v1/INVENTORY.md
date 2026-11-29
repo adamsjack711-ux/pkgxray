@@ -42,3 +42,11 @@ configuration. An offline builder cannot learn an unseen revocation. If required
 local trust or policy data is absent or expired, verification must fail closed.
 Proof is of approved inputs for configured builds, not package harmlessness or
 unrestricted enforcement over a host administrator.
+
+## Implemented pilot follow-up
+
+The bundle prototype, fixed protected entrypoint, independent trust/policy and
+local evidence path, redacted Jev adapter and acceptance harness now exist. See
+`validation/npm-bundle-pilot-v1/RESULTS.md` for measured final results, the complete
+case matrix, exact commits, reproduction commands and remaining scope limits.
+The missing list above records the pre-implementation inventory, not current status.

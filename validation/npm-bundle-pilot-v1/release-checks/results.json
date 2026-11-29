@@ -1,0 +1,100 @@
+[
+  {
+    "check": "control-signature",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "release-control-signature"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-archive",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "release-control-archive"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-revocation",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "release-control-revocation"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "control-absent-bundle",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "release-control-absent-bundle"
+    ],
+    "exitCode": 1,
+    "expectedExit": 1,
+    "passed": true
+  },
+  {
+    "check": "tests",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "benchmark",
+    "command": [
+      "npm",
+      "run",
+      "benchmark"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "release-final-1",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "release-final-1"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "check": "release-final-2",
+    "command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "ci/npm-bundle-v1/run-candidate.py",
+      "release-final-2"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  }
+]

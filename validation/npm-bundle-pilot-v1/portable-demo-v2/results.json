@@ -1,0 +1,140 @@
+{
+  "sourceCommit": "bbeafa4ce6abc40932a249e075d855e7eb3d495d",
+  "sourceBuildId": "cd39b3191b998a9ab9624116646c7771998695a49af7cb35e587b0cc8c354f1b",
+  "originRun": "final-v2-3",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp",
+  "localVerificationCommand": [
+    "node",
+    "bin/bundle.js",
+    "verify",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/project",
+    "--bundle",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/bundle",
+    "--policy",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/operator/policy.json",
+    "--trust",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/operator/trust.json",
+    "--audit",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/local-verify.jsonl"
+  ],
+  "runnerCommand": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--cap-add",
+    "SETUID",
+    "--cap-add",
+    "SETGID",
+    "--cap-add",
+    "SETPCAP",
+    "--security-opt",
+    "no-new-privileges",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,size=256m",
+    "-v",
+    "/Users/jackadamslovell/Documents/pkgxray-bundle-pilot:/scanner:ro",
+    "-v",
+    "/Users/jackadamslovell/Documents/pkgxray-bundle-pilot/ci/npm-bundle-v1:/suite:ro",
+    "-v",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/public:/control:ro",
+    "-v",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp:/work",
+    "-v",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/operator:/operator:ro",
+    "-v",
+    "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/portable-demo-_9awfpyp/home:/home/node",
+    "--entrypoint",
+    "/bin/sh",
+    "pkgxray-bundle-pilot:local",
+    "/suite/protected-entrypoint.sh"
+  ],
+  "localVerification": {
+    "schemaVersion": 1,
+    "command": "verify",
+    "decision": "allow",
+    "reason": "VERIFY_APPROVED",
+    "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+    "bundleSha256": "3bbbc6fbbe17af6a882086a413be779adefa68ee6ffcf694fabd3759771d42e9",
+    "bundleFileSha256": "35210724b8250ea32e06280ac8f6dfdaf195c68aaaad17bd74359f61a42cc406",
+    "artifactSha256": "3bbbc6fbbe17af6a882086a413be779adefa68ee6ffcf694fabd3759771d42e9",
+    "decisions": [
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+      }
+    ],
+    "issuedAt": "2026-11-29T02:05:22.154Z"
+  },
+  "offlineBuild": {
+    "schemaVersion": 1,
+    "command": "build",
+    "decision": "allow",
+    "reason": "BUILD_APPROVED",
+    "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+    "bundleSha256": "3bbbc6fbbe17af6a882086a413be779adefa68ee6ffcf694fabd3759771d42e9",
+    "bundleFileSha256": "35210724b8250ea32e06280ac8f6dfdaf195c68aaaad17bd74359f61a42cc406",
+    "installed": 3,
+    "artifactSha256": "3bbbc6fbbe17af6a882086a413be779adefa68ee6ffcf694fabd3759771d42e9",
+    "decisions": [
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+      },
+      {
+        "decision": "allow",
+        "reason": "ARTIFACT_VERIFIED",
+        "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+      },
+      {
+        "decision": "allow",
+        "reason": "INSTALL_AUTHORIZED",
+        "artifactSha256": "3bbbc6fbbe17af6a882086a413be779adefa68ee6ffcf694fabd3759771d42e9",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8"
+      }
+    ],
+    "issuedAt": "2026-11-29T02:05:24.358Z"
+  },
+  "installedPackages": 3,
+  "buildValue": 42,
+  "lifecycleScriptsRun": 0,
+  "offlineInetAttempts": 0,
+  "privateSigningKeyPresent": false,
+  "passed": true
+}
