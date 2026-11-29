@@ -6,42 +6,58 @@
   const ctx = canvas.getContext("2d", { alpha: false });
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const ramp = "  .,:;-=+xX#%@";
+  // Lowercase 5x9 pixel font: rows 0-1 ascender, 2-6 x-height, 7-8 descender.
   const wordmark = {
-    p: ["1110", "1001", "1110", "1000", "1000", "1000", "1000"],
-    k: ["1001", "1010", "1100", "1010", "1001", "1001", "1001"],
-    g: ["0110", "1001", "1001", "0111", "0001", "1001", "0110"],
-    x: ["1001", "0110", "0110", "0110", "0110", "1001", "1001"],
-    "-": ["0000", "0000", "0000", "1111", "0000", "0000", "0000"],
-    r: ["0000", "1011", "1100", "1000", "1000", "1000", "1000"],
-    a: ["0110", "0001", "0111", "1001", "1001", "0111", "0000"],
-    y: ["1001", "1001", "0111", "0001", "0010", "0110", "1100"]
+    p: ["00000", "00000", "11110", "10001", "10001", "10001", "11110", "10000", "10000"],
+    k: ["10000", "10000", "10010", "10100", "11000", "10100", "10010", "00000", "00000"],
+    g: ["00000", "00000", "01111", "10001", "10001", "10001", "01111", "00001", "01110"],
+    x: ["00000", "00000", "10001", "01010", "00100", "01010", "10001", "00000", "00000"],
+    "-": ["00000", "00000", "00000", "00000", "01110", "00000", "00000", "00000", "00000"],
+    r: ["00000", "00000", "10110", "11001", "10000", "10000", "10000", "00000", "00000"],
+    a: ["00000", "00000", "01110", "00001", "01111", "10001", "01111", "00000", "00000"],
+    y: ["00000", "00000", "10001", "10001", "10001", "10001", "01111", "00001", "01110"]
   };
   const pointer = { x: -1000, y: -1000, tx: -1000, ty: -1000 };
   let width = 0, height = 0, dpr = 1, raf = 0, lastFrame = 0, logoLayout = null;
 
-  function makeLogo(cols, rows) {
+  const GLYPH_H = 9;
+  const ADVANCE = 6;
+  const SPACE = 4;
+  const logoText = "pkg x-ray";
+  const baseWidth = [...logoText].reduce((w, ch) => w + (ch === " " ? SPACE : ADVANCE), 0) - 1;
+
+  // Pick a font size and whole-number cell scales so every letter pixel is the
+  // same size and roughly square on screen (cells are ~2x taller than wide).
+  function metrics(w, h) {
+    for (const sy of [3, 2, 1]) {
+      const sx = sy * 2;
+      const fit = Math.min((w * 0.8) / (baseWidth * sx * 0.62), (h * 0.6) / (GLYPH_H * sy * 1.22));
+      const fontSize = Math.min(14, fit);
+      if (fontSize >= (sy === 1 ? 0 : 6.2)) return { fontSize: Math.max(4, fontSize), sx, sy };
+    }
+  }
+
+  function makeLogo(cols, rows, sx, sy) {
     let advance = 0;
     const pixels = [];
-    for (const char of "pkg x-ray") {
-      if (char === " ") { advance += 5; continue; }
-      const glyph = wordmark[char];
-      glyph.forEach((line, y) => {
+    for (const char of logoText) {
+      if (char === " ") { advance += SPACE; continue; }
+      wordmark[char].forEach((line, y) => {
         for (let x = 0; x < line.length; x++) if (line[x] === "1") pixels.push([y, advance + x]);
       });
-      advance += 6;
+      advance += ADVANCE;
     }
-    const baseWidth = advance - 2;
     // Fixed silhouette: it scales with the card, but never animates or responds to the pointer.
-    const scale = Math.min((cols * 0.84) / baseWidth, (rows * 0.68) / 7);
-    const logoWidth = Math.round(baseWidth * scale);
-    const logoHeight = Math.round(7 * scale);
+    const logoWidth = baseWidth * sx;
+    const logoHeight = GLYPH_H * sy;
     const left = Math.max(0, Math.floor((cols - logoWidth) / 2));
     const top = Math.max(0, Math.floor((rows - logoHeight) / 2));
     const cells = new Set();
     pixels.forEach(([y, x]) => {
-      const x0 = Math.floor(x * scale), x1 = Math.max(x0 + 1, Math.floor((x + 1) * scale));
-      const y0 = Math.floor(y * scale), y1 = Math.max(y0 + 1, Math.floor((y + 1) * scale));
-      for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) cells.add((top + yy) * cols + left + xx);
+      for (let yy = y * sy; yy < (y + 1) * sy; yy++) for (let xx = x * sx; xx < (x + 1) * sx; xx++) {
+        const r = top + yy, c = left + xx;
+        cells.add(r * cols + c);
+      }
     });
     return { cols, rows, left, top, width: logoWidth, height: logoHeight, cells };
   }
@@ -64,12 +80,12 @@
     if (!reduceMotion.matches && now - lastFrame < 32) { requestDraw(); return; }
     lastFrame = now;
     const t = reduceMotion.matches ? 0 : now * 0.00038;
-    const fontSize = width < 560 ? 10 : 11.5;
+    const { fontSize, sx, sy } = metrics(width, height);
     const cellW = fontSize * 0.62;
     const lineH = fontSize * 1.22;
     const cols = Math.ceil(width / cellW);
     const rows = Math.ceil(height / lineH);
-    if (!logoLayout || logoLayout.cols !== cols || logoLayout.rows !== rows) logoLayout = makeLogo(cols, rows);
+    if (!logoLayout || logoLayout.cols !== cols || logoLayout.rows !== rows) logoLayout = makeLogo(cols, rows, sx, sy);
     pointer.x += (pointer.tx - pointer.x) * 0.14;
     pointer.y += (pointer.ty - pointer.y) * 0.14;
     const px = pointer.x / Math.max(1, width);
@@ -99,13 +115,6 @@
 
         const cell = row * cols + col;
         const inWordmark = logoLayout.cells.has(cell);
-        const centerX = logoLayout.left + logoLayout.width / 2;
-        const centerY = logoLayout.top + logoLayout.height / 2;
-        const dxLogo = Math.abs(col - centerX) / (logoLayout.width / 2 + 5);
-        const dyLogo = Math.abs(row - centerY) / (logoLayout.height / 2 + 4);
-        const quiet = Math.max(0, 1 - Math.max(dxLogo, dyLogo));
-        if (!inWordmark) energy *= 1 - 0.16 * quiet;
-
         const fade = Math.max(0.08, 1 - Math.pow(Math.abs(nx) * 0.62, 2) - Math.pow(Math.abs(ny) * 0.42, 2));
         let ch, alpha;
         if (inWordmark) {

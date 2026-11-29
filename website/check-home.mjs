@@ -29,7 +29,7 @@ test('homepage evidence and command agree with the captured report', () => {
 });
 
 test('hero uses the handed-off renderer, and homepage colors are neutral', () => {
-  assert.equal(createHash('sha256').update(read('assets/pkgx-ascii-hero.js')).digest('hex'), '8ea61cbf5858580de75b8b962fb539c76b81780aed5c1078d33f5f6d4414d3c6');
+  assert.equal(createHash('sha256').update(read('assets/pkgx-ascii-hero.js')).digest('hex'), '8412e787be059ba8555c1faa9bc881f87e26f7290c9c8a4420141a82817bcc00');
   assert.equal(createHash('sha256').update(read('assets/pkgx-ascii-hero.css')).digest('hex'), '37fde00d289ea6827b01433250f47c88782cd92e2c081fa3978d4a5965a23e62');
   for (const [, hex] of read('home.css').matchAll(/#([\da-f]{3,8})\b/gi)) {
     const channels = hex.length <= 4 ? hex.slice(0, 3).split('') : hex.slice(0, 6).match(/../g);
