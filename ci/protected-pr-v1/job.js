@@ -14,14 +14,15 @@ async function boundary(){
  for(const field of ["Uid","Gid"]){const values=status.match(new RegExp(`^${field}:\\s*(.*)$`,"m"))?.[1].trim().split(/\s+/);if(!values||values.some(v=>Number(v)===0))fail("PR_REVIEW_CONTEXT_INVALID");}
  for(const field of ["CapEff","CapPrm","CapInh","CapBnd","CapAmb"])if(!/^0+$/.test(status.match(new RegExp(`^${field}:\\s*(\\S+)`,"m"))?.[1]||""))fail("PR_REVIEW_CONTEXT_INVALID");
  if(status.match(/^NoNewPrivs:\s*(\S+)/m)?.[1]!=="1"||Object.keys(os.networkInterfaces()).some(name=>name!=="lo"))fail("PR_REVIEW_CONTEXT_INVALID");
- const mounts=(await fs.readFile("/proc/self/mountinfo","utf8")).trim().split("\n").map(line=>{const p=line.split(" ");return{at:decoded(p[4]),readOnly:p[5].split(",").includes("ro")};});
+ const mounts=(await fs.readFile("/proc/self/mountinfo","utf8")).trim().split("\n").map(line=>{const p=line.split(" ");return{at:decoded(p[4]),readOnly:p[5].split(",").includes("ro"),type:p[p.indexOf("-")+1]};});
  for(const root of roots){
   const stat=await fs.lstat(root);if(!stat.isDirectory()||stat.isSymbolicLink()||await fs.realpath(root)!==root)fail("PR_REVIEW_CONTEXT_INVALID");
   if(!mounts.some(m=>m.at===root&&m.readOnly)||mounts.some(m=>m.at.startsWith(root+"/")&&!m.readOnly))fail("PR_REVIEW_CONTEXT_INVALID");
  }
  // No host sockets or unrelated bind mounts belong in the verifier.
- const allowed=new Set(["/","/tmp","/output",...roots,"/etc/hosts","/etc/hostname","/etc/resolv.conf"]);
- if(mounts.some(m=>!allowed.has(m.at)&&!m.at.startsWith("/proc/")&&m.at!=="/proc"&&!m.at.startsWith("/dev/")&&m.at!=="/dev"&&!m.at.startsWith("/sys/")&&m.at!=="/sys"))fail("PR_REVIEW_CONTEXT_INVALID");
+ const virtual={"/tmp":"tmpfs","/proc":"proc","/proc/bus":"proc","/proc/fs":"proc","/proc/irq":"proc","/proc/sys":"proc","/proc/sysrq-trigger":"proc","/proc/acpi":"tmpfs","/proc/interrupts":"tmpfs","/proc/kcore":"tmpfs","/proc/keys":"tmpfs","/proc/latency_stats":"tmpfs","/proc/scsi":"tmpfs","/proc/timer_list":"tmpfs","/dev":"tmpfs","/dev/pts":"devpts","/dev/mqueue":"mqueue","/dev/shm":"tmpfs","/sys":"sysfs","/sys/fs/cgroup":"cgroup2","/sys/firmware":"tmpfs"};
+ const allowed=new Set(["/","/output",...roots,"/etc/hosts","/etc/hostname","/etc/resolv.conf",...Object.keys(virtual)]);
+ if(!mounts.some(m=>m.at==="/"&&m.readOnly)||mounts.some(m=>!allowed.has(m.at)||(Object.hasOwn(virtual,m.at)&&virtual[m.at]!==m.type)))fail("PR_REVIEW_CONTEXT_INVALID");
  const output=await fs.lstat("/output");if(!output.isDirectory()||output.isSymbolicLink()||await fs.realpath("/output")!=="/output")fail("PR_REVIEW_CONTEXT_INVALID");
  for(const [dir,names]of [["/operator",["selection.json","trust.json","scan-policy.json","review-policy.json","event.json"]],["/inputs",["before.json","after.json"]]]){
   if((await fs.readdir(dir)).some(name=>!names.includes(name)))fail("PR_REVIEW_CONTEXT_INVALID");
@@ -49,6 +50,7 @@ async function run(){
   try{await fs.lstat("/output/result.json");fail("PR_REVIEW_OUTPUT_INVALID");}catch(e){if(e.code!=="ENOENT")throw e;}
   let selected;
   try{const raw=await readRegular("/operator/selection.json");selected=selectionChecked(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw)));}catch(e){if(e.reason)throw e;fail("PR_REVIEW_SELECTION_INVALID");}
+  if([selected.baseCommit,selected.headCommit].some(v=>v.length!==40||!/^[a-f0-9]+$/.test(v)))fail("PR_REVIEW_COMMIT_INVALID");
   receipt.selection={repositoryId:selected.repositoryId,baseCommit:selected.baseCommit,headCommit:selected.headCommit};
   receipt.controllerBuildId=controllerBuildId("/scanner");receipt.scannerBuildId=scannerBuildId("/scanner");
   if(receipt.controllerBuildId!==selected.controllerBuildId||receipt.scannerBuildId!==selected.scannerBuildId)fail("PR_REVIEW_CONTEXT_INVALID");
