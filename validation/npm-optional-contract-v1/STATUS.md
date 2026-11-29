@@ -5,6 +5,13 @@ contract and discovery checkpoint, before optional-dependency implementation.
 No `src/`, `bin/`, package version, runtime policy or deployed service changed.
 The existing core identity and six registered fixture gates remain unchanged.
 
+The [32-case optional contract](../../ci/npm-optional-contract-v1/matrix-v1.json)
+is now frozen (16 positive, 16 negative) before product implementation. Its
+runner and candidate capability are not implemented or acceptance-tested yet;
+there is no claimed baseline acceptance execution. The separate reference probe
+completed 11 pinned Linux npm observations, zero skips. Lint passed
+([log](lint.log)).
+
 ## What already works
 
 The existing bundle path supports exact registry artifacts from npm lockfile v3,
