@@ -1,0 +1,167 @@
+✖ JPV-001 generic preview wire excludes synthetic credential (3.243667ms)
+✖ JPV-002 generic mocked live wire excludes synthetic credential (0.841666ms)
+✖ JPV-003 completed Jev Markdown excludes synthetic credential (0.399791ms)
+✖ JPV-004 excluded filename cannot leak known operator key through public coverage (0.437875ms)
+✖ JPV-005 actual MCP preview hides secret-bearing filename in Jev projection (134.312958ms)
+✖ JPV-006 bundle reference filenames exclude synthetic credential off (11.361792ms)
+✖ JPV-007 bundle reference filenames exclude synthetic credential on (1.339833ms)
+✔ JPV-008 sensitive exclusions and safe citation offsets hashes remain exact (1.112416ms)
+✔ JPV-PARITY ordinary-static-review off (0.735958ms)
+✔ JPV-PARITY ordinary-static-review on (0.423541ms)
+✔ JPV-PARITY ordinary-static-review unavailable (0.326042ms)
+✔ JPV-PARITY ordinary-static-review timeout (0.281042ms)
+✔ JPV-PARITY ordinary-static-review malformed (0.21425ms)
+✔ JPV-PARITY ordinary-static-review unsupported-claim (0.26375ms)
+✔ JPV-PARITY ordinary-static-review bad-citation (0.231041ms)
+✔ JPV-PARITY actual-injection-block off (0.167ms)
+✔ JPV-PARITY actual-injection-block on (0.245417ms)
+✔ JPV-PARITY actual-injection-block unavailable (0.218583ms)
+✔ JPV-PARITY actual-injection-block timeout (0.684167ms)
+✔ JPV-PARITY actual-injection-block malformed (0.270792ms)
+✔ JPV-PARITY actual-injection-block unsupported-claim (0.222167ms)
+✔ JPV-PARITY actual-injection-block bad-citation (0.211708ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold off (0.127208ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold on (0.1825ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold unavailable (0.176791ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold timeout (0.169209ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold malformed (0.130375ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold unsupported-claim (0.155333ms)
+✔ JPV-PARITY actual-incomplete-coverage-hold bad-citation (0.143125ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 22
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.58575
+
+✖ failing tests:
+
+test at test/jev-privacy-regression.test.js:12:1
+✖ JPV-001 generic preview wire excludes synthetic credential (3.243667ms)
+  AssertionError [ERR_ASSERTION]: preview wire must redact or exclude credential
+  
+  true !== false
+  
+      at absent (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:11:45)
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:12:209)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/jev-privacy-regression.test.js:13:1
+✖ JPV-002 generic mocked live wire excludes synthetic credential (0.841666ms)
+  AssertionError [ERR_ASSERTION]: wire must redact or exclude credential
+  
+  true !== false
+  
+      at absent (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:11:45)
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:13:186)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/jev-privacy-regression.test.js:14:1
+✖ JPV-003 completed Jev Markdown excludes synthetic credential (0.399791ms)
+  AssertionError [ERR_ASSERTION]: completed Markdown must not expose credential
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:14:185)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/jev-privacy-regression.test.js:15:1
+✖ JPV-004 excluded filename cannot leak known operator key through public coverage (0.437875ms)
+  AssertionError [ERR_ASSERTION]: public coverage filename must hide key
+  
+  true !== false
+  
+      at absent (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:11:45)
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:15:402)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/jev-privacy-regression.test.js:16:1
+✖ JPV-005 actual MCP preview hides secret-bearing filename in Jev projection (134.312958ms)
+  AssertionError [ERR_ASSERTION]: MCP projection must not expose key
+  
+  true !== false
+  
+      at absent (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:11:45)
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:16:1070)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/jev-privacy-regression.test.js:17:32
+✖ JPV-006 bundle reference filenames exclude synthetic credential off (11.361792ms)
+  AssertionError [ERR_ASSERTION]: bundle references must not expose credential filename
+  
+  true !== false
+  
+      at absent (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:11:45)
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:17:578)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/jev-privacy-regression.test.js:17:32
+✖ JPV-007 bundle reference filenames exclude synthetic credential on (1.339833ms)
+  AssertionError [ERR_ASSERTION]: bundle references must not expose credential filename
+  
+  true !== false
+  
+      at absent (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:11:45)
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/test/jev-privacy-regression.test.js:17:578)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

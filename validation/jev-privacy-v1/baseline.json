@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "kind": "Synthetic-only pre-fix regression baseline; no readiness gate claim",
+  "sourceCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "contractSha256": "077112a142816d3a395108746cc3cb48546a6b2e028d3ffe32383089bd0febcd",
+  "testFileSha256": "059b2ccc920582f1e52ae16bd5f3c66f1ab3dc0a9539159b947922fe24b9b3ee",
+  "tests": 29,
+  "passed": 22,
+  "failed": 7,
+  "skipped": 0,
+  "privacy": {
+    "passed": 1,
+    "total": 8
+  },
+  "componentParity": {
+    "passed": 21,
+    "total": 21
+  },
+  "rows": [
+    {
+      "name": "JPV-001 generic preview wire excludes synthetic credential",
+      "passed": false
+    },
+    {
+      "name": "JPV-002 generic mocked live wire excludes synthetic credential",
+      "passed": false
+    },
+    {
+      "name": "JPV-003 completed Jev Markdown excludes synthetic credential",
+      "passed": false
+    },
+    {
+      "name": "JPV-004 excluded filename cannot leak known operator key through public coverage",
+      "passed": false
+    },
+    {
+      "name": "JPV-005 actual MCP preview hides secret-bearing filename in Jev projection",
+      "passed": false
+    },
+    {
+      "name": "JPV-006 bundle reference filenames exclude synthetic credential off",
+      "passed": false
+    },
+    {
+      "name": "JPV-007 bundle reference filenames exclude synthetic credential on",
+      "passed": false
+    },
+    {
+      "name": "JPV-008 sensitive exclusions and safe citation offsets hashes remain exact",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review off",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review on",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review unavailable",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review timeout",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review malformed",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review unsupported-claim",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review bad-citation",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block off",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block on",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block unavailable",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block timeout",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block malformed",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block unsupported-claim",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block bad-citation",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold off",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold on",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold unavailable",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold timeout",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold malformed",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold unsupported-claim",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold bad-citation",
+      "passed": true
+    }
+  ],
+  "liveRequests": 0,
+  "transport": "dry-run or injected mock only; actual MCP preview transport guard",
+  "sourceChanged": false,
+  "protectedCatalogRegistered": false,
+  "citationAccuracyClaim": false,
+  "logFile": "baseline.tap.log",
+  "logSha256": "08a5e0726a8e9ca1bef57156dfc3f97347403f8ca3ffcd1ccc92c74cb03bbf21"
+}
