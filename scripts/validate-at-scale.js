@@ -138,6 +138,11 @@ function guardOne(pkg, timeoutMs, scheme) {
       try {
         const j = JSON.parse(out);
         const r = j.report || {};
+        rec.reference = j.reference || `${scheme}:${pkg}`;
+        rec.resolvedVersion = j.resolved?.version || null;
+        rec.artifactSha256 = j.approval?.artifactSha256 || j.resolved?.sha256 || null;
+        rec.engine = j.assessment?.engine || null;
+        rec.sourceCoverage = j.sourceCoverage || null;
         // A verdict that carries scanError is guard failing CLOSED (fetch/OSV
         // outage -> review), not an analyzed package. Counting it as a real
         // review would silently inflate the calibration denominator — record
@@ -150,7 +155,7 @@ function guardOne(pkg, timeoutMs, scheme) {
         }
         rec.grade = r.grade ?? null;
         rec.score = r.score ?? null;
-        rec.findings = (r.findings || []).map((f) => ({ severity: f.severity, category: f.category }));
+        rec.findings = (r.findings || []).map((f) => ({ severity: f.severity, category: f.category, file: f.file, rationale: f.rationale }));
       } catch {
         rec.error = (timedOut
           ? `timeout after ${timeoutMs}ms`

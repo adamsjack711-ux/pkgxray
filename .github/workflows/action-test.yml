@@ -1,0 +1,38 @@
+name: Action smoke
+on:
+  pull_request:
+    paths: ['action.yml', '.github/action/**', '.github/workflows/action-test.yml', 'src/**', 'bin/**']
+  push:
+    branches: [main]
+    paths: ['action.yml', '.github/action/**', '.github/workflows/action-test.yml', 'src/**', 'bin/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Create inert manifest
+        shell: bash
+        run: |
+          mkdir -p .action-fixture
+          echo '{"name":"empty","lockfileVersion":3,"packages":{}}' > .action-fixture/package-lock.json
+      - uses: ./
+        id: scan
+        with:
+          lockfile: .action-fixture/package-lock.json
+          fail-on: block
+      - name: Check action output
+        shell: bash
+        env:
+          VERDICT: ${{ steps.scan.outputs.verdict }}
+          REPORT: ${{ steps.scan.outputs.report }}
+        run: |
+          test "$VERDICT" = safe
+          test -f "$REPORT"

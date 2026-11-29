@@ -27,7 +27,7 @@ test("Action applies both verdict policies and fails closed on scanner errors", 
   assert.throws(() => run({ ...env, INPUT_PACKAGE: "ms@2.1.3; echo injected" }));
 });
 
-test("Action rejects manifest symlinks outside the workspace", t => {
+test("Action rejects manifest symlinks outside the workspace", { skip: process.platform === "win32" }, t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-action-path-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "workspace"));
