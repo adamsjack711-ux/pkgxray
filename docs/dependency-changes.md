@@ -65,6 +65,14 @@ bundled scanner. A completed warning follows `fail-on`; an incomplete comparison
 fails regardless of `fail-on` or a workspace `failOn: never` setting. It never
 posts source text as workflow commands or grants installation permission.
 
+**Trust boundary:** the workflow must generate observations using trusted scan
+preparation and obtain policy from a protected maintainer-controlled revision.
+A pull request author can fabricate observations or weaken a PR-authored policy.
+This comparison does not authenticate imported snapshots and must not be used as
+the sole approval or mandatory security gate over attacker-authored snapshots.
+Authenticated receipt ingestion and protected evidence production remain 2.0
+work; the current lane provides offline change intelligence and explicit holds.
+
 ## Scope and validation
 
 v1 supports npm lockfile **v3**, registry semver edges, scoped/nested/dev packages,
