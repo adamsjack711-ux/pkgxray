@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "post-discovery baseline observation; not frozen optional feature acceptance",
+  "sourceCommit": "116589c0adc6837e2fca06adeb48427d35d883cf",
+  "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "platform": "darwin",
+  "node": "v26.8.2",
+  "observedAt": "2026-11-29T22:23:30.002Z",
+  "productSourceChanged": false,
+  "installOrPromotionExecuted": false,
+  "networkConfinementMeasured": false,
+  "credentialsUsed": false,
+  "bundlePreflightReason": "UNSUPPORTED_INPUT",
+  "bundleCurrentlyExposesOptionalSkipping": false,
+  "discoveryConfirmed": true,
+  "rows": [
+    {
+      "id": "complete",
+      "expectedSelectedLocations": [
+        "node_modules/inert-optional"
+      ],
+      "helperReturned": true,
+      "installed": [
+        "node_modules/inert-optional"
+      ],
+      "skipped": [],
+      "error": null,
+      "completeSelectedTree": true
+    },
+    {
+      "id": "missing-optional",
+      "expectedSelectedLocations": [
+        "node_modules/inert-optional"
+      ],
+      "helperReturned": true,
+      "installed": [],
+      "skipped": [
+        "node_modules/inert-optional"
+      ],
+      "error": null,
+      "completeSelectedTree": false
+    },
+    {
+      "id": "missing-optional-required-child",
+      "expectedSelectedLocations": [
+        "node_modules/inert-optional",
+        "node_modules/inert-optional/node_modules/inert-child"
+      ],
+      "helperReturned": true,
+      "installed": [
+        "node_modules/inert-optional"
+      ],
+      "skipped": [
+        "node_modules/inert-optional/node_modules/inert-child"
+      ],
+      "error": null,
+      "completeSelectedTree": false
+    },
+    {
+      "id": "missing-optional-with-cache",
+      "expectedSelectedLocations": [
+        "node_modules/inert-optional"
+      ],
+      "helperReturned": true,
+      "installed": [],
+      "skipped": [
+        "node_modules/inert-optional"
+      ],
+      "error": null,
+      "completeSelectedTree": false
+    }
+  ],
+  "temporaryInputsDeleted": true
+}
