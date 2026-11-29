@@ -145,6 +145,23 @@ an unvalidated 0.8 threshold, Brier score, latency and token usage. It does not
 send your repository or private package source. Repeats measure consistency;
 they are not additional independent labeled examples.
 
+### Recorded synthetic evaluation
+
+The [2026-11-28 results](../../validation/jev-review-2026-11-28/results.json)
+record 20 labeled examples, repeated three times with `jev-1.14.0`: 60 completed
+requests, zero false positives and zero false negatives at the unvalidated 0.8
+threshold. The static prompt-injection band flagged two of the ten injection
+examples and one of the ten benign examples; Jev flagged all ten injection
+examples and none of the benign examples in every repetition. These are
+README-only synthetic cases created for this integration, not held-out package
+samples, and do not measure overall pkgxray detection accuracy.
+
+Measured API latency was 42 ms median and 81 ms at the 95th percentile. Usage
+was 36,054 input and 1,320 output tokens, approximately US$0.001514 at the
+published US$0.042/million input-token rate with free output. This is a usage
+estimate, not a billing receipt. No model-based authorization or automatic
+threshold was enabled as a result of this evaluation.
+
 Before considering any verdict effect, measure additional detections and false
 alarms on separately labeled prompt-injection examples and benign near-neighbors,
 including security documentation, quoted attacks, misleading file names and
