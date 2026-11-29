@@ -6,7 +6,7 @@ def main():
  p=argparse.ArgumentParser()
  for name in ['reports-index','byte-check','checks-directory','optional-check','output-report']:p.add_argument('--'+name,type=pathlib.Path,required=True)
  a=p.parse_args();results=[]
- for variant in ['valid','omitted-audit-check','duplicate-artifact-row','omitted-boundary-check','changed-report-binding','extended-expiry','wrong-trust-group','historical-relabel','unknown-optional-boolean']:
+ for variant in ['valid','omitted-audit-check','duplicate-artifact-row','omitted-boundary-check','changed-report-binding','extended-expiry','wrong-trust-group','historical-relabel','unknown-optional-boolean','optional-bad-reason','optional-hidden-skip','byte-hidden-skip']:
   with tempfile.TemporaryDirectory(prefix='compiler-control-',dir=ROOT/'validation/v2-engineering-evidence')as name:
    temp=pathlib.Path(name);checks=temp/'checks';shutil.copytree(a.checks_directory,checks,ignore=shutil.ignore_patterns('*.log'));byte=temp/'byte.json';byte.write_bytes(a.byte_check.read_bytes());optional=temp/'optional.json';optional.write_bytes(a.optional_check.read_bytes())
    target=None
@@ -17,6 +17,9 @@ def main():
    elif variant=='extended-expiry':target=byte;d=json.loads(target.read_text());d['validUntil']='2099-01-01T00:00:00Z'
    elif variant=='wrong-trust-group':target=byte;d=json.loads(target.read_text());next(r for r in d['rows']if r['trustEligible'])['group']='wrong-group'
    elif variant=='historical-relabel':target=byte;d=json.loads(target.read_text());d['historicalOnly']=True
+   elif variant=='optional-bad-reason':target=optional;d=json.loads(target.read_text());d['rows'][0]['reason']='UNEXPECTED_REASON'
+   elif variant=='optional-hidden-skip':target=optional;d=json.loads(target.read_text());d['rows'][0]['skipped']=True
+   elif variant=='byte-hidden-skip':target=byte;d=json.loads(target.read_text());d['rows'][0]['skipped']=True
    elif variant=='unknown-optional-boolean':target=optional;d=json.loads(target.read_text());d['rows'][0]['passed']=1
    if target:target.write_text(json.dumps(d))
    output=temp/'output';command=['node',str(ROOT/'ci/v2-engineering-evidence-v1/compile.mjs'),'--reports-index',str(a.reports_index),'--byte-check',str(byte),'--checks-directory',str(checks),'--optional-check',str(optional),'--output-directory',str(output)];child=subprocess.run(command,capture_output=True,text=True);passed=child.returncode==0 if variant=='valid'else child.returncode!=0 and not output.exists()
