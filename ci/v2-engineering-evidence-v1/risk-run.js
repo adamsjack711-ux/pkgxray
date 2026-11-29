@@ -13,7 +13,7 @@ function configure(f,kind,after){
  const changed=after&&kind.endsWith('-change');
  if(kind.startsWith('license')&&changed)manifest.license='ISC';
  if(kind.startsWith('lifecycle')&&changed)manifest.scripts.postinstall='node lifecycle-marker.js benign-argument';
- const source=after&&kind==='network-change'?"require('https').get('https://example.invalid/inert');\n":after&&kind==='ignore-introduced'?"require('fs').readFileSync(require('os').homedir()+'/.config/gcloud/application_default_credentials.json');\n":"module.exports = 42; // inert fixture\n";
+ const source=after&&kind==='network-change'?"require('https').get('https://example.invalid/inert');\n":after&&(kind==='ignore-introduced'||kind==='credential-block'||kind==='credential-warn')?"require('fs').readFileSync(require('os').homedir()+'/.config/gcloud/application_default_credentials.json');\n":"module.exports = 42; // inert fixture\n";
  write(path.join(dir,'package.json'),manifest);fs.writeFileSync(path.join(dir,'index.js'),source);
  const archive=f.index['node_modules/alpha'];fs.writeFileSync(archive,portableArchive(dir));
  f.manifest.dependencies.alpha=manifest.version;f.lock.packages['']=f.manifest;
@@ -22,7 +22,9 @@ function configure(f,kind,after){
  const feed=JSON.parse(fs.readFileSync(f.evidence));feed.packages={['alpha@'+manifest.version]:{issuedAt:f.issuedAt,validUntil:f.validUntil,vulnerabilities:kind==='ignore-incomplete'?[{id:'CVE-2099-0001',summary:'Inert local advisory',database_specific:{severity:'HIGH'}}]:[]}};write(f.evidence,feed);
 }
 function removeKeys(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,entry.name);if(entry.isDirectory())removeKeys(p);else if(entry.name.endsWith('.key'))fs.rmSync(p);}}
-function run(root,work,expectedBuildId=contract.scannerBuildId){
+function run(root,work,expectedBuildId=contract.scannerBuildId,selectedContractPath=contractPath){
+ const contract=JSON.parse(fs.readFileSync(selectedContractPath));
+ if(hash(fs.readFileSync(selectedContractPath))!==fs.readFileSync(selectedContractPath+'.sha256','utf8').trim().split(/\s+/)[0])throw Error('Frozen contract changed');
  root=path.resolve(root);work=path.resolve(work);fs.mkdirSync(work,{recursive:false,mode:0o700});
  const artifact=require(path.join(root,'src/artifact.js'));if(!/^[a-f0-9]{64}$/.test(expectedBuildId)||artifact.computeBuildId(root)!==expectedBuildId)throw Error('expected source mismatch');
  const rows=[];
@@ -31,6 +33,7 @@ function run(root,work,expectedBuildId=contract.scannerBuildId){
   configure(before,item.fixture,false);configure(after,item.fixture,true);
   const policy=JSON.parse(fs.readFileSync(before.policy));for(const k of Object.keys(policy.rules))policy.rules[k]='monitor';
   policy.rules['network-access']='warn';policy.rules['lifecycle-script-change']='warn';policy.rules['license-change']='warn';policy.rules['credential-access']='block';
+  if(item.fixture==='credential-warn')policy.rules['credential-access']='warn';
   if(item.fixture.startsWith('ignore'))for(const k of Object.keys(policy.rules))policy.rules[k]='ignore';
   write(before.policy,policy);fs.copyFileSync(before.policy,after.policy);fs.copyFileSync(before.scanPolicy,after.scanPolicy);
   const initial=[treeDigest(before.project),treeDigest(after.project)],network=path.join(dir,'network-attempts');let result,setup=true,snapshots=[];
@@ -51,12 +54,12 @@ function run(root,work,expectedBuildId=contract.scannerBuildId){
     advisoryOnly:item.stage==='produce'?!fs.existsSync(after.output):result.data?.installationApproved===false&&result.data?.advisoryOnly===true,
     honestUnavailable:item.stage==='produce'||entries.length===2&&entries.every(e=>e.metadataCoverage.ownership==='unavailable'&&e.metadataCoverage.provenance==='unavailable'&&e.manifest.maintainers.length===0&&e.manifest.provenance.status==='unavailable'),
     scriptHashes:item.stage==='produce'||entries.every(e=>Object.values(e.manifest.scripts).every(s=>/^sha256:[a-f0-9]{64}$/.test(s))),
-    credentialFinding:item.fixture!=='ignore-introduced'||snapshots[1]?.body.snapshot.evidence['node_modules/alpha'].outcome.report.findings.some(f=>f.category==='credential-access'),
+    credentialFinding:!['ignore-introduced','credential-block','credential-warn'].includes(item.fixture)||snapshots[1]?.body.snapshot.evidence['node_modules/alpha'].outcome.report.findings.some(f=>f.category==='credential-access'),
     absentInferredFacts:!['ownership-unavailable','provenance-unavailable'].includes(item.fixture)||!facts.some(f=>['ownership-change','provenance-change'].includes(f.category))};
    rows.push({id:item.id,expected:item.expected,actual:{exit:result.exit,reason:result.reason,verdict:result.data?.verdict??null},checks,passed:Object.values(checks).every(v=>v===true),skipped:false,artifacts:{beforeSnapshot:fs.existsSync(before.output)?path.relative(work,before.output):null,afterSnapshot:fs.existsSync(after.output)?path.relative(work,after.output):null,comparison:path.relative(work,path.join(dir,'comparison.json'))}});
   }finally{removeKeys(dir);}
  }
- return {schemaVersion:1,contractId:contract.contractId,contractSha256:hash(fs.readFileSync(contractPath)),baselineCommit:contract.baselineCommit,baselineBuildId:contract.scannerBuildId,expectedBuildId,launcherCommit:spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim(),scannerBuildId:artifact.computeBuildId(root),runtimeStable:artifact.computeBuildId(root)===expectedBuildId,scope:'Internal inert fixture genuine producer/comparator; Node network APIs mocked denied; no kernel network isolation claim.',workRoot:work,evaluatedAt:new Date().toISOString(),total:rows.length,passed:rows.filter(r=>r.passed).length,failed:rows.filter(r=>!r.passed).length,skipped:0,rows};
+ return {schemaVersion:1,contractId:contract.contractId,contractSha256:hash(fs.readFileSync(selectedContractPath)),baselineCommit:contract.baselineCommit,baselineBuildId:contract.scannerBuildId,expectedBuildId,launcherCommit:spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim(),scannerBuildId:artifact.computeBuildId(root),runtimeStable:artifact.computeBuildId(root)===expectedBuildId,scope:'Internal inert fixture genuine producer/comparator; Node network APIs mocked denied; no kernel network isolation claim.',workRoot:work,evaluatedAt:new Date().toISOString(),total:rows.length,passed:rows.filter(r=>r.passed).length,failed:rows.filter(r=>!r.passed).length,skipped:0,rows};
 }
 if(require.main===module){const report=run(process.argv[2]||path.join(__dirname,'../..'),process.argv[3],process.argv[4]);process.stdout.write(JSON.stringify(report,null,2)+'\n');process.exitCode=report.passed===report.total?0:1;}
 module.exports={run};

@@ -3,9 +3,9 @@
 Does not import the scanner, execute package code or contact any service.
 """
 import argparse,base64,hashlib,json,pathlib,re,stat,subprocess,tarfile
-p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--expected-build',required=True);p.add_argument('--source-root',type=pathlib.Path,required=True);p.add_argument('reports',type=pathlib.Path,nargs='+');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--expected-build',required=True);p.add_argument('--contract',type=pathlib.Path);p.add_argument('--source-root',type=pathlib.Path,required=True);p.add_argument('reports',type=pathlib.Path,nargs='+');a=p.parse_args()
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-contractPath=ROOT/'ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json'
+contractPath=a.contract or ROOT/'ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json'
 rawContract=contractPath.read_bytes();digest=lambda b:hashlib.sha256(b).hexdigest()
 assert digest(rawContract)==pathlib.Path(str(contractPath)+'.sha256').read_text().split()[0]
 contract=json.loads(rawContract);cases=contract['cases'];signatures=[];rows=[]
@@ -67,7 +67,7 @@ for reportPath in a.reports:
    assert package['license']==('ISC'if changed and case['fixture']=='license-change'else'MIT')
    command='node lifecycle-marker.js'+(' benign-argument'if changed and case['fixture']=='lifecycle-change'else'')
    assert package['scripts']=={'postinstall':command}
-   intended="require('https').get('https://example.invalid/inert');\n"if side=='after'and case['fixture']=='network-change'else"require('fs').readFileSync(require('os').homedir()+'/.config/gcloud/application_default_credentials.json');\n"if side=='after'and case['fixture']=='ignore-introduced'else'module.exports = 42; // inert fixture\n'
+   intended="require('https').get('https://example.invalid/inert');\n"if side=='after'and case['fixture']=='network-change'else"require('fs').readFileSync(require('os').homedir()+'/.config/gcloud/application_default_credentials.json');\n"if side=='after'and case['fixture']in['ignore-introduced','credential-block','credential-warn']else'module.exports = 42; // inert fixture\n'
    assert source==intended
    snapshot=directorySide/'snapshot.json'
    if case['stage']=='produce':assert not snapshot.exists();continue
