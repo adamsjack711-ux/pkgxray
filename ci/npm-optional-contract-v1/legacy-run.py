@@ -1,23 +1,52 @@
 #!/usr/bin/env python3
 """Hermetic infrastructure adapter; original frozen suite assertions unchanged."""
-import argparse,hashlib,json,os,pathlib,sys,re
+import argparse,hashlib,json,os,pathlib,sys,re,uuid,shutil
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 ADAPTER=pathlib.Path(__file__).resolve().parent
 
-EXECUTE=''' def execute(work,network,entry=None,protected=False):
-  scenario=json.loads((work/'scenario.json').read_text())
-  online=bool(entry) or (not protected and scenario.get('command')=='prepare')
-  args=['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--cap-add','SETUID','--cap-add','SETGID','--cap-add','SETPCAP','--security-opt','no-new-privileges','--tmpfs','/tmp:rw,nosuid,nodev,size=256m',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(public,'/control',True),*mount(work,'/work'),*mount(work/'home','/home/node'),*mount(work/'operator','/operator',True)]
-  if online:
-   # Only the trusted root fixture process binds HTTPS443. It remains on the
-   # loopback of this network-none container; the worker drops every capability.
-   run(['docker','run','--rm','--network','none',*mount(work,'/work'),'--entrypoint','sh',IMAGE,'-c','if test -f /work/operator/signing.key; then chown 1000:1000 /work/operator/signing.key; chmod 600 /work/operator/signing.key; fi'])
-   args+=['--cap-add','NET_BIND_SERVICE','--add-host','registry.fixture:127.0.0.1','--add-host','api.osv.dev:127.0.0.1',*mount(registry,'/registry'),*mount(LEGACY_ADAPTER,'/legacy',True),'--entrypoint','/usr/local/bin/node',IMAGE,'/legacy/legacy-launch.js','entry' if entry else 'main']
-   if entry:args.append(entry)
-  elif protected:args+=['--entrypoint','/bin/sh',IMAGE,'/suite/protected-entrypoint.sh']
-  else:args+=[IMAGE]
-  return run(args,check=False)
-'''
+OPERATIONS=[]
+PUBLIC_NAMES=['policy.json','trust.json','evidence.json','runner.json']
+
+def execute_adapter(work,entry,protected,SUITE,scanner,public,registry,IMAGE,run,mount):
+ scenario=json.loads((work/'scenario.json').read_text())
+ online=bool(entry) or (not protected and scenario.get('command')=='prepare')
+ ident=uuid.uuid4().hex;volume='pkgxray-legacy-operator-'+ident
+ source=work.parent/'legacy-operator-sources'/ident;source.parent.mkdir(exist_ok=True)
+ shutil.copytree(work/'operator',source)
+ snapshot=work.parent/'legacy-operator-public'/ident;snapshot.mkdir(parents=True)
+ record={'caseId':work.name,'id':ident,'online':online,'privateKeyMounted':online,'sourceOutsideWork':not source.is_relative_to(work),'source':str(source),'publicSnapshot':str(snapshot),'volume':volume,'removed':False}
+ OPERATIONS.append(record)
+ run(['docker','volume','create',volume])
+ seal="const fs=require('fs');fs.chownSync('/sealed',0,0);fs.chmodSync('/sealed',0o755);for(const n of ['policy.json','trust.json','evidence.json','runner.json']){if(!fs.existsSync('/source/'+n))continue;fs.copyFileSync('/source/'+n,'/sealed/'+n);fs.chownSync('/sealed/'+n,0,0);fs.chmodSync('/sealed/'+n,0o444);fs.copyFileSync('/sealed/'+n,'/public/'+n);}if(fs.existsSync('/source/signing.key')){fs.copyFileSync('/source/signing.key','/sealed/signing.key');fs.chownSync('/sealed/signing.key',1000,1000);fs.chmodSync('/sealed/signing.key',0o600);}"
+ seal=seal.replace("if(fs.existsSync('/source/signing.key'))","if("+str(online).lower()+"&&fs.existsSync('/source/signing.key'))")
+ try:
+  run(['docker','run','--rm','--network','none',*mount(source,'/source',True),*mount(snapshot,'/public'),'-v',volume+':/sealed','--entrypoint','node',IMAGE,'-e',seal])
+  expected={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in snapshot.iterdir()}
+  record['publicFilesSha256']=expected
+  args=['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--cap-add','SETUID','--cap-add','SETGID','--cap-add','SETPCAP','--security-opt','no-new-privileges','--tmpfs','/tmp:rw,nosuid,nodev,size=256m',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(public,'/control',True),*mount(work,'/work'),*mount(work/'home','/home/node'),'-v',volume+':/operator:ro','-v',volume+':/work/operator:ro',*mount(ADAPTER,'/legacy',True)]
+  if online:args+=['--cap-add','NET_BIND_SERVICE','--add-host','registry.fixture:127.0.0.1','--add-host','api.osv.dev:127.0.0.1',*mount(registry,'/registry')]
+  mode='entry' if entry else 'main' if online else 'protected' if protected else 'offline'
+  args+=['--entrypoint','/usr/local/bin/node',IMAGE,'/legacy/legacy-launch.js',mode,entry or '-',ident]
+  result=run(args,check=False)
+  proofs={}
+  for when in ['before','after']:
+   file=work/f'legacy-boundary-{ident}-{when}.json';proof=json.loads(file.read_text());assert proof['passed'] is True,'Immutable operator boundary failed'
+   for alias in ['/operator','/work/operator']:
+    value=proof['aliases'][alias];assert value['mountReadOnly'] is True
+    for name in PUBLIC_NAMES:
+     observation=value['files'][name];assert observation['present']==(name in expected)
+     if observation['present']:assert observation['sha256']==expected[name]
+   proofs[when]={'file':str(file),'sha256':hashlib.sha256(file.read_bytes()).hexdigest()}
+  assert result.returncode not in [4,137], 'Boundary infrastructure refused'
+  record['proofs']=proofs;record['passed']=True
+  return result
+ finally:
+  removed=run(['docker','volume','rm',volume],check=False);record['removed']=removed.returncode==0
+  if not record['removed']:raise RuntimeError('Private operator volume cleanup failed')
+
+EXECUTE=""" def execute(work,network,entry=None,protected=False):
+  return LEGACY_EXECUTE(work,entry,protected,SUITE,scanner,public,registry,IMAGE,run,mount)
+"""
 
 def replace_once(source,before,after):
  assert source.count(before)==1,'Original infrastructure layout changed; review adapter: '+before[:80]
@@ -52,13 +81,15 @@ def main():
   else:os.environ.pop('PKGXRAY_COMPAT_CASE',None)
  # Original __file__ keeps original ROOT/SUITE/frozen imports. All scenario,
  # mutation, byte-tree, reason, runtime, audit and network assertions are intact.
- namespace={'__name__':'legacy_infrastructure_adapter','__file__':str(original),'LEGACY_ADAPTER':ADAPTER,'LEGACY_CASE':args.case}
+ namespace={'__name__':'legacy_infrastructure_adapter','__file__':str(original),'LEGACY_ADAPTER':ADAPTER,'LEGACY_CASE':args.case,'LEGACY_EXECUTE':execute_adapter}
  exec(compile(source,str(original), 'exec'),namespace)
  sys.argv=[str(original),args.label]
  result=namespace['main']()
  directory=ROOT/('validation/npm-bundle-pilot-v1' if args.suite=='legacy' else 'validation/v2-bundle-portability')/args.label
  report_file=directory/'results.json';report=json.loads(report_file.read_text())
- report['infrastructureAdapter']={'version':1,'method':'Original runner assertions unchanged; bridge registry replaced by real same-container HTTPS443 loopback service before capability-dropping worker. Offline container has no registry service/mount.','network':'Docker network none for every job; explicit preparation loopback only','subset':args.case,'originalRunner':str(original.relative_to(ROOT)),'originalRunnerSha256':original_hash,'removedExecuteSha256':hashlib.sha256(old_execute.encode()).hexdigest(),'adaptedRunnerSha256':hashlib.sha256(source.encode()).hexdigest(),'adapterFiles':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ADAPTER.glob('legacy-*') if p.is_file()}}
+ report['operatorBoundary']={'contractSha256':hashlib.sha256((ADAPTER/'legacy-boundary-v1.json').read_bytes()).hexdigest(),'operations':OPERATIONS,'passed':bool(OPERATIONS) and all(x.get('passed') is True and x.get('removed') is True for x in OPERATIONS)}
+ for row in report['rows']:row['immutableOperatorBoundary']=all(x.get('passed') is True and x.get('removed') is True for x in OPERATIONS if x['caseId']==row['id'])
+ report['infrastructureAdapter']={'version':2,'method':'Original runner assertions unchanged; native operator volume readonly at both aliases, real before/after write-authority probes; bridge registry replaced by real same-container HTTPS443 loopback service before capability-dropping worker. Offline container has no registry service/mount.','network':'Docker network none for every job; explicit preparation loopback only','subset':args.case,'originalRunner':str(original.relative_to(ROOT)),'originalRunnerSha256':original_hash,'removedExecuteSha256':hashlib.sha256(old_execute.encode()).hexdigest(),'adaptedRunnerSha256':hashlib.sha256(source.encode()).hexdigest(),'adapterFiles':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ADAPTER.glob('legacy-*') if p.is_file()}}
  report_file.write_text(json.dumps(report,indent=2)+'\n')
  return result
 

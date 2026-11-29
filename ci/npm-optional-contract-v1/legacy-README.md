@@ -21,6 +21,25 @@ byte-inventory, lifecycle-marker, runtime and network assertions remain intact.
 Work directories and scanner snapshots retain their original layout for the
 existing independent checkers and evidence compiler.
 
+The hardened adapter stages operator input copies outside writable work, then
+populates a fresh native Docker volume with root-owned0444 public documents.
+The same volume is mounted readonly at both `/operator` and `/work/operator`;
+no writable host-backed alias remains reachable by the worker. Only preparation
+receives a fixture signing key, owned1000/mode0600 inside that readonly volume.
+Every operation captures before/after unprivileged stat, mountinfo, W_OK,
+write-open refusal and harmless chmod-same-mode denial, including raw syscall
+traces. Public document hashes must match the independent snapshots. Keys are
+never hashed in this proof. Exact private volumes are removed after each job.
+The frozen additional boundary contract is `legacy-boundary-v1.json`; recheck
+it using `legacy-recheck-boundary.py` with explicit raw report paths.
+
+Earlier bridge-free runs using a host-backed overlapping operator bind are
+provisional: on the observed virtiofs host the `/work/operator` alias remained
+writable despite `/operator` being readonly. Those raw reports remain immutable
+and are catalogued by `PROVISIONAL-WRITABLE-ALIAS.json`; their functional success
+is insufficient release evidence. Use fresh hardened run labels and source-bound
+checks rather than reclassifying those earlier results.
+
 For a diagnostic against the exact historical source:
 
 ```sh
