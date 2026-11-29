@@ -39,4 +39,4 @@ feedback from 5–10 human users before another feature announcement.
 
 [Launch work](docs/adoption.md) · [Historical 1.3 evidence](docs/history/release-readiness-1.3.md).
 
-Website and hosted MCP deployed 2026-11-29: [exact revisions, live verification and reproduction](validation/deployment-2026-11-29/README.md). Hosted scanner and suggested CLI are 1.5.0; the Registry listing remains independently at 1.3.0.
+Website and hosted MCP deployed 2026-11-29: [exact revisions, live verification and reproduction](validation/deployment-2026-11-29/README.md). Hosted scanner and suggested CLI are 1.5.0; the Registry listing was subsequently published and verified at 1.5.0 ([receipt](validation/registry-1.5.0-2026-11-29/README.md)).
