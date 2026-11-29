@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "contractId": "trusted-preparation-v1.2-source-trust",
+  "frozenBaseline": "36f30402b14c6e661fd2bb39a871bb78e8b3970f",
+  "scope": "One actual inert preparation fixture with a benign source-trust update after security documents are read and before initial inventory; unit regression, not new Linux confinement evidence.",
+  "cases": [
+    {
+      "id": "TPR-002",
+      "stage": "source-document-stability",
+      "fixture": "direct-with-early-source-trust-revocation",
+      "setup": "Generate real local Git inputs, inert archives and disposable key; at first original-input inventory readdir change only source trust selected signer active to revoked; leave that update stable; restore filesystem method in finally.",
+      "command": "node --test test/trusted-preparation-source-trust.test.js",
+      "expected": {
+        "reason": "PREP_INPUT_INVALID",
+        "publicKitPublished": false,
+        "outputExists": false,
+        "sourceTrustStatus": "revoked",
+        "hookRestored": true,
+        "skipped": false
+      }
+    }
+  ]
+}
