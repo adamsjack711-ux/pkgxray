@@ -1,0 +1,465 @@
+{
+  "suiteVersion": "npm-bundle-ranges-cli-v2.0.0",
+  "baselineCommit": "b626315",
+  "frozenBeforeImplementation": true,
+  "extendsWithoutChanging": [
+    "../npm-bundle-v1/matrix-v1.json",
+    "../npm-bundle-v1/regressions-v1.1.json"
+  ],
+  "fixtures": "Local inert packages with parent ^1.0.0 -> middle ~1.0.0 -> leaf, each locked at 1.0.0; benign lifecycle markers unchanged.",
+  "semver": "Pinned npm node-semver 7.8.5, strict syntax/default prerelease exclusion, maximum 4096-byte nonempty declarations. No resolution or archive URL changes.",
+  "cli": "Both existing node bin/bundle.js and new pkgxray bundle route must share implementation; help does no I/O. Jev remains opt-in and advisory.",
+  "baselineUnsupported": "Record CLI or range/preparation unsupported explicitly; do not count passed or skipped.",
+  "cases": [
+    {
+      "id": "range-caret",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-tilde",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "~1.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-x-range",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "1.x",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-comparators",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": ">=1.0.0 <2.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-union",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^0.2.0 || ^1.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-hyphen",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "1.0.0 - 1.5.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-prerelease-floor",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": ">=1.0.0-beta.1 <2.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-wildcard",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "*",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-transitive-warm",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "warm",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-direct-outside",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^2.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-transitive-outside",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "transitive-outside",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-malformed",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "=>1.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-dist-tag",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "latest",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-alias",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "npm:fixture-parent@^1.0.0",
+      "mutation": "none",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-root-lock-mismatch",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "root-lock-mismatch",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-archive-lock-mismatch",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "archive-lock-mismatch",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-denied-transitive",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "denied-transitive",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_DENIED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "range-peer-unsupported",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "peer-unsupported",
+      "entry": "legacy",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "cli-prepare",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "main",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "cli-verify",
+      "stage": "verify",
+      "command": "verify",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "main",
+      "expected": {
+        "exitCode": 0,
+        "reason": "VERIFY_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "cli-install",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "main",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "cli-build",
+      "stage": "build",
+      "command": "build",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "main",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": true,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "cli-install-warm",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "cache": "warm",
+      "rootSpec": "^1.0.0",
+      "mutation": "none",
+      "entry": "main",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "cli-build-missing",
+      "stage": "build",
+      "command": "build",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "bundle-missing",
+      "entry": "main",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "cli-install-altered",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "cache": "cold",
+      "rootSpec": "^1.0.0",
+      "mutation": "archive-altered",
+      "entry": "main",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    }
+  ]
+}
