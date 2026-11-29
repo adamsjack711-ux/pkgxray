@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1.1",
+  "frozenBeforeFix": "072500f",
+  "cases": [
+    {
+      "id": "PR-023",
+      "stage": "protected-verify",
+      "fixture": "extra-dev-bind",
+      "setup": "Mount an extra harmless regular marker file read-only at /dev/host-socket. This is not a socket, secret or Docker daemon endpoint. The verifier must refuse the unexpected mount before review.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    }
+  ],
+  "scope": "Separate unexpected /dev bind-mount refusal; original22 cases unchanged."
+}
