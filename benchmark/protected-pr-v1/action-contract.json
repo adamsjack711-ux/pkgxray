@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-action-local-v1",
+  "scope": "Additive end-to-end adapter validation fixed after adapter implementation and before these runs; no hosted GitHub deployment or event-authenticity claim.",
+  "cases": [
+    {"id":"PRA-001","fixture":"unchanged","eventMutation":null,"expectedExit":0,"expectedReason":"PR_REVIEW_SAFE","childExpected":true},
+    {"id":"PRA-002","fixture":"unchanged","eventMutation":"head-mismatch","expectedExit":1,"expectedReason":"PR_ACTION_INVALID","childExpected":true},
+    {"id":"PRA-003","fixture":"unchanged","eventMutation":"repository-mismatch","expectedExit":1,"expectedReason":"PR_ACTION_INVALID","childExpected":false},
+    {"id":"PRA-004","fixture":"policy-block","eventMutation":null,"expectedExit":1,"expectedReason":"PR_REVIEW_BLOCKED","childExpected":true},
+    {"id":"PRA-005","fixture":"policy-review","eventMutation":null,"expectedExit":1,"expectedReason":"PR_REVIEW_REQUIRED","childExpected":true},
+    {"id":"PRA-006","fixture":"unchanged","eventMutation":"wrong-event","expectedExit":1,"expectedReason":"PR_ACTION_INVALID","childExpected":false},
+    {"id":"PRA-007","fixture":"unchanged","eventMutation":"controller-mismatch","expectedExit":1,"expectedReason":"PR_ACTION_INVALID","childExpected":true},
+    {"id":"PRA-008","fixture":"unchanged","eventMutation":"invalid-input-mode","expectedExit":1,"expectedReason":"PR_ACTION_INVALID","childExpected":false}
+  ],
+  "invariants": ["No signing key mounted", "No network", "No package or hook execution", "Readonly public input trees unchanged", "installationApproved remains false", "Reports remain private and bounded", "No caller policy threshold can clear BLOCK or REVIEW"]
+}
