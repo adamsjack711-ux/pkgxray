@@ -33,9 +33,9 @@ async function fixture(t, entries) {
     };
   `);
   const env = { ...process.env, HOME: root, TYPESAFE_API_KEY: "test-only", PKGXRAY_JEV_REVIEW: "1", PKGXRAY_MCP_ALLOWED_ROOTS: root };
-  function cli(extra = []) {
-    const result = spawnSync(process.execPath, ["--require", preload, path.resolve(__dirname, "../bin/audit.js"), "guard", "pypi:wheel-demo@1.0.0", "--no-github", "--quarantine-root", path.join(root, "quarantine"), "--format", "json", ...extra], { env, cwd: root, encoding: "utf8", timeout: 15000 });
-    assert.ok(result.stdout, result.stderr); return { ...result, output: JSON.parse(result.stdout) };
+  function cli(extra = [], outputFormat = "json") {
+    const result = spawnSync(process.execPath, ["--require", preload, path.resolve(__dirname, "../bin/audit.js"), "guard", "pypi:wheel-demo@1.0.0", "--no-github", "--quarantine-root", path.join(root, "quarantine"), "--format", outputFormat, ...extra], { env, cwd: root, encoding: "utf8", timeout: 15000 });
+    assert.ok(result.stdout, result.stderr); return { ...result, output: outputFormat === "json" ? JSON.parse(result.stdout) : result.stdout };
   }
   return { root, preload, env, cli, meta, metadata, archive };
 }
@@ -52,6 +52,7 @@ test("wheel guard reaches source, metadata and Jev preview while preserving stat
   assert.ok(Object.keys(plain.output.sourceFiles).some(x => x.endsWith("/METADATA")));
   assert.ok(plain.output.report.findings.some(x => x.category === "unsupported-behavior"));
   assert.equal(fs.existsSync(path.join(f.root, "jev-calls")), false);
+  assert.match(f.cli([], "markdown").stdout, /wheel RECORD verified/);
   const preview = f.cli(["--jev-review-dry-run"]);
   assert.equal(preview.output.jevReview.status, "preview");
   assert.ok(preview.output.jevReview.request.state.excerpts.some(e => e.text.includes(marker)));
@@ -94,12 +95,15 @@ test("wheel MCP integrates Jev without source leakage or approval changes", asyn
   const plain = await scan({});
   for (const mode of ["preview", "live"]) {
     const result = await scan({ jevReview: mode });
+    assert.equal(result.assessment.checks.wheelRecord, "verified");
     assert.equal(result.jevReview.status, mode === "preview" ? "preview" : "completed");
     assert.equal(result.jevReview.contentReturned, false);
     assert.equal(result.decision, plain.decision);
     assert.deepEqual(result.assessment.authorization, plain.assessment.authorization);
     assert.ok(!JSON.stringify(result).includes(marker));
   }
+  const markdown = await client.request("tools/call", { name: tool.name, arguments: { ...args, outputFormat: "markdown" } });
+  assert.match(markdown.result.content[0].text, /wheel RECORD verified/);
   const invalid = await client.request("tools/call", { name: tool.name, arguments: { ...args, reference: "npm:ms@2.1.3" } });
   assert.equal(invalid.error.code, -32602);
 });

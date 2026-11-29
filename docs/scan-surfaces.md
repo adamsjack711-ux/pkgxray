@@ -54,23 +54,34 @@ analysis. The hold applies even to wheels containing no collected `.py` files.
 node bin/audit.js scan actions /path/to/project --jev-review-dry-run
 node bin/audit.js scan skills /path/to/skill-or-plugin --jev-review-dry-run
 node bin/audit.js scan rust-go /path/to/project --jev-review-dry-run
+node bin/audit.js scan rust-go /path/to/go.mod --no-vulnerability-check --format json
 node bin/audit.js scan rust-go /path/to/go.sum --no-vulnerability-check --format json
 ```
 
 - **Actions:** scans `.github/workflows/*.yml` and `.yaml` with a bounded block
   mapping subset, checking mutable refs, broad permissions, selected direct
-  event interpolation and download-to-interpreter commands. It does not resolve
-  referenced actions, containers, all YAML constructs or name ownership.
+  event interpolation and download-to-interpreter commands. Literal local actions
+  and reusable workflows are traced within shared source limits; supported JS
+  main/pre/post entrypoints, composite action declarations and Dockerfiles reach
+  static analysis and Jev selection. Remote actions, imports, container contents,
+  unsupported YAML constructs and name ownership remain unmodeled.
   [Actions scope and API](actions-scan.md).
 - **Skills/plugins:** scans nested instruction files, supported bundled text and
   plugin/hook/MCP command declarations. It reuses the existing prompt-injection
   and JavaScript checks. It cannot determine every action an agent might take,
-  resolve remote content, or model every script language. Secret-path exclusions,
+  resolve remote content, or model every script language. Literal bundled command
+  targets receive a reference ledger and priority collection; unresolved commands
+  stay coverage gaps. [Command reference subset](experimental/skill-command-references.md).
+  Secret-path exclusions,
   unreadable/unsupported files, links and budget omissions remain visible.
-- **Rust/Go:** parses ordinary Cargo v3/v4 registry pins and Go checksum inventory,
+- **Rust/Go:** parses ordinary Cargo v3/v4 registry pins, declared `go.mod`
+  minimum requirements and Go checksum inventory,
   queries OSV by default, and highlights build/configuration/cgo/generation
-  surfaces. `go.sum` candidates can be stale or metadata-only; they do not prove
-  selected versions or symbol reachability. No dependency artifacts are fetched,
+  surfaces. When `go.mod` is present, queries use eligible minimum-requirement
+  candidates and retain unmatched `go.sum` records as separate inventory.
+  Replacement, exclusion, workspace and unsupported syntax leave identities
+  unresolved. Explicit `go.sum` scans retain inventory semantics: candidates can
+  be stale or metadata-only. Neither mode proves selected versions or symbol reachability. No dependency artifacts are fetched,
   checksums verified, or build tools executed.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
 
@@ -110,8 +121,9 @@ Existing VSIX update-review work remains separate and is not replaced here.
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The integration checkout passed 1,287 tests with five existing optional/platform
-skips, repository lint, and the 84-case static benchmark gate.
+The expanded integration checkout passed 1,325 tests with five existing
+optional/platform skips, repository lint, and the 84-case static benchmark gate.
+The combined focused scanner/CLI/MCP set passed 95 tests.
 
 Tests use inert fixtures and mocked Jev/OSV transports. They establish integration,
 resource boundaries and unchanged authorization, not detection accuracy. A manual

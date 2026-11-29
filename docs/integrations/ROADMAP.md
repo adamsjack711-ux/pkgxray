@@ -62,11 +62,11 @@ Extend the thesis to new registries and artifact types. Reuses the heuristics
       **v2 backlog:** teach the shared behavioral engine Python primitives
       (`exec`/`marshal`/`__import__` in arbitrary .py, not just setup.py — needs a
       recalibration pass on a Python package pool); wheel (ZIP) source
-      inspection (development ZIP32 wheel scanner now implemented; [scope](../scan-surfaces.md)); PEP 740 attestation + wheel/sdist/GitHub diff; name-similarity
+      inspection (development ZIP32 wheel scanner and RECORD verification now implemented; [scope](../scan-surfaces.md)); PEP 740 attestation + wheel/sdist/GitHub diff; name-similarity
       typosquat heuristic.
 
 - [~] **3. crates.io / Go-module port** — *~1–2 weeks*
-      Development Cargo.lock/go.sum inventory + OSV + optional Jev scans implemented.
+      Development Cargo.lock/go.mod/go.sum candidate scans + OSV + optional Jev implemented.
       Artifact acquisition and full behavior analysis remain outstanding. [Scope](../scan-surfaces.md).
 
 - [ ] **4. VS Code Marketplace extension audit** — *~1–2 weeks · greenfield*

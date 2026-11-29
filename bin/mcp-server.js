@@ -375,7 +375,7 @@ function lockfileTriageToolDefinition() {
 function surfaceToolDefinition() {
   return {
     name: SURFACE_TOOL_NAME, title: "Audit a local supply-chain surface (experimental)",
-    description: "Read bounded local GitHub workflows, agent skills/plugins, or Cargo.lock/go.sum evidence under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
+    description: "Read bounded local GitHub workflows, agent skills/plugins, or Cargo.lock/go.mod/go.sum evidence under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: !JEV_LIVE_ENABLED, openWorldHint: true },
     inputSchema: { type: "object", additionalProperties: false, required: ["surface", "targetPath"], properties: {
       surface: { type: "string", enum: ["actions", "skills", "rust-go"] },
@@ -538,7 +538,7 @@ function validateToolCall(toolName, args) {
     const resolved = resolveOperatorPath(args.targetPath);
     if (!resolved) return "targetPath is unreadable or outside the operator-approved filesystem roots";
     const stat = fs.statSync(resolved);
-    if (!stat.isDirectory() && !(args.surface === "rust-go" && stat.isFile())) return "targetPath must be a directory (or Cargo.lock/go.sum for rust-go)";
+    if (!stat.isDirectory() && !(args.surface === "rust-go" && stat.isFile())) return "targetPath must be a directory (or Cargo.lock/go.mod/go.sum for rust-go)";
     args.targetPath = resolved;
   } else if (toolName === COMPOSE_TOOL_NAME) {
     if (typeof args.projectPath !== "string" || !args.projectPath || args.projectPath.length > 4096 || args.projectPath.includes("\0")) return "projectPath must be a non-empty local path";
@@ -1021,7 +1021,7 @@ function renderGuardMarkdown(result) {
   lines.push(...require("../src/review-plan").renderReviewPlan(result.reviewPlan));
   if (result.assessment) {
     const checks = result.assessment.checks;
-    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}.`,
+    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}${checks.wheelRecord ? `; wheel RECORD ${sanitizeForTerminal(checks.wheelRecord)}` : ""}.`,
       "A passing verdict means no blocking findings within these checks; it is not proof of harmlessness.", "");
   }
 

@@ -189,7 +189,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
   }
   async function collect(ref, target, kind, item) {
     if (work >= limits.maxLocalReferences) { reasons.add("local reference limit reached"); return null; }
-    const edge = { file: item.file, line: ref.line, reference: ref.value, target, kind, status: "omitted" };
+    const edge = { file: item.file, line: ref.line, target, kind, status: "omitted" };
     references.push(edge);
     work++;
     if (item.depth >= limits.maxDepth) { edge.reason = "local traversal depth limit reached"; reasons.add(edge.reason); return null; }
@@ -235,7 +235,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
         }
       } catch (error) {
         signal?.throwIfAborted();
-        work++; references.push({ file: item.file, line: ref.line, reference: ref.value, status: "omitted", reason: "unsafe, missing or ambiguous local action/workflow path" });
+        work++; references.push({ file: item.file, line: ref.line, status: "omitted", reason: "unsafe, missing or ambiguous local action/workflow path" });
         reasons.add(`${item.file}:${ref.line}: unsafe, missing or ambiguous local action/workflow path`); state.skippedFiles++; continue;
       }
       if (await collect(ref, target, isJob(ref.ancestors) ? "workflow" : "action", item)) queue.push({ file: target, depth: item.depth + 1, ancestors: [...item.ancestors, item.file] });
@@ -284,6 +284,12 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
     done.add(file);
   }
   for (const file of graph.keys()) cycle(file, new Set());
+  for (const edge of references) {
+    if (edge.status !== "collected" && edge.target) {
+      edge.targetSha256 = require("node:crypto").createHash("sha256").update(edge.target).digest("hex");
+      delete edge.target;
+    }
+  }
   state.reasons = [...reasons];
   return references;
 }
