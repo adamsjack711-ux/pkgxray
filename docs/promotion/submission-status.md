@@ -10,13 +10,18 @@ and npm metadata/advisories on Cloudflare; connecting it does not intercept inst
 | appcypher/awesome-mcp-servers | Prepared fork branch; GitHub rejected PR creation because upstream is archived | No submission possible while archived |
 | punkpeye/awesome-mcp-servers | Not submitted | Contribution rules require a verified Glama listing backlink in the source project |
 | sindresorhus/awesome-nodejs | Not submitted | Contribution rules require at least 100 stars; repository currently falls below that gate |
-| Smithery, Glama, PulseMCP, mcp.so | Not submitted in this pass | Authenticated submission/account access and verified current listing requirements |
+| Glama | [Existing public connector verified](https://glama.ai/mcp/connectors/io.github.adamsjack711-ux/pkgxray) | README now links to it; the separate source-server page returns 404 |
+| PulseMCP | New submissions and changes are [temporarily paused](https://www.pulsemcp.com/submit) | Official Registry import is their recommended route; pkgxray already has a descriptor |
+| Smithery | Directory remains, but its [CLI, accounts and API retired on October 31](https://www.smithery.ai/future) | Re-establish a current curated-listing path; do not use the retired publishing CLI |
+| mcp.so | Current [submission form](https://mcp.so/submit?type=server) requires a $39 paid listing | No purchase made; a spending limit was not authorized |
 | Claude Code / Cursor listings | Not submitted in this pass | Authenticated submission and platform-specific review; direct MCP setup is already documented |
-| GitHub Actions Marketplace | Root Action implemented; publication pending | Select the Marketplace option on an Action release and accept the developer agreement if required |
-| GitHub profile pin | Not changed | Browser/UI access required; public GraphQL has no repository-pinning mutation |
+| GitHub Actions Marketplace | [Published](https://github.com/marketplace/actions/pkgxray-package-security), tagged `v1`, and tested on three runners | Action release `action-v1.0.0` is latest so the Marketplace default points to code containing action.yml; npm latest remains 1.5.0 |
+| GitHub profile pin | Verified already pinned on the public profile | No change required |
 | GitHub profile README | Updated | Agent-safety description and MCP setup link are live |
 
 Broad HN/Reddit announcements remain behind actual human usability sessions.
 The [30-second GIF](../demo/agent-safety-2026-11-29.gif) is a terminal transcript
 replay of published 1.5.0 with an explicitly synthetic BLOCK fixture, not an agent
 screen recording or a historical-malware catch claim.
+
+Website: source changes merged in [PR #119](https://github.com/adamsjack711-ux/pkgxray/pull/119), synced to the deployment mirror, and deployed to production. Deployment: `4bc1329a.pkgxray.pages.dev`. Production HTML and the SAFE receipt were checked after deployment.

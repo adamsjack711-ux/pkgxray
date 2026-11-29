@@ -54,7 +54,7 @@ Optional [Jev review](docs/integrations/jev.md) is experimental, off by default,
 requires a TypeSafe key, uploads selected source excerpts, and changes no verdicts.
 The maintainer has no commercial relationship with TypeSafe.
 
-[Docs](docs/README.md) · [Reference](docs/reference.md) ·
+[Docs](docs/README.md) · [Reference](docs/reference.md) · [Glama connector](https://glama.ai/mcp/connectors/io.github.adamsjack711-ux/pkgxray) ·
 [Threat model](docs/threat-model.md) · [Security](SECURITY.md) · [Website](https://pkgxray.ca)
 
 [Signed npm dependency bundles (experimental)](docs/npm-bundles.md) · [GitHub Action](docs/integrations/github-actions.md)
