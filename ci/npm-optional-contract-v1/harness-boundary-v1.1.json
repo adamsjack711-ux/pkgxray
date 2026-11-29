@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "contractId": "optional-harness-boundary-v1.1",
+  "scope": "Additional harmless chmod regression, frozen before native-volume harness correction; product matrix unchanged.",
+  "case": {
+    "id": "HB-005",
+    "setup": "Independently staged operator source outside writable work; sealed native Linux volume mounted read-only at both aliases. Attempt chmod to existing mode only on every public file and prep key.",
+    "expected": {
+      "publicWriteAccess": false,
+      "publicChmodBlocked": true,
+      "preparationKeyChmodBlocked": true,
+      "configBytesAndModesUnchanged": true,
+      "operatorSourceOutsideWork": true,
+      "nativeVolumeRemovedAfterOperation": true
+    }
+  },
+  "reason": "Root-owned ownership cannot be inferred safely across macOS Virtiofs aliases; actual kernel denial is required."
+}
