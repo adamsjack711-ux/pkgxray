@@ -2,6 +2,7 @@
 
 const { createHash } = require("node:crypto");
 const { normalizeEvidence } = require("./auditor");
+const { redact } = require("./jev-redaction");
 const MAX_EXCERPTS = 8;
 const EXCERPT_BYTES = 2048;
 const MAX_COVERAGE_FILES = 64;
@@ -102,19 +103,26 @@ function selectExcerpts(input, report = {}, { secrets = [] } = {}) {
     omittedRanges += omitted.length;
     if (!ranges.length) omittedFiles++;
     if (entry.sensitive) { excludedFiles++; excludedBytes += Buffer.byteLength(file.content); }
-    return { file: prefix(file.path, 512), filePathSha256: hash(file.path), fileNameTruncated: Buffer.byteLength(file.path) > 512,
+    const displayPath = redact(file.path, { secrets });
+    return { file: prefix(displayPath, 512), fileNameRedacted: displayPath !== file.path, filePathSha256: hash(file.path), fileNameTruncated: Buffer.byteLength(file.path) > 512,
       length: file.content.length, selectedRanges: ranges, omittedRanges: omitted,
       reason: entry.sensitive ? "sensitive-material-excluded" : !ranges.length ? "excerpt-budget" : omitted.length ? "partial-file" : "fully-sampled" };
   });
-  const excerpts = selected.map((span, i) => ({ id: `excerpt_${i}`, file: prefix(span.file.path, 512),
-    fileNameTruncated: Buffer.byteLength(span.file.path) > 512, filePathSha256: hash(span.file.path),
-    startOffset: span.start, endOffset: span.end, startLine: span.file.content.slice(0, span.start).split("\n").length,
-    sha256: hash(span.text), selectionReason: span.reason, text: span.text }));
+  const excerpts = selected.map((span, i) => {
+    const text = redact(span.text, { secrets }), displayPath = redact(span.file.path, { secrets });
+    return { id: `excerpt_${i}`, file: prefix(displayPath, 512), fileNameRedacted: displayPath !== span.file.path,
+      fileNameTruncated: Buffer.byteLength(span.file.path) > 512, filePathSha256: hash(span.file.path),
+      startOffset: span.start, endOffset: span.end, startLine: span.file.content.slice(0, span.start).split("\n").length,
+      sha256: hash(text), hashScope: "wire-text", textRedacted: text !== span.text,
+      selectionReason: span.reason, text };
+  });
   const sourceBytes = files.reduce((n, f) => n + Buffer.byteLength(f.content), 0);
   return { excerpts, selection: { version: 3, excerpts: excerpts.length,
     sampledBytes: excerpts.reduce((n, e) => n + Buffer.byteLength(e.text), 0), coveredBytes, sourceBytes,
+    coverageMeaning: "original-source-coordinate-coverage; selected text may be redacted",
+    redactedExcerpts: excerpts.filter(e => e.textRedacted).length,
     omittedBytes: sourceBytes - coveredBytes, omittedFiles, omittedRanges, excludedFiles, excludedBytes,
-    truncated: coveredBytes < sourceBytes, sourceCoverageComplete: input?.sourceCoverage?.complete ?? null,
+    truncated: coveredBytes < sourceBytes || excerpts.some(e => e.textRedacted), sourceCoverageComplete: input?.sourceCoverage?.complete ?? null,
     coverageFiles: coverage.slice(0, MAX_COVERAGE_FILES), coverageFilesOmitted: Math.max(0, coverage.length - MAX_COVERAGE_FILES),
     sensitiveDetectionComplete: false } };
 }

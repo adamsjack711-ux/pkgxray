@@ -3,6 +3,7 @@
 // Optional shadow analysis. Nothing in this module participates in approval,
 // promotion, policy, or the static engine's findings and verdicts.
 const { selectExcerpts } = require("./jev-selection");
+const { redact } = require("./jev-redaction");
 const { requestJson } = require("./http-client");
 
 const ENDPOINT = "https://api.typesafe.ai/v1/systemone";
@@ -96,7 +97,7 @@ function publicJevReview(review) {
 function renderJevReview(review) {
   // JSON quoting keeps source excerpts on one line; remove terminal control
   // and bidi characters as well. Escape Markdown delimiters from source data.
-  const safe = value => JSON.stringify(String(value)).replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[<>&`*_\[\]]/g, c => `&#${c.charCodeAt(0)};`);
+  const safe = value => JSON.stringify(redact(String(value))).replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[<>&`*_\[\]]/g, c => `&#${c.charCodeAt(0)};`);
   const lines = ["", "## Jev review (experimental, advisory only)",
     "Static verdict, approval, promotion and exit code are unchanged.",
     `Status: ${review.status}. Model: ${review.requestedModel}.`,
@@ -109,10 +110,12 @@ function renderJevReview(review) {
   }
   for (const result of review.results || []) {
     lines.push(`- ${safe(result.file)}, line ${result.startLine}, offsets ${result.startOffset}–${result.endOffset}: prompt-injection probability ${result.promptInjectionProbability.toFixed(3)} (model estimate, not validated accuracy).`,
-      ...(result.text === undefined ? [] : [`  Excerpt: ${safe(result.text)}`]), `  SHA-256: ${result.sha256}`);
+      ...(result.text === undefined ? [] : [`  Excerpt: ${safe(result.text)}`]), `  SHA-256: ${result.sha256} (wire text)`);
+    if (result.fileNameRedacted) lines.push("  File name contains redacted text; use the original path commitment to correlate local evidence.");
+    if (result.textRedacted) lines.push("  Excerpt text was locally redacted; offsets refer to original source coordinates, hash to wire text.");
     if (result.fileNameTruncated) lines.push(`  File name shortened; full path SHA-256: ${result.filePathSha256}`);
   }
   return lines.join("\n");
 }
 
-module.exports = { reviewWithJev, prepareReview, renderJevReview, publicJevReview, MODEL };
+module.exports = { reviewWithJev, prepareReview, renderJevReview, publicJevReview, operatorApiKey, MODEL };

@@ -1,14 +1,9 @@
 "use strict";
-const { reviewWithJev, MODEL } = require("./jev-review");
-// Redact locally, preserving newlines/offsets for scanner-grounded references.
-// This is best effort, not a guarantee that arbitrary source contains no secrets.
-function redact(text) {
-  const mask = s => s.replace(/[^\r\n]/g, "*");
-  return text.replace(/-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?-----END [^-]*PRIVATE KEY-----/g, mask)
-    .replace(/\b(?:api[_-]?key|secret|token|password)\s*[:=]\s*["']?[^\s"']+["']?/gi, mask)
-    .replace(/\b(?:sk-|gh[pousr]_)[a-zA-Z0-9_-]{12,}/g, mask);
-}
-function references(input, report) {
+const { reviewWithJev, operatorApiKey, MODEL } = require("./jev-review");
+const { redact } = require("./jev-redaction");
+const { createHash } = require("node:crypto");
+const pathHash = text => createHash("sha256").update(text).digest("hex");
+function references(input, report, { secrets = [] } = {}) {
   const found = [];
   for (const f of report.findings || []) {
     const text = input.sourceFiles?.[f.file];
@@ -22,19 +17,22 @@ function references(input, report) {
     const index = chars.join("").indexOf(snippet);
     if (index < 0) continue;
     const start = offsets[index], end = offsets[index + snippet.length - 1] + 1;
-    found.push({ file: f.file, startLine: text.slice(0,start).split("\n").length,
+    const displayPath = redact(f.file, { secrets });
+    found.push({ file: displayPath, filePathSha256: pathHash(f.file), fileNameRedacted: displayPath !== f.file,
+      referenceKind: displayPath !== f.file ? "redacted-file-display" : "source-file", startLine: text.slice(0,start).split("\n").length,
       endLine: text.slice(0,end).split("\n").length, category: f.category,
       explanation: `The static scanner reported ${f.category} in this cited range. Review the local scanner evidence.` });
   }
   return found;
 }
 async function advice(input, report, options = {}) {
-  const base = { reason: "ADVISORY_ONLY", advisoryOnly: true, references: references(input, report) };
+  const key = options.apiKey ?? operatorApiKey();
+  const secrets = typeof key === "string" && key.trim() ? [key.trim()] : [];
+  const base = { reason: "ADVISORY_ONLY", advisoryOnly: true, references: references(input, report, { secrets }) };
   if (!options.optIn) return { ...base, status: "off", requests: 0 };
-  const redacted = { sourceFiles: Object.fromEntries(Object.entries(input.sourceFiles || {}).map(([file,text]) => [file,redact(text)])) };
   let requests = 0;
   const transport = options.request || require("./http-client").requestJson;
-  const review = await reviewWithJev(redacted, report, { apiKey: options.apiKey, request: async (url, opts) => {
+  const review = await reviewWithJev(input, report, { apiKey: key, request: async (url, opts) => {
     requests++;
     const response = await transport(url, opts);
     // Jev classifies; arbitrary prose, invented citations and claims are never accepted.
@@ -43,6 +41,6 @@ async function advice(input, report, options = {}) {
     return response;
   } });
   return { ...base, status: review.status, requests, model: MODEL,
-    classifications: (review.results || []).map(r => ({ file: r.file, startLine: r.startLine, probability: r.promptInjectionProbability })) };
+    classifications: (review.results || []).map(r => ({ file: r.file, filePathSha256: r.filePathSha256, fileNameRedacted: r.fileNameRedacted, startLine: r.startLine, probability: r.promptInjectionProbability })) };
 }
 module.exports = { advice, redact, references };
