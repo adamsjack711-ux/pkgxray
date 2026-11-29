@@ -153,10 +153,18 @@ The original VSIX offline UI remains separate; its core is reused by the new ada
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The expanded integration checkout passed 1,392 tests with five existing
+The expanded integration checkout passed 1,413 tests with five existing
 optional/platform skips, repository lint, and the 88-case static benchmark gate.
 The suite includes VSIX pair/root/redaction tests, Cargo checksum/archive/identity
 checks, and offline validation-runner tests.
+
+The [npm-style testing ladder](../validation/testing-ladder-2026-11-29/README.md)
+also records 30 surface fixtures, the existing adversarial/former-holdout gates,
+packed CLI/MCP checks, and pinned local-cohort execution. The
+[provisional maturity scores](../validation/scanner-maturity-2026-11-29/README.md)
+are engineering assessments, not detection accuracy. Use the
+[captured-cohort guide](experimental/surface-cohort-testing.md) to prepare further
+hash-pinned Actions, Skills, Rust/Go or VSIX samples.
 
 Real-world checks are recorded separately from automated tests:
 
