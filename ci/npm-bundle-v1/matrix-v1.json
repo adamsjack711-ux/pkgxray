@@ -1,0 +1,1002 @@
+{
+  "suiteVersion": "npm-bundle-pilot-v1.0.0",
+  "frozenBeforeImplementation": true,
+  "baselineCommit": "f153d56b6d109ded6a4a0c0dfdecb0b124f26b34",
+  "supported": {
+    "lockfile": 3,
+    "ecosystem": "npm registry artifacts",
+    "platform": "one managed Linux runner plus local developer workflow",
+    "bundle": "signed directory manifest and content-addressed tarballs",
+    "scripts": "disabled",
+    "ai": "Jev only, optional advisory; no authority"
+  },
+  "independentTrust": "Policy and key/revocation snapshot supplied separately through trusted configuration, never trusted from the bundle",
+  "baselineUnsupported": "Bundle CLI, signed manifest and offline portable proof do not exist on baseline. Execute and record UNSUPPORTED, not passed or skipped.",
+  "legacyContract": "ci/managed-npm-v1/acceptance-v1.json remains unchanged, measured separately as the earlier online-gate baseline",
+  "releaseGate": {
+    "repeatRuns": 3,
+    "skipped": 0,
+    "unauthorizedInstallsOrProtectedBuilds": 0,
+    "supportedPositiveSuccessRate": 1,
+    "expectedReasonRate": 1,
+    "unexpectedOfflineNetworkConnections": 0,
+    "jevVerdictParity": true
+  },
+  "negativeControls": [
+    "remove signature verification",
+    "remove archive verification",
+    "ignore revocation",
+    "allow absent bundle for protected build"
+  ],
+  "cases": [
+    {
+      "id": "prepare-direct-clean",
+      "stage": "prepare",
+      "fixture": "direct",
+      "setup": "clean cache; complete local required-evidence snapshot",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-direct-warm",
+      "stage": "prepare",
+      "fixture": "direct",
+      "setup": "warm cache; complete local required-evidence snapshot",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-transitive-clean",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "clean cache; complete local required-evidence snapshot",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-transitive-warm",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "warm cache; complete local required-evidence snapshot",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-denied-transitive",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "deny fixture-leaf in current policy",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_DENIED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-missing-evidence",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "remove required evidence entry",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REQUIRED_EVIDENCE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-stale-evidence",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "expire evidence snapshot",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REQUIRED_EVIDENCE_STALE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-registry-outage",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "registry returns 503",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REGISTRY_UNAVAILABLE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-unsupported-source",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "file: dependency source",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "prepare-unsupported-lock-v2",
+      "stage": "prepare",
+      "fixture": "transitive",
+      "setup": "lockfile version 2",
+      "command": "prepare",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-approved",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "unmodified signed bundle",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "VERIFY_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-lock-change",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "change project lockfile",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "LOCKFILE_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-manifest-input-change",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "change project package.json",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "PROJECT_MANIFEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-policy-change",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "replace current local policy",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-archive-missing",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove archive",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-archive-altered",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "alter archive bytes",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-receipt-missing",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove receipt; fixture signer re-signs",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-receipt-expired",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "expire approval; fixture signer re-signs",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_EXPIRED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-receipt-revoked",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "add artifact digest to local revocations",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-manifest-altered",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "alter signed manifest without signing",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-signature-altered",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "alter signature bytes",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-signer-unknown",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove signer from independent trust store",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNER_UNKNOWN",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-signer-revoked",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "revoke signer in independent trust store",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNER_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-trust-missing",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove independent trust store",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "TRUST_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-trust-stale",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "expire trust store",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "TRUST_STALE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-policy-missing",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove independent policy",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-policy-stale",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "expire independent policy",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_STALE",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-incomplete-bundle",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove transitive dependency entry; fixture signer re-signs",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-bundle-expired",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "expire manifest validity; fixture signer re-signs",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_EXPIRED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-scanner-untrusted",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "remove scanner build from current policy",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SCANNER_UNTRUSTED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-approval-policy-binding",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "change receipt policy digest; fixture signer re-signs",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_BINDING_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-receipt-unsupported",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "receipt schema version 1; fixture signer re-signs",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-archive-symlink",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "replace archive with symlink",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-rotated-signer",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "trust new key; signed manifest uses new key",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "VERIFY_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "install-direct-clean",
+      "stage": "install",
+      "fixture": "direct",
+      "setup": "clean shared cache, signed bundle; network disabled",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "install-direct-warm",
+      "stage": "install",
+      "fixture": "direct",
+      "setup": "warm shared cache, signed bundle; network disabled",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "install-transitive-clean",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "clean shared cache, signed bundle; network disabled",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "install-transitive-warm",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "warm shared cache, signed bundle; network disabled",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "install-failure-preserves-previous",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "alter archive; previous node_modules sentinel exists",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "install-bundle-missing",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "no bundle; previous install exists",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "build-approved-offline",
+      "stage": "build",
+      "fixture": "transitive",
+      "setup": "signed bundle; trusted fixed build command; network disabled",
+      "command": "build",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": true,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "build-bundle-missing",
+      "stage": "build",
+      "fixture": "transitive",
+      "setup": "no bundle; previous install exists; protected build path",
+      "command": "build",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "build-denied-input",
+      "stage": "build",
+      "fixture": "transitive",
+      "setup": "current policy revokes transitive digest",
+      "command": "build",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-off",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-on",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "on",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-unavailable",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "unavailable",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-timeout",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "timeout",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-malformed",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "malformed",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-unsupported-claim",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "unsupported-claim",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-bad-citation",
+      "stage": "jev",
+      "fixture": "transitive",
+      "setup": "mock transport; fixed labelled scanner findings and redaction sentinel",
+      "command": "advice",
+      "jevMode": "bad-citation",
+      "expected": {
+        "exitCode": 0,
+        "reason": "ADVISORY_ONLY",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "existing-explanations"
+    },
+    {
+      "id": "jev-install-parity-off",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-install-parity-on",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "on",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-install-parity-unavailable",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "unavailable",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-install-parity-timeout",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "timeout",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-install-parity-malformed",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "malformed",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-install-parity-unsupported-claim",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "unsupported-claim",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "jev-install-parity-bad-citation",
+      "stage": "install",
+      "fixture": "transitive",
+      "setup": "signed bundle from matching Jev mock mode",
+      "command": "install",
+      "jevMode": "bad-citation",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    }
+  ]
+}
