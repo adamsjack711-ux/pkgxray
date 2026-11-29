@@ -10,4 +10,8 @@ The harness will invoke the CLI, observe exit/JSON/output bytes, hash project tr
 
 Protected PR Action integration, native platform coverage and malicious trusted signer resistance are outside this v1 contract. Offline trust can only reflect revocations already received. The old raw mode remains caller-supplied observations and retains its explicit trust limitation.
 
-Contract digest verification: `shasum -a 256 -c benchmark/authenticated-changes-v1/contract.sha256` from this directory, or run `shasum -a 256 -c contract.sha256` inside `benchmark/authenticated-changes-v1`.
+Contract digest verification: `(cd benchmark/authenticated-changes-v1 && shasum -a 256 -c contract.sha256)`.
+
+Run `node benchmark/authenticated-changes-v1/run.js [CHECKOUT]` to print every actual result and return 1 if any case fails or is unsupported. `node --test test/authenticated-changes-acceptance.test.js` verifies the frozen digest and all cases. A report from an exported git archive has `sourceCommit: null`; record the archive's selected commit independently. Runtime build IDs hash actual runtime bytes.
+
+The initial baseline was exported with `git archive bafd45ba3789118887c93288ca07a5bbfca885e9` and tested using this same harness. Baseline build ID is `3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0`. All 28 authenticated cases are unsupported: 0/28 pass, 28/28 unsupported, 0 skips. The existing unchanged raw v1 matrix passes 48/48, with 0 unsupported and 0 skips. These are separate populations; a reporting test passing does not count an unsupported feature as implemented.
