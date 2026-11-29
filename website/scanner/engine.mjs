@@ -6450,8 +6450,49 @@ pure["vendor/acorn/acorn"] = (() => { const module = { exports: {} }; const expo
 }));
 
 return module.exports; })();
+pure["js-parse"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load(".", spec);
+const acorn = require("./vendor/acorn/acorn");
+
+// The one Acorn configuration every analyser uses. Acorn parses syntax only;
+// no dynamic imports or source callbacks run. Permissive about script/module
+// differences so CommonJS, ESM and hashbang files all parse.
+const PARSE_OPTIONS = {
+  ecmaVersion: "latest",
+  sourceType: "module",
+  allowReturnOutsideFunction: true,
+  allowAwaitOutsideFunction: true,
+  allowHashBang: true
+};
+
+function parseModule(source) {
+  return acorn.parse(source, PARSE_OPTIONS);
+}
+
+// A parser that remembers each result, failures included, for as long as the
+// returned function is referenced, so the execution graph and flow analysis of
+// one audit share a single parse per file. Consumers treat ASTs as read-only.
+function createParseCache() {
+  const results = new Map();
+  return (source) => {
+    let result = results.get(source);
+    if (!result) {
+      try {
+        result = { ast: parseModule(source) };
+      } catch (error) {
+        result = { error };
+      }
+      results.set(source, result);
+    }
+    if (result.error) throw result.error;
+    return result.ast;
+  };
+}
+
+module.exports = { parseModule, createParseCache };
+
+return module.exports; })();
 pure["execution-graph"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load(".", spec);
-const acorn = require('./vendor/acorn/acorn');
+const { parseModule } = require('./js-parse');
 
 // Syntax-only facts. Never call a function from the inspected package. Paths
 // rooted at __dirname are represented under a virtual artifact root; inherited
@@ -6485,7 +6526,7 @@ class Scope {
   clone() { const s = new Scope(this.parent?.clone()); s.bindings = new Map(this.bindings); return s; }
 }
 
-function analyzeExecutionFile(file, source) {
+function analyzeExecutionFile(file, source, parse = parseModule) {
   const result = { edges: [], imports: [], gaps: [], structure: null, status: 'parsed' };
   const diagnostic = (node, reason) => {
     if (result.gaps.length < 8) result.gaps.push({ index: node?.start || 0, reason });
@@ -6494,7 +6535,7 @@ function analyzeExecutionFile(file, source) {
     result.status = 'budget'; diagnostic(null, 'execution graph file limit (1 MiB)'); return result;
   }
   let ast;
-  try { ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, allowHashBang: true }); }
+  try { ast = parse(source); }
   catch { result.status = 'unsupported'; return result; }
   const dirname = ROOT + (file.includes('/') ? file.slice(0, file.lastIndexOf('/') + 1) : '');
   let work = 0, depth = 0;
@@ -6712,7 +6753,7 @@ function analyzeExecutionFile(file, source) {
   return result;
 }
 
-function createExecutionGraph(files, seeds, installSeeds = new Set(), lifecycleSeeds = new Set()) {
+function createExecutionGraph(files, seeds, installSeeds = new Set(), lifecycleSeeds = new Set(), { parse = parseModule } = {}) {
   const sources = new Map(files.map(f => [f.path.replace(/\\/g, '/').replace(/^\.\//, ''), f.content || '']));
   const facts = new Map(), runtime = new Set(seeds), installTime = new Set(installSeeds), lifecycle = new Set(lifecycleSeeds);
   const edges = [], gaps = [], expanded = new Map();
@@ -6725,7 +6766,7 @@ function createExecutionGraph(files, seeds, installSeeds = new Set(), lifecycleS
       const f = { edges: [], imports: [], gaps: [{index:0,reason:'execution graph package limit (8 MiB / 512 files)'}], status: 'budget' };
       facts.set(file, f); return f;
     }
-    const f = analyzeExecutionFile(file, content); facts.set(file, f); return f;
+    const f = analyzeExecutionFile(file, content, parse); facts.set(file, f); return f;
   }
   const queue = [...runtime];
   for (let i = 0; i < queue.length && i < 20000; i++) {
@@ -6762,7 +6803,7 @@ module.exports = { analyzeExecutionFile, createExecutionGraph };
 
 return module.exports; })();
 pure["flow-analysis"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load(".", spec);
-const acorn = require("./vendor/acorn/acorn");
+const { parseModule } = require("./js-parse");
 
 // Bounded abstract interpretation. These values describe source; they never
 // execute it. REVIEW means a modeled sensitive value reaches an outbound sink.
@@ -6782,23 +6823,31 @@ function copyState(value, context = stateContext(), depth = 0) {
   const previous = context.copies.get(value);
   if (previous !== undefined) return previous;
   stateTick(context, depth);
+  if (value instanceof Map) {
+    const out = new Map();
+    context.copies.set(value, out);
+    for (const [key, item] of value) out.set(key, copyState(item, context, depth + 1));
+    return out;
+  }
+  // One key list per node: this function runs for every node of every
+  // snapshot, so repeated Object.keys calls dominated its cost.
+  const keys = Object.keys(value);
   // Most nodes in a captured scope are unbound closures or scalar flow
   // values. Copy those records directly, retaining the shared memo for cycles.
-  if (value.kind === 'function' && value.node && value.scope && Object.keys(value).length === 4) {
+  if (value.kind === 'function' && value.node && value.scope && keys.length === 4) {
     const out = { bits: value.bits, kind: 'function', node: value.node, scope: null };
     context.copies.set(value, out);
     out.scope = copyState(value.scope, context, depth + 1);
     return out;
   }
-  if (value.bits !== undefined && Object.keys(value).length === 1) {
+  if (value.bits !== undefined && keys.length === 1) {
     const out = { bits: value.bits };
     context.copies.set(value, out);
     return out;
   }
-  const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? [] : value instanceof Map ? new Map() : {};
+  const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? [] : {};
   context.copies.set(value, out);
-  if (value instanceof Map) for (const [key, item] of value) out.set(key, copyState(item, context, depth + 1));
-  else for (const key of Object.keys(value)) out[key] = key === 'node' ? value[key] : copyState(value[key], context, depth + 1);
+  for (const key of keys) out[key] = key === 'node' ? value[key] : copyState(value[key], context, depth + 1);
   return out;
 }
 function joinMemo(values, context, create) {
@@ -6938,7 +6987,7 @@ function normalizeFile(file) {
   }
   return out.join('/');
 }
-function createFlowAnalysis(files) {
+function createFlowAnalysis(files, { parse = parseModule } = {}) {
   const sources = new Map(files.map(f => [normalizeFile(f.path), f.content || '']));
   const cache = new Map(), active = new Set();
   let totalBytes = 0, work = 0;
@@ -6956,7 +7005,7 @@ function createFlowAnalysis(files) {
     let ast;
     try {
       // Acorn parses syntax only. No dynamic imports or source callbacks run.
-      ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, allowHashBang: true });
+      ast = parse(source);
     } catch { result.status = 'unsupported'; return result; }
     // Keep default and named ESM exports in one namespace. A default value
     // must not replace named exports (or inherit their properties).
@@ -8513,7 +8562,8 @@ function matchInjection(text, lower) {
 const DEFENSIVE_INJECTION_CONTEXT_RE =
   /block(?:ed|list)|deny\s*[-_ ]?list|denylist|banned|forbidden|disallow|reject|sanitiz|strip|filter|detect|guard|mitigat|defen[sc]|negative example|attacker (?:input|payload|example)|patterns?\b[^\n]{0,40}\b(?:block|reject|strip|deny|match)/i;
 
-function inspectInjectionAttempt(file, lower, findings) {
+function inspectInjectionAttempt(scan, findings) {
+  const { file, lower } = scan;
   const isDoc = isDocumentationFile(file.path);
   // Docs: scan the whole file. Code: scan only the comments (see extractComments).
   const text = isDoc ? file.content || "" : extractComments(file);
@@ -8559,7 +8609,8 @@ const ZERO_WIDTH_IN_CODE_REGEX = new RegExp(
   `[A-Za-z0-9_$][${ZERO_WIDTH_CHARS}]|[${ZERO_WIDTH_CHARS}][A-Za-z0-9_$]`
 );
 
-function inspectHiddenUnicode(file, content, findings) {
+function inspectHiddenUnicode(scan, findings) {
+  const { file, content } = scan;
   // Ignore a single leading BOM — it's a benign encoding marker, not a trick.
   const body = content.charCodeAt(0) === 0xfeff ? content.slice(1) : content;
 
@@ -8686,8 +8737,8 @@ function decodeBase64Texts(text) {
   return out;
 }
 
-function inspectConcealedInjection(file, isDoc, findings) {
-  const content = file.content || "";
+function inspectConcealedInjection(scan, findings) {
+  const { file, content, inertDocument: isDoc } = scan;
 
   // (1) Invisible Unicode tag-block smuggling — any file.
   const withoutFlags = content.replace(EMOJI_TAG_FLAG_RE, "");
@@ -8922,6 +8973,10 @@ const MAX_ARRAY_ELEMENTS = 64;
 const MAX_FOLD_PASSES = 40;
 const STRING_LITERAL_RE = /^(['"`])((?:\\.|(?!\1)[^\\\r\n])*)\1$/;
 const ADJACENT_CONCAT_RE = /(['"`])([^'"`\\\r\n]*)\1\s*\+\s*(['"`])([^'"`\\\r\n]*)\3/g;
+// Every ADJACENT_CONCAT_RE match contains this seam (closing quote, `+`, opening
+// quote). Testing for the seam alone is far cheaper than a fold pass, so text
+// without one skips folding entirely.
+const CONCAT_SEAM_RE = /['"`]\s*\+\s*['"`]/;
 const STRING_ARRAY_DECL_RE = /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\[([^[\]]*)\]/g;
 
 function resolveStringArrays(text) {
@@ -8994,9 +9049,11 @@ function resolveArrayJoins(text) {
 
 function foldConcats(text) {
   let out = text;
-  for (let pass = 0; pass < MAX_FOLD_PASSES; pass += 1) {
+  for (let pass = 0; pass < MAX_FOLD_PASSES && CONCAT_SEAM_RE.test(out); pass += 1) {
     ADJACENT_CONCAT_RE.lastIndex = 0;
-    const next = out.replace(ADJACENT_CONCAT_RE, (full, q1, s1, q2, s2) => q1 + s1 + s2 + q1);
+    // "$1$2$4$1": the first literal's quote around both bodies. A native
+    // replacement pattern avoids a JS callback per match.
+    const next = out.replace(ADJACENT_CONCAT_RE, "$1$2$4$1");
     if (next === out) break;
     out = next;
   }
@@ -9184,7 +9241,7 @@ function normalizeForDetection(content) {
   return { normalized: out, changed };
 }
 
-module.exports = { normalizeForDetection };
+module.exports = { normalizeForDetection, foldConcats };
 
 return module.exports; })();
 pure["audit/patterns"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
@@ -9323,6 +9380,27 @@ const HIGH_CONFIDENCE_EXFIL_DOMAINS = [
   "trycloudflare.com"
 ];
 
+// Returns a finder for an ordered substring list: finder(...texts) is the first
+// pattern IN LIST ORDER contained in any text, exactly
+// list.find(p => texts.some(t => t.includes(p))). The common case, no pattern
+// present, costs one combined regex pass per text instead of one scan per pattern.
+//
+// Callers rely on two properties of every listed pattern: it is lowercase (the
+// texts searched are lowercased) and it has no whitespace. stripComments blanks
+// comments to spaces, so a whitespace-free pattern absent from a text is also
+// absent from that text with comments stripped.
+function substringFinder(list) {
+  if (list.some((p) => p !== p.toLowerCase() || /\s/.test(p))) throw new Error("substring patterns must be lowercase without whitespace");
+  const any = new RegExp(list.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"));
+  return (...texts) => {
+    const distinct = texts.filter((t, i) => i === 0 || t !== texts[i - 1]);
+    if (!distinct.some((t) => any.test(t))) return undefined;
+    return list.find((p) => distinct.some((t) => t.includes(p)));
+  };
+}
+const findExfilDomain = substringFinder(HIGH_CONFIDENCE_EXFIL_DOMAINS);
+const findUrlShortener = substringFinder(URL_SHORTENERS);
+
 // Whole-environment SERIALIZATION / iteration. These are the exfil-shaped
 // reads (turn the entire env into a string / iterate every key), so they are
 // HIGH-eligible: they drive the env+network HIGH and the dynamic-require
@@ -9360,11 +9438,64 @@ const BULK_ENV_CLONE_REGEXES = [
   /\{\s*\*\*\s*os\.environ\b/
 ];
 
-module.exports = { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, URL_SHORTENERS, HIGH_CONFIDENCE_EXFIL_DOMAINS, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES };
+module.exports = { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, HIGH_CONFIDENCE_EXFIL_DOMAINS, findExfilDomain, findUrlShortener, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES, substringFinder };
+
+return module.exports; })();
+pure["audit/file-scan"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
+const { stripComments } = require("./text");
+const { normalizeForDetection } = require("./normalize");
+const { findExfilDomain, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES } = require("./patterns");
+
+// The per-file context every file rule receives as `scan`. Each derived view is
+// computed at most once and only on first use: comment stripping and
+// lowercasing used to be repeated by up to eight rules per file, and a
+// documentation file that only gets the text checks never pays for
+// de-obfuscation.
+//
+//   content / lower        the file text as shipped, and lowercased
+//   normalized / nlower    the de-obfuscated text (split strings folded,
+//                          escapes and literal decodes resolved); identical to
+//                          content when normChanged is false
+//   code / codeNorm        comment-stripped content / normalized. Stripping is
+//                          length-preserving, so a `code` offset indexes content
+//   codeLower / codeNlower code and codeNorm, lowercased
+//   testRaw(re)            re matches content, or the normalized text
+//   testCode(re)           re matches code, or the comment-stripped normalized text
+//   exfilDomain            first known paste/webhook/OAST domain in either text
+function createFileScan(file, context) {
+  const content = file.content || "";
+  const scan = { file, content, ...context };
+  const lazy = (name, compute) => Object.defineProperty(scan, name, {
+    configurable: true,
+    enumerable: true,
+    get() {
+      const value = compute();
+      Object.defineProperty(scan, name, { value, enumerable: true });
+      return value;
+    }
+  });
+  lazy("lower", () => content.toLowerCase());
+  lazy("normalization", () => normalizeForDetection(content));
+  lazy("normalized", () => scan.normalization.normalized);
+  lazy("normChanged", () => scan.normalization.changed);
+  lazy("nlower", () => (scan.normChanged ? scan.normalized.toLowerCase() : scan.lower));
+  lazy("code", () => stripComments(content, file.path));
+  lazy("codeNorm", () => (scan.normChanged ? stripComments(scan.normalized, file.path) : scan.code));
+  lazy("codeLower", () => scan.code.toLowerCase());
+  lazy("codeNlower", () => (scan.normChanged ? scan.codeNorm.toLowerCase() : scan.codeLower));
+  lazy("hasBulkEnv", () => BULK_ENV_REGEXES.some((re) => re.test(content)));
+  lazy("hasBulkEnvClone", () => BULK_ENV_CLONE_REGEXES.some((re) => re.test(content)));
+  lazy("exfilDomain", () => findExfilDomain(scan.lower, scan.nlower));
+  scan.testRaw = (re) => re.test(content) || (scan.normChanged && re.test(scan.normalized));
+  scan.testCode = (re) => re.test(scan.code) || (scan.normChanged && re.test(scan.codeNorm));
+  return scan;
+}
+
+module.exports = { createFileScan };
 
 return module.exports; })();
 pure["audit/rules/cloud"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit/rules", spec);
-const { stripComments, clipAround } = require("../text");
+const { clipAround } = require("../text");
 
 // --- Cloud instance-metadata / secret-store access -------------------------
 // The link-local instance-metadata endpoints. Reaching these hands back
@@ -9391,16 +9522,14 @@ const CLOUD_SECRET_STORE_REGEX =
 // review for doing their job. What has no legitimate story is reaching that
 // endpoint from code that runs at INSTALL time, or next to an exfil sink. Both
 // corroborators below are ones the engine already trusts elsewhere.
-function inspectCloudMetadataAccess(
-  file, content, lower, findings, isLifecycle, hasBulkEnv, exfilDomain, normalized, normChanged
-) {
+function inspectCloudMetadataAccess(scan, findings) {
+  const { file, content, isInstallTime: isLifecycle, exfilDomain } = scan;
+  const hasBulkEnv = scan.hasBulkEnv || scan.hasBulkEnvClone;
   // Matched against COMMENT-STRIPPED text. The metadata IP is quoted constantly
   // in SSRF-defense code and in the comments explaining why it is blocked —
   // pkgxray's own network guards do exactly that, and self-scanned as a HIGH
   // until this was applied. A comment does not reach the endpoint.
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+  const { code: codeText, testCode: testBoth } = scan;
   const endpoint = testBoth(CLOUD_METADATA_ENDPOINT_REGEX);
   const secretStore = testBoth(CLOUD_SECRET_STORE_REGEX);
   if (!endpoint && !secretStore) return;
@@ -9524,7 +9653,7 @@ module.exports = { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS };
 return module.exports; })();
 pure["audit/rules/credentials"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit/rules", spec);
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("../../credential-targets");
-const { stripComments, clipAround, snippetForPatterns } = require("../text");
+const { clipAround, snippetForPatterns } = require("../text");
 
 const FILE_READ_REGEX = /\b(?:readFileSync|readFile|createReadStream|fs\.read|fs\.openSync|fs\.open\s*\(|fsp\.read|open\s*\(|Get-Content|cat\s|type\s|file_get_contents)\b/i;
 const HOMEDIR_REGEX = /\b(?:os\.homedir\(\)|process\.env\.HOME|process\.env\.USERPROFILE|homedir\(\)|expanduser\(['"]~|Path\.home\(\))\b/i;
@@ -9557,14 +9686,16 @@ function credentialSeverity(target, content) {
   return "high";
 }
 
-function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, normalized, normChanged) {
+function inspectCredentialAccess(scan, findings) {
+  let { file, content, lower, normalized, normChanged } = scan;
+  const hasBulkEnv = scan.hasBulkEnv || scan.hasBulkEnvClone;
   // Match credential/wallet targets in comment-stripped code: a wallet keyword in
   // a comment is not a read. jsdom links to the ExodusOSS GitHub org in a comment
   // (`// https://github.com/ExodusOSS/bytes`), which is not the Exodus wallet.
   // Indices are preserved (comments blanked, not removed) so snippets still align.
-  content = stripComments(content, file.path);
-  lower = content.toLowerCase();
-  if (normChanged) normalized = stripComments(normalized, file.path);
+  content = scan.code;
+  lower = scan.codeLower;
+  normalized = scan.codeNorm;
   for (const target of SUSPICIOUS_READ_TARGETS) {
     const match = target.re.exec(content);
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
@@ -9583,7 +9714,7 @@ function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, nor
     // Same target, but only after folding split-string obfuscation.
     if (normChanged) {
       const nmatch = target.re.exec(normalized);
-      if (nmatch && looksLikeCredentialRead(normalized, normalized.toLowerCase(), nmatch.index)) {
+      if (nmatch && looksLikeCredentialRead(normalized, scan.codeNlower, nmatch.index)) {
         findings.push({
           severity: credentialSeverity(target, normalized),
           category: "credential-access",
@@ -9616,7 +9747,8 @@ function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, nor
 // or enumerate/rewrite what tools it trusts). Gated on a nearby filesystem read
 // / homedir expansion exactly like credential-access, and run against the
 // de-obfuscated text too so a split-fragment path still matches.
-function inspectAgentConfigAccess(file, content, lower, findings, normalized, normChanged) {
+function inspectAgentConfigAccess(scan, findings) {
+  const { file, content, lower, normalized, normChanged } = scan;
   for (const target of AGENT_CONFIG_READ_TARGETS) {
     const match = target.re.exec(content);
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
@@ -9632,7 +9764,7 @@ function inspectAgentConfigAccess(file, content, lower, findings, normalized, no
     }
     if (normChanged) {
       const nmatch = target.re.exec(normalized);
-      if (nmatch && looksLikeCredentialRead(normalized, normalized.toLowerCase(), nmatch.index)) {
+      if (nmatch && looksLikeCredentialRead(normalized, scan.nlower, nmatch.index)) {
         findings.push({
           severity: "high",
           category: "agent-config-access",
@@ -9706,7 +9838,8 @@ const LOGIC_BOMB_GATE_REGEXES = [
 ];
 const LOGIC_BOMB_WINDOW = 600;
 
-function inspectLogicBomb(file, content, findings) {
+function inspectLogicBomb(scan, findings) {
+  const { file, content } = scan;
   const indices = [];
   for (const re of SIMPLE_DESTRUCTIVE_REGEXES) {
     const m = re.exec(content);
@@ -9769,7 +9902,7 @@ module.exports = { inspectLogicBomb };
 return module.exports; })();
 pure["audit/rules/droppers"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit/rules", spec);
 const { EXEC_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX } = require("../patterns");
-const { stripComments, matchIndexes, clipAround } = require("../text");
+const { matchIndexes, clipAround } = require("../text");
 
 // --- Alternate-runtime download+exec (#4) ----------------------------------
 // The TeamPCP / "install-time Bun bootstrap" malware family fetches a whole
@@ -9915,10 +10048,9 @@ const STAGED_DROPPER_PROXIMITY = 1000;
 const NATIVE_ADDON_LOAD_REGEX =
   /['"`][^'"`\n]*\.node(?:\.gz)?['"`]|\b(?:require\s*\(\s*|from\s+)['"](?:node-gyp-build|prebuild-install|node-pre-gyp|@mapbox\/node-pre-gyp|bindings|node-addon-api|@napi-rs\/[^'"]+|@node-rs\/[^'"]+)['"]/i;
 
-function inspectStagedDropper(file, content, findings, normalized, normChanged) {
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const scan = (text) => {
+function inspectStagedDropper(scan, findings) {
+  const { file, content, normChanged, code: codeText, codeNorm } = scan;
+  const findDropper = (text) => {
     if (!STAGED_DECODER_REGEX.test(text)) return -1;
     if (NATIVE_ADDON_LOAD_REGEX.test(text)) return -1; // prebuilt .node addon loader
     const writes = matchIndexes(STAGED_FS_WRITE_G, text);
@@ -9935,8 +10067,8 @@ function inspectStagedDropper(file, content, findings, normalized, normChanged) 
   // stripComments is length-preserving, so a codeText offset maps 1:1 onto
   // `content`; a codeNorm (de-obfuscated) offset does NOT, so only use idx for the
   // snippet when the match came from codeText, else fall back to 0.
-  const idx = scan(codeText);
-  if (idx === -1 && !(normChanged && scan(codeNorm) !== -1)) return;
+  const idx = findDropper(codeText);
+  if (idx === -1 && !(normChanged && findDropper(codeNorm) !== -1)) return;
   findings.push({
     severity: "high",
     category: "remote-code-load",
@@ -9954,8 +10086,9 @@ function inspectStagedDropper(file, content, findings, normalized, normChanged) 
 // primitive — child_process, or spawning the runtime itself — it's the full
 // TeamPCP shape and blocks. Runs against the de-obfuscated text too so a
 // split/encoded URL still counts.
-function inspectAlternateRuntime(file, content, lower, findings, normalized, normChanged) {
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
+function inspectAlternateRuntime(scan, findings) {
+  const { file, content } = scan;
+  const testBoth = scan.testRaw;
   const downloadsRuntime = testBoth(ALT_RUNTIME_DOWNLOAD_REGEX);
   if (!downloadsRuntime) return;
 
@@ -9996,12 +10129,11 @@ function inspectAlternateRuntime(file, content, lower, findings, normalized, nor
 // (a project generator writing a workflow because the user asked it to) is
 // reviewed — the same distinction PERSISTENCE_REGEXES draws for shell-completion
 // installers.
-function inspectCiWorkflowInjection(file, content, findings, isLifecycle, normalized, normChanged) {
+function inspectCiWorkflowInjection(scan, findings) {
+  const { file, content, isInstallTime: isLifecycle } = scan;
   // Comment-stripped for the same reason as the metadata check: CI docs and
   // release notes reference `.github/workflows/` constantly.
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+  const { code: codeText, testCode: testBoth } = scan;
   if (!testBoth(CI_WORKFLOW_PATH_REGEX)) return;
   if (!testBoth(FS_WRITE_REGEX)) return;
 
@@ -10025,10 +10157,8 @@ function inspectCiWorkflowInjection(file, content, findings, isLifecycle, normal
 // that runs unattended at install time, and enumerating which packages the
 // current credentials can publish to before publishing. `semantic-release`
 // shelling out to `npm publish` from its CLI trips neither and stays silent.
-function inspectRegistrySelfPublish(file, content, findings, isInstallTime, normalized, normChanged) {
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+function inspectRegistrySelfPublish(scan, findings) {
+  const { file, content, isInstallTime, code: codeText, testCode: testBoth } = scan;
   if (!testBoth(REGISTRY_PUBLISH_REGEX)) return;
 
   const match = REGISTRY_PUBLISH_REGEX.exec(codeText);
@@ -10064,10 +10194,8 @@ function inspectRegistrySelfPublish(file, content, findings, isInstallTime, norm
 // Removing the currently-executing file is anti-forensics: after install the
 // tree looks clean and the payload that ran is gone. On its own it is a review
 // signal; from an install script it is the Mastra/easy-day-js dropper shape.
-function inspectSelfDeletingDropper(file, content, findings, isLifecycle, normalized, normChanged) {
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+function inspectSelfDeletingDropper(scan, findings) {
+  const { file, content, isInstallTime: isLifecycle, code: codeText, testCode: testBoth } = scan;
   if (!testBoth(SELF_DELETE_REGEX)) return;
 
   const match = SELF_DELETE_REGEX.exec(codeText);
@@ -10095,8 +10223,9 @@ function inspectSelfDeletingDropper(file, content, findings, isLifecycle, normal
 // process-outliving stage-2 exec that malware uses (the second execution path in
 // the EtherHiding loader, next to a bare eval()), so it blocks. Runs against the
 // de-obfuscated text too so a split/encoded spawn still counts.
-function inspectHiddenNodeExec(file, content, findings, normalized, normChanged) {
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
+function inspectHiddenNodeExec(scan, findings) {
+  const { file, content } = scan;
+  const testBoth = scan.testRaw;
   const spawnRe = NODE_EVAL_SPAWN_REGEXES.find(testBoth);
   if (!spawnRe) return;
   // foreground-child zombie-reaper: the inline `-e` script only forwards a signal
@@ -10143,8 +10272,9 @@ function inspectHiddenNodeExec(file, content, findings, normalized, normChanged)
 // EXECUTOR (dynamic eval / new Function / vm, or child_process). Mere file-level
 // co-location is too broad for bundled web3 libraries, which legitimately ship
 // transaction readers and unrelated code-generation helpers together.
-function inspectOnChainLoader(file, content, findings, normalized, normChanged) {
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
+function inspectOnChainLoader(scan, findings) {
+  const { file, content, normalized, normChanged } = scan;
+  const testBoth = scan.testRaw;
   if (!testBoth(ONCHAIN_C2_READ_REGEX)) return;
   const hasExecutor =
     findDynamicEval(content) !== -1 ||
@@ -10390,9 +10520,9 @@ module.exports = { findPublicIpInCode };
 
 return module.exports; })();
 pure["audit/rules/network"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit/rules", spec);
-const { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, URL_SHORTENERS, HIGH_CONFIDENCE_EXFIL_DOMAINS } = require("../patterns");
+const { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, findExfilDomain, findUrlShortener } = require("../patterns");
 const { findPublicIpInCode } = require("../public-ip");
-const { stripComments, clip, clipAround, snippetForPatterns } = require("../text");
+const { clip, clipAround, snippetForPatterns } = require("../text");
 
 // require()/import() called with a NON-string-literal argument (a variable or
 // expression). This is the building block of "hide the sink behind a dynamic
@@ -10431,69 +10561,79 @@ const READ_DATA_BLOB_REGEX =
 const READ_OPAQUE_BLOB_REGEX =
   /\b(?:readFileSync|readFile|createReadStream|fsp\.readFile|file_get_contents|Get-Content)\b[\s\S]{0,120}?["'`][^"'`\n]*\.(?:dat|data|bin|b64|base64|enc|payload|blob)["'`]/i;
 
-function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkEnv, normalized, normChanged) {
-  // Scan the de-obfuscated text alongside the original so split-string sinks
-  // (`require("ht"+"tps")`, a domain spelled in fragments) count too.
-  const nlower = normChanged ? normalized.toLowerCase() : lower;
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
-  const hasExec = testBoth(EXEC_REGEX);
+// Exec / network / eval capability and outbound destinations, gathered once.
+function execNetworkSignals(scan) {
+  const { content, normalized, normChanged } = scan;
+  // Capabilities are matched in the full text, and in the de-obfuscated text so
+  // split-string sinks (`require("ht"+"tps")`) count too: a real exec/network
+  // primitive is real wherever it sits.
+  const hasExec = scan.testRaw(EXEC_REGEX);
   // Only a COMPUTED-argument eval/Function/vm gates (see findDynamicEval). A
   // literal eval (`eval("…")`, `new Function("return this")`) is recorded as
-  // info further down — it's bundler/idiom noise, not a runtime payload.
+  // info — it's bundler/idiom noise, not a runtime payload.
   const contentEvalIndex = findDynamicEval(content);
   const dynamicEvalIndex =
     contentEvalIndex >= 0 ? contentEvalIndex : normChanged ? findDynamicEval(normalized) : -1;
   const hasDynamicEval = dynamicEvalIndex >= 0;
   const hasLiteralEval = !hasDynamicEval && DYNAMIC_EVAL_REGEX.test(content);
   const hasNetwork =
-    testBoth(NETWORK_REGEX) ||
+    scan.testRaw(NETWORK_REGEX) ||
     SHELL_NETWORK_REGEX.test(content) ||
-    testBoth(IMPORT_REMOTE_REGEX) ||
-    testBoth(IMAGE_BEACON_REGEX);
+    scan.testRaw(IMPORT_REMOTE_REGEX) ||
+    scan.testRaw(IMAGE_BEACON_REGEX);
   // Destinations (IP / domain / shortener) are searched in COMMENT-STRIPPED text
   // so an example IP or URL in a comment isn't read as an exfil target — e.g.
-  // superagent's `// request.get('https://1.2.3.4/')`. Capabilities above stay on
-  // the full content: a real exec/network primitive is real wherever it sits.
-  const codeText = stripComments(content, file.path);
-  const codeLower = codeText.toLowerCase();
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const codeNlower = normChanged ? codeNorm.toLowerCase() : codeLower;
-  const hardcodedIp =
-    findPublicIpInCode(codeText) || (normChanged ? findPublicIpInCode(codeNorm) : null);
-  // Split the discriminator by confidence. A no-legitimate-use exfil/callback
-  // domain (paste / webhook / OAST / tunnel) co-located with a capability is a
-  // strong signal → HIGH. A dual-use URL shortener is NOT: legitimate libraries
-  // ship shortener doc/error links (bluebird → goo.gl, immer → bit.ly, pm2 →
-  // bit.ly, firebase / react-scripts / node-gyp → goo.gl), and in a large file
-  // "has a network/exec capability" is almost always true, so a shortener alone
-  // would false-BLOCK popular packages. A shortener is reviewed (MEDIUM) below.
-  const highConfidenceDomain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find(
-    (pattern) => codeLower.includes(pattern) || codeNlower.includes(pattern)
-  );
-  const shortener = URL_SHORTENERS.find(
-    (pattern) => codeLower.includes(pattern) || codeNlower.includes(pattern)
-  );
+  // superagent's `// request.get('https://1.2.3.4/')`.
   const hasCapability = hasExec || hasDynamicEval || hasNetwork;
+  return {
+    hasExec,
+    dynamicEvalIndex,
+    hasDynamicEval,
+    hasLiteralEval,
+    hasNetwork,
+    hasCapability,
+    // Destinations only matter alongside a capability.
+    hardcodedIp: hasCapability ? findPublicIpInCode(scan.code) || (normChanged ? findPublicIpInCode(scan.codeNorm) : null) : null,
+    // Split the discriminator by confidence. A no-legitimate-use exfil/callback
+    // domain (paste / webhook / OAST / tunnel) co-located with a capability is a
+    // strong signal → HIGH. A dual-use URL shortener is NOT: legitimate libraries
+    // ship shortener doc/error links (bluebird → goo.gl, immer → bit.ly, pm2 →
+    // bit.ly, firebase / react-scripts / node-gyp → goo.gl), and in a large file
+    // "has a network/exec capability" is almost always true, so a shortener alone
+    // would false-BLOCK popular packages. A shortener is only reviewed.
+    // scan.exfilDomain covers the unstripped text, so it gates the lookup.
+    highConfidenceDomain: hasCapability && scan.exfilDomain !== undefined ? findExfilDomain(scan.codeLower, scan.codeNlower) : undefined
+  };
+}
 
-  // HIGH: real exfil/loader signal — execution OR network plus a hardcoded IP or
-  // a no-legitimate-use exfil/callback domain.
+function inspectExecNetworkCombinations(scan, findings) {
+  const signals = execNetworkSignals(scan);
+  const blocking = blockingLoaderFinding(scan, signals);
+  if (blocking) findings.push(blocking);
+  else findings.push(...advisoryExecNetworkFindings(scan, signals));
+}
+
+// The three HIGH shapes, strongest first. Only one is reported per file.
+function blockingLoaderFinding(scan, { hasCapability, hasDynamicEval, hasNetwork, hardcodedIp, highConfidenceDomain }) {
+  const { file, content } = scan;
+  // Execution OR network plus a hardcoded IP or a no-legitimate-use
+  // exfil/callback domain.
   if (hasCapability && (hardcodedIp || highConfidenceDomain)) {
-    findings.push({
+    return {
       severity: "high",
       category: "network-exfil-or-loader",
       file: file.path,
       snippet: hardcodedIp ? clip(hardcodedIp) : clip(highConfidenceDomain),
       rationale:
         "Code reaches a hardcoded public IP, paste, webhook, or callback destination from a file that also has execution or outbound-network capability."
-    });
-    return;
+    };
   }
 
-  // HIGH: stage-2 loader — dynamic eval in a file that also reads an opaque data
+  // Stage-2 loader — dynamic eval in a file that also reads an opaque data
   // blob (.dat/.bin/.txt/.enc/.md ...). Closes the "payload hidden in a non-code
   // file, eval'd by a code file" gap left by not scanning data/doc files.
   if (hasDynamicEval && READ_DATA_BLOB_REGEX.test(content)) {
-    findings.push({
+    return {
       severity: "high",
       category: "network-exfil-or-loader",
       file: file.path,
@@ -10503,16 +10643,15 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       snippet: snippetForPatterns(content, ["eval(", "new Function", "readFileSync", "readFile"]),
       rationale:
         "Reads a non-code data file and feeds it to eval / new Function — classic stage-2 loader that hides its payload in a blob the static scanner would otherwise treat as inert data."
-    });
-    return;
+    };
   }
 
-  // HIGH: bulk env-var harvest in the same file as outbound network. This shape
+  // Bulk env-var harvest in the same file as outbound network. This shape
   // (read the whole environment, send it somewhere) is essentially never a
   // legitimate test fixture, so it stays HIGH even in test/ paths — flagged
-  // keepHighInTests so the test-file downgrade below skips it.
-  if (hasNetwork && hasBulkEnv) {
-    findings.push({
+  // keepHighInTests so the test-file downgrade skips it.
+  if (hasNetwork && scan.hasBulkEnv) {
+    return {
       severity: "high",
       category: "network-exfil-or-loader",
       file: file.path,
@@ -10520,35 +10659,38 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       snippet: snippetForPatterns(content, ["process.env", "os.environ", "fetch(", "http"]),
       rationale:
         "Bulk environment harvest appears in the same file as outbound network calls — classic token-exfil shape."
-    });
-    return;
+    };
   }
+  return null;
+}
 
-  // MEDIUM: a high-confidence exfil/callback/tunneling domain is referenced but
-  // not co-located with a capability in THIS file (that case is HIGH above). The
-  // network call may live in another module — still worth review since these
-  // domains (webhook.site, pastebin, ngrok, oast.*, burpcollaborator …) have
-  // essentially no legitimate reason to appear in a published package. URL
-  // shorteners are excluded here: they're dual-use (legit doc/error links).
-  const callbackDomain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find((p) => lower.includes(p) || nlower.includes(p));
-  if (callbackDomain) {
-    findings.push({
+// Review (MEDIUM) and record-only (INFO) findings when nothing blocked.
+function advisoryExecNetworkFindings(scan, { hasExec, hasNetwork, hasCapability, hasDynamicEval, hasLiteralEval, dynamicEvalIndex }) {
+  const { file, content, normalized, normChanged } = scan;
+  const out = [];
+  // A high-confidence exfil/callback/tunneling domain referenced without a
+  // co-located capability (that case is HIGH). The network call may live in
+  // another module — still worth review since these domains (webhook.site,
+  // pastebin, ngrok, oast.*, burpcollaborator …) have essentially no legitimate
+  // reason to appear in a published package. URL shorteners are excluded:
+  // they're dual-use (legit doc/error links).
+  if (scan.exfilDomain) {
+    out.push({
       severity: "medium",
       category: "network-exfil-or-loader",
       file: file.path,
-      snippet: clip(callbackDomain),
+      snippet: clip(scan.exfilDomain),
       rationale:
         "References a known paste / webhook / tunneling / OAST / request-inspector domain. Legitimate packages essentially never embed these; the matching network call may be in another file."
     });
   }
 
-  // MEDIUM: a dual-use URL shortener co-located with a capability. Shorteners can
+  // A dual-use URL shortener co-located with a capability. Shorteners can
   // conceal a redirect target (so they warrant review), but also appear in
-  // legitimate doc/error links, so this is reviewed rather than blocked — a
-  // shortener alone is not proof of exfil. Placed after the HIGH loader/env
-  // branches above so a genuine stage-2 loader still BLOCKS first.
-  if (hasCapability && shortener) {
-    findings.push({
+  // legitimate doc/error links, so this is reviewed rather than blocked.
+  const shortener = hasCapability ? findUrlShortener(scan.codeLower, scan.codeNlower) : undefined;
+  if (shortener) {
+    out.push({
       severity: "medium",
       category: "network-exfil-or-loader",
       file: file.path,
@@ -10558,10 +10700,10 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     });
   }
 
-  // MEDIUM: eval / new Function / vm on a COMPUTED argument is genuinely dynamic
-  // code execution and warrants review even in isolation.
+  // eval / new Function / vm on a COMPUTED argument is genuinely dynamic code
+  // execution and warrants review even in isolation.
   if (hasDynamicEval) {
-    findings.push({
+    out.push({
       severity: "medium",
       category: "code-execution",
       file: file.path,
@@ -10570,11 +10712,11 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
         "Uses eval / new Function / vm on a computed (non-literal) argument — dynamic code execution warrants human review."
     });
   } else if (hasLiteralEval) {
-    // INFO: eval/Function on a string literal — a bundler's eval-source-map
-    // module wrapper or a `new Function("return this")` globalThis probe. The
-    // executed text is in the artifact and is scanned as code, so record it for
+    // eval/Function on a string literal — a bundler's eval-source-map module
+    // wrapper or a `new Function("return this")` globalThis probe. The executed
+    // text is in the artifact and is scanned as code, so record it for
     // transparency but don't push minified bundles into the review pile.
-    findings.push({
+    out.push({
       severity: "info",
       category: "code-execution",
       file: file.path,
@@ -10584,14 +10726,14 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     });
   }
 
-  // INFO: exec or network alone is common in legitimate build tools, language
+  // Exec or network alone is common in legitimate build tools, language
   // servers, request libraries — record it but don't gate the verdict.
   if (hasExec) {
     // hasExec may have matched only the normalized (de-obfuscated) text, so an
     // EXEC_REGEX match against `content` alone can be null — fall back to the
     // normalized match, then to a description, rather than dereferencing null.
     const execMatch = content.match(EXEC_REGEX) || (normChanged ? normalized.match(EXEC_REGEX) : null);
-    findings.push({
+    out.push({
       severity: "info",
       category: "code-execution",
       file: file.path,
@@ -10600,7 +10742,7 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     });
   }
   if (hasNetwork) {
-    findings.push({
+    out.push({
       severity: "info",
       category: "network-access",
       file: file.path,
@@ -10608,11 +10750,13 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       rationale: "Performs outbound network activity."
     });
   }
+  return out;
 }
 
 const CLIPBOARD_API_REGEX = /\b(?:navigator\.clipboard\.|clipboard\.(?:read|write)|pbpaste(?:\s|$)|pbcopy(?:\s|$)|Get-Clipboard|Set-Clipboard|win32clipboard)\b/;
 
-function inspectCapabilities(file, content, findings) {
+function inspectCapabilities(scan, findings) {
+  const { file, content } = scan;
   if (CLIPBOARD_API_REGEX.test(content)) {
     findings.push({
       severity: "medium",
@@ -10637,7 +10781,8 @@ function inspectCapabilities(file, content, findings) {
 //     the verdict. Escalating it would false-flag most plugin architectures
 //     without adding coverage, since a real hidden sink needs a destination,
 //     which IS corroborated above.
-function inspectDynamicRequire(file, content, findings, hasBulkEnv, normalized, normChanged) {
+function inspectDynamicRequire(scan, findings) {
+  const { file, content, hasBulkEnv, normalized, normChanged } = scan;
   const match =
     DYNAMIC_REQUIRE_REGEX.exec(content) ||
     (normChanged ? DYNAMIC_REQUIRE_REGEX.exec(normalized) : null);
@@ -10662,10 +10807,10 @@ function inspectDynamicRequire(file, content, findings, hasBulkEnv, normalized, 
 
   // Corroborating destination signal in the same file (also checked against the
   // de-obfuscated text so a split-fragment IP/domain still counts).
-  const nlower = normChanged ? normalized.toLowerCase() : content.toLowerCase();
+  const { nlower } = scan;
   const destinationIp =
     findPublicIpInCode(content) || (normChanged ? findPublicIpInCode(normalized) : null);
-  const destinationDomain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find((d) => nlower.includes(d));
+  const destinationDomain = scan.exfilDomain === undefined ? undefined : findExfilDomain(nlower);
 
   if (destinationIp || destinationDomain) {
     findings.push({
@@ -10750,6 +10895,34 @@ const DECODE_CALL_RE =
 const NUMERIC_ARRAY_BLOB_RE =
   /\[\s*(?:0x[0-9a-f]+|\d{1,7})(?:\s*,\s*(?:0x[0-9a-f]+|\d{1,7})){23,}/i;
 const BASE64_RUN_REGEX = /(?:^|[^A-Za-z0-9+/])([A-Za-z0-9+/]{240,}={0,2})(?:[^A-Za-z0-9+/]|$)/g;
+const MIN_BASE64_RUN = 240;
+const BASE64_CHAR = new Uint8Array(128);
+for (const ch of "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/") BASE64_CHAR[ch.charCodeAt(0)] = 1;
+const isBase64Char = (code) => code < 128 && BASE64_CHAR[code] === 1;
+
+// True exactly when BASE64_RUN_REGEX can match: the text holds a run of at
+// least MIN_BASE64_RUN base64 characters. Skip-ahead scan: if the character
+// MIN_BASE64_RUN - 1 positions ahead is not base64, no qualifying run can cover
+// that window, so the scan jumps past it. Ordinary code is rejected after
+// reading a small fraction of its characters, where the regex visits all of them.
+function hasLongBase64Run(text) {
+  const n = text.length;
+  let start = 0;
+  while (start + MIN_BASE64_RUN <= n) {
+    const probe = start + MIN_BASE64_RUN - 1;
+    if (!isBase64Char(text.charCodeAt(probe))) {
+      start = probe + 1;
+      continue;
+    }
+    let first = probe;
+    while (first > start && isBase64Char(text.charCodeAt(first - 1))) first -= 1;
+    let end = probe + 1;
+    while (end < n && isBase64Char(text.charCodeAt(end))) end += 1;
+    if (end - first >= MIN_BASE64_RUN) return true;
+    start = end + 1;
+  }
+  return false;
+}
 // Hoisted out of the inner loop — the literal regex was being recompiled on
 // every base64-blob match in every file.
 const DATA_URI_REGEX = /data:[\w/+.-]+;base64,$/;
@@ -10764,12 +10937,14 @@ function hasDynamicExecutor(window) {
   return INDIRECT_EVAL_REGEX.test(window) && DECODE_CALL_RE.test(window);
 }
 
-function inspectObfuscation(file, content, lower, findings) {
+function inspectObfuscation(scan, findings) {
+  const { file, content, lower } = scan;
   // Require base64 + execution primitive in close proximity (within ~600
   // chars). Skip data: URIs (PNG/JPEG embeds in reporters, etc.).
   let match;
+  const hasLongRun = hasLongBase64Run(content);
   BASE64_RUN_REGEX.lastIndex = 0;
-  while ((match = BASE64_RUN_REGEX.exec(content)) !== null) {
+  while (hasLongRun && (match = BASE64_RUN_REGEX.exec(content)) !== null) {
     const blob = match[1];
     const blobIndex = match.index + match[0].indexOf(blob);
     const prefix = content.slice(Math.max(0, blobIndex - 32), blobIndex);
@@ -10853,7 +11028,8 @@ const ASSEMBLY_SENSITIVE_TOKENS = [
 // becomes visible after normalization. Review-level, and suppressed when a
 // stronger credential/exfil HIGH already covers this file (so the deliberately
 // split F1 SSH read reports once, as the HIGH, not twice).
-function inspectObfuscatedAssembly(file, lower, findings, normalized, normChanged) {
+function inspectObfuscatedAssembly(scan, findings) {
+  const { file, lower, normalized, normChanged } = scan;
   if (!normChanged) return;
   const alreadyHigh = findings.some(
     (f) =>
@@ -10861,7 +11037,7 @@ function inspectObfuscatedAssembly(file, lower, findings, normalized, normChange
       (f.category === "credential-access" || f.category === "network-exfil-or-loader")
   );
   if (alreadyHigh) return;
-  const nlower = normalized.toLowerCase();
+  const { nlower } = scan;
   for (const token of ASSEMBLY_SENSITIVE_TOKENS) {
     if (nlower.includes(token) && !lower.includes(token)) {
       const index = nlower.indexOf(token);
@@ -10878,7 +11054,7 @@ function inspectObfuscatedAssembly(file, lower, findings, normalized, normChange
   }
 }
 
-module.exports = { inspectObfuscation, inspectObfuscatedAssembly };
+module.exports = { inspectObfuscation, inspectObfuscatedAssembly, hasLongBase64Run };
 
 return module.exports; })();
 pure["audit/rules/persistence"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit/rules", spec);
@@ -10940,7 +11116,8 @@ const ALIAS_INSTALL_WRITE_REGEX =
 const RC_PAYLOAD_MARKER_REGEX =
   /\bcurl\b|\bwget\b|\beval\b|\bbase64\b|\bnode\s+-e\b|\bpython3?\s+-c\b|\|\s*(?:sh|bash|zsh)\b|source\s*<\(|<\(\s*curl|\bnc\b|\/dev\/tcp\//i;
 
-function inspectPersistence(file, content, lower, findings) {
+function inspectPersistence(scan, findings) {
+  const { file, content, lower } = scan;
   if (!hasWriteVerb(lower)) return;
   // Hard persistence locations first — crontab, launch agents, systemd, init.d,
   // Windows Run keys have no legitimate "tab completion" story, so they always
@@ -11006,14 +11183,14 @@ return module.exports; })();
 pure["audit/file-audit"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
 const { createExecutionGraph } = require("../execution-graph");
 const { createFlowAnalysis } = require("../flow-analysis");
+const { createParseCache } = require("../js-parse");
 const { inspectRuntimeLoaders } = require("../runtime-loaders");
 const { sensitiveFlowHints } = require("../sensitive-flows");
 const { inspectAutoExecSurfaces } = require("./auto-exec");
 const { isUnmodeledBehaviorLanguage, shouldSkipFile, isMinifiedExecutable, isDocumentationFile, isTestOrFixtureFile, isBuildOutputFile } = require("./files");
 const { inspectInjectionAttempt, inspectHiddenUnicode, inspectConcealedInjection } = require("./injection");
 const { collectLifecycleReferencedPaths } = require("./lifecycle");
-const { normalizeForDetection } = require("./normalize");
-const { HIGH_CONFIDENCE_EXFIL_DOMAINS, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES } = require("./patterns");
+const { createFileScan } = require("./file-scan");
 const { inspectCloudMetadataAccess } = require("./rules/cloud");
 const { inspectCredentialAccess, inspectAgentConfigAccess } = require("./rules/credentials");
 const { inspectLogicBomb } = require("./rules/destructive");
@@ -11021,7 +11198,7 @@ const { inspectStagedDropper, inspectAlternateRuntime, inspectCiWorkflowInjectio
 const { inspectExecNetworkCombinations, inspectCapabilities, inspectDynamicRequire } = require("./rules/network");
 const { inspectObfuscation, inspectObfuscatedAssembly } = require("./rules/obfuscation");
 const { inspectPersistence } = require("./rules/persistence");
-const { stripComments, normalizeRelPath, clip, clipAround } = require("./text");
+const { normalizeRelPath, clip, clipAround } = require("./text");
 
 // Behavioral file findings that should never hard-block when they originate
 // from a non-runtime file (test fixture / example / benchmark). Kept HIGH for
@@ -11071,27 +11248,79 @@ const DOWNGRADE_IN_BUILD_OUTPUT_CATEGORIES = new Set([
   "dynamic-require"
 ]);
 
-function auditFiles(files, findings, evidence) {
-  // Any file a lifecycle script actually runs is RUNTIME, not a test fixture —
-  // even if it sits under test/ or examples/. An attacker could hide a payload
-  // in `examples/x.js` and wire `postinstall: node examples/x.js`; that file
-  // must never get the test-file downgrade or the doc skip below.
-  let {
-    all: runtimePaths,
-    lifecycle: lifecyclePaths,
-    installTime: installTimePaths
-  } = collectLifecycleReferencedPaths(files);
+// Per-file behavioral rules, in evaluation order. Each is `rule(scan, findings)`
+// over the shared FileScan context (see file-scan.js). Order is part of the
+// contract: inspectObfuscatedAssembly stays quiet when an earlier credential or
+// exfil finding already covers the file, and several rules return after their
+// strongest match.
+const BEHAVIOR_RULES = [
+  inspectObfuscation,
+  inspectCredentialAccess,
+  inspectAgentConfigAccess,
+  inspectPersistence,
+  inspectExecNetworkCombinations,
+  inspectDynamicRequire,
+  inspectObfuscatedAssembly,
+  inspectLogicBomb,
+  inspectRuntimeLoaderRule,
+  inspectStagedDropper,
+  inspectAlternateRuntime,
+  inspectCloudMetadataAccess,
+  inspectCiWorkflowInjection,
+  inspectSelfDeletingDropper,
+  inspectRegistrySelfPublish,
+  inspectHiddenNodeExec,
+  inspectOnChainLoader,
+  inspectCapabilities,
+  inspectSensitiveFlows
+];
 
-  for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.runtimeFiles) || []) runtimePaths.add(normalizeRelPath(file));
-  for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.installTimeFiles) || []) {
-    lifecyclePaths.add(normalizeRelPath(file));
-    installTimePaths.add(normalizeRelPath(file));
+// Obfuscation heuristics trip on minification itself, so they are skipped for
+// minified code that nothing executes (scan.suppressHeuristics).
+const OBFUSCATION_HEURISTICS = new Set([inspectObfuscation, inspectObfuscatedAssembly]);
+
+function auditFiles(files, findings, evidence) {
+  // One parse per file, shared by the execution graph and flow analysis.
+  const parse = createParseCache();
+  const surface = resolveExecutionSurface(files, evidence, findings, parse);
+
+  // Install-time / auto-execution SURFACES (native build manifests, agent
+  // hooks, IDE folderOpen tasks). These are config/build files, scanned once
+  // over the whole set because the checks need package.json context.
+  inspectAutoExecSurfaces(files, findings);
+
+  const signals = scanFiles(files, evidence, surface, findings, parse);
+  inspectCrossFileExfil(signals.envHarvestFiles, signals.exfilDomainFiles, findings);
+
+  // Correlate behavioral findings with the npm-vs-GitHub diff (#2): a file that
+  // trips a behavioral finding AND is present in the published tarball but
+  // absent from / altered vs. the linked GitHub source at the release tag is
+  // the "malware only in the npm artifact" pattern (Bitwarden, node-ipc — the
+  // git source was clean, the payload lived only in the published .tgz).
+  inspectArtifactOnlyMalware(evidence, findings);
+
+  applyLocationDowngrades(findings, surface);
+  // keepHighInTests is an internal routing flag — don't leak it into the report.
+  for (const finding of findings) delete finding.keepHighInTests;
+
+  inspectHiddenLocalLoaders(surface.executionGraph, findings);
+}
+
+// Which files actually execute, and how. Any file a lifecycle script runs is
+// RUNTIME, not a test fixture — even if it sits under test/ or examples/. An
+// attacker could hide a payload in `examples/x.js` and wire
+// `postinstall: node examples/x.js`; that file must never get the test-file
+// downgrade or the doc skip.
+function resolveExecutionSurface(files, evidence, findings, parse) {
+  const declared = collectLifecycleReferencedPaths(files);
+  const coverage = evidence.sourceCoverage || {};
+  for (const file of coverage.runtimeFiles || []) declared.all.add(normalizeRelPath(file));
+  for (const file of coverage.installTimeFiles || []) {
+    declared.lifecycle.add(normalizeRelPath(file));
+    declared.installTime.add(normalizeRelPath(file));
   }
 
-  const executionGraph = createExecutionGraph(files, runtimePaths, installTimePaths, lifecyclePaths);
-  runtimePaths = executionGraph.runtime;
-  lifecyclePaths = executionGraph.lifecycle;
-  installTimePaths = executionGraph.installTime;
+  const executionGraph = createExecutionGraph(files, declared.all, declared.installTime, declared.lifecycle, { parse });
   for (const gap of executionGraph.gaps) {
     findings.push({ severity: 'medium', category: 'unresolved-runtime-execution', file: gap.file,
       snippet: clipAround(files.find(f => f.path === gap.file)?.content || '', gap.index),
@@ -11103,12 +11332,24 @@ function auditFiles(files, findings, evidence) {
       snippet: clip(`${file}: rotated/flattened string table with ${facts.structure.dynamicLoads} computed module load(s)`),
       rationale: 'Runtime code combines a string table, rotation or flattened control flow, and computed module loading. This conceals capabilities; minification alone does not trigger this finding.' });
   }
+  return {
+    executionGraph,
+    runtimePaths: executionGraph.runtime,
+    lifecyclePaths: executionGraph.lifecycle,
+    // Reachable from a hook npm runs AUTOMATICALLY on install — a stricter
+    // claim than runtimePaths (which also counts main/bin entrypoints) and than
+    // lifecyclePaths (which counts every npm script, including ones that only
+    // run when a human types them). Detectors that block on "this ran because I
+    // installed the package" need this set.
+    installTimePaths: executionGraph.installTime
+  };
+}
 
-  // Install-time / auto-execution SURFACES (native build manifests, agent
-  // hooks, IDE folderOpen tasks). These are config/build files, scanned once
-  // over the whole set because the checks need package.json context.
-  inspectAutoExecSurfaces(files, findings);
-
+// Runs the text checks on every scanned file and the behavioral rules on the
+// files they are calibrated for. Returns the package-level signals used for
+// cross-file correlation (a payload split so env-harvest lives in one file and
+// the exfil destination in another, dodging the same-file co-location checks).
+function scanFiles(files, evidence, surface, findings, parse) {
   // The JS-primitive behavioral suite is calibrated for first-party npm
   // JavaScript. For a non-npm ecosystem (PyPI) the package's audited execution
   // surface is its manifest (setup.py/pyproject, handled in auditMetadata) + OSV
@@ -11120,13 +11361,8 @@ function auditFiles(files, findings, evidence) {
   // the language-neutral checks (prompt-injection, hidden-unicode) still run on
   // all of them. npm packages are unaffected (ecosystem defaults to "npm").
   const nonNpmEcosystem = Boolean(evidence && evidence.ecosystem && evidence.ecosystem !== "npm");
-
-  // Package-level signals for cross-file correlation (gap: a payload split so
-  // env-harvest lives in one file and the exfil destination in another, dodging
-  // the same-file co-location checks).
-  const flowAnalysis = createFlowAnalysis(files);
-  const envHarvestFiles = [];
-  const exfilDomainFiles = [];
+  const flowAnalysis = createFlowAnalysis(files, { parse });
+  const signals = { envHarvestFiles: [], exfilDomainFiles: [] };
   const pythonModules = files.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
   if (pythonModules.length) {
     findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0].path,
@@ -11135,24 +11371,11 @@ function auditFiles(files, findings, evidence) {
   }
 
   for (const file of files) {
-    const isRuntimeReferenced = runtimePaths.has(normalizeRelPath(file.path));
-    // Reachable from a hook npm runs AUTOMATICALLY on install — a stricter
-    // claim than isRuntimeReferenced (which also counts main/bin entrypoints)
-    // and than lifecyclePaths (which counts every npm script, including ones
-    // that only run when a human types them). The detectors below block on
-    // "this ran because I installed the package", so they need this set.
-    const isInstallTimeReferenced = installTimePaths.has(normalizeRelPath(file.path));
-    // Minified JS/MJS is executable and must be scanned (a lifecycle-referenced
-    // file of ANY extension is runtime too). Only genuinely inert data files
-    // (.d.ts/.map/.min.css/.lock) that no lifecycle script runs are skipped.
-    const isMinifiedCode = isMinifiedExecutable(file.path);
-    if (shouldSkipFile(file.path) && !isRuntimeReferenced) continue;
-    // For non-runtime minified code, run the high-confidence behavioral sinks
-    // but suppress the obfuscation heuristics — minification itself trips them
-    // and would false-positive on legitimately-bundled vendor code.
-    const suppressObfuscationHeuristics = isMinifiedCode && !isRuntimeReferenced;
-    const content = file.content || "";
-    const lower = content.toLowerCase();
+    const rel = normalizeRelPath(file.path);
+    const isRuntime = surface.runtimePaths.has(rel);
+    // Only genuinely inert data files (.d.ts/.map/.min.css/.lock) that nothing
+    // runs are skipped; minified JS is executable and is scanned.
+    if (shouldSkipFile(file.path) && !isRuntime) continue;
 
     // Documentation (README / markdown / rst / txt) is data, not executable
     // code — Node never runs it. Applying the code-malware heuristics to it
@@ -11161,109 +11384,72 @@ function auditFiles(files, findings, evidence) {
     // only meaningful doc check is prompt-injection. A payload smuggled in a
     // doc would have to be eval'd by a *code* file, which is where it's caught.
     // Exception: if a lifecycle script runs this file, it is NOT inert — scan it.
-    if (isDocumentationFile(file.path) && !isRuntimeReferenced) {
-      inspectInjectionAttempt(file, lower, findings);
-      inspectConcealedInjection(file, true, findings);
-      continue;
-    }
+    const inertDocument = isDocumentationFile(file.path) && !isRuntime;
+    const scan = createFileScan(file, {
+      isRuntime,
+      isInstallTime: surface.installTimePaths.has(rel),
+      inertDocument,
+      suppressHeuristics: isMinifiedExecutable(file.path) && !isRuntime,
+      flowAnalysis
+    });
 
-    // Language-neutral checks run on EVERY source file regardless of language.
-    // Prompt-injection and hidden-unicode smuggling are text-level, not shaped
-    // around JavaScript, so they must still catch a payload smuggled into a
-    // `.py` module or any other source file.
-    inspectInjectionAttempt(file, lower, findings);
-    inspectConcealedInjection(file, false, findings);
-    inspectHiddenUnicode(file, content, findings);
+    // Language-neutral text checks run on every scanned file: prompt-injection
+    // and hidden-unicode smuggling are not shaped around JavaScript, so they
+    // still catch a payload smuggled into a `.py` module or any other source.
+    inspectInjectionAttempt(scan, findings);
+    inspectConcealedInjection(scan, findings);
+    if (inertDocument) continue;
+    inspectHiddenUnicode(scan, findings);
 
-    // Skip the JS-primitive behavioral suite below when this file isn't a
-    // modeled behavioral target — either the package's ecosystem isn't npm (a
-    // PyPI sdist's bundled JS/Go/shell/YAML is vendored, not its audited
-    // surface) OR the file is source in a language the engine doesn't model (see
-    // isUnmodeledBehaviorLanguage): a Python `os.environ` read is not a JS
-    // token-harvest, `importlib`/`__import__` is not a computed require, a
-    // lexer's `.bashrc` filename string is not an rc-file write. A file a
-    // lifecycle script actually executes stays in scope (a real install-time
-    // surface regardless of language). npm source is JS-family in an npm package,
-    // so this changes nothing for npm; a Python sdist is audited by the setup.py
-    // / pyproject manifest detectors + OSV + the language-neutral checks above.
-    // Deep per-`.py` behavioral parity is tracked for a later release.
-    if ((nonNpmEcosystem || isUnmodeledBehaviorLanguage(file.path)) && !isRuntimeReferenced) continue;
+    // The behavioral suite only runs where it is calibrated: not on a non-npm
+    // package's vendored files, and not on source in a language the engine does
+    // not model (a Python `os.environ` read is not a JS token harvest, and
+    // `importlib` is not a computed require). A file a lifecycle script actually
+    // executes stays in scope, since it is a real install-time surface in any
+    // language.
+    if ((nonNpmEcosystem || isUnmodeledBehaviorLanguage(file.path)) && !isRuntime) continue;
 
-    // Pre-compute bulk-env detection once per file — both
-    // inspectCredentialAccess and inspectExecNetworkCombinations need it,
-    // and the regex set used to run twice over the same content.
-    const hasBulkEnv = BULK_ENV_REGEXES.some((re) => re.test(content));
-    const hasBulkEnvClone = BULK_ENV_CLONE_REGEXES.some((re) => re.test(content));
-    if (hasBulkEnv) envHarvestFiles.push(file.path);
-    // De-obfuscate once per file; the credential / network / domain checks run
-    // against both the original and the normalized text (F1).
-    const { normalized, changed: normChanged } = normalizeForDetection(content);
-    const nlower = normChanged ? normalized.toLowerCase() : lower;
-    const domain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find(
-      (pattern) => lower.includes(pattern) || nlower.includes(pattern)
-    );
-    if (domain) exfilDomainFiles.push({ path: file.path, domain });
-
-    if (!suppressObfuscationHeuristics) {
-      inspectObfuscation(file, content, lower, findings);
-    }
-    inspectCredentialAccess(file, content, lower, findings, hasBulkEnv || hasBulkEnvClone, normalized, normChanged);
-    inspectAgentConfigAccess(file, content, lower, findings, normalized, normChanged);
-    inspectPersistence(file, content, lower, findings);
-    inspectExecNetworkCombinations(file, content, lower, findings, hasBulkEnv, normalized, normChanged);
-    inspectDynamicRequire(file, content, findings, hasBulkEnv, normalized, normChanged);
-    if (!suppressObfuscationHeuristics) {
-      inspectObfuscatedAssembly(file, lower, findings, normalized, normChanged);
-    }
-    inspectLogicBomb(file, content, findings);
-    findings.push(...inspectRuntimeLoaders({
-      file,
-      code: stripComments(content, file.path),
-      normalized: stripComments(normalized, file.path),
-      normChanged: normChanged && !suppressObfuscationHeuristics,
-      isInstallTime: isInstallTimeReferenced
-    }));
-    inspectStagedDropper(file, content, findings, normalized, normChanged);
-    inspectAlternateRuntime(file, content, lower, findings, normalized, normChanged);
-    inspectCloudMetadataAccess(
-      file, content, lower, findings, isInstallTimeReferenced,
-      hasBulkEnv || hasBulkEnvClone, domain, normalized, normChanged
-    );
-    inspectCiWorkflowInjection(file, content, findings, isInstallTimeReferenced, normalized, normChanged);
-    inspectSelfDeletingDropper(file, content, findings, isInstallTimeReferenced, normalized, normChanged);
-    inspectRegistrySelfPublish(file, content, findings, isInstallTimeReferenced, normalized, normChanged);
-    inspectHiddenNodeExec(file, content, findings, normalized, normChanged);
-    inspectOnChainLoader(file, content, findings, normalized, normChanged);
-    inspectCapabilities(file, content, findings);
-    for (const hint of sensitiveFlowHints(content, { analysis: flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: isRuntimeReferenced })) {
-      findings.push({ severity: "medium", category: hint.kind, file: file.path,
-        snippet: clipAround(content, hint.index),
-        rationale: hint.kind === "credential-export"
-          ? "A modeled outbound call contains a credential environment value or an environment alias. Review the destination and purpose; legitimate authentication can have this shape."
-          : hint.kind === "flow-analysis-gap"
-          ? `Sensitive-flow analysis is incomplete: ${hint.reason}${hint.nodeType ? ` (${hint.nodeType})` : ''}. The cited location requires review.`
-          : hint.kind === "credential-file-upload"
-          ? "A curl file-upload argument names a credential file. Review the destination and purpose."
-          : hint.kind === "remote-code-import"
-          ? "A dynamic import receives a value derived from a remote fetch. Review whether downloaded source is executed."
-          : "A VM execution call contains a remote fetch. Review whether fetched text is executed as code." });
+    if (scan.hasBulkEnv) signals.envHarvestFiles.push(file.path);
+    if (scan.exfilDomain) signals.exfilDomainFiles.push({ path: file.path, domain: scan.exfilDomain });
+    for (const rule of BEHAVIOR_RULES) {
+      if (scan.suppressHeuristics && OBFUSCATION_HEURISTICS.has(rule)) continue;
+      rule(scan, findings);
     }
   }
+  return signals;
+}
 
-  inspectCrossFileExfil(envHarvestFiles, exfilDomainFiles, findings);
+function inspectRuntimeLoaderRule(scan, findings) {
+  findings.push(...inspectRuntimeLoaders({
+    file: scan.file,
+    code: scan.code,
+    normalized: scan.codeNorm,
+    normChanged: scan.normChanged && !scan.suppressHeuristics,
+    isInstallTime: scan.isInstallTime
+  }));
+}
 
-  // Correlate behavioral findings with the npm-vs-GitHub diff (#2): a file that
-  // trips a behavioral finding AND is present in the published tarball but
-  // absent from / altered vs. the linked GitHub source at the release tag is
-  // the "malware only in the npm artifact" pattern (Bitwarden, node-ipc — the
-  // git source was clean, the payload lived only in the published .tgz).
-  inspectArtifactOnlyMalware(evidence, findings);
+const FLOW_HINT_RATIONALES = {
+  "credential-export": () => "A modeled outbound call contains a credential environment value or an environment alias. Review the destination and purpose; legitimate authentication can have this shape.",
+  "flow-analysis-gap": (hint) => `Sensitive-flow analysis is incomplete: ${hint.reason}${hint.nodeType ? ` (${hint.nodeType})` : ''}. The cited location requires review.`,
+  "credential-file-upload": () => "A curl file-upload argument names a credential file. Review the destination and purpose.",
+  "remote-code-import": () => "A dynamic import receives a value derived from a remote fetch. Review whether downloaded source is executed."
+};
+const VM_REMOTE_FETCH_RATIONALE = "A VM execution call contains a remote fetch. Review whether fetched text is executed as code.";
 
-  // Downgrade behavioral HIGH findings that come from non-runtime test/fixture/
-  // example files (see isTestOrFixtureFile). They stay visible as MEDIUM (review)
-  // rather than auto-blocking a well-tested package on its own test fixtures.
-  // NOT downgraded: findings flagged keepHighInTests (env-harvest exfil — never
-  // a legit fixture) and files a lifecycle script actually executes.
+function inspectSensitiveFlows(scan, findings) {
+  const { file, content } = scan;
+  const hints = sensitiveFlowHints(content, { analysis: scan.flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: scan.isRuntime });
+  for (const hint of hints) {
+    const rationale = Object.hasOwn(FLOW_HINT_RATIONALES, hint.kind) ? FLOW_HINT_RATIONALES[hint.kind](hint) : VM_REMOTE_FETCH_RATIONALE;
+    findings.push({ severity: "medium", category: hint.kind, file: file.path, snippet: clipAround(content, hint.index), rationale });
+  }
+}
+
+// Downgrade behavioral HIGH findings by where they sit. They stay visible as
+// MEDIUM (review) rather than auto-blocking a package on its own build output
+// or test fixtures. Files a lifecycle script executes are never downgraded.
+function applyLocationDowngrades(findings, { runtimePaths, lifecyclePaths }) {
   for (const finding of findings) {
     if (finding.severity !== "high") continue;
     const rel = normalizeRelPath(finding.file);
@@ -11287,9 +11473,9 @@ function auditFiles(files, findings, evidence) {
       continue;
     }
 
-    // Test/fixture downgrade (unchanged policy): a file reachable from the real
-    // runtime surface (runtimePaths) or flagged keepHighInTests (env-harvest
-    // exfil) stays HIGH in a test fixture.
+    // Test/fixture downgrade: a file reachable from the real runtime surface or
+    // a finding flagged keepHighInTests (env-harvest exfil — never a legit
+    // fixture) stays HIGH.
     if (
       !finding.keepHighInTests &&
       DOWNGRADE_IN_TEST_CATEGORIES.has(finding.category) &&
@@ -11301,20 +11487,20 @@ function auditFiles(files, findings, evidence) {
         " (Located in a test/fixture/example file — not in the package's runtime path, so downgraded to review.)";
     }
   }
+}
 
-  // keepHighInTests is an internal routing flag — don't leak it into the report.
-  for (const finding of findings) delete finding.keepHighInTests;
+// This correlation is based on an actual resolved execution edge, not on
+// same-file proximity. Consequently the dist/test co-location downgrades do
+// not weaken it. A normal detached worker without target evidence stays clear.
+const HIDDEN_LOADER_TARGET_SIGNALS = new Set(['structural-obfuscation', 'obfuscation', 'network-exfil-or-loader',
+  'onchain-c2-loader', 'credential-access', 'agent-config-access', 'remote-code-load',
+  'self-deleting-dropper', 'persistence']);
 
-  // This correlation is based on an actual resolved execution edge, not on
-  // same-file proximity. Consequently the dist/test co-location downgrades do
-  // not weaken it. A normal detached worker without target evidence stays clear.
-  const targetSignals = new Set(['structural-obfuscation', 'obfuscation', 'network-exfil-or-loader',
-    'onchain-c2-loader', 'credential-access', 'agent-config-access', 'remote-code-load',
-    'self-deleting-dropper', 'persistence']);
+function inspectHiddenLocalLoaders(executionGraph, findings) {
   for (const edge of executionGraph.edges) {
     if (!edge.hidden || !edge.resolved) continue;
     const signals = [...new Set(findings.filter(f => f.file === edge.target &&
-      ['medium', 'high'].includes(f.severity) && targetSignals.has(f.category)).map(f => f.category))];
+      ['medium', 'high'].includes(f.severity) && HIDDEN_LOADER_TARGET_SIGNALS.has(f.category)).map(f => f.category))];
     if (!signals.length) continue;
     findings.push({ severity: 'high', category: 'hidden-local-loader', file: edge.file,
       relatedFiles: [edge.target],
@@ -11419,7 +11605,7 @@ function inspectArtifactOnlyMalware(evidence, findings) {
   }
 }
 
-module.exports = { auditFiles };
+module.exports = { auditFiles, BEHAVIOR_RULES };
 
 return module.exports; })();
 pure["audit/markdown"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
@@ -11672,8 +11858,10 @@ function findPythonManifests(files) {
 // just call setup(), read a README, or import the package for its __version__).
 const SETUP_INSTALL_EXEC_RE =
   /\b(?:os\.system|subprocess\.(?:call|run|Popen|check_output|check_call)|os\.popen|pty\.spawn|socket\.socket|ctypes\.(?:CDLL|WinDLL|cdll|windll))\b/;
-// Global-flag twin for matchAll — inspectSetupPy iterates every dynamic-exec
-// site to test decode/network proximity per occurrence.
+// A Python dynamic-code primitive as a BUILTIN call (not preceded by `.` or a
+// word char), so JS-style `re.exec(...)` / `vm.compile(...)` method calls in
+// the same package can't match. Global because inspectSetupPy tests
+// decode/network proximity at every dynamic-exec site.
 const PY_DYNAMIC_EXEC_RE_G = /(?<![.\w])(?:exec|eval|compile|__import__)\s*\(/g;
 // Decoders that turn an opaque blob back into runnable code/bytes.
 const PY_DECODE_RE = /\b(?:base64\.(?:b64decode|b85decode|a85decode)|marshal\.loads|zlib\.decompress|lzma\.decompress|codecs\.decode|binascii\.(?:unhexlify|a2b_base64)|bytes\.fromhex)\b/;
@@ -12151,8 +12339,6 @@ module.exports = { auditMetadata };
 
 return module.exports; })();
 pure["audit/scoring"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
-const { safe } = require("./markdown");
-
 const VERDICT_ORDER = {
   safe: 0,
   review: 1,
@@ -12523,7 +12709,7 @@ function auditEvidence(input, options = {}) {
     );
   }
 
-  // The antivirus-flags-itself downgrade — see isVerifiedSelfScan above.
+  // The antivirus-flags-itself downgrade — see isVerifiedSelfScan in audit/self-scan.js.
   // Runs after all inspectors so it sees the final severity of every finding,
   // and before decideVerdict so the verdict reflects the downgrades.
   if (isVerifiedSelfScan(evidence)) {

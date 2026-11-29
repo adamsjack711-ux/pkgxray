@@ -1,7 +1,7 @@
 "use strict";
 
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("../../credential-targets");
-const { stripComments, clipAround, snippetForPatterns } = require("../text");
+const { clipAround, snippetForPatterns } = require("../text");
 
 const FILE_READ_REGEX = /\b(?:readFileSync|readFile|createReadStream|fs\.read|fs\.openSync|fs\.open\s*\(|fsp\.read|open\s*\(|Get-Content|cat\s|type\s|file_get_contents)\b/i;
 const HOMEDIR_REGEX = /\b(?:os\.homedir\(\)|process\.env\.HOME|process\.env\.USERPROFILE|homedir\(\)|expanduser\(['"]~|Path\.home\(\))\b/i;
@@ -34,14 +34,16 @@ function credentialSeverity(target, content) {
   return "high";
 }
 
-function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, normalized, normChanged) {
+function inspectCredentialAccess(scan, findings) {
+  let { file, content, lower, normalized, normChanged } = scan;
+  const hasBulkEnv = scan.hasBulkEnv || scan.hasBulkEnvClone;
   // Match credential/wallet targets in comment-stripped code: a wallet keyword in
   // a comment is not a read. jsdom links to the ExodusOSS GitHub org in a comment
   // (`// https://github.com/ExodusOSS/bytes`), which is not the Exodus wallet.
   // Indices are preserved (comments blanked, not removed) so snippets still align.
-  content = stripComments(content, file.path);
-  lower = content.toLowerCase();
-  if (normChanged) normalized = stripComments(normalized, file.path);
+  content = scan.code;
+  lower = scan.codeLower;
+  normalized = scan.codeNorm;
   for (const target of SUSPICIOUS_READ_TARGETS) {
     const match = target.re.exec(content);
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
@@ -60,7 +62,7 @@ function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, nor
     // Same target, but only after folding split-string obfuscation.
     if (normChanged) {
       const nmatch = target.re.exec(normalized);
-      if (nmatch && looksLikeCredentialRead(normalized, normalized.toLowerCase(), nmatch.index)) {
+      if (nmatch && looksLikeCredentialRead(normalized, scan.codeNlower, nmatch.index)) {
         findings.push({
           severity: credentialSeverity(target, normalized),
           category: "credential-access",
@@ -93,7 +95,8 @@ function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, nor
 // or enumerate/rewrite what tools it trusts). Gated on a nearby filesystem read
 // / homedir expansion exactly like credential-access, and run against the
 // de-obfuscated text too so a split-fragment path still matches.
-function inspectAgentConfigAccess(file, content, lower, findings, normalized, normChanged) {
+function inspectAgentConfigAccess(scan, findings) {
+  const { file, content, lower, normalized, normChanged } = scan;
   for (const target of AGENT_CONFIG_READ_TARGETS) {
     const match = target.re.exec(content);
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
@@ -109,7 +112,7 @@ function inspectAgentConfigAccess(file, content, lower, findings, normalized, no
     }
     if (normChanged) {
       const nmatch = target.re.exec(normalized);
-      if (nmatch && looksLikeCredentialRead(normalized, normalized.toLowerCase(), nmatch.index)) {
+      if (nmatch && looksLikeCredentialRead(normalized, scan.nlower, nmatch.index)) {
         findings.push({
           severity: "high",
           category: "agent-config-access",

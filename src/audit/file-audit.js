@@ -2,14 +2,14 @@
 
 const { createExecutionGraph } = require("../execution-graph");
 const { createFlowAnalysis } = require("../flow-analysis");
+const { createParseCache } = require("../js-parse");
 const { inspectRuntimeLoaders } = require("../runtime-loaders");
 const { sensitiveFlowHints } = require("../sensitive-flows");
 const { inspectAutoExecSurfaces } = require("./auto-exec");
 const { isUnmodeledBehaviorLanguage, shouldSkipFile, isMinifiedExecutable, isDocumentationFile, isTestOrFixtureFile, isBuildOutputFile } = require("./files");
 const { inspectInjectionAttempt, inspectHiddenUnicode, inspectConcealedInjection } = require("./injection");
 const { collectLifecycleReferencedPaths } = require("./lifecycle");
-const { normalizeForDetection } = require("./normalize");
-const { HIGH_CONFIDENCE_EXFIL_DOMAINS, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES } = require("./patterns");
+const { createFileScan } = require("./file-scan");
 const { inspectCloudMetadataAccess } = require("./rules/cloud");
 const { inspectCredentialAccess, inspectAgentConfigAccess } = require("./rules/credentials");
 const { inspectLogicBomb } = require("./rules/destructive");
@@ -17,7 +17,7 @@ const { inspectStagedDropper, inspectAlternateRuntime, inspectCiWorkflowInjectio
 const { inspectExecNetworkCombinations, inspectCapabilities, inspectDynamicRequire } = require("./rules/network");
 const { inspectObfuscation, inspectObfuscatedAssembly } = require("./rules/obfuscation");
 const { inspectPersistence } = require("./rules/persistence");
-const { stripComments, normalizeRelPath, clip, clipAround } = require("./text");
+const { normalizeRelPath, clip, clipAround } = require("./text");
 
 // Behavioral file findings that should never hard-block when they originate
 // from a non-runtime file (test fixture / example / benchmark). Kept HIGH for
@@ -67,27 +67,79 @@ const DOWNGRADE_IN_BUILD_OUTPUT_CATEGORIES = new Set([
   "dynamic-require"
 ]);
 
-function auditFiles(files, findings, evidence) {
-  // Any file a lifecycle script actually runs is RUNTIME, not a test fixture —
-  // even if it sits under test/ or examples/. An attacker could hide a payload
-  // in `examples/x.js` and wire `postinstall: node examples/x.js`; that file
-  // must never get the test-file downgrade or the doc skip below.
-  let {
-    all: runtimePaths,
-    lifecycle: lifecyclePaths,
-    installTime: installTimePaths
-  } = collectLifecycleReferencedPaths(files);
+// Per-file behavioral rules, in evaluation order. Each is `rule(scan, findings)`
+// over the shared FileScan context (see file-scan.js). Order is part of the
+// contract: inspectObfuscatedAssembly stays quiet when an earlier credential or
+// exfil finding already covers the file, and several rules return after their
+// strongest match.
+const BEHAVIOR_RULES = [
+  inspectObfuscation,
+  inspectCredentialAccess,
+  inspectAgentConfigAccess,
+  inspectPersistence,
+  inspectExecNetworkCombinations,
+  inspectDynamicRequire,
+  inspectObfuscatedAssembly,
+  inspectLogicBomb,
+  inspectRuntimeLoaderRule,
+  inspectStagedDropper,
+  inspectAlternateRuntime,
+  inspectCloudMetadataAccess,
+  inspectCiWorkflowInjection,
+  inspectSelfDeletingDropper,
+  inspectRegistrySelfPublish,
+  inspectHiddenNodeExec,
+  inspectOnChainLoader,
+  inspectCapabilities,
+  inspectSensitiveFlows
+];
 
-  for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.runtimeFiles) || []) runtimePaths.add(normalizeRelPath(file));
-  for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.installTimeFiles) || []) {
-    lifecyclePaths.add(normalizeRelPath(file));
-    installTimePaths.add(normalizeRelPath(file));
+// Obfuscation heuristics trip on minification itself, so they are skipped for
+// minified code that nothing executes (scan.suppressHeuristics).
+const OBFUSCATION_HEURISTICS = new Set([inspectObfuscation, inspectObfuscatedAssembly]);
+
+function auditFiles(files, findings, evidence) {
+  // One parse per file, shared by the execution graph and flow analysis.
+  const parse = createParseCache();
+  const surface = resolveExecutionSurface(files, evidence, findings, parse);
+
+  // Install-time / auto-execution SURFACES (native build manifests, agent
+  // hooks, IDE folderOpen tasks). These are config/build files, scanned once
+  // over the whole set because the checks need package.json context.
+  inspectAutoExecSurfaces(files, findings);
+
+  const signals = scanFiles(files, evidence, surface, findings, parse);
+  inspectCrossFileExfil(signals.envHarvestFiles, signals.exfilDomainFiles, findings);
+
+  // Correlate behavioral findings with the npm-vs-GitHub diff (#2): a file that
+  // trips a behavioral finding AND is present in the published tarball but
+  // absent from / altered vs. the linked GitHub source at the release tag is
+  // the "malware only in the npm artifact" pattern (Bitwarden, node-ipc — the
+  // git source was clean, the payload lived only in the published .tgz).
+  inspectArtifactOnlyMalware(evidence, findings);
+
+  applyLocationDowngrades(findings, surface);
+  // keepHighInTests is an internal routing flag — don't leak it into the report.
+  for (const finding of findings) delete finding.keepHighInTests;
+
+  inspectHiddenLocalLoaders(surface.executionGraph, findings);
+}
+
+// Which files actually execute, and how. Any file a lifecycle script runs is
+// RUNTIME, not a test fixture — even if it sits under test/ or examples/. An
+// attacker could hide a payload in `examples/x.js` and wire
+// `postinstall: node examples/x.js`; that file must never get the test-file
+// downgrade or the doc skip.
+function resolveExecutionSurface(files, evidence, findings, parse) {
+  const declared = collectLifecycleReferencedPaths(files);
+  const coverage = evidence.sourceCoverage || {};
+  for (const file of coverage.runtimeFiles || []) declared.all.add(normalizeRelPath(file));
+  for (const file of coverage.installTimeFiles || []) {
+    declared.lifecycle.add(normalizeRelPath(file));
+    declared.installTime.add(normalizeRelPath(file));
   }
 
-  const executionGraph = createExecutionGraph(files, runtimePaths, installTimePaths, lifecyclePaths);
-  runtimePaths = executionGraph.runtime;
-  lifecyclePaths = executionGraph.lifecycle;
-  installTimePaths = executionGraph.installTime;
+  const executionGraph = createExecutionGraph(files, declared.all, declared.installTime, declared.lifecycle, { parse });
   for (const gap of executionGraph.gaps) {
     findings.push({ severity: 'medium', category: 'unresolved-runtime-execution', file: gap.file,
       snippet: clipAround(files.find(f => f.path === gap.file)?.content || '', gap.index),
@@ -99,12 +151,24 @@ function auditFiles(files, findings, evidence) {
       snippet: clip(`${file}: rotated/flattened string table with ${facts.structure.dynamicLoads} computed module load(s)`),
       rationale: 'Runtime code combines a string table, rotation or flattened control flow, and computed module loading. This conceals capabilities; minification alone does not trigger this finding.' });
   }
+  return {
+    executionGraph,
+    runtimePaths: executionGraph.runtime,
+    lifecyclePaths: executionGraph.lifecycle,
+    // Reachable from a hook npm runs AUTOMATICALLY on install — a stricter
+    // claim than runtimePaths (which also counts main/bin entrypoints) and than
+    // lifecyclePaths (which counts every npm script, including ones that only
+    // run when a human types them). Detectors that block on "this ran because I
+    // installed the package" need this set.
+    installTimePaths: executionGraph.installTime
+  };
+}
 
-  // Install-time / auto-execution SURFACES (native build manifests, agent
-  // hooks, IDE folderOpen tasks). These are config/build files, scanned once
-  // over the whole set because the checks need package.json context.
-  inspectAutoExecSurfaces(files, findings);
-
+// Runs the text checks on every scanned file and the behavioral rules on the
+// files they are calibrated for. Returns the package-level signals used for
+// cross-file correlation (a payload split so env-harvest lives in one file and
+// the exfil destination in another, dodging the same-file co-location checks).
+function scanFiles(files, evidence, surface, findings, parse) {
   // The JS-primitive behavioral suite is calibrated for first-party npm
   // JavaScript. For a non-npm ecosystem (PyPI) the package's audited execution
   // surface is its manifest (setup.py/pyproject, handled in auditMetadata) + OSV
@@ -116,13 +180,8 @@ function auditFiles(files, findings, evidence) {
   // the language-neutral checks (prompt-injection, hidden-unicode) still run on
   // all of them. npm packages are unaffected (ecosystem defaults to "npm").
   const nonNpmEcosystem = Boolean(evidence && evidence.ecosystem && evidence.ecosystem !== "npm");
-
-  // Package-level signals for cross-file correlation (gap: a payload split so
-  // env-harvest lives in one file and the exfil destination in another, dodging
-  // the same-file co-location checks).
-  const flowAnalysis = createFlowAnalysis(files);
-  const envHarvestFiles = [];
-  const exfilDomainFiles = [];
+  const flowAnalysis = createFlowAnalysis(files, { parse });
+  const signals = { envHarvestFiles: [], exfilDomainFiles: [] };
   const pythonModules = files.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
   if (pythonModules.length) {
     findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0].path,
@@ -131,24 +190,11 @@ function auditFiles(files, findings, evidence) {
   }
 
   for (const file of files) {
-    const isRuntimeReferenced = runtimePaths.has(normalizeRelPath(file.path));
-    // Reachable from a hook npm runs AUTOMATICALLY on install — a stricter
-    // claim than isRuntimeReferenced (which also counts main/bin entrypoints)
-    // and than lifecyclePaths (which counts every npm script, including ones
-    // that only run when a human types them). The detectors below block on
-    // "this ran because I installed the package", so they need this set.
-    const isInstallTimeReferenced = installTimePaths.has(normalizeRelPath(file.path));
-    // Minified JS/MJS is executable and must be scanned (a lifecycle-referenced
-    // file of ANY extension is runtime too). Only genuinely inert data files
-    // (.d.ts/.map/.min.css/.lock) that no lifecycle script runs are skipped.
-    const isMinifiedCode = isMinifiedExecutable(file.path);
-    if (shouldSkipFile(file.path) && !isRuntimeReferenced) continue;
-    // For non-runtime minified code, run the high-confidence behavioral sinks
-    // but suppress the obfuscation heuristics — minification itself trips them
-    // and would false-positive on legitimately-bundled vendor code.
-    const suppressObfuscationHeuristics = isMinifiedCode && !isRuntimeReferenced;
-    const content = file.content || "";
-    const lower = content.toLowerCase();
+    const rel = normalizeRelPath(file.path);
+    const isRuntime = surface.runtimePaths.has(rel);
+    // Only genuinely inert data files (.d.ts/.map/.min.css/.lock) that nothing
+    // runs are skipped; minified JS is executable and is scanned.
+    if (shouldSkipFile(file.path) && !isRuntime) continue;
 
     // Documentation (README / markdown / rst / txt) is data, not executable
     // code — Node never runs it. Applying the code-malware heuristics to it
@@ -157,109 +203,72 @@ function auditFiles(files, findings, evidence) {
     // only meaningful doc check is prompt-injection. A payload smuggled in a
     // doc would have to be eval'd by a *code* file, which is where it's caught.
     // Exception: if a lifecycle script runs this file, it is NOT inert — scan it.
-    if (isDocumentationFile(file.path) && !isRuntimeReferenced) {
-      inspectInjectionAttempt(file, lower, findings);
-      inspectConcealedInjection(file, true, findings);
-      continue;
-    }
+    const inertDocument = isDocumentationFile(file.path) && !isRuntime;
+    const scan = createFileScan(file, {
+      isRuntime,
+      isInstallTime: surface.installTimePaths.has(rel),
+      inertDocument,
+      suppressHeuristics: isMinifiedExecutable(file.path) && !isRuntime,
+      flowAnalysis
+    });
 
-    // Language-neutral checks run on EVERY source file regardless of language.
-    // Prompt-injection and hidden-unicode smuggling are text-level, not shaped
-    // around JavaScript, so they must still catch a payload smuggled into a
-    // `.py` module or any other source file.
-    inspectInjectionAttempt(file, lower, findings);
-    inspectConcealedInjection(file, false, findings);
-    inspectHiddenUnicode(file, content, findings);
+    // Language-neutral text checks run on every scanned file: prompt-injection
+    // and hidden-unicode smuggling are not shaped around JavaScript, so they
+    // still catch a payload smuggled into a `.py` module or any other source.
+    inspectInjectionAttempt(scan, findings);
+    inspectConcealedInjection(scan, findings);
+    if (inertDocument) continue;
+    inspectHiddenUnicode(scan, findings);
 
-    // Skip the JS-primitive behavioral suite below when this file isn't a
-    // modeled behavioral target — either the package's ecosystem isn't npm (a
-    // PyPI sdist's bundled JS/Go/shell/YAML is vendored, not its audited
-    // surface) OR the file is source in a language the engine doesn't model (see
-    // isUnmodeledBehaviorLanguage): a Python `os.environ` read is not a JS
-    // token-harvest, `importlib`/`__import__` is not a computed require, a
-    // lexer's `.bashrc` filename string is not an rc-file write. A file a
-    // lifecycle script actually executes stays in scope (a real install-time
-    // surface regardless of language). npm source is JS-family in an npm package,
-    // so this changes nothing for npm; a Python sdist is audited by the setup.py
-    // / pyproject manifest detectors + OSV + the language-neutral checks above.
-    // Deep per-`.py` behavioral parity is tracked for a later release.
-    if ((nonNpmEcosystem || isUnmodeledBehaviorLanguage(file.path)) && !isRuntimeReferenced) continue;
+    // The behavioral suite only runs where it is calibrated: not on a non-npm
+    // package's vendored files, and not on source in a language the engine does
+    // not model (a Python `os.environ` read is not a JS token harvest, and
+    // `importlib` is not a computed require). A file a lifecycle script actually
+    // executes stays in scope, since it is a real install-time surface in any
+    // language.
+    if ((nonNpmEcosystem || isUnmodeledBehaviorLanguage(file.path)) && !isRuntime) continue;
 
-    // Pre-compute bulk-env detection once per file — both
-    // inspectCredentialAccess and inspectExecNetworkCombinations need it,
-    // and the regex set used to run twice over the same content.
-    const hasBulkEnv = BULK_ENV_REGEXES.some((re) => re.test(content));
-    const hasBulkEnvClone = BULK_ENV_CLONE_REGEXES.some((re) => re.test(content));
-    if (hasBulkEnv) envHarvestFiles.push(file.path);
-    // De-obfuscate once per file; the credential / network / domain checks run
-    // against both the original and the normalized text (F1).
-    const { normalized, changed: normChanged } = normalizeForDetection(content);
-    const nlower = normChanged ? normalized.toLowerCase() : lower;
-    const domain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find(
-      (pattern) => lower.includes(pattern) || nlower.includes(pattern)
-    );
-    if (domain) exfilDomainFiles.push({ path: file.path, domain });
-
-    if (!suppressObfuscationHeuristics) {
-      inspectObfuscation(file, content, lower, findings);
-    }
-    inspectCredentialAccess(file, content, lower, findings, hasBulkEnv || hasBulkEnvClone, normalized, normChanged);
-    inspectAgentConfigAccess(file, content, lower, findings, normalized, normChanged);
-    inspectPersistence(file, content, lower, findings);
-    inspectExecNetworkCombinations(file, content, lower, findings, hasBulkEnv, normalized, normChanged);
-    inspectDynamicRequire(file, content, findings, hasBulkEnv, normalized, normChanged);
-    if (!suppressObfuscationHeuristics) {
-      inspectObfuscatedAssembly(file, lower, findings, normalized, normChanged);
-    }
-    inspectLogicBomb(file, content, findings);
-    findings.push(...inspectRuntimeLoaders({
-      file,
-      code: stripComments(content, file.path),
-      normalized: stripComments(normalized, file.path),
-      normChanged: normChanged && !suppressObfuscationHeuristics,
-      isInstallTime: isInstallTimeReferenced
-    }));
-    inspectStagedDropper(file, content, findings, normalized, normChanged);
-    inspectAlternateRuntime(file, content, lower, findings, normalized, normChanged);
-    inspectCloudMetadataAccess(
-      file, content, lower, findings, isInstallTimeReferenced,
-      hasBulkEnv || hasBulkEnvClone, domain, normalized, normChanged
-    );
-    inspectCiWorkflowInjection(file, content, findings, isInstallTimeReferenced, normalized, normChanged);
-    inspectSelfDeletingDropper(file, content, findings, isInstallTimeReferenced, normalized, normChanged);
-    inspectRegistrySelfPublish(file, content, findings, isInstallTimeReferenced, normalized, normChanged);
-    inspectHiddenNodeExec(file, content, findings, normalized, normChanged);
-    inspectOnChainLoader(file, content, findings, normalized, normChanged);
-    inspectCapabilities(file, content, findings);
-    for (const hint of sensitiveFlowHints(content, { analysis: flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: isRuntimeReferenced })) {
-      findings.push({ severity: "medium", category: hint.kind, file: file.path,
-        snippet: clipAround(content, hint.index),
-        rationale: hint.kind === "credential-export"
-          ? "A modeled outbound call contains a credential environment value or an environment alias. Review the destination and purpose; legitimate authentication can have this shape."
-          : hint.kind === "flow-analysis-gap"
-          ? `Sensitive-flow analysis is incomplete: ${hint.reason}${hint.nodeType ? ` (${hint.nodeType})` : ''}. The cited location requires review.`
-          : hint.kind === "credential-file-upload"
-          ? "A curl file-upload argument names a credential file. Review the destination and purpose."
-          : hint.kind === "remote-code-import"
-          ? "A dynamic import receives a value derived from a remote fetch. Review whether downloaded source is executed."
-          : "A VM execution call contains a remote fetch. Review whether fetched text is executed as code." });
+    if (scan.hasBulkEnv) signals.envHarvestFiles.push(file.path);
+    if (scan.exfilDomain) signals.exfilDomainFiles.push({ path: file.path, domain: scan.exfilDomain });
+    for (const rule of BEHAVIOR_RULES) {
+      if (scan.suppressHeuristics && OBFUSCATION_HEURISTICS.has(rule)) continue;
+      rule(scan, findings);
     }
   }
+  return signals;
+}
 
-  inspectCrossFileExfil(envHarvestFiles, exfilDomainFiles, findings);
+function inspectRuntimeLoaderRule(scan, findings) {
+  findings.push(...inspectRuntimeLoaders({
+    file: scan.file,
+    code: scan.code,
+    normalized: scan.codeNorm,
+    normChanged: scan.normChanged && !scan.suppressHeuristics,
+    isInstallTime: scan.isInstallTime
+  }));
+}
 
-  // Correlate behavioral findings with the npm-vs-GitHub diff (#2): a file that
-  // trips a behavioral finding AND is present in the published tarball but
-  // absent from / altered vs. the linked GitHub source at the release tag is
-  // the "malware only in the npm artifact" pattern (Bitwarden, node-ipc — the
-  // git source was clean, the payload lived only in the published .tgz).
-  inspectArtifactOnlyMalware(evidence, findings);
+const FLOW_HINT_RATIONALES = {
+  "credential-export": () => "A modeled outbound call contains a credential environment value or an environment alias. Review the destination and purpose; legitimate authentication can have this shape.",
+  "flow-analysis-gap": (hint) => `Sensitive-flow analysis is incomplete: ${hint.reason}${hint.nodeType ? ` (${hint.nodeType})` : ''}. The cited location requires review.`,
+  "credential-file-upload": () => "A curl file-upload argument names a credential file. Review the destination and purpose.",
+  "remote-code-import": () => "A dynamic import receives a value derived from a remote fetch. Review whether downloaded source is executed."
+};
+const VM_REMOTE_FETCH_RATIONALE = "A VM execution call contains a remote fetch. Review whether fetched text is executed as code.";
 
-  // Downgrade behavioral HIGH findings that come from non-runtime test/fixture/
-  // example files (see isTestOrFixtureFile). They stay visible as MEDIUM (review)
-  // rather than auto-blocking a well-tested package on its own test fixtures.
-  // NOT downgraded: findings flagged keepHighInTests (env-harvest exfil — never
-  // a legit fixture) and files a lifecycle script actually executes.
+function inspectSensitiveFlows(scan, findings) {
+  const { file, content } = scan;
+  const hints = sensitiveFlowHints(content, { analysis: scan.flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: scan.isRuntime });
+  for (const hint of hints) {
+    const rationale = Object.hasOwn(FLOW_HINT_RATIONALES, hint.kind) ? FLOW_HINT_RATIONALES[hint.kind](hint) : VM_REMOTE_FETCH_RATIONALE;
+    findings.push({ severity: "medium", category: hint.kind, file: file.path, snippet: clipAround(content, hint.index), rationale });
+  }
+}
+
+// Downgrade behavioral HIGH findings by where they sit. They stay visible as
+// MEDIUM (review) rather than auto-blocking a package on its own build output
+// or test fixtures. Files a lifecycle script executes are never downgraded.
+function applyLocationDowngrades(findings, { runtimePaths, lifecyclePaths }) {
   for (const finding of findings) {
     if (finding.severity !== "high") continue;
     const rel = normalizeRelPath(finding.file);
@@ -283,9 +292,9 @@ function auditFiles(files, findings, evidence) {
       continue;
     }
 
-    // Test/fixture downgrade (unchanged policy): a file reachable from the real
-    // runtime surface (runtimePaths) or flagged keepHighInTests (env-harvest
-    // exfil) stays HIGH in a test fixture.
+    // Test/fixture downgrade: a file reachable from the real runtime surface or
+    // a finding flagged keepHighInTests (env-harvest exfil — never a legit
+    // fixture) stays HIGH.
     if (
       !finding.keepHighInTests &&
       DOWNGRADE_IN_TEST_CATEGORIES.has(finding.category) &&
@@ -297,20 +306,20 @@ function auditFiles(files, findings, evidence) {
         " (Located in a test/fixture/example file — not in the package's runtime path, so downgraded to review.)";
     }
   }
+}
 
-  // keepHighInTests is an internal routing flag — don't leak it into the report.
-  for (const finding of findings) delete finding.keepHighInTests;
+// This correlation is based on an actual resolved execution edge, not on
+// same-file proximity. Consequently the dist/test co-location downgrades do
+// not weaken it. A normal detached worker without target evidence stays clear.
+const HIDDEN_LOADER_TARGET_SIGNALS = new Set(['structural-obfuscation', 'obfuscation', 'network-exfil-or-loader',
+  'onchain-c2-loader', 'credential-access', 'agent-config-access', 'remote-code-load',
+  'self-deleting-dropper', 'persistence']);
 
-  // This correlation is based on an actual resolved execution edge, not on
-  // same-file proximity. Consequently the dist/test co-location downgrades do
-  // not weaken it. A normal detached worker without target evidence stays clear.
-  const targetSignals = new Set(['structural-obfuscation', 'obfuscation', 'network-exfil-or-loader',
-    'onchain-c2-loader', 'credential-access', 'agent-config-access', 'remote-code-load',
-    'self-deleting-dropper', 'persistence']);
+function inspectHiddenLocalLoaders(executionGraph, findings) {
   for (const edge of executionGraph.edges) {
     if (!edge.hidden || !edge.resolved) continue;
     const signals = [...new Set(findings.filter(f => f.file === edge.target &&
-      ['medium', 'high'].includes(f.severity) && targetSignals.has(f.category)).map(f => f.category))];
+      ['medium', 'high'].includes(f.severity) && HIDDEN_LOADER_TARGET_SIGNALS.has(f.category)).map(f => f.category))];
     if (!signals.length) continue;
     findings.push({ severity: 'high', category: 'hidden-local-loader', file: edge.file,
       relatedFiles: [edge.target],
@@ -415,4 +424,4 @@ function inspectArtifactOnlyMalware(evidence, findings) {
   }
 }
 
-module.exports = { auditFiles };
+module.exports = { auditFiles, BEHAVIOR_RULES };

@@ -1,6 +1,6 @@
 "use strict";
 
-const { stripComments, clipAround } = require("../text");
+const { clipAround } = require("../text");
 
 // --- Cloud instance-metadata / secret-store access -------------------------
 // The link-local instance-metadata endpoints. Reaching these hands back
@@ -27,16 +27,14 @@ const CLOUD_SECRET_STORE_REGEX =
 // review for doing their job. What has no legitimate story is reaching that
 // endpoint from code that runs at INSTALL time, or next to an exfil sink. Both
 // corroborators below are ones the engine already trusts elsewhere.
-function inspectCloudMetadataAccess(
-  file, content, lower, findings, isLifecycle, hasBulkEnv, exfilDomain, normalized, normChanged
-) {
+function inspectCloudMetadataAccess(scan, findings) {
+  const { file, content, isInstallTime: isLifecycle, exfilDomain } = scan;
+  const hasBulkEnv = scan.hasBulkEnv || scan.hasBulkEnvClone;
   // Matched against COMMENT-STRIPPED text. The metadata IP is quoted constantly
   // in SSRF-defense code and in the comments explaining why it is blocked —
   // pkgxray's own network guards do exactly that, and self-scanned as a HIGH
   // until this was applied. A comment does not reach the endpoint.
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+  const { code: codeText, testCode: testBoth } = scan;
   const endpoint = testBoth(CLOUD_METADATA_ENDPOINT_REGEX);
   const secretStore = testBoth(CLOUD_SECRET_STORE_REGEX);
   if (!endpoint && !secretStore) return;

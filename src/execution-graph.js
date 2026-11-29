@@ -1,6 +1,6 @@
 "use strict";
 
-const acorn = require('./vendor/acorn/acorn');
+const { parseModule } = require('./js-parse');
 
 // Syntax-only facts. Never call a function from the inspected package. Paths
 // rooted at __dirname are represented under a virtual artifact root; inherited
@@ -34,7 +34,7 @@ class Scope {
   clone() { const s = new Scope(this.parent?.clone()); s.bindings = new Map(this.bindings); return s; }
 }
 
-function analyzeExecutionFile(file, source) {
+function analyzeExecutionFile(file, source, parse = parseModule) {
   const result = { edges: [], imports: [], gaps: [], structure: null, status: 'parsed' };
   const diagnostic = (node, reason) => {
     if (result.gaps.length < 8) result.gaps.push({ index: node?.start || 0, reason });
@@ -43,7 +43,7 @@ function analyzeExecutionFile(file, source) {
     result.status = 'budget'; diagnostic(null, 'execution graph file limit (1 MiB)'); return result;
   }
   let ast;
-  try { ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, allowHashBang: true }); }
+  try { ast = parse(source); }
   catch { result.status = 'unsupported'; return result; }
   const dirname = ROOT + (file.includes('/') ? file.slice(0, file.lastIndexOf('/') + 1) : '');
   let work = 0, depth = 0;
@@ -261,7 +261,7 @@ function analyzeExecutionFile(file, source) {
   return result;
 }
 
-function createExecutionGraph(files, seeds, installSeeds = new Set(), lifecycleSeeds = new Set()) {
+function createExecutionGraph(files, seeds, installSeeds = new Set(), lifecycleSeeds = new Set(), { parse = parseModule } = {}) {
   const sources = new Map(files.map(f => [f.path.replace(/\\/g, '/').replace(/^\.\//, ''), f.content || '']));
   const facts = new Map(), runtime = new Set(seeds), installTime = new Set(installSeeds), lifecycle = new Set(lifecycleSeeds);
   const edges = [], gaps = [], expanded = new Map();
@@ -274,7 +274,7 @@ function createExecutionGraph(files, seeds, installSeeds = new Set(), lifecycleS
       const f = { edges: [], imports: [], gaps: [{index:0,reason:'execution graph package limit (8 MiB / 512 files)'}], status: 'budget' };
       facts.set(file, f); return f;
     }
-    const f = analyzeExecutionFile(file, content); facts.set(file, f); return f;
+    const f = analyzeExecutionFile(file, content, parse); facts.set(file, f); return f;
   }
   const queue = [...runtime];
   for (let i = 0; i < queue.length && i < 20000; i++) {

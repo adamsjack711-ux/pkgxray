@@ -58,7 +58,8 @@ const ALIAS_INSTALL_WRITE_REGEX =
 const RC_PAYLOAD_MARKER_REGEX =
   /\bcurl\b|\bwget\b|\beval\b|\bbase64\b|\bnode\s+-e\b|\bpython3?\s+-c\b|\|\s*(?:sh|bash|zsh)\b|source\s*<\(|<\(\s*curl|\bnc\b|\/dev\/tcp\//i;
 
-function inspectPersistence(file, content, lower, findings) {
+function inspectPersistence(scan, findings) {
+  const { file, content, lower } = scan;
   if (!hasWriteVerb(lower)) return;
   // Hard persistence locations first — crontab, launch agents, systemd, init.d,
   // Windows Run keys have no legitimate "tab completion" story, so they always

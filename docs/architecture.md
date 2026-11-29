@@ -45,6 +45,29 @@ reported decision use the same evaluation.
 
 <!-- MCP proxy diagram -->
 
+## Static-analysis engine layout
+
+`src/auditor.js` is the public entry point (`auditEvidence`, `renderMarkdown`
+and the scoring exports). It normalizes evidence, then runs two passes:
+
+| Module | Role |
+|---|---|
+| `src/audit/metadata.js`, `manifests.js` | registry, GitHub, provenance, OSV, `package.json`, `setup.py` / `pyproject.toml` |
+| `src/audit/file-audit.js` | per-file pipeline: resolve the execution surface, scan files, correlate across files, apply location downgrades |
+| `src/audit/file-scan.js` | the `scan` context each file rule receives; derived views (lowercased, de-obfuscated, comment-stripped) are computed once, on first use |
+| `src/audit/rules/*.js` | behavioral rules, each `rule(scan, findings)`, run in the order listed in `BEHAVIOR_RULES` |
+| `src/audit/injection.js`, `auto-exec.js`, `lifecycle.js` | text-level injection checks, install-time surfaces, lifecycle reachability |
+| `src/audit/normalize.js`, `patterns.js`, `text.js`, `files.js` | de-obfuscation, shared signatures, snippet/comment helpers, file classification |
+| `src/audit/scoring.js`, `markdown.js` | verdict, grade, risk bands, report rendering |
+
+To add a file rule, write `inspectX(scan, findings)` in the matching
+`src/audit/rules/` module and place it in `BEHAVIOR_RULES`. Rule order is part
+of the contract because some rules defer to findings an earlier rule produced.
+`scripts/build-browser-extension.js` bundles every module reachable from
+`src/auditor.js` for the browser and website engines. Run
+`npm run build:browser` and `node scripts/build-website-scanner.mjs` after
+changing any of them.
+
 ## Design principles
 
 - **Never execute untrusted code in the default static-analysis path.** Analysis

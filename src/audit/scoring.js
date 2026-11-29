@@ -1,7 +1,5 @@
 "use strict";
 
-const { safe } = require("./markdown");
-
 const VERDICT_ORDER = {
   safe: 0,
   review: 1,

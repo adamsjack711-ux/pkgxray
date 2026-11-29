@@ -31,6 +31,10 @@ const MAX_ARRAY_ELEMENTS = 64;
 const MAX_FOLD_PASSES = 40;
 const STRING_LITERAL_RE = /^(['"`])((?:\\.|(?!\1)[^\\\r\n])*)\1$/;
 const ADJACENT_CONCAT_RE = /(['"`])([^'"`\\\r\n]*)\1\s*\+\s*(['"`])([^'"`\\\r\n]*)\3/g;
+// Every ADJACENT_CONCAT_RE match contains this seam (closing quote, `+`, opening
+// quote). Testing for the seam alone is far cheaper than a fold pass, so text
+// without one skips folding entirely.
+const CONCAT_SEAM_RE = /['"`]\s*\+\s*['"`]/;
 const STRING_ARRAY_DECL_RE = /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*\[([^[\]]*)\]/g;
 
 function resolveStringArrays(text) {
@@ -103,9 +107,11 @@ function resolveArrayJoins(text) {
 
 function foldConcats(text) {
   let out = text;
-  for (let pass = 0; pass < MAX_FOLD_PASSES; pass += 1) {
+  for (let pass = 0; pass < MAX_FOLD_PASSES && CONCAT_SEAM_RE.test(out); pass += 1) {
     ADJACENT_CONCAT_RE.lastIndex = 0;
-    const next = out.replace(ADJACENT_CONCAT_RE, (full, q1, s1, q2, s2) => q1 + s1 + s2 + q1);
+    // "$1$2$4$1": the first literal's quote around both bodies. A native
+    // replacement pattern avoids a JS callback per match.
+    const next = out.replace(ADJACENT_CONCAT_RE, "$1$2$4$1");
     if (next === out) break;
     out = next;
   }
@@ -293,4 +299,4 @@ function normalizeForDetection(content) {
   return { normalized: out, changed };
 }
 
-module.exports = { normalizeForDetection };
+module.exports = { normalizeForDetection, foldConcats };

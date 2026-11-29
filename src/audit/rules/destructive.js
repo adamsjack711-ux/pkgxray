@@ -55,7 +55,8 @@ const LOGIC_BOMB_GATE_REGEXES = [
 ];
 const LOGIC_BOMB_WINDOW = 600;
 
-function inspectLogicBomb(file, content, findings) {
+function inspectLogicBomb(scan, findings) {
+  const { file, content } = scan;
   const indices = [];
   for (const re of SIMPLE_DESTRUCTIVE_REGEXES) {
     const m = re.exec(content);

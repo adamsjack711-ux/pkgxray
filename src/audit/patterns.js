@@ -135,6 +135,27 @@ const HIGH_CONFIDENCE_EXFIL_DOMAINS = [
   "trycloudflare.com"
 ];
 
+// Returns a finder for an ordered substring list: finder(...texts) is the first
+// pattern IN LIST ORDER contained in any text, exactly
+// list.find(p => texts.some(t => t.includes(p))). The common case, no pattern
+// present, costs one combined regex pass per text instead of one scan per pattern.
+//
+// Callers rely on two properties of every listed pattern: it is lowercase (the
+// texts searched are lowercased) and it has no whitespace. stripComments blanks
+// comments to spaces, so a whitespace-free pattern absent from a text is also
+// absent from that text with comments stripped.
+function substringFinder(list) {
+  if (list.some((p) => p !== p.toLowerCase() || /\s/.test(p))) throw new Error("substring patterns must be lowercase without whitespace");
+  const any = new RegExp(list.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"));
+  return (...texts) => {
+    const distinct = texts.filter((t, i) => i === 0 || t !== texts[i - 1]);
+    if (!distinct.some((t) => any.test(t))) return undefined;
+    return list.find((p) => distinct.some((t) => t.includes(p)));
+  };
+}
+const findExfilDomain = substringFinder(HIGH_CONFIDENCE_EXFIL_DOMAINS);
+const findUrlShortener = substringFinder(URL_SHORTENERS);
+
 // Whole-environment SERIALIZATION / iteration. These are the exfil-shaped
 // reads (turn the entire env into a string / iterate every key), so they are
 // HIGH-eligible: they drive the env+network HIGH and the dynamic-require
@@ -172,4 +193,4 @@ const BULK_ENV_CLONE_REGEXES = [
   /\{\s*\*\*\s*os\.environ\b/
 ];
 
-module.exports = { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, URL_SHORTENERS, HIGH_CONFIDENCE_EXFIL_DOMAINS, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES };
+module.exports = { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, HIGH_CONFIDENCE_EXFIL_DOMAINS, findExfilDomain, findUrlShortener, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES, substringFinder };

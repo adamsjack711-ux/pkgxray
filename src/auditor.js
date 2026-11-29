@@ -28,7 +28,7 @@ function auditEvidence(input, options = {}) {
     );
   }
 
-  // The antivirus-flags-itself downgrade — see isVerifiedSelfScan above.
+  // The antivirus-flags-itself downgrade — see isVerifiedSelfScan in audit/self-scan.js.
   // Runs after all inspectors so it sees the final severity of every finding,
   // and before decideVerdict so the verdict reflects the downgrades.
   if (isVerifiedSelfScan(evidence)) {

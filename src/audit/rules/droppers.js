@@ -1,7 +1,7 @@
 "use strict";
 
 const { EXEC_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX } = require("../patterns");
-const { stripComments, matchIndexes, clipAround } = require("../text");
+const { matchIndexes, clipAround } = require("../text");
 
 // --- Alternate-runtime download+exec (#4) ----------------------------------
 // The TeamPCP / "install-time Bun bootstrap" malware family fetches a whole
@@ -147,10 +147,9 @@ const STAGED_DROPPER_PROXIMITY = 1000;
 const NATIVE_ADDON_LOAD_REGEX =
   /['"`][^'"`\n]*\.node(?:\.gz)?['"`]|\b(?:require\s*\(\s*|from\s+)['"](?:node-gyp-build|prebuild-install|node-pre-gyp|@mapbox\/node-pre-gyp|bindings|node-addon-api|@napi-rs\/[^'"]+|@node-rs\/[^'"]+)['"]/i;
 
-function inspectStagedDropper(file, content, findings, normalized, normChanged) {
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const scan = (text) => {
+function inspectStagedDropper(scan, findings) {
+  const { file, content, normChanged, code: codeText, codeNorm } = scan;
+  const findDropper = (text) => {
     if (!STAGED_DECODER_REGEX.test(text)) return -1;
     if (NATIVE_ADDON_LOAD_REGEX.test(text)) return -1; // prebuilt .node addon loader
     const writes = matchIndexes(STAGED_FS_WRITE_G, text);
@@ -167,8 +166,8 @@ function inspectStagedDropper(file, content, findings, normalized, normChanged) 
   // stripComments is length-preserving, so a codeText offset maps 1:1 onto
   // `content`; a codeNorm (de-obfuscated) offset does NOT, so only use idx for the
   // snippet when the match came from codeText, else fall back to 0.
-  const idx = scan(codeText);
-  if (idx === -1 && !(normChanged && scan(codeNorm) !== -1)) return;
+  const idx = findDropper(codeText);
+  if (idx === -1 && !(normChanged && findDropper(codeNorm) !== -1)) return;
   findings.push({
     severity: "high",
     category: "remote-code-load",
@@ -186,8 +185,9 @@ function inspectStagedDropper(file, content, findings, normalized, normChanged) 
 // primitive — child_process, or spawning the runtime itself — it's the full
 // TeamPCP shape and blocks. Runs against the de-obfuscated text too so a
 // split/encoded URL still counts.
-function inspectAlternateRuntime(file, content, lower, findings, normalized, normChanged) {
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
+function inspectAlternateRuntime(scan, findings) {
+  const { file, content } = scan;
+  const testBoth = scan.testRaw;
   const downloadsRuntime = testBoth(ALT_RUNTIME_DOWNLOAD_REGEX);
   if (!downloadsRuntime) return;
 
@@ -228,12 +228,11 @@ function inspectAlternateRuntime(file, content, lower, findings, normalized, nor
 // (a project generator writing a workflow because the user asked it to) is
 // reviewed — the same distinction PERSISTENCE_REGEXES draws for shell-completion
 // installers.
-function inspectCiWorkflowInjection(file, content, findings, isLifecycle, normalized, normChanged) {
+function inspectCiWorkflowInjection(scan, findings) {
+  const { file, content, isInstallTime: isLifecycle } = scan;
   // Comment-stripped for the same reason as the metadata check: CI docs and
   // release notes reference `.github/workflows/` constantly.
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+  const { code: codeText, testCode: testBoth } = scan;
   if (!testBoth(CI_WORKFLOW_PATH_REGEX)) return;
   if (!testBoth(FS_WRITE_REGEX)) return;
 
@@ -257,10 +256,8 @@ function inspectCiWorkflowInjection(file, content, findings, isLifecycle, normal
 // that runs unattended at install time, and enumerating which packages the
 // current credentials can publish to before publishing. `semantic-release`
 // shelling out to `npm publish` from its CLI trips neither and stays silent.
-function inspectRegistrySelfPublish(file, content, findings, isInstallTime, normalized, normChanged) {
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+function inspectRegistrySelfPublish(scan, findings) {
+  const { file, content, isInstallTime, code: codeText, testCode: testBoth } = scan;
   if (!testBoth(REGISTRY_PUBLISH_REGEX)) return;
 
   const match = REGISTRY_PUBLISH_REGEX.exec(codeText);
@@ -296,10 +293,8 @@ function inspectRegistrySelfPublish(file, content, findings, isInstallTime, norm
 // Removing the currently-executing file is anti-forensics: after install the
 // tree looks clean and the payload that ran is gone. On its own it is a review
 // signal; from an install script it is the Mastra/easy-day-js dropper shape.
-function inspectSelfDeletingDropper(file, content, findings, isLifecycle, normalized, normChanged) {
-  const codeText = stripComments(content, file.path);
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const testBoth = (re) => re.test(codeText) || (normChanged && re.test(codeNorm));
+function inspectSelfDeletingDropper(scan, findings) {
+  const { file, content, isInstallTime: isLifecycle, code: codeText, testCode: testBoth } = scan;
   if (!testBoth(SELF_DELETE_REGEX)) return;
 
   const match = SELF_DELETE_REGEX.exec(codeText);
@@ -327,8 +322,9 @@ function inspectSelfDeletingDropper(file, content, findings, isLifecycle, normal
 // process-outliving stage-2 exec that malware uses (the second execution path in
 // the EtherHiding loader, next to a bare eval()), so it blocks. Runs against the
 // de-obfuscated text too so a split/encoded spawn still counts.
-function inspectHiddenNodeExec(file, content, findings, normalized, normChanged) {
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
+function inspectHiddenNodeExec(scan, findings) {
+  const { file, content } = scan;
+  const testBoth = scan.testRaw;
   const spawnRe = NODE_EVAL_SPAWN_REGEXES.find(testBoth);
   if (!spawnRe) return;
   // foreground-child zombie-reaper: the inline `-e` script only forwards a signal
@@ -375,8 +371,9 @@ function inspectHiddenNodeExec(file, content, findings, normalized, normChanged)
 // EXECUTOR (dynamic eval / new Function / vm, or child_process). Mere file-level
 // co-location is too broad for bundled web3 libraries, which legitimately ship
 // transaction readers and unrelated code-generation helpers together.
-function inspectOnChainLoader(file, content, findings, normalized, normChanged) {
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
+function inspectOnChainLoader(scan, findings) {
+  const { file, content, normalized, normChanged } = scan;
+  const testBoth = scan.testRaw;
   if (!testBoth(ONCHAIN_C2_READ_REGEX)) return;
   const hasExecutor =
     findDynamicEval(content) !== -1 ||

@@ -57,6 +57,34 @@ const DECODE_CALL_RE =
 const NUMERIC_ARRAY_BLOB_RE =
   /\[\s*(?:0x[0-9a-f]+|\d{1,7})(?:\s*,\s*(?:0x[0-9a-f]+|\d{1,7})){23,}/i;
 const BASE64_RUN_REGEX = /(?:^|[^A-Za-z0-9+/])([A-Za-z0-9+/]{240,}={0,2})(?:[^A-Za-z0-9+/]|$)/g;
+const MIN_BASE64_RUN = 240;
+const BASE64_CHAR = new Uint8Array(128);
+for (const ch of "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/") BASE64_CHAR[ch.charCodeAt(0)] = 1;
+const isBase64Char = (code) => code < 128 && BASE64_CHAR[code] === 1;
+
+// True exactly when BASE64_RUN_REGEX can match: the text holds a run of at
+// least MIN_BASE64_RUN base64 characters. Skip-ahead scan: if the character
+// MIN_BASE64_RUN - 1 positions ahead is not base64, no qualifying run can cover
+// that window, so the scan jumps past it. Ordinary code is rejected after
+// reading a small fraction of its characters, where the regex visits all of them.
+function hasLongBase64Run(text) {
+  const n = text.length;
+  let start = 0;
+  while (start + MIN_BASE64_RUN <= n) {
+    const probe = start + MIN_BASE64_RUN - 1;
+    if (!isBase64Char(text.charCodeAt(probe))) {
+      start = probe + 1;
+      continue;
+    }
+    let first = probe;
+    while (first > start && isBase64Char(text.charCodeAt(first - 1))) first -= 1;
+    let end = probe + 1;
+    while (end < n && isBase64Char(text.charCodeAt(end))) end += 1;
+    if (end - first >= MIN_BASE64_RUN) return true;
+    start = end + 1;
+  }
+  return false;
+}
 // Hoisted out of the inner loop — the literal regex was being recompiled on
 // every base64-blob match in every file.
 const DATA_URI_REGEX = /data:[\w/+.-]+;base64,$/;
@@ -71,12 +99,14 @@ function hasDynamicExecutor(window) {
   return INDIRECT_EVAL_REGEX.test(window) && DECODE_CALL_RE.test(window);
 }
 
-function inspectObfuscation(file, content, lower, findings) {
+function inspectObfuscation(scan, findings) {
+  const { file, content, lower } = scan;
   // Require base64 + execution primitive in close proximity (within ~600
   // chars). Skip data: URIs (PNG/JPEG embeds in reporters, etc.).
   let match;
+  const hasLongRun = hasLongBase64Run(content);
   BASE64_RUN_REGEX.lastIndex = 0;
-  while ((match = BASE64_RUN_REGEX.exec(content)) !== null) {
+  while (hasLongRun && (match = BASE64_RUN_REGEX.exec(content)) !== null) {
     const blob = match[1];
     const blobIndex = match.index + match[0].indexOf(blob);
     const prefix = content.slice(Math.max(0, blobIndex - 32), blobIndex);
@@ -160,7 +190,8 @@ const ASSEMBLY_SENSITIVE_TOKENS = [
 // becomes visible after normalization. Review-level, and suppressed when a
 // stronger credential/exfil HIGH already covers this file (so the deliberately
 // split F1 SSH read reports once, as the HIGH, not twice).
-function inspectObfuscatedAssembly(file, lower, findings, normalized, normChanged) {
+function inspectObfuscatedAssembly(scan, findings) {
+  const { file, lower, normalized, normChanged } = scan;
   if (!normChanged) return;
   const alreadyHigh = findings.some(
     (f) =>
@@ -168,7 +199,7 @@ function inspectObfuscatedAssembly(file, lower, findings, normalized, normChange
       (f.category === "credential-access" || f.category === "network-exfil-or-loader")
   );
   if (alreadyHigh) return;
-  const nlower = normalized.toLowerCase();
+  const { nlower } = scan;
   for (const token of ASSEMBLY_SENSITIVE_TOKENS) {
     if (nlower.includes(token) && !lower.includes(token)) {
       const index = nlower.indexOf(token);
@@ -185,4 +216,4 @@ function inspectObfuscatedAssembly(file, lower, findings, normalized, normChange
   }
 }
 
-module.exports = { inspectObfuscation, inspectObfuscatedAssembly };
+module.exports = { inspectObfuscation, inspectObfuscatedAssembly, hasLongBase64Run };

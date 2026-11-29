@@ -1,8 +1,8 @@
 "use strict";
 
-const { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, URL_SHORTENERS, HIGH_CONFIDENCE_EXFIL_DOMAINS } = require("../patterns");
+const { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, findExfilDomain, findUrlShortener } = require("../patterns");
 const { findPublicIpInCode } = require("../public-ip");
-const { stripComments, clip, clipAround, snippetForPatterns } = require("../text");
+const { clip, clipAround, snippetForPatterns } = require("../text");
 
 // require()/import() called with a NON-string-literal argument (a variable or
 // expression). This is the building block of "hide the sink behind a dynamic
@@ -41,69 +41,79 @@ const READ_DATA_BLOB_REGEX =
 const READ_OPAQUE_BLOB_REGEX =
   /\b(?:readFileSync|readFile|createReadStream|fsp\.readFile|file_get_contents|Get-Content)\b[\s\S]{0,120}?["'`][^"'`\n]*\.(?:dat|data|bin|b64|base64|enc|payload|blob)["'`]/i;
 
-function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkEnv, normalized, normChanged) {
-  // Scan the de-obfuscated text alongside the original so split-string sinks
-  // (`require("ht"+"tps")`, a domain spelled in fragments) count too.
-  const nlower = normChanged ? normalized.toLowerCase() : lower;
-  const testBoth = (re) => re.test(content) || (normChanged && re.test(normalized));
-  const hasExec = testBoth(EXEC_REGEX);
+// Exec / network / eval capability and outbound destinations, gathered once.
+function execNetworkSignals(scan) {
+  const { content, normalized, normChanged } = scan;
+  // Capabilities are matched in the full text, and in the de-obfuscated text so
+  // split-string sinks (`require("ht"+"tps")`) count too: a real exec/network
+  // primitive is real wherever it sits.
+  const hasExec = scan.testRaw(EXEC_REGEX);
   // Only a COMPUTED-argument eval/Function/vm gates (see findDynamicEval). A
   // literal eval (`eval("…")`, `new Function("return this")`) is recorded as
-  // info further down — it's bundler/idiom noise, not a runtime payload.
+  // info — it's bundler/idiom noise, not a runtime payload.
   const contentEvalIndex = findDynamicEval(content);
   const dynamicEvalIndex =
     contentEvalIndex >= 0 ? contentEvalIndex : normChanged ? findDynamicEval(normalized) : -1;
   const hasDynamicEval = dynamicEvalIndex >= 0;
   const hasLiteralEval = !hasDynamicEval && DYNAMIC_EVAL_REGEX.test(content);
   const hasNetwork =
-    testBoth(NETWORK_REGEX) ||
+    scan.testRaw(NETWORK_REGEX) ||
     SHELL_NETWORK_REGEX.test(content) ||
-    testBoth(IMPORT_REMOTE_REGEX) ||
-    testBoth(IMAGE_BEACON_REGEX);
+    scan.testRaw(IMPORT_REMOTE_REGEX) ||
+    scan.testRaw(IMAGE_BEACON_REGEX);
   // Destinations (IP / domain / shortener) are searched in COMMENT-STRIPPED text
   // so an example IP or URL in a comment isn't read as an exfil target — e.g.
-  // superagent's `// request.get('https://1.2.3.4/')`. Capabilities above stay on
-  // the full content: a real exec/network primitive is real wherever it sits.
-  const codeText = stripComments(content, file.path);
-  const codeLower = codeText.toLowerCase();
-  const codeNorm = normChanged ? stripComments(normalized, file.path) : codeText;
-  const codeNlower = normChanged ? codeNorm.toLowerCase() : codeLower;
-  const hardcodedIp =
-    findPublicIpInCode(codeText) || (normChanged ? findPublicIpInCode(codeNorm) : null);
-  // Split the discriminator by confidence. A no-legitimate-use exfil/callback
-  // domain (paste / webhook / OAST / tunnel) co-located with a capability is a
-  // strong signal → HIGH. A dual-use URL shortener is NOT: legitimate libraries
-  // ship shortener doc/error links (bluebird → goo.gl, immer → bit.ly, pm2 →
-  // bit.ly, firebase / react-scripts / node-gyp → goo.gl), and in a large file
-  // "has a network/exec capability" is almost always true, so a shortener alone
-  // would false-BLOCK popular packages. A shortener is reviewed (MEDIUM) below.
-  const highConfidenceDomain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find(
-    (pattern) => codeLower.includes(pattern) || codeNlower.includes(pattern)
-  );
-  const shortener = URL_SHORTENERS.find(
-    (pattern) => codeLower.includes(pattern) || codeNlower.includes(pattern)
-  );
+  // superagent's `// request.get('https://1.2.3.4/')`.
   const hasCapability = hasExec || hasDynamicEval || hasNetwork;
+  return {
+    hasExec,
+    dynamicEvalIndex,
+    hasDynamicEval,
+    hasLiteralEval,
+    hasNetwork,
+    hasCapability,
+    // Destinations only matter alongside a capability.
+    hardcodedIp: hasCapability ? findPublicIpInCode(scan.code) || (normChanged ? findPublicIpInCode(scan.codeNorm) : null) : null,
+    // Split the discriminator by confidence. A no-legitimate-use exfil/callback
+    // domain (paste / webhook / OAST / tunnel) co-located with a capability is a
+    // strong signal → HIGH. A dual-use URL shortener is NOT: legitimate libraries
+    // ship shortener doc/error links (bluebird → goo.gl, immer → bit.ly, pm2 →
+    // bit.ly, firebase / react-scripts / node-gyp → goo.gl), and in a large file
+    // "has a network/exec capability" is almost always true, so a shortener alone
+    // would false-BLOCK popular packages. A shortener is only reviewed.
+    // scan.exfilDomain covers the unstripped text, so it gates the lookup.
+    highConfidenceDomain: hasCapability && scan.exfilDomain !== undefined ? findExfilDomain(scan.codeLower, scan.codeNlower) : undefined
+  };
+}
 
-  // HIGH: real exfil/loader signal — execution OR network plus a hardcoded IP or
-  // a no-legitimate-use exfil/callback domain.
+function inspectExecNetworkCombinations(scan, findings) {
+  const signals = execNetworkSignals(scan);
+  const blocking = blockingLoaderFinding(scan, signals);
+  if (blocking) findings.push(blocking);
+  else findings.push(...advisoryExecNetworkFindings(scan, signals));
+}
+
+// The three HIGH shapes, strongest first. Only one is reported per file.
+function blockingLoaderFinding(scan, { hasCapability, hasDynamicEval, hasNetwork, hardcodedIp, highConfidenceDomain }) {
+  const { file, content } = scan;
+  // Execution OR network plus a hardcoded IP or a no-legitimate-use
+  // exfil/callback domain.
   if (hasCapability && (hardcodedIp || highConfidenceDomain)) {
-    findings.push({
+    return {
       severity: "high",
       category: "network-exfil-or-loader",
       file: file.path,
       snippet: hardcodedIp ? clip(hardcodedIp) : clip(highConfidenceDomain),
       rationale:
         "Code reaches a hardcoded public IP, paste, webhook, or callback destination from a file that also has execution or outbound-network capability."
-    });
-    return;
+    };
   }
 
-  // HIGH: stage-2 loader — dynamic eval in a file that also reads an opaque data
+  // Stage-2 loader — dynamic eval in a file that also reads an opaque data
   // blob (.dat/.bin/.txt/.enc/.md ...). Closes the "payload hidden in a non-code
   // file, eval'd by a code file" gap left by not scanning data/doc files.
   if (hasDynamicEval && READ_DATA_BLOB_REGEX.test(content)) {
-    findings.push({
+    return {
       severity: "high",
       category: "network-exfil-or-loader",
       file: file.path,
@@ -113,16 +123,15 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       snippet: snippetForPatterns(content, ["eval(", "new Function", "readFileSync", "readFile"]),
       rationale:
         "Reads a non-code data file and feeds it to eval / new Function — classic stage-2 loader that hides its payload in a blob the static scanner would otherwise treat as inert data."
-    });
-    return;
+    };
   }
 
-  // HIGH: bulk env-var harvest in the same file as outbound network. This shape
+  // Bulk env-var harvest in the same file as outbound network. This shape
   // (read the whole environment, send it somewhere) is essentially never a
   // legitimate test fixture, so it stays HIGH even in test/ paths — flagged
-  // keepHighInTests so the test-file downgrade below skips it.
-  if (hasNetwork && hasBulkEnv) {
-    findings.push({
+  // keepHighInTests so the test-file downgrade skips it.
+  if (hasNetwork && scan.hasBulkEnv) {
+    return {
       severity: "high",
       category: "network-exfil-or-loader",
       file: file.path,
@@ -130,35 +139,38 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       snippet: snippetForPatterns(content, ["process.env", "os.environ", "fetch(", "http"]),
       rationale:
         "Bulk environment harvest appears in the same file as outbound network calls — classic token-exfil shape."
-    });
-    return;
+    };
   }
+  return null;
+}
 
-  // MEDIUM: a high-confidence exfil/callback/tunneling domain is referenced but
-  // not co-located with a capability in THIS file (that case is HIGH above). The
-  // network call may live in another module — still worth review since these
-  // domains (webhook.site, pastebin, ngrok, oast.*, burpcollaborator …) have
-  // essentially no legitimate reason to appear in a published package. URL
-  // shorteners are excluded here: they're dual-use (legit doc/error links).
-  const callbackDomain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find((p) => lower.includes(p) || nlower.includes(p));
-  if (callbackDomain) {
-    findings.push({
+// Review (MEDIUM) and record-only (INFO) findings when nothing blocked.
+function advisoryExecNetworkFindings(scan, { hasExec, hasNetwork, hasCapability, hasDynamicEval, hasLiteralEval, dynamicEvalIndex }) {
+  const { file, content, normalized, normChanged } = scan;
+  const out = [];
+  // A high-confidence exfil/callback/tunneling domain referenced without a
+  // co-located capability (that case is HIGH). The network call may live in
+  // another module — still worth review since these domains (webhook.site,
+  // pastebin, ngrok, oast.*, burpcollaborator …) have essentially no legitimate
+  // reason to appear in a published package. URL shorteners are excluded:
+  // they're dual-use (legit doc/error links).
+  if (scan.exfilDomain) {
+    out.push({
       severity: "medium",
       category: "network-exfil-or-loader",
       file: file.path,
-      snippet: clip(callbackDomain),
+      snippet: clip(scan.exfilDomain),
       rationale:
         "References a known paste / webhook / tunneling / OAST / request-inspector domain. Legitimate packages essentially never embed these; the matching network call may be in another file."
     });
   }
 
-  // MEDIUM: a dual-use URL shortener co-located with a capability. Shorteners can
+  // A dual-use URL shortener co-located with a capability. Shorteners can
   // conceal a redirect target (so they warrant review), but also appear in
-  // legitimate doc/error links, so this is reviewed rather than blocked — a
-  // shortener alone is not proof of exfil. Placed after the HIGH loader/env
-  // branches above so a genuine stage-2 loader still BLOCKS first.
-  if (hasCapability && shortener) {
-    findings.push({
+  // legitimate doc/error links, so this is reviewed rather than blocked.
+  const shortener = hasCapability ? findUrlShortener(scan.codeLower, scan.codeNlower) : undefined;
+  if (shortener) {
+    out.push({
       severity: "medium",
       category: "network-exfil-or-loader",
       file: file.path,
@@ -168,10 +180,10 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     });
   }
 
-  // MEDIUM: eval / new Function / vm on a COMPUTED argument is genuinely dynamic
-  // code execution and warrants review even in isolation.
+  // eval / new Function / vm on a COMPUTED argument is genuinely dynamic code
+  // execution and warrants review even in isolation.
   if (hasDynamicEval) {
-    findings.push({
+    out.push({
       severity: "medium",
       category: "code-execution",
       file: file.path,
@@ -180,11 +192,11 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
         "Uses eval / new Function / vm on a computed (non-literal) argument — dynamic code execution warrants human review."
     });
   } else if (hasLiteralEval) {
-    // INFO: eval/Function on a string literal — a bundler's eval-source-map
-    // module wrapper or a `new Function("return this")` globalThis probe. The
-    // executed text is in the artifact and is scanned as code, so record it for
+    // eval/Function on a string literal — a bundler's eval-source-map module
+    // wrapper or a `new Function("return this")` globalThis probe. The executed
+    // text is in the artifact and is scanned as code, so record it for
     // transparency but don't push minified bundles into the review pile.
-    findings.push({
+    out.push({
       severity: "info",
       category: "code-execution",
       file: file.path,
@@ -194,14 +206,14 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     });
   }
 
-  // INFO: exec or network alone is common in legitimate build tools, language
+  // Exec or network alone is common in legitimate build tools, language
   // servers, request libraries — record it but don't gate the verdict.
   if (hasExec) {
     // hasExec may have matched only the normalized (de-obfuscated) text, so an
     // EXEC_REGEX match against `content` alone can be null — fall back to the
     // normalized match, then to a description, rather than dereferencing null.
     const execMatch = content.match(EXEC_REGEX) || (normChanged ? normalized.match(EXEC_REGEX) : null);
-    findings.push({
+    out.push({
       severity: "info",
       category: "code-execution",
       file: file.path,
@@ -210,7 +222,7 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     });
   }
   if (hasNetwork) {
-    findings.push({
+    out.push({
       severity: "info",
       category: "network-access",
       file: file.path,
@@ -218,11 +230,13 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       rationale: "Performs outbound network activity."
     });
   }
+  return out;
 }
 
 const CLIPBOARD_API_REGEX = /\b(?:navigator\.clipboard\.|clipboard\.(?:read|write)|pbpaste(?:\s|$)|pbcopy(?:\s|$)|Get-Clipboard|Set-Clipboard|win32clipboard)\b/;
 
-function inspectCapabilities(file, content, findings) {
+function inspectCapabilities(scan, findings) {
+  const { file, content } = scan;
   if (CLIPBOARD_API_REGEX.test(content)) {
     findings.push({
       severity: "medium",
@@ -247,7 +261,8 @@ function inspectCapabilities(file, content, findings) {
 //     the verdict. Escalating it would false-flag most plugin architectures
 //     without adding coverage, since a real hidden sink needs a destination,
 //     which IS corroborated above.
-function inspectDynamicRequire(file, content, findings, hasBulkEnv, normalized, normChanged) {
+function inspectDynamicRequire(scan, findings) {
+  const { file, content, hasBulkEnv, normalized, normChanged } = scan;
   const match =
     DYNAMIC_REQUIRE_REGEX.exec(content) ||
     (normChanged ? DYNAMIC_REQUIRE_REGEX.exec(normalized) : null);
@@ -272,10 +287,10 @@ function inspectDynamicRequire(file, content, findings, hasBulkEnv, normalized, 
 
   // Corroborating destination signal in the same file (also checked against the
   // de-obfuscated text so a split-fragment IP/domain still counts).
-  const nlower = normChanged ? normalized.toLowerCase() : content.toLowerCase();
+  const { nlower } = scan;
   const destinationIp =
     findPublicIpInCode(content) || (normChanged ? findPublicIpInCode(normalized) : null);
-  const destinationDomain = HIGH_CONFIDENCE_EXFIL_DOMAINS.find((d) => nlower.includes(d));
+  const destinationDomain = scan.exfilDomain === undefined ? undefined : findExfilDomain(nlower);
 
   if (destinationIp || destinationDomain) {
     findings.push({

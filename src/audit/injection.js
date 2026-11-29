@@ -177,7 +177,8 @@ function matchInjection(text, lower) {
 const DEFENSIVE_INJECTION_CONTEXT_RE =
   /block(?:ed|list)|deny\s*[-_ ]?list|denylist|banned|forbidden|disallow|reject|sanitiz|strip|filter|detect|guard|mitigat|defen[sc]|negative example|attacker (?:input|payload|example)|patterns?\b[^\n]{0,40}\b(?:block|reject|strip|deny|match)/i;
 
-function inspectInjectionAttempt(file, lower, findings) {
+function inspectInjectionAttempt(scan, findings) {
+  const { file, lower } = scan;
   const isDoc = isDocumentationFile(file.path);
   // Docs: scan the whole file. Code: scan only the comments (see extractComments).
   const text = isDoc ? file.content || "" : extractComments(file);
@@ -223,7 +224,8 @@ const ZERO_WIDTH_IN_CODE_REGEX = new RegExp(
   `[A-Za-z0-9_$][${ZERO_WIDTH_CHARS}]|[${ZERO_WIDTH_CHARS}][A-Za-z0-9_$]`
 );
 
-function inspectHiddenUnicode(file, content, findings) {
+function inspectHiddenUnicode(scan, findings) {
+  const { file, content } = scan;
   // Ignore a single leading BOM — it's a benign encoding marker, not a trick.
   const body = content.charCodeAt(0) === 0xfeff ? content.slice(1) : content;
 
@@ -350,8 +352,8 @@ function decodeBase64Texts(text) {
   return out;
 }
 
-function inspectConcealedInjection(file, isDoc, findings) {
-  const content = file.content || "";
+function inspectConcealedInjection(scan, findings) {
+  const { file, content, inertDocument: isDoc } = scan;
 
   // (1) Invisible Unicode tag-block smuggling — any file.
   const withoutFlags = content.replace(EMOJI_TAG_FLAG_RE, "");

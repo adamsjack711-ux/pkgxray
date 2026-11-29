@@ -150,8 +150,10 @@ function findPythonManifests(files) {
 // just call setup(), read a README, or import the package for its __version__).
 const SETUP_INSTALL_EXEC_RE =
   /\b(?:os\.system|subprocess\.(?:call|run|Popen|check_output|check_call)|os\.popen|pty\.spawn|socket\.socket|ctypes\.(?:CDLL|WinDLL|cdll|windll))\b/;
-// Global-flag twin for matchAll — inspectSetupPy iterates every dynamic-exec
-// site to test decode/network proximity per occurrence.
+// A Python dynamic-code primitive as a BUILTIN call (not preceded by `.` or a
+// word char), so JS-style `re.exec(...)` / `vm.compile(...)` method calls in
+// the same package can't match. Global because inspectSetupPy tests
+// decode/network proximity at every dynamic-exec site.
 const PY_DYNAMIC_EXEC_RE_G = /(?<![.\w])(?:exec|eval|compile|__import__)\s*\(/g;
 // Decoders that turn an opaque blob back into runnable code/bytes.
 const PY_DECODE_RE = /\b(?:base64\.(?:b64decode|b85decode|a85decode)|marshal\.loads|zlib\.decompress|lzma\.decompress|codecs\.decode|binascii\.(?:unhexlify|a2b_base64)|bytes\.fromhex)\b/;
