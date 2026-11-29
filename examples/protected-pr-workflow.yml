@@ -1,0 +1,29 @@
+# TEMPLATE ONLY: not an active workflow and not an installed branch protection.
+# Operator prerequisites are in docs/protected-pr-workflow.md. Do not copy until
+# isolated runners, trusted selection/input mounts and the fixed launcher exist.
+name: protected-dependency-review
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: protected-dependency-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  dependency-review:
+    # Restrict this runner GROUP to this trusted default-ref workflow. A label
+    # alone is insufficient. Use a fresh disposable host with no untrusted jobs.
+    runs-on:
+      group: pkgxray-protected-pr
+      labels: [self-hosted, linux, x64, pkgxray-protected-pr]
+    timeout-minutes: 5
+    steps:
+      # No checkout, run:, npm, PR executable, secret or token persistence step.
+      # Replace all-zero SHA with the fully reviewed immutable Action commit
+      # whose scanner/controller hashes match operator provisioning. Until then
+      # this nonexistent commit intentionally makes the template unusable.
+      - name: Verify independently provisioned dependency observations
+        uses: adamsjack711-ux/pkgxray@0000000000000000000000000000000000000000
+        with:
+          protected-pr: 'true'

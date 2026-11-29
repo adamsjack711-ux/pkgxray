@@ -6,6 +6,9 @@ const { spawnSync } = require("node:child_process");
 const os = require("node:os");
 
 function run(env = process.env, execute = spawnSync) {
+  const protectedMode = env["INPUT_PROTECTED-PR"] || "false";
+  if (!["true","false"].includes(protectedMode)) throw new Error("protected-pr must be true or false");
+  if (protectedMode === "true") return require("./protected-pr").runProtected(env, execute);
   const failOn = env["INPUT_FAIL-ON"] || "block";
   if (!["block", "review"].includes(failOn)) throw new Error("fail-on must be block or review");
   const workspace = fs.realpathSync(env.GITHUB_WORKSPACE || process.cwd());

@@ -5,6 +5,9 @@ branding:
   icon: shield
   color: gray-dark
 inputs:
+  protected-pr:
+    description: Verify operator-selected signed PR evidence through a fixed Linux protected runner. Requires trusted pull_request_target workflow; always fails on review or block. Mutually exclusive with all scan/change inputs.
+    default: 'false'
   fail-on:
     description: Fail on block (default) or review.
     default: block
