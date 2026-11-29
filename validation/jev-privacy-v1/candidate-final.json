@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "kind": "Synthetic-only final-source regression results; no readiness gate claim",
+  "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "contractSha256": "077112a142816d3a395108746cc3cb48546a6b2e028d3ffe32383089bd0febcd",
+  "testFileSha256": "059b2ccc920582f1e52ae16bd5f3c66f1ab3dc0a9539159b947922fe24b9b3ee",
+  "tests": 29,
+  "passed": 29,
+  "failed": 0,
+  "skipped": 0,
+  "privacy": {
+    "passed": 8,
+    "total": 8
+  },
+  "componentParity": {
+    "passed": 21,
+    "total": 21
+  },
+  "rows": [
+    {
+      "name": "JPV-001 generic preview wire excludes synthetic credential",
+      "passed": true
+    },
+    {
+      "name": "JPV-002 generic mocked live wire excludes synthetic credential",
+      "passed": true
+    },
+    {
+      "name": "JPV-003 completed Jev Markdown excludes synthetic credential",
+      "passed": true
+    },
+    {
+      "name": "JPV-004 excluded filename cannot leak known operator key through public coverage",
+      "passed": true
+    },
+    {
+      "name": "JPV-005 actual MCP preview hides secret-bearing filename in Jev projection",
+      "passed": true
+    },
+    {
+      "name": "JPV-006 bundle reference filenames exclude synthetic credential off",
+      "passed": true
+    },
+    {
+      "name": "JPV-007 bundle reference filenames exclude synthetic credential on",
+      "passed": true
+    },
+    {
+      "name": "JPV-008 sensitive exclusions and safe citation offsets hashes remain exact",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review off",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review on",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review unavailable",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review timeout",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review malformed",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review unsupported-claim",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY ordinary-static-review bad-citation",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block off",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block on",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block unavailable",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block timeout",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block malformed",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block unsupported-claim",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-injection-block bad-citation",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold off",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold on",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold unavailable",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold timeout",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold malformed",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold unsupported-claim",
+      "passed": true
+    },
+    {
+      "name": "JPV-PARITY actual-incomplete-coverage-hold bad-citation",
+      "passed": true
+    }
+  ],
+  "focusedExistingAndSupplemental": {
+    "tests": 62,
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test test/jev-privacy-regression.test.js test/jev-review.test.js test/jev-selection.test.js test/jev-mcp.test.js test/jev-eval.test.js test/jev-redaction.test.js test/bundle-pilot.test.js",
+    "logFile": "candidate-final-focused.tap.log",
+    "logSha256": "e518befbb489f6b57704e3a589eea98f3f33c46df2d2df2cfcb7254947d83cb1"
+  },
+  "liveRequests": 0,
+  "transport": "dry-run or injected mock only; actual MCP preview transport guard",
+  "protectedCatalogRegistered": false,
+  "allSurfacePrivacyClaim": false,
+  "citationAccuracyClaim": false,
+  "logFile": "candidate-final.tap.log",
+  "logSha256": "25dd0ee4cc543ba9558e51df52edea27515170d66e66a7ffe1a0bda31ce8e966",
+  "baseline": {
+    "sourceCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+    "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+    "passed": 22,
+    "total": 29,
+    "failed": 7,
+    "privacyPassed": 1,
+    "privacyTotal": 8,
+    "componentParityPassed": 21,
+    "componentParityTotal": 21
+  },
+  "scopeLimits": [
+    "Best-effort known-pattern and explicitly known key masking; arbitrary secrets not guaranteed",
+    "Component parity is not complete install/protected-build E2E proof",
+    "User-requested local scanner source/report channels and broader CLI/MCP channels require separate planned catalog",
+    "No independently labelled citation/usefulness or live Jev availability claim"
+  ],
+  "provisionalIteration": {
+    "logFile": "candidate-pre-final-batch.tap.log",
+    "status": "pre-final-source-batch; not final evidence",
+    "logSha256": "eb7f35e098cd1953592ea73039c41eeadd48bbebd7ad513d701a0bf1c6596d0e"
+  }
+}
