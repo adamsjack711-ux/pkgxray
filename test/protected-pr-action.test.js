@@ -16,7 +16,7 @@ function receiptAt(f){const reportPath=fs.readFileSync(f.env.GITHUB_OUTPUT,'utf8
 const identities={controllerBuildId:controller,scannerBuildId,decisionIdentity};
 test('protected adapter requires SAFE, fully compared, context-bound signed decision identity',()=>{
  assert.equal(adapter.validateReceipt(signed(),0,selected,identities).verdict,'safe');
- for(const patch of [{reason:'PR_UNKNOWN_SAFE'},{status:'partial'},{verdict:'review'},{installationApproved:true},{advisoryOnly:false},{scannerBuildId:digest},{controllerBuildId:digest},{selection:{...selected,headCommit:base}},{snapshots:{before:'bad',after:digest}},{inputDigests:{}},{reviewReason:'UPDATE_EVIDENCE_INCOMPLETE'},{envelopeFileDigests:{before:null,after:null}},{unknown:'PRIVATE_MARKER'}])assert.throws(()=>adapter.validateReceipt(signed(patch),0,selected,identities));
+ for(const patch of [{reason:'PR_UNKNOWN_SAFE'},{status:'partial'},{verdict:'review'},{installationApproved:true},{advisoryOnly:false},{scannerBuildId:digest},{controllerBuildId:digest},{selection:{...selected,headCommit:base}},{snapshots:{before:'bad',after:digest}},{inputDigests:{}},{reviewReason:'UPDATE_EVIDENCE_INCOMPLETE'},{envelopeFileDigests:{before:null,after:null}},{unknown:'PRIVATE_MARKER'},{snapshots:{before:digest+'\n',after:digest}},{envelopeFileDigests:{before:digest+'\n',after:digest}},{inputDigests:{beforeManifest:digest+'\n',beforeLock:digest,afterManifest:digest,afterLock:digest}}])assert.throws(()=>adapter.validateReceipt(signed(patch),0,selected,identities));
  const changed=signed();changed.decisionSha256='0'.repeat(64);assert.throws(()=>adapter.validateReceipt(changed,0,selected,identities));
 });
 test('trusted launcher rejects every unsafe ancestor, symlink and nonexecutable/shared file',()=>{
@@ -27,7 +27,7 @@ test('trusted launcher rejects every unsafe ancestor, symlink and nonexecutable/
 test('event selection is bounded and bound to trusted repository context',t=>{
  const f=fixture(t);assert.deepEqual(adapter.readEvent(f.env),selected);
  for(const change of [{GITHUB_EVENT_NAME:'pull_request'},{GITHUB_REPOSITORY:'other/repository'},{GITHUB_EVENT_PATH:'relative.json'}])assert.throws(()=>adapter.readEvent({...f.env,...change}));
- for(const mutate of [e=>e.pull_request.base.sha='main',e=>e.pull_request.head.sha='A'.repeat(40),e=>e.pull_request.base.repo.full_name='other/repository',e=>delete e.pull_request]){const body=structuredClone(f.eventBody);mutate(body);fs.writeFileSync(f.event,JSON.stringify(body));assert.throws(()=>adapter.readEvent(f.env));}
+ for(const mutate of [e=>e.pull_request.base.sha='main',e=>e.pull_request.base.sha=base+'\n',e=>e.pull_request.head.sha=head+'\n',e=>e.pull_request.head.sha='A'.repeat(40),e=>e.pull_request.base.repo.full_name='other/repository',e=>delete e.pull_request]){const body=structuredClone(f.eventBody);mutate(body);fs.writeFileSync(f.event,JSON.stringify(body));assert.throws(()=>adapter.readEvent(f.env));}
  fs.writeFileSync(f.event,' '.repeat(1024*1024+1));assert.throws(()=>adapter.readEvent(f.env));
  fs.writeFileSync(f.event,'{"repository":{},"repository":{}}');assert.throws(()=>adapter.readEvent(f.env));
 });
@@ -37,7 +37,7 @@ test('fixed launcher gets no args or inherited credentials, NODE, GIT or input e
  assert.equal(status,0);assert.equal(calls,1);assert.equal(receiptAt(f).installationApproved,false);assert.doesNotMatch(fs.readFileSync(f.env.GITHUB_STEP_SUMMARY,'utf8'),/PRIVATE_MARKER/);
 });
 test('valid review and block always fail regardless of fail-on configuration',t=>{
- for(const [exit,verdict,reason,status]of [[2,'block','PR_BLOCKED','compared'],[3,'review','PR_REQUIRED','compared'],[3,'review','PR_EVIDENCE_INVALID','unavailable'],[3,'review','PR_REQUIRED','partial']]){
+ for(const [exit,verdict,reason,status]of [[2,'block','PR_REVIEW_BLOCKED','compared'],[3,'review','PR_REVIEW_REQUIRED','compared'],[3,'review','PR_REVIEW_EVIDENCE_INVALID','unavailable'],[3,'review','PR_REVIEW_REQUIRED','partial']]){
   const f=fixture(t);assert.equal(adapter.runProtected({...f.env,'INPUT_FAIL-ON':'block'},()=>({status:exit,stdout:JSON.stringify(signed({verdict,reason,status,reviewReason:'UPDATE_POLICY_WARN'}))}),{platform:'linux',fs:trustedFs(),identity}),1);assert.notEqual(receiptAt(f).verdict,'safe');
  }
 });
