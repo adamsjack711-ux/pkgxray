@@ -3,12 +3,15 @@
 import hashlib,json,pathlib,re,subprocess,sys,os
 root=pathlib.Path(__file__).resolve().parents[2]
 labels=sys.argv[1:] or ['final-v2-1','final-v2-2','final-v2-3']
-rows=[]
+rows=[];snapshots=[]
 for label in labels:
- report=json.loads((root/f'validation/npm-bundle-pilot-v1/{label}/results.json').read_text())
+ report_file=(root/f'validation/npm-bundle-pilot-v1/{label}/results.json').absolute()
+ report_bytes=report_file.read_bytes()
+ report=json.loads(report_bytes.decode('utf-8'))
  workroot=pathlib.Path(report['workRoot'])
  build=subprocess.check_output(['node','-e',f'console.log(require({json.dumps(str(workroot/"scanner/src/artifact.js"))}).BUILD_ID)'],text=True).strip()
  assert build==report['sourceBuildId'],'Snapshot scanner changed'
+ snapshots.append({'report':str(report_file),'reportSha256':hashlib.sha256(report_bytes).hexdigest(),'sourceBuildId':build,'passed':True})
  for r in report['rows']:
   work=workroot/r['id']; checks={}
   trace=(work/'network.trace').read_text()
@@ -40,6 +43,8 @@ for label in labels:
   checks['runtime']=r['runtimePass']
   checks['exactLockedFetchOnly']=r.get('exactLockedFetchOnly',True)
   rows.append({'run':label,'id':r['id'],'checks':checks,'passed':all(checks.values()),'skipped':False})
-result={'method':'Separate post-run checker reads retained scanner snapshots, actual filesystem, JSONL audit records and network system-call traces; no expected outcomes changed.','rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
-(root/os.environ.get('PKGXRAY_RECHECK_OUTPUT','validation/npm-bundle-pilot-v1/independent-recheck.json')).write_text(json.dumps(result,indent=2)+'\n')
+result={'method':'Separate post-run checker reads retained scanner snapshots, actual filesystem, JSONL audit records and network system-call traces; no expected outcomes changed.','sourceSnapshots':snapshots,'rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
+output=root/os.environ.get('PKGXRAY_RECHECK_OUTPUT','validation/npm-bundle-pilot-v1/independent-recheck.json')
+assert not output.exists(),'Do not overwrite evidence'
+with output.open('x') as handle: handle.write(json.dumps(result,indent=2)+'\n')
 print(json.dumps({k:v for k,v in result.items() if k!='rows'}));sys.exit(0 if result['passed']==result['total'] else 1)

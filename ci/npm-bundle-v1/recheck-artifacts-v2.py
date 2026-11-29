@@ -95,9 +95,11 @@ def no_duplicates(items):
     return result
 
 
-def document(file):
+def document(file, include_bytes=False):
     try:
-        return json.loads(regular(file, 16 * 1024 * 1024).decode('utf-8'), object_pairs_hook=no_duplicates)
+        raw = regular(file, 16 * 1024 * 1024)
+        parsed = json.loads(raw.decode('utf-8'), object_pairs_hook=no_duplicates)
+        return (parsed, raw) if include_bytes else parsed
     except (ValueError, UnicodeError):
         refuse('INVALID_JSON', str(file))
 
@@ -312,12 +314,12 @@ def check_reports(paths):
     for supplied in paths:
         report_file = pathlib.Path(supplied).absolute()
         try:
-            report = document(report_file)
+            report, report_bytes = document(report_file, include_bytes=True)
             workroot = pathlib.Path(report['workRoot'])
             if not workroot.is_absolute() or not isinstance(report.get('rows'), list) or not report['rows']:
                 refuse('INVALID_RUN_REPORT')
             build = snapshot_build(workroot, report.get('sourceBuildId'))
-            snapshots.append({'report': str(report_file), 'sourceBuildId': build, 'passed': True})
+            snapshots.append({'report': str(report_file), 'reportSha256': digest(report_bytes), 'sourceBuildId': build, 'passed': True})
             seen = set()
             for row in report['rows']:
                 case_id = row.get('id')

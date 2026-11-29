@@ -41,3 +41,26 @@ that accepted packages are harmless. Bounds are deliberately limited to this
 fixture workload (1,000 dependencies, 64 MiB archive, 100,000 members and 512 MiB
 expanded bytes per archive). Archive symlinks and bundled node_modules are
 unsupported even if another installer could handle them safely.
+
+All three independent checker outputs now include `sourceSnapshots`, with one
+entry per raw run report: `{report, reportSha256, sourceBuildId, passed:true}`.
+The report path is absolute, source identity is checked against the retained
+scanner snapshot, and SHA256 covers the exact bytes parsed in that same read.
+Do not recompute a digest from a later read of a possibly changed report.
+The readiness collector must compare the complete expected binding sets and
+current raw report digests before accepting these measurements. A changed raw
+audit timestamp therefore invalidates the old proof instead of refreshing it.
+The peer audit checker also requires the persisted terminal JSONL record to
+exactly equal the report's terminal audit, including its original timestamp.
+
+Binding regressions use temporary inert fixtures only:
+
+```sh
+python3 ci/npm-bundle-v1/test-recheck-bindings.py
+python3 ci/npm-bundle-v1/test-recheck-artifacts-v2.py
+```
+
+They check source/path/digest bindings, a report changed immediately after its
+first read, terminal-audit timestamp substitution with unchanged reason, and
+refusal to overwrite old evidence. These hashes establish input consistency,
+not independent human review, authenticated ground-truth labels or package safety.

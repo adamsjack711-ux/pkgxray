@@ -3,11 +3,14 @@
 import hashlib,json,pathlib,re,subprocess,sys,tarfile,os
 from collections import Counter
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-rows=[]
+rows=[];snapshots=[]
 for label in sys.argv[1:]:
- report=json.loads((ROOT/'validation/v2-bundle-portability'/label/'results.json').read_text());base=pathlib.Path(report['workRoot'])
+ report_file=(ROOT/'validation/v2-bundle-portability'/label/'results.json').absolute()
+ report_bytes=report_file.read_bytes()
+ report=json.loads(report_bytes.decode('utf-8'));base=pathlib.Path(report['workRoot'])
  actual_build=subprocess.check_output(['node','-e',f'console.log(require({json.dumps(str(base/"scanner/src/artifact.js"))}).BUILD_ID)'],text=True).strip()
  assert actual_build==report['sourceBuildId'],'Snapshot changed'
+ snapshots.append({'report':str(report_file),'reportSha256':hashlib.sha256(report_bytes).hexdigest(),'sourceBuildId':actual_build,'passed':True})
  for row in report['rows']:
   work=base/row['id'];expected=row['expected'];checks={}
   calls=[line for line in (work/'network.trace').read_text().splitlines() if any(t in line for t in ['connect(','sendto(','sendmsg(','sendmmsg(']) and 'AF_INET' in line]
@@ -32,7 +35,7 @@ for label in sys.argv[1:]:
    checks['filesystem']=actual==files and receipt['lifecycleScripts']=='disabled' and receipt['skipped']==[] and set(receipt['installed'])=={d['location'] for d in body['dependencies']}
   records=[json.loads(line) for line in (work/'audit.jsonl').read_text().splitlines()]
   process=json.loads((work/'process.json').read_text())
-  checks['audit']=records[-1]['reason']==expected['reason'] and process['exitCode']==expected['exitCode']
+  checks['audit']=records[-1]==row['audit'] and records[-1]['reason']==expected['reason'] and process['exitCode']==expected['exitCode']
   checks['decisionDigests']=all(re.fullmatch('[a-f0-9]{64}',r.get('artifactSha256','')) for r in records)
   allowed={'ARTIFACT_APPROVED'} if row['stage']=='prepare' else {'ARTIFACT_VERIFIED','INSTALL_AUTHORIZED'}
   checks['artifactReasons']=all(r['reason'] in allowed for r in records[:-1])
@@ -56,5 +59,8 @@ for label in sys.argv[1:]:
   checks['preflightNoFetch']=row.get('preflightNoFetch',True)
   checks['redaction']='PRIVATE KEY' not in json.dumps(records)
   rows.append({'run':label,'id':row['id'],'checks':checks,'passed':all(checks.values()),'skipped':False})
-result={'method':'Independent persisted signed archive bytes, installed filesystem, process records, audit and syscall traces','rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
-file=ROOT/os.environ.get('PKGXRAY_COMPAT_RECHECK_OUTPUT','validation/v2-bundle-portability/independent-recheck.json');assert not file.exists(),'Do not overwrite evidence';file.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='rows'}));sys.exit(0 if result['passed']==result['total'] else 1)
+result={'method':'Independent persisted signed archive bytes, installed filesystem, process records, audit and syscall traces','sourceSnapshots':snapshots,'rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
+file=ROOT/os.environ.get('PKGXRAY_COMPAT_RECHECK_OUTPUT','validation/v2-bundle-portability/independent-recheck.json')
+assert not file.exists(),'Do not overwrite evidence'
+with file.open('x') as handle: handle.write(json.dumps(result,indent=2)+'\n')
+print(json.dumps({k:v for k,v in result.items() if k!='rows'}));sys.exit(0 if result['passed']==result['total'] else 1)

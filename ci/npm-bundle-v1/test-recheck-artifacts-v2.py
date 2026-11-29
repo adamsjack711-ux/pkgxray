@@ -11,6 +11,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('recheck_artifacts_v2', HERE / 'recheck-artifacts-v2.py')
@@ -117,6 +118,27 @@ class CheckerTests(unittest.TestCase):
         result = self.checked(); self.assertTrue(result['ready']); self.assertEqual(result['passed'], 2)
         self.assertEqual(result['archivesChecked'], 2); self.assertEqual(result['positiveInstalledCases'], {'passed': 1, 'total': 1})
         self.assertEqual(result['regularFilesChecked'], 6)
+
+    def test_report_binding_hashes_exact_parsed_bytes_and_source_identity(self):
+        result = self.checked()
+        self.assertEqual(result['sourceSnapshots'], [{'report': str(self.report.absolute()),
+            'reportSha256': hashlib.sha256(self.report_before).hexdigest(), 'sourceBuildId': BUILD, 'passed': True}])
+
+    def test_report_hash_uses_same_read_even_if_input_changes_after_read(self):
+        original_regular = check.regular
+        calls = []
+        def changed_after_read(file, maximum=check.MAX_FILE):
+            raw = original_regular(file, maximum)
+            if file == self.report:
+                calls.append(file)
+                self.report.write_bytes(raw + b'\n')
+            return raw
+        with mock.patch.object(check, 'regular', changed_after_read):
+            result = check.check_reports([self.report])
+        self.assertTrue(result['ready'])
+        self.assertEqual(len(calls), 1)
+        self.assertNotEqual(self.report.read_bytes(), self.report_before)
+        self.assertEqual(result['sourceSnapshots'][0]['reportSha256'], hashlib.sha256(self.report_before).hexdigest())
 
     def test_altered_installed_bytes_fail(self):
         (self.project / self.locations[1] / 'index.js').write_bytes(b'changed bytes\n'); self.failed('INSTALLED_FILE_DIGEST_MISMATCH')
