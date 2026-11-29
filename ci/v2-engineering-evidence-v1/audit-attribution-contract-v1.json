@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "contractId": "complete-tree-file-attribution-v1",
+  "scope": "Internal helper regression; no package execution or install. Freeze before missing-file attribution edit.",
+  "cases": [
+    {"id":"EA-FILE-001","fixture":"missing selected file","expectedReason":"INSTALL_TREE_INCOMPLETE","expectedDigest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"id":"EA-FILE-002","fixture":"missing nested selected file","expectedReason":"INSTALL_TREE_INCOMPLETE","expectedDigest":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+  ]
+}
