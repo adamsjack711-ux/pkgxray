@@ -1,5 +1,5 @@
 "use strict";
-const { createFlowAnalysis } = require("./flow-analysis");
+const { createFlowAnalysis, isSensitiveEnvironmentKey } = require("./flow-analysis");
 const { shellUploadHints } = require("./shell-flows");
 
 // Bounded lexical flow hints, not a JavaScript parser or proof of exfiltration.
@@ -65,7 +65,7 @@ function lexicalFlowHints(source) {
       if (v(comma) !== ',' || tokens[comma + 1]?.kind !== 'string' || v(comma + 2) !== ')') return null;
       const key = v(comma + 1);
       end = comma + 3;
-      if (objectProperty?.name === 'env') return { kind: /(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL)/i.test(key) ? 'secret' : 'public', end };
+      if (objectProperty?.name === 'env') return { kind: isSensitiveEnvironmentKey(key) ? 'secret' : 'public', end };
       if (key !== 'env') return { kind: 'public', end };
     }
     else if (v(n) === 'process') { const p = property(n + 1); if (p?.name !== 'env') return null; end = p.end; }
@@ -74,7 +74,7 @@ function lexicalFlowHints(source) {
     else return null;
     const p = property(end);
     if (!p) return { kind: 'env', end };
-    return { kind: /(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL)/i.test(p.name) ? 'secret' : 'public', end: p.end };
+    return { kind: isSensitiveEnvironmentKey(p.name) ? 'secret' : 'public', end: p.end };
   }
   function taint(start, end) {
     for (let n = start; n < end; n++) {
@@ -116,7 +116,7 @@ function lexicalFlowHints(source) {
           bindings.push([key, name]);
         }
         if (k === end) for (const [key, name] of bindings) {
-          if (!declarations.has(name) && /(?:TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL)/i.test(key)) aliases.set(name, 'secret');
+          if (!declarations.has(name) && isSensitiveEnvironmentKey(key)) aliases.set(name, 'secret');
         }
       }
     }

@@ -8,7 +8,17 @@ const SECRET = 1, REMOTE = 2, ENV = 4;
 const clean = () => ({ bits: 0 });
 const tagged = kind => ({ bits: 0, kind });
 const literal = value => ({ bits: 0, value });
-const secretKey = key => /TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL/i.test(key);
+// Existing credential spellings remain recognized. Additional credential names
+// use a terminal component boundary: API_KEY_ID / AUTHORIZATION_MODE describe
+// metadata, while provider prefixes and camelCase API keys remain detectable.
+function isSensitiveEnvironmentKey(key) {
+  if (/TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL/i.test(key)) return true;
+  // New spellings are terminal components (at most 26 characters). Bound the
+  // extra normalization work even when a source literal has a huge key.
+  const terminal = String(key).slice(-128);
+  const normalized = terminal.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase();
+  return /(?:^|[_-])(?:API[_-]?KEY|AUTHORIZATION|PASSPHRASE|PRIVATE[_-](?:SIGNING|ENCRYPTION)[_-]KEY)$/.test(normalized);
+}
 function stateContext() { return { copies: new Map(), joins: new Map(), work: 0 }; }
 function stateTick(context, depth) {
   if (++context.work > 40000 || depth > 128) throw new Error('flow state budget');
@@ -119,7 +129,7 @@ function property(object, key) {
   if (typeof object.value === 'string' && ['toLowerCase', 'toUpperCase'].includes(key)) {
     return { bits: object.bits, kind: 'string-method', method: key, target: object };
   }
-  if (object.kind === 'env') return key === undefined || secretKey(String(key)) ? { bits: SECRET } : clean();
+  if (object.kind === 'env') return key === undefined || isSensitiveEnvironmentKey(key) ? { bits: SECRET } : clean();
   if (object.kind === 'map' && ['get', 'set'].includes(key)) return { bits: object.bits, kind: `map-${key}`, target: object };
   if (object.kind === 'Object' && ['values', 'entries'].includes(key)) return tagged(`object-${key}`);
   if (object.kind === 'Array' && ['of', 'from'].includes(key)) return tagged(`array-${key}`);
@@ -278,8 +288,10 @@ function createFlowAnalysis(files) {
           Boolean((callee.bits | value.bits) & (SECRET | ENV | REMOTE)));
         return merge(...callee.alternatives.map(fn => callValue(node, fn, args)));
       }
-      if (callee.kind === 'require') return load(args[0]?.value);
-      if (callee.kind === 'builtin-loader') return load(args[0]?.value);
+      if (['require', 'builtin-loader'].includes(callee.kind)) {
+        if (typeof args[0]?.value !== 'string') gap('dynamic module load', node);
+        return load(args[0]?.value);
+      }
       if (callee.kind === 'require-factory') return tagged('require');
       if (callee.kind === 'reflect-get') return property(args[0] || clean(), args[1]?.value);
       if (['reflect-apply', 'reflect-construct'].includes(callee.kind)) {
@@ -770,4 +782,4 @@ function createFlowAnalysis(files) {
   }
   return { analyze };
 }
-module.exports = { createFlowAnalysis };
+module.exports = { createFlowAnalysis, isSensitiveEnvironmentKey };
