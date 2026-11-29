@@ -1,0 +1,42 @@
+pkgxray: SAFE
+pkgxray: BLOCK
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: REVIEW
+✔ Action applies both verdict policies and fails closed on scanner errors (14.326334ms)
+✔ Action rejects manifest symlinks outside the workspace (1.510417ms)
+✔ Action audits an auto-detected manifest with the real bundled CLI (110.965916ms)
+✔ Action owns its threshold when a project disables CLI failures (160.818084ms)
+✔ a dep with a newer flagged version surfaces in updateAvailableFlagged, exit unchanged (13.307291ms)
+✔ --fail-on-available-updates makes a flagged update count toward the exit code (11.007166ms)
+✔ --fail-on-available-updates with a review-only flagged update yields exit 3 (12.021458ms)
+✔ a dep already on latest reports nothing for version drift (5.825917ms)
+✔ a newer version that guards clean is updateAvailableSafe (5.703333ms)
+✔ registry error puts the dep in version-drift unknown, not a false 'no update' (7.951542ms)
+✔ when EVERY newer candidate's guard errors, it is NOT reported as a clean update (3.138875ms)
+✔ version drift can be turned off entirely (2.230958ms)
+✔ one SAFE candidate cannot mask an unknown candidate in either order (8.425584ms)
+✔ known BLOCK is retained alongside unknown candidates and wins the strict exit (3.493167ms)
+✔ upgrade finding deltas use the fresh pinned scan, survive JSON, and do not auto-approve (5.0525ms)
+✔ unknown registry is informational normally but fails an explicitly strict update check (10.039417ms)
+✔ invalid evaluator verdict cannot replace the pinned verdict baseline (4.686666ms)
+✔ SAFE cannot contradict mandatory assessment coverage for candidates or pinned baselines (14.683333ms)
+✔ a new cited finding is surfaced even when both verdicts stay REVIEW (1.40375ms)
+✔ line movement, rationale edits and finding order do not invent changes (0.132667ms)
+✔ severity changes, different cited bytes and duplicate instances remain visible (0.182625ms)
+✔ incomplete, unmatched or missing assessment context cannot claim disappearance (0.160333ms)
+✔ partial baseline still yields new observations, without claiming removed risk (0.102917ms)
+✔ behavioral coverage and mandatory holds cannot be hidden by completed source/CVE checks (0.156084ms)
+✔ missing and malformed finding arrays remain unavailable, not empty (0.120792ms)
+✔ finding detail caps retain totals and declare truncation (7.70025ms)
+✔ authored upgrade calibration gates real scanner findings and benign lookalikes (25.605792ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.131583
