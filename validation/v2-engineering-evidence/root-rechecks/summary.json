@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "testedCheckoutCommit": "4483472bd6cea8656ebd2a15126c4ab2a702f2c2",
+  "runtimeSourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "runtimeBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "scope": "Local macOS general regression, lint, generated browser/website checks; not Linux acceptance or native portability proof",
+  "commands": [
+    {
+      "command": "npm test",
+      "exit": 0,
+      "total": 1532,
+      "passed": 1527,
+      "failed": 0,
+      "skipped": 5
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/build-browser-extension.js --check",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/build-website-scanner.mjs --check",
+      "exit": 0
+    },
+    {
+      "command": "node --test test/browser-parity.test.js",
+      "exit": 0,
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm run test:docs",
+      "exit": 0,
+      "total": 11,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 1
+    }
+  ],
+  "generalSkipReasons": [
+    {
+      "test": "proxies a real tarball from registry.npmjs.org",
+      "reason": "PKGXRAY_PROXY_E2E is not 1; live opt-in test"
+    },
+    {
+      "test": "published README and reference commands work from a clean directory",
+      "reason": "PKGXRAY_DOCS_NETWORK is not 1; live opt-in test"
+    },
+    {
+      "test": "enforced install explicitly rejects Windows instead of silently weakening checks",
+      "reason": "macOS host; Windows-only assertion"
+    },
+    {
+      "test": "real Sigstore accepts signed historical bundle and rejects mutated signature and signer policy",
+      "reason": "PKGXRAY_TEST_SIGSTORE is not 1; opt-in external test"
+    },
+    {
+      "test": "held historical npm archive supplies signer policy from acquired package bytes",
+      "reason": "PKGXRAY_TEST_SIGSTORE is not 1; opt-in external test"
+    }
+  ],
+  "browserFix": "Builder includes the unchanged direct HTTP syntax helper; factory-local TextEncoder UTF-8 byte counter; generated browser and website artifacts regenerated. Syntax controls, real report findings and multibyte/unpaired-surrogate byte budgets match Node without Node globals. Core runtime BUILD_ID unchanged.",
+  "paidJevRequests": 0,
+  "logs": {
+    "browser-build.log": "ee3a066680a758bd554fa59cd0408b43beeb3859740a82850a81e8125a27d34f",
+    "browser-parity.log": "19b2dba236b191a354176ca738a6d74a67ad1f864aed2df8671a1dad74e9cd5f",
+    "docs-tests.log": "74ece171d2b402ed9e6fd1d11d87845f4ea9395d7ee7e1ff5f2a628416e63f3c",
+    "general-tests.log": "a42bfb8c50c1706a6ee91c44404a557f80487e2c5ccab07e4161ee9dcaf83884",
+    "lint.log": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "website-build.log": "a1cacf4b59d4f115e6579b42a7aa8c3b349f59d885b3e26a307cfa79eea77282"
+  }
+}
