@@ -1,0 +1,774 @@
+{
+  "schemaVersion": 1,
+  "method": "Independent retained-file rehash, frozen expectation comparison, Ed25519 signature and canonical identity checks, main process exit recovery and executable/INET trace audit; no runner success flags trusted.",
+  "pins": {
+    "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+    "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+    "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651"
+  },
+  "counts": {
+    "cases": 60,
+    "kits": 15,
+    "snapshots": 30,
+    "publicFiles": 105,
+    "artifactDeclarations": 39,
+    "producerTraces": 60,
+    "verifierTraces": 15
+  },
+  "passed": 60,
+  "total": 60,
+  "skipped": 0,
+  "sourceCommits": {
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json": "d88cb95a41a1454a0528418d97bb441fad35bf3a",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json": "d88cb95a41a1454a0528418d97bb441fad35bf3a",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json": "d88cb95a41a1454a0528418d97bb441fad35bf3a"
+  },
+  "reportSha256": {
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json": "77064002bef14237ee712d9da358ce1a7149d1f203881a7ed12d437fcb23482f",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json": "b0f04e4e638ae1603d0e39618825484872c0f6e84708c3cd4f6b8b976215c5c4",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json": "a04d2a93b7bf7791cac2586e0dc228340441d0fe3c3c80a7b8b9b3dea67a3f02"
+  },
+  "limitations": [
+    "Original Git objects, source archives, local vulnerability feed and original input/output trees are not retained; commit-to-project binding, archive-byte integrity, input immutability, negative no-publication and previous-output preservation remain harness-attested.",
+    "Public artifact declarations are checked for signed internal consistency; no source archive bytes were independently rehashed.",
+    "Trace coverage is limited to retained network/execve syscalls; no independent mount/kernel attestation is retained.",
+    "Historical signatures and intervals do not reauthorize expired trust or prove current revocation status."
+  ],
+  "rows": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-001",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "680b526e702248b792b6178f1f73f80a1eef81b2fd11d6873919ee7db76daf14"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "96ac2747fe5fab05f426f40dc1ec92552873021d2c072d0d0e0e509d6d65c3c0"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-002",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 43,
+        "sha256": "fbdc4514befa0966cf0a65015c45d63910d6423a84b39bf90bd4490c2a82e57b"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "debe7d3d3c3b445a7e66c73ef382c258ac27d23fb4130906945ebfd052b46a0e"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-003",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 38,
+        "sha256": "cdcd4a084bff7d1ec33911e795837613401b97f1292eed09a72f882de8743073"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "df147ffbe163ef1cc131a0ccbb136e4a2f95a816e8b7db8de54697ce81fc823a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-004",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "af1b60763da9cc0d049886dd68dea508390f7c5adfd214c293b11b504483939b"
+      },
+      "verifierTrace": {
+        "exit": 2,
+        "execs": 23,
+        "sha256": "f83f37ba38a125c0ca0188c4fa222226851c652c6526b25aa57a0d6e1e17416e"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-005",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "78f31acd49a027693ae031c66170e96a4a07b3ac0dccbd06c089d82ed948a1be"
+      },
+      "verifierTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "f477cac24d87c5631018fe9304960a84a6f79fb7830b09c60cd21e01bb1b4452"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-006",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "3649c74ab8676b0774cbf0389798f5d27b28b0d2174db859ce236ab4be68894f"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-007",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 16,
+        "sha256": "6131d4f4f11bf2d00f7237468d4945b872bbb74181d92846e391a741e5b80a97"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-008",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "c971d722ee38109e5f8d964c57259e36296a5939db1f462d639a478bdde5372c"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-009",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "2b6065b7f0205d0c1bc7de226b205ca1bf9be8039f73f371a03bf0ace700d9d3"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-010",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 28,
+        "sha256": "f30bf618161922934202f7ec8e3e2006027d1a39c2b79daf4e532ed6653a4971"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-011",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "0cca6b6426299b8a325c9253c52cd503fe9b0b343c5a90d57dec9b6684b44083"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-012",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "5b429fd532a56398cc21bda761731eefcb096a862ba8e76f0fb5a29f4a4f6423"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-013",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "26b823104f693ba055fb803e6239e106c20ded207c7747eaa742939e0b80dcf5"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-014",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "02494cd42e85a5581ac916245d34945d3d6cefc21bb3cf4fe4930b6d90c98520"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-015",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "a16dc97ad8bb27909f214bbf5c5daea2da07d6c1967b609d26958ab446a47e4b"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-016",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "da3c10665279ade7668938927029a10f45e478032e53fd37c2f682c96539ba17"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-017",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "0a100231473e77c3dbaff5414aa9a52ab04ac009cbbcb7f9d7934640e2926c1b"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-018",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "b2e0dd24a2eafb08531b345bd73a25971aad5d9f837a6ab16fe188a86055d94d"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-019",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "f49c6f74fb6ffe0b853b7dcc6135621aed785677195493f865bca2036474c153"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-1.json",
+      "id": "TP-020",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "fa33faf6031c9f3c3506ac6011e8258e2dfbbb3e8b07a9e57e24b9a24f6ee789"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-001",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "e4550d4beb0185626bc934fbcb817edcd820d65f2971daa67fd9d6d39537dcb2"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "77ffe0e89a0685d6cf3ebb3670d6e0c60347703819b72e5fb82eba211eb9d699"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-002",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 43,
+        "sha256": "2e612d612eae0ecee632fa6ad9a508d90acfeed74a6c31193ad67b5bf640764f"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "12ab2ece0a2818d4da1e199ef1fb5128299bdb2e6b3f857f1809bc803f26411a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-003",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 38,
+        "sha256": "e6b264a6b99288fb7eeed61d709bc25cb913dad1de14443b6067d3543a931c4c"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "ee7bdf9d5b30d18def95bae2033a5e42e1a21d4cdb0ff7a53ecbb2134511b71b"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-004",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "05c83e66e76f27d358e1c6c0d6d73d9eabc7add38ccf0e4c2cc69df6497e9d46"
+      },
+      "verifierTrace": {
+        "exit": 2,
+        "execs": 23,
+        "sha256": "e69f83f9eda8fd9834beb572af3a241795c7fd4f600bdd5356ac8b9c7c2a00de"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-005",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "c917099ab97a4235485476dd0d38d79a84bddc16076c5d1d767dae0f6ffaa053"
+      },
+      "verifierTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "e7826011755fabce47d83352b20b0d21aeb367a60966587e597be797bd471c01"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-006",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "240ff0eb3bef2a50e01c6c9437ac6dbf7b981fea69388242829cd9b853190a34"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-007",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 16,
+        "sha256": "1deba52f7e778f642de47e01b8cccf17e035785488f3318656c5edeab3068370"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-008",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "8803f2a15a6db7cfcd579fa2c0ba6ebb3aa1b9ddb5bffca161ff6c5469827081"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-009",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "168a8fe8a48a2b01122d0318aec23d9675037db8d9105f1d2c44bfc50973cc0a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-010",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 28,
+        "sha256": "c2d199850d2eb895317c71d730bc56fdb1af94de909c0ffffd0de052403dcaab"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-011",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "794f45e58b8d2005eac54851591c018ca0a3a3c7a83e572a1baa4864e762b165"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-012",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "4b4ee13d4445b3458f362cf6e45f7cec9a6efd1ea124c6dbde8c57ea4c5041df"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-013",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "6ba0ff314c9b74964f73d4b07e167dd439230a2fd3e37db66906424bb8a0b8bd"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-014",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "94fc08d3cef02f783bc8c2ad6035acc6f328e64ca916c46d1662fe604c0ec2f2"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-015",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "dd2432120db1319a1ac16ab2f8d5611c1afa5628e230af50bb8fb2e2da3e8fa3"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-016",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "44f7791cdd1970a747f40de1d165c0022024f3464ceef0eb62ec1d7a197a27e7"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-017",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "23a875f3e0281928aed229b160275506df8d772cd5571bd7f581f86a7d4c58ae"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-018",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "4df7347d7b89952993c06f6bdc79e857dd1c47a5a78091fe87f170e7b94b8d08"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-019",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "e50ff0b482014c089b784e4a983f1623b1ee4b98f356fefe134f70167d5ab3bd"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-2.json",
+      "id": "TP-020",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "eacb43d8347e56249199a36a88b9f2ce518ae96f8ad6d0aaa578ad801ca7e5d7"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-001",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "79c53a79238573b93dbcec47af027a5b892e0504e71c80369c6e8f43cd0663fe"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "414998f7e0035c32504cde2026d3a3ade43ca32c3c984d213ff2ad4db40bb016"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-002",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 43,
+        "sha256": "6e1d6438b86ac2d3b21086c57919a3867ce805bf23bed5c57fe8521cd07a9264"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "d08d6e3bd820171feed8eaf677db752d532c6092b97e3bd9ee5e1b27680fe22c"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-003",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 38,
+        "sha256": "7f953a9c9c1de4e1c4f05dad31375e7723c4d973d093546e8e3fa6ca70f6e3e5"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "0deec88f8a1c6fca9cafddfae95bfc7c8e78fb6254d208cea791805b46b59d85"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-004",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "4c143fdd58b2e708ffa939f173203ebfdfaa62e6f3d80c23ffff4f80ac0f4a23"
+      },
+      "verifierTrace": {
+        "exit": 2,
+        "execs": 23,
+        "sha256": "0cade43daff7025285fc768fce1a63b5003a7b3fff6c189a51cd08cf9905c6c2"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-005",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "c82d241a83d02ca8727c8adf2d4697801de402844c9f17b0c04e38ff5200ec72"
+      },
+      "verifierTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "5f381d2900422546cbc80e70229fc236d5f0ec5847d43aafaa9f8e7be43592f5"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-006",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "0bcfa79b12cfd01ef18b30849269047eeaa58c6996bc69b9b18318ea2c2d65c3"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-007",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 16,
+        "sha256": "38964c9143db403e9b6d11e75ab97e897e69bdf3c9908805813d05b0aef06224"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-008",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "cf40878a6811325acec3f1743e340aa61be37bfa1c1b623448d13f71164cafc7"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-009",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "5844f3ab919a8dbec05a8f83fc5b846e9c4bdf1a75f7344faac257e612189714"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-010",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 28,
+        "sha256": "9d7dce664ae2b49a385e6c818009db4d7806fdec060ff6a4bfac7b12626e6b0e"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-011",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "5367ca55a27afc9da68c9755535872c411dfe65d12874a8099218d1c48a559dd"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-012",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "c6718d10a243f5e2f748b814e9e6401499dfee133fd4cbf09d3f78bfbfb93c0d"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-013",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "3cf0c853a002e56e16dfeef5fea2913f39bb21b32a46019500158fa03f0cabe0"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-014",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "99670bf8bd9d4f1a9d7218ac1b7c3c01452bdae24cac1bf071f1115351f4eabe"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-015",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "8c7e78febf91f863f02e847301be2bc36a13e173a2e296e437128ea3a4023627"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-016",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "e24c5a29d5db454e2aa2fe2fe85ac31676031a5661ef8ea7664ca66d53881bc0"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-017",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "55ec71e3e32d4407661223e228daae0057a75c9f1b40d26711ff91ed869202f2"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-018",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "b7a4494ccee822081ded6518ea32b650033d8ae44e2046c53b454f0b826cb11c"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-019",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "ab187f8a5ed4e440105a06ce644b534bbbdffe0f7c049ba61ac83665b4071b06"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/validation/trusted-preparation-v1/final-3.json",
+      "id": "TP-020",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "9e46754c56abde0768ea71743c9f64dd1d30a0ea7ccd337ea6d55312f99ea545"
+      },
+      "passed": true,
+      "errors": []
+    }
+  ]
+}
