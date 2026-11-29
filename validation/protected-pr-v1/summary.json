@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "33718fc43e8e96861c89784937d80e49714de46a",
+  "testedCommit": "4f55d57955ce21b71f409b64258601134c1b7747",
+  "runtimeBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+  "image": {
+    "name": "pkgxray-protected-pr:local",
+    "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "baseline": {
+    "passed": 0,
+    "total": 23,
+    "unsupported": 23,
+    "skipped": 0
+  },
+  "candidate": {
+    "passed": 69,
+    "total": 69,
+    "positivePassed": 12,
+    "positiveTotal": 12,
+    "negativeRefused": 57,
+    "negativeTotal": 57,
+    "falseSafe": 0,
+    "expectedReasonsMatched": 69,
+    "inputTreesUnchanged": 69,
+    "noInetObserved": 69,
+    "noLifecycleObserved": 69,
+    "noHooksObserved": 69,
+    "executionWhitelistMatched": 69,
+    "skipped": 0,
+    "repeatRuns": 3
+  },
+  "p95ObservedDockerJobMilliseconds": 1477.4442920000001,
+  "timingScope": "Docker command wall time, includes startup/Git extraction/verification/strace, excludes host trusted preparation; not added install time.",
+  "portableInstallBundleSize": "Not measured: this observation verifier does not export/install npm bundles.",
+  "independentCryptoRecheck": "Final public operator trust keys were not retained; retained envelope/receipt bytes support digest rechecking only. Runtime signature checks are exercised by acceptance cases.",
+  "controlRemovalMutants": {
+    "detected": 2,
+    "total": 2,
+    "unsafeJobPassesObserved": 4
+  },
+  "nativeLinuxHostUidBranch": "unmeasured; added after captures, macOS-hosted LinuxDocker command unchanged"
+}

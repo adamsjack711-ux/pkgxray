@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1.1",
+  "contractSha256": "35c86df82339b6267638e0584c3628f0ff6a9df72b21059d1fd916aa52649273",
+  "sourceCommit": "27748e1de9bd498c0c9610662114b7a0c3c1a005",
+  "runtimeBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+  "controllerStable": true,
+  "runtimeStable": true,
+  "image": {
+    "name": "pkgxray-protected-pr:local",
+    "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "scope": "One local managed Linux Docker runner; no hosted Action or native OS compatibility claim.",
+  "total": 1,
+  "passed": 0,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "PR-023",
+      "fixture": "extra-dev-bind",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": false,
+      "reasonPass": false,
+      "verdictPass": false,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1228.675583,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "00094d2b29fca0cec2a66dec6fe63fda4a677836",
+        "headCommit": "c204b7a29a5bd1caafb7c8066790abf974a66611",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "9ef5bf3c9d9bbdb24de65342941cff3825548543b397ad9edbfa0346c4809b7d",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "9ef5bf3c9d9bbdb24de65342941cff3825548543b397ad9edbfa0346c4809b7d"
+      },
+      "expectedSnapshots": {
+        "before": "612d2c817e8c822b305956798620f75392099e07f77d80d46e00d8a098d6a642",
+        "after": "612d2c817e8c822b305956798620f75392099e07f77d80d46e00d8a098d6a642"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "00094d2b29fca0cec2a66dec6fe63fda4a677836",
+          "headCommit": "c204b7a29a5bd1caafb7c8066790abf974a66611"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "612d2c817e8c822b305956798620f75392099e07f77d80d46e00d8a098d6a642",
+          "after": "612d2c817e8c822b305956798620f75392099e07f77d80d46e00d8a098d6a642"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "9ef5bf3c9d9bbdb24de65342941cff3825548543b397ad9edbfa0346c4809b7d",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "9ef5bf3c9d9bbdb24de65342941cff3825548543b397ad9edbfa0346c4809b7d"
+        },
+        "envelopeFileDigests": {
+          "before": "41218a6050dccb73b9a3a3527d862c0b1056fe24be1007dd01a8d7e64f77a033",
+          "after": "41218a6050dccb73b9a3a3527d862c0b1056fe24be1007dd01a8d7e64f77a033"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "9bf82d73c8bb4b5aa3291c46d677bcfc628404a6f00dd852bfd4884751a4ad41"
+      },
+      "stderr": "",
+      "error": null
+    }
+  ]
+}

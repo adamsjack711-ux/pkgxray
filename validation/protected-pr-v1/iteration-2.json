@@ -1,0 +1,2053 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1",
+  "contractSha256": "db1a80479b04d92d36744f1797c784e14352f7ab4757392a988d7ba9f2192a7d",
+  "sourceCommit": "112628d00eefbd875866189193c770db1299c321",
+  "runtimeBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+  "controllerStable": true,
+  "runtimeStable": true,
+  "image": {
+    "name": "pkgxray-protected-pr:local",
+    "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "scope": "One local managed Linux Docker runner; no hosted Action or native OS compatibility claim.",
+  "total": 22,
+  "passed": 22,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "PR-001",
+      "fixture": "unchanged",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1232.448625,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "d7b5da39326b3248d4f1e9d37a2e51ea7ad606ef",
+        "headCommit": "99bae47c946d1c4cf76b18d461215ca883e88785",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "b95b590e0f82e2557b391e61dd2f0b6b44e9d8fb411d07f470827d90a3d94d6d",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "b95b590e0f82e2557b391e61dd2f0b6b44e9d8fb411d07f470827d90a3d94d6d"
+      },
+      "expectedSnapshots": {
+        "before": "4dc357a1631d5b1f2052708cd4e8e3d08d3aa85487d579173be884ae1bd2b39f",
+        "after": "4dc357a1631d5b1f2052708cd4e8e3d08d3aa85487d579173be884ae1bd2b39f"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "d7b5da39326b3248d4f1e9d37a2e51ea7ad606ef",
+          "headCommit": "99bae47c946d1c4cf76b18d461215ca883e88785"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "4dc357a1631d5b1f2052708cd4e8e3d08d3aa85487d579173be884ae1bd2b39f",
+          "after": "4dc357a1631d5b1f2052708cd4e8e3d08d3aa85487d579173be884ae1bd2b39f"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "b95b590e0f82e2557b391e61dd2f0b6b44e9d8fb411d07f470827d90a3d94d6d",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "b95b590e0f82e2557b391e61dd2f0b6b44e9d8fb411d07f470827d90a3d94d6d"
+        },
+        "envelopeFileDigests": {
+          "before": "b9cb3c02e4d41d2437e93b562edc0368b9f29c176e23302bb35cea646c09e3d2",
+          "after": "b9cb3c02e4d41d2437e93b562edc0368b9f29c176e23302bb35cea646c09e3d2"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "9fbe69fb35a729345adfde077ae0f7bd1b0453ab0d8b1a53b895715bb8bacb54"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-002",
+      "fixture": "transitive",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1214.0978750000002,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "7f6418dd70f549be5052739609aaeb1937ec21a9",
+        "headCommit": "01585c3246dbe0db31197e03058f9e5a17c1d827",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "30f44396265e7bdb05340ddb2850ada6723aab8b31f6b106ca299c59b14d3c64",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "30f44396265e7bdb05340ddb2850ada6723aab8b31f6b106ca299c59b14d3c64"
+      },
+      "expectedSnapshots": {
+        "before": "65194b3c5d5623b42691eb8c7ee88fce492d5de11814a0c6644553787e271562",
+        "after": "65194b3c5d5623b42691eb8c7ee88fce492d5de11814a0c6644553787e271562"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "7f6418dd70f549be5052739609aaeb1937ec21a9",
+          "headCommit": "01585c3246dbe0db31197e03058f9e5a17c1d827"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "65194b3c5d5623b42691eb8c7ee88fce492d5de11814a0c6644553787e271562",
+          "after": "65194b3c5d5623b42691eb8c7ee88fce492d5de11814a0c6644553787e271562"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "30f44396265e7bdb05340ddb2850ada6723aab8b31f6b106ca299c59b14d3c64",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "30f44396265e7bdb05340ddb2850ada6723aab8b31f6b106ca299c59b14d3c64"
+        },
+        "envelopeFileDigests": {
+          "before": "c57e37a369019513400a74c777424c377b5517d60c796ee4fa9875d0869e56c8",
+          "after": "c57e37a369019513400a74c777424c377b5517d60c796ee4fa9875d0869e56c8"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "05e821ea61c039e1df41655ca416671a13a9e3cd27f7d4d2b9d30c430411e36e"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-003",
+      "fixture": "safe-change",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1218.2402079999997,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "ab88470c5a9eeddff6b370efe19944e121ccb9c2",
+        "headCommit": "c3f9aa4665c8425af73b687c8366960d2c65bedd",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "2eca2968f09382f5bbe09491c677d8ceb2dff6cf7d595e77b7a4d6b98d5a41a7",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "992a04d561d2ff9ed0a007576158c18672e29c66eb60608cc84ebc09caee5e16"
+      },
+      "expectedSnapshots": {
+        "before": "498b85c43dafc4e026927009b4f777a63de66a39303d23653e3db7dc1b1fbfcd",
+        "after": "277f559f1fb5eaca8b52f5184a4634c185492f4e16e01f773af12fecfd2ed41a"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "ab88470c5a9eeddff6b370efe19944e121ccb9c2",
+          "headCommit": "c3f9aa4665c8425af73b687c8366960d2c65bedd"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "498b85c43dafc4e026927009b4f777a63de66a39303d23653e3db7dc1b1fbfcd",
+          "after": "277f559f1fb5eaca8b52f5184a4634c185492f4e16e01f773af12fecfd2ed41a"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "2eca2968f09382f5bbe09491c677d8ceb2dff6cf7d595e77b7a4d6b98d5a41a7",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "992a04d561d2ff9ed0a007576158c18672e29c66eb60608cc84ebc09caee5e16"
+        },
+        "envelopeFileDigests": {
+          "before": "6a12ff578878121d46e128b6bf3b2e9ea600a80fa62f5970342a9f5a51e86ed4",
+          "after": "9a157066250b158228b98bc4774807a44733ff4b28aa9c28aac5c70959fedc42"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "d1013b0e1154fa814b6afc0e3607816e5d3b89eb89d9328333d363c34a084964"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-004",
+      "fixture": "policy-block",
+      "expected": {
+        "exit": 2,
+        "reason": "PR_REVIEW_BLOCKED",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "exit": 2,
+        "reason": "PR_REVIEW_BLOCKED",
+        "reviewReason": "UPDATE_POLICY_BLOCK"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1223.606041,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "0d35dc930091dd0ff39134b495a7c49cb0d7eca4",
+        "headCommit": "237902f267bc848205fbce9cd3b7478160c985f5",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "d41f33870022e2891760c0f8334eae151d3630ff8966d31754aebf6a5b2fc032",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "9e19618076e95c264e43c294fb8f7278051facde67d5695f5e36d32fc14e2e43"
+      },
+      "expectedSnapshots": {
+        "before": "bdd5e54d21152af5ea9b130c06a37f68941ddcb5a74771004c6f851269d456cb",
+        "after": "7be8fbd7b0116b6340de5ccaf72dd47e1bf809cb49e3911df33babcf66407ae1"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_BLOCKED",
+        "verdict": "block",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "0d35dc930091dd0ff39134b495a7c49cb0d7eca4",
+          "headCommit": "237902f267bc848205fbce9cd3b7478160c985f5"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "bdd5e54d21152af5ea9b130c06a37f68941ddcb5a74771004c6f851269d456cb",
+          "after": "7be8fbd7b0116b6340de5ccaf72dd47e1bf809cb49e3911df33babcf66407ae1"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "d41f33870022e2891760c0f8334eae151d3630ff8966d31754aebf6a5b2fc032",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "9e19618076e95c264e43c294fb8f7278051facde67d5695f5e36d32fc14e2e43"
+        },
+        "envelopeFileDigests": {
+          "before": "c004d4ecfcaf631fdb2b02b8791af4fb9c01ee732bd3fc24b3167755effb0014",
+          "after": "d316f21431a08494c0a9ebb3c65e36551ef5b7c86855a5923176418861d2c44a"
+        },
+        "reviewReason": "UPDATE_POLICY_BLOCK",
+        "decisionSha256": "4b081017702953f2992f5d06cbfa19f3602e4f11f1e58dd4de1fef1bdd5c7996"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-005",
+      "fixture": "policy-review",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_REQUIRED",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_POLICY_WARN"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_REQUIRED",
+        "reviewReason": "UPDATE_POLICY_WARN"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1213.8604589999995,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "368a0f400bda6dd8f15b91c8d41c549369139c38",
+        "headCommit": "04a75b0f58c636e7c537360bce046f672f273995",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "6137bb8fb908c8daf08f592120b5774e6eeba8452199208ba716af9f7cc37d46",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "1cd7b4b6e498c11bb4d79dc5a929cad36b89c940f83c36a24a2f91f18f06c0c7"
+      },
+      "expectedSnapshots": {
+        "before": "3293c27e54888ae7199bf3917c9f1416dc80f643c70dbcc0d80538fb040e4f6e",
+        "after": "1c264bb07b2f39fc65b043d6e08f719ec99abfd85d9e110309ccb690d5832cb2"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_REQUIRED",
+        "verdict": "review",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "368a0f400bda6dd8f15b91c8d41c549369139c38",
+          "headCommit": "04a75b0f58c636e7c537360bce046f672f273995"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "3293c27e54888ae7199bf3917c9f1416dc80f643c70dbcc0d80538fb040e4f6e",
+          "after": "1c264bb07b2f39fc65b043d6e08f719ec99abfd85d9e110309ccb690d5832cb2"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "6137bb8fb908c8daf08f592120b5774e6eeba8452199208ba716af9f7cc37d46",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "1cd7b4b6e498c11bb4d79dc5a929cad36b89c940f83c36a24a2f91f18f06c0c7"
+        },
+        "envelopeFileDigests": {
+          "before": "20e9ba456b7e81b926eb50a6756ec14d23c63486ad9ab7060caa138a255db125",
+          "after": "82cb18f818a354c446890588b002bb915f810eb5707f8267ee5bdae751bba060"
+        },
+        "reviewReason": "UPDATE_POLICY_WARN",
+        "decisionSha256": "060e5b4b32268739bd3713b0b3f23522953e817a5138cc7e12f6599121fe8524"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-006",
+      "fixture": "bad-envelope",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_INVALID"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_INVALID"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1111.793416999999,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "e146bad4488427a7ca23f4dd304ba4bb56895a4e",
+        "headCommit": "a6475717a6f2c6fa6fca5226f4a37766935c2389",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "3980f014599680ef0e0551925c73a6b8a06ef1b6bdc367a4c5ff2fa119f0ea98",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "3980f014599680ef0e0551925c73a6b8a06ef1b6bdc367a4c5ff2fa119f0ea98"
+      },
+      "expectedSnapshots": {
+        "before": "a0780c14594b9447501c1260c238eb5737e16a2063236d3bf5d7366ab1f11d18",
+        "after": "a0780c14594b9447501c1260c238eb5737e16a2063236d3bf5d7366ab1f11d18"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "e146bad4488427a7ca23f4dd304ba4bb56895a4e",
+          "headCommit": "a6475717a6f2c6fa6fca5226f4a37766935c2389"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "3980f014599680ef0e0551925c73a6b8a06ef1b6bdc367a4c5ff2fa119f0ea98",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "3980f014599680ef0e0551925c73a6b8a06ef1b6bdc367a4c5ff2fa119f0ea98"
+        },
+        "envelopeFileDigests": {
+          "before": "69cb18c1151284aa03aa4e6840be1940f366267b30a7e9a64330cd76c68d8bb4",
+          "after": "3f5364ec62d000f92e5939aa61ea354e20642536afa73ad417e16d6135b85b7a"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_INVALID",
+        "decisionSha256": "6792f5a4f61dde38c299d8521b4f8a7ec322e01f7faee8cf3075e45e44ca2550"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-007",
+      "fixture": "bad-signature",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1136.2960420000018,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "02754a0d9034850e46d76cf526851c4dec97755c",
+        "headCommit": "f84d5f114f6d2b7cf1fe8a8ab3bb323ab8a9c4c7",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "beb6e70f2a10eb99eb42a1d4aa539cd33005ee371be46f107f14796a54dd6755",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "beb6e70f2a10eb99eb42a1d4aa539cd33005ee371be46f107f14796a54dd6755"
+      },
+      "expectedSnapshots": {
+        "before": "34f796f2ebd709df79e045ccc4e98aa0718df1ca3dd1155ee60b737d4f1af9d5",
+        "after": "34f796f2ebd709df79e045ccc4e98aa0718df1ca3dd1155ee60b737d4f1af9d5"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "02754a0d9034850e46d76cf526851c4dec97755c",
+          "headCommit": "f84d5f114f6d2b7cf1fe8a8ab3bb323ab8a9c4c7"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "beb6e70f2a10eb99eb42a1d4aa539cd33005ee371be46f107f14796a54dd6755",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "beb6e70f2a10eb99eb42a1d4aa539cd33005ee371be46f107f14796a54dd6755"
+        },
+        "envelopeFileDigests": {
+          "before": "b53da7fce94de25055c38c9a2c03b59fad4e0f016e0a3976c60e98bdd069c90d",
+          "after": "60021653a92691f04ddc241f472250a337621f4e9dfd830c3800b5ac15cc58c7"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+        "decisionSha256": "ecd6e75e59fe80a64930b851d16f5b4fbe34dc8989e74786c2f1deac23825e0d"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-008",
+      "fixture": "stale-snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_STALE"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_STALE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1157.0013749999998,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "d1509fa196eef87fb014a1d09262b28dfdb9dbd8",
+        "headCommit": "7513b71aa4d500d4f1239ee105c0833360e243b8",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "b163276de925060c40a91a586ec4e90c3738bd88a812e42e9eba3c80505675a4",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "b163276de925060c40a91a586ec4e90c3738bd88a812e42e9eba3c80505675a4"
+      },
+      "expectedSnapshots": {
+        "before": "82c2b38cba0fae883f2f6fbbdf3ad104454c24e3941e1e608e4e4e0eda283a33",
+        "after": "82c2b38cba0fae883f2f6fbbdf3ad104454c24e3941e1e608e4e4e0eda283a33"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "d1509fa196eef87fb014a1d09262b28dfdb9dbd8",
+          "headCommit": "7513b71aa4d500d4f1239ee105c0833360e243b8"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "b163276de925060c40a91a586ec4e90c3738bd88a812e42e9eba3c80505675a4",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "b163276de925060c40a91a586ec4e90c3738bd88a812e42e9eba3c80505675a4"
+        },
+        "envelopeFileDigests": {
+          "before": "f07f2b2feb2d7f3156706f629f61e38aeba8020705fe31790b2817c62ce722a0",
+          "after": "3270d30fed32dbee60f544d786c30bb6ae4bee1a1eb7f2306a3976832fdf0083"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_STALE",
+        "decisionSha256": "6ee89b4eb6b8df7fbb8a3e8f523c655a56b2691943861dc6797dca987315bc18"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-009",
+      "fixture": "revoked-snapshot",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_REVOKED"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_REVOKED"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1169.4802920000002,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "fb29eef1c475b40c83903e2f76e3e4543c692077",
+        "headCommit": "bf9725d65e4ccbde19ec4d4fc00bcceacc64a40f",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "46198b2bc37072e6438c931d9eab520f255a6b85b6d7b4f40da923d9c7d5bc45",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "46198b2bc37072e6438c931d9eab520f255a6b85b6d7b4f40da923d9c7d5bc45"
+      },
+      "expectedSnapshots": {
+        "before": "236057218a11bbca8ac7a6ebf14269685682db2ad21920b5f0506e9bf9caab70",
+        "after": "236057218a11bbca8ac7a6ebf14269685682db2ad21920b5f0506e9bf9caab70"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "fb29eef1c475b40c83903e2f76e3e4543c692077",
+          "headCommit": "bf9725d65e4ccbde19ec4d4fc00bcceacc64a40f"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "46198b2bc37072e6438c931d9eab520f255a6b85b6d7b4f40da923d9c7d5bc45",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "46198b2bc37072e6438c931d9eab520f255a6b85b6d7b4f40da923d9c7d5bc45"
+        },
+        "envelopeFileDigests": {
+          "before": "fd8e65865bebc462dd0fd9f17b58998362385fae6e0d8852708c082823a5066d",
+          "after": "fd8e65865bebc462dd0fd9f17b58998362385fae6e0d8852708c082823a5066d"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_REVOKED",
+        "decisionSha256": "880fd923ab8f7662133cbb3205bb63655b77cc79a06a61ade8598c7ac52f8a5c"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-010",
+      "fixture": "wrong-base",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1150.8152919999993,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "bf8299d54255993b413514ae8b43fda5c06adfd0",
+        "headCommit": "3b64af2a1faa60de527be7e405cab924ee276f11",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "24e09a670ae0bceba6ecde7c86642b4bead62295b35edb200902ca15b89c3518",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "24e09a670ae0bceba6ecde7c86642b4bead62295b35edb200902ca15b89c3518"
+      },
+      "expectedSnapshots": {
+        "before": "4c389b9c94f86b234ed14fc23ba068929d44f3768fa6247dd54f10c3a9e344f0",
+        "after": "4c389b9c94f86b234ed14fc23ba068929d44f3768fa6247dd54f10c3a9e344f0"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "bf8299d54255993b413514ae8b43fda5c06adfd0",
+          "headCommit": "3b64af2a1faa60de527be7e405cab924ee276f11"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "24e09a670ae0bceba6ecde7c86642b4bead62295b35edb200902ca15b89c3518",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "24e09a670ae0bceba6ecde7c86642b4bead62295b35edb200902ca15b89c3518"
+        },
+        "envelopeFileDigests": {
+          "before": "abd63d3fe9b351c014716cd9d58d4011e904bc105d2a51b2b439ed619065ef60",
+          "after": "348a3bbea68729c5140528174e99832b1c5b61afdfdc370e0aee821dad2ba581"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+        "decisionSha256": "2fc32a8de04794ce59c604db8f58f0740199920b86af1430bc92b4bcde4264f6"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-011",
+      "fixture": "wrong-head",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1205.5179579999985,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "c65fa84dad5964122bba981b238e79193e32a57b",
+        "headCommit": "1f55c9d6faee6abb3281ee0e1c908809f62b8279",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "01a0c57981c7cfd53e94e818b1166573e203c600809da006324c0c86c3453ba5",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "01a0c57981c7cfd53e94e818b1166573e203c600809da006324c0c86c3453ba5"
+      },
+      "expectedSnapshots": {
+        "before": "d8637b7e5a3963474222073b9d4ab5e6047f64ddf4e4644d76aa0be73e4bf23a",
+        "after": "d8637b7e5a3963474222073b9d4ab5e6047f64ddf4e4644d76aa0be73e4bf23a"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "c65fa84dad5964122bba981b238e79193e32a57b",
+          "headCommit": "1f55c9d6faee6abb3281ee0e1c908809f62b8279"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "01a0c57981c7cfd53e94e818b1166573e203c600809da006324c0c86c3453ba5",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "01a0c57981c7cfd53e94e818b1166573e203c600809da006324c0c86c3453ba5"
+        },
+        "envelopeFileDigests": {
+          "before": "3ce135cfba7de29b969b0a6a8529e7fa50827d076d6136d69885f89c898ea96b",
+          "after": "6504d8d7c92be9377b332e209dd6b5de81b2cb56d1a0004c22576823fb9716d5"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+        "decisionSha256": "2cd8c060ec0bb73574970dfd871ef708bfacd4e7a014106b81d83ba0162d1bfb"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-012",
+      "fixture": "mutable-operator",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 1,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 287.4236669999991,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "75eee8fcfdac81ef74b48b04b7280f51183890b0",
+        "headCommit": "626c7d3d21d046482bf9932fe0b8eeb845d853b5",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "bf8d0dacbabefe18cb47630fa6ee442d52c73c3582880f96a5d56d2f3c5f9d67",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "bf8d0dacbabefe18cb47630fa6ee442d52c73c3582880f96a5d56d2f3c5f9d67"
+      },
+      "expectedSnapshots": {
+        "before": "42fcc87dbaca8cb34c7e65b5b257e40cf7a2206d9a238db69328a77ecca861e6",
+        "after": "42fcc87dbaca8cb34c7e65b5b257e40cf7a2206d9a238db69328a77ecca861e6"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": null,
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "d44abef3444fb055acaf172de44cbc70adbe2d318ded15263379ea32704fe642"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-013",
+      "fixture": "mutable-scanner",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 1,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 291.67654200000106,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "99d7a0f8a9bbf276f7ca515242a9653d1b2d58ce",
+        "headCommit": "4e5412f3e74f4e91721e737d771b9c1ab05b2dd0",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "051822564c16f255ee86b6acc10093e84b5e7307e0e6d5d18628677931165ba3",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "051822564c16f255ee86b6acc10093e84b5e7307e0e6d5d18628677931165ba3"
+      },
+      "expectedSnapshots": {
+        "before": "c66ab81da03daa559e25bfe94d5d2de1a7f156430adbb518ec0beaacc917d4aa",
+        "after": "c66ab81da03daa559e25bfe94d5d2de1a7f156430adbb518ec0beaacc917d4aa"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": null,
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "d44abef3444fb055acaf172de44cbc70adbe2d318ded15263379ea32704fe642"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-014",
+      "fixture": "mutable-repository",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 1,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 294.39483400000245,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "5a0bff06fd60ee75cc7bdf915836f41ec44890b0",
+        "headCommit": "e211eeb285060c69b4ca9772932273148eef7ca4",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "650bc53fe0e0dc78171840ab6a84daa5e72311a070cc3b38bc4f631646f76422",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "650bc53fe0e0dc78171840ab6a84daa5e72311a070cc3b38bc4f631646f76422"
+      },
+      "expectedSnapshots": {
+        "before": "fb0ecf1f2aa1707c584cbed88968973242a047fa5ff7e4d32009bc3c324d6f6a",
+        "after": "fb0ecf1f2aa1707c584cbed88968973242a047fa5ff7e4d32009bc3c324d6f6a"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": null,
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "d44abef3444fb055acaf172de44cbc70adbe2d318ded15263379ea32704fe642"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-015",
+      "fixture": "signing-key-present",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 1,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 304.92583300000115,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "90323602b4f0634be6382bd20dd22a4cdc2dbebc",
+        "headCommit": "f45e330a4c384794952e36a8abde146a48c5ca75",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "ebfaba011ecfd0c5adaef44c80adc0012b045c88e21fc01db200ee9c3c67636f",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "ebfaba011ecfd0c5adaef44c80adc0012b045c88e21fc01db200ee9c3c67636f"
+      },
+      "expectedSnapshots": {
+        "before": "afa13ab0457899a9254fe46ea8b3211c512b6b9d438c306597bdf2a54762573a",
+        "after": "afa13ab0457899a9254fe46ea8b3211c512b6b9d438c306597bdf2a54762573a"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": null,
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "d44abef3444fb055acaf172de44cbc70adbe2d318ded15263379ea32704fe642"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-016",
+      "fixture": "invalid-commit",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 12,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 861.1767919999984,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "1b39f24a8caa291998819f3f7c88599c633f903d",
+        "headCommit": "HEAD",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "327501ac368b824bccfca3e7a48807c105ae249bbf1a906fd07e4a4089988ba3",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "327501ac368b824bccfca3e7a48807c105ae249bbf1a906fd07e4a4089988ba3"
+      },
+      "expectedSnapshots": {
+        "before": "44da63ec132bdc2709d201ec05144da1bedce7c559a98a3d10d83de941f2026b",
+        "after": "44da63ec132bdc2709d201ec05144da1bedce7c559a98a3d10d83de941f2026b"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "1b39f24a8caa291998819f3f7c88599c633f903d",
+          "headCommit": "HEAD"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "cc112c0406ae351c39029a69780cf4b88375d4433398bea33a4544df1bc3dd74"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-017",
+      "fixture": "missing-commit",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 16,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 979.5112499999996,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "dffa2c1d7a0c79e0baf806d96727aabc443e3e32",
+        "headCommit": "ffffffffffffffffffffffffffffffffffffffff",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "666bee5ae4fdb6c484e6bd571126b877439105dbcb00b8e8c5c42c014720f590",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "666bee5ae4fdb6c484e6bd571126b877439105dbcb00b8e8c5c42c014720f590"
+      },
+      "expectedSnapshots": {
+        "before": "4da910acd829da4f2e8d558303cf8548cfd984f766b16d15678711bc9053a63d",
+        "after": "4da910acd829da4f2e8d558303cf8548cfd984f766b16d15678711bc9053a63d"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "dffa2c1d7a0c79e0baf806d96727aabc443e3e32",
+          "headCommit": "ffffffffffffffffffffffffffffffffffffffff"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "6bc4c2e5ea8838b8a25a59c9720952a37a8aa3327106cea2a08628767ae80021"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-018",
+      "fixture": "symlink-project-file",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 19,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1061.3072500000017,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "fd166e05388e933905f835a1d400be798b95ee2c",
+        "headCommit": "5980ae50adcb880d41b475083092094383d505a1",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "e0d494277067f64bc4b9d8ed9af3f5f73e101d761d257bf01fe468804f96ffd5",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "e0d494277067f64bc4b9d8ed9af3f5f73e101d761d257bf01fe468804f96ffd5"
+      },
+      "expectedSnapshots": {
+        "before": "7bd6a4876b52954b556c02f9ccf1c8d9124f84fed1e717a67e27da7e0ff9943c",
+        "after": "7bd6a4876b52954b556c02f9ccf1c8d9124f84fed1e717a67e27da7e0ff9943c"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "fd166e05388e933905f835a1d400be798b95ee2c",
+          "headCommit": "5980ae50adcb880d41b475083092094383d505a1"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "5adfc67535b5870fe2ecfdd8d026acac49fe8b14f7ddc94f570e651a65226097"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-019",
+      "fixture": "nonblob-project-file",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 19,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1070.1362910000025,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "83d25e2bee97dc721b11fb37e17043f54ffe617a",
+        "headCommit": "7f91e53dd3b47c06f3ab2adc2e73d3cbe62f013e",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "ef66d3e8da53bf14676d61e45349401e074a0fe962599e68e4ec6547faadc594",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "ef66d3e8da53bf14676d61e45349401e074a0fe962599e68e4ec6547faadc594"
+      },
+      "expectedSnapshots": {
+        "before": "a3db7938c2fc09c33316bb8052ebffdb86ef556fa43b0820f9e88ca2f30eb862",
+        "after": "a3db7938c2fc09c33316bb8052ebffdb86ef556fa43b0820f9e88ca2f30eb862"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "83d25e2bee97dc721b11fb37e17043f54ffe617a",
+          "headCommit": "7f91e53dd3b47c06f3ab2adc2e73d3cbe62f013e"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "afba2cafddceab45ebe4b5c11fea8d11b3defdcf5faea034c7942a5735dcd48c"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-020",
+      "fixture": "hostile-git-config",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1196.4738749999997,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "59f032cec10dc3f65a3b6f0424f8ef47fe15ea02",
+        "headCommit": "e08a6d3d06f1a9a190aa89fc8ba1a4ce639eb048",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "d4d1664d1cc6fc4ebc12af5c138d04d1065b32dcb798fa1f0b6b67bb51393b50",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "d4d1664d1cc6fc4ebc12af5c138d04d1065b32dcb798fa1f0b6b67bb51393b50"
+      },
+      "expectedSnapshots": {
+        "before": "4e3b7e296380a9b1c86d84b132392dfa1d44f57c909f832e3ddbabf402166158",
+        "after": "4e3b7e296380a9b1c86d84b132392dfa1d44f57c909f832e3ddbabf402166158"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "59f032cec10dc3f65a3b6f0424f8ef47fe15ea02",
+          "headCommit": "e08a6d3d06f1a9a190aa89fc8ba1a4ce639eb048"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "4e3b7e296380a9b1c86d84b132392dfa1d44f57c909f832e3ddbabf402166158",
+          "after": "4e3b7e296380a9b1c86d84b132392dfa1d44f57c909f832e3ddbabf402166158"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "d4d1664d1cc6fc4ebc12af5c138d04d1065b32dcb798fa1f0b6b67bb51393b50",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "d4d1664d1cc6fc4ebc12af5c138d04d1065b32dcb798fa1f0b6b67bb51393b50"
+        },
+        "envelopeFileDigests": {
+          "before": "6ed59bb6c255ae24004976d9ada90dd49d9f820495f9949ed6e61118e1ef7400",
+          "after": "6ed59bb6c255ae24004976d9ada90dd49d9f820495f9949ed6e61118e1ef7400"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "316ba8784dad1343c7f32672e8e5b85e749a6ac0f5fc6e9334b0040a188ac663"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-021",
+      "fixture": "submitted-policy-ignored",
+      "expected": {
+        "exit": 2,
+        "reason": "PR_REVIEW_BLOCKED",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_POLICY_BLOCK"
+      },
+      "actual": {
+        "exit": 2,
+        "reason": "PR_REVIEW_BLOCKED",
+        "reviewReason": "UPDATE_POLICY_BLOCK"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1212.677917000001,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "393a868ce267180ff0a77f47289f1310d842ac7c",
+        "headCommit": "3a1e2852b6aad396456575ebd9d5c2862d3d8409",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "8941e995053481b85b5daf71b87a9df49e6795c4c13df6b11abbd8dc45aa0e73",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "3d171cdd244a021b5039a129d5113ac9f0b471d2b6e796dd0b336caf6c708a4b"
+      },
+      "expectedSnapshots": {
+        "before": "1a774d81a6aa3fa818f1599f243b6fc0d0567894636acaba47b38ffbe56a85c9",
+        "after": "39e60edc77f619d215d4541f1b4054feacffef638312bf5013a8170b34c75470"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_BLOCKED",
+        "verdict": "block",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "393a868ce267180ff0a77f47289f1310d842ac7c",
+          "headCommit": "3a1e2852b6aad396456575ebd9d5c2862d3d8409"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": "1a774d81a6aa3fa818f1599f243b6fc0d0567894636acaba47b38ffbe56a85c9",
+          "after": "39e60edc77f619d215d4541f1b4054feacffef638312bf5013a8170b34c75470"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "8941e995053481b85b5daf71b87a9df49e6795c4c13df6b11abbd8dc45aa0e73",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "3d171cdd244a021b5039a129d5113ac9f0b471d2b6e796dd0b336caf6c708a4b"
+        },
+        "envelopeFileDigests": {
+          "before": "3fe4c2e85e53755c03cf2f7bcbbc63212208b78198d5d03fa5758a2c76da8f0e",
+          "after": "9d80360f55c45067199622c6973c5826a6bb5a6aa464e9d16f798fc11148c4b3"
+        },
+        "reviewReason": "UPDATE_POLICY_BLOCK",
+        "decisionSha256": "580d6382b03dda1df8cd3e2beac6c73ff8477ac3df150bfbdd7c26f366363b2b"
+      },
+      "stderr": "",
+      "error": null
+    },
+    {
+      "id": "PR-022",
+      "fixture": "missing-trust",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_TRUST_INVALID"
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "reviewReason": "UPDATE_SNAPSHOT_TRUST_INVALID"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1149.242083000001,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "e3e371dde5691b19e3cfcbf9f1d13a2543a01a1e",
+        "headCommit": "987b1776a459fc50769b1dab0e266a8b2bfaa65e",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "eae16d45077ba48ccea761eec59c47bbcb29379150c938b5cd07f2602bd82f5e",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "eae16d45077ba48ccea761eec59c47bbcb29379150c938b5cd07f2602bd82f5e"
+      },
+      "expectedSnapshots": {
+        "before": "09ad8deed9052c767e85d166420f9602ef6830fc54c460bc506e27e78a4ffdfb",
+        "after": "09ad8deed9052c767e85d166420f9602ef6830fc54c460bc506e27e78a4ffdfb"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "e3e371dde5691b19e3cfcbf9f1d13a2543a01a1e",
+          "headCommit": "987b1776a459fc50769b1dab0e266a8b2bfaa65e"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "4329d79c133bb359dff4e76b2d893d9b97abdca89650d7ea6e9943e864d369aa",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "eae16d45077ba48ccea761eec59c47bbcb29379150c938b5cd07f2602bd82f5e",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "eae16d45077ba48ccea761eec59c47bbcb29379150c938b5cd07f2602bd82f5e"
+        },
+        "envelopeFileDigests": {
+          "before": "2a01c24ddf18610013dde26715cce0e6825abfd682f49fe4875cdf8780fb42f0",
+          "after": "2a01c24ddf18610013dde26715cce0e6825abfd682f49fe4875cdf8780fb42f0"
+        },
+        "reviewReason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+        "decisionSha256": "be406be551b6c5d2339e5621992c30cd517451fb78887f485c36ddf9dc38e64e"
+      },
+      "stderr": "",
+      "error": null
+    }
+  ]
+}

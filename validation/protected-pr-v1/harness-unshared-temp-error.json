@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1",
+  "contractSha256": "db1a80479b04d92d36744f1797c784e14352f7ab4757392a988d7ba9f2192a7d",
+  "sourceCommit": "084091d98f3db2863b90c150690ea08ff5efc0a9",
+  "runtimeBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "controllerBuildId": "d2e853d4a16505403f7c37ab439cfc430c46324847c178a5d92f6155167f33d6",
+  "controllerStable": true,
+  "runtimeStable": true,
+  "image": {
+    "name": "pkgxray-protected-pr:local",
+    "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "scope": "One local managed Linux Docker runner; no hosted Action or native OS compatibility claim.",
+  "total": 1,
+  "passed": 0,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "PR-001",
+      "fixture": "unchanged",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "exit": 125,
+        "reason": null,
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": false,
+      "reasonPass": false,
+      "verdictPass": false,
+      "receiptPass": false,
+      "bindingPass": false,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": false,
+      "preparationNetworkAbsent": true,
+      "durationMs": 17.693499999999972,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "7f45ec3fc50892f47e164784c0f020ca6acc2c1f",
+        "headCommit": "3a11c42cc4ff0cf22511c2b933c14406bec93a33",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "d2e853d4a16505403f7c37ab439cfc430c46324847c178a5d92f6155167f33d6"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "79ecc80cacee2e29ebe2c73bfecc51f4c7416d44912cd4e6df80d59617f77bef",
+        "beforeLockfileSha256": "dce7ca41adb4a95b9e5dbbac8a6bcad56d04516015aed4c4239b5a8cc28b02b7",
+        "afterManifestSha256": "79ecc80cacee2e29ebe2c73bfecc51f4c7416d44912cd4e6df80d59617f77bef",
+        "afterLockfileSha256": "dce7ca41adb4a95b9e5dbbac8a6bcad56d04516015aed4c4239b5a8cc28b02b7"
+      },
+      "expectedSnapshots": {
+        "before": "1f726a3834ed65ac9ce8885b9d0a2fd4ca6fdaafaf60260fb28b41a19fe056b2",
+        "after": "1f726a3834ed65ac9ce8885b9d0a2fd4ca6fdaafaf60260fb28b41a19fe056b2"
+      },
+      "decision": null,
+      "stderr": "docker: Error response from daemon: invalid mount config for type \"bind\": bind source path does not exist: /var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-protected-pr-8fJp6n/PR-001/operator\n\nRun 'docker run --help' for more information\n",
+      "error": null
+    }
+  ]
+}
