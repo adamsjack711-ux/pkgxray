@@ -9,14 +9,15 @@ const cases = require("./jev-review-cases.json");
 
 async function main() {
   const argv = process.argv.slice(2);
-  let live = false, limit = cases.length, repeat = 1;
+  let live = false, preview = false, limit = cases.length, repeat = 1;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--live") live = true;
-    else if (argv[i] === "--dry-run") continue;
+    else if (argv[i] === "--dry-run") preview = true;
     else if (argv[i] === "--limit") limit = Number(argv[++i]);
     else if (argv[i] === "--repeat") repeat = Number(argv[++i]);
     else throw new Error(`Unknown option: ${argv[i]}`);
   }
+  if (live && preview) throw new Error("Choose --live or --dry-run, not both");
   if (!Number.isInteger(limit) || limit < 1 || limit > cases.length || !Number.isInteger(repeat) || repeat < 1 || repeat > 3) {
     throw new Error(`--limit must be 1–${cases.length}; --repeat must be 1–3`);
   }
@@ -29,7 +30,7 @@ async function main() {
       const at = performance.now();
       const result = await reviewWithJev(evidence, report, { dryRun: !live });
       const row = { name: c.name, run, expectedInjection: c.malicious, staticVerdict: report.verdict,
-        staticInjectionFinding: report.findings.some(f => f.category === "prompt-injection"), status: result.status };
+        staticInjectionFinding: report.riskBands.some(b => b.band === "prompt-injection"), status: result.status };
       if (live && result.status !== "completed") {
         rows.push({ ...row, reason: result.reason, httpStatus: result.httpStatus }); failed = true; break;
       }
