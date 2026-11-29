@@ -55,6 +55,11 @@ Current local trust cannot reveal a revocation it has not received. Core local
 preparation and verification need no account, hosted service, subscription or
 registry proxy; this optional GitHub adapter naturally uses a GitHub workflow.
 
+The [trusted local preparation pilot](trusted-preparation.md) automates signing
+from staged archives and exact selected Git blobs, then exports only the public
+verification kit. Its keyed producer and this keyless verifier run separately;
+it does not acquire archives or activate this workflow.
+
 ## Event and receipt binding
 
 The adapter requires Linux, `GITHUB_EVENT_NAME=pull_request_target`, a bounded
