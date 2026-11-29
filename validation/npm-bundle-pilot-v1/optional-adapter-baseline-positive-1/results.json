@@ -1,0 +1,97 @@
+{
+  "timingComparator": null,
+  "mutant": null,
+  "sourceCommit": "116589c0adc6837e2fca06adeb48427d35d883cf",
+  "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "v2MatrixSha256": "32e8fe15e605d3c1b3ae5b11eeadc0859fa833b7d17faf7052d8566899d2beb7",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-adapter-baseline-positive-1-n5p2ufsu",
+  "rows": [
+    {
+      "id": "install-direct-clean",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "registryRequests": null,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1839.654988,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "8236679280dbeec7e7f4c4b5c836645ff9a83d2a51e08a205c8c80870936e6ec",
+        "bundleFileSha256": "0c358a8101fa0b19379c5eb6504ea24d9aaa489c6a6116d5d29fc45d347c90dc",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "8236679280dbeec7e7f4c4b5c836645ff9a83d2a51e08a205c8c80870936e6ec",
+        "bundleFileSha256": "ced0934959e6a453e292f98601d9e015799082563430fb8460d21094cf9cf172",
+        "installed": 1,
+        "artifactSha256": "8236679280dbeec7e7f4c4b5c836645ff9a83d2a51e08a205c8c80870936e6ec",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "8236679280dbeec7e7f4c4b5c836645ff9a83d2a51e08a205c8c80870936e6ec",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:41:26.119Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327
+    }
+  ],
+  "infrastructureAdapter": {
+    "version": 1,
+    "method": "Original runner assertions unchanged; bridge registry replaced by real same-container HTTPS443 loopback service before capability-dropping worker. Offline container has no registry service/mount.",
+    "network": "Docker network none for every job; explicit preparation loopback only",
+    "subset": "install-direct-clean",
+    "originalRunner": "ci/npm-bundle-v1/run-candidate.py",
+    "originalRunnerSha256": "66773e120c91796b148e99002331b4c29bca7ddfb0b1be91b413fbeb50d5dad8",
+    "removedExecuteSha256": "c965dbd3994358344ab95aee48b22ebb575d0c3e31c3c7f70ff75a5b9fb1528a",
+    "adaptedRunnerSha256": "18684974aec1f089720ef990da6c6674e1b0a759cd59fd97ddc9bab3a1af4f33",
+    "adapterFiles": {
+      "legacy-launch.js": "aafcd4d88dc1d470583d7fbe26625ffc9deec8992e048b4c7e07b986bef30e49",
+      "legacy-run.py": "d44bb0d312ed9d65eb804aa4040fcfa23b58b04c28b3931c505da5663717aa6a",
+      "legacy-registry.js": "0f4942d9632913b4dff8103007e63b24d3bc659f991f971a234b39eed8877793"
+    }
+  }
+}

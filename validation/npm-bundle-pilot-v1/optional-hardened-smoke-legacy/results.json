@@ -1,0 +1,162 @@
+{
+  "timingComparator": null,
+  "mutant": null,
+  "sourceCommit": "583a28957fe21c0c9b413104acbad154492b427f",
+  "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "matrixSha256": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+  "v2MatrixSha256": "32e8fe15e605d3c1b3ae5b11eeadc0859fa833b7d17faf7052d8566899d2beb7",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k",
+  "rows": [
+    {
+      "id": "install-direct-clean",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "registryRequests": null,
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1610.470238,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "709a204caf6bcaa9e3427ff20cb6882f63ebbfa986638453e33b803d21393b50",
+        "bundleFileSha256": "f3a1e8b8e07874c8a4d10050c425295f016173e824521d7acc9872c8f4fc531d",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b",
+        "bundleSha256": "709a204caf6bcaa9e3427ff20cb6882f63ebbfa986638453e33b803d21393b50",
+        "bundleFileSha256": "16148f98a8895a213e3d3ed7a9479baba013df6e4c0f4459a22c402aeb0b6547",
+        "installed": 1,
+        "artifactSha256": "709a204caf6bcaa9e3427ff20cb6882f63ebbfa986638453e33b803d21393b50",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "709a204caf6bcaa9e3427ff20cb6882f63ebbfa986638453e33b803d21393b50",
+            "inputSha256": "3b4d2b57c4d7d710922db5c9140509042a283501e313fe16808d31c5a99ab06b"
+          }
+        ],
+        "issuedAt": "2026-11-29T22:56:28.629Z"
+      },
+      "stderr": "",
+      "bundleBytes": 2327,
+      "immutableOperatorBoundary": true
+    }
+  ],
+  "operatorBoundary": {
+    "contractSha256": "ac31ef2c46a6c0b42adc098cd36ebd7a4d75526ce9b10cf0d78ce0872e0d506c",
+    "operations": [
+      {
+        "caseId": "install-direct-clean",
+        "id": "449f85d7501e4e34a906c666ade0f98b",
+        "online": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/legacy-operator-sources/449f85d7501e4e34a906c666ade0f98b",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/legacy-operator-public/449f85d7501e4e34a906c666ade0f98b",
+        "volume": "pkgxray-legacy-operator-449f85d7501e4e34a906c666ade0f98b",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "ca24397843313493b11d058ec61ed3d3f7a4750dfbf05a8f93a8f65edfe77253",
+          "evidence.json": "674bd60c45697679fb960ebb6812183fd273fb7b5ff077d742161e9ce1bdfdd3",
+          "policy.json": "65824e39f599832bb6d5662fdb35a1ba0daf27fd1e53a39bac03c8eca096b98b",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/install-direct-clean/legacy-boundary-449f85d7501e4e34a906c666ade0f98b-before.json",
+            "sha256": "1ad99b2db7b4f4625c4f88ea8749d64ab6cc07e45303c01615ffc416c1c25c07"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/install-direct-clean/legacy-boundary-449f85d7501e4e34a906c666ade0f98b-after.json",
+            "sha256": "b5d3b47f6adfb659f3d92d95f61ac02c00c08c760c194f161e11b5334caa712a"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "install-direct-clean",
+        "id": "d1b62b8f181c448c970ed966d88983f9",
+        "online": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/legacy-operator-sources/d1b62b8f181c448c970ed966d88983f9",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/legacy-operator-public/d1b62b8f181c448c970ed966d88983f9",
+        "volume": "pkgxray-legacy-operator-d1b62b8f181c448c970ed966d88983f9",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "ca24397843313493b11d058ec61ed3d3f7a4750dfbf05a8f93a8f65edfe77253",
+          "evidence.json": "674bd60c45697679fb960ebb6812183fd273fb7b5ff077d742161e9ce1bdfdd3",
+          "policy.json": "65824e39f599832bb6d5662fdb35a1ba0daf27fd1e53a39bac03c8eca096b98b",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/install-direct-clean/legacy-boundary-d1b62b8f181c448c970ed966d88983f9-before.json",
+            "sha256": "91195af2398be93b0be216ed3fe1af87e25d42e0b630c78ef55ee0ff8f7308e9"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/optional-hardened-smoke-legacy-9f8c3w6k/install-direct-clean/legacy-boundary-d1b62b8f181c448c970ed966d88983f9-after.json",
+            "sha256": "06dbe32fd93e42b3acd899307c510cd942cfeb6e667c20377746402b9a088d07"
+          }
+        },
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "infrastructureAdapter": {
+    "version": 2,
+    "method": "Original runner assertions unchanged; native operator volume readonly at both aliases, real before/after write-authority probes; bridge registry replaced by real same-container HTTPS443 loopback service before capability-dropping worker. Offline container has no registry service/mount.",
+    "network": "Docker network none for every job; explicit preparation loopback only",
+    "subset": "install-direct-clean",
+    "originalRunner": "ci/npm-bundle-v1/run-candidate.py",
+    "originalRunnerSha256": "66773e120c91796b148e99002331b4c29bca7ddfb0b1be91b413fbeb50d5dad8",
+    "removedExecuteSha256": "c965dbd3994358344ab95aee48b22ebb575d0c3e31c3c7f70ff75a5b9fb1528a",
+    "adaptedRunnerSha256": "0b924483da734cc2cf73e216a7d171b0dcd89397f89ae3cee70ebbbd3407b51e",
+    "adapterFiles": {
+      "legacy-launch.js": "878d8527599e15fd7a9f48aafac5c2c3271f586e148848efaa89e7521d0e337a",
+      "legacy-boundary-v1.sha256": "841d221ba00e3112fbdf2ed77793a401bffabb5773d7704fff49aa4fdc7becdf",
+      "legacy-run.py": "c2ebd2a5cfd586a82067299ea4361005cf91e4abf848f72e5d51be4b8556e581",
+      "legacy-README.md": "ac3529f484fe26a17616e022db76c42087c8f447d4f75937f72033f985ec4773",
+      "legacy-boundary.js": "2c915d243e0694a8e0d693436bf4407631b176a9b95de61e893ad33cf0b68165",
+      "legacy-registry.js": "0f4942d9632913b4dff8103007e63b24d3bc659f991f971a234b39eed8877793",
+      "legacy-boundary-v1.json": "ac31ef2c46a6c0b42adc098cd36ebd7a4d75526ce9b10cf0d78ce0872e0d506c"
+    }
+  }
+}
