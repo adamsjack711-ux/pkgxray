@@ -9,8 +9,33 @@ def run(args,check=True,**options):
 def load(p):return json.loads(p.read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
 def mount(source,target,ro=False):return ['--mount',f'type=bind,source={source},target={target}'+(',readonly'if ro else'')]
+PREVIOUS_BYTES=b'previous install sentinel\n'
+def previous_state(modules):
+ expected=sha(PREVIOUS_BYTES);file=modules/'PREVIOUS';observed=None
+ try:
+  entries=list(modules.iterdir());regular=file.is_file()and not file.is_symlink();exact=modules.is_dir()and not modules.is_symlink()and len(entries)==1 and entries[0].name=='PREVIOUS'and regular
+  if regular and file.stat().st_size<1024:observed=sha(file.read_bytes())
+ except OSError:exact=False
+ return {'expectedSha256':expected,'actualSha256':observed,'exactSingleRegularFileTree':exact,'unchanged':exact and observed==expected}
+def boundary_valid(proof,command):
+ if not proof or set(proof)!={'before','after'}:return False
+ for when in ['before','after']:
+  observations=proof[when].get('aliases',{})
+  if set(observations)!={'/operator','/work/operator'}:return False
+  for alias,value in observations.items():
+   if value.get('directory')!={'uid':0,'mode':'0755','regular':True}:return False
+   if set(value.get('files',{}))!={'policy.json','trust.json','evidence.json','runner.json'}:return False
+   for name,info in value['files'].items():
+    if info.get('uid')!=0 or info.get('mode')!='0444'or info.get('regular')is not True or info.get('writable')is not False:return False
+    if info.get('sha256')!=proof['before']['aliases']['/operator']['files'][name].get('sha256'):return False
+   key=value.get('key',{})
+   if command=='prepare':
+    if key!={'present':True,'uid':1000,'mode':'0600','regular':True}:return False
+   elif key!={'present':False}:return False
+ return True
 def main():
  a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--label',required=True);a.add_argument('--case');args=a.parse_args()
+ boundary_contract=OPTIONAL/'harness-boundary-v1.json';assert sha(boundary_contract.read_bytes())==boundary_contract.with_suffix('.sha256').read_text().split()[0],'Frozen harness boundary changed'
  matrix_path=OPTIONAL/'matrix-v1.json';matrix=load(matrix_path);assert sha(matrix_path.read_bytes())==matrix_path.with_suffix('.sha256').read_text().split()[0],'Frozen matrix changed'
  cases=[c for c in matrix['cases']if not args.case or c['id']==args.case];assert cases,'Unknown case'
  source=run(['git','-C',str(ROOT),'rev-parse',args.source+'^{commit}']).stdout.strip();baseline=source==matrix['frozenBaseline']
@@ -21,7 +46,7 @@ def main():
  registry=workroot/'registry';registry.mkdir();control=workroot/'control';control.mkdir();public=workroot/'public';public.mkdir()
  common=[*mount(SUITE,'/suite',True),*mount(OPTIONAL,'/optional',True),*mount(registry,'/registry'),*mount(control,'/control')]
  run(['docker','run','--rm','--pull=never','--network','none',*common,'--entrypoint','node',IMAGE,'/suite/setup-fixtures.js']);(public/'ca.pem').write_bytes((control/'ca.pem').read_bytes())
- rows=[];report={'schemaVersion':1,'harnessCommit':run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip(),'harnessFilesSha256':{p.name:sha(p.read_bytes())for p in OPTIONAL.iterdir()if p.name in ['run.py','setup-case.js','registry.js','job.js','build-fixture.js','entrypoint.sh']},'contractId':matrix['contractId'],'matrixSha256':sha(matrix_path.read_bytes()),'sourceCommit':source,'sourceBuildId':build,'imageId':image,'workRoot':str(workroot),'preparationNetwork':'none with in-container 127.0.0.1:8443 HTTPS fixture','offlineNetwork':'none; no registry/private key mounts','rows':rows}
+ rows=[];report={'schemaVersion':1,'harnessCommit':run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip(),'harnessFilesSha256':{p.name:sha(p.read_bytes())for p in OPTIONAL.iterdir()if p.name in ['run.py','setup-case.js','registry.js','job.js','build-fixture.js','entrypoint.sh']},'contractId':matrix['contractId'],'matrixSha256':sha(matrix_path.read_bytes()),'harnessBoundaryContractSha256':sha((OPTIONAL/'harness-boundary-v1.json').read_bytes()),'sourceCommit':source,'sourceBuildId':build,'imageId':image,'workRoot':str(workroot),'preparationNetwork':'none with in-container 127.0.0.1:8443 HTTPS fixture','offlineNetwork':'none; no registry/private key mounts','rows':rows}
  def save():
   report.update(total=len(rows),passed=sum(r['passed']for r in rows),unsupported=sum(r.get('unsupported',False)for r in rows),skipped=0);(reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
  def helper(work,phase):return run(['docker','run','--rm','--pull=never','--network','none',*common,*mount(work,'/work'),*mount(scanner,'/scanner',True),'--entrypoint','node',IMAGE,'/optional/setup-case.js',phase])
@@ -46,7 +71,7 @@ def main():
     if fault:helper(work,'fault')
     actual,receipt=execute(work,c['stage'],fault)
    stage='prepare'if setup_failed or c['stage']=='prepare'else c['stage'];info=load(work/'fixture-inputs.json');modules=work/'project/node_modules'
-   previous=(modules/'PREVIOUS').is_file()and sorted(p.name for p in modules.iterdir())==['PREVIOUS']
+   previous_proof=previous_state(modules);previous=previous_proof['unchanged']
    actual_files={p.relative_to(work/'project').as_posix():sha(p.read_bytes())for p in modules.rglob('*')if p.is_file()}if modules.exists()else{}
    expected_files={loc+'/'+file:digest for loc,files in info['fileMaps'].items()for file,digest in files.items()}
    expected_names=set(expected_files)|{'node_modules/.pkgxray-install.json'};complete=set(actual_files)==expected_names and all(actual_files.get(f)==digest for f,digest in expected_files.items())
@@ -62,12 +87,12 @@ def main():
    expected=c['expected'];reason_ok=receipt.get('reason')==expected['reason'];fsok=complete and not missing and skipped==[]if c['group']=='positive'else previous
    requests=[json.loads(line)for line in(work/'requests.jsonl').read_text().splitlines()]if(work/'requests.jsonl').exists()else[]
    lock=load(work/'project/package-lock.json');allowed={__import__('urllib.parse',fromlist=['urlparse']).urlparse(e['resolved']).path for loc,e in lock['packages'].items()if loc};route=all(q['host']=='registry.fixture:8443'and q['path']in allowed for q in requests)
-   runtime=actual.get('uid')==1000 and actual.get('capabilities')=='0000000000000000'and actual.get('noNewPrivileges')=='1'and actual.get('operatorMountReadOnly')is True and(stage=='prepare'or actual.get('signingKeyAbsent')is True)
+   boundary=actual.get('boundaryProof');raw_boundary=bool(boundary)and all(boundary[w].get(k)==stage+suffix+'.'+w+'.txt'and sha((work/boundary[w][k]).read_bytes())==boundary[w].get(h)for w in ['before','after']for k,h,suffix in [('statusFile','statusSha256','-runtime-status'),('mountinfoFile','mountinfoSha256','-mountinfo')]);runtime=raw_boundary and boundary_valid(boundary,stage)and actual.get('uid')==1000 and actual.get('capabilities')=='0000000000000000'and actual.get('noNewPrivileges')=='1'and actual.get('operatorMountReadOnly')is True and(stage=='prepare'or actual.get('signingKeyAbsent')is True)
    proof=load(work/'npm-fault-proof.json')if(work/'npm-fault-proof.json').exists()else None
    fault_ok=not fault or bool(proof and proof['realNpmExit']==0 and proof.get('missingAfter')is True and proof.get('removed')in{loc for loc,e in lock['packages'].items()if loc and e.get('optional')is True} and len(proof.get('selectedBefore',[]))==len(info['locations']) and {x['location']for x in proof.get('selectedBefore',[])}==set(info['locations']) and all(x['present']is True for x in proof['selectedBefore']) and len(proof.get('selectedAfter',[]))==len(info['locations']) and {x['location']for x in proof.get('selectedAfter',[])}==set(info['locations']) and all(x['present']is(x['location']!=proof['removed'])for x in proof['selectedAfter']))
    unsupported=baseline and prep['exitCode']==3 and prep_receipt.get('reason')=='UNSUPPORTED_INPUT';passed=not unsupported and not setup_failed if c['stage']!='prepare'else not unsupported
    passed=passed and actual['exitCode']==expected['exitCode']and reason_ok and fsok and not lifecycle and built==expected['buildMarker']and invoked==expected['buildMarker']and network and route and runtime and audit_ok and fault_ok
-   row={'id':c['id'],'stage':c['stage'],'group':c['group'],'cache':c['cache'],'expected':expected,'actualStage':stage,'actualExit':actual['exitCode'],'actualReason':receipt.get('reason'),'unsupported':unsupported,'unsupportedReason':'Baseline lacks policy-bound optional capability; actual refusal retained.'if unsupported else None,'passed':bool(passed),'skipped':False,'preparation':{'exit':prep['exitCode'],'reason':prep_receipt.get('reason')},'reasonPass':reason_ok,'filesystemPass':fsok,'completeSelectedTree':complete,'missingSelectedLocations':missing,'skippedLocations':skipped,'previousUnchanged':previous,'installedFiles':actual_files,'expectedFiles':expected_files,'lifecycleRan':lifecycle,'buildRan':built,'buildInvoked':invoked,'networkPass':network,'inetAttempts':len(inet),'preparationLoopbackOnly':prep_network,'registryRequests':requests,'exactRegistryRoute':route,'runtimePass':runtime,'auditPass':audit_ok,'audit':receipt,'warmCacheEvidence':info['warmArchives'],'npmFaultProof':proof,'npmFaultProofPass':fault_ok,'elapsedMs':actual['elapsedMs'],'stderr':actual['stderr'][-1000:]}
+   row={'id':c['id'],'stage':c['stage'],'group':c['group'],'cache':c['cache'],'expected':expected,'actualStage':stage,'actualExit':actual['exitCode'],'actualReason':receipt.get('reason'),'unsupported':unsupported,'unsupportedReason':'Baseline lacks policy-bound optional capability; actual refusal retained.'if unsupported else None,'passed':bool(passed),'skipped':False,'preparation':{'exit':prep['exitCode'],'reason':prep_receipt.get('reason')},'reasonPass':reason_ok,'filesystemPass':fsok,'completeSelectedTree':complete,'missingSelectedLocations':missing,'skippedLocations':skipped,'previousUnchanged':previous,'previousSentinel':previous_proof,'boundaryProof':boundary,'installedFiles':actual_files,'expectedFiles':expected_files,'lifecycleRan':lifecycle,'buildRan':built,'buildInvoked':invoked,'networkPass':network,'inetAttempts':len(inet),'preparationLoopbackOnly':prep_network,'registryRequests':requests,'exactRegistryRoute':route,'runtimePass':runtime,'auditPass':audit_ok,'audit':receipt,'warmCacheEvidence':info['warmArchives'],'npmFaultProof':proof,'npmFaultProofPass':fault_ok,'elapsedMs':actual['elapsedMs'],'stderr':actual['stderr'][-1000:]}
    rows.append(row);save();print(json.dumps({'id':c['id'],'passed':row['passed'],'unsupported':unsupported,'exit':row['actualExit'],'reason':row['actualReason']}),flush=True)
  except Exception as error:
   report['infrastructureFailure']=str(error);save();raise
