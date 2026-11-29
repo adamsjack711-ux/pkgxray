@@ -1,12 +1,12 @@
 # Authenticated changes local acceptance evidence
 
-Frozen contract commits are v1 `5696ea2`, v1.1 `957de93`, and v1.2 `60a0b95`. Original v1 preceded runtime implementation; v1.2 preceded its measured corrections. The v1.1 identity correction was already being authored in parallel when its contract was frozen, so no test-first implementation-order claim is made for that fix. Baseline `bafd45ba3789118887c93288ca07a5bbfca885e9`, exported with git archive, has runtime build `3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0`. Final runtime build `b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73` was tested at `c3ab0b40bb90a3d3739b69dd79dc692e1f9b2fed`; all three main reports confirm runtime bytes remained stable.
+Frozen contract commits are v1 `5696ea2`, v1.1 `957de93`, and v1.2 `60a0b95`. Original v1 preceded runtime implementation; v1.2 preceded its measured corrections. The v1.1 identity correction was already being authored in parallel when its contract was frozen, so no test-first implementation-order claim is made for that fix. Baseline `bafd45ba3789118887c93288ca07a5bbfca885e9`, exported with git archive, has runtime build `3f666984965d97e71ed80565fb3b5953d9a6b42fb049f5bb0b9afbd3160165b0`. Final runtime build `b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73` was tested by the strengthened final harness at `f2b939cd49f9251af01c593d004a1a3f68b1c560`; all three main reports confirm runtime bytes remained stable.
 
 | Group | Baseline | Final | Skips |
 |---|---:|---:|---:|
 | Original authenticated contract | 0/28 passed; 28 unsupported | 84/84 across 3 repeats | 0 |
 | Separate regression contracts | 0/3 passed; 3 unsupported | 9/9 across 3 repeats | 0 |
-| Existing raw contracts (four versions) | 72/72 | Parent independently rechecks final | 0 baseline |
+| Existing raw contracts (four versions) | 72/72 | 216/216 across three repeats; see `core/run*-*.json` | 0 |
 | Expected reasons | Unsupported | 93/93 | 0 |
 | Project trees unchanged | Authenticated feature unsupported | 93/93 | 0 |
 | No lifecycle markers | Authenticated feature unsupported | 93/93 | 0 |
@@ -17,7 +17,7 @@ All repeated verdicts remain advisory: no installer or protected build runs in t
 
 The first human-format parsing and after-output overwrite errors are retained as harness-error iterations. The corrected 28-case iteration preceded stable repeats. Initial baseline exports do not contain .git; their null/empty source commit field is tied here to the explicit archived baseline commit. Raw results and all observed iterations are retained beside this file. Snapshot metadata hashes are commitments, including a hash of a scanner file path plus line; they neither hide guessable strings cryptographically nor provide a content hash of the referenced source file.
 
-The timing p95 is **173.54 ms** over 93 observed CLI command timings on a shared macOS host. It excludes fixture setup and, for comparisons, snapshot preparation. It is not added installation time or an OS compatibility claim. No portable install bundle size is measured by this observation-only suite. Parent's isolated Linux runner evidence is a separate population; local network monkey patches only establish observed-attempt instrumentation, not an OS network boundary.
+The timing p95 is **163.03 ms** over 93 observed CLI command timings on a shared macOS host. It excludes fixture setup and, for comparisons, snapshot preparation. It is not added installation time or an OS compatibility claim. No portable install bundle size is measured by this observation-only suite. Parent's isolated Linux runner evidence is a separate population; local network monkey patches only establish observed-attempt instrumentation, not an OS network boundary.
 
 Exact commands, from repository root:
 
@@ -67,3 +67,5 @@ Protected PR Action integration, real-source acquisition, native-platform matrix
 | ACS-029 | compare | 3 / `UPDATE_SNAPSHOT_REVOKED` | unsupported | pass / pass / pass |
 | ACS-030 | produce | 3 / `UPDATE_SNAPSHOT_INPUT_INVALID` | unsupported | pass / pass / pass |
 | ACS-031 | compare | 3 / `UPDATE_SNAPSHOT_CONTEXT_INVALID` | unsupported | pass / pass / pass |
+
+The final repeats additionally assert and retain the actual CLI `installationApproved:false` and `advisoryOnly:true` fields for every producer and verifier outcome. Prior repeats before this explicit observation are preserved in `iteration-before-explicit-advisory-observations/`; no product verdict changed. Integrated Linux and existing-core checks are in [ROOT-RESULTS.md](ROOT-RESULTS.md).

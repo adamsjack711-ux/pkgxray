@@ -1,0 +1,4697 @@
+{
+  "schemaVersion": 2,
+  "scope": "Retained inert-fixture archive/installed-byte verification; no production trust/policy reauthorization or network/audit replacement.",
+  "ready": true,
+  "passed": 342,
+  "total": 342,
+  "skipped": 0,
+  "positiveInstalledCases": {
+    "passed": 66,
+    "total": 66
+  },
+  "previousInstallCases": {
+    "passed": 276,
+    "total": 276
+  },
+  "archivesChecked": 204,
+  "regularFilesChecked": 1092,
+  "sourceSnapshots": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "reportSha256": "3df096b5f0e743e0481da06ebfdf027ef8d7cfea026f7482d2c7d03a235bef3a",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "reportSha256": "7fb8ad00ef4e43e1e95339439afdb929f36b13ccb0e78cccbc76f1f44f22a496",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "reportSha256": "119f6fadbeb37d70c51b08bcd468088d76fdf9278a1da988a411fcd7c575c0b7",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "reportSha256": "82c80c06f64bea1fca9eb334481f38e7543b8d38fc9556bb6f5d35d2722a3a88",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "reportSha256": "9c5e3d3ab754b4ee4724bf9ce78fdfabc118e79e895d724ada74916c2574b7ea",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "reportSha256": "20dc43eb0ab1d5f194914f2d8df8f1c48606b52188ccf5ffd2de12e4835d0e23",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+      "passed": true
+    }
+  ],
+  "inputErrors": [],
+  "rows": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-direct-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-direct-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-transitive-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-missing-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-stale-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-registry-outage",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-unsupported-source",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "prepare-unsupported-lock-v2",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-approved",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-lock-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-manifest-input-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-policy-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-receipt-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-receipt-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-manifest-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-signer-unknown",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-signer-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-trust-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-trust-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-policy-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-policy-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-incomplete-bundle",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-bundle-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-scanner-untrusted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-approval-policy-binding",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-receipt-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-archive-symlink",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-rotated-signer",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "install-direct-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "bcbeab7c955e242cdc7a3202a0316e5d98b0232694d3c1e56ebfc95acf543288",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "install-direct-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "4ab826a17dbf387a055be33426e97485d40c7150c093b3f2136487377f374db6",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "install-transitive-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "3e19b2ab7d3d5eadddd17b847de25742fd327f5fe87f93ba9921609076bbe27e",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "73b88cd6b8ae3f4531059c932f8b623350a837810d5106e36d7d270266693fd5",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "install-failure-preserves-previous",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "install-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "build-approved-offline",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "c3b521411e015b13d742c52791bea4efc43422b805d3079648456d3abe833245",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "build-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "build-denied-input",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-off",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-on",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-unavailable",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-timeout",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-unsupported-claim",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-bad-citation",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-off",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a19bc96393b67f8768c0be4309f37664a37018c5160c3a103a5c84a0e2e09e2f",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-on",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "35fd7f367b9c26dee18520283efa40a9b5cc5834d295201f9767f068acab25ad",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-unavailable",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "9e9f5039055bf216cf08a3fa164a770407f6d7bfb543f3527a2cf9d78ce9116a",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-timeout",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "6cec4ded9855ba52884aae352c5ac54c702b6f565cd0d1667d645775e6282604",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-malformed",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "f7b603bae50f7ca3f94cb05600a72a49de675f8772def51dcb9f6bd7caf57620",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-unsupported-claim",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d54b6a25b43076d3d83cd6a5be47dbd62691e2a3ae7531cac159cf111d084d49",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "jev-install-parity-bad-citation",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d4188f801211bb600463af87e6b4ede2aabe0aa90eb186caa8500ab42f65b70b",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-bundle-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "verify-bundle-revoked-reformatted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-caret",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-tilde",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-x-range",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-comparators",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-union",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-hyphen",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-prerelease-floor",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-wildcard",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-direct-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-transitive-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-dist-tag",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-alias",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-root-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-archive-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "range-peer-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-prepare",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-verify",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-install",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "308677f1405f860a0810c7e66eb7f8ab4f40c7dc92c85b664f6d8ebf6563f3a4",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-build",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "7a7932d643dd1a52600e38a6d1b4a6c2d151f829759108187c3f2197ba6f2e06",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-install-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a0833a32c4a0d7367a2095192994012fc73a1e9e908f5256a7c9f5ca9ca325bc",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-build-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-1-legacy/results.json",
+      "id": "cli-install-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-direct-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-direct-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-transitive-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-missing-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-stale-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-registry-outage",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-unsupported-source",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "prepare-unsupported-lock-v2",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-approved",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-lock-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-manifest-input-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-policy-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-receipt-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-receipt-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-manifest-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-signer-unknown",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-signer-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-trust-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-trust-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-policy-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-policy-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-incomplete-bundle",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-bundle-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-scanner-untrusted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-approval-policy-binding",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-receipt-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-archive-symlink",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-rotated-signer",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "install-direct-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "c3495d5bbaeb9d3d212fb85a62008a5c3527eb208aa20f2691a2786873e04272",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "install-direct-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "95e363c90dd91b947e5e06b56db7ca5ceff3e84045c4f620c381269287f9f442",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "install-transitive-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "ed1a37a665d637d87dbc69c072abf4ceb4c164c0f7c596faa157fe5d0a1443f5",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d0438bc02b61df47a746dde4201d7917ca85242c3341abada969da00eb1419f6",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "install-failure-preserves-previous",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "install-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "build-approved-offline",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "632479f35ebb9791875890068bcbda2a5d20780e10287751392d6f579d58956a",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "build-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "build-denied-input",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-off",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-on",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-unavailable",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-timeout",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-unsupported-claim",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-bad-citation",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-off",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "3e59ae81c7c23bbd8f9c9040113703bc3c9dbe037535fcc40b58d76411ca4087",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-on",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "5d79b980ab9f8c93fcec115eb3872c922977f6dfa288a4d0d4f0bffc217502dc",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-unavailable",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "2a2e35d70b42913c468f92af691bb4ea5852e4e8dedc41b4db9c4c7f39fe3897",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-timeout",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "9ee97c88d5be2cfdf638c1ea83737d98a18d5dbf99493c3ecbbbed189f5581a4",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-malformed",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "8bc548220cba634806657aaf1eaf0cfa7a8e5132f16adc785cd805f874ba16bf",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-unsupported-claim",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "ccfe54f70f877add5f35ba0fd898a5054d1c10922257675a1838d8fdc561e84b",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "jev-install-parity-bad-citation",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b8c18bd37ed2058fd70a57fa0629b4db76445184fbc546fd52a38c70a9fdb3c5",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-bundle-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "verify-bundle-revoked-reformatted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-caret",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-tilde",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-x-range",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-comparators",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-union",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-hyphen",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-prerelease-floor",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-wildcard",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-direct-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-transitive-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-dist-tag",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-alias",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-root-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-archive-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "range-peer-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-prepare",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-verify",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-install",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "689196c5c00b98a6633567faec837bb872332da036739e6e636d3b3f78f9de3e",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-build",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "fe5c7010681a317a890e67991b294cf8a07f077ef9c3f8f251efb92188eadde0",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-install-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "cd093f18700d835121acfbb1a9c0b53d8b1c124313ce6adeb4ebd296bc1d8f58",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-build-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-2-legacy/results.json",
+      "id": "cli-install-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-direct-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-direct-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-transitive-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-missing-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-stale-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-registry-outage",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-unsupported-source",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "prepare-unsupported-lock-v2",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-approved",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-lock-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-manifest-input-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-policy-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-receipt-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-receipt-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-manifest-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-signer-unknown",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-signer-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-trust-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-trust-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-policy-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-policy-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-incomplete-bundle",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-bundle-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-scanner-untrusted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-approval-policy-binding",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-receipt-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-archive-symlink",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-rotated-signer",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "install-direct-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "ee1e197dc41058f651e0215430697ac902ff1ecf26a960da7b5e5cddd0c89d71",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "install-direct-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "26d7f1479182e665577065c73be5a32bf0f125a2361959f9c1cf4edc9b6995e7",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "install-transitive-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "84dfd04279c460b0675159f092b0f0d83f7ea939ba6811c570f93f519efcb35f",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "2d7e570d6e1bcfcfb7db97cc14e488e5cd71a6d8036bf6d7d14e72b97d178b2a",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "install-failure-preserves-previous",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "install-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "build-approved-offline",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e0649ad9e7cb7a2676121d4f20b4efe8d3488833ca84fbc303e2198a39129a92",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "build-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "build-denied-input",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-off",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-on",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-unavailable",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-timeout",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-unsupported-claim",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-bad-citation",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-off",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "331b1294cef406898e47a6f766c1e0109a30bc83bcd39374393818289065110d",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-on",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "24c2e5f0d31dff955939d3858edc98db47d5ba5f5d8bb077353bfd6052682e2f",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-unavailable",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "bb5e3d166bf16701406654b9fb97a7d560cee75908d553918916aa8f5eeee675",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-timeout",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "ebcf65a14b716be935fecd5d957ac96d8f609b734b4e137d5fef7342848a0d27",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-malformed",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "16ecbf9c842487bfccb5db613374fe3a98732a56f33445b80ea6b1ff6967a880",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-unsupported-claim",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a465bfb55c63ee0778923f125be0cc08ff27737e7f96b61e8ba0750222273e06",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "jev-install-parity-bad-citation",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "75b54ddfa7b85666983fbe6b6dd3adc5443878f1c9634cc666af70fef17baabd",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-bundle-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "verify-bundle-revoked-reformatted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-caret",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-tilde",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-x-range",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-comparators",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-union",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-hyphen",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-prerelease-floor",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-wildcard",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-direct-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-transitive-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-dist-tag",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-alias",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-root-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-archive-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "range-peer-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-prepare",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-verify",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-install",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b5202c1c1af261509d9557f4f0582fa932e64971e419eaec735824a960c0dbdf",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-build",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d6e9ba7c1fd7922faf7e4f4d7b60fb4c1bd1b3b10b6d8b2c6a2cf3d4528448f9",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-install-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "fbc9bee77bc9924fcb83558d92983d77bf4bcd9910a79a1bfc0d98a950c33145",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-build-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/npm-bundle-pilot-v1/auth-wave-3-legacy/results.json",
+      "id": "cli-install-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-ordinary-policy-opt-in",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-prepare-root",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-prepare-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-prepare-scoped",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-prepare-nested",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-prepare-cyclic",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-root",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "5d8d0b01508c86d749edade01a4f8b3b8121adf48791b295d4deb1add42ff70d",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "72e4d2f8b0d7f64a7dd91debf0d38d6ca167e6c1c29c34a98302419dc3e0d86f",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-scoped",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "77e617ce6bd2f60dee899b3ed850324e8d9ab77d0ce23a6507192cf69be610d5",
+      "archives": [
+        {
+          "location": "node_modules/@fixture/host",
+          "archiveSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-nested",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "07773333c0a569e416e5ab747c3301c4245cd51bddf0bfd40826585e4ce3adcd",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-middle",
+          "archiveSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-cyclic",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a3276113d644414453ad7a98f7d5c885b3ea1b6349723595b028e3a8f7e868b8",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "55f540d138b58ebe5cad0443a934ff5d55077fa7f97996b75b59771632c9f16d",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-build-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "c55b96e183f7388567cb54c404d702c29f4b40a71b614ef61f9086b0326b7020",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-legacy-policy-refuses",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-incompatible",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-nearest-shadow",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-private-child",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-optional",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-workspace",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-platform",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-archive-lock-metadata-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-verify-remove-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-verify-unknown-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-install-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-1-peers/results.json",
+      "id": "peer-refuse-orphan",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-ordinary-policy-opt-in",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-prepare-root",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-prepare-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-prepare-scoped",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-prepare-nested",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-prepare-cyclic",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-root",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a983973f49a01fa23c3b9ab4f10f56d9c42937602cddae8203e108b4d385f1ab",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b821459716314eb64bfb9a143ca67ed09a96050f14d4839a0630a36f04f1a0ca",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-scoped",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "155f23d7af4f58094918461bcee00c795e5d1720243db2e952618b24f1cd518d",
+      "archives": [
+        {
+          "location": "node_modules/@fixture/host",
+          "archiveSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-nested",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d2f0bd9b22983c69c2b56eaf26dc2fce42612f10ce27ffb37b44b72be79b02ef",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-middle",
+          "archiveSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-cyclic",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "870aaec09b188c1589230278ae7644baa8421fdade1bb9ba2343017ee57613c8",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "78abbd43f52e9398d5f0b9d63ddce404e2fe88ad6de043f1944253843689b235",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-build-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e97e082017577b5d42e3ec8bb75028d06970af00955216478fe2335217ddb960",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-legacy-policy-refuses",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-incompatible",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-nearest-shadow",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-private-child",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-optional",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-workspace",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-platform",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-archive-lock-metadata-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-verify-remove-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-verify-unknown-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-install-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-2-peers/results.json",
+      "id": "peer-refuse-orphan",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-ordinary-policy-opt-in",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-prepare-root",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-prepare-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-prepare-scoped",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-prepare-nested",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-prepare-cyclic",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-root",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "4ef09f1f05141159f5b510c0d4056ae0abfb6898925737ce8867c9f517c892df",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "0d4d40a7b7a5d5ca9cb6bd553a3b14e8faa53b92b25a5a650cb6e82e84acab10",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-scoped",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e9a3a1a194b030703b3ab8122d1584c189813cdce85ff9df6550d1aa48677fed",
+      "archives": [
+        {
+          "location": "node_modules/@fixture/host",
+          "archiveSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-nested",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "dd9a7622bd10a9e22323650269ffc64f9f428dc2a7eb5d3c18f7c4d17a87bad0",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-middle",
+          "archiveSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-cyclic",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "ecb8c9c364bd0caa0289ec8b240f38d32a18385880e62ca79532128095bce224",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "8f1259c921c8de6effeb65fef84332991463bcac6d6d2154401769364abecad7",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-build-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e588dc7fce7ab2fa3499c2b92acbe3a83949474a9ef9bfc3ea6078a2b53a21bb",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-legacy-policy-refuses",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-incompatible",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-nearest-shadow",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-private-child",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-optional",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-workspace",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-platform",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-archive-lock-metadata-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-verify-remove-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-verify-unknown-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-install-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-authenticated-changes/validation/v2-bundle-portability/auth-wave-3-peers/results.json",
+      "id": "peer-refuse-orphan",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}

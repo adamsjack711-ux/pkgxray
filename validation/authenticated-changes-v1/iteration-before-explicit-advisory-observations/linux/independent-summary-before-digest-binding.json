@@ -1,0 +1,699 @@
+{
+  "scope": "One unprivileged Linux Docker fixture runner with network none, read-only scanner and no user credentials; not protected PR integration",
+  "passed": 93,
+  "total": 93,
+  "skipped": 0,
+  "expectedReasonsMatched": 93,
+  "inetAttempts": 0,
+  "source": {
+    "commit": "ad94329c2c08e55fa02ee3d6434ea1b0306972f1",
+    "runtimeCommit": "1d84f65",
+    "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+    "scope": "Recorded after equivalent manual six-container run; runtime unchanged, fixture-only"
+  },
+  "sourceReports": [
+    {
+      "file": "run-1.json",
+      "sha256": "8d590c893dc9531e4f1c82db62cc639258f029783727e1885a52f2151ed84d86",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73"
+    },
+    {
+      "file": "regressions-1.json",
+      "sha256": "f5ee6a67536286f43ac5a80a641ad98557ae8ae86bc483be88be8fab28eae068",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73"
+    },
+    {
+      "file": "run-2.json",
+      "sha256": "09488fe32f4cd73766b3e819abc13f408bc98627035a012367335e2ab322386f",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73"
+    },
+    {
+      "file": "regressions-2.json",
+      "sha256": "d31a6cabe8acbb6aed9dbe601d4bbf293bc5d6985bebc2ca0e52e816c64240a5",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73"
+    },
+    {
+      "file": "run-3.json",
+      "sha256": "522f991cac178fc97599073744f5e082d0b4cd92bba211fd1635469291255595",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73"
+    },
+    {
+      "file": "regressions-3.json",
+      "sha256": "3fb335543fd3ebfad4cd8311465dea7a87fd36fca59973b48917bb512c01feb7",
+      "sourceBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73"
+    }
+  ],
+  "rows": [
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-001",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-002",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-003",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-004",
+      "reason": "UPDATE_POLICY_BLOCK",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-005",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-006",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-007",
+      "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-008",
+      "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-009",
+      "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-010",
+      "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-011",
+      "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-012",
+      "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-013",
+      "reason": "UPDATE_SNAPSHOT_SIGNING_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-014",
+      "reason": "UPDATE_SNAPSHOT_MISSING",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-015",
+      "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-016",
+      "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-017",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-018",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-019",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-020",
+      "reason": "UPDATE_SNAPSHOT_REVOKED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-021",
+      "reason": "UPDATE_SNAPSHOT_STALE",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-022",
+      "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-023",
+      "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-024",
+      "reason": "UPDATE_SNAPSHOT_BUILD_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-025",
+      "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-026",
+      "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-027",
+      "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "run",
+      "id": "ACS-028",
+      "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "regressions",
+      "id": "ACS-029",
+      "reason": "UPDATE_SNAPSHOT_REVOKED",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "regressions",
+      "id": "ACS-030",
+      "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 1,
+      "suite": "regressions",
+      "id": "ACS-031",
+      "reason": "UPDATE_SNAPSHOT_CONTEXT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-001",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-002",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-003",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-004",
+      "reason": "UPDATE_POLICY_BLOCK",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-005",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-006",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-007",
+      "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-008",
+      "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-009",
+      "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-010",
+      "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-011",
+      "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-012",
+      "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-013",
+      "reason": "UPDATE_SNAPSHOT_SIGNING_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-014",
+      "reason": "UPDATE_SNAPSHOT_MISSING",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-015",
+      "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-016",
+      "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-017",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-018",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-019",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-020",
+      "reason": "UPDATE_SNAPSHOT_REVOKED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-021",
+      "reason": "UPDATE_SNAPSHOT_STALE",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-022",
+      "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-023",
+      "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-024",
+      "reason": "UPDATE_SNAPSHOT_BUILD_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-025",
+      "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-026",
+      "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-027",
+      "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "run",
+      "id": "ACS-028",
+      "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "regressions",
+      "id": "ACS-029",
+      "reason": "UPDATE_SNAPSHOT_REVOKED",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "regressions",
+      "id": "ACS-030",
+      "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 2,
+      "suite": "regressions",
+      "id": "ACS-031",
+      "reason": "UPDATE_SNAPSHOT_CONTEXT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-001",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-002",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-003",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-004",
+      "reason": "UPDATE_POLICY_BLOCK",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-005",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-006",
+      "reason": "UPDATE_SNAPSHOT_CREATED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-007",
+      "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-008",
+      "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-009",
+      "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-010",
+      "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-011",
+      "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-012",
+      "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-013",
+      "reason": "UPDATE_SNAPSHOT_SIGNING_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-014",
+      "reason": "UPDATE_SNAPSHOT_MISSING",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-015",
+      "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-016",
+      "reason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-017",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-018",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-019",
+      "reason": "UPDATE_SNAPSHOT_SIGNER_UNTRUSTED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-020",
+      "reason": "UPDATE_SNAPSHOT_REVOKED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-021",
+      "reason": "UPDATE_SNAPSHOT_STALE",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-022",
+      "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-023",
+      "reason": "UPDATE_SNAPSHOT_TRUST_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-024",
+      "reason": "UPDATE_SNAPSHOT_BUILD_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-025",
+      "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-026",
+      "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-027",
+      "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "run",
+      "id": "ACS-028",
+      "reason": "UPDATE_SNAPSHOT_INPUT_MISMATCH",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "regressions",
+      "id": "ACS-029",
+      "reason": "UPDATE_SNAPSHOT_REVOKED",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "regressions",
+      "id": "ACS-030",
+      "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+      "passed": true
+    },
+    {
+      "repeat": 3,
+      "suite": "regressions",
+      "id": "ACS-031",
+      "reason": "UPDATE_SNAPSHOT_CONTEXT_INVALID",
+      "passed": true
+    }
+  ]
+}
