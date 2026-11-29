@@ -1,6 +1,6 @@
 # pkgxray × hookshot — guard installs before they run
 
-These commands target CLI 1.5.0; use them after npm publication completes.
+These commands target CLI 1.5.1; use them after npm publication completes.
 
 The hook uses the local CLI; the hosted MCP service is deployed separately.
 

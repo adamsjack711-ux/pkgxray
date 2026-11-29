@@ -69,7 +69,7 @@ jobs:
 
       - name: Scan dependency manifest
         env:
-          PKGXRAY_VERSION: "1.5.0"
+          PKGXRAY_VERSION: "1.5.1"
           TARGET: package-lock.json
         run: |
           set +e
@@ -152,7 +152,7 @@ jobs:
     uses: adamsjack711-ux/pkgxray/.github/workflows/pkgxray-audit.yml@<PINNED_COMMIT_SHA>
     with:
       fail-on: block
-      pkgxray-version: "1.5.0"
+      pkgxray-version: "1.5.1"
       output-format: json
 ```
 
