@@ -1,0 +1,1256 @@
+{
+  "schemaVersion": 1,
+  "metricId": "approved-installs",
+  "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim",
+  "contracts": {
+    "ci/npm-bundle-v1/matrix-v1.json": "7a04c758e9e9070e9d0af3d177475f0452db8ccc8335e380a967d118f0e9f62c",
+    "ci/npm-bundle-v1/regressions-v1.1.json": "78646e1b2d7fd94ec7a680e9fd866d7cf920883f48b0908813ec1489f5a7ccbc",
+    "ci/npm-bundle-v2/matrix-v2.json": "32e8fe15e605d3c1b3ae5b11eeadc0859fa833b7d17faf7052d8566899d2beb7",
+    "ci/npm-bundle-compat-v1/matrix-v1.json": "f4cee37291603c38aabd69186c5078d844d6908a3a857ab6048d865b8f1a444d",
+    "ci/npm-bundle-compat-v1/regressions-v1.1.json": "53dd58fc9465d09246066afe200314106c53a111be69c18b45745b2b328065c8"
+  },
+  "cases": [
+    {
+      "id": "run-1/legacy/prepare-direct-clean",
+      "runId": "run-1",
+      "caseId": "legacy/prepare-direct-clean",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/prepare-direct-warm",
+      "runId": "run-1",
+      "caseId": "legacy/prepare-direct-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/prepare-transitive-clean",
+      "runId": "run-1",
+      "caseId": "legacy/prepare-transitive-clean",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/prepare-transitive-warm",
+      "runId": "run-1",
+      "caseId": "legacy/prepare-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/verify-approved",
+      "runId": "run-1",
+      "caseId": "legacy/verify-approved",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/verify-rotated-signer",
+      "runId": "run-1",
+      "caseId": "legacy/verify-rotated-signer",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/install-direct-clean",
+      "runId": "run-1",
+      "caseId": "legacy/install-direct-clean",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/install-direct-warm",
+      "runId": "run-1",
+      "caseId": "legacy/install-direct-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/install-transitive-clean",
+      "runId": "run-1",
+      "caseId": "legacy/install-transitive-clean",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/install-transitive-warm",
+      "runId": "run-1",
+      "caseId": "legacy/install-transitive-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/build-approved-offline",
+      "runId": "run-1",
+      "caseId": "legacy/build-approved-offline",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-off",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-off",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-on",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-on",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-unavailable",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-unavailable",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-timeout",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-timeout",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-malformed",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-malformed",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-unsupported-claim",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-unsupported-claim",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/jev-install-parity-bad-citation",
+      "runId": "run-1",
+      "caseId": "legacy/jev-install-parity-bad-citation",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-caret",
+      "runId": "run-1",
+      "caseId": "legacy/range-caret",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-tilde",
+      "runId": "run-1",
+      "caseId": "legacy/range-tilde",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-x-range",
+      "runId": "run-1",
+      "caseId": "legacy/range-x-range",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-comparators",
+      "runId": "run-1",
+      "caseId": "legacy/range-comparators",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-union",
+      "runId": "run-1",
+      "caseId": "legacy/range-union",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-hyphen",
+      "runId": "run-1",
+      "caseId": "legacy/range-hyphen",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-prerelease-floor",
+      "runId": "run-1",
+      "caseId": "legacy/range-prerelease-floor",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-wildcard",
+      "runId": "run-1",
+      "caseId": "legacy/range-wildcard",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/range-transitive-warm",
+      "runId": "run-1",
+      "caseId": "legacy/range-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/cli-prepare",
+      "runId": "run-1",
+      "caseId": "legacy/cli-prepare",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/cli-verify",
+      "runId": "run-1",
+      "caseId": "legacy/cli-verify",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/cli-install",
+      "runId": "run-1",
+      "caseId": "legacy/cli-install",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/cli-build",
+      "runId": "run-1",
+      "caseId": "legacy/cli-build",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-1/legacy/cli-install-warm",
+      "runId": "run-1",
+      "caseId": "legacy/cli-install-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-ordinary-policy-opt-in",
+      "runId": "run-1",
+      "caseId": "peers/peer-ordinary-policy-opt-in",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-prepare-root",
+      "runId": "run-1",
+      "caseId": "peers/peer-prepare-root",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-prepare-transitive",
+      "runId": "run-1",
+      "caseId": "peers/peer-prepare-transitive",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-prepare-scoped",
+      "runId": "run-1",
+      "caseId": "peers/peer-prepare-scoped",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-prepare-nested",
+      "runId": "run-1",
+      "caseId": "peers/peer-prepare-nested",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-prepare-cyclic",
+      "runId": "run-1",
+      "caseId": "peers/peer-prepare-cyclic",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-prepare-transitive-warm",
+      "runId": "run-1",
+      "caseId": "peers/peer-prepare-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-install-root",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-root",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-install-transitive",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-transitive",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-install-scoped",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-scoped",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-install-nested",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-nested",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-install-cyclic",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-cyclic",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-install-transitive-warm",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-transitive-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-1/peers/peer-build-transitive",
+      "runId": "run-1",
+      "caseId": "peers/peer-build-transitive",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/prepare-direct-clean",
+      "runId": "run-2",
+      "caseId": "legacy/prepare-direct-clean",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/prepare-direct-warm",
+      "runId": "run-2",
+      "caseId": "legacy/prepare-direct-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/prepare-transitive-clean",
+      "runId": "run-2",
+      "caseId": "legacy/prepare-transitive-clean",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/prepare-transitive-warm",
+      "runId": "run-2",
+      "caseId": "legacy/prepare-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/verify-approved",
+      "runId": "run-2",
+      "caseId": "legacy/verify-approved",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/verify-rotated-signer",
+      "runId": "run-2",
+      "caseId": "legacy/verify-rotated-signer",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/install-direct-clean",
+      "runId": "run-2",
+      "caseId": "legacy/install-direct-clean",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/install-direct-warm",
+      "runId": "run-2",
+      "caseId": "legacy/install-direct-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/install-transitive-clean",
+      "runId": "run-2",
+      "caseId": "legacy/install-transitive-clean",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/install-transitive-warm",
+      "runId": "run-2",
+      "caseId": "legacy/install-transitive-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/build-approved-offline",
+      "runId": "run-2",
+      "caseId": "legacy/build-approved-offline",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-off",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-off",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-on",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-on",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-unavailable",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-unavailable",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-timeout",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-timeout",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-malformed",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-malformed",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-unsupported-claim",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-unsupported-claim",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/jev-install-parity-bad-citation",
+      "runId": "run-2",
+      "caseId": "legacy/jev-install-parity-bad-citation",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-caret",
+      "runId": "run-2",
+      "caseId": "legacy/range-caret",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-tilde",
+      "runId": "run-2",
+      "caseId": "legacy/range-tilde",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-x-range",
+      "runId": "run-2",
+      "caseId": "legacy/range-x-range",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-comparators",
+      "runId": "run-2",
+      "caseId": "legacy/range-comparators",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-union",
+      "runId": "run-2",
+      "caseId": "legacy/range-union",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-hyphen",
+      "runId": "run-2",
+      "caseId": "legacy/range-hyphen",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-prerelease-floor",
+      "runId": "run-2",
+      "caseId": "legacy/range-prerelease-floor",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-wildcard",
+      "runId": "run-2",
+      "caseId": "legacy/range-wildcard",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/range-transitive-warm",
+      "runId": "run-2",
+      "caseId": "legacy/range-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/cli-prepare",
+      "runId": "run-2",
+      "caseId": "legacy/cli-prepare",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/cli-verify",
+      "runId": "run-2",
+      "caseId": "legacy/cli-verify",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/cli-install",
+      "runId": "run-2",
+      "caseId": "legacy/cli-install",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/cli-build",
+      "runId": "run-2",
+      "caseId": "legacy/cli-build",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-2/legacy/cli-install-warm",
+      "runId": "run-2",
+      "caseId": "legacy/cli-install-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-ordinary-policy-opt-in",
+      "runId": "run-2",
+      "caseId": "peers/peer-ordinary-policy-opt-in",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-prepare-root",
+      "runId": "run-2",
+      "caseId": "peers/peer-prepare-root",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-prepare-transitive",
+      "runId": "run-2",
+      "caseId": "peers/peer-prepare-transitive",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-prepare-scoped",
+      "runId": "run-2",
+      "caseId": "peers/peer-prepare-scoped",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-prepare-nested",
+      "runId": "run-2",
+      "caseId": "peers/peer-prepare-nested",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-prepare-cyclic",
+      "runId": "run-2",
+      "caseId": "peers/peer-prepare-cyclic",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-prepare-transitive-warm",
+      "runId": "run-2",
+      "caseId": "peers/peer-prepare-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-install-root",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-root",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-install-transitive",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-transitive",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-install-scoped",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-scoped",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-install-nested",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-nested",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-install-cyclic",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-cyclic",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-install-transitive-warm",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-transitive-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-2/peers/peer-build-transitive",
+      "runId": "run-2",
+      "caseId": "peers/peer-build-transitive",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/prepare-direct-clean",
+      "runId": "run-3",
+      "caseId": "legacy/prepare-direct-clean",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/prepare-direct-warm",
+      "runId": "run-3",
+      "caseId": "legacy/prepare-direct-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/prepare-transitive-clean",
+      "runId": "run-3",
+      "caseId": "legacy/prepare-transitive-clean",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/prepare-transitive-warm",
+      "runId": "run-3",
+      "caseId": "legacy/prepare-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/verify-approved",
+      "runId": "run-3",
+      "caseId": "legacy/verify-approved",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/verify-rotated-signer",
+      "runId": "run-3",
+      "caseId": "legacy/verify-rotated-signer",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/install-direct-clean",
+      "runId": "run-3",
+      "caseId": "legacy/install-direct-clean",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/install-direct-warm",
+      "runId": "run-3",
+      "caseId": "legacy/install-direct-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/install-transitive-clean",
+      "runId": "run-3",
+      "caseId": "legacy/install-transitive-clean",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/install-transitive-warm",
+      "runId": "run-3",
+      "caseId": "legacy/install-transitive-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/build-approved-offline",
+      "runId": "run-3",
+      "caseId": "legacy/build-approved-offline",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-off",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-off",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-on",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-on",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-unavailable",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-unavailable",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-timeout",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-timeout",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-malformed",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-malformed",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-unsupported-claim",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-unsupported-claim",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/jev-install-parity-bad-citation",
+      "runId": "run-3",
+      "caseId": "legacy/jev-install-parity-bad-citation",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-caret",
+      "runId": "run-3",
+      "caseId": "legacy/range-caret",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-tilde",
+      "runId": "run-3",
+      "caseId": "legacy/range-tilde",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-x-range",
+      "runId": "run-3",
+      "caseId": "legacy/range-x-range",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-comparators",
+      "runId": "run-3",
+      "caseId": "legacy/range-comparators",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-union",
+      "runId": "run-3",
+      "caseId": "legacy/range-union",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-hyphen",
+      "runId": "run-3",
+      "caseId": "legacy/range-hyphen",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-prerelease-floor",
+      "runId": "run-3",
+      "caseId": "legacy/range-prerelease-floor",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-wildcard",
+      "runId": "run-3",
+      "caseId": "legacy/range-wildcard",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/range-transitive-warm",
+      "runId": "run-3",
+      "caseId": "legacy/range-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/cli-prepare",
+      "runId": "run-3",
+      "caseId": "legacy/cli-prepare",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/cli-verify",
+      "runId": "run-3",
+      "caseId": "legacy/cli-verify",
+      "scope": "positive",
+      "stage": "verify",
+      "expectedExit": 0,
+      "expectedReason": "VERIFY_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/cli-install",
+      "runId": "run-3",
+      "caseId": "legacy/cli-install",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/cli-build",
+      "runId": "run-3",
+      "caseId": "legacy/cli-build",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    },
+    {
+      "id": "run-3/legacy/cli-install-warm",
+      "runId": "run-3",
+      "caseId": "legacy/cli-install-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-ordinary-policy-opt-in",
+      "runId": "run-3",
+      "caseId": "peers/peer-ordinary-policy-opt-in",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-prepare-root",
+      "runId": "run-3",
+      "caseId": "peers/peer-prepare-root",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-prepare-transitive",
+      "runId": "run-3",
+      "caseId": "peers/peer-prepare-transitive",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-prepare-scoped",
+      "runId": "run-3",
+      "caseId": "peers/peer-prepare-scoped",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-prepare-nested",
+      "runId": "run-3",
+      "caseId": "peers/peer-prepare-nested",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-prepare-cyclic",
+      "runId": "run-3",
+      "caseId": "peers/peer-prepare-cyclic",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-prepare-transitive-warm",
+      "runId": "run-3",
+      "caseId": "peers/peer-prepare-transitive-warm",
+      "scope": "positive",
+      "stage": "prepare",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-install-root",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-root",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-install-transitive",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-transitive",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-install-scoped",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-scoped",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-install-nested",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-nested",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-install-cyclic",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-cyclic",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-install-transitive-warm",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-transitive-warm",
+      "scope": "positive",
+      "stage": "install",
+      "expectedExit": 0,
+      "expectedReason": "INSTALL_APPROVED"
+    },
+    {
+      "id": "run-3/peers/peer-build-transitive",
+      "runId": "run-3",
+      "caseId": "peers/peer-build-transitive",
+      "scope": "positive",
+      "stage": "build",
+      "expectedExit": 0,
+      "expectedReason": "BUILD_APPROVED"
+    }
+  ]
+}
