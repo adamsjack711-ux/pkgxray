@@ -17,6 +17,11 @@ the package version.
 New/unknown fields may appear at any level — parse defensively (ignore what you
 don't recognize) rather than failing on unexpected keys.
 
+With the experimental CLI `--jev-review` or `--jev-review-dry-run` flag, evidence
+reports and outer guard results add an advisory-only `jevReview` object. It has
+no effect on stable verdict, authorization or exit-code fields. See
+[Jev output and failure behavior](integrations/jev.md#output-and-failure-behavior).
+
 ## Shared enums
 
 | Value space | Values |

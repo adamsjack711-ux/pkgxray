@@ -52,6 +52,8 @@ function printUsage() {
       "  pkgxray < evidence.json",
       "  pkgxray --format json < evidence.json",
       "  pkgxray --file evidence.json --format markdown",
+      "  Add --jev-review to guard or evidence scans for optional hosted advisory text classification.",
+      "  --jev-review-dry-run previews the upload without sending it; live requests use TYPESAFE_API_KEY.",
       "",
       "Advanced:",
       "  pkgxray compose <source-root> [--entry index.js] [--json]                # experimental cross-package dataflow + bundled package checks",
@@ -264,6 +266,9 @@ function parseArgs(argv) {
       options.format = argv[++i];
     } else if (arg === "--file") {
       options.file = argv[++i];
+    } else if (arg === "--jev-review" || arg === "--jev-review-dry-run") {
+      options.jevReview = true;
+      if (arg === "--jev-review-dry-run") options.jevReviewDryRun = true;
     } else if (arg === "--quarantine-root") {
       options.quarantineRoot = argv[++i];
     } else if (arg === "--promote-to") {
@@ -350,6 +355,9 @@ function parseArgs(argv) {
     if (options.keepSandbox || options.tlsMitm || options.promoteTo || options.importPhase === false || options.policy || options.force) {
       throw new Error("vm-scan uses a fixed disposable scenario and cannot promote packages or accept policy overrides");
     }
+  }
+  if (options.jevReview && !["audit", "guard"].includes(options.command)) {
+    throw new Error("--jev-review is supported only for guard and evidence scans");
   }
   return options;
 }
@@ -494,11 +502,15 @@ async function main() {
 
     const adjusted = result.report;
     const finalVerdict = result.allowed ? 'allow' : result.outcome === 'UNSAFE' ? 'block' : result.decision;
+    // Run only after the static guard and its authorization have finished.
+    // Advisory results cannot reach receipt, promotion, or review decisions.
+    if (options.jevReview) result.jevReview = await runJevReview({ sourceFiles: result.sourceFiles || {}, sourceCoverage: result.sourceCoverage }, adjusted, options);
 
     if (options.format === "json") {
       process.stdout.write(`${JSON.stringify(options.receiptOnly ? { ...result, sourceFiles: undefined } : result, null, 2)}\n`);
     } else {
       const lines = [renderGuardMarkdown(result), ...cfg.renderConfigEffects(adjusted.configEffects)];
+      if (result.jevReview) lines.push(require("../src/jev-review").renderJevReview(result.jevReview));
       process.stdout.write(`${lines.join("\n")}\n`);
     }
     process.exitCode = cfg.exitCodeForVerdict(finalVerdict, config);
@@ -704,14 +716,22 @@ async function main() {
     dependencyAudit: evidence.dependencyAudit, vulnerabilityScanError: evidence.vulnerabilityScanError
   });
 
+  if (options.jevReview) adjusted.jevReview = await runJevReview(evidence, adjusted, options);
+
   if (options.format === "json") {
     process.stdout.write(`${JSON.stringify(adjusted, null, 2)}\n`);
   } else {
     const lines = [renderMarkdown(adjusted), ...cfg.renderConfigEffects(adjusted.configEffects)];
+    if (adjusted.jevReview) lines.push(require("../src/jev-review").renderJevReview(adjusted.jevReview));
     process.stdout.write(`${lines.join("\n")}\n`);
   }
 
   process.exitCode = cfg.exitCodeForVerdict(finalVerdict, config);
+}
+
+async function runJevReview(evidence, report, options) {
+  if (!options.jevReviewDryRun) process.stderr.write("pkgxray: Jev review sends sampled source excerpts and file names to TypeSafe; advisory only.\n");
+  return require("../src/jev-review").reviewWithJev(evidence, report, { dryRun: options.jevReviewDryRun });
 }
 
 // Every string in the manifest is attacker-controlled (a hostile server names

@@ -32,6 +32,10 @@ That choice carries the whole prompt-injection story: text planted in a package
 cannot steer a pkgxray verdict, because nothing in the verdict path reads it as
 instructions. See [threat-model.md](threat-model.md#on-prompt-injection).
 
+The experimental [Jev review](integrations/jev.md) can classify sampled text
+through a hosted model when explicitly requested. It runs after the static
+decision and cannot affect verdicts, authorization, or promotion.
+
 ## Minimize false positives
 
 A scanner that blocks `chalk` gets uninstalled. The false-positive budget is

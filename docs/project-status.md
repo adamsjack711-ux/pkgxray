@@ -52,6 +52,8 @@ release matrix must run again against the integrated revision.
 
 ## Experimental or opt-in
 
+- [Jev review](integrations/jev.md) is an opt-in hosted advisory for CLI guard
+  and evidence scans; it does not affect verdicts or installation authorization.
 - The Hookshot package-install gate is Experimental, because it depends on an
   external agent-hook ABI and on cautious command parsing.
 - The browser extension is load-unpacked only and is not published to a store.

@@ -1,0 +1,158 @@
+# Optional Jev review
+
+This checkout supports experimental, hosted prompt-injection classification with
+TypeSafe's Jev. Add `--jev-review` to a CLI `guard` or evidence scan. It requires
+`TYPESAFE_API_KEY` in the process environment. There are no new dependencies.
+
+Jev runs in shadow mode: it adds an advisory report after the static decision.
+It does not change findings, verdicts, exit codes, approvals, receipts, promotion,
+or `.pkgxray.lock`. A low probability cannot clear a package, and a high one does
+not block it. Check the static decision as usual. CLI and MCP guard/evidence
+scans support it. The runtime proxy, lockfile audits, recheck, install and browser
+extension do not. Setting an API key alone never enables it.
+
+## Try the integration
+
+Run from the repository root. Preview the exact request in JSON without a key
+or network call:
+
+```bash
+node bin/audit.js --file examples/onboarding-malicious.json --jev-review-dry-run --format json
+```
+
+That example is an inert source fixture. Its static result remains BLOCK with
+exit code 2; Jev classifies instructions to agents, not the credential-theft
+behavior demonstrated by the fixture.
+
+For your own package, preview the excerpts collected by guard:
+
+```bash
+node bin/audit.js guard ./path/to/package --jev-review-dry-run --format json
+```
+
+The Jev dry-run performs no Jev request. Guard's normal registry, GitHub and
+vulnerability operations still apply; this flag does not make guard offline.
+With a TypeSafe key already set in your shell environment, run live:
+
+```bash
+node bin/audit.js guard ./path/to/package --jev-review --format json
+node bin/audit.js --file evidence.json --jev-review --format json
+```
+
+Use your existing secret manager or shell environment to supply the key. Do not
+put it in evidence, package source, flags, or project policy. The integration
+never reads a package's `.env` to obtain credentials. Alternatively run
+`node scripts/configure-jev-key.js` in an interactive terminal: it accepts hidden
+input and creates `~/.config/pkgxray/typesafe-api-key` with mode 0600. Set the
+operator environment variable `PKGXRAY_JEV_KEY_FILE` to that absolute path.
+Group/world-readable files, symlinks and files owned by another user are refused
+on platforms supporting those filesystem checks. `TYPESAFE_API_KEY` takes
+precedence over the key file.
+
+## MCP integration
+
+Both audit-evidence and guard tools accept optional `jevReview: "preview"` or
+`jevReview: "live"`. Preview is available without a key and returns excerpt
+references, selection counts and hashes; it does not return the raw request or
+source text. Use CLI dry-run when you need the exact text preview.
+
+Live calls additionally require the trusted server environment to contain
+`PKGXRAY_JEV_REVIEW=1`, plus an API key via either method above. A caller cannot
+enable this operator setting, supply a key, or change the endpoint/model through
+tool arguments. Restart the MCP server after changing operator settings. With
+live reviews enabled, the audit tool advertises open-world, non-idempotent hints.
+Each call must still request `jevReview: "live"`; no automatic uploads occur.
+
+MCP responses retain excerpt references and probabilities with
+`contentReturned: false`. Raw source text is omitted, including from guard
+previews. Jev output is not cached with shared static evidence or approvals.
+
+## What leaves the machine
+
+`--jev-review` authorizes sending selected **source text and file names** to
+`https://api.typesafe.ai/v1/systemone`. Source is not automatically redacted.
+Only use it on material you are authorized to send. TypeSafe's
+[privacy policy](https://typesafe.ai/legal/privacy-policy) says inputs are not
+used for training; hosted processing still differs from local analysis.
+
+Selection prioritizes README, AGENTS.md, SKILL.md and SECURITY.md files, then
+files with static findings, then other supplied files. It sends up to eight
+excerpts of at most 2 KiB each (16 KiB of source text), plus bounded file names,
+offsets, hashes and fixed questions. Larger files contribute head/tail excerpts
+when space permits. Middle sections and additional files may be omitted. Each
+question sees the same selected state; another excerpt may influence it.
+
+No target code is executed. Metadata, vulnerability records, environment
+variables and the rest of the filesystem are not added to the request. Source
+files can themselves contain secrets, so inspect a dry-run before using private
+material. API errors are reported without echoing their bodies or messages.
+
+## Output and failure behavior
+
+In evidence JSON the additive `jevReview` object is on the report; in guard JSON
+it is on the outer result. Markdown prints a separate advisory section.
+
+- `advisoryOnly: true` always identifies this as shadow analysis.
+- `status` is `preview`, `completed`, `unavailable`, or `skipped`.
+- `requestedModel` is pinned to `jev-1.14.0`; completed responses must identify
+  that same model. The endpoint and model cannot be configured by evidence.
+- `selection` records sampled/source byte counts, omitted files, truncation and
+  the supplied source-coverage flag. Completed means the selected questions
+  completed, not that the package was fully inspected.
+- `results` contains the original excerpt, its file, start line, exclusive
+  UTF-16 offsets (JavaScript `slice`), SHA-256 of the excerpt's UTF-8 bytes,
+  and `promptInjectionProbability` from Jev's Noul answer.
+  File names are capped at 512 bytes; `fileNameTruncated` flags shortening and
+  `filePathSha256` identifies the full original file name without uploading it.
+- `usage` records validated input/output token counts; `elapsedMs` measures the
+  API request. No confidence field or invented written explanation is added.
+- Preview includes the exact `request` body and excludes the API key. It still
+  contains source text; treat saved previews as source material.
+
+Probabilities are model estimates, not validated package-security accuracy.
+There is deliberately no automatic action threshold. Jev can be manipulated by
+the text it evaluates; typed answers do not remove prompt injection risk. See
+the [official limitations](https://docs.typesafe.ai/model-jaggedness) and
+[independent security preprint](https://arxiv.org/abs/2610.04985).
+
+Requests have a 15-second total deadline and 64 KiB response cap. Redirects are
+not followed, and failures are not retried. At most two hosted requests run per
+process; additional requests return `unavailable` with reason `busy`. MCP
+cancellation aborts the request. Missing keys, authentication/billing
+errors, rate limits, timeouts and malformed/different-model responses produce
+`unavailable`. No supplied excerpts produces `skipped`. These outcomes remain
+visible but do not change the static exit code: this feature is not a security
+gate or a substitute for the existing static checks.
+
+## Validation and next evaluation
+
+Run `node --test test/jev-review.test.js test/jev-mcp.test.js` for mocked API and CLI/MCP tests. They cover
+resource bounds, invalid responses, failure redaction, no-network preview and
+unchanged decisions for both extreme probability values. They do not establish
+Jev's detection accuracy.
+
+For a small synthetic live evaluation, set up the key and run:
+
+```bash
+node benchmark/jev-review.js --dry-run
+node benchmark/jev-review.js --live --limit 20 --repeat 3
+```
+
+The runner sends only its committed synthetic examples, makes at most 60 small
+requests, stops on an unavailable response or after exceeding 100,000 measured
+input tokens, and reports per-case probabilities, false positives/negatives at
+an unvalidated 0.8 threshold, Brier score, latency and token usage. It does not
+send your repository or private package source. Repeats measure consistency;
+they are not additional independent labeled examples.
+
+Before considering any verdict effect, measure additional detections and false
+alarms on separately labeled prompt-injection examples and benign near-neighbors,
+including security documentation, quoted attacks, misleading file names and
+adversarial instructions in other excerpts. Keep a held-out set, record the
+pinned model and questions, latency and token usage, and compare with pkgxray's
+static findings. This initial integration makes no claim of improved recall or
+reduced review burden.
+
+API contract: [System One](https://docs.typesafe.ai/api/system-one),
+[Noul](https://docs.typesafe.ai/primitives/noul),
+[models](https://docs.typesafe.ai/models).

@@ -26,6 +26,10 @@ let composeBusy = false;
 const VM_TOOL_NAME = "scan_npm_package_in_vm";
 // Read once from the trusted operator environment; callers cannot enable it.
 const VM_ENABLED = process.env.PKGXRAY_VM_TESTS === "1";
+// Only the operator may enable source uploads; tool arguments alone cannot.
+const JEV_LIVE_ENABLED = process.env.PKGXRAY_JEV_REVIEW === "1";
+const JEV_SCHEMA = { type: "string", enum: ["preview", "live"], description:
+  "Optional experimental Jev shadow review. Preview returns excerpt references without upload or source text. Live sends sampled source to TypeSafe only when the operator enabled PKGXRAY_JEV_REVIEW=1. Never affects verdicts or authorization." };
 let vmBusy = false;
 
 // Always the published package version — a hardcoded string here drifted to
@@ -135,18 +139,19 @@ function auditToolDefinition() {
     name: AUDIT_TOOL_NAME,
     title: "Audit supplied package evidence",
     description:
-      "Statically analyze caller-supplied package source and metadata. Returns a structured SAFE, REVIEW, or BLOCK report with cited findings; it does not read local files, install packages, or execute code. A SAFE result is defense in depth, not proof of harmlessness. For a live npm package, use guard_agent_extension_install.",
+      "Statically analyze caller-supplied package source and metadata. Returns a structured SAFE, REVIEW, or BLOCK report with cited findings; it does not read local files, install packages, or execute code. A SAFE result is defense in depth, not proof of harmlessness. For a live npm package, use guard_agent_extension_install. Optional jevReview=live sends sampled source to TypeSafe when the operator enables it; advisory only.",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
-      idempotentHint: true,
-      openWorldHint: false
+      idempotentHint: !JEV_LIVE_ENABLED,
+      openWorldHint: JEV_LIVE_ENABLED
     },
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
         packageName: { type: "string" },
+        jevReview: JEV_SCHEMA,
         npmMetadata: {},
         githubMetadata: {},
         webPresence: {},
@@ -215,6 +220,7 @@ function guardToolDefinition() {
           description:
             "Exact package reference, preferably npm:name@version. Local file:path or directory references must resolve under an operator-approved root."
         },
+        jevReview: JEV_SCHEMA,
         quarantineRoot: {
           type: "string",
           description: "Optional staging root under an operator-approved filesystem root. Omit to use an internally selected OS temporary directory."
@@ -487,6 +493,7 @@ function validateToolCall(toolName, args) {
   }
   const schema = TOOL_SCHEMAS.get(toolName);
   if (!schema) return "unknown tool";
+  if (args.jevReview === "live" && !JEV_LIVE_ENABLED) return "live Jev review requires operator enablement with PKGXRAY_JEV_REVIEW=1";
   // Preserve the helpful diagnostics for formerly accepted authority knobs.
   if (args.artifact !== undefined) return "artifact is reserved for trusted acquisition callers";
   if (args.allowLocalReferences !== undefined) return "allowLocalReferences is not supported; only the server operator can grant filesystem roots";
@@ -708,16 +715,17 @@ async function handleRequest(request, signal) {
       // MCP staging is ephemeral and this surface never promotes package files.
       return guardAdmission.get(Symbol('caller-owned-guard'), jobSignal =>
         guardExtension(args.reference, { ...guardOpts, signal: jobSignal }),
-        { signal, bytes: Buffer.byteLength(JSON.stringify(args)), cache: false }).then(({ evidence: guardResult }) => {
+        { signal, bytes: Buffer.byteLength(JSON.stringify(args)), cache: false }).then(async ({ evidence: guardResult }) => {
         // Apply shared config to the resolved artifact: mutes, and — since guard
         // resolved a real sha256 — a pinned allowlist that can force `safe`.
         // applyConfig never changes a verdict silently; renderConfigEffects
         // surfaces every suppression in the response text below.
         const adjusted = publicGuardResult(guardResult);
+        if (args.jevReview) adjusted.jevReview = await mcpJevReview({ sourceFiles: guardResult.sourceFiles, sourceCoverage: guardResult.sourceCoverage }, guardResult.report, args.jevReview, signal);
         const text =
           args.outputFormat === "json"
             ? JSON.stringify(adjusted, null, 2)
-            : renderGuardMarkdown(adjusted);
+            : renderGuardMarkdown(adjusted) + (adjusted.jevReview ? require("../src/jev-review").renderJevReview(adjusted.jevReview) : "");
         return {
           jsonrpc: "2.0",
           id,
@@ -799,15 +807,16 @@ async function handleRequest(request, signal) {
     }
 
     // audit_agent_extension_supply_chain
-    const { outputFormat, ...evidence } = args;
+    const { outputFormat, jevReview, ...evidence } = args;
     const shared = await require('../src/shared-scans').analyzeShared(evidence, { typosquat: currentConfig.typosquat }, { signal });
     signal?.throwIfAborted();
     const report = { ...cfg.applyConfig(shared.evidence, { config: currentConfig, packageName: evidence.packageName,
       evidence: { sourceFiles: Object.keys(evidence.sourceFiles || {}) } }), scanSource: shared.source };
+    if (jevReview) report.jevReview = await mcpJevReview(evidence, report, jevReview, signal);
     const text =
       args.outputFormat === "json"
         ? JSON.stringify(report, null, 2)
-        : renderMarkdown(report);
+        : renderMarkdown(report) + (report.jevReview ? require("../src/jev-review").renderJevReview(report.jevReview) : "");
 
     return {
       jsonrpc: "2.0",
@@ -836,6 +845,13 @@ async function handleRequest(request, signal) {
 // Filesystem existence check — runs AFTER validateToolCall has checked the
 // shape. We don't include the path in the error message so the caller can't
 // use error replies as a fs-probe oracle.
+async function mcpJevReview(evidence, report, mode, signal) {
+  const { reviewWithJev, publicJevReview } = require("../src/jev-review");
+  const review = await reviewWithJev(evidence, report, { dryRun: mode === "preview", signal });
+  signal?.throwIfAborted();
+  return publicJevReview(review);
+}
+
 function validateLockfileExists(lockfilePath) {
   try {
     const stat = fs.statSync(lockfilePath);

@@ -69,6 +69,10 @@ is intentionally removed as security hardening of this executes-code surface.
 
 ### 🔴 Experimental — may change or be removed without a major bump
 
+The optional CLI [Jev review](integrations/jev.md) and its `jevReview` payload
+are Experimental. They do not change the Stable static verdict or authorization
+contracts.
+
 | Surface | Note |
 |---|---|
 | `browser-extension/` | MV3 unpacked extension; not published to any store, load-unpacked only. |

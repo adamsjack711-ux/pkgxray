@@ -16,6 +16,7 @@ index. Everything deeper lives here.
 | [mcp-registry.md](mcp-registry.md) | MCP Registry metadata, ownership, release verification, and manual publication checklist |
 | [integrations/github-actions.md](integrations/github-actions.md) | Pull-request scans, scheduled rechecks, exact package scans, and the reusable GitHub Actions workflow |
 | [integrations/coding-agents.md](integrations/coding-agents.md) | Codex, Claude Code, Cursor, Windsurf, generic MCP/command agents, and Hookshot enforcement |
+| [integrations/jev.md](integrations/jev.md) | Experimental opt-in Jev advisory classification, source-upload preview, and limits |
 | [enforced-install.md](enforced-install.md) | This checkout’s explicit approved-archive installation command and its boundaries |
 | [comparison.md](comparison.md) | Dated capability comparisons and source notes |
 | [configuration.md](configuration.md) | The `.pkgxray.json` policy file — schema, precedence, and the "tighten freely, loosen loudly" invariants |

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — optional Jev review
+
+- Add experimental hosted prompt-injection classification to CLI guard/evidence
+  scans and opt-in MCP calls. Preview uploads without contacting TypeSafe. Jev
+  results never affect static verdicts, approvals, promotion, or exit codes.
+
 ## 1.3.0 (unreleased) — Compose, evidence review, and runtime guards
 
 - Add advisory, evidence-bound review plans to guard CLI and MCP output, with mandatory blockers and bounded retry guidance; plans never approve installation.
