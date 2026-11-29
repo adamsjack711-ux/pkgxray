@@ -3,7 +3,7 @@
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
 const contract=require('./contract.json'),{setup,hash,treeDigest}=require('./fixtures');
 const ROOT=path.resolve(__dirname,'../..');
-function controllerDigest(root){const h=crypto.createHash('sha256');for(const relative of['.github/action/protected-pr.js','ci/protected-pr-v1/entrypoint.sh','ci/protected-pr-v1/identity.js','ci/protected-pr-v1/job.js','ci/protected-pr-v1/pr-inputs.js']){const bytes=fs.readFileSync(path.join(root,relative));h.update(`${relative}\0${bytes.length}\0`);h.update(bytes);}return h.digest('hex');}
+function controllerDigest(root){const h=crypto.createHash('sha256');for(const relative of['.github/action/protected-pr.js','.github/action/run.js','action.yml','ci/protected-pr-v1/entrypoint.sh','ci/protected-pr-v1/identity.js','ci/protected-pr-v1/job.js','ci/protected-pr-v1/pr-inputs.js']){const bytes=fs.readFileSync(path.join(root,relative));h.update(`${relative}\0${bytes.length}\0`);h.update(bytes);}return h.digest('hex');}
 function run(root=ROOT,options={}){
  root=path.resolve(root);const activeContract=options.contract||contract;const job=path.join(root,'ci/protected-pr-v1/job.js'),available=fs.existsSync(job);const selected=options.caseId?activeContract.cases.filter(x=>x.id===options.caseId):activeContract.cases;if(!selected.length)throw Error('unknown case');
  const sourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout?.trim()||null,build=require(path.join(root,'src/artifact.js')).BUILD_ID;
