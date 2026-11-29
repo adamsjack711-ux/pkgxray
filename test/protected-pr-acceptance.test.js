@@ -15,3 +15,6 @@ test('trusted fixture preparation preserves independently selected bare Git proj
   assert.deepEqual(fs.readdirSync(f.inputs).sort(),['after.json','before.json']);assert.ok(!fs.existsSync(path.join(f.operator,'signing.key')));assert.equal(f.preparationNetworkAbsent,true);assert.equal(fs.existsSync(path.join(dir,'preparation/before/LIFECYCLE_RAN')),false);assert.equal(fs.readFileSync(path.join(f.repository,'node_modules/PREVIOUS_INSTALL'),'utf8'),'inert preexisting bytes');
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+test('protected PR supplementary unexpected mount case remains separately frozen',()=>{
+ const bytes=fs.readFileSync(path.join(directory,'contract-v1.1.json')),expected=fs.readFileSync(path.join(directory,'contract-v1.1.sha256'),'utf8').split(/\s/)[0];assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),expected);const c=JSON.parse(bytes);assert.equal(c.cases.length,1);assert.equal(c.cases[0].id,'PR-023');assert.equal(c.cases[0].expected.reason,'PR_REVIEW_CONTEXT_INVALID');assert.equal(c.cases[0].expected.exit,3);
+});
