@@ -7,7 +7,8 @@ base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 ROOT,SUITE,IMAGE,run,frozen=base.ROOT,base.SUITE,base.IMAGE,base.run,base.frozen
 
 def main():
- matrix=frozen(ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json')
+ matrix_path=ROOT/'ci/npm-bundle-compat-v1'/('timing-v1.json' if os.environ.get('PKGXRAY_COMPAT_TIMING')=='1' else 'matrix-v1.json')
+ matrix=frozen(matrix_path)
  matrix={**matrix,'cases':[{**c,'compat':True,'jevMode':'off','entry':'main'}for c in matrix['cases']]}
  source_override=os.environ.get('PKGXRAY_SOURCE_COMMIT')
  label=sys.argv[1] if len(sys.argv)>1 else 'iteration-1'
@@ -139,9 +140,9 @@ def main():
    if (work/'bundle').exists():row['bundleBytes']=sum(p.stat().st_size for p in (work/'bundle').rglob('*') if p.is_file())
    rows.append(row);print(json.dumps({'id':c['id'],'passed':row['passed'],'reason':row['actualReason'],'exit':row['actualExit']}),flush=True)
    # Persist partial evidence even if a subsequent fixture fails.
-   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256(matrix_path.read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
    (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
-   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'matrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'matrixSha256':hashlib.sha256(matrix_path.read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
   (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
  finally:
   if cid:run(['docker','rm','-f',cid],check=False)
