@@ -51,11 +51,15 @@ function signalOffsets(content) {
   return offsets.sort((a, b) => a.strength - b.strength || a.offset - b.offset);
 }
 
-function selectExcerpts(input, report = {}) {
+function selectExcerpts(input, report = {}, { secrets = [] } = {}) {
   const files = normalizeEvidence(input).sourceFiles.filter(f => f.content);
   const flagged = new Set((report.findings || []).filter(f => ["high", "medium"].includes(f.severity)).map(f => f.file));
   const docs = f => /(?:^|[\\/])(?:readme[^\\/]*|agents\.md|skill\.md|security\.md)$/i.test(f.path);
-  const entries = files.map(file => ({ file, sensitive: sensitivePath(file.path) || sensitiveText(file.content),
+  const credentialDirectory = name => /(?:^|[\\/])(?:\.git|\.aws|\.ssh|\.kube|\.docker|\.gnupg)(?:$|[\\/])/i.test(name);
+  const credentialText = text => /\b(?:authorization\s*[:=]\s*["']?\s*bearer\s+\S{16,}|(?:[A-Za-z0-9_]{0,64}(?:api[_-]?key|token|secret|password))["']?\s*[:=]\s*[^\s"'`;,]{16,})/i.test(text);
+  const entries = files.map(file => ({ file, sensitive: sensitivePath(file.path) || credentialDirectory(file.path) ||
+    sensitiveText(file.path) || credentialText(file.path) || sensitiveText(file.content) || credentialText(file.content) ||
+    secrets.some(secret => secret && (file.path.includes(secret) || file.content.includes(secret))),
     signals: signalOffsets(file.content), spans: [] }));
   const priority = entry => flagged.has(entry.file.path) || entry.signals.some(s => s.strength === 0) ? 0 : entry.signals.length ? 1 : docs(entry.file) ? 2 : 3;
   entries.sort((a, b) => priority(a) - priority(b) || a.file.path.localeCompare(b.file.path, "en"));

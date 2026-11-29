@@ -2,6 +2,10 @@
 
 ## Unreleased — optional Jev review
 
+- Exclude the configured API key from Jev source/filename uploads, expand
+  credential exclusions, reject invalid header keys, and prevent FIFO key-file
+  hangs with nonblocking opens and bounded reads. Add security regressions.
+
 - Prioritize instruction-like spans and share the excerpt budget across files;
   report exact omitted ranges, unique coverage bytes and excluded sensitive
   files. Keep the eight-excerpt/16 KiB source budget and static verdicts unchanged.

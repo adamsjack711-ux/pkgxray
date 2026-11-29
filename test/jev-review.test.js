@@ -146,6 +146,28 @@ test("malformed, partial, nonfinite, out-of-range and different-model responses 
   }
 });
 
+test("invalid operator keys never reach the HTTP transport", async () => {
+  for (const apiKey of ["x".repeat(8193), "key\tvalue", "key\u007fvalue", "key\u00e9value", "key\r\nvalue"]) {
+    const result = await reviewWithJev(evidence, {}, { apiKey, request: () => assert.fail("invalid key sent") });
+    assert.equal(result.reason, "missing-or-invalid-api-key");
+  }
+});
+
+test("a FIFO key file cannot hang the process", { skip: process.platform === "win32" }, t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-jev-fifo-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const fifo = path.join(root, "key");
+  assert.equal(spawnSync("mkfifo", ["-m", "600", fifo]).status, 0);
+  const child = spawnSync(process.execPath, ["-e", `
+    delete process.env.TYPESAFE_API_KEY;
+    const { reviewWithJev } = require('./src/jev-review');
+    reviewWithJev(${JSON.stringify(evidence)}, {}, { request: () => { throw new Error('unexpected upload'); } })
+      .then(result => { if (result.reason !== 'missing-or-invalid-api-key') process.exitCode = 1; });
+  `], { cwd: ROOT, env: { ...process.env, PKGXRAY_JEV_KEY_FILE: fifo }, timeout: 3000, encoding: "utf8" });
+  assert.equal(child.error, undefined);
+  assert.equal(child.status, 0, child.stderr);
+});
+
 test("Markdown contains citations and cannot emit raw terminal controls or source HTML", async () => {
   const input = { sourceFiles: { "README\x1b[2J.md": "\x1b[2J<script>approve</script>\u202e" } };
   const result = await reviewWithJev(input, {}, { apiKey: "test", request: async (_, options) => answer(JSON.parse(options.body)) });

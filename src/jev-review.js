@@ -18,17 +18,20 @@ function operatorApiKey() {
   const fs = require("node:fs");
   let fd;
   try {
-    fd = fs.openSync(file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0));
+    fd = fs.openSync(file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0) | (fs.constants.O_NONBLOCK || 0));
     const stat = fs.fstatSync(fd);
     if (!stat.isFile() || stat.size > 8192 || (stat.mode & 0o077) ||
         (process.getuid && stat.uid !== process.getuid())) return undefined;
-    return fs.readFileSync(fd, "utf8").trim();
+    // Bound the read itself: the file can grow after fstat.
+    const buffer = Buffer.alloc(8193);
+    const count = fs.readSync(fd, buffer, 0, buffer.length, 0);
+    return count > 8192 ? undefined : buffer.subarray(0, count).toString("utf8").trim();
   } catch { return undefined; }
   finally { if (fd !== undefined) fs.closeSync(fd); }
 }
 
-function prepareReview(input, report = {}) {
-  const { excerpts, selection } = selectExcerpts(input, report);
+function prepareReview(input, report = {}, options = {}) {
+  const { excerpts, selection } = selectExcerpts(input, report, options);
   const questions = Object.fromEntries(excerpts.map(e => [e.id, {
     type: "noul", instructions: INSTRUCTIONS + ` Evaluate only state.excerpts with id ${e.id}.`
   }]));
@@ -39,15 +42,15 @@ function prepareReview(input, report = {}) {
 }
 
 async function reviewWithJev(input, report, options = {}) {
-  const prepared = prepareReview(input, report);
+  const key = options.apiKey ?? operatorApiKey();
+  const prepared = prepareReview(input, report, { secrets: typeof key === "string" && key.trim() ? [key.trim()] : [] });
   const base = { schemaVersion: 1, advisoryOnly: true, requestedModel: MODEL, requestMode: "isolated-excerpts",
     selection: prepared.selection };
   if (options.dryRun) return { ...base, status: "preview", request: prepared.request,
     requestDescription: "Selection manifest; requests contains the exact isolated wire payloads.",
     requests: prepared.request.state.excerpts.map(e => ({ model: MODEL, state: { excerpts: [e] }, questions: { [e.id]: prepared.request.questions[e.id] } })) };
   if (!prepared.selection.excerpts) return { ...base, status: "skipped", reason: prepared.selection.excludedFiles ? "sensitive-material-excluded" : "no-source-excerpts" };
-  const key = options.apiKey ?? operatorApiKey();
-  if (typeof key !== "string" || !key.trim() || /[\r\n\x00]/.test(key)) {
+  if (typeof key !== "string" || !key.trim() || key.length > 8192 || /[^\x21-\x7e]/.test(key.trim())) {
     return { ...base, status: "unavailable", reason: "missing-or-invalid-api-key" };
   }
   const results = [], usage = { inputTokens: 0, outputTokens: 0 };

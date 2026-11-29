@@ -52,6 +52,9 @@ operator environment variable `PKGXRAY_JEV_KEY_FILE` to that absolute path.
 Group/world-readable files, symlinks and files owned by another user are refused
 on platforms supporting those filesystem checks. `TYPESAFE_API_KEY` takes
 precedence over the key file.
+Key-file opens are nonblocking and reads are capped at 8 KiB, including if a
+file grows during the read. Non-regular files are refused. Invalid header
+characters and oversized API keys are rejected before any request.
 
 ## MCP integration
 
@@ -78,6 +81,12 @@ previews. Jev output is not cached with shared static evidence or approvals.
 `.npmrc`, credential stores and key files) and files matching bounded secret
 patterns are excluded from uploads. This is a best-effort filter, not complete
 secret detection; remaining source is not automatically redacted.
+Credential directories (`.git`, `.aws`, `.ssh`, `.kube`, `.docker`, `.gnupg`),
+unquoted credential assignments and bearer headers are also excluded. Files
+whose names or contents contain the configured API key are excluded from both
+preview payloads and live uploads. Local coverage reports still contain file
+names; treat them as potentially sensitive too. These exclusions do not detect
+every encoding, split secret or other credential.
 Only use it on material you are authorized to send. TypeSafe's
 [privacy policy](https://typesafe.ai/legal/privacy-policy) says inputs are not
 used for training; hosted processing still differs from local analysis.
