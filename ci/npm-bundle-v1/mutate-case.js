@@ -6,7 +6,7 @@ const file="/work/bundle/manifest.json";
 const e=JSON.parse(fs.readFileSync(file)),b=e.body;
 const p=JSON.parse(fs.readFileSync("/work/operator/policy.json")),t=JSON.parse(fs.readFileSync("/work/operator/trust.json"));
 const id=s.id;let resign=false,key=fs.readFileSync("/work/operator/signing.key"),signer=e.signerId;
-const d=b.dependencies.at(-1),archive=`/work/bundle/archives/${d.archiveSha256}.tgz`;
+const d=b.dependencies.find(p=>p.name==="fixture-leaf")||b.dependencies.at(-1),archive=`/work/bundle/archives/${d.archiveSha256}.tgz`;
 function write(f,v){fs.writeFileSync(f,JSON.stringify(v));}
 if(id==="verify-lock-change")fs.appendFileSync("/work/project/package-lock.json","\n");
 if(id==="verify-manifest-input-change")fs.appendFileSync("/work/project/package.json","\n");
@@ -22,7 +22,7 @@ if(id==="verify-signer-unknown"){signer="unknown";resign=true;}
 if(id==="verify-signer-revoked")t.signers.fixture.status="revoked";
 if(id==="verify-trust-stale")t.validUntil="2000-01-01T00:00:00Z";
 if(id==="verify-policy-stale")p.validUntil="2000-01-01T00:00:00Z";
-if(id==="verify-incomplete-bundle"){b.dependencies.pop();resign=true;}
+if(id==="verify-incomplete-bundle"){b.dependencies=b.dependencies.filter(p=>p.location!==d.location);resign=true;}
 if(id==="verify-bundle-expired"){b.validUntil="2000-01-01T00:00:00Z";resign=true;}
 if(id==="verify-scanner-untrusted")p.scannerBuilds=[];
 if(id==="verify-approval-policy-binding"){d.approval.policySha256="altered";resign=true;}

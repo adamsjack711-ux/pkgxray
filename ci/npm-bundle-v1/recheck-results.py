@@ -2,7 +2,7 @@
 """Independent post-run check of persisted files, audit logs and strace evidence."""
 import hashlib,json,pathlib,re,subprocess,sys
 root=pathlib.Path(__file__).resolve().parents[2]
-labels=sys.argv[1:] or ['protected-final-1','protected-final-2','protected-final-3']
+labels=sys.argv[1:] or ['protected-final-3','protected-final-4','protected-final-5']
 rows=[]
 for label in labels:
  report=json.loads((root/f'validation/npm-bundle-pilot-v1/{label}/results.json').read_text())
@@ -31,6 +31,12 @@ for label in labels:
    checks['redaction']='SYNTHETIC_SECRET_SENTINEL_18273645' not in json.dumps(records) and 'PRIVATE KEY' not in json.dumps(records)
   else:
    checks['advice']=r['advice']['reason']=='ADVISORY_ONLY' and all(s['citationAccurate'] and s['useful'] and s['redacted'] and s['unsupportedClaims']==0 for s in r['advice']['scores'])
+  if r['id']=='build-denied-input':
+   leaf=hashlib.sha256((workroot/'registry/archives/fixture-leaf.tgz').read_bytes()).hexdigest()
+   checks['transitiveTarget']=r['audit']['artifactDigest']==leaf
+  if r['id']=='verify-incomplete-bundle':
+   body=json.loads((work/'bundle/manifest.json').read_text())['body']
+   checks['transitiveTarget']=all(d['name']!='fixture-leaf' for d in body['dependencies']) and any(d['name']=='fixture-parent' for d in body['dependencies'])
   checks['runtime']=r['runtimePass']
   rows.append({'run':label,'id':r['id'],'checks':checks,'passed':all(checks.values()),'skipped':False})
 result={'method':'Separate post-run checker reads retained scanner snapshots, actual filesystem, JSONL audit records and network system-call traces; no expected outcomes changed.','rows':rows,'passed':sum(r['passed'] for r in rows),'total':len(rows),'skipped':0}
