@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local Linux container adapter proof with simulated trusted GitHub event; no hosted deployment or server event authenticity claim",
+  "contractId": "protected-pr-action-local-v1",
+  "imageId": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+  "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+  "controllerStable": true,
+  "total": 8,
+  "passed": 8,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "PRA-001",
+      "expected": {
+        "id": "PRA-001",
+        "fixture": "unchanged",
+        "eventMutation": null,
+        "expectedExit": 0,
+        "expectedReason": "PR_REVIEW_SAFE",
+        "childExpected": true
+      },
+      "actualExit": 0,
+      "reason": "PR_REVIEW_SAFE",
+      "passed": true,
+      "skipped": false,
+      "launched": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: SAFE (PR_REVIEW_SAFE)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "2da2c1fea07e5515c4f63c32d8f22a1b1ace43db",
+          "headCommit": "3efd24d7203f410554a8ba8b13f04ff6781f3a6b"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "0a19333ab12417006bde7633bfc490b50c53038ff00ce803a5cc872fcf3de28e",
+          "after": "0a19333ab12417006bde7633bfc490b50c53038ff00ce803a5cc872fcf3de28e"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "f785d2252d7a373ec2e022e616df3978dc429ffd10cb8e1808349a2fc33313f9",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "f785d2252d7a373ec2e022e616df3978dc429ffd10cb8e1808349a2fc33313f9"
+        },
+        "envelopeFileDigests": {
+          "before": "5f789b438ec5eb5f09bf1aa8e5f38df2a684b210beac124b91c868edbccb15ef",
+          "after": "5f789b438ec5eb5f09bf1aa8e5f38df2a684b210beac124b91c868edbccb15ef"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "c64657405c1246ac34ed1bec0f5b6e28decd9a96a30ea07aa47002003779463e"
+      }
+    },
+    {
+      "id": "PRA-002",
+      "expected": {
+        "id": "PRA-002",
+        "fixture": "unchanged",
+        "eventMutation": "head-mismatch",
+        "expectedExit": 1,
+        "expectedReason": "PR_ACTION_INVALID",
+        "childExpected": true
+      },
+      "actualExit": 1,
+      "reason": "PR_ACTION_INVALID",
+      "passed": true,
+      "skipped": false,
+      "launched": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: REVIEW (PR_ACTION_INVALID)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_ACTION_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    {
+      "id": "PRA-003",
+      "expected": {
+        "id": "PRA-003",
+        "fixture": "unchanged",
+        "eventMutation": "repository-mismatch",
+        "expectedExit": 1,
+        "expectedReason": "PR_ACTION_INVALID",
+        "childExpected": false
+      },
+      "actualExit": 1,
+      "reason": "PR_ACTION_INVALID",
+      "passed": true,
+      "skipped": false,
+      "launched": false,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: REVIEW (PR_ACTION_INVALID)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_ACTION_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    {
+      "id": "PRA-004",
+      "expected": {
+        "id": "PRA-004",
+        "fixture": "policy-block",
+        "eventMutation": null,
+        "expectedExit": 1,
+        "expectedReason": "PR_REVIEW_BLOCKED",
+        "childExpected": true
+      },
+      "actualExit": 1,
+      "reason": "PR_REVIEW_BLOCKED",
+      "passed": true,
+      "skipped": false,
+      "launched": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: BLOCK (PR_REVIEW_BLOCKED)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_BLOCKED",
+        "verdict": "block",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "fecc151d3cce97a522d7f86dfe0074bfcb8e45fd",
+          "headCommit": "7bfe0e6bac00a8e3298f36e77030355c490f82d6"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "3d2bf381943ef0f6b383c15ac5d09d6c9fe9810bd65f0fd87309e217cb4fbc90",
+          "after": "ebf66ed2ac2232d36a92093d904acf488b20c5c8bf583982b101356f3bb18472"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "56b3c76012425955db1fbc08e1ab3825ac90219d80685cb27db06c1e034c0cfc",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "6eaa73c91dd55d5e032debc00bb84b836f52accdf276b6b8e06bc26ff5249a89"
+        },
+        "envelopeFileDigests": {
+          "before": "8627d559b121ad7fcc0d85d8dae95497017af3632de3051758804e0864a7282c",
+          "after": "38cbeb91bb788c3394021c642ebb15dcdc47366bc5689b630793d91476746a42"
+        },
+        "reviewReason": "UPDATE_POLICY_BLOCK",
+        "decisionSha256": "88c5dcb6d86a9cdd67129428924a5bd15046308de3ec74e3b1e2f02d7116194a"
+      }
+    },
+    {
+      "id": "PRA-005",
+      "expected": {
+        "id": "PRA-005",
+        "fixture": "policy-review",
+        "eventMutation": null,
+        "expectedExit": 1,
+        "expectedReason": "PR_REVIEW_REQUIRED",
+        "childExpected": true
+      },
+      "actualExit": 1,
+      "reason": "PR_REVIEW_REQUIRED",
+      "passed": true,
+      "skipped": false,
+      "launched": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: REVIEW (PR_REVIEW_REQUIRED)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_REQUIRED",
+        "verdict": "review",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "284a95af28dae36db9726edf9a8be1886a4d9d89",
+          "headCommit": "4ff0ad839fb63fd7e8abcc8c21ac7b7303706e19"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "db151eeab5fca5f5c1ef34286cf6f34fbd74e2d39148f617928677b95b4c5eb5",
+          "after": "8d9ea42f1abcb3bf5d519ab76bf9e0c681f628292efc159013ba98ebeb98f9f1"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "d90942db838d07feec3876e2b1b539e2b7ad68f3cb1d9f519d49b1a652f6ed42",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "e72e5717d9fa50b110cfc8b2e329990beaf1b1668f3b2f16dfaaf19bc8c6affe"
+        },
+        "envelopeFileDigests": {
+          "before": "4f04d4a9691e255c27c15dd56fe4ee3e7126cbc10963b5e268a62340399574ea",
+          "after": "d5e14cd1ea16872ec211770e940d0c09cb9e7e9de637a4a65e955f6d5692b9fa"
+        },
+        "reviewReason": "UPDATE_POLICY_WARN",
+        "decisionSha256": "1e196cbcee3052d9cddba3144580b92f338791171c002781d592a9b71a27f3c1"
+      }
+    },
+    {
+      "id": "PRA-006",
+      "expected": {
+        "id": "PRA-006",
+        "fixture": "unchanged",
+        "eventMutation": "wrong-event",
+        "expectedExit": 1,
+        "expectedReason": "PR_ACTION_INVALID",
+        "childExpected": false
+      },
+      "actualExit": 1,
+      "reason": "PR_ACTION_INVALID",
+      "passed": true,
+      "skipped": false,
+      "launched": false,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: REVIEW (PR_ACTION_INVALID)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_ACTION_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    {
+      "id": "PRA-007",
+      "expected": {
+        "id": "PRA-007",
+        "fixture": "unchanged",
+        "eventMutation": "controller-mismatch",
+        "expectedExit": 1,
+        "expectedReason": "PR_ACTION_INVALID",
+        "childExpected": true
+      },
+      "actualExit": 1,
+      "reason": "PR_ACTION_INVALID",
+      "passed": true,
+      "skipped": false,
+      "launched": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: REVIEW (PR_ACTION_INVALID)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_ACTION_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    {
+      "id": "PRA-008",
+      "expected": {
+        "id": "PRA-008",
+        "fixture": "unchanged",
+        "eventMutation": "invalid-input-mode",
+        "expectedExit": 1,
+        "expectedReason": "PR_ACTION_INVALID",
+        "childExpected": false
+      },
+      "actualExit": 1,
+      "reason": "PR_ACTION_INVALID",
+      "passed": true,
+      "skipped": false,
+      "launched": false,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "inetAttempts": 0,
+      "stdout": "pkgxray protected review: REVIEW (PR_ACTION_INVALID)\n",
+      "stderr": "",
+      "report": {
+        "schemaVersion": 1,
+        "reason": "PR_ACTION_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    }
+  ]
+}

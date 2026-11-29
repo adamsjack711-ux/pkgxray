@@ -1,0 +1,9 @@
+execve("/usr/local/bin/node", ["/usr/local/bin/node", "-e", "const fs=require('node:fs');cons"...], 0xffffd7019980 /* 13 vars */) = 0
+socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [22, 23]) = 0
+setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+setsockopt(23, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+setsockopt(23, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+--- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=17, si_uid=10001, si_status=3, si_utime=1 /* 0.01 s */, si_stime=7 /* 0.07 s */} ---
+sendfile(19, 18, [0] => [165], 165)     = 165
++++ exited with 1 +++

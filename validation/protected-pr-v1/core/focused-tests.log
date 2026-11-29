@@ -1,0 +1,77 @@
+pkgxray: SAFE
+pkgxray: BLOCK
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: REVIEW
+pkgxray: BLOCK
+pkgxray: SAFE
+pkgxray: REVIEW
+pkgxray: BLOCK
+✔ Action applies both verdict policies and fails closed on scanner errors (6.332208ms)
+✔ Action rejects manifest symlinks outside the workspace (1.866083ms)
+✔ Action audits an auto-detected manifest with the real bundled CLI (92.101875ms)
+✔ Action owns its threshold when a project disables CLI failures (153.39825ms)
+✔ Action change-review mode owns its policy result and cannot clear missing evidence (6.438916ms)
+✔ Action executes real offline change-review CLI and holds missing evidence despite workspace failOn never (261.78675ms)
+✔ reads exact root blobs from a pinned commit without mutation or checkout (349.427708ms)
+✔ preserves binary blob bytes and accepts regular executable mode without executing (384.007042ms)
+✔ refspecs, flags, abbreviated IDs, uppercase and malformed commit inputs are rejected (102.998708ms)
+✔ missing commits and noncommit objects fail with the commit reason (264.687667ms)
+✔ missing root inputs, trees, symlinks and submodules are unsupported (882.590208ms)
+✔ 8 MiB boundary is supported and oversized blobs fail closed (743.228459ms)
+✔ hooks, external filters, pager, fsmonitor and SSH config never execute (524.477209ms)
+✔ replace refs cannot substitute the selected commit (399.945959ms)
+✔ inherited Git repository, alternate object, PATH and preload settings are not consumed (561.086666ms)
+✔ alternates, grafts and redirecting repository metadata fail closed (518.008209ms)
+✔ included config, partial clones and promisor object packs are unsupported (399.036625ms)
+✔ symlinked object paths and nonbare repositories are refused (274.105791ms)
+✔ SHA256 repositories remain explicitly unsupported in v1 (161.65175ms)
+✔ corrupt loose commit, tree and blob payloads cannot impersonate their object IDs (758.284042ms)
+pkgxray protected review: SAFE (PR_REVIEW_SAFE)
+pkgxray protected review: BLOCK (PR_REVIEW_BLOCKED)
+pkgxray protected review: REVIEW (PR_REVIEW_REQUIRED)
+pkgxray protected review: REVIEW (PR_REVIEW_EVIDENCE_INVALID)
+pkgxray protected review: REVIEW (PR_REVIEW_REQUIRED)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+pkgxray protected review: REVIEW (PR_ACTION_INVALID)
+✔ protected adapter requires SAFE, fully compared, context-bound signed decision identity (1.570791ms)
+✔ trusted launcher rejects every unsafe ancestor, symlink and nonexecutable/shared file (0.365667ms)
+✔ event selection is bounded and bound to trusted repository context (29.960375ms)
+✔ fixed launcher gets no args or inherited credentials, NODE, GIT or input environment (2.881084ms)
+✔ valid review and block always fail regardless of fail-on configuration (8.413458ms)
+✔ malformed, oversized, unknown, mismatched and command-like stdout cannot clear the Action or leak (13.522833ms)
+✔ unsupported platform, wrong event and mutually exclusive raw inputs fail before launcher execution (12.415458ms)
+✔ Action dispatch recognizes only explicit protected boolean and preserves raw mode (2.353333ms)
+✔ independent scanner identity equals regular fixture and live scanner build identities (23.435708ms)
+✔ scanner starting roots cannot alias writable source or Compose directories (37.137959ms)
+✔ controller parent directories cannot alias external same-byte files (35.491833ms)
+✔ Action adapter and root Action definition independently change the controller identity (13.528541ms)
+✔ selected security files cannot be symlinked or share a hard-linked inode (14.505875ms)
+✔ component root itself cannot be a symlink (7.488708ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6385.470917

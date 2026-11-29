@@ -1,0 +1,11 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  16.38kB
+
+Step 1/5 : FROM node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+ ---> c3de60bf2f9d
+Step 2/5 : RUN apt-get update && apt-get install -y --no-install-recommends git strace ca-certificates     && rm -rf /var/lib/apt/lists/*
+ ---> Running in 2f3ca8adc467
+failed to set up container networking: failed to create endpoint gifted_brown on network bridge: adding interface veth9dffade to bridge docker0 failed: Device does not exist
