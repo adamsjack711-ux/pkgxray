@@ -1,0 +1,44 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { run } = require("../.github/action/run");
+
+test("Action applies both verdict policies and fails closed on scanner errors", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-action-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const env = { GITHUB_WORKSPACE: root, RUNNER_TEMP: root, INPUT_PACKAGE: "ms@2.1.3", GITHUB_OUTPUT: path.join(root, "outputs") };
+  for (const [code, verdict, policy, expected] of [[0,"safe","block",0],[2,"block","block",1],[3,"review","block",0],[3,"review","review",1]]) {
+    assert.equal(run({ ...env, "INPUT_FAIL-ON": policy }, (node, args, options) => {
+      assert.equal(options.shell, false);
+      assert.equal(args[2], "npm:ms@2.1.3");
+      fs.writeSync(options.stdio[1], JSON.stringify({ report: { verdict } }));
+      return { status: code };
+    }), expected);
+  }
+  for (const response of [{ status: 1 }, { status: null, error: new Error("timeout") }, { status: 0 }]) {
+    assert.throws(() => run(env, (node, args, options) => {
+      fs.writeSync(options.stdio[1], '{"report":{"verdict":"block"}}'); return response;
+    }));
+  }
+  assert.throws(() => run({ ...env, INPUT_PACKAGE: "ms@latest" }));
+  assert.throws(() => run({ ...env, INPUT_PACKAGE: "ms@2.1.3; echo injected" }));
+});
+
+test("Action rejects manifest symlinks outside the workspace", { skip: process.platform === "win32" }, t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-action-path-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "workspace"));
+  fs.writeFileSync(path.join(root, "outside.json"), "{}");
+  fs.symlinkSync(path.join(root, "outside.json"), path.join(root, "workspace", "package.json"));
+  assert.throws(() => run({ GITHUB_WORKSPACE: path.join(root, "workspace") }), /within GITHUB_WORKSPACE/);
+});
+
+test("Action audits an auto-detected manifest with the real bundled CLI", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-action-empty-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(root, "package-lock.json"), JSON.stringify({ name: "empty", lockfileVersion: 3, packages: {} }));
+  assert.equal(run({ GITHUB_WORKSPACE: root, RUNNER_TEMP: root }), 0);
+});

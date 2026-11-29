@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "decision": "allow",
+  "reference": "npm:ms@2.1.3",
+  "sourceCoverage": {
+    "complete": true,
+    "scannedFiles": 4,
+    "skippedFiles": 0,
+    "truncatedFiles": 0,
+    "inventoryFiles": 4,
+    "runtimeFiles": [
+      "index.js"
+    ],
+    "reasons": [],
+    "installTimeFiles": [],
+    "behavioralScope": "npm-static-heuristics"
+  },
+  "assessment": {
+    "engine": {
+      "name": "pkgxray",
+      "version": "1.4.0",
+      "buildId": "3d48d3c9f8c0827a6f6714e1b406e8fb3ff6c0c817f11cac2fd8c1b886ce1f69"
+    },
+    "artifact": {
+      "name": "ms",
+      "version": "2.1.3",
+      "origin": "npm",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "sha256": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6"
+    },
+    "effectivePolicy": "safe-only",
+    "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+    "checks": {
+      "source": "completed",
+      "vulnerabilities": "completed",
+      "directDependencies": "not-requested",
+      "provenance": "absent"
+    },
+    "rawVerdict": "safe",
+    "authorization": {
+      "mandatoryHoldReasons": [],
+      "behavioralCoverage": "completed",
+      "explicitOverride": false
+    },
+    "decision": "allow"
+  },
+  "report": {
+    "schemaVersion": 1,
+    "verdict": "safe",
+    "grade": "A+",
+    "score": 100,
+    "parameters": {
+      "installHooks": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "codeExecution": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "dataAccess": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "networkExposure": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "persistence": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "obfuscation": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "knownVulnerabilities": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "provenance": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "injectionResistance": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "evidenceCompleteness": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.05,
+        "weightedScore": 5,
+        "findingCount": 0
+      }
+    },
+    "summary": "No high- or medium-risk indicators were found in the provided evidence.",
+    "packageName": "ms",
+    "riskBands": [
+      {
+        "band": "npm-vs-github-clean",
+        "label": "npm-vs-github-clean",
+        "severity": "info",
+        "count": 1,
+        "examples": [
+          "NPM_VS_GITHUB"
+        ],
+        "rationale": "npm tarball matches the linked GitHub repo at the published version."
+      }
+    ],
+    "findings": [
+      {
+        "severity": "info",
+        "category": "npm-vs-github-clean",
+        "file": "NPM_VS_GITHUB",
+        "snippet": "3/4 files match GitHub @2.1.3",
+        "rationale": "npm tarball source files match the linked GitHub repo at the matching ref."
+      }
+    ],
+    "configEffects": {
+      "muted": [],
+      "mutedCount": 0,
+      "allowlisted": null,
+      "ignoredAllow": null,
+      "notices": []
+    }
+  },
+  "approval": {
+    "schemaVersion": 2,
+    "artifactSha256": "f6616e15e530ed552f9daa2d3ce71963947c6bc7c98c9b64fd3e673fd02622c6",
+    "name": "ms",
+    "version": "2.1.3",
+    "scannerBuildId": "3d48d3c9f8c0827a6f6714e1b406e8fb3ff6c0c817f11cac2fd8c1b886ce1f69",
+    "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+    "analysisSha256": "a61b92673e69a67caf26d5c21ab919a5f1ccbb22e1d7771dec99df9da2d1df8a",
+    "evidenceSha256": "bdfb3aef5715c73739f9dfec58276e99c026b407686e3b879460b9fa054227e4",
+    "checks": {
+      "source": "completed",
+      "vulnerabilities": "completed",
+      "directDependencies": "not-requested",
+      "provenance": "absent"
+    },
+    "sourceComplete": true,
+    "authorization": {
+      "mandatoryHoldReasons": [],
+      "behavioralCoverage": "completed",
+      "explicitOverride": false
+    },
+    "decision": "allow",
+    "issuedAt": "2026-11-29T15:50:59.824Z"
+  },
+  "capture": {
+    "date": "2026-11-29",
+    "fullReportSha256": "af745b74a88ab1504e3c931664415c6747e651c0a1c407a06d6f9b74c814a589",
+    "omitted": "source contents, registry contacts, local paths and timings"
+  }
+}

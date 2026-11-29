@@ -1,48 +1,62 @@
 <p align="center"><img src="docs/pkgxray-readme-hero.png" alt="pkg x-ray, written in static ASCII lettering over a dim character field" width="820"></p>
 
-<p align="center"><sub>PRE-INSTALL PACKAGE SECURITY</sub></p>
+<h1 align="center">A pre-install firewall for AI coding agents.</h1>
 
-<h1 align="center">Look inside. Then install.</h1>
+Check packages before your agent installs them. Get a SAFE, REVIEW, or BLOCK
+verdict with cited evidence. The local guard can enforce installs of checked
+archives; adding an MCP tool alone does not intercept every install.
 
-<p align="center">
-  Inspect npm packages and MCP servers before install or connection.<br>
-  Local static analysis. A SAFE, REVIEW, or BLOCK verdict with cited evidence.
-</p>
+## Connect your agent
 
-<p align="center">
-  <a href="#first-scan">Run your first scan</a> ·
-  <a href="docs/README.md">Read the docs</a>
-</p>
+Public MCP: **`https://mcp.pkgxray.ca/mcp`**. Streamable HTTP, no API key.
+Add the URL as a remote MCP server in Claude Code or Cursor.
+[Client setup and local enforcement](docs/integrations/coding-agents.md).
+
+The hosted endpoint checks supplied snippets and npm metadata/advisories on
+Cloudflare. It does not scan a complete archive or approve installation.
+Submitted snippets leave your machine; do not send secrets.
+For complete package scans, use the [local MCP server](docs/mcp.md).
 
 ## First scan
 
-Published CLI: **1.5.0**. Node.js 18+ and network access; no global install. The example returns REVIEW (exit 3): a computed template-engine import leaves source coverage incomplete.
+Published CLI **1.5.0**, Node.js 18+ and network access:
 
 ```bash
-npx --yes pkgxray@1.5.0 guard npm:express@4.21.0
+npx --yes pkgxray@1.5.0 guard npm:ms@2.1.3
 ```
 
-## In a recorded scan
+## See it catch credential theft
 
-`pkgxray 1.2.1` · checked 2026-11-08 · exit 0
+Captured from the published **1.4.0** archive on **2026-11-29**:
 
-```text
-Verdict: **SAFE**
-Findings:
-- **INFO - network-access** in `lib/request.js`: Performs outbound network activity.
-```
+| SAFE: `ms@2.1.3` | BLOCK: inert credential-theft fixture |
+| --- | --- |
+| Exit **0**; source and OSV checks completed | Exit **2**; credential access and outbound network findings |
+| [Captured JSON](website/assets/evidence/ms-2.1.3.json) | [Captured JSON](website/assets/evidence/onboarding-block-1.4.0.json) |
 
-Source and vulnerability checks completed; direct dependencies were not requested. `SAFE` means no blocking finding within the checks that completed—not proof of harmlessness.
+The BLOCK example is synthetic source inspected as data, never executed.
+[Reproduce the BLOCK demo](docs/reference.md#synthetic-block-example).
+SAFE describes the checks completed; dependencies were not requested.
 
-## Limits
+**Why does Express get REVIEW?** Express loads view engines by name in
+`lib/view.js`. That is expected framework behavior, but pkgxray cannot resolve
+the selected engine statically. Chalk also has unsupported flow semantics.
+REVIEW asks for investigation; it is not a malware accusation.
+[First-run results and limitations](docs/first-run.md).
 
-Static analysis cannot see runtime-fetched payloads. Listing MCP tools can start a server; the proxy runs it, and a scan does not control an agent’s later install.
+## Scope and privacy
 
-## Public MCP
+Default CLI source analysis runs locally; acquisition and advisory checks contact
+registries and OSV. Static analysis cannot see runtime-fetched payloads.
+MCP discovery and the runtime proxy can start the target server.
 
-Connect to `https://mcp.pkgxray.ca/mcp` using **Streamable HTTP**, with no API key or install. [Setup](docs/mcp.md#the-pkgxray-mcp-server) · [Source and limits](services/public-mcp/README.md).
-Checks supplied snippets and npm metadata/advisories on Cloudflare; no package execution, VM, complete archive scan, or installation approval. Do not submit secrets.
+Optional [Jev review](docs/integrations/jev.md) is experimental, off by default,
+requires a TypeSafe key, uploads selected source excerpts, and changes no verdicts.
+The maintainer has no commercial relationship with TypeSafe.
 
-## Documentation
+[Docs](docs/README.md) · [Reference](docs/reference.md) ·
+[Threat model](docs/threat-model.md) · [Security](SECURITY.md) · [Website](https://pkgxray.ca)
 
-[Signed npm dependency bundles (experimental)](docs/npm-bundles.md) · [Jev review (optional)](docs/integrations/jev.md) · [Compose (experimental)](docs/compose.md) · [Docs index](docs/README.md) · [Reference](docs/reference.md) · [Threat model](docs/threat-model.md) · [BLOCK example](docs/reference.md#synthetic-block-example) · [Security](SECURITY.md) · [Website](https://pkgxray.ca)
+[Signed npm dependency bundles (experimental)](docs/npm-bundles.md) · [GitHub Action](docs/integrations/github-actions.md)
+
+[30-second demo (synthetic fixture, terminal replay)](docs/demo/agent-safety-2026-11-29.gif)

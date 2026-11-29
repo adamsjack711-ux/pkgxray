@@ -86,11 +86,8 @@ jobs:
         with:
           node-version: "20"
 
-      # npx resolves a name@version spec against the current project before
-      # the registry; in this repository the workspace itself is pkgxray at
-      # the pinned version, so npx would skip the install and find no binary.
-      # Installing into a prefix outside the workspace keeps the install
-      # exact-version and non-global while working in any checkout.
+      # Reuse our checked-out scanner in our own CI. External callers install an
+      # exact release outside their workspace, with package scripts disabled.
       - name: Install pkgxray
         env:
           PKGXRAY_VERSION: ${{ inputs.pkgxray-version || '1.5.0' }}
@@ -102,9 +99,15 @@ jobs:
             echo "::error::pkgxray-version must be an exact semver, not a mutable tag"
             exit 1
           fi
-          npm install --prefix pkgxray-dist --no-fund --no-audit \
-            --loglevel error "pkgxray@${PKGXRAY_VERSION}"
-          test -x pkgxray-dist/node_modules/.bin/pkgxray
+          if [[ "$GITHUB_REPOSITORY" == "adamsjack711-ux/pkgxray" ]] && \
+            node -e 'const fs = require("node:fs"); const p = JSON.parse(fs.readFileSync(process.env.GITHUB_WORKSPACE + "/package.json")); process.exit(p.name === "pkgxray" && p.version === process.env.PKGXRAY_VERSION ? 0 : 1)'; then
+            echo "PKGXRAY_BIN=$GITHUB_WORKSPACE/bin/audit.js" >> "$GITHUB_ENV"
+          else
+            npm install --prefix pkgxray-dist --no-fund --no-audit --ignore-scripts \
+              --loglevel error "pkgxray@${PKGXRAY_VERSION}"
+            test -x pkgxray-dist/node_modules/.bin/pkgxray
+            echo "PKGXRAY_BIN=$RUNNER_TEMP/pkgxray-dist/node_modules/.bin/pkgxray" >> "$GITHUB_ENV"
+          fi
 
       - name: Audit dependencies or package
         env:
@@ -112,7 +115,6 @@ jobs:
           PACKAGE_REFERENCE: ${{ inputs.package }}
           FAIL_ON: ${{ inputs.fail-on || 'block' }}
           OUTPUT_FORMAT: ${{ inputs.output-format || 'markdown' }}
-          PKGXRAY_BIN: ${{ runner.temp }}/pkgxray-dist/node_modules/.bin/pkgxray
         run: |
           set -u
 

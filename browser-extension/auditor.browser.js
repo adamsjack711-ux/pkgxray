@@ -8697,7 +8697,7 @@ function auditEvidence(input, options = {}) {
   if (evidence.sourceCoverage && evidence.sourceCoverage.complete === false) {
     findings.push({ severity: "medium", category: "incomplete-source-scan", file: "SOURCE_FILES",
       snippet: (evidence.sourceCoverage.reasons || []).join("; "),
-      rationale: "Source inspection did not cover all requested code; unread bytes cannot be cleared." });
+      rationale: "Source coverage is incomplete: " + ((evidence.sourceCoverage.reasons || []).join("; ") || "some requested code could not be inspected") + ". Review the cited limitation before installing; this is not itself evidence of malware." });
   }
   if (evidence.dependencyAudit) {
     const deps = evidence.dependencyAudit;
@@ -8764,7 +8764,7 @@ const BAND_DEFINITIONS = [
   { band: "bulk-env", label: "bulk-env-access", categories: ["environment-access"], rationale: "Reads the entire process environment in bulk; risky paired with network." },
   { band: "clipboard", label: "clipboard-access", categories: ["data-access"], rationale: "Reads or writes the system clipboard — can expose copied secrets." },
   { band: "behavioral-coverage", label: "behavioral-coverage", categories: ["unsupported-behavior", "flow-analysis-gap", "unresolved-runtime-execution"], rationale: "Behavioral analysis is incomplete; collected source bytes do not establish semantic coverage." },
-  { band: "incomplete-evidence", label: "incomplete-evidence", categories: ["missing-evidence", "missing-package-json", "package-metadata", "incomplete-source-scan", "incomplete-dependency-scan"], rationale: "Source or package.json was missing or unparseable — cannot rule the package safe." },
+  { band: "incomplete-evidence", label: "incomplete-evidence", categories: ["missing-evidence", "missing-package-json", "package-metadata", "incomplete-source-scan", "incomplete-dependency-scan"], rationale: "Requested source, metadata, or dependency checks are incomplete. Review the specific reasons below." },
   { band: "vulnerability-data-unavailable", label: "vulnerability-data-unavailable", categories: ["vulnerability-data-unavailable"], rationale: "The OSV vulnerability database could not be reached, so published CVEs were not checked. Static analysis still ran — only this dimension is missing." },
   { band: "missing-metadata", label: "missing-metadata", categories: ["missing-metadata", "supply-chain-signal", "github-fetch"], rationale: "Provenance metadata (npm registry / GitHub) absent or weak; cross-checks skipped." },
   { band: "metadata-mimicry", label: "metadata-mimicry", categories: ["metadata-mimicry"], rationale: "Publishes under a name that disagrees with its declared repository while running a consumer install hook. Ordinary for monorepos and multi-artifact repos; also how a typosquat borrows a trusted project's identity. Evidence only — it never changes a verdict." },
@@ -8803,7 +8803,9 @@ function computeRiskBands(findings) {
       severity,
       count: matched.length,
       examples,
-      rationale: def.rationale
+      rationale: def.band === "incomplete-evidence"
+        ? [...new Set(matched.map(f => f.rationale + (f.category === "incomplete-dependency-scan" ? ` ${f.snippet}` : "")))].join(" ")
+        : def.rationale
     });
   }
   return result.sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);

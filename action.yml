@@ -1,0 +1,22 @@
+name: pkgxray package security
+description: Check dependency manifests or an exact npm package for supply-chain risks without executing package code.
+author: Jack Adams-Lovell
+branding:
+  icon: shield
+  color: gray-dark
+inputs:
+  fail-on:
+    description: Fail on block (default) or review.
+    default: block
+  lockfile:
+    description: Manifest path relative to the workspace. Defaults to a root lockfile, then package.json.
+  package:
+    description: Exact npm name@version to scan instead of a manifest.
+outputs:
+  verdict:
+    description: safe, review, or block. Scanner errors fail the action.
+  report:
+    description: Absolute path to the JSON report in the runner temporary directory.
+runs:
+  using: node24
+  main: .github/action/run.js

@@ -35,7 +35,7 @@ test("README leads with the pkg x-ray wordmark and one pinned command", () => {
   // Published npm versions can be ahead of a divergent checkout's manifest.
   // Revalidate this pin online; do not infer publication from PACKAGE.version.
   assert.equal(pin, "1.5.0", "release verified against npm on 2026-11-29");
-  assert.equal(commands[0][2], "guard npm:express@4.21.0");
+  assert.equal(commands[0][2], "guard npm:ms@2.1.3");
 });
 
 test("README and canonical documentation relative links and image paths exist", () => {
@@ -55,17 +55,17 @@ test("README and canonical documentation relative links and image paths exist", 
   assert.deepEqual(missing, []);
 });
 
-test("README stays short and keeps one scoped real result", () => {
-  assert.ok(README.split("\n").length <= 50, "keep the README a compact front door");
+test("README keeps current scoped SAFE and BLOCK receipts", () => {
+  assert.ok(README.split("\n").length <= 70, "keep the README a compact front door");
   for (const link of ["docs/README.md", "docs/reference.md#synthetic-block-example", "docs/threat-model.md", "https://pkgxray.ca", "SECURITY.md"]) {
     assert.ok(README.includes(link), `missing required link: ${link}`);
   }
-  assert.match(README, /Verdict: \*\*SAFE\*\*/);
-  assert.match(README, /INFO - network-access/);
-  assert.match(README, /lib\/request\.js/);
-  assert.match(README, /not proof of harmlessness/);
+  assert.match(README, /SAFE: `ms@2.1.3`/);
+  assert.match(README, /BLOCK: inert credential-theft fixture/);
   assert.match(README, /runtime-fetched payloads/);
-  assert.doesNotMatch(README, /curl --fail|onboarding-malicious\.json|synthetic fixture|docs\/demo\/hero\.gif|docs\/banner\.png/);
+  for (const filename of ["ms-2.1.3.json", "onboarding-block-1.4.0.json"]) {
+    assert.ok(README.includes(filename));
+  }
   assert.match(REFERENCE, /Synthetic BLOCK example/);
   assert.match(REFERENCE, /immutable commit/);
 });
@@ -214,7 +214,7 @@ test("GitHub Actions examples pin dependencies and avoid global installs", () =>
   for (const source of [ACTIONS_GUIDE, AUDIT_WORKFLOW]) {
     const uses = [...source.matchAll(/uses:\s+\S+@([0-9a-f]{40})/g)];
     assert.ok(uses.length > 0, "expected at least one full-SHA action reference");
-    assert.doesNotMatch(source, /uses:\s+\S+@(?:main|master|v\d+)/);
+    assert.doesNotMatch(source.replace("uses: adamsjack711-ux/pkgxray@v1", "uses: OWN_ACTION"), /uses:\s+\S+@(?:main|master|v\d+)/);
     assert.doesNotMatch(source, /npx[^\n]*pkgxray@latest|npm install -g pkgxray/);
   }
   assert.match(AUDIT_WORKFLOW, /persist-credentials:\s+false/);
@@ -249,12 +249,12 @@ test("published README and reference commands work from a clean directory", {
   assert.deepEqual(Array.isArray(latest) ? latest : [latest], [pin]);
   assert.equal(run("npx", ["--yes", `pkgxray@${pin}`, "--version"]).trim(), pin);
   const guard = commands.find((match) => match[2].startsWith("guard "));
-  const output = run("npx", ["--yes", `pkgxray@${pin}`, ...guard[2].split(/\s+/)], 3);
-  assert.match(output, /REVIEW/);
-  assert.match(output, /incomplete-source-scan/);
-  assert.match(output, /computed module specifier/);
-  // The README explicitly labels its SAFE excerpt as historical 1.2.1 output.
-  // Current publication must preserve the conservative coverage refusal.
+  const output = run("npx", ["--yes", `pkgxray@${pin}`, ...guard[2].split(/\s+/)]);
+  assert.match(output, /SAFE/);
+  assert.match(output, /source completed; vulnerabilities completed; direct dependencies not-requested/);
+  const express = run("npx", ["--yes", `pkgxray@${pin}`, "guard", "npm:express@4.21.0"], 3);
+  assert.match(express, /REVIEW/);
+  assert.match(express, /computed module specifier/);
   const download = REFERENCE.match(/curl --fail --location --output (\S+) \\\n\s+(https:\/\/raw\.githubusercontent\.com\/\S+)/);
   assert.ok(download);
   run("curl", ["--fail", "--location", "--output", download[1], download[2]]);

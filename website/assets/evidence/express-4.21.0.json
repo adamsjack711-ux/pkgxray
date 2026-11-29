@@ -1,25 +1,9 @@
 {
-  "capture": {
-    "recordedAt": "2026-11-08T16:04:48.582Z",
-    "command": "npx --yes pkgxray@1.2.1 guard npm:express@4.21.0 --format json",
-    "kind": "Recorded scan excerpt; not a live browser scan",
-    "originalReportSha256": "619fa3a6b9faddaed8f5c14a077dc061d4d475e38438ae07217311b76c3e713b",
-    "omittedFields": [
-      "resolved",
-      "sourceFiles",
-      "githubMetadata",
-      "timings",
-      "quarantinePath",
-      "stagedPath",
-      "promotedPath"
-    ],
-    "cacheNote": "GitHub metadata, provenance and comparison tarball inputs were cached."
-  },
   "schemaVersion": 1,
-  "decision": "allow",
+  "decision": "review",
   "reference": "npm:express@4.21.0",
   "sourceCoverage": {
-    "complete": true,
+    "complete": false,
     "scannedFiles": 15,
     "skippedFiles": 0,
     "truncatedFiles": 0,
@@ -38,15 +22,17 @@
       "lib/utils.js",
       "lib/router/layer.js"
     ],
-    "reasons": [],
+    "reasons": [
+      "lib/view.js: computed module specifier"
+    ],
     "installTimeFiles": [],
     "behavioralScope": "npm-static-heuristics"
   },
   "assessment": {
     "engine": {
       "name": "pkgxray",
-      "version": "1.2.1",
-      "buildId": "98ed951ae31cfbf9711e3cf62abbb356926ac7a61bf9fd23608c2a12c3d04957"
+      "version": "1.4.0",
+      "buildId": "3d48d3c9f8c0827a6f6714e1b406e8fb3ff6c0c817f11cac2fd8c1b886ce1f69"
     },
     "artifact": {
       "name": "express",
@@ -59,70 +45,27 @@
     "effectivePolicy": "safe-only",
     "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
     "checks": {
-      "source": "completed",
+      "source": "partial",
       "vulnerabilities": "completed",
       "directDependencies": "not-requested",
       "provenance": "absent"
     },
-    "rawVerdict": "safe",
+    "rawVerdict": "review",
     "authorization": {
-      "mandatoryHoldReasons": [],
-      "behavioralCoverage": "completed",
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unresolved-runtime-execution"
+      ],
+      "behavioralCoverage": "partial",
       "explicitOverride": false
     },
-    "decision": "allow"
-  },
-  "configEffects": {
-    "muted": [],
-    "mutedCount": 0,
-    "allowlisted": null,
-    "ignoredAllow": null,
-    "notices": []
-  },
-  "npmVsGithubDiff": {
-    "compared": true,
-    "hasBuildScript": false,
-    "subdir": null,
-    "overlapRatio": 0.94,
-    "counts": {
-      "npmFiles": 16,
-      "ghFiles": 16,
-      "matched": 15,
-      "mismatched": 0,
-      "extraInNpm": 0,
-      "extraSource": 0,
-      "mismatchedSource": 0
-    },
-    "suspiciousExtras": [],
-    "suspiciousMismatches": [],
-    "githubRef": "4.21.0",
-    "tarballFromCache": true
-  },
-  "provenanceAttestation": {
-    "attested": false,
-    "reason": "no-attestation",
-    "checkedAt": "2026-11-08T15:12:01.049Z",
-    "all": [],
-    "verification": {
-      "status": "absent",
-      "required": false,
-      "reason": "no-attestation"
-    },
-    "fromCache": true
-  },
-  "vulnerabilityPrecheck": {
-    "enabled": true,
-    "database": "OSV",
-    "completed": true,
-    "error": null,
-    "vulnerabilityCount": 0,
-    "vulnerabilities": []
+    "decision": "review"
   },
   "report": {
     "schemaVersion": 1,
-    "verdict": "safe",
-    "grade": "A+",
-    "score": 99,
+    "verdict": "review",
+    "grade": "C+",
+    "score": 79,
     "parameters": {
       "installHooks": {
         "score": 100,
@@ -195,9 +138,29 @@
         "findingCount": 0
       }
     },
-    "summary": "No high- or medium-risk indicators were found in the provided evidence.",
+    "summary": "Manual review required: 2 medium-severity finding(s) or incomplete evidence prevent a safe verdict.",
     "packageName": "express",
     "riskBands": [
+      {
+        "band": "behavioral-coverage",
+        "label": "behavioral-coverage",
+        "severity": "medium",
+        "count": 1,
+        "examples": [
+          "lib/view.js"
+        ],
+        "rationale": "Behavioral analysis is incomplete; collected source bytes do not establish semantic coverage."
+      },
+      {
+        "band": "incomplete-evidence",
+        "label": "incomplete-evidence",
+        "severity": "medium",
+        "count": 1,
+        "examples": [
+          "SOURCE_FILES"
+        ],
+        "rationale": "Source or package.json was missing or unparseable \u2014 cannot rule the package safe."
+      },
       {
         "band": "dynamic-require",
         "label": "dynamic-require",
@@ -220,6 +183,20 @@
       }
     ],
     "findings": [
+      {
+        "severity": "medium",
+        "category": "unresolved-runtime-execution",
+        "file": "lib/view.js",
+        "snippet": "is.ext.slice(1) debug('require \"%s\"', mod) // default engine export var fn = require(mod).__express if (typeof fn !== 'function') { throw new Error('Module",
+        "rationale": "Runtime execution coverage is incomplete: computed module specifier."
+      },
+      {
+        "severity": "medium",
+        "category": "incomplete-source-scan",
+        "file": "SOURCE_FILES",
+        "snippet": "lib/view.js: computed module specifier",
+        "rationale": "Source inspection did not cover all requested code; unread bytes cannot be cleared."
+      },
       {
         "severity": "info",
         "category": "network-access",
@@ -255,21 +232,31 @@
     "artifactSha256": "b286ac08db99b23b0df74a453aff20839e8ab657650849c76ee04ddfb73e8fe0",
     "name": "express",
     "version": "4.21.0",
-    "scannerBuildId": "98ed951ae31cfbf9711e3cf62abbb356926ac7a61bf9fd23608c2a12c3d04957",
+    "scannerBuildId": "3d48d3c9f8c0827a6f6714e1b406e8fb3ff6c0c817f11cac2fd8c1b886ce1f69",
     "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+    "analysisSha256": "a61b92673e69a67caf26d5c21ab919a5f1ccbb22e1d7771dec99df9da2d1df8a",
+    "evidenceSha256": "e87207cf1cdc33072355a798d7698f21c0d948da649844bb7bdf770f3615d589",
     "checks": {
-      "source": "completed",
+      "source": "partial",
       "vulnerabilities": "completed",
       "directDependencies": "not-requested",
       "provenance": "absent"
     },
-    "sourceComplete": true,
+    "sourceComplete": false,
     "authorization": {
-      "mandatoryHoldReasons": [],
-      "behavioralCoverage": "completed",
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unresolved-runtime-execution"
+      ],
+      "behavioralCoverage": "partial",
       "explicitOverride": false
     },
-    "decision": "allow",
-    "issuedAt": "2026-11-08T16:04:48.582Z"
+    "decision": "review",
+    "issuedAt": "2026-11-29T15:49:26.004Z"
+  },
+  "capture": {
+    "date": "2026-11-29",
+    "fullReportSha256": "457461b14775477983e7567839dcdb432a42b6df64e3cd1fb00546839e7b04d6",
+    "omitted": "source contents, registry contacts, local paths and timings"
   }
 }

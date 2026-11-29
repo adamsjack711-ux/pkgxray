@@ -4,11 +4,14 @@ The [top-level README](../README.md) is the project homepage — install, quick
 start, and one reproducible verdict. This is the canonical detailed documentation
 index. Everything deeper lives here.
 
+Start with [agent setup](integrations/coding-agents.md), [your first scan](../README.md#first-scan),
+or [why a popular package gets REVIEW](first-run.md).
+
 ## User guides
 
 | Doc | What it covers |
 |---|---|
-| [testing-1.3.md](testing-1.3.md) | Test the unpublished 1.3 archive, local MCP setup, and feedback checklist |
+| [testing-1.3.md](testing-1.3.md) | Historical 1.3 archive testing, local MCP setup, and feedback checklist |
 | [compose.md](compose.md) | Experimental cross-package JavaScript tracing, bundled package checks, local MCP setup and migration |
 | [architecture.md](architecture.md) | The analysis pipeline, the surfaces that share it, design principles, repo layout |
 | [threat-model.md](threat-model.md) | What pkgxray defends against, the known blind spot, false-positive philosophy, the honest position on prompt injection |
