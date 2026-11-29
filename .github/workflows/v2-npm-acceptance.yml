@@ -103,7 +103,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib,json,os,pathlib,sys
+          import hashlib,json,os,pathlib,subprocess,sys
           root=pathlib.Path('.'); output=root/'validation/v2-ci'; output.mkdir(parents=True,exist_ok=True)
           def contract(file):
             path=root/file
@@ -112,13 +112,20 @@ jobs:
           frozen=contract('ci/npm-bundle-v1/matrix-v1.json')+contract('ci/npm-bundle-v1/regressions-v1.1.json')+contract('ci/npm-bundle-v2/matrix-v2.json')
           peers=contract('ci/npm-bundle-compat-v1/matrix-v1.json')+contract('ci/npm-bundle-compat-v1/regressions-v1.1.json')
           assert len(frozen)==84 and len(peers)==30
+          current_build=subprocess.check_output(['node','-e','console.log(require("./src/artifact").BUILD_ID)'],text=True).strip()
+          assert len(current_build)==64 and all(c in '0123456789abcdef'for c in current_build),'Invalid checkout runtime build'
           errors=[];rows=[];builds=set();workroots=set()
+          bindings={name:{}for name in ['frozen','peer','artifacts']}
+          identifiers={name:set()for name in ['frozen','peer','artifacts']}
+          binding_counts={name: 0 for name in ['frozen','peer','artifacts']}
           for iteration in range(1,4):
             for kind,cases,directory in [('frozen',frozen,'npm-bundle-pilot-v1'),('peers',peers,'v2-bundle-portability')]:
               label=f"{os.environ['PKGXRAY_V2_PREFIX']}-r{iteration}-{kind}"
               file=root/'validation'/directory/label/'results.json'
               try:
-                report=json.loads(file.read_text());actual=report['rows'];builds.add(report['sourceBuildId'])
+                raw=file.read_bytes();report=json.loads(raw);actual=report['rows'];builds.add(report['sourceBuildId'])
+                assert report['sourceBuildId']==current_build,'Raw report is not bound to checkout runtime'
+                assert isinstance(actual,list),'Raw case rows must be a list'
                 workroot=report['workRoot'];assert pathlib.Path(workroot).is_absolute() and pathlib.Path(workroot).name.startswith(label+'-'),'Unexpected retained workspace'
                 assert workroot not in workroots,'Repeated workspace cannot count as a clean repeat';workroots.add(workroot)
                 assert report['sourceCommit']==os.environ['PKGXRAY_EXPECTED_SOURCE'],'Wrong tested source commit'
@@ -126,26 +133,59 @@ jobs:
                 expected={c['id']:c['expected']for c in cases}
                 for row in actual:
                   assert row['expected']==expected[row['id']],'Expected outcome changed'
+                  for field in ['passed','reasonPass','networkPass','filesystemPass','runtimePass','metadataRedacted','exactLockedFetchOnly']:
+                    assert row.get(field) is True,f'Case flag {field} is not boolean true'
+                  for field in ['skipped','lifecycleRan']:
+                    assert row.get(field) is False,f'Case flag {field} is not boolean false'
+                  for field in ['installedApprovedTree','buildInvoked']:
+                    assert type(row.get(field))is bool,f'Case flag {field} has an unknown value'
+                  if 'preflightNoFetch'in row:assert row['preflightNoFetch']is True,'Preflight fetch guard failed'
+                  assert type(row.get('actualExit'))is int and row['actualExit']==row['expected']['exitCode'],'Wrong actual exit'
+                  assert row.get('actualReason')==row['expected']['reason'],'Wrong actual reason'
+                  assert type(row.get('inetAttempts'))is int and row['inetAttempts']>=0,'Invalid network-attempt count'
+                report_path=str(file.resolve());binding={'reportSha256':hashlib.sha256(raw).hexdigest(),'sourceBuildId':current_build}
+                group='frozen'if kind=='frozen'else'peer'
+                for name in [group,'artifacts']:
+                  bindings[name][report_path]=binding
+                  identifiers[name].update((report_path if name=='artifacts'else label,row['id'])for row in actual)
                 rows.extend(actual)
-              except (OSError,ValueError,KeyError,AssertionError) as error:
+              except (OSError,ValueError,KeyError,TypeError,AttributeError,AssertionError) as error:
                 errors.append(f'{label}: {error}')
           if len(builds)!=1:errors.append('Source snapshots do not share one runtime build identity')
           if len(workroots)!=6:errors.append('Six distinct fresh suite workspaces are required')
           for name,total in [('frozen',252),('peer',90),('artifacts',342)]:
             try:
               report=json.loads((output/f'{name}-independent.json').read_text())
+              assert all(type(report.get(field))is int for field in ['passed','total','skipped']),'Independent counters must be integers'
               assert report['passed']==total and report['total']==total and report['skipped']==0,'Independent denominator/result mismatch'
+              checked=report['rows'];assert isinstance(checked,list) and len(checked)==total,'Independent rows incomplete'
+              assert all(row.get('passed')is True and row.get('skipped')is False for row in checked),'Unknown or failed independent row flags'
+              if name!='artifacts':
+                assert all(isinstance(row.get('checks'),dict) and row['checks'] and all(value is True for value in row['checks'].values())for row in checked),'Independent checks are not boolean true'
+              observed=[(row.get('report')if name=='artifacts'else row.get('run'),row.get('id'))for row in checked]
+              assert len(set(observed))==total and set(observed)==identifiers[name],'Independent case identities mismatch'
+              snapshots=report['sourceSnapshots'];assert isinstance(snapshots,list) and len(snapshots)==len(bindings[name]),'Independent source snapshot count mismatch'
+              seen=set()
+              for snapshot in snapshots:
+                assert snapshot.get('passed')is True,'Independent source snapshot not boolean true'
+                supplied=snapshot['report'];assert supplied in bindings[name] and supplied not in seen,'Independent report path mismatch or duplicate'
+                wanted=bindings[name][supplied]
+                assert snapshot['reportSha256']==wanted['reportSha256'],'Independent checker used different raw report bytes'
+                assert snapshot['sourceBuildId']==current_build==wanted['sourceBuildId'],'Independent checker used a different runtime'
+                seen.add(supplied)
+              assert seen==set(bindings[name]),'Independent source snapshots incomplete'
+              binding_counts[name]=len(seen)
               if name=='artifacts':
-                assert report['ready'] is True and not report['inputErrors'],'Artifact byte recheck incomplete'
+                assert report['ready'] is True and report['inputErrors']==[],'Artifact byte recheck incomplete'
+                assert all(type(report[group].get(field))is int for group in ['positiveInstalledCases','previousInstallCases']for field in ['passed','total']),'Artifact group counters must be integers'
                 assert report['positiveInstalledCases']=={'passed':66,'total':66},'Installed-byte denominator mismatch'
                 assert report['previousInstallCases']=={'passed':276,'total':276},'Previous-install denominator mismatch'
-                assert len(report['sourceSnapshots'])==6 and all(s['passed'] and s['sourceBuildId'] in builds for s in report['sourceSnapshots']),'Artifact snapshots incomplete'
-            except (OSError,ValueError,KeyError,AssertionError) as error:errors.append(f'{name} independent: {error}')
+            except (OSError,ValueError,KeyError,TypeError,AttributeError,AssertionError) as error:errors.append(f'{name} independent: {error}')
           positive=[r for r in rows if r['expected']['exitCode']==0]
           negative=[r for r in rows if r['expected']['exitCode']!=0]
           offline=[r for r in rows if r['expected']['network']=='none']
           result={'scope':'One managed Linux/Node22 pilot; architecture in runner.json; native OS12-cell matrix unmeasured',
-            'sourceCommit':os.environ['PKGXRAY_EXPECTED_SOURCE'],'sourceBuildIds':sorted(builds),'expectedCases':342,
+            'sourceCommit':os.environ['PKGXRAY_EXPECTED_SOURCE'],'checkoutBuildId':current_build,'sourceBuildIds':sorted(builds),'independentReportBindings':binding_counts,'expectedCases':342,
             'passed':sum(r.get('passed') is True for r in rows),'total':len(rows),'skipped':sum(r.get('skipped',False) for r in rows),
             'positivePassed':sum(r.get('passed') is True for r in positive),'positiveTotal':len(positive),
             'unauthorizedNegativeOutcomes':sum(bool(r.get('installedApprovedTree') or r.get('buildInvoked')) for r in negative),'negativeTotal':len(negative),

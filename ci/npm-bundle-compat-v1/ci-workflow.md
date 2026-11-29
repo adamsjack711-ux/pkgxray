@@ -33,7 +33,14 @@ Each suite reports every case. The shell deliberately collects all repetitions
 when a suite returns nonzero, then fails the step. There is no
 `continue-on-error`; a failed acceptance command cannot produce a green job.
 Independent checks and artifact upload use `if: always()` so failure evidence is
-retained. Missing reports/checkers, wrong source/build identity, missing or extra
+retained. Every raw report must match the checkout’s computed `src/artifact.BUILD_ID`.
+Each checker must supply exact sourceSnapshots binding its 3/3/6 input report
+paths and SHA-256 of current raw report bytes to that runtime. Every independent
+case row must be present with boolean `passed: true` and `skipped: false`;
+network/audit check maps must contain only boolean true values. Unknown or
+truthy substitutes such as strings and numbers are refused.
+
+Missing reports/checkers, wrong source/build identity, missing or extra
 cases, changed expectations, reused/mismatched workspaces, incorrect denominators, skipped cases and failed
 independent checks all fail the exact-count gate.
 
