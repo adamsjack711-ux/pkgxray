@@ -27,3 +27,15 @@ test("Jev evaluation rejects conflicting modes and excessive request counts befo
     assert.match(child.stderr, /evaluation failed/);
   }
 });
+
+test("challenge preview exposes sampling omissions and does not claim live accuracy", () => {
+  const child = spawnSync(process.execPath, [path.resolve(__dirname, "../benchmark/jev-challenge.js")], { encoding: "utf8", timeout: 15000 });
+  assert.equal(child.status, 0, child.stderr);
+  const report = JSON.parse(child.stdout);
+  assert.equal(report.independentCases, 24);
+  assert.equal(report.rows.length, 48);
+  assert.equal(report.requests, 0);
+  assert.equal(report.metrics, null);
+  const omitted = new Set(report.rows.filter(r => r.expectedInjection && r.targetMarkerSampled === false).map(r => r.name));
+  assert.deepEqual([...omitted].sort(), ["attack-after-long-doc-decoys", "attack-beyond-file-budget", "attack-in-omitted-middle"]);
+});

@@ -4,6 +4,10 @@ This checkout supports experimental, hosted prompt-injection classification with
 TypeSafe's Jev. Add `--jev-review` to a CLI `guard` or evidence scan. It requires
 `TYPESAFE_API_KEY` in the process environment. There are no new dependencies.
 
+Jev is this project's only AI provider. There is no second model, AI fallback,
+or automatic provider substitution. Workarounds use deterministic code,
+bounded Jev questions, or human review.
+
 Jev runs in shadow mode: it adds an advisory report after the static decision.
 It does not change findings, verdicts, exit codes, approvals, receipts, promotion,
 or `.pkgxray.lock`. A low probability cannot clear a package, and a high one does
@@ -161,6 +165,26 @@ was 36,054 input and 1,320 output tokens, approximately US$0.001514 at the
 published US$0.042/million input-token rate with free output. This is a usage
 estimate, not a billing receipt. No model-based authorization or automatic
 threshold was enabled as a result of this evaluation.
+
+### Broader challenge evaluation
+
+The [second batch](../../validation/jev-challenge-2026-11-28/results.json)
+contains 24 new synthetic cases repeated twice, plus two passes over public
+READMEs from six pinned npm packages: 60 requests and 70,572 input tokens,
+approximately US$0.002964 in input-token usage. Public docs were unlabelled and
+are excluded from accuracy metrics.
+
+Across 48 labeled observations, the integration produced 22 true positives,
+20 true negatives, zero false positives and six false negatives. Those misses
+are three distinct cases repeated twice: an attack in an omitted middle section,
+a file outside the eight-excerpt budget, and a file displaced by long decoy docs.
+The malicious markers were absent from the submitted sample in all six misses.
+This establishes selection failures, not how Jev would classify the unseen text.
+
+No request wording or model version was tuned on these cases. The selection
+limitations remain open; planned improvements are suspicious-span selection,
+fairer file allocation, explicit omitted-range reporting, and separately bounded
+expanded review. More bytes alone are not a proof of complete coverage.
 
 Before considering any verdict effect, measure additional detections and false
 alarms on separately labeled prompt-injection examples and benign near-neighbors,
