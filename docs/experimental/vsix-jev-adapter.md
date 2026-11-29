@@ -98,6 +98,16 @@ mandatory holds, retained BLOCK, both source sides in preview, redaction, malfor
 inputs, links, budgets, cancellation and extreme/advisory failure isolation.
 These checks establish adapter behavior, not extension detection accuracy.
 
+`sourceCoverage.omissionCounts` reports fixed categories without source paths or
+snippets: content compared by hash only, native inventory only, unsupported
+executable languages, static/adapter source budgets, invalid selected text and
+scanner unavailability. Counts sum to `skippedFiles` across both archives. A
+hash-only asset is an inventory observation, not a failed malware detection;
+budget/format failures and unsupported runtime semantics still require review.
+The combined `sourceCoverage.complete` flag remains false for the experimental
+adapter and must not be interpreted as a collection-only success rate. The pinned
+cohort runner preserves only recognized nonnegative counters in its projection.
+
 
 The copied core now lives under `src/` so normal package inclusion and recursive
 scanner build identities cover every shipped worker/archive module. The original

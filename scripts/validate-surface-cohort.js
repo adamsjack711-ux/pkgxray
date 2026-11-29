@@ -123,10 +123,12 @@ function summarize(result) {
   for(const finding of result.report.findings||[]){const category=/^[a-z0-9-]{1,100}$/.test(finding.category||"")?finding.category:"unknown";const severity=["critical","high","medium","low","info"].includes(finding.severity)?finding.severity:"unknown";const key=`${severity}:${category}`;counts[key]=(counts[key]||0)+1;}
   const coverage=result.sourceCoverage||{},count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
   const originalArtifacts=result.comparison?.artifacts;
+  const omissionCategories=["adapter-source-budget","native-inventory-only","unsupported-executable-language","content-hash-only","static-source-budget","invalid-text","scanner-unavailable"];
+  const omissionCounts=Object.fromEntries(omissionCategories.filter(key=>Number.isSafeInteger(coverage.omissionCounts?.[key])&&coverage.omissionCounts[key]>=0).map(key=>[key,coverage.omissionCounts[key]]));
   const artifactIdentities=originalArtifacts?Object.fromEntries(["before","after"].map(side=>[side,{sha256:/^[a-f0-9]{64}$/.test(originalArtifacts[side]?.sha256||"")?originalArtifacts[side].sha256:null,size:Number.isSafeInteger(originalArtifacts[side]?.size)?originalArtifacts[side].size:null}])):null;
   return {verdict:result.report.verdict,decision:["review","block","allow"].includes(result.decision)?result.decision:"unknown",findingCounts:counts,
     coverage:{complete:coverage.complete===true,scannedFiles:count(coverage.scannedFiles),skippedFiles:count(coverage.skippedFiles),truncatedFiles:count(coverage.truncatedFiles),
-      limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0},
+      limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{})},
     mandatoryHoldReasons:(result.assessment?.authorization?.mandatoryHoldReasons||[]).filter(r=>/^[a-z0-9-]{1,100}$/.test(r)),
     installationAuthorized:false,...(artifactIdentities?{artifactIdentities}: {})};
 }

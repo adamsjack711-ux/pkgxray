@@ -29,17 +29,26 @@ async function capture(file, signal) {
 // source coverage than the comparison actually established.
 function selectedSource(bytes, scan, side) {
   const archive = readZip(bytes), sourceFiles = Object.create(null), omissions = [];
+  const omissionCounts = Object.create(null);
+  const omit = (message, category) => { omissions.push(message); omissionCounts[category] = (omissionCounts[category] || 0) + 1; };
   let scannedBytes = 0;
   for (const file of scan.analyzed) {
     const entry = archive.entries.get(file), content = entry && text(entry);
     if (!entry || content === null || entry.size > SOURCE_LIMITS.file ||
         Object.keys(sourceFiles).length >= SOURCE_LIMITS.files || scannedBytes + entry.size > SOURCE_LIMITS.total) {
-      omissions.push(`${side}/${file}: source was outside the supported text budget`); continue;
+      omit(`${side}/${file}: source was outside the supported text budget`, "adapter-source-budget"); continue;
     }
     sourceFiles[`${side}/${file}`] = content; scannedBytes += entry.size;
   }
-  for (const omitted of scan.notAnalyzed) omissions.push(`${side}/${omitted.file}: ${omitted.reason}`);
-  return { sourceFiles, scannedBytes, omissions };
+  const categories = new Map([
+    ["Native/WASM inventory and hashes only; no disassembly or behavioral analysis", "native-inventory-only"],
+    ["Unsupported executable language; inventory/hash and text excerpt only", "unsupported-executable-language"],
+    ["Content hash comparison only; no semantic analysis", "content-hash-only"],
+    ["Static source-analysis budget exceeded", "static-source-budget"],
+    ["Not valid UTF-8 text", "invalid-text"]
+  ]);
+  for (const omitted of scan.notAnalyzed) omit(`${side}/${omitted.file}: ${omitted.reason}`, categories.get(omitted.reason) || "scanner-unavailable");
+  return { sourceFiles, scannedBytes, omissions, omissionCounts };
 }
 
 function comparisonSummary(comparison) {
@@ -81,10 +90,13 @@ async function scanVsixUpdate(beforePath, afterPath, options = {}) {
   const oldSource = selectedSource(before, comparison.scans.before, "before");
   const newSource = selectedSource(after, comparison.scans.after, "after");
   const sourceFiles = Object.assign(Object.create(null), oldSource.sourceFiles, newSource.sourceFiles);
+  const omissionCounts = { ...oldSource.omissionCounts };
+  for (const [category, count] of Object.entries(newSource.omissionCounts)) omissionCounts[category] = (omissionCounts[category] || 0) + count;
   const sourceCoverage = {
     complete: false, behavioralScope: "local-vsix-update-static-prototype",
     scannedFiles: Object.keys(sourceFiles).length, scannedBytes: oldSource.scannedBytes + newSource.scannedBytes,
     skippedFiles: oldSource.omissions.length + newSource.omissions.length, truncatedFiles: 0,
+    omissionCounts,
     sourceLimitsPerArchive: SOURCE_LIMITS,
     reasons: [SEMANTIC_GAP, ...oldSource.omissions, ...newSource.omissions]
   };

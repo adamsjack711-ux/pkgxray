@@ -97,7 +97,25 @@ test("binary and oversized text omissions remain visible to Jev and authority", 
   assert.ok(result.sourceCoverage.reasons.some(r=>r.includes("large.js")));
   assert.equal(result.sourceFiles["after/extension/native.node"],undefined);
   assert.equal(result.sourceFiles["after/extension/large.js"],undefined);
+  assert.equal(result.sourceCoverage.omissionCounts["native-inventory-only"],1);
+  assert.equal(result.sourceCoverage.omissionCounts["static-source-budget"],1);
+  assert.equal(Object.values(result.sourceCoverage.omissionCounts).reduce((sum,count)=>sum+count,0),result.sourceCoverage.skippedFiles);
   assert.equal(result.jevReview.selection.sourceCoverageComplete,false);
+});
+test("VSIX omission categories distinguish hash-only data, unsupported scripts and invalid selected text", async t => {
+  const files=await inputs(t,extension("1.0.0"),extension("1.0.1",null,{
+    "extension/theme.json":'{"name":"inert theme"}',
+    "extension/run.py":"print('inert text only')\n",
+    "extension/invalid.js":Buffer.from([0xff,0xfe])
+  }));
+  const result=await scanVsixUpdate(files.before,files.after,{jevReview:"preview"});
+  assert.ok(result.sourceCoverage.omissionCounts["content-hash-only"]>=1);
+  assert.equal(result.sourceCoverage.omissionCounts["unsupported-executable-language"],1);
+  assert.equal(result.sourceCoverage.omissionCounts["invalid-text"],1);
+  assert.equal(result.sourceCoverage.complete,false);
+  assert.equal(result.installationApproval,false);
+  assert.equal(result.jevReview.selection.sourceCoverageComplete,false);
+  assert.equal(Object.values(result.sourceCoverage.omissionCounts).reduce((sum,count)=>sum+count,0),result.sourceCoverage.skippedFiles);
 });
 test("cancellation never starts hosted review and releases comparison admission", async t => {
   const f=fixtures(), files=await inputs(t,f.old,f.synthetic);
