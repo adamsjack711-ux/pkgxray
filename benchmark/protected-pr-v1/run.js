@@ -8,7 +8,8 @@ function run(root=ROOT,options={}){
  root=path.resolve(root);const job=path.join(root,'ci/protected-pr-v1/job.js'),available=fs.existsSync(job);const selected=options.caseId?contract.cases.filter(x=>x.id===options.caseId):contract.cases;if(!selected.length)throw Error('unknown case');
  const sourceCommit=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).stdout?.trim()||null,build=require(path.join(root,'src/artifact.js')).BUILD_ID;
  const initialControllerBuildId=available?controllerDigest(root):null;
- const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'pkgxray-protected-pr-')),rows=[];
+ const sharedTemporaryRoot=path.join(os.homedir(),'.cache/pkgxray-protected-pr');fs.mkdirSync(sharedTemporaryRoot,{recursive:true});
+ const temporary=fs.mkdtempSync(path.join(sharedTemporaryRoot,'acceptance-')),rows=[];
  const image=options.image||process.env.PKGXRAY_PROTECTED_PR_IMAGE||'pkgxray-protected-pr:local';const imageInspection=spawnSync('docker',['image','inspect',image,'--format','{{json .}}'],{encoding:'utf8',timeout:10000});let imageData;try{imageData=JSON.parse(imageInspection.stdout);}catch{}
  try{for(const item of selected){
   if(!available){rows.push({id:item.id,expected:item.expected,actual:{exit:null,reason:null},supported:false,unsupported:true,skipped:false,passed:false,commandAttempted:false,failure:'Protected command is absent on selected baseline.'});continue;}
