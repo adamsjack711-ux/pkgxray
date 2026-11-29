@@ -98,6 +98,125 @@ function parseGoSum(text) {
   return { dependencies: [...dependencies.values()], unresolved, reasons };
 }
 
+// A conservative line/block subset of the Go module grammar. Requirements
+// declare minimum versions, not a solved build list. Replacements/exclusions
+// are retained as unresolved rather than attributed to the original source.
+const GO_VERSION = /^v(0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+incompatible)?$/;
+function goPath(value, registry = true) {
+  if (typeof value !== "string" || !value || value.length > 1024 || !/^[A-Za-z0-9][A-Za-z0-9._~/-]*$/.test(value) || value.split("/").some(p => !p || p === "." || p === "..")) return false;
+  const domain = value.split("/")[0];
+  return !registry || (domain.includes(".") && /^[a-z0-9][a-z0-9.-]*[a-z0-9]$/.test(domain) && !domain.includes(".."));
+}
+function goVersion(value) {
+  if (typeof value !== "string" || value.length > 128) return false;
+  const match = value.match(GO_VERSION);
+  return Boolean(match && !(match[2] || "").split(".").some(part => /^0\d+$/.test(part)));
+}
+function goIdentity(name, version) {
+  if (!goPath(name) || !goVersion(version)) return false;
+  const major = version.match(GO_VERSION)[1];
+  const suffix = name.startsWith("gopkg.in/") ? /\.v(0|[1-9]\d*)(?:-unstable)?$/.exec(name) : /\/v([1-9]\d*)$/.exec(name);
+  if (suffix) return suffix[1] === major && !version.endsWith("+incompatible") && (name.startsWith("gopkg.in/") || !["0", "1"].includes(major));
+  return ["0", "1"].includes(major) || version.endsWith("+incompatible");
+}
+function goLine(raw) {
+  const tokens = [];
+  let i = 0, comment = "";
+  while (i < raw.length) {
+    if (/[ \t\r]/.test(raw[i])) { i++; continue; }
+    if (raw.slice(i, i + 2) === "//") { comment = raw.slice(i + 2).trim(); break; }
+    if (raw[i] === '"' || raw[i] === "`") {
+      const start = i, quote = raw[i++]; let escaped = false, done = false;
+      for (; i < raw.length; i++) {
+        if (escaped) { escaped = false; continue; }
+        if (quote === '"' && raw[i] === "\\") { escaped = true; continue; }
+        if (raw[i] === quote) { i++; done = true; break; }
+      }
+      if (!done) return null;
+      try { tokens.push(quote === "`" ? raw.slice(start + 1, i - 1) : JSON.parse(raw.slice(start, i))); }
+      catch { return null; }
+      if (i < raw.length && !/[ \t\r()]/.test(raw[i]) && raw.slice(i, i + 2) !== "//" && raw.slice(i, i + 2) !== "=>") return null;
+    } else if (raw[i] === "(" || raw[i] === ")") tokens.push(raw[i++]);
+    else if (raw.slice(i, i + 2) === "=>") { tokens.push("=>"); i += 2; }
+    else {
+      const start = i;
+      while (i < raw.length && !/[ \t\r()"`]/.test(raw[i]) && raw.slice(i, i + 2) !== "//" && raw.slice(i, i + 2) !== "=>") i++;
+      if (i === start) return null;
+      tokens.push(raw.slice(start, i));
+    }
+  }
+  return tokens.some(token => /[\x00-\x1f\x7f]/.test(token)) ? null : { tokens, comment };
+}
+function parseGoMod(text) {
+  const requirements = [], replacements = [], exclusions = [], unresolved = [], reasons = [];
+  if (Buffer.byteLength(text) > LIMITS.maxFileBytes) return { module: null, requirements, dependencies: [], replacements, exclusions, unresolved, reasons: ["go.mod parser byte limit exceeded; requirement identities were not queried"], mappingComplete: false };
+  const seenRequirements = new Set(), seenReplacements = new Set();
+  let block = null, module = null, mappingComplete = true, seenGo = false, seenToolchain = false;
+  const invalid = line => {
+    mappingComplete = false;
+    if (reasons.length < 64) reasons.push(`go.mod:${line}: malformed or unsupported directive syntax; requirement identities were not queried`);
+    else if (reasons.length === 64) reasons.push("Additional go.mod syntax diagnostics omitted");
+  };
+  function entry(kind, tokens, comment, line) {
+    if (kind === "require") {
+      if (tokens.length !== 2 || !goIdentity(tokens[0], tokens[1]) || seenRequirements.has(tokens[0])) { invalid(line); return; }
+      seenRequirements.add(tokens[0]);
+      requirements.push({ ecosystem: "Go", name: tokens[0], version: tokens[1], indirect: comment === "indirect", manifest: "go.mod", line, candidateScope: "minimum-requirement" });
+    } else if (kind === "replace") {
+      const arrow = tokens.indexOf("=>"), left = tokens.slice(0, arrow), right = tokens.slice(arrow + 1);
+      const local = right.length === 1 && /^(?:\.\.?[\\/]|[\\/]|[A-Za-z]:[\\/])/.test(right[0]);
+      if (![1, 2].includes(arrow) || !goPath(left[0]) || (left.length === 2 && !goIdentity(left[0], left[1])) ||
+          (!local && (right.length !== 2 || !goIdentity(right[0], right[1]))) || tokens.filter(t => t === "=>").length !== 1) { invalid(line); return; }
+      const key = `${left[0]}@${left[1] || "*"}`;
+      if (seenReplacements.has(key)) { invalid(line); return; }
+      seenReplacements.add(key);
+      replacements.push({ name: left[0], version: left[1] || null, target: right[0], targetVersion: right[1] || null, local, line });
+    } else if (kind === "exclude") {
+      if (tokens.length !== 2 || !goIdentity(tokens[0], tokens[1])) { invalid(line); return; }
+      exclusions.push({ name: tokens[0], version: tokens[1], line });
+    } else invalid(line);
+  }
+  const lines = text.split(/\r?\n/);
+  for (let index = 0; index < lines.length; index++) {
+    if (requirements.length + replacements.length + exclusions.length >= 2000) { mappingComplete = false; reasons.push("go.mod record limit reached; requirement identities were not queried"); break; }
+    const parsed = goLine(lines[index]);
+    if (!parsed) { invalid(index + 1); continue; }
+    const { tokens, comment } = parsed;
+    if (!tokens.length) continue;
+    if (block) {
+      if (tokens.length === 1 && tokens[0] === ")") block = null;
+      else entry(block, tokens, comment, index + 1);
+      continue;
+    }
+    const [kind, ...args] = tokens;
+    if (["require", "replace", "exclude"].includes(kind)) {
+      if (args.length === 1 && args[0] === "(") block = kind;
+      else entry(kind, args, comment, index + 1);
+    } else if (kind === "module") {
+      if (module !== null || args.length !== 1 || !goPath(args[0], false)) invalid(index + 1);
+      else module = args[0];
+    } else if (kind === "go" && args.length === 1 && /^\d+\.\d+(?:\.\d+)?(?:[a-z]+\d+)?$/.test(args[0])) {
+      if (seenGo) invalid(index + 1); seenGo = true;
+    } else if (kind === "toolchain" && args.length === 1 && /^(?:default|go\d+\.\d+(?:\.\d+)?(?:[a-z]+\d+)?)$/.test(args[0])) {
+      if (seenToolchain) invalid(index + 1); seenToolchain = true;
+    }
+    else invalid(index + 1);
+  }
+  if (block) invalid(lines.length);
+  if (module === null) { mappingComplete = false; reasons.push("go.mod has no recognized module directive; requirement identities were not queried"); }
+  reasons.push("go.mod requirements declare minimum versions, not the selected or reachable module graph; transitive requirements, workspace and environment overrides are not resolved");
+  const dependencies = [];
+  for (const requirement of requirements) {
+    const replacement = replacements.find(r => r.name === requirement.name && (r.version === null || r.version === requirement.version));
+    const excluded = exclusions.some(e => e.name === requirement.name && e.version === requirement.version);
+    if (!mappingComplete || replacement || excluded) unresolved.push({ ...requirement, reason: !mappingComplete ? "go.mod syntax or identity is incomplete" : replacement ? "Required module is replaced; replacement source and effective graph were not resolved" : "Required version is excluded; effective version was not resolved", ...(replacement ? { replacement } : {}) });
+    else dependencies.push(requirement);
+  }
+  for (const replacement of replacements) unresolved.push({ ecosystem: "Go", manifest: "go.mod", name: replacement.name, version: replacement.version, line: replacement.line, reason: "Replacement directive retained without fetching or resolving its target; a replacement alone does not add a dependency", replacement });
+  for (const exclusion of exclusions) unresolved.push({ ecosystem: "Go", manifest: "go.mod", ...exclusion, reason: "Excluded version retained; alternative selected versions were not resolved" });
+  return { module, requirements, dependencies, replacements, exclusions, unresolved, reasons: [...new Set(reasons)], mappingComplete };
+}
+
 function boundedOptions(options) {
   const limits = {};
   for (const [key, ceiling] of Object.entries(LIMITS)) {
@@ -181,7 +300,7 @@ async function collectProject(root, explicit, limits, signal) {
     } catch { skippedFiles++; reasons.push(`Source file could not be safely read as UTF-8 text: ${file}`); }
   }
   if (skippedFiles) reasons.push("Some source files were skipped or exceeded collection budgets");
-  return { sourceFiles, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries, reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
+  return { sourceFiles, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries, manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
 }
 
 function buildFindings(sourceFiles) {
@@ -248,15 +367,41 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const root = await fs.realpath(stat.isDirectory() ? requested : path.dirname(requested));
   const explicit = stat.isFile() ? path.basename(requested) : null;
   const { sourceFiles, sourceCoverage } = await collectProject(root, explicit, limits, options.signal);
-  const manifests = explicit ? [explicit] : ["Cargo.lock", "go.sum"].filter(file => Object.hasOwn(sourceFiles, file));
+  const present = new Set(sourceCoverage.manifestsPresent || Object.keys(sourceFiles));
+  const manifests = explicit ? [explicit] : ["Cargo.lock", present.has("go.mod") ? "go.mod" : "go.sum"].filter(file => present.has(file));
   const dependencies = [], unresolved = [], parserReasons = [];
+  const completelyRead = file => Object.hasOwn(sourceFiles, file) && !sourceCoverage.reasons.includes(`Source file exceeds read limit: ${file}`);
+  let goInventory = null;
   for (const manifest of manifests) {
-    if (!["Cargo.lock", "go.sum"].includes(manifest)) { parserReasons.push(`Unsupported dependency manifest: ${manifest}`); continue; }
-    if (!Object.hasOwn(sourceFiles, manifest) || sourceCoverage.reasons.some(reason => reason === `Source file exceeds read limit: ${manifest}`)) { parserReasons.push(`Dependency manifest was not completely read: ${manifest}`); continue; }
-    const parsed = manifest === "Cargo.lock" ? parseCargoLock(sourceFiles[manifest]) : parseGoSum(sourceFiles[manifest]);
+    if (!["Cargo.lock", "go.sum", "go.mod"].includes(manifest)) { parserReasons.push(`Unsupported dependency manifest: ${manifest}`); continue; }
+    if (!completelyRead(manifest)) { parserReasons.push(`Dependency manifest was not completely read: ${manifest}`); continue; }
+    let parsed;
+    if (manifest === "Cargo.lock") parsed = parseCargoLock(sourceFiles[manifest]);
+    else if (manifest === "go.sum") {
+      parsed = parseGoSum(sourceFiles[manifest]);
+      parsed.dependencies = parsed.dependencies.map(dep => ({ ...dep, candidateScope: "checksum-inventory" }));
+      goInventory = { mode: "checksum-inventory", checksumCandidates: parsed.dependencies, requirements: [], unmatchedChecksumCandidates: [] };
+    } else {
+      parsed = parseGoMod(sourceFiles[manifest]);
+      const sums = completelyRead("go.sum") ? parseGoSum(sourceFiles["go.sum"]) : { dependencies: [], unresolved: [], reasons: [] };
+      const checksums = new Map(sums.dependencies.map(dep => [`${dep.name}@${dep.version}`, dep]));
+      parsed.dependencies = parsed.dependencies.map(dep => ({ ...dep, checksumRecordPresent: checksums.has(`${dep.name}@${dep.version}`), archiveChecksumPresent: Boolean(checksums.get(`${dep.name}@${dep.version}`)?.archiveChecksumPresent) }));
+      if (present.has("go.sum") && !completelyRead("go.sum")) parserReasons.push("Sibling go.sum was not completely read; checksum association is incomplete");
+      unresolved.push(...sums.unresolved);
+      const requirements = new Set(parsed.requirements.map(dep => `${dep.name}@${dep.version}`));
+      goInventory = { mode: "declared-minimum-requirements", module: parsed.module, requirements: parsed.requirements,
+        replacements: parsed.replacements, exclusions: parsed.exclusions, checksumCandidates: sums.dependencies,
+        unmatchedChecksumCandidates: sums.dependencies.filter(dep => !requirements.has(`${dep.name}@${dep.version}`)),
+        checksumAssociationComplete: completelyRead("go.sum") && !sums.unresolved.length };
+      if (present.has("go.work")) {
+        unresolved.push(...parsed.dependencies.map(dep => ({ ...dep, reason: "Local go.work is present; effective workspace requirements and replacements were not resolved" })));
+        parsed.dependencies = [];
+        parserReasons.push("Local go.work was not resolved; go.mod requirement identities were not queried");
+      }
+    }
     dependencies.push(...parsed.dependencies); unresolved.push(...parsed.unresolved); parserReasons.push(...parsed.reasons);
   }
-  if (!manifests.length) parserReasons.push("No Cargo.lock or go.sum dependency inventory found");
+  if (!manifests.length) parserReasons.push("No Cargo.lock, go.mod or go.sum dependency inventory found");
   if (dependencies.length > limits.maxDependencies) parserReasons.push("Dependency query count limit reached");
   const selected = dependencies.slice(0, limits.maxDependencies), results = [];
   const disabled = options.vulnerabilityCheck === false;
@@ -285,14 +430,14 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   });
   if (!dependencyCoverage.complete) report.findings.push({ severity: "medium", category: "incomplete-dependency-scan", file: manifests.join(", ") || "DEPENDENCY_INVENTORY", snippet: [...dependencyCoverage.reasons, ...unresolved.map(dep => dep.reason)].join("; ").slice(0, 600), rationale: "Dependency coverage is incomplete. Findings identify inventory candidates, not a resolved or reachable build graph." });
   for (const result of results) {
-    for (const vulnerability of result.vulnerabilities) report.findings.push({ severity: "high", category: "known-vulnerability", file: result.manifest, snippet: `${result.name}@${result.version}: ${vulnerability.id}`.slice(0, 600), rationale: result.ecosystem === "Go" ? "OSV reports a vulnerability for this go.sum inventory candidate. It may be stale or go.mod-only; selected-version and symbol reachability were not established." : "OSV reports a vulnerability for this exact crates.io package/version in Cargo.lock. Feature and symbol reachability were not established." });
+    for (const vulnerability of result.vulnerabilities) report.findings.push({ severity: "high", category: "known-vulnerability", file: result.manifest, snippet: `${result.name}@${result.version}: ${vulnerability.id}`.slice(0, 600), rationale: result.ecosystem === "Go" ? (result.candidateScope === "minimum-requirement" ? "OSV reports a vulnerability for this go.mod minimum-version requirement candidate. Minimal version selection may choose a higher version; the selected graph and symbol reachability were not established." : "OSV reports a vulnerability for this go.sum inventory candidate. It may be stale or go.mod-only; selected-version and symbol reachability were not established.") : "OSV reports a vulnerability for this exact crates.io package/version in Cargo.lock. Feature and symbol reachability were not established." });
   }
   report.verdict = decideVerdict(report.findings, normalizeEvidence(evidence));
   const grading = gradeEvidence(report.findings, normalizeEvidence(evidence));
   Object.assign(report, { grade: grading.grade, score: grading.score, parameters: grading.parameters, riskBands: computeRiskBands(report.findings), summary: report.verdict === "block" ? "Rust/Go inventory or local text contains blocking findings; inspect the cited scope and evidence." : "Rust/Go inventory and text review completed with mandatory behavioral and coverage limitations." });
-  const result = { schemaVersion: 1, scanType: "rust-go", report, decision: report.verdict === "block" ? "block" : "review", sourceFiles, sourceCoverage, dependencyCoverage, dependencies: results, installationApproval: false };
+  const result = { schemaVersion: 1, scanType: "rust-go", report, decision: report.verdict === "block" ? "block" : "review", sourceFiles, sourceCoverage, dependencyCoverage, dependencies: results, ...(goInventory ? { goInventory } : {}), installationApproval: false };
   if (options.jevReview) result.jevReview = await require("./jev-review").reviewWithJev({ sourceFiles, sourceCoverage }, report, { ...options.jevOptions, dryRun: options.jevReview === "preview", signal: options.signal });
   return result;
 }
 
-module.exports = { scanRustGo, parseCargoLock, parseGoSum, LIMITS };
+module.exports = { scanRustGo, parseCargoLock, parseGoSum, parseGoMod, LIMITS };
