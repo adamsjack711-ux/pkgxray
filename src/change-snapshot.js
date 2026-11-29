@@ -13,6 +13,8 @@ const { checkedGraph, checkedPolicy, compareDependencyChanges, canonical } = req
 const { compareUpgradeFindings } = require("./upgrade-diff");
 const FORMAT = "pkgxray-change-snapshot-v1", PURPOSE = "dependency-review";
 const HEX = /^[a-f0-9]{64}$/;
+// Deliberately bounded pilot support, not a parser for all SPDX expressions.
+const SUPPORTED_LICENSES = Object.freeze(["MIT", "ISC", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "Unlicense", "MPL-2.0", "GPL-2.0-only", "GPL-3.0-only", "LGPL-2.1-only", "LGPL-3.0-only", "AGPL-3.0-only"]);
 const object = v => Boolean(v && typeof v === "object" && !Array.isArray(v));
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const fingerprint = value => hash(canonical(value));
@@ -74,7 +76,7 @@ async function readJson(file) { return parseJson(await readBytes(file)); }
 function cleanRuntime() {
   // This rejects a contaminated invocation; preloads can execute before this
   // check. The operator must launch a trusted Node with a clean environment.
-  if (process.env.NODE_OPTIONS || process.env.NODE_PATH) fail("UPDATE_SNAPSHOT_CONTEXT_INVALID");
+  if (process.env.NODE_OPTIONS || process.env.NODE_PATH || process.execArgv.some(arg => /^(?:--require(?:=|$)|-r(?:.|$)|--import(?:=|$)|--(?:experimental-)?loader(?:=|$))/.test(arg))) fail("UPDATE_SNAPSHOT_CONTEXT_INVALID");
 }
 async function loadContext(options) {
   cleanRuntime();
@@ -132,7 +134,7 @@ function validateObservations(body, context) {
     if (!isDeepStrictEqual(e.metadataCoverage, { ownership: "unavailable", provenance: "unavailable" })) fail(reason);
     exact(e.manifest, ["scripts", "license", "maintainers", "provenance"], reason);
     if (!object(e.manifest.scripts) || Object.entries(e.manifest.scripts).some(([key, v]) => !["preinstall", "install", "postinstall"].includes(key) || typeof v !== "string" || !/^sha256:[a-f0-9]{64}$/.test(v)) ||
-        typeof e.manifest.license !== "string" || !/^[A-Za-z0-9.+-]{1,128}$/.test(e.manifest.license) ||
+        typeof e.manifest.license !== "string" || !SUPPORTED_LICENSES.includes(e.manifest.license) ||
         !isDeepStrictEqual(e.manifest.maintainers, []) || !isDeepStrictEqual(e.manifest.provenance, { status: "unavailable" })) fail(reason);
     exact(e.outcome, ["assessment", "report"], reason);
     const a = e.outcome.assessment;
@@ -204,4 +206,4 @@ async function compareAuthenticatedChanges(options) {
     snapshots: { before: before.snapshotSha256, after: after.snapshotSha256 }, scannerBuildId: artifact.BUILD_ID,
     metadataCoverage: { ownership: "unavailable", provenance: "unavailable" } };
 }
-module.exports = { readBytes, readJson, parseJson, loadContext, canonical, hash, fingerprint, fail, fresh, makeEnvelope, snapshotIdentity, verifySnapshot, compareAuthenticatedChanges };
+module.exports = { readBytes, readJson, parseJson, loadContext, canonical, hash, fingerprint, fail, fresh, makeEnvelope, snapshotIdentity, verifySnapshot, compareAuthenticatedChanges, SUPPORTED_LICENSES };
