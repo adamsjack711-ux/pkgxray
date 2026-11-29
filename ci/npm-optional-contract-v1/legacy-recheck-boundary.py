@@ -22,7 +22,9 @@ for supplied in sys.argv[1:]:
   expected=op['publicFilesSha256'];snapshot=pathlib.Path(op['publicSnapshot'])
   assert set(expected)<=set(names) and {p.name for p in snapshot.iterdir()}==set(expected)
   assert all(sha((snapshot/n).read_bytes())==value for n,value in expected.items())
-  assert op['removed'] is True and subprocess.run(['docker','volume','inspect',op['volume']],capture_output=True).returncode!=0
+  assert op['removed'] is True and re.fullmatch('pkgxray-legacy-operator-[a-f0-9]{32}',op['volume'])
+  inspect=subprocess.run(['docker','volume','inspect',op['volume']],capture_output=True,text=True)
+  assert inspect.returncode==1 and 'no such volume' in inspect.stderr.lower(),'Volume absence unavailable or not confirmed'
   for when in ['before','after']:
    p=pathlib.Path(op['proofs'][when]['file']);proof_raw=p.read_bytes();assert sha(proof_raw)==op['proofs'][when]['sha256'];proof=json.loads(proof_raw)
    assert proof['uid']==1000 and proof['capabilities']=='0000000000000000' and proof['noNewPrivileges']=='1'
@@ -49,4 +51,4 @@ for supplied in sys.argv[1:]:
   relevant=[o for o in report['operatorBoundary']['operations'] if o['caseId']==row['id']]
   assert relevant,'missing case boundary observations';rows.append({'report':str(file),'id':row['id'],'passed':True,'skipped':False,'checks':{k:True for k in REQUIRED},'operations':len(relevant)})
  snapshots.append({'report':str(file),'reportSha256':sha(raw),'sourceBuildId':actual_build,'passed':True})
-print(json.dumps({'schemaVersion':1,'sourceBuildId':sourceBuild,'method':'Retained native-volume snapshots, uid/mode/status/mountinfo, raw chmod-denial traces and exact volume cleanup; no runtimePass flags trusted.','passed':len(rows),'total':len(rows),'skipped':0,'operationsChecked':operations,'aliasObservations':aliases,'rawChmodDenials':denials,'sourceSnapshots':snapshots,'rows':rows},indent=2))
+print(json.dumps({'schemaVersion':1,'checkerSha256':sha(pathlib.Path(__file__).read_bytes()),'sourceBuildId':sourceBuild,'method':'Retained native-volume snapshots, uid/mode/status/mountinfo, raw chmod-denial traces and exact volume cleanup; no runtimePass flags trusted.','passed':len(rows),'total':len(rows),'skipped':0,'operationsChecked':operations,'aliasObservations':aliases,'rawChmodDenials':denials,'sourceSnapshots':snapshots,'rows':rows},indent=2))
