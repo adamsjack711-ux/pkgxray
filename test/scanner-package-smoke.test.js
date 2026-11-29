@@ -47,5 +47,8 @@ test('redaction assertion checks raw MCP envelope, nested fields and coverage cl
   const good = { result: { structuredContent: { sourceEvidence: { contentReturned: false }, report: { verdict: 'review' } }, content: [{ text: 'safe summary' }] } };
   assert.equal(assertRedacted(good, 'private-marker').report.verdict, 'review');
   assertRedacted({ ...good, redacted: { snippet: '<redacted>', sourceText: '<redacted>', excerpt: '<redacted>', content: '<redacted>' } }, 'private-marker');
+  for (const key of ['snippet', 'sourceText', 'excerpt', 'content']) {
+    for (const value of ['raw source', '<redacted> plus raw source', ' <redacted>']) assert.throws(() => assertRedacted({ ...good, extra: { [key]: value } }, 'private-marker'));
+  }
   for (const bad of [ {}, { result: { structuredContent: { sourceEvidence: { contentReturned: true } } } }, { ...good, extra: 'private-marker' }, { ...good, extra: { nested: { snippet: 'hidden' } } } ]) assert.throws(() => assertRedacted(bad, 'private-marker'));
 });
