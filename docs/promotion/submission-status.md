@@ -25,4 +25,4 @@ The [30-second GIF](../demo/agent-safety-2026-11-29.gif) is a terminal transcrip
 replay of published 1.5.0 with an explicitly synthetic BLOCK fixture, not an agent
 screen recording or a historical-malware catch claim.
 
-Website: source changes merged in [PR #119](https://github.com/adamsjack711-ux/pkgxray/pull/119), synced to the deployment mirror, and deployed to production. Deployment: `4bc1329a.pkgxray.pages.dev`. Production HTML and the SAFE receipt were checked after deployment.
+Website: source changes merged in [PR #119](https://github.com/adamsjack711-ux/pkgxray/pull/119), synced to the deployment mirror, and deployed to production. Current deployment: `a67cdce5.pkgxray.pages.dev` (published 1.5.1 receipts). Production HTML and the SAFE receipt were checked after deployment.

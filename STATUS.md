@@ -42,3 +42,5 @@ feedback from 5–10 human users before another feature announcement.
 Website and hosted MCP deployed 2026-11-29: [exact revisions, live verification and reproduction](validation/deployment-2026-11-29/README.md). Hosted scanner and suggested CLI are 1.5.0; the Registry listing was subsequently published and verified at 1.5.0 ([receipt](validation/registry-1.5.0-2026-11-29/README.md)).
 
 The [1.5.1 release workflow](https://github.com/adamsjack711-ux/pkgxray/actions/runs/46283560874) passed archive validation, transfer verification, npm publication and downloaded-byte verification. Fresh published scans returned ms SAFE and Express/Chalk REVIEW; the Express summary now names its computed module load. The inert credential fixture returned BLOCK.
+
+Current website deployment: `a67cdce5.pkgxray.pages.dev`, with 1.5.1 install commands and new versioned scan receipts. [Publication receipt](validation/first-run-2026-11-29/publication.json) records registry integrity, 141 archive files matching the release tag, source parity and the verified production page.
