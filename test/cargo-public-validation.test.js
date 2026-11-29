@@ -31,7 +31,7 @@ test("Cargo run pins all selections first, forwards static options, redacts sour
       if (name === "memchr") throw new Error("PRIVATE-MARKER");
       const verified = name !== "cfg-if";
       return { decision: "review", installationApproval: false, sourceFiles: { "secret.rs": "PRIVATE-MARKER" },
-        artifacts: [{ name, version, status: verified ? "verified" : "review", checksumStatus: verified ? "verified" : "not-verified",
+        artifacts: [{ name, version, status: verified ? "verified" : "review", checksumStatus: "verified",
           sourceStatus: verified ? "completed" : "not-inspected", expectedSha256: checksum,
           sourceCoverage: { complete: true, reasons: ["PRIVATE-MARKER"] } }],
         artifactCoverage: { complete: verified, reasons: ["PRIVATE-MARKER"] },
@@ -40,6 +40,7 @@ test("Cargo run pins all selections first, forwards static options, redacts sour
   });
   assert.equal(scans, 4); assert.equal(report.rows.length, 5);
   assert.equal(report.summary.errors, 2); assert.equal(report.summary.verified, 2);
+  assert.equal(report.summary.archiveChecksumsVerified, 3);
   assert.equal(report.summary.artifactVerificationIncomplete, 1);
   assert.equal(report.summary.metrics, null);
   assert.ok(!JSON.stringify(report).includes("PRIVATE-MARKER"));

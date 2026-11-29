@@ -97,6 +97,7 @@ async function runValidation(options = {}, trusted = {}) {
   const scanned = report.rows.filter(row => row.status === "scanned");
   report.summary = { selected: CONTROLS.length, attempted: CONTROLS.length, scanned: scanned.length,
     errors: CONTROLS.length - scanned.length,
+    archiveChecksumsVerified: scanned.filter(row => row.result.artifacts[0].checksumStatus === "verified").length,
     verified: scanned.filter(row => row.result.artifacts[0].status === "verified").length,
     artifactVerificationIncomplete: scanned.filter(row => row.result.artifacts[0].status !== "verified").length,
     artifactCollectionComplete: scanned.filter(row => row.result.artifactCoverage?.complete === true).length,
