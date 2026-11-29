@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Frozen optional matrix, real pinned Linux/npm; no product source mutation."""
-import argparse,hashlib,json,pathlib,subprocess,tempfile,time,re,os
+import argparse,hashlib,json,pathlib,subprocess,tempfile,time,re,os,uuid
 ROOT=pathlib.Path(__file__).resolve().parents[2];SUITE=ROOT/'ci/npm-bundle-v1';OPTIONAL=ROOT/'ci/npm-optional-contract-v1';IMAGE='pkgxray-bundle-pilot:local'
 def run(args,check=True,**options):
  r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=120,**options)
@@ -26,11 +26,11 @@ def boundary_valid(proof,command):
    if value.get('directory')!={'uid':0,'mode':'0755','regular':True}:return False
    if set(value.get('files',{}))!={'policy.json','trust.json','evidence.json','runner.json'}:return False
    for name,info in value['files'].items():
-    if info.get('uid')!=0 or info.get('mode')!='0444'or info.get('regular')is not True or info.get('writable')is not False:return False
+    if info.get('chmodBlocked')is not True or info.get('chmodErrorCode')not in ['EROFS','EPERM','EACCES']or info.get('uid')!=0 or info.get('mode')!='0444'or info.get('regular')is not True or info.get('writable')is not False:return False
     if info.get('sha256')!=proof['before']['aliases']['/operator']['files'][name].get('sha256'):return False
    key=value.get('key',{})
    if command=='prepare':
-    if key!={'present':True,'uid':1000,'mode':'0600','regular':True}:return False
+    if key.get('present')is not True or key.get('uid')!=1000 or key.get('mode')!='0600'or key.get('regular')is not True or key.get('chmodBlocked')is not True or key.get('chmodErrorCode')not in ['EROFS','EPERM','EACCES']:return False
    elif key!={'present':False}:return False
  return True
 def main():
@@ -46,15 +46,29 @@ def main():
  registry=workroot/'registry';registry.mkdir();control=workroot/'control';control.mkdir();public=workroot/'public';public.mkdir()
  common=[*mount(SUITE,'/suite',True),*mount(OPTIONAL,'/optional',True),*mount(registry,'/registry'),*mount(control,'/control')]
  run(['docker','run','--rm','--pull=never','--network','none',*common,'--entrypoint','node',IMAGE,'/suite/setup-fixtures.js']);(public/'ca.pem').write_bytes((control/'ca.pem').read_bytes())
- rows=[];report={'schemaVersion':1,'harnessCommit':run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip(),'harnessFilesSha256':{p.name:sha(p.read_bytes())for p in OPTIONAL.iterdir()if p.name in ['run.py','setup-case.js','registry.js','job.js','build-fixture.js','entrypoint.sh']},'contractId':matrix['contractId'],'matrixSha256':sha(matrix_path.read_bytes()),'harnessBoundaryContractSha256':sha((OPTIONAL/'harness-boundary-v1.json').read_bytes()),'sourceCommit':source,'sourceBuildId':build,'imageId':image,'workRoot':str(workroot),'preparationNetwork':'none with in-container 127.0.0.1:8443 HTTPS fixture','offlineNetwork':'none; no registry/private key mounts','rows':rows}
+ operator_roots={};operator_parent=workroot/'operator-sources';operator_parent.mkdir();rows=[];report={'schemaVersion':1,'harnessCommit':run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip(),'harnessFilesSha256':{p.name:sha(p.read_bytes())for p in OPTIONAL.iterdir()if p.name in ['run.py','setup-case.js','registry.js','job.js','build-fixture.js','entrypoint.sh']},'contractId':matrix['contractId'],'matrixSha256':sha(matrix_path.read_bytes()),'harnessBoundaryContractSha256':sha((OPTIONAL/'harness-boundary-v1.json').read_bytes()),'sourceCommit':source,'sourceBuildId':build,'imageId':image,'workRoot':str(workroot),'preparationNetwork':'none with in-container 127.0.0.1:8443 HTTPS fixture','offlineNetwork':'none; no registry/private key mounts','operatorSources':operator_roots,'operatorVolumes':{},'rows':rows}
  def save():
   report.update(total=len(rows),passed=sum(r['passed']for r in rows),unsupported=sum(r.get('unsupported',False)for r in rows),skipped=0);(reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
- def helper(work,phase):return run(['docker','run','--rm','--pull=never','--network','none',*common,*mount(work,'/work'),*mount(scanner,'/scanner',True),'--entrypoint','node',IMAGE,'/optional/setup-case.js',phase])
+ def helper(work,phase):
+  operator=operator_roots.get(work.name);extra=mount(operator,'/work/operator')if operator else[]
+  return run(['docker','run','--rm','--pull=never','--network','none',*common,*mount(work,'/work'),*extra,*mount(scanner,'/scanner',True),'--entrypoint','node',IMAGE,'/optional/setup-case.js',phase])
+ def sealed_operator(work,command):
+  snapshot=workroot/'operator-public-snapshots'/work.name/command;snapshot.mkdir(parents=True);volume='pkgxray-optional-operator-'+uuid.uuid4().hex;run(['docker','volume','create',volume]);key=work.name+'/'+command;record={'name':volume,'source':operator_roots[work.name],'sourceOutsideWork':not pathlib.Path(operator_roots[work.name]).is_relative_to(work),'readOnlyAliases':['/operator','/work/operator'],'removed':False,'publicSnapshot':str(snapshot)};report['operatorVolumes'][key]=record
+  script="const fs=require('fs');fs.chownSync('/sealed',0,0);fs.chmodSync('/sealed',0o755);for(const n of ['policy.json','trust.json','evidence.json','runner.json']){fs.copyFileSync('/source/'+n,'/sealed/'+n);fs.chownSync('/sealed/'+n,0,0);fs.chmodSync('/sealed/'+n,0o444);fs.copyFileSync('/sealed/'+n,'/public/'+n);}if(fs.existsSync('/source/signing.key')){fs.copyFileSync('/source/signing.key','/sealed/signing.key');fs.chownSync('/sealed/signing.key',1000,1000);fs.chmodSync('/sealed/signing.key',0o600);}"
+  try:run(['docker','run','--rm','--pull=never','--network','none',*mount(operator_roots[work.name],'/source',True),*mount(snapshot,'/public'),'--mount',f'type=volume,source={volume},target=/sealed','--entrypoint','node',IMAGE,'-e',script])
+  except Exception:
+   run(['docker','volume','rm',volume],False);raise
+  record['publicFilesSha256']={p.name:sha(p.read_bytes())for p in snapshot.iterdir()};return volume,record
  def execute(work,command,fault=False):
-  mounts=[*mount(SUITE,'/suite',True),*mount(OPTIONAL,'/optional',True),*mount(scanner,'/scanner',True),*mount(work,'/work'),*mount(work/'home','/home/node'),*mount(work/'operator','/operator',True),*mount(public,'/control',True)]
+  mounts=[*mount(SUITE,'/suite',True),*mount(OPTIONAL,'/optional',True),*mount(scanner,'/scanner',True),*mount(work,'/work'),*mount(work/'home','/home/node'),*mount(public,'/control',True)]
   if command=='prepare':mounts+=mount(registry,'/registry',True)
   if fault:mounts+=mount(work/'fault-node','/fault-node',True)+mount(work/'fault-npm','/fault-npm',True)
-  r=run(['docker','run','--rm','--pull=never','--network','none','--add-host','registry.fixture:127.0.0.1','--read-only','--cap-drop','ALL','--cap-add','SETUID','--cap-add','SETGID','--cap-add','SETPCAP','--security-opt','no-new-privileges','--tmpfs','/tmp:rw,nosuid,nodev,size=256m',*mounts,'--entrypoint','/bin/sh',IMAGE,'/optional/entrypoint.sh',command,'fault'if fault else'normal'],False)
+  volume,volume_record=sealed_operator(work,command);mounts+=['--mount',f'type=volume,source={volume},target=/operator,readonly','--mount',f'type=volume,source={volume},target=/work/operator,readonly']
+  try:
+   r=run(['docker','run','--rm','--pull=never','--network','none','--add-host','registry.fixture:127.0.0.1','--read-only','--cap-drop','ALL','--cap-add','SETUID','--cap-add','SETGID','--cap-add','SETPCAP','--security-opt','no-new-privileges','--tmpfs','/tmp:rw,nosuid,nodev,size=256m',*mounts,'--entrypoint','/bin/sh',IMAGE,'/optional/entrypoint.sh',command,'fault'if fault else'normal'],False)
+  finally:
+   removed=run(['docker','volume','rm',volume],False);volume_record['removed']=removed.returncode==0
+   if not volume_record['removed']:raise RuntimeError('Private operator volume cleanup failed')
   process=work/(command+'-process.json')
   if not process.exists():raise RuntimeError('Infrastructure failure '+command+': '+r.stderr[-1000:])
   result=load(process)
@@ -63,7 +77,7 @@ def main():
   return result,receipt
  try:
   for c in cases:
-   work=workroot/c['id'];work.mkdir();(control/'scenario.json').write_text(json.dumps(c));helper(work,'setup')
+   work=workroot/c['id'];work.mkdir();(control/'scenario.json').write_text(json.dumps(c));helper(work,'setup');operator=operator_parent/c['id'];os.rename(work/'operator',operator);operator_roots[work.name]=str(operator)
    # Commit-bound policy and fixtures exist before either baseline/candidate CLI.
    prep,prep_receipt=execute(work,'prepare');actual,receipt=prep,prep_receipt;setup_failed=prep['exitCode']!=0;fault=c['id']=='OC-026'
    if not setup_failed and c['stage']!='prepare':
@@ -92,7 +106,7 @@ def main():
    fault_ok=not fault or bool(proof and proof['realNpmExit']==0 and proof.get('missingAfter')is True and proof.get('removed')in{loc for loc,e in lock['packages'].items()if loc and e.get('optional')is True} and len(proof.get('selectedBefore',[]))==len(info['locations']) and {x['location']for x in proof.get('selectedBefore',[])}==set(info['locations']) and all(x['present']is True for x in proof['selectedBefore']) and len(proof.get('selectedAfter',[]))==len(info['locations']) and {x['location']for x in proof.get('selectedAfter',[])}==set(info['locations']) and all(x['present']is(x['location']!=proof['removed'])for x in proof['selectedAfter']))
    unsupported=baseline and prep['exitCode']==3 and prep_receipt.get('reason')=='UNSUPPORTED_INPUT';passed=not unsupported and not setup_failed if c['stage']!='prepare'else not unsupported
    passed=passed and actual['exitCode']==expected['exitCode']and reason_ok and fsok and not lifecycle and built==expected['buildMarker']and invoked==expected['buildMarker']and network and route and runtime and audit_ok and fault_ok
-   row={'id':c['id'],'stage':c['stage'],'group':c['group'],'cache':c['cache'],'expected':expected,'actualStage':stage,'actualExit':actual['exitCode'],'actualReason':receipt.get('reason'),'unsupported':unsupported,'unsupportedReason':'Baseline lacks policy-bound optional capability; actual refusal retained.'if unsupported else None,'passed':bool(passed),'skipped':False,'preparation':{'exit':prep['exitCode'],'reason':prep_receipt.get('reason')},'reasonPass':reason_ok,'filesystemPass':fsok,'completeSelectedTree':complete,'missingSelectedLocations':missing,'skippedLocations':skipped,'previousUnchanged':previous,'previousSentinel':previous_proof,'boundaryProof':boundary,'installedFiles':actual_files,'expectedFiles':expected_files,'lifecycleRan':lifecycle,'buildRan':built,'buildInvoked':invoked,'networkPass':network,'inetAttempts':len(inet),'preparationLoopbackOnly':prep_network,'registryRequests':requests,'exactRegistryRoute':route,'runtimePass':runtime,'auditPass':audit_ok,'audit':receipt,'warmCacheEvidence':info['warmArchives'],'npmFaultProof':proof,'npmFaultProofPass':fault_ok,'elapsedMs':actual['elapsedMs'],'stderr':actual['stderr'][-1000:]}
+   row={'id':c['id'],'stage':c['stage'],'group':c['group'],'cache':c['cache'],'expected':expected,'actualStage':stage,'actualExit':actual['exitCode'],'actualReason':receipt.get('reason'),'unsupported':unsupported,'unsupportedReason':'Baseline lacks policy-bound optional capability; actual refusal retained.'if unsupported else None,'passed':bool(passed),'skipped':False,'preparation':{'exit':prep['exitCode'],'reason':prep_receipt.get('reason')},'reasonPass':reason_ok,'filesystemPass':fsok,'completeSelectedTree':complete,'missingSelectedLocations':missing,'skippedLocations':skipped,'previousUnchanged':previous,'previousSentinel':previous_proof,'boundaryProof':boundary,'operatorVolume':report['operatorVolumes'][work.name+'/'+stage],'installedFiles':actual_files,'expectedFiles':expected_files,'lifecycleRan':lifecycle,'buildRan':built,'buildInvoked':invoked,'networkPass':network,'inetAttempts':len(inet),'preparationLoopbackOnly':prep_network,'registryRequests':requests,'exactRegistryRoute':route,'runtimePass':runtime,'auditPass':audit_ok,'audit':receipt,'warmCacheEvidence':info['warmArchives'],'npmFaultProof':proof,'npmFaultProofPass':fault_ok,'elapsedMs':actual['elapsedMs'],'stderr':actual['stderr'][-1000:]}
    rows.append(row);save();print(json.dumps({'id':c['id'],'passed':row['passed'],'unsupported':unsupported,'exit':row['actualExit'],'reason':row['actualReason']}),flush=True)
  except Exception as error:
   report['infrastructureFailure']=str(error);save();raise
