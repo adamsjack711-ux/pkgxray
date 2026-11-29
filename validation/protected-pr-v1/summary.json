@@ -36,7 +36,16 @@
   "p95ObservedDockerJobMilliseconds": 1480.2483329999995,
   "timingScope": "Docker command wall time, includes startup/Git extraction/verification/strace, excludes host trusted preparation; not added install time.",
   "portableInstallBundleSize": "Not measured: this observation verifier does not export/install npm bundles.",
-  "independentCryptoRecheck": "Public operator inputs retained in final public-* captures. Missing operator trust in PR022 is intentional. Full independent signature recheck delegated to root; separate new positive diagnostic verifies2/2 signatures.",
+  "independentCryptoRecheck": {
+    "scope": "Retained historical signature math and recorded public policy hashes; not current freshness/revocation authorization or GitHub server proof",
+    "expectedOutcomesMatched": 138,
+    "total": 138,
+    "signatureVerified": 126,
+    "signatureRejected": 3,
+    "malformedEnvelope": 3,
+    "trustIntentionallyMissing": 6,
+    "skipped": 0
+  },
   "controlRemovalMutants": {
     "detected": 2,
     "total": 2,
@@ -58,5 +67,13 @@
   ],
   "actualRunnerGids": [
     10001
-  ]
+  ],
+  "independentArtifactRecheck": {
+    "scope": "Retained fixture receipt/envelope hashes and syscall evidence; not current trust verification or hosted GitHub proof",
+    "passed": 69,
+    "total": 69,
+    "skipped": 0,
+    "falseSafeNegativeJobs": 0,
+    "inetAttempts": 0
+  }
 }
