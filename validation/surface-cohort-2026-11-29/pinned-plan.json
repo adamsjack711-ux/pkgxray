@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "mode": "offline-plan",
+  "manifestSha256": "eecf75f97c84a725016d89f18fbc587d29dd0b2597bb1a8c46824ba12134b060",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "nodeVersion": "v26.8.2",
+  "sourceContentReturned": false,
+  "packageCodeExecuted": false,
+  "networkRequested": false,
+  "jevRequested": false,
+  "artifactVerificationRequested": false,
+  "limits": {
+    "maxCases": 1000,
+    "maxManifestBytes": 1048576,
+    "maxEntries": 5000,
+    "maxFiles": 1000,
+    "maxFileBytes": 33554432,
+    "maxTotalBytes": 67108864,
+    "maxDepth": 32,
+    "timeoutMs": 15000,
+    "maxTimeoutMs": 60000,
+    "maxTotalMs": 900000,
+    "totalMs": 900000
+  },
+  "labelPolicy": "Labels are manifest declarations, not independently verified ground truth. Unlabelled BLOCK is an observation, not a false positive. No accuracy metrics are inferred.",
+  "startedAt": "2026-11-29T23:42:19.729Z",
+  "rows": [
+    {
+      "id": "ci",
+      "surface": "actions",
+      "expectedLabel": "unlabelled",
+      "expectedSourceSha256": "8c975382733cf64823be15b5db9592485b0b5c13d54c21eb0f37e36c28aadf1f",
+      "observedSourceSha256": "8c975382733cf64823be15b5db9592485b0b5c13d54c21eb0f37e36c28aadf1f",
+      "snapshotFiles": 1,
+      "snapshotBytes": 86,
+      "pinStatus": "matched",
+      "status": "planned"
+    },
+    {
+      "id": "skill",
+      "surface": "skills",
+      "expectedLabel": "unlabelled",
+      "expectedSourceSha256": "d463fb98cc7974c21f3150891cb125664b3878e615e716721405999eac0740c2",
+      "observedSourceSha256": "d463fb98cc7974c21f3150891cb125664b3878e615e716721405999eac0740c2",
+      "snapshotFiles": 1,
+      "snapshotBytes": 51,
+      "pinStatus": "matched",
+      "status": "planned"
+    },
+    {
+      "id": "cargo",
+      "surface": "rust-go",
+      "expectedLabel": "unlabelled",
+      "expectedSourceSha256": "35e45ff18e42ffe63068d3c35e24e5362520e63268aa09acca21cd5c6272c619",
+      "observedSourceSha256": "35e45ff18e42ffe63068d3c35e24e5362520e63268aa09acca21cd5c6272c619",
+      "snapshotFiles": 1,
+      "snapshotBytes": 123,
+      "pinStatus": "matched",
+      "status": "planned"
+    },
+    {
+      "id": "extension",
+      "surface": "vsix",
+      "expectedLabel": "unlabelled",
+      "expectedSourceSha256": "88832cf19c2d6e15084e43eb7fe95a76a2aed4982b5e0e4d8f8dbc314bf2e81c",
+      "observedSourceSha256": "88832cf19c2d6e15084e43eb7fe95a76a2aed4982b5e0e4d8f8dbc314bf2e81c",
+      "snapshotFiles": 2,
+      "snapshotBytes": 3304,
+      "pinStatus": "matched",
+      "status": "planned"
+    }
+  ],
+  "sourceRevision": "86adea1b5c927ae9bf1a098e8d95774013e9e398",
+  "summary": {
+    "cases": 4,
+    "scanned": 0,
+    "planned": 4,
+    "errors": 0,
+    "notRun": 0,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 0,
+      "block": 0
+    },
+    "byDeclaredLabel": {
+      "unlabelled": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "benign": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "malicious": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      }
+    },
+    "metrics": null
+  },
+  "completedAt": "2026-11-29T23:42:19.867Z"
+}

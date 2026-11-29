@@ -1,0 +1,9 @@
+# Synthetic captured-local cohort verification
+
+On 2026-11-29 the cohort CLI planned, pinned, planned again, and explicitly ran four inert repository fixtures: Actions, Skills, Cargo through the Rust/Go surface, and a VSIX before/after pair. All four source pins matched; all four scans completed with REVIEW; no entry errored or exceeded a deadline. Each scan retained its coverage limitations and mandatory holds. This small workflow check does not exercise the Go parser or establish real-world detector accuracy, recall, or false-positive rates.
+
+`evidence.json` records the exact tested source revision, scanner build ID, Node version, fixture recipe source hashes, CLI commands, and evidence artifact hashes. `manifest.json` preserves the exact pinned manifest bytes used by both `pinned-plan.json` and `scan-results.json`. `initial-plan.json` records the initial observations before these known synthetic fixtures were pinned.
+
+Fixture construction reused `fixture(t)` from `test/surface-cohort.test.js` at the recorded revision and `fixtures()` from `test/helpers/vsix-fixture.js`. The manifest paths refer to that temporary capture root. Source payloads and archives are deliberately absent from this evidence directory; the private capture was deleted after scanning. Reconstruct the fixtures from the pinned repository recipe before attempting a rerun. The saved manifest alone cannot scan this directory.
+
+The run used the real `scanLocalSurface` path with vulnerability enrichment and artifact verification disabled. No target code was executed, no package was installed, and no Jev call or upload was requested. Network acquisition and large real-world corpus testing remain separate work. Labels remain `unlabelled`; metrics are null. Four REVIEW observations are not four false positives or a claim that the fixtures have been certified benign.
