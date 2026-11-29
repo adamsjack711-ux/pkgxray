@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1",
+  "contractSha256": "db1a80479b04d92d36744f1797c784e14352f7ab4757392a988d7ba9f2192a7d",
+  "sourceCommit": "a6a2ad59d8868392dd6662e30c55d6549524b162",
+  "runtimeBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+  "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+  "controllerStable": true,
+  "runtimeStable": true,
+  "image": {
+    "name": "pkgxray-protected-pr:local",
+    "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "scope": "One local managed Linux Docker runner; no hosted Action or native OS compatibility claim.",
+  "total": 1,
+  "passed": 1,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "PR-001",
+      "fixture": "unchanged",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 23,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 1415.236375,
+      "runnerUid": 10001,
+      "runnerGid": 10001,
+      "submittedOptionsBound": true,
+      "requiresIgnoredOptions": false,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "bd26c2401a2fa6ee3ec3adce942fca0fa4f62441",
+        "headCommit": "3bbf6b3f58580d74432da55ce8ae41d5f237e6a9",
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "0791e6786630206161c7d683e9356d25135dc846a4c4205cd078d7cba7ae7ff6",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "0791e6786630206161c7d683e9356d25135dc846a4c4205cd078d7cba7ae7ff6"
+      },
+      "expectedSnapshots": {
+        "before": "83c97228d75714842f17cf9ebfa219017049f6209c1397916fd2ce8c9e621ec1",
+        "after": "83c97228d75714842f17cf9ebfa219017049f6209c1397916fd2ce8c9e621ec1"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "bd26c2401a2fa6ee3ec3adce942fca0fa4f62441",
+          "headCommit": "3bbf6b3f58580d74432da55ce8ae41d5f237e6a9"
+        },
+        "scannerBuildId": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "83c97228d75714842f17cf9ebfa219017049f6209c1397916fd2ce8c9e621ec1",
+          "after": "83c97228d75714842f17cf9ebfa219017049f6209c1397916fd2ce8c9e621ec1"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "0791e6786630206161c7d683e9356d25135dc846a4c4205cd078d7cba7ae7ff6",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "0791e6786630206161c7d683e9356d25135dc846a4c4205cd078d7cba7ae7ff6"
+        },
+        "envelopeFileDigests": {
+          "before": "452aca6d3db378bfcb2ee5d6183299af2016cd18f1bbf578fa9b46be1e006496",
+          "after": "452aca6d3db378bfcb2ee5d6183299af2016cd18f1bbf578fa9b46be1e006496"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "6504b8ad1ddd69646a76ca569a16b05aba5500dfd901d3ce5e452af1cf38ad1a"
+      },
+      "stderr": "",
+      "error": null
+    }
+  ]
+}
