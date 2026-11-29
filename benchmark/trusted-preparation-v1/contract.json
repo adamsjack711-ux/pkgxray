@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "contractId": "trusted-preparation-v1",
+  "frozenBaseline": "1c5c6e68714674083f2c11a6e976fc90f5f5bf6a",
+  "scope": "Staged local archive preparation and keyless existing protected Linux review; no registry acquisition or hosted workflow proof.",
+  "planExactKeys": [
+    "schemaVersion",
+    "repositoryId",
+    "baseCommit",
+    "headCommit",
+    "signerId",
+    "scannerBuildId",
+    "controllerBuildId",
+    "preparerBuildId"
+  ],
+  "inputLayout": [
+    "operator/plan.json",
+    "operator/scan-policy.json",
+    "operator/review-policy.json",
+    "operator/trust.json",
+    "repository/",
+    "artifacts/before.json",
+    "artifacts/after.json",
+    "artifacts/*.tgz (nested allowed)",
+    "evidence/evidence.json",
+    "private/signing.key"
+  ],
+  "publicFiles": [
+    "operator/selection.json",
+    "operator/trust.json",
+    "operator/scan-policy.json",
+    "operator/review-policy.json",
+    "inputs/before.json",
+    "inputs/after.json",
+    "preparation-receipt.json"
+  ],
+  "invariants": [
+    "Both observation envelopes are produced from exact selected Git inputs and locally scanned exact archive bytes, then verified before atomic publication.",
+    "Private key, private plan, raw submitted source, feed contents and private archive locations never appear in kit or logs.",
+    "No registry, Jev or network fallback; no install/build/lifecycle execution; no installation approval.",
+    "Existing outputs, including empty directories, are never replaced; failures publish no partial kit.",
+    "Separate Linux keyed producer and keyless protected verifier use no capabilities/no-new-privileges/network none.",
+    "Trusted output parent mode0700/current owner and exclusive producer lock; malicious concurrent host writer remains outside this pilot."
+  ],
+  "unsupported": [
+    "Native Linux wrapper boundary cases beyond the20 cases, to be separately versioned.",
+    "Native OS/LTS matrix and hosted GitHub enforcement.",
+    "Online registry acquisition, automatic approval, malicious trusted operator/host resistance.",
+    "Current revocations not received by the offline operator."
+  ],
+  "cases": [
+    {
+      "id": "TP-001",
+      "stage": "prepare-then-protected-verify",
+      "fixture": "direct",
+      "setup": "Complete inert direct dependency bytes and fresh local evidence.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-002",
+      "stage": "prepare-then-protected-verify",
+      "fixture": "transitive",
+      "setup": "Complete inert direct/transitive graph; both archive indices cover exactly the selected lockfile closure.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-003",
+      "stage": "prepare-then-protected-verify",
+      "fixture": "safe-change",
+      "setup": "Head adds an inert dependency; explicit fixture policy monitors all known resulting facts.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-004",
+      "stage": "prepare-then-protected-verify",
+      "fixture": "policy-block",
+      "setup": "Complete head scan has inert credential finding under BLOCK policy; observations are prepared but protected verifier refuses success.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 2,
+        "verifyReason": "PR_REVIEW_BLOCKED",
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-005",
+      "stage": "prepare-then-protected-verify",
+      "fixture": "policy-warn",
+      "setup": "Same complete evidence under WARN policy; observations are prepared but protected verifier requires review.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 3,
+        "verifyReason": "PR_REVIEW_REQUIRED",
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-006",
+      "stage": "prepare",
+      "fixture": "unknown-plan-field",
+      "setup": "Private plan includes an unsupported field; no caller-supplied evidence/result claims are accepted.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PLAN_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-007",
+      "stage": "prepare",
+      "fixture": "missing-commit",
+      "setup": "Plan selects a syntactically valid40hex commit absent from the local bare repository.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_INPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-008",
+      "stage": "prepare",
+      "fixture": "missing-transitive-archive",
+      "setup": "Selected graph requires a transitive archive whose index maps to an absent file.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-009",
+      "stage": "prepare",
+      "fixture": "corrupt-archive",
+      "setup": "Before archive bytes differ from selected lockfile SRI.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-010",
+      "stage": "prepare",
+      "fixture": "after-corrupt-archive",
+      "setup": "Before archives are valid; only after archive is corrupted. Failure must publish no partial kit.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-011",
+      "stage": "prepare",
+      "fixture": "missing-feed",
+      "setup": "Required fixed local evidence/evidence.json file absent.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-012",
+      "stage": "prepare",
+      "fixture": "stale-feed",
+      "setup": "Required local vulnerability feed expired.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-013",
+      "stage": "prepare",
+      "fixture": "cve-source-skipped",
+      "setup": "Inert local CVE precheck blocks and skips required source scanning; no partial signed proof may be published.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_SCAN_INCOMPLETE",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-014",
+      "stage": "prepare",
+      "fixture": "unknown-signer",
+      "setup": "Plan signer absent from independently provisioned trust.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-015",
+      "stage": "prepare",
+      "fixture": "key-mismatch",
+      "setup": "Protected private key does not match configured trusted public key.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-016",
+      "stage": "prepare",
+      "fixture": "private-pem-as-public",
+      "setup": "Trust signer publicKey contains matching disposable PRIVATE PEM; Node can derive its public key but public kit must refuse the private material.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-017",
+      "stage": "prepare",
+      "fixture": "unused-signer-private-field",
+      "setup": "Unused trust signer contains extra privateKey data; publication must refuse leakage even if signer is not selected.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-018",
+      "stage": "prepare",
+      "fixture": "review-policy-secret",
+      "setup": "Review policy has an extra secret field containing an inert private sentinel; it must never be copied to public output or logs.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-019",
+      "stage": "prepare",
+      "fixture": "existing-nonempty",
+      "setup": "Requested output already exists with an inert marker; it must remain byte-for-byte intact.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": true,
+        "existingOutputUnchanged": true,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    },
+    {
+      "id": "TP-020",
+      "stage": "prepare",
+      "fixture": "existing-empty",
+      "setup": "Requested output is an existing empty directory; it must remain empty and must not be replaced.",
+      "command": "node ci/trusted-preparation-v1/prepare.js --input-root ROOT --output NEW",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": true,
+        "existingOutputUnchanged": true,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Preparation command absent at1c5c6e6; not passed or skipped."
+      }
+    }
+  ]
+}
