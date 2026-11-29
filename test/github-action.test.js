@@ -42,3 +42,13 @@ test("Action audits an auto-detected manifest with the real bundled CLI", t => {
   fs.writeFileSync(path.join(root, "package-lock.json"), JSON.stringify({ name: "empty", lockfileVersion: 3, packages: {} }));
   assert.equal(run({ GITHUB_WORKSPACE: root, RUNNER_TEMP: root }), 0);
 });
+
+test("Action owns its threshold when a project disables CLI failures", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-action-policy-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ name: "unresolved", dependencies: { example: "workspace:*" } }));
+  fs.writeFileSync(path.join(root, ".pkgxray.json"), JSON.stringify({ failOn: "never" }));
+  const env = { ...process.env, GITHUB_WORKSPACE: root, RUNNER_TEMP: root, PKGXRAY_FAIL_ON: "never" };
+  assert.equal(run({ ...env, "INPUT_FAIL-ON": "block" }), 0);
+  assert.equal(run({ ...env, "INPUT_FAIL-ON": "review" }), 1);
+});
