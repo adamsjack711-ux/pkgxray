@@ -7,14 +7,20 @@ There were no high/critical findings. The selected inputs are unlabelled control
 these are operational observations, not false-positive rates, malware recall or
 proof that an upstream project is safe.
 
-| Surface | Selected / scanned | REVIEW | Collection complete / incomplete | Scanned / skipped files |
+| Surface | Selected / scanned | REVIEW | Reported coverage complete / incomplete | Scanned files / reported skipped |
 | --- | ---: | ---: | ---: | ---: |
 | Actions | 3 / 3 | 3 | 0 / 3 | 29 / 7 |
 | Skills | 3 / 3 | 3 | 1 / 2 | 43 / 83 |
 | Go through Rust/Go | 3 / 3 | 3 | 3 / 0 | 129 / 0 |
 
-Collection completeness applies only to the scanner's declared scope. It does
-not establish complete behavior analysis. Actions retained local-source,
+Coverage flags apply to each scanner's declared scope. For Actions,
+`sourceCoverage.complete` is deliberately false because runtime semantics remain
+unmodeled, even if all selected files were collected. The Actions 0 / 3 flag
+count is therefore not a collection-only failure rate. The
+[follow-up diagnosis](../actions-coverage-followup-2026-11-29/README.md)
+separates its seven omitted collection attempts from semantic holds. Original
+JSON receipts and totals are unchanged. Coverage flags do not establish complete
+behavior analysis. Actions retained local-source,
 unpinned-reference, write/OIDC-permission and incomplete-source observations.
 Skills retained unsupported-behavior holds; two captures had skipped source.
 Go retained native-behavior and dependency-graph limitations despite complete

@@ -51,6 +51,16 @@ returned for local integrations and should be treated as potentially sensitive.
 MCP callers must apply operator-approved root enforcement and public response
 redaction before exposing this API.
 
+`sourceCoverage.complete` combines collection and semantic limitations. It is
+intentionally false for every Actions scan, including a fixture whose selected
+files were all read. Do not interpret it as a collection-only success rate.
+Inspect `skippedFiles`, the local-reference ledger and categorized reasons for
+actual omissions. `skippedFiles` counts omitted collection attempts, so repeated
+main/post references to one oversized file can increment it more than once; it
+is not necessarily a count of distinct unread files. The
+[public-cohort diagnosis](../validation/actions-coverage-followup-2026-11-29/README.md)
+records this distinction without changing the limits or original receipts.
+
 ## Local action and reusable-workflow sources
 
 A workflow's literal `uses: ./path` can collect one `action.yml` or `action.yaml`
