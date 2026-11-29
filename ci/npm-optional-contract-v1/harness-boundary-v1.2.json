@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "contractId": "optional-harness-boundary-v1.2",
+  "scope": "ARM64 syscall measurement correction, frozen before trace expansion; product expectations unchanged.",
+  "requiredStraceSelection": [
+    "network",
+    "execve",
+    "chmod",
+    "fchmod",
+    "fchmodat"
+  ],
+  "requiredEvidence": "Actual path chmod syscall denial for each operator public alias/file before and after each worker; prep signing-key denial also retained. Metadata-only denial is insufficient.",
+  "platformObservation": "Pinned Linux ARM64 libuv uses fchmodat; tracing chmod alone omitted actual syscalls."
+}
