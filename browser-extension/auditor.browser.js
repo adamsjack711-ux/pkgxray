@@ -9121,17 +9121,17 @@ function auditMetadata(evidence, findings) {
   if (packageJson) {
     inspectPackageJson(packageJson.path, packageJson.json, findings);
   } else {
-    // No package.json — but a Python package's manifest is setup.py /
-    // pyproject.toml. When one is present the evidence is NOT incomplete: it IS
-    // the manifest, so analyze its install/build hooks instead of reporting an
-    // npm-shaped missing one. Only a package with neither is truly unmanifested.
+    // Python source distributions use setup.py / pyproject.toml, while wheels
+    // declare installed-distribution metadata in .dist-info/METADATA. Recognize
+    // that declaration only for PyPI; it does not establish behavioral coverage
+    // or replace the separate wheel identity/RECORD checks during acquisition.
     const pyManifests = findPythonManifests(evidence.sourceFiles);
     if (pyManifests.length > 0) {
       for (const m of pyManifests) {
         if (m.kind === "setup.py") inspectSetupPy(m.path, m.content, findings);
         else if (m.kind === "pyproject.toml") inspectPyprojectBuild(m.path, m.content, findings);
       }
-    } else {
+    } else if (!(evidence.ecosystem === "PyPI" && hasPythonWheelMetadata(evidence))) {
       findings.push({
         severity: "info",
         category: "missing-package-json",
@@ -9616,6 +9616,37 @@ function findPythonManifests(files) {
     }
   }
   return out;
+}
+
+function hasPythonWheelMetadata(evidence) {
+  const candidates = evidence.sourceFiles.filter(file => /^[^/\\]+\.dist-info\/METADATA$/.test(file.path));
+  if (candidates.length !== 1) return false;
+  const header = candidates[0].content.split(/\r?\n\r?\n/, 1)[0];
+  if (header.length > 64 * 1024) return false;
+  const fields = new Map();
+  let identity = false;
+  for (const line of header.split(/\r?\n/)) {
+    if (!line) continue;
+    if (/^[ \t]/.test(line)) {
+      if (identity) return false; // Ambiguous/folded identity remains incomplete.
+      continue;
+    }
+    const match = /^([^:\x00-\x20\x7f]+):[ \t]*([^\r\n]*)$/.exec(line);
+    if (!match) return false;
+    const key = match[1].toLowerCase();
+    identity = ["metadata-version", "name", "version"].includes(key);
+    if (!identity) continue;
+    if (fields.has(key)) return false;
+    fields.set(key, match[2].trim());
+  }
+  const name = fields.get("name"), version = fields.get("version");
+  if (!/^\d+\.\d+$/.test(fields.get("metadata-version") || "") ||
+      !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name || "") ||
+      !/^[A-Za-z0-9][A-Za-z0-9.!+_-]*$/.test(version || "")) return false;
+  const normalizeName = value => value.toLowerCase().replace(/[-_.]+/g, "-");
+  if (evidence.packageName && normalizeName(name) !== normalizeName(evidence.packageName)) return false;
+  if (evidence.npmMetadata?.version && version !== evidence.npmMetadata.version) return false;
+  return true;
 }
 
 // Install-time execution primitives a normal declarative setup.py never

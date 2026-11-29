@@ -50,6 +50,7 @@ test("wheel guard reaches source, metadata and Jev preview while preserving stat
   assert.equal(plain.output.sourceCoverage.artifactScope, "single-wheel");
   assert.equal(plain.output.sourceCoverage.complete, true);
   assert.ok(Object.keys(plain.output.sourceFiles).some(x => x.endsWith("/METADATA")));
+  assert.ok(!plain.output.report.findings.some(x => x.category === "missing-package-json"));
   assert.ok(plain.output.report.findings.some(x => x.category === "unsupported-behavior"));
   assert.equal(fs.existsSync(path.join(f.root, "jev-calls")), false);
   assert.match(f.cli([], "markdown").stdout, /wheel RECORD verified/);
@@ -62,6 +63,17 @@ test("wheel guard reaches source, metadata and Jev preview while preserving stat
   assert.equal(live.output.jevReview.status, "completed");
   assert.equal(live.output.decision, "block");
   assert.equal(live.output.jevReview.advisoryOnly, true);
+});
+test("metadata-only wheel retains mandatory REVIEW after removing npm manifest noise", async t => {
+  const f = await fixture(t, []);
+  const result = f.cli(["--policy", "allow-review", "--jev-review-dry-run"]);
+  assert.equal(result.status, 3);
+  assert.equal(result.output.decision, "review");
+  assert.equal(result.output.assessment.checks.wheelRecord, "verified");
+  assert.ok(!result.output.report.findings.some(x => x.category === "missing-package-json"));
+  assert.ok(result.output.assessment.authorization.mandatoryHoldReasons.includes("unsupported-behavior"));
+  assert.equal(result.output.jevReview.status, "preview");
+  assert.equal(fs.existsSync(path.join(f.root, "jev-calls")), false);
 });
 test("native-only wheel and Python startup files keep collection gaps visible", async t => {
   const f = await fixture(t, [{ name: "package.json", content: '{"name":"inert-vendor","main":"wheel_demo/native.so"}' }, { name: "wheel_demo/native.so", content: "inert binary placeholder" }, { name: "__pycache__/demo.pyc", content: "inert bytecode placeholder" }, { name: "startup.pth", content: "import wheel_demo\n" }, { name: "startup.start", content: "wheel_demo:main\n" }, { name: "wheel_demo-1.0.0.data/scripts/tool", content: "# inert script\n" }]);
