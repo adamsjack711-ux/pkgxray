@@ -165,3 +165,34 @@ test("registry-matching wheel with bad RECORD cannot reach Jev or clear under fa
   assert.match(result.output.scanError,/RECORD.*hash mismatch/);
   assert.equal(fs.existsSync(path.join(f.root,"jev-calls")),false);
 });
+
+test("wheel Python module decoded-execution finding survives guard CLI and Jev", async t => {
+  const source = 'import base64\nexec(base64.b64decode("aW5lcnQ="))\n';
+  const f = await fixture(t,[{name:"wheel_demo/module.py",content:source}]);
+  const baseline = f.cli();
+  assert.equal(baseline.status,2,baseline.stdout);
+  assert.ok(baseline.output.report.findings.some(f=>f.category === "code-execution" && f.file === "wheel_demo/module.py"));
+  assert.ok(baseline.output.assessment.authorization.mandatoryHoldReasons.includes("unsupported-behavior"));
+  const preview = f.cli(["--jev-review-dry-run"]);
+  assert.equal(preview.output.decision,"block");
+  assert.ok(preview.output.jevReview.request.state.excerpts.some(e=>e.text.includes("base64.b64decode")));
+  const live = f.cli(["--jev-review"]);
+  assert.equal(live.output.jevReview.status,"completed");
+  assert.equal(live.output.decision,baseline.output.decision);
+  assert.deepEqual(live.output.assessment.authorization,baseline.output.assessment.authorization);
+  const client = start("static",{cwd:f.root,execArgv:["--require",f.preload],env:f.env});
+  try {
+    await client.init();
+    for (const mode of ["preview","live"]) {
+      const response = await client.request("tools/call",{name:"guard_agent_extension_install",arguments:{
+        reference:"pypi:wheel-demo@1.0.0",pypiArtifact:"wheel",githubMetadata:false,githubDiff:false,jevReview:mode,outputFormat:"json"
+      }});
+      const result = response.result.structuredContent;
+      assert.equal(result.decision,"block");
+      assert.ok(result.report.findings.some(f=>f.category === "code-execution"));
+      assert.ok(result.assessment.authorization.mandatoryHoldReasons.includes("unsupported-behavior"));
+      assert.equal(result.jevReview.status,mode === "preview" ? "preview" : "completed");
+      assert.ok(!JSON.stringify(response).includes("aW5lcnQ="));
+    }
+  } finally { await client.close(); }
+});

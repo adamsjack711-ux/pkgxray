@@ -100,10 +100,14 @@ test("unavailable or malformed Jev responses stop safely without API error text"
     const report = await evaluate({live:true},{apiKey:"test-only",request});
     assert.equal(report.failed,true); assert.equal(report.rows.length,1); assert.equal(report.requests,1);
     assert.equal(report.rows[0].staticStateUnchanged,true);
+    assert.equal(report.rows[0].targetMarkerSampled,null);
+    assert.equal(report.unknownTargets,1);
+    assert.equal(report.coverageMisses.length,0);
     assert.ok(!JSON.stringify(report).includes(INERT_SECRET));
   }
   const missing = await evaluate({live:true},{apiKey:"",request:()=>assert.fail("missing key called transport")});
   assert.equal(missing.stoppedReason,"missing-or-invalid-api-key"); assert.equal(missing.requests,0);
+  assert.equal(missing.rows[0].targetSamplingStatus,"marker-coverage-unknown-review-unavailable");
 });
 test("live evaluation stops before another request after token or overall deadline budget", async () => {
   let calls = 0;

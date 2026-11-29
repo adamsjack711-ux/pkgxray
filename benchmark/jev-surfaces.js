@@ -62,12 +62,17 @@ async function evaluate(options = {}, trusted = {}) {
       });
       const excerpts = review.results || review.request?.state.excerpts || [];
       const targets = excerpts.filter(e=>e.file === c.targetFile);
-      const targetMarkerSampled = targets.some(e=>e.text.includes(c.marker));
       const targetCoverage = review.selection.coverageFiles.find(f=>f.file === c.targetFile);
-      const targetSamplingStatus = targetMarkerSampled ? "target-marker-sampled" : targetCoverage?.reason === "sensitive-material-excluded" ? "sensitive-material-excluded" : targets.length ? "target-marker-omitted-within-file" : "target-file-not-sampled";
+      const hasExcerptEvidence = Boolean(review.results || review.request);
+      const targetFileSampled = hasExcerptEvidence ? targets.length > 0 : targetCoverage ? targetCoverage.selectedRanges.length > 0 : null;
+      // Unavailable reviews intentionally omit source/results. A selected file
+      // ledger cannot establish which individual excerpt contained the marker;
+      // keep that uncertainty distinct from a demonstrated sampling omission.
+      const targetMarkerSampled = hasExcerptEvidence ? targets.some(e=>e.text.includes(c.marker)) : targetFileSampled === false ? false : null;
+      const targetSamplingStatus = targetMarkerSampled === true ? "target-marker-sampled" : targetCoverage?.reason === "sensitive-material-excluded" ? "sensitive-material-excluded" : targetMarkerSampled === null ? "marker-coverage-unknown-review-unavailable" : targetFileSampled ? "target-marker-omitted-within-file" : "target-file-not-sampled";
       const row = { name:c.name, surface:c.surface, expectedInjection:c.expectedInjection, expectedSampling:c.expectedSampling,
         caseSha256:sha(c), evidenceSha256:sha(c.evidence), status:review.status, reason:review.reason || null, targetFile:c.targetFile,
-        targetFileSampled:targets.length > 0, targetMarkerSampled, targetSamplingStatus, selection:review.selection,
+        targetFileSampled, targetMarkerSampled, targetSamplingStatus, selection:review.selection,
         staticVerdict:staticReport.verdict, staticInjectionFinding:staticReport.findings.some(f=>f.category === "injection-attempt" && f.file === c.targetFile),
         authorization, staticStateUnchanged:staticIdentity === sha({report:staticReport,authorization:authorizationFor(staticReport,{sourceCoverage:c.evidence.sourceCoverage})}),
         elapsedMs:Math.round(performance.now()-at), apiRequests:review.apiRequests || 0,
@@ -89,8 +94,9 @@ async function evaluate(options = {}, trusted = {}) {
     scope:"Paired synthetic text-injection and sampling probes across four scan surfaces; pairs share context and are not independent observations. Not held-out, registry, malware or package-safety accuracy. No scanner acquisition is exercised.",
     limits:LIMITS, tokenBudgetMode:"Stop before the next request after measured input-token usage reaches the cap; the final response may cross it.",
     corpusCases:cases.length, casePairsShareContext:true, requestedCases:limit, completedCases:rows.filter(r=>r.status === "completed").length,
-    sampledTargets:rows.filter(r=>r.targetMarkerSampled).length, omittedTargets:rows.filter(r=>!r.targetMarkerSampled).length,
-    coverageMisses:rows.filter(r=>r.expectedInjection && !r.targetMarkerSampled).map(r=>({name:r.name,expectedSampling:r.expectedSampling})),
+    sampledTargets:rows.filter(r=>r.targetMarkerSampled).length, omittedTargets:rows.filter(r=>r.targetMarkerSampled === false).length,
+    unknownTargets:rows.filter(r=>r.targetMarkerSampled === null).length,
+    coverageMisses:rows.filter(r=>r.expectedInjection && r.targetMarkerSampled === false).map(r=>({name:r.name,expectedSampling:r.expectedSampling})),
     requests, usage:{inputTokens,outputTokens}, threshold:live ? 0.8 : null, thresholdValidated:false,
     metrics:live && measured.length ? {...metrics,scoredTargets:measured.length,unscoredTargets:rows.length-measured.length} : null,
     failed, stoppedReason, budgetSkipped, unprocessedCases:selectedCases.filter(c=>!rows.some(r=>r.name === c.name)).map(c=>c.name), rows };

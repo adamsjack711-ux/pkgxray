@@ -6,6 +6,7 @@ const { createExecutionGraph } = require("./execution-graph");
 const { compareProvenanceToRepository } = require("./attestation");
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("./credential-targets");
 const { inspectRuntimeLoaders } = require("./runtime-loaders");
+const { inspectPythonBehavior } = require("./python-behavior");
 const { withoutBlockListData } = require("./ip-policy-data");
 
 const VERDICT_ORDER = {
@@ -1622,7 +1623,7 @@ function auditFiles(files, findings, evidence) {
   if (pythonModules.length || evidence?.ecosystem === "PyPI") {
     findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0]?.path || "PYTHON_ARTIFACT",
       snippet: pythonModules.length ? `${pythonModules.length} Python source file(s) require behavioral review` : "Python artifact behavior requires review even without collected .py modules",
-      rationale: "Python module behavior is not modeled. Manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
+      rationale: "Full Python module behavior is not modeled. Narrow source-pattern findings, manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
   }
 
   for (const file of files) {
@@ -1665,6 +1666,18 @@ function auditFiles(files, findings, evidence) {
     inspectInjectionAttempt(file, lower, findings);
     inspectConcealedInjection(file, false, findings);
     inspectHiddenUnicode(file, content, findings);
+
+    // A narrow Python-specific source signal pass runs before the JavaScript
+    // ecosystem gate. Keep the calibrated setup.py checks in auditMetadata;
+    // these new module checks never replace the mandatory behavior hold.
+    if (/\.(?:py|pth|start)$/i.test(file.path) && !/(?:^|\/)setup\.py$/.test(file.path)) {
+      const python = inspectPythonBehavior(file.path, content);
+      findings.push(...python.findings);
+      const bounded = python.limitations.filter(reason => /limit reached/.test(reason));
+      if (bounded.length) findings.push({ severity: "medium", category: "unsupported-behavior", file: file.path,
+        snippet: bounded.slice(0, 3).join("; "),
+        rationale: "The limited Python source-signal pass reached a resource bound. Remaining patterns were not classified by that pass; collected bytes do not establish complete behavioral coverage." });
+    }
 
     // Skip the JS-primitive behavioral suite below when this file isn't a
     // modeled behavioral target — either the package's ecosystem isn't npm (a

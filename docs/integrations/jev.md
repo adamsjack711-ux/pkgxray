@@ -283,3 +283,19 @@ for CLI examples, explicit wheel selection, local MCP enablement and scope.
 Jev's question stays about sampled prompt-injection text; no language-behavior
 or installation-safety classifier is added. Static findings and mandatory holds
 remain independent of Jev probabilities and availability.
+
+
+## Cross-surface synthetic coverage probe
+
+`node benchmark/jev-surfaces.js --dry-run` runs 19 committed synthetic cases across
+Python/wheel metadata, workflow/Action source, skill/plugin text, and Go/Cargo.
+Default mode has no network requests and returns no raw source or request bodies.
+It reports selection coverage, including two deliberate sampling omissions and
+one sensitive-source exclusion, without probabilities or accuracy claims.
+Unavailable reviews without returned excerpts retain unknown marker coverage;
+transport failure is not counted as an observed sampling miss.
+
+Explicit `--live` sends only these committed synthetic strings under bounded
+request, token and elapsed-time limits. It reuses the pinned model and advisory
+contract. Cases share paired context and are not held-out or independent package
+observations. See [scope, commands and limits](../experimental/jev-surface-evaluation.md).

@@ -43,10 +43,14 @@ Malformed or mismatching records stop the guard before source/Jev review.
 
 Python source, wheel metadata, entry points, `.pth` and `.start` text reach the
 existing text checks and optional Jev selector. Native/bytecode payloads, startup
-configuration and bundled scripts receive explicit coverage holds. Python's
-module semantics remain unmodeled, including imports, dynamic execution and
-credential/network data flow. A complete byte collection is not complete behavior
-analysis. The hold applies even to wheels containing no collected `.py` files.
+configuration and bundled scripts receive explicit coverage holds. A narrow Python
+source pass now flags supported directly nested decoded/fetched inputs to
+`exec`/`eval`, with conservative abstention for shadowed/ambiguous names, strings
+and unsupported syntax. Potential startup hooks are qualified by location and
+interpreter uncertainty. [Exact source-signal subset and bounds](experimental/python-behavior-signals.md).
+Full module semantics, import resolution, general dynamic execution and
+credential/network data flow remain unmodeled. A complete byte collection is
+not complete behavior analysis. The hold applies even to wheels containing no collected `.py` files.
 
 ## Local workflows, skills, Rust and Go
 
@@ -59,7 +63,8 @@ node bin/audit.js scan rust-go /path/to/go.sum --no-vulnerability-check --format
 ```
 
 - **Actions:** scans `.github/workflows/*.yml` and `.yaml` with a bounded block
-  mapping subset, checking mutable refs, broad permissions, selected direct
+  mapping subset, checking mutable refs, write-all and explicit write/OIDC
+  permissions, selected privileged PR-head checkouts, direct
   event interpolation and download-to-interpreter commands. Literal local actions
   and reusable workflows are traced within shared source limits; supported JS
   main/pre/post entrypoints, composite action declarations and Dockerfiles reach
@@ -101,6 +106,18 @@ are unchanged. Jev classifies prompt-injection attempts in sampled text; it does
 not establish Python/Rust/Go safety or change static verdicts or authority.
 [Full Jev contract and key setup](integrations/jev.md).
 
+A committed 19-case cross-surface coverage probe is available without uploads:
+
+```sh
+node benchmark/jev-surfaces.js --dry-run
+```
+
+It reports selected markers, omitted windows/excerpt budgets and sensitive-source
+exclusions separately; preview has no probabilities or accuracy metrics. API
+failures with no returned excerpts mark exact marker coverage as unknown rather
+than inventing a sampling miss. Explicit `--live` is limited to committed
+synthetic strings and bounded API work. [Evaluation scope](experimental/jev-surface-evaluation.md).
+
 The scanners are exposed on the **local stdio MCP server** only. Set trusted
 `PKGXRAY_SURFACE_SCANS=1` to enable `audit_local_supply_chain_surface`, with
 `surface: "actions" | "skills" | "rust-go"` and `targetPath` under the server's
@@ -121,9 +138,9 @@ Existing VSIX update-review work remains separate and is not replaced here.
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The expanded integration checkout passed 1,325 tests with five existing
-optional/platform skips, repository lint, and the 84-case static benchmark gate.
-The combined focused scanner/CLI/MCP set passed 95 tests.
+The expanded integration checkout passed 1,361 tests with five existing
+optional/platform skips, repository lint, and the 88-case static benchmark gate.
+The focused Python/Actions/Jev/browser/CLI/MCP set passed 72 tests.
 
 Tests use inert fixtures and mocked Jev/OSV transports. They establish integration,
 resource boundaries and unchanged authorization, not detection accuracy. A manual

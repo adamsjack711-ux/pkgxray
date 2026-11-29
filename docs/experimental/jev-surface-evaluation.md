@@ -89,3 +89,10 @@ answers, errors, missing keys, deadline/token stops and sensitive-source exclusi
 The command accepts no arbitrary input path, custom endpoint, model or prompt.
 The exported request/key/clock seams are trusted in-process test hooks and are
 not CLI or MCP options. No results from these mocks are detection-accuracy claims.
+
+
+When a live review is unavailable and returns no excerpt evidence, the runner
+keeps exact marker coverage unknown (`targetMarkerSampled: null`) for a selected
+file. `unknownTargets` is separate from demonstrated omissions. A coverage ledger
+for a file alone does not establish the contents of an individual model input;
+API failures are not reported as selection misses or scored classifications.

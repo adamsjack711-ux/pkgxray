@@ -261,7 +261,7 @@ async function guardExtension(reference, options = {}) {
   }
 
   sourceCoverage.behavioralScope = resolved.ecosystem === "PyPI"
-    ? "python-manifests-and-text" : "npm-static-heuristics";
+    ? "python-manifests-text-and-limited-source-signals" : "npm-static-heuristics";
   if (resolved.archiveFormat === "wheel") sourceCoverage.artifactScope = "single-wheel";
 
   // Finish every requested check before analysis, policy or promotion.
