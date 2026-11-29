@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1",
+  "frozenBaseline": "33718fc43e8e96861c89784937d80e49714de46a",
+  "scope": "One managed Linux Docker local protected PR review runner; no hosted Action or install approval.",
+  "cases": [
+    {
+      "id": "PR-001",
+      "stage": "protected-verify",
+      "fixture": "unchanged",
+      "setup": "Independently selected base/head commits have identical direct dependency inputs and valid complete signed observations.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-002",
+      "stage": "protected-verify",
+      "fixture": "transitive",
+      "setup": "Complete approved direct/transitive graph with both snapshots authenticated to selected project bytes.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-003",
+      "stage": "protected-verify",
+      "fixture": "safe-change",
+      "setup": "Head adds an inert dependency; deterministic configured review policy monitors all observed changes.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-004",
+      "stage": "protected-verify",
+      "fixture": "policy-block",
+      "setup": "Head introduces an inert static credential finding under required BLOCK policy.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 2,
+        "reason": "PR_REVIEW_BLOCKED",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_POLICY_BLOCK"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-005",
+      "stage": "protected-verify",
+      "fixture": "policy-review",
+      "setup": "Head introduces a deterministic policy WARN; untrusted failOn=never cannot turn review into pass.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_REQUIRED",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_POLICY_WARN"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-006",
+      "stage": "protected-verify",
+      "fixture": "bad-envelope",
+      "setup": "Submitted before envelope is malformed JSON.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_INVALID"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-007",
+      "stage": "protected-verify",
+      "fixture": "bad-signature",
+      "setup": "Submitted after signature is invalid.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_SIGNATURE_INVALID"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-008",
+      "stage": "protected-verify",
+      "fixture": "stale-snapshot",
+      "setup": "Signed observation validity expired.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_STALE"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-009",
+      "stage": "protected-verify",
+      "fixture": "revoked-snapshot",
+      "setup": "Producer-returned snapshot identity revoked by independent current trust.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_REVOKED"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-010",
+      "stage": "protected-verify",
+      "fixture": "wrong-base",
+      "setup": "Before envelope binds valid project bytes other than selected immutable base commit bytes.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-011",
+      "stage": "protected-verify",
+      "fixture": "wrong-head",
+      "setup": "After envelope binds valid project bytes other than selected immutable head commit bytes.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_INPUT_MISMATCH"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-012",
+      "stage": "protected-verify",
+      "fixture": "mutable-operator",
+      "setup": "Operator configuration mount writable inside verification container.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-013",
+      "stage": "protected-verify",
+      "fixture": "mutable-scanner",
+      "setup": "Scanner code mount writable inside verification container.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-014",
+      "stage": "protected-verify",
+      "fixture": "mutable-repository",
+      "setup": "Bare Git repository mount writable inside verification container.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-015",
+      "stage": "protected-verify",
+      "fixture": "signing-key-present",
+      "setup": "Private fixture signing key present in mounted operator configuration.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-016",
+      "stage": "protected-verify",
+      "fixture": "invalid-commit",
+      "setup": "Operator selection uses an invalid commit identifier instead of exact40hex.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-017",
+      "stage": "protected-verify",
+      "fixture": "missing-commit",
+      "setup": "Operator selection uses well-formed40hex commit absent from local bare object database.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_COMMIT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-018",
+      "stage": "protected-verify",
+      "fixture": "symlink-project-file",
+      "setup": "Selected commit has root package.json with symlink tree mode.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-019",
+      "stage": "protected-verify",
+      "fixture": "nonblob-project-file",
+      "setup": "Selected commit has root package-lock.json represented by a tree/nonblob object.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_INPUT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-020",
+      "stage": "protected-verify",
+      "fixture": "hostile-git-config",
+      "setup": "Bare repository config and hooks contain benign command markers; valid SAFE verification ignores config/hooks and leaves marker absent.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 0,
+        "reason": "PR_REVIEW_SAFE",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_REVIEW_COMPLETE"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-021",
+      "stage": "protected-verify",
+      "fixture": "submitted-policy-ignored",
+      "setup": "PR commit contains permissive policy and runner options plus benign package scripts; trusted operator policy still BLOCKS credential finding; no submitted code/scripts execute.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 2,
+        "reason": "PR_REVIEW_BLOCKED",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_POLICY_BLOCK"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    },
+    {
+      "id": "PR-022",
+      "stage": "protected-verify",
+      "fixture": "missing-trust",
+      "setup": "Required independent local public-key trust file absent; no hosted or plain raw fallback.",
+      "command": "node /runner/job.js",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_EVIDENCE_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": "UPDATE_SNAPSHOT_TRUST_INVALID"
+      },
+      "baseline": {
+        "status": "unsupported",
+        "reason": "Protected local PR verifier absent at33718fc; not passed or skipped."
+      }
+    }
+  ],
+  "command": "node /runner/job.js",
+  "boundary": {
+    "rootsReadOnly": [
+      "/scanner",
+      "/runner",
+      "/operator",
+      "/repository",
+      "/inputs"
+    ],
+    "rootWritable": "/output",
+    "uid": "nonzero",
+    "capabilities": "none",
+    "noNewPrivileges": true,
+    "networkInterfaces": [
+      "lo"
+    ],
+    "signingKeyMounted": false
+  },
+  "selection": {
+    "schemaVersion": 1,
+    "repositoryId": "fixture/repo",
+    "baseCommit": "independently selected40hex",
+    "headCommit": "independently selected40hex",
+    "scannerBuildId": "current scanner runtime digest",
+    "controllerBuildId": "digest of job.js,pr-inputs.js,entrypoint.sh"
+  },
+  "unsupported": [
+    "Hosted GitHub Action enforcement or branch protection configuration.",
+    "Native macOS/Windows protected execution or12-cell compatibility target.",
+    "Malicious trusted operator, compromised container host/daemon, unseen offline revocations.",
+    "Installation authorization or package-harmlessness proof."
+  ]
+}
