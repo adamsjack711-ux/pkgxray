@@ -1,8 +1,8 @@
 # pkgxray × hookshot — guard installs before they run
 
-These setup commands target release 1.4.0; use them after npm publication completes.
+These commands use published pkgxray 1.4.0, verified on npm on 2026-11-29.
 
-For testing before publication, use the [packed candidate instructions](../../docs/testing-1.3.md). The published npm version is 1.3.0.
+The hook uses the local CLI; the hosted MCP service is deployed separately.
 
 A [hookshot](https://github.com/CorridorSecurity/hookshot) hook binary that runs
 [pkgxray](https://github.com/adamsjack711-ux/pkgxray) supply-chain triage on
