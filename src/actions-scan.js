@@ -19,6 +19,7 @@ function finding(file, line, category, rationale, snippet, severity = "medium") 
 function scalar(raw) {
   raw = raw.trim();
   if (!raw || /^[>|[\]{}&*!]/.test(raw)) return null;
+  if (raw.startsWith("#")) return "";
   if (raw[0] === '"') {
     const match = raw.match(/^"(?:[^"\\]|\\.)*"/);
     if (!match || !/^\s*(?:#.*)?$/.test(raw.slice(match[0].length))) return null;
@@ -64,7 +65,7 @@ function inspectRun(file, line, script, findings) {
 // A shared conservative YAML view drives both findings and literal traversal.
 // Block scalar bodies are data here and can never invent metadata references.
 function yamlDeclarations(file, content, reasons) {
-  const declarations = [], lines = content.split(/\r?\n/), stack = [];
+  const declarations = [], lines = content.split(/\r?\n/), stack = [], stepLines = new Map();
   let block = null;
   const flush = () => {
     if (block) declarations.push({ ...block, value: block.lines.join("\n") });
@@ -79,11 +80,18 @@ function yamlDeclarations(file, content, reasons) {
     if (/^ *\t/.test(text)) { reasons.add(`${file}:${index + 1}: tab indentation is unsupported`); continue; }
     if (/^\s*(?:---|\.\.\.)\s*$/.test(text)) { reasons.add(`${file}:${index + 1}: document markers require YAML review`); continue; }
     const entry = text.match(/^( *)(-\s+)?(?:([A-Za-z_][\w-]*)|'([^']+)'|"([^"\\]+)")\s*:\s*(.*)$/);
-    if (!entry) { reasons.add(`${file}:${index + 1}: YAML syntax outside the supported block-mapping subset`); continue; }
+    if (!entry) {
+      if (/^ *-/.test(text)) stepLines.clear();
+      reasons.add(`${file}:${index + 1}: YAML syntax outside the supported block-mapping subset`); continue;
+    }
     const effectiveIndent = indent + (entry[2] ? entry[2].length : 0);
     while (stack.length && stack[stack.length - 1].indent >= effectiveIndent) stack.pop();
     const key = entry[3] || entry[4] || entry[5], raw = entry[6], ancestors = stack.map(node => node.key);
-    const context = { file, line: index + 1, key, ancestors, indent: effectiveIndent };
+    const stepIndex = ancestors.indexOf("steps");
+    const stepScope = stepIndex >= 0 ? ancestors.slice(0, stepIndex + 1).join("/") : null;
+    if (entry[2] && stepScope && stepIndex === ancestors.length - 1) stepLines.set(stepScope, index + 1);
+    const context = { file, line: index + 1, key, ancestors, indent: effectiveIndent,
+      ...(stepScope && stepLines.has(stepScope) ? { stepLine: stepLines.get(stepScope) } : {}) };
     if (/^[>|][1-9+-]*(?:\s+#.*)?$/.test(raw)) {
       block = { ...context, multiline: true, lines: [] };
       if (["uses", "permissions", "using", "main", "pre", "post", "image"].includes(key)) reasons.add(`${file}:${index + 1}: multiline ${key} scalar is unsupported`);
@@ -91,6 +99,8 @@ function yamlDeclarations(file, content, reasons) {
       const value = scalar(raw);
       if (value === null) reasons.add(`${file}:${index + 1}: complex YAML scalar/flow/alias is unsupported`);
       else declarations.push({ ...context, multiline: false, value });
+    } else if (permissionScope(ancestors) || (key === "pull_request_target" && ancestors.length === 1 && ancestors[0] === "on")) {
+      declarations.push({ ...context, multiline: false, mapping: true, value: "" });
     }
     stack.push({ key, indent: effectiveIndent });
   }
@@ -100,18 +110,63 @@ function yamlDeclarations(file, content, reasons) {
 function isStep(ancestors) { return ancestors[ancestors.length - 1] === "steps" && ["jobs", "runs"].includes(ancestors[0]); }
 function isJob(ancestors) { return ancestors.length === 2 && ancestors[0] === "jobs"; }
 function isYaml(file) { return /\.ya?ml$/i.test(file); }
+function isWorkflow(file) { return /^\.github\/workflows\/[^/]+\.ya?ml$/i.test(file); }
+const WRITE_PERMISSIONS = new Set(["actions", "artifact-metadata", "attestations", "checks", "code-quality", "contents", "copilot-requests", "deployments", "discussions", "issues", "packages", "pages", "pull-requests", "security-events", "statuses"]);
+function permissionScope(ancestors) {
+  if (ancestors.length === 1 && ancestors[0] === "permissions") return "workflow";
+  if (ancestors.length === 3 && ancestors[0] === "jobs" && ancestors[2] === "permissions") return "job";
+  return null;
+}
+function inspectWorkflowPermissions(file, declarations, findings, reasons) {
+  if (!isWorkflow(file)) return;
+  for (const ref of declarations) {
+    const scope = permissionScope(ref.ancestors);
+    if (!scope) continue;
+    if (!WRITE_PERMISSIONS.has(ref.key) && ref.key !== "id-token" && ref.key !== "vulnerability-alerts") {
+      reasons.add(`${file}:${ref.line}: unsupported token permission name`); continue;
+    }
+    const allowed = ref.key === "id-token" || ref.key === "copilot-requests" ? ["write", "none"] : ref.key === "vulnerability-alerts" ? ["read", "none"] : ["read", "write", "none"];
+    if (ref.multiline || !allowed.includes(ref.value)) { reasons.add(`${file}:${ref.line}: unsupported token permission value`); continue; }
+    if (ref.value !== "write") continue;
+    const oidc = ref.key === "id-token";
+    findings.push(finding(file, ref.line, oidc ? "actions-oidc-permission" : "actions-write-permission",
+      oidc ? `This ${scope}-level declaration allows requesting an OIDC token. It does not itself grant repository write access; review external identity-provider trust conditions and whether every affected job needs token issuance.` :
+        `This ${scope}-level declaration requests GITHUB_TOKEN ${ref.key} write access. It can be legitimate; review whether this scope is necessary and limited to the jobs that need it. Effective grants also depend on repository settings and event restrictions, which this scan does not resolve.`,
+      `${ref.key}: ${ref.value}`));
+  }
+  const targetEvent = declarations.some(ref => !ref.multiline &&
+    ((ref.key === "on" && ref.ancestors.length === 0 && ref.value === "pull_request_target") ||
+     (ref.key === "pull_request_target" && ref.ancestors.length === 1 && ref.ancestors[0] === "on" && ref.value === "")));
+  if (!targetEvent) return;
+  const checkouts = new Map();
+  for (const ref of declarations) {
+    if (ref.stepLine && ref.key === "uses" && isStep(ref.ancestors) && ref.ancestors[0] === "jobs" && !ref.multiline && /^actions\/checkout@[^\s]+$/i.test(ref.value)) {
+      checkouts.set(`${ref.ancestors[1]}:${ref.stepLine}`, ref);
+    }
+  }
+  for (const ref of declarations) {
+    if (ref.key !== "ref" || ref.multiline || ref.ancestors.length !== 4 || ref.ancestors[0] !== "jobs" || ref.ancestors[2] !== "steps" || ref.ancestors[3] !== "with" || !ref.stepLine) continue;
+    const checkout = checkouts.get(`${ref.ancestors[1]}:${ref.stepLine}`);
+    if (!checkout || !/^\$\{\{\s*(?:github\.event\.pull_request\.head\.(?:sha|ref)|github\.head_ref)\s*\}\}$/.test(ref.value)) continue;
+    findings.push(finding(file, ref.line, "actions-privileged-pr-checkout",
+      `This pull_request_target workflow requests a pull-request head ref in the actions/checkout step at line ${checkout.line}. Review the privileged event context before using untrusted checkout contents; conditions, checkout protections, effective permissions, secrets and later execution are not resolved. This is a configuration review signal, not evidence that code executed or that malware is present.`, ref.value));
+  }
+}
+
 function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
   const findings = [], reasons = new Set(suppliedCoverage.reasons || []);
   reasons.add("Workflow execution, remote action code, imports, container contents and downloaded scripts are not fully modeled");
   let references = 0, runSteps = 0;
   for (const [file, content] of Object.entries(sourceFiles)) {
     if (!isYaml(file)) continue;
-    for (const { key, value, ancestors, line, multiline } of yamlDeclarations(file, content, reasons)) {
+    const declarations = yamlDeclarations(file, content, reasons);
+    inspectWorkflowPermissions(file, declarations, findings, reasons);
+    for (const { key, value, ancestors, line, multiline } of declarations) {
       const job = isJob(ancestors), step = isStep(ancestors);
       if (key === "uses" && (job || step) && !multiline) { references++; inspectUses(file, line, value, findings); }
       else if (key === "run" && step) { runSteps++; inspectRun(file, line, value, findings); }
       else if (key === "image" && ancestors.length === 1 && ancestors[0] === "runs" && value.startsWith("docker://")) inspectUses(file, line, value, findings);
-      else if (key === "permissions" && value === "write-all" && (ancestors.length === 0 || job)) {
+      else if (isWorkflow(file) && key === "permissions" && value === "write-all" && (ancestors.length === 0 || job)) {
         findings.push(finding(file, line, "actions-excessive-permissions", "write-all grants every available GITHUB_TOKEN permission at this scope. Review whether specific permissions would suffice.", value));
       }
     }

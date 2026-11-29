@@ -320,3 +320,103 @@ test("referenced JavaScript build output retains shared calibration and visible 
   assert.equal(result.report.verdict,"review");
   assert.equal(result.allowed,false);
 });
+
+test("explicit block-mapping writes and OIDC requests are scoped review signals", () => {
+  const result = inspect(workflow("      - run: echo release")
+    .replace("permissions: read-all", "permissions:\n  contents: write\n  id-token: write")
+    .replace("    runs-on:", "    permissions:\n      packages: write\n    runs-on:"));
+  const writes = category(result,"actions-write-permission"), oidc = category(result,"actions-oidc-permission");
+  assert.equal(writes.length,2); assert.equal(oidc.length,1);
+  assert.ok(writes.some(f=>f.rationale.includes("workflow-level")));
+  assert.ok(writes.some(f=>f.rationale.includes("job-level")));
+  assert.ok(oidc[0].rationale.includes("does not itself grant repository write access"));
+  assert.ok([...writes,...oidc].every(f=>f.severity === "medium" && f.line > 0));
+  assert.equal(result.report.verdict,"review");
+  assert.equal(result.allowed,false);
+});
+
+test("read-only, none and legitimate job-scoped release permissions never block", () => {
+  const read = inspect(workflow("      - run: echo test").replace("permissions: read-all", "permissions:\n  contents: read\n  actions: none\n  id-token: none"));
+  assert.equal(category(read,"actions-write-permission").length,0);
+  assert.equal(category(read,"actions-oidc-permission").length,0);
+  const release = inspect(workflow("      - run: echo release").replace("    runs-on:", "    permissions:\n      contents: write\n      id-token: write\n    runs-on:"));
+  assert.equal(release.report.verdict,"review");
+  assert.ok(!release.report.findings.some(f=>f.severity === "high" || f.severity === "critical"));
+});
+
+test("permission-shaped env/input/run text and action metadata cannot invent token grants", () => {
+  const source = workflow("      - run: |\n          permissions:\n            id-token: write\n            contents: write\n        env:\n          permissions:\n            contents: write\n      - uses: org/action@"+SHA+"\n        with:\n          permissions:\n            id-token: write")+
+    "env:\n  permissions:\n    packages: write\non:\n  workflow_dispatch:\n    inputs:\n      permissions:\n        default: write\n";
+  const result=inspect(source);
+  assert.equal(category(result,"actions-write-permission").length,0);
+  assert.equal(category(result,"actions-oidc-permission").length,0);
+  const action=inspectGithubActions({"local/action.yml":"permissions:\n  contents: write\n  id-token: write\nruns:\n  using: composite\n  steps:\n    - run: echo okay\n      shell: bash\n"});
+  assert.equal(category(action,"actions-write-permission").length,0);
+  assert.equal(category(action,"actions-oidc-permission").length,0);
+});
+
+test("unknown or invalid permission mappings remain explicit coverage gaps", () => {
+  for (const permission of ["future-permission: write","id-token: read","contents: ${{ inputs.access }}","vulnerability-alerts: write", "contents:\n    invalid: write"]) {
+    const result=inspect(workflow("      - run: echo test").replace("permissions: read-all",`permissions:\n  ${permission}`));
+    assert.ok(result.sourceCoverage.reasons.some(r=>r.includes("unsupported token permission")));
+    assert.equal(category(result,"actions-write-permission").length,0);
+    assert.equal(category(result,"actions-oidc-permission").length,0);
+  }
+});
+
+const headCheckout = (ref = "${{ github.event.pull_request.head.sha }}") => `      - uses: actions/checkout@${SHA}\n        with:\n          ref: ${ref}`;
+test("pull_request_target plus same-step PR head checkout is a cited REVIEW signal", () => {
+  for (const trigger of ["on: pull_request_target", "on:\n  pull_request_target:", "'on':\n  'pull_request_target': # privileged event"]) {
+    const source=workflow(headCheckout()).replace("on: push",trigger);
+    const result=inspect(source), hits=category(result,"actions-privileged-pr-checkout");
+    assert.equal(hits.length,1,source);
+    assert.ok(hits[0].rationale.includes("not evidence that code executed"));
+    assert.equal(hits[0].severity,"medium");
+    assert.equal(source.split("\n")[hits[0].line-1].trim(),"ref: ${{ github.event.pull_request.head.sha }}");
+    assert.equal(result.report.verdict,"review");
+  }
+});
+
+test("checkout correlation preserves YAML field order within one sequence step", () => {
+  const source=workflow(`      - name: checkout\n        with:\n          ref: \"${'${{ github.head_ref }}'}\"\n        uses: actions/checkout@${SHA}`).replace("on: push","on: pull_request_target");
+  assert.equal(category(inspect(source),"actions-privileged-pr-checkout").length,1);
+});
+
+test("checkout and PR head ref from different steps or jobs cannot create a correlation", () => {
+  const examples=[
+    `      - uses: actions/checkout@${SHA}\n      - uses: org/other@${SHA}\n        with:\n          ref: \${{ github.event.pull_request.head.sha }}`,
+    `      - uses: actions/checkout@${SHA}\n        env:\n          ref: \${{ github.event.pull_request.head.sha }}`,
+    `      - uses: org/other@${SHA}\n        with:\n          ref: \${{ github.event.pull_request.head.sha }}\n      - uses: actions/checkout@${SHA}`
+  ];
+  for(const steps of examples) assert.equal(category(inspect(workflow(steps).replace("on: push","on: pull_request_target")),"actions-privileged-pr-checkout").length,0);
+  const otherJob=workflow(`      - uses: actions/checkout@${SHA}`).replace("on: push","on: pull_request_target")+`  separate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: org/other@${SHA}\n        with:\n          ref: \${{ github.event.pull_request.head.sha }}\n`;
+  assert.equal(category(inspect(otherJob),"actions-privileged-pr-checkout").length,0);
+});
+
+test("comments, scalar strings, run blocks and ordinary checkout events do not invent privileged checkout", () => {
+  assert.equal(category(inspect(workflow(headCheckout())),"actions-privileged-pr-checkout").length,0);
+  assert.equal(category(inspect(workflow(headCheckout(SHA)).replace("on: push","on: pull_request_target")),"actions-privileged-pr-checkout").length,0);
+  const fakeEvent=workflow(headCheckout())+"# on: pull_request_target\nenv:\n  on: pull_request_target\n";
+  assert.equal(category(inspect(fakeEvent),"actions-privileged-pr-checkout").length,0);
+  const fakeRun=workflow("      - run: |\n          on: pull_request_target\n          uses: actions/checkout@"+SHA+"\n          with:\n            ref: ${{ github.event.pull_request.head.sha }}");
+  assert.equal(category(inspect(fakeRun),"actions-privileged-pr-checkout").length,0);
+});
+
+test("new permission and checkout source reaches Jev without changing authority", async t => {
+  const source=workflow(headCheckout()).replace("on: push","on: pull_request_target").replace("permissions: read-all","permissions:\n  contents: write\n  id-token: write");
+  const root=await fixture(t,source);
+  const baseline=await scanGithubActions(root);
+  const preview=await scanGithubActions(root,{jevReview:"preview",jevOptions:{request:()=>assert.fail("network")}});
+  assert.ok(preview.jevReview.request.state.excerpts.some(e=>e.text.includes("id-token: write") && e.text.includes("pull_request_target")));
+  for (const probability of [0,1]) {
+    const reviewed=await scanGithubActions(root,{jevReview:"live",jevOptions:{apiKey:"mock-only",request:async(_,options)=>{
+      const input=JSON.parse(options.body);
+      return {model:MODEL,answers:Object.fromEntries(Object.keys(input.questions).map(id=>[id,{type:"noul",noul:probability}])),usage:{input_tokens:1,output_tokens:1}};
+    }}});
+    assert.equal(reviewed.jevReview.status,"completed");
+    assert.deepEqual(reviewed.report.findings,baseline.report.findings);
+    assert.deepEqual(reviewed.assessment.authorization,baseline.assessment.authorization);
+    assert.equal(reviewed.report.verdict,"review");
+    assert.equal(reviewed.allowed,false);
+  }
+});

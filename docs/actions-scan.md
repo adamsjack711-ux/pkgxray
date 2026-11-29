@@ -11,7 +11,10 @@ The first slice identifies:
 - Action and reusable-workflow references using mutable tags, branches, or short
   commit references instead of full 40-character commit SHAs.
 - Docker action references without a SHA-256 image digest.
-- Workflow or job `permissions: write-all` declarations.
+- Workflow or job `permissions: write-all` declarations, explicit block-mapping
+  write requests, and `id-token: write` OIDC requests.
+- Same-step pull-request head checkout requests under a supported
+  `pull_request_target` trigger.
 - Known attacker-controlled event fields interpolated directly into `run` source.
 - Run commands that pipe downloaded content straight into an interpreter.
 - Language-neutral prompt-injection and concealed-text findings from the shared engine.
@@ -74,14 +77,40 @@ binary text, oversized files and unstable reads are omitted with coverage reason
 No arbitrary directory tree is walked: only supported literal targets are read.
 The source budgets are shared with workflow collection; exhausted budgets and
 cycles remain visible. Repeated targets are read once. The `localReferences`
-coverage ledger records source file/line, declared reference, resolved target
-when available, kind and collected/omitted/cycle status. This is an evidence
+coverage ledger records source file/line, resolved target when collected, kind
+and collected/omitted/cycle status. Raw declaration text is omitted; uncollected
+target paths are represented by SHA-256 identities. This is an evidence
 ledger, not an execution graph or a declaration that every possible reference
 was resolved. Quiet, fully collected local actions still require REVIEW.
 
 Collected local source participates in the same Jev excerpt selector as root
 workflow text. Live review is still explicit, bounded, secret-filtered and
 advisory; static BLOCK and coverage holds are not changed by Jev results.
+
+
+## Permission and privileged-checkout signals
+
+Explicit `write` fields under workflow or job `permissions` produce cited
+`actions-write-permission` REVIEW findings. `id-token: write` instead produces
+`actions-oidc-permission`: it allows OIDC token requests, not repository writes.
+Legitimate publishing/deployment jobs can need these grants. The scanner asks
+for a least-privilege review and does not infer effective permissions from
+repository defaults, fork restrictions or job overrides. Read/none grants do
+not produce write findings. Unknown permission names/values remain coverage gaps.
+
+A supported scalar or block trigger for `pull_request_target`, combined with an
+`actions/checkout` step's literal `${{ github.event.pull_request.head.sha }}`,
+`.head.ref` or `${{ github.head_ref }}` input, produces
+`actions-privileged-pr-checkout`. Correlation stays within one sequence step in
+one job; env/input keys, comments, run strings and other steps cannot supply it.
+This is REVIEW, including for a legitimate workflow, and does not claim that
+checkout or later code executed. Conditions, checkout protections and secrets
+remain unresolved. Complex event syntax/expressions outside this subset are
+not correlated.
+
+These signals follow GitHub's [permission semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions)
+and [untrusted checkout guidance](https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout).
+They preserve existing BLOCK evidence, mandatory holds and Jev's advisory role.
 
 ## Jev advisory review
 
