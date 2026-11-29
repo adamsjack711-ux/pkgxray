@@ -1,0 +1,27 @@
+name: First-run feedback
+description: Report what happened while trying pkgxray with your agent.
+title: "First run: "
+labels: []
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to install or check?
+      description: Include the client, scanner version and exact command; omit secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Where did setup slow down or fail?
+      description: How long until the first useful result?
+  - type: textarea
+    id: findings
+    attributes:
+      label: Was the verdict understandable and actionable?
+      description: What did you do after SAFE, REVIEW or BLOCK? Include redacted citations.
+  - type: textarea
+    id: return
+    attributes:
+      label: Would you keep it enabled next week?
+      description: What needs to change first?

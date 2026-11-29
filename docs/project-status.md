@@ -6,31 +6,16 @@ JSON schema, configuration, and MCP contracts follow the
 signatures and vulnerability data improve. That is expected, and the calibration
 corpus gates it against regressions.
 
-## Published release and candidate
+## Published release
 
-As checked on 2026-11-17, npm's latest release is **1.2.1**. This branch prepares
-**1.3.0**, which is not yet published. Use the [candidate testing guide](testing-1.3.md)
-to exercise its packed CLI and local MCP without relying on an unpublished npm
-version. The website and public MCP endpoint are separate deployments.
+npm and GitHub **1.5.0** are published (verified 2026-11-29), adding experimental signed npm dependency bundles. The historical 1.4.0 GitHub release is now complete.
+Default source analysis remains local; optional hosted Jev never changes verdicts.
+The website and public MCP endpoint are separate deployments.
 
-The 1.3 candidate adds bundled Compose analysis, advisory review plans, fresh
-upgrade comparisons and opt-in session credential-transfer checks. These are
-not the later automatic-decision / 2.0 prototypes. Release readiness work and
-verification are recorded in the repository's [STATUS.md](../STATUS.md).
-
-The candidate preserves explicit `allow-review` for ordinary review findings.
-`safe-only` keeps those findings held until an eligible, action-specific Proceed;
-neither mechanism clears incomplete mandatory checks. Source collection now
-distinguishes parsed imports from diagnostic strings. Computed module targets
-and unsupported runtime syntax still require operator investigation, even in
-familiar packages. See the [package trial](1.3-package-trial.md) for the frozen
-inputs, measured outcomes and remaining usability limits.
-
-The latest local 11-package cohort returned three allow and eight review
-decisions, including six mandatory coverage holds. The frozen Lodash and Zod
-inputs completed in all 12 follow-up worker runs on macOS arm64, both alone
-and when running together. The slowest took 24.2 seconds with a 30-second
-deadline. [Worker measurements](../benchmark/1.3-worker-reliability-2026-11-18.json)
+The current priority is first-run clarity and feedback from 5–10 human users.
+Express loads view engines by a computed name; the resulting REVIEW is a coverage
+hold, not a malware finding. Chalk also needs review because some flow semantics
+are unsupported. See [first-run results](first-run.md) and [STATUS.md](../STATUS.md).
 
 ## Supported core surfaces
 
@@ -59,10 +44,9 @@ release matrix must run again against the integrated revision.
 - The browser extension is load-unpacked only and is not published to a store.
 - `pkgxray canary` is opt-in and executes untrusted lifecycle scripts inside an
   OS sandbox. It confirms observed malice but never clears a package.
-- Compose is experimental and bundled in the 1.3 candidate. It scans selected
+- Compose is experimental and bundled since 1.3. It scans selected
   local JavaScript sources without executing them and never approves installation.
-- Local VM scans are experimental, explicitly enabled execution in the 1.3
-  candidate. Trusted boot assets must be built separately. The VM runbook records
+- Local VM scans are experimental, explicitly enabled execution since 1.3. Trusted boot assets must be built separately. The VM runbook records
   actual macOS ARM64 guest checks; Linux/Windows guest checks remain outstanding.
   No VM execution is exposed by the public MCP endpoint or website.
 

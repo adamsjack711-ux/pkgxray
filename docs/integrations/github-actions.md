@@ -1,12 +1,38 @@
 # GitHub Actions
 
-These commands target CLI 1.5.0; use them after npm publication completes.
+Use the repository Action to scan a root manifest without downloading pkgxray
+from npm. No API key or write permission is required. Package code is not run.
 
-The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
+```yaml
+steps:
+  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    with:
+      persist-credentials: false
+  - uses: adamsjack711-ux/pkgxray@v1
+    with:
+      fail-on: block
+```
 
-The lowest-maintenance integration is to run a version-pinned pkgxray release
-directly with `npx`. It needs no secret and no write permission. A reusable
-workflow is also available for teams that prefer central configuration.
+For stronger reproducibility, replace `@v1` with a reviewed full commit SHA.
+The Action runs its own bundled scanner using Node 24. No npm install or
+caller-provided shell code runs. It supports Linux, macOS and Windows runners.
+`@v1` will be created only after this Action passes CI.
+
+| Input | Default | Purpose |
+| --- | --- | --- |
+| `fail-on` | `block` | Fail on BLOCK, or on both REVIEW and BLOCK with `review`. Scanner failures always fail. |
+| `lockfile` | Root lockfile, then `package.json` | Manifest path inside the checked-out workspace; nested projects can set it explicitly. |
+| `package` | Unset | Exact npm `name@version` to guard instead of a manifest. |
+
+Outputs: `verdict` and `report` (JSON file in the runner temporary directory).
+Use `if: always()` on a later upload step if you want to retain a failed scan's
+report. Reports can contain source text; review artifact access before uploading.
+The Action scans one root manifest by default and errors if none exists. It does
+not claim to scan all monorepo projects automatically. Manifest scans check
+advisories; `package` requests the full guard path. No SARIF is emitted.
+
+The [root metadata](../../action.yml) defines the Action. A reusable workflow
+and direct CLI commands remain available below.
 
 ## Pull-request gate
 
@@ -43,7 +69,7 @@ jobs:
 
       - name: Scan dependency manifest
         env:
-          PKGXRAY_VERSION: "1.4.0"
+          PKGXRAY_VERSION: "1.5.0"
           TARGET: package-lock.json
         run: |
           set +e
@@ -126,7 +152,7 @@ jobs:
     uses: adamsjack711-ux/pkgxray/.github/workflows/pkgxray-audit.yml@<PINNED_COMMIT_SHA>
     with:
       fail-on: block
-      pkgxray-version: "1.4.0"
+      pkgxray-version: "1.5.0"
       output-format: json
 ```
 

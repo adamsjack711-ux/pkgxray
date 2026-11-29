@@ -1569,3 +1569,16 @@ test("does not flag a bulk file write that has no geo/locale gate", () => {
   });
   assert.ok(!report.findings.some((f) => f.category === "logic-bomb"));
 });
+
+// Coverage summaries must preserve the reason for a hold, not invent missing metadata.
+test("coverage summary cites computed loads without claiming package.json is missing", () => {
+  const report = auditEvidence({
+    packageName: "plugin-loader",
+    sourceFiles: { "package.json": '{"name":"plugin-loader","main":"index.js"}', "index.js": "module.exports = 1;" },
+    sourceCoverage: { complete: false, reasons: ["lib/view.js: computed module specifier"] }
+  });
+  assert.equal(report.verdict, "review");
+  const summary = report.riskBands.find(b => b.band === "incomplete-evidence");
+  assert.match(summary.rationale, /lib\/view\.js: computed module specifier/);
+  assert.doesNotMatch(summary.rationale, /package\.json was missing|unread bytes/);
+});

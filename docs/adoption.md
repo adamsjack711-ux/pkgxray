@@ -1,106 +1,68 @@
-# Getting pkgxray tested in the wild
+# Get the first ten users
 
-A concrete, ordered playbook for putting pkgxray in front of real users and
-real packages so it gets exercised, stress-tested, and calibrated against
-traffic you can't manufacture. Ordered by leverage — the top items unblock the
-ones below them.
+Lead with **a pre-install firewall for AI coding agents**. Show a real BLOCK,
+explain the scope of a SAFE, and make connecting the no-key MCP endpoint the
+first action. Finish the [launch gates](../STATUS.md#open-launch-gates) before
+posting an announcement. Jev is an optional integration, not the pitch.
 
-Status was reviewed on 2026-07-19. Completed items link to their evidence;
-remaining items are proposals, not release commitments. See
-[project status](project-status.md) for the supported/experimental boundary.
+## This week
 
-## 1. Remove every reason not to try it (distribution)
+1. Fix first-run explanations, publish the current receipts and the complete
+   [100-package split](first-run.md), and finish the 1.4.0 GitHub release.
+2. Recruit 5–10 people who actually install npm packages through agents. Watch
+   a 15-minute session: connect MCP, scan a package they use, investigate a
+   REVIEW, and inspect the inert BLOCK fixture. Do not explain the UI first.
+3. Record the issue, task, time to first result, misunderstood wording and
+   whether they would keep it enabled. Use the [feedback form](../.github/ISSUE_TEMPLATE/usability.yml).
+   Agent-run tests do not satisfy this gate.
 
-The tool is only tested if trying it is a single command.
+## Distribution after the gate
 
-- [x] **Publish to npm with provenance.** Releases are live on npm and the
-      [release workflow](../.github/workflows/release.yml) gates provenance
-      publication on tests, calibration, and a self-guard.
-- [x] **Lead with `npx`, not install.** The README quick start uses a
-      zero-install form: `npx pkgxray guard npm:left-pad@1.3.0`. No global
-      install, no commitment — the lowest-friction first contact.
-- [ ] **List the MCP server in the public registries.** Submit to the
-      [MCP registry](https://github.com/modelcontextprotocol/registry) and the
-      directories agents pull from (Smithery, mcp.so, Glama, PulseMCP,
-      Cursor's directory). The one-line config is already in the README; the
-      registries are where agent users actually discover servers.
-- [x] **Ship a reusable GitHub workflow.** The
-      [workflow and direct-`npx` guide](integrations/github-actions.md) cover
-      pull requests, scheduled rechecks, manifests, and exact packages. A
-      Marketplace/composite action remains deferred until it offers more than
-      the zero-dependency CLI.
-- [ ] **Publish the browser extension** to the Chrome Web Store (currently
-      load-unpacked only). Even an unlisted/beta channel lowers the bar from
-      "clone the repo" to "click install."
+Submit the same factual description and public MCP URL to Smithery, Glama,
+PulseMCP and mcp.so. The official MCP Registry already has a descriptor; verify
+its current entry separately. Record each submission URL, date, status and
+review requirements. Do not call a pending submission a listing.
 
-## 2. Meet packages you didn't write (real-world corpus)
+Use this description:
 
-Synthetic fixtures prove the engine works; real traffic proves it's calibrated.
+> pkgxray checks packages before AI coding agents install them and returns cited
+> SAFE, REVIEW or BLOCK findings. Connect the public MCP endpoint without an API
+> key for bounded snippet and npm metadata/advisory checks. Use the local guard
+> for full archive scans and checked-archive install enforcement.
 
-- [x] **Run it against the npm top-N and publish the results.** The
-      [2026-07-19 run](https://pkgxray.ca/stats/2026-07-19-retuned) covered the
-      top 1,000 most-downloaded packages and published aggregate false-block and
-      recall results with reproducibility inputs and scope caveats.
-- [x] **Replay known-malicious corpora.** The committed
-      [benchmark corpus](../benchmark/) contains reduced malicious and benign
-      fixtures and gates recall and false blocks in CI. Continue expanding it
-      from responsibly disclosed samples.
-- [x] **Dogfood it in this repo's own CI** through the reusable audit and
-      release self-guard workflows. Continue using it in other projects on
-      packages you actually pull.
+Prepare Claude Code and Cursor listing submissions using their current rules.
+The existing [agent guide](integrations/coding-agents.md) covers direct setup;
+a directory listing is not a prerequisite for connecting.
 
-## 3. Get in front of the right rooms (audience)
+## Show the behavior
 
-pkgxray sits at the intersection of two active communities; both are reachable.
+Record a 30-second demo using the inert credential-theft fixture: an install
+attempt, the actual BLOCK and citations, then no installation. Label it synthetic.
+Do not imply that merely connecting hosted MCP intercepts every install.
+Do not reuse historical malware as a BLOCK demo: the recorded external run
+produced seven REVIEW holds and zero BLOCKs, with one extraction refusal.
 
-- [ ] **AI-agent / MCP builders** — the differentiator is "supply-chain
-      security *for agents*" (the MCP adapter, the prompt-injection layer, the
-      lethal-trifecta framing). Post the MCP-proxy runtime-gate story to the
-      MCP community, r/LocalLLaMA, and agent-framework Discords. A short
-      "here's an MCP server that rug-pulls its tool descriptions, here's
-      pkgxray catching it live" clip travels.
-- [ ] **Supply-chain / AppSec** — the differentiator is "static, no-execution,
-      evidence-only, zero-dep." That resonates with OpenSSF, the `npm`/registry
-      security crowd, and Show HN. Write it up honestly, including the stated
-      blind spot (post-install payloads) — the candor is credibility.
-- [ ] **One strong writeup, cross-posted.** A single technical post — "detecting
-      the delivery, not the wording: how we scan for prompt injection without an
-      LLM in the decision path" — anchored to the benchmark numbers, then
-      cross-posted (blog, Show HN, dev.to, lobste.rs, the relevant subreddits).
+After human feedback, post a short Show HN and r/node or r/ClaudeAI demonstration
+that follows each community’s rules. No posts or outreach have been sent in this
+implementation pass. Only publish incident commentary after checking the exact
+artifact; include version, hashes, findings, coverage and misses. If the result
+is weak, do not market it as a catch.
 
-## 4. Make feedback cheap and make it improve the tool (loops)
+Package the existing reusable CI check for GitHub Actions Marketplace after
+validating the action interface and Marketplace requirements. Until published,
+call it a reusable workflow, not a Marketplace listing.
 
-Every report should have somewhere to land and, ideally, a test it becomes.
+## Measure usage honestly
 
-- [x] **Issue templates for incorrect verdicts and private bypass reports.**
-      The public form handles safe-to-share false positives; suspected missed
-      detections, live malware, and bypasses route to private vulnerability
-      reporting. It collects the exact package, command, version, verdict, JSON
-      output, expected result, and reproduction needed for a regression fixture.
-- [ ] **A `--report`/copy-paste evidence bundle.** Let a user turn any verdict
-      into a shareable, reproducible `--format json` blob (already exists) with
-      a one-line "paste this into a new issue" nudge on `review`/`block`.
-- [ ] **Publish the benchmark results in the README** as a badge/table
-      (precision / recall / false-block count) generated from
-      `node benchmark/run.js --json`, so the calibration story is visible
-      without reading code.
-- [ ] **A `good first issue` on the corpus.** "Add a benign fixture for
-      <popular bundler output>" is a perfect low-risk contribution that
-      directly hardens calibration.
+Primary: weekly active MCP installations; secondary: repeat use and time to
+resolve a REVIEW. Do not count a client product name as a unique installation.
+Before adding identifiers, document consent, rotation, retention and opt-out;
+aggregate without storing source, package names, API keys or raw IPs.
 
-## 5. Credibility signals (do these before a big push)
+npm public download totals include automation and cannot identify our own CI.
+Avoid fetching pkgxray from npm in this repository’s CI when a local checkout or
+validated archive is available. Track unavoidable CI downloads separately and
+label any subtraction as an estimate. Stars are context, not adoption.
 
-- [x] Fill in `SECURITY.md` disclosure contact and response expectations.
-- [x] A 30-second asciinema/GIF of `guard` blocking an inert malicious fixture, at the
-      top of the README.
-- [x] Reach a tagged `1.0.0` with the [compatibility contract](compatibility.md)
-      honored — "it's stable" is a precondition for a security team adopting it.
-- [x] A short comparison ("how this differs from `npm audit` and OSV-Scanner")
-      that's honest about scope: local, static, zero-dep, agent-aware — not a
-      registry-scale reputation service.
-
----
-
-**Current next priorities:** finish MCP registry readiness without weakening its
-local trust boundary, exercise the integration guides against real hosts, and
-keep expanding the benign and malicious calibration corpus.
+Keep existing worktrees with unmerged or uncommitted work. Audit their status
+before archiving; folder count is not a reason to delete work.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Explain incomplete source coverage using its actual reasons rather than implying
+  package.json is missing. Coverage holds and verdicts remain enforced.
+- Replace the obsolete first-run demo with captured 1.4.0 SAFE, REVIEW and BLOCK
+  results; lead setup with the no-key MCP endpoint and document hosted processing.
+
 ## 1.5.0 (2026-11-29) — experimental signed npm dependency bundles
 
 - Add `pkgxray bundle prepare`, `verify`, `install` and `build`, retaining the standalone entrypoint.
@@ -10,7 +17,14 @@
 - Document the one-runner pilot, unsupported cases and offline revocation limits. Retain frozen acceptance contracts and measured baseline/candidate results.
 
 
-## 1.4.0 (2026-11-29) — optional Jev review
+## 1.4.0 (2026-11-29) — optional advisory integration
+
+Adds an experimental Jev advisory for users who explicitly enable it. It needs
+a TypeSafe key, sends selected source to their API, and never changes verdicts.
+Default scans continue to use the local engine.
+
+<details>
+<summary>Implementation details</summary>
 
 - Exclude the configured API key from Jev source/filename uploads, expand
   credential exclusions, reject invalid header keys, and prevent FIFO key-file
@@ -26,6 +40,8 @@
 - Add experimental hosted prompt-injection classification to CLI guard/evidence
   scans and opt-in MCP calls. Preview uploads without contacting TypeSafe. Jev
   results never affect static verdicts, approvals, promotion, or exit codes.
+
+</details>
 
 ## 1.3.0 (2026-11-24) — Compose, evidence review, and runtime guards
 

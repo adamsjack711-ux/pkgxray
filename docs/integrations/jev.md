@@ -1,19 +1,16 @@
 # Optional Jev review
 
-pkgxray 1.4.0 supports experimental, hosted prompt-injection classification with
-TypeSafe's Jev. Add `--jev-review` to a CLI `guard` or evidence scan. It requires
-`TYPESAFE_API_KEY` in the process environment. There are no new dependencies.
+**Experimental, off by default, and advisory only.** Jev never changes a verdict
+or authorizes an install. It requires a third-party TypeSafe API key and uploads
+selected source excerpts and file names to TypeSafe when explicitly enabled.
+Preview the upload with `--jev-review-dry-run` first.
 
-Jev is this project's only AI provider. There is no second model, AI fallback,
-or automatic provider substitution. Workarounds use deterministic code,
-bounded Jev questions, or human review.
+pkgxray’s maintainer uses Jev and has no employment, investment, sponsorship,
+referral, or other commercial relationship with TypeSafe.
 
-Jev runs in shadow mode: it adds an advisory report after the static decision.
-It does not change findings, verdicts, exit codes, approvals, receipts, promotion,
-or `.pkgxray.lock`. A low probability cannot clear a package, and a high one does
-not block it. Check the static decision as usual. CLI and MCP guard/evidence
-scans support it. The runtime proxy, lockfile audits, recheck, install and browser
-extension do not. Setting an API key alone never enables it.
+The default CLI source analysis runs locally. This optional hosted integration
+has only been evaluated on small synthetic sets; those results do not establish
+real-world detection accuracy. [Evaluation details](#recorded-synthetic-evaluation).
 
 ## Try the integration
 
