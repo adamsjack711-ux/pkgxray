@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — optional Jev review
+## 1.4.0 (unreleased) — optional Jev review
 
 - Exclude the configured API key from Jev source/filename uploads, expand
   credential exclusions, reject invalid header keys, and prevent FIFO key-file
@@ -17,7 +17,7 @@
   scans and opt-in MCP calls. Preview uploads without contacting TypeSafe. Jev
   results never affect static verdicts, approvals, promotion, or exit codes.
 
-## 1.3.0 (unreleased) — Compose, evidence review, and runtime guards
+## 1.3.0 (2026-11-24) — Compose, evidence review, and runtime guards
 
 - Add advisory, evidence-bound review plans to guard CLI and MCP output, with mandatory blockers and bounded retry guidance; plans never approve installation.
 - Compare fresh upgrade findings without hiding incomplete candidates or claiming absence when coverage is incomplete.

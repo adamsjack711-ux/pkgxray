@@ -1,8 +1,8 @@
 # pkgxray × hookshot — guard installs before they run
 
-These setup commands target release 1.3.0; use them after npm publication completes.
+These setup commands target release 1.4.0; use them after npm publication completes.
 
-For testing before publication, use the [packed candidate instructions](../../docs/testing-1.3.md). The published npm version remains 1.2.1.
+For testing before publication, use the [packed candidate instructions](../../docs/testing-1.3.md). The published npm version is 1.3.0.
 
 A [hookshot](https://github.com/CorridorSecurity/hookshot) hook binary that runs
 [pkgxray](https://github.com/adamsjack711-ux/pkgxray) supply-chain triage on
@@ -138,7 +138,7 @@ cd examples/pkgxray-guard
 go build -o pkgxray-guard .
 
 # 3. Install an exact pkgxray version for the long-lived hook process.
-npm install --global pkgxray@1.3.0
+npm install --global pkgxray@1.4.0
 pkgxray --version
 
 # 4. From the Hookshot repository root, build its installer and merge hooks.
