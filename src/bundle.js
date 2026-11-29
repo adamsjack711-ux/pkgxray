@@ -29,34 +29,41 @@ function fresh(doc, reason) {
   if (!Number.isFinite(Date.parse(doc?.issuedAt)) || Date.parse(doc.issuedAt) > now ||
       !Number.isFinite(Date.parse(doc?.validUntil)) || Date.parse(doc.validUntil) <= now) fail(reason);
 }
+const REQUIRED_PEERS_MODEL = "npm-required-peers-v1";
 async function policyAt(file) {
   const p = await json(file, "POLICY_MISSING"); fresh(p, "POLICY_STALE");
   if (p.schemaVersion !== 1 || typeof p.version !== "string" || !Array.isArray(p.allowedRegistries) ||
       !Array.isArray(p.scannerBuilds) || !Array.isArray(p.deniedNames) || !Array.isArray(p.revokedArtifacts) ||
       !Number.isSafeInteger(p.approvalMaxAgeSeconds) || p.approvalMaxAgeSeconds <= 0 || !p.scannerConfig) fail("UNSUPPORTED_INPUT");
+  if (p.dependencyModel !== undefined && p.dependencyModel !== REQUIRED_PEERS_MODEL) fail("UNSUPPORTED_INPUT");
   // Mutable freshness/revocation/scanner acceptance is checked separately, never weakens content policy.
   p.contentSha256 = artifact.fingerprint({ version: p.version, allowedRegistries: p.allowedRegistries,
-    scannerConfig: p.scannerConfig, deniedNames: p.deniedNames, approvalMaxAgeSeconds: p.approvalMaxAgeSeconds });
+    scannerConfig: p.scannerConfig, deniedNames: p.deniedNames, approvalMaxAgeSeconds: p.approvalMaxAgeSeconds,
+    ...(p.dependencyModel ? { dependencyModel: p.dependencyModel } : {}) });
   return p;
 }
 async function inputs(project, policy) {
   const manifestBytes = await regular(path.join(project, "package.json"));
   const lockBytes = await regular(path.join(project, "package-lock.json"));
   const manifest = JSON.parse(manifestBytes), lock = JSON.parse(lockBytes);
+  const requiredPeers = policy.dependencyModel === REQUIRED_PEERS_MODEL;
   if (lock.lockfileVersion !== 3) fail("UNSUPPORTED_INPUT");
   let packages;
   try { packages = validateLock(manifest, lock); } catch { fail("UNSUPPORTED_INPUT"); }
   for (const p of packages) {
     const url = new URL(p.entry.resolved);
     if (!policy.allowedRegistries.includes(url.origin) || url.search) fail("UNSUPPORTED_INPUT");
-    // v1 deliberately excludes platform-conditional/peer/workspace resolution.
-    if (p.entry.optional || p.entry.os || p.entry.cpu || p.entry.peerDependencies || p.entry.peerDependenciesMeta) fail("UNSUPPORTED_INPUT");
+    // Required peers are a separately opted-in, policy-bound capability.
+    // Optional/platform/workspace resolution remains deliberately unsupported.
+    if (p.entry.optional || p.entry.os || p.entry.cpu || p.entry.libc ||
+        (!requiredPeers && p.entry.peerDependencies) || p.entry.peerDependenciesMeta !== undefined) fail("UNSUPPORTED_INPUT");
   }
   // Full required graph, including hoisted and nested dependencies. npm additionally
   // validates ranges during offline staging; missing nodes fail before acquisition.
-  for (const field of ["dependencies", "devDependencies"]) {
+  for (const field of ["dependencies", "devDependencies", ...(requiredPeers ? ["peerDependencies"] : [])]) {
     if (artifact.fingerprint(manifest[field] || {}) !== artifact.fingerprint(lock.packages[""][field] || {})) fail("DEPENDENCY_SET_MISMATCH");
   }
+  if (lock.packages[""].peerDependenciesMeta !== undefined || lock.packages[""].optionalDependencies) fail("UNSUPPORTED_INPUT");
   const byLocation = new Map(packages.map(p => [p.location, p]));
   function resolve(from, name) {
     let location = from;
@@ -67,10 +74,19 @@ async function inputs(project, policy) {
     }
   }
   for (const [from, m] of [["", manifest], ...packages.map(p => [p.location, p.entry])]) {
-    if (m.optionalDependencies || m.peerDependencies || m.workspaces) fail("UNSUPPORTED_INPUT");
+    if (m.optionalDependencies || (!requiredPeers && m.peerDependencies) || m.peerDependenciesMeta !== undefined || m.workspaces) fail("UNSUPPORTED_INPUT");
     for (const [name, spec] of Object.entries({ ...m.dependencies, ...(from ? {} : m.devDependencies) })) {
       if (!npmRange.validRange(spec)) fail("UNSUPPORTED_INPUT");
       const target = resolve(from, name);
+      if (!target || !npmRange.satisfies(target.version, spec)) fail("DEPENDENCY_SET_MISMATCH");
+    }
+    // A package must consume a peer in its parent's dependency context. A
+    // private child under that package cannot satisfy its peer contract.
+    const parentIndex = from.lastIndexOf("/node_modules/");
+    const peerContext = parentIndex < 0 ? "" : from.slice(0, parentIndex);
+    for (const [name, spec] of Object.entries(requiredPeers ? m.peerDependencies || {} : {})) {
+      if (!npmRange.validRange(spec)) fail("UNSUPPORTED_INPUT");
+      const target = resolve(peerContext, name);
       if (!target || !npmRange.satisfies(target.version, spec)) fail("DEPENDENCY_SET_MISMATCH");
     }
   }
@@ -143,7 +159,10 @@ async function prepare(options) {
       const packageManifest = await json(path.join(scan.stagedPath, "package.json"));
       if (packageManifest.name !== p.name || packageManifest.version !== p.version ||
           artifact.fingerprint(packageManifest.dependencies || {}) !== artifact.fingerprint(p.entry.dependencies || {}) ||
-          packageManifest.optionalDependencies || packageManifest.peerDependencies || packageManifest.workspaces ||
+          artifact.fingerprint(packageManifest.peerDependencies || {}) !== artifact.fingerprint(p.entry.peerDependencies || {}) ||
+          packageManifest.optionalDependencies || packageManifest.peerDependenciesMeta !== undefined ||
+          (!policy.dependencyModel && packageManifest.peerDependencies) || packageManifest.workspaces ||
+          packageManifest.os || packageManifest.cpu || packageManifest.libc ||
           packageManifest.bundledDependencies || packageManifest.bundleDependencies) fail("DEPENDENCY_SET_MISMATCH");
       const d = { location: p.location, name: p.name, version: p.version, resolved: p.entry.resolved,
         integrity: p.entry.integrity, archiveSha256: verified.sha256, approval: scan.approval };
@@ -172,7 +191,7 @@ async function prepare(options) {
       await options.onDecision?.({ decision: "allow", reason: "ARTIFACT_APPROVED", artifactSha256: d.archiveSha256 });
     }
     const now = new Date().toISOString();
-    const body = { schemaVersion: 1, manifestSha256: input.manifestSha256, lockfileSha256: input.lockfileSha256,
+    const body = { schemaVersion: 1, ...(policy.dependencyModel ? { dependencyModel: policy.dependencyModel } : {}), manifestSha256: input.manifestSha256, lockfileSha256: input.lockfileSha256,
       policySha256: policy.contentSha256, policyVersion: policy.version, scannerBuildId: artifact.BUILD_ID,
       evidenceSha256: artifact.fingerprint(evidence), issuedAt: now,
       validUntil: new Date(Math.min(Date.parse(policy.validUntil), Date.parse(evidence.validUntil), Date.now() + policy.approvalMaxAgeSeconds * 1000,
@@ -207,10 +226,11 @@ async function verify(options) {
   if (!valid) fail("SIGNATURE_INVALID");
   const body = envelope.body;
   if (envelope.format !== "pkgxray-npm-bundle-v1" || body?.schemaVersion !== 1 || !Array.isArray(body.dependencies)) fail("UNSUPPORTED_INPUT");
+  if (body.dependencyModel !== undefined && body.dependencyModel !== REQUIRED_PEERS_MODEL) fail("UNSUPPORTED_INPUT");
   fresh(body, "BUNDLE_EXPIRED");
   const policy = await policyAt(options.policy);
   if (!policy.scannerBuilds.includes(body.scannerBuildId) || body.scannerBuildId !== artifact.BUILD_ID) fail("SCANNER_UNTRUSTED");
-  if (body.policySha256 !== policy.contentSha256 || body.policyVersion !== policy.version) fail("POLICY_MISMATCH");
+  if (body.policySha256 !== policy.contentSha256 || body.policyVersion !== policy.version || body.dependencyModel !== policy.dependencyModel) fail("POLICY_MISMATCH");
   const input = await inputs(options.project, policy);
   if (input.manifestSha256 !== body.manifestSha256) fail("PROJECT_MANIFEST_MISMATCH");
   if (input.lockfileSha256 !== body.lockfileSha256) fail("LOCKFILE_MISMATCH");

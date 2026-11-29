@@ -9,49 +9,38 @@ ROOT,SUITE,IMAGE,run,frozen=base.ROOT,base.SUITE,base.IMAGE,base.run,base.frozen
 def main():
  matrix=frozen(ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json')
  matrix={**matrix,'cases':[{**c,'compat':True,'jevMode':'off','entry':'main'}for c in matrix['cases']]}
- v2=False
  source_override=os.environ.get('PKGXRAY_SOURCE_COMMIT')
  label=sys.argv[1] if len(sys.argv)>1 else 'iteration-1'
  reportdir=ROOT/'validation/v2-bundle-portability'/label;reportdir.mkdir(parents=True,exist_ok=True)
  assert not (reportdir/'results.json').exists(),'Do not overwrite evidence'
  shared=pathlib.Path.home()/'.cache/pkgxray-bundle-pilot';shared.mkdir(parents=True,exist_ok=True)
  out=pathlib.Path(tempfile.mkdtemp(prefix=label+'-',dir=shared))
- timing=os.environ.get('PKGXRAY_TIMING')
- if timing:
-  assert timing in ['baseline-core','candidate']
-  positives=[c for c in matrix['cases'] if c['id'] in ['install-direct-clean','install-direct-warm','install-transitive-clean','install-transitive-warm']]
-  matrix={**matrix,'cases':[{**c,'id':c['id']+'-repeat-'+str(i)} for i in range(1,4) for c in positives]}
  scanner=out/'scanner';scanner.mkdir()
  for name in ['src','bin','components/compose']:
   shutil.copytree(ROOT/name,scanner/name,ignore=shutil.ignore_patterns('node_modules','.git','dist'))
  shutil.copy2(ROOT/'package.json',scanner/'package.json')
- if timing=='baseline-core' or source_override:
+ if source_override:
   shutil.rmtree(scanner);scanner.mkdir()
-  archive=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=tar',source_override or matrix['baselineCommit'],'src','bin','package.json','components/compose'])
+  archive=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=tar',source_override,'src','bin','package.json','components/compose'])
   subprocess.run(['tar','-xf','-','-C',str(scanner)],input=archive,check=True)
- mutant=os.environ.get('PKGXRAY_TEST_MUTANT')
- targets={'signature':'verify-signature-altered','archive':'verify-archive-altered','revocation':'verify-receipt-revoked','absent-bundle':'build-bundle-missing','range-check':'range-direct-outside'}
+ mutant=os.environ.get('PKGXRAY_COMPAT_MUTANT')
  if mutant:
+  targets={'peer-context':'peer-refuse-private-child','peer-range':'peer-refuse-incompatible','peer-metadata':'peer-archive-lock-metadata-mismatch'}
   assert mutant in targets
   file=scanner/'src/bundle.js';text=file.read_text()
   changes={
-   'range-check': [('if (!target || !npmRange.satisfies(target.version, spec))','if (!target)')],
-   'signature': [('if (!valid) fail("SIGNATURE_INVALID");','if (false) fail("SIGNATURE_INVALID");')],
-   'archive': [('try { verified = await artifact.verifyFile(file, d.integrity); }','try { verified = {sha256:d.archiveSha256}; }')],
-   'revocation': [('if (policy.revokedArtifacts.includes(d.archiveSha256))','if (false)')],
-   'absent-bundle': [('const result = await install(options);','const result = { reason: "INSTALL_APPROVED" };')]
+   'peer-context':('const target = resolve(peerContext, name);','const target = resolve(from, name);'),
+   'peer-range':('const target = resolve(peerContext, name);\n      if (!target || !npmRange.satisfies(target.version, spec))','const target = resolve(peerContext, name);\n      if (!target)'),
+   'peer-metadata':('artifact.fingerprint(packageManifest.peerDependencies || {}) !== artifact.fingerprint(p.entry.peerDependencies || {}) ||','false ||')
   }
-  for before,after in changes[mutant]:
-   assert before in text; text=text.replace(before,after)
-  file.write_text(text)
+  before,after=changes[mutant];assert before in text;text=text.replace(before,after);file.write_text(text)
   matrix={**matrix,'cases':[c for c in matrix['cases'] if c['id']==targets[mutant]]}
-
- source_commit=source_override or (matrix['baselineCommit'] if timing=='baseline-core' else run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip())
+ source_commit=source_override or run(['git','-C',str(ROOT),'rev-parse','HEAD']).stdout.strip()
  source_build=run(['node','-e',f'console.log(require({json.dumps(str(scanner/"src/artifact.js"))}).BUILD_ID)']).stdout.strip()
  registry=out/'registry';registry.mkdir();control=out/'control';control.mkdir()
  public=out/'public';public.mkdir()
  def mount(a,b,ro=False):return ['-v',str(a)+':'+b+(':ro' if ro else '')]
- common=[*mount(ROOT/'ci/npm-bundle-compat-v1','/suite-compat',True),*mount(ROOT/'ci/npm-bundle-v2','/suite-v2',True),*mount(SUITE,'/suite',True),*mount(registry,'/registry'),*mount(control,'/control')]
+ common=[*mount(ROOT/'ci/npm-bundle-compat-v1','/suite-compat',True),*mount(SUITE,'/suite',True),*mount(registry,'/registry'),*mount(control,'/control')]
  net='pkgxray-bundle-'+uuid.uuid4().hex[:10];cid=None;rows=[]
  def setup(work,scenario):
   work.mkdir(parents=True);(work/'home').mkdir()
@@ -62,7 +51,6 @@ def main():
   run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite-compat/setup-case.js','project'])
   run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),*mount(scanner,'/scanner',True),'--entrypoint','node',IMAGE,'/suite/candidate-setup.js'])
   run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite-compat/setup-case.js','operator'])
-  if scenario.get('v2'):run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite-v2/setup-case.js'])
  def execute(work,network,entry=None,protected=False):
   # Only public CA is mounted into unprivileged jobs; private signing key is
   # present only in explicit online preparation and removed before offline work.
@@ -81,20 +69,18 @@ def main():
   registry_ip=json.loads(run(['docker','inspect',cid]).stdout)[0]['NetworkSettings']['Networks'][net]['IPAddress']
   time.sleep(.3)
   for c in matrix['cases']:
-   work=out/c['id'];scenario={**c,'candidate':True,'timingBaseline':timing=='baseline-core','tree':c['fixture'],'cache':c.get('cache','cold'),'mutation':c.get('mutation','registry-outage' if c['id']=='prepare-registry-outage' else 'none')}
+   work=out/c['id'];scenario={**c,'candidate':True,'tree':c['fixture'],'cache':c.get('cache','cold'),'mutation':c.get('mutation','registry-outage' if c['id']=='prepare-registry-outage' else 'none')}
    setup(work,scenario)
    if c['stage'] not in ['prepare','jev']:
     # Preparation is explicitly online, before removing all network capability.
-    prep=execute(work,net,'/suite/prepare-timing-baseline.js' if timing=='baseline-core' else '/suite/prepare-bundle.js')
+    prep=execute(work,net,'/suite/prepare-bundle.js')
     if prep.returncode:
      if source_override:
       row={'id':c['id'],'stage':c['stage'],'expected':c['expected'],'status':'unsupported','setupExit':prep.returncode,'setupReason':prep.stderr.strip(),'passed':False,'skipped':False,'previousUnchanged':(work/'project/node_modules/PREVIOUS').exists()}
       rows.append(row);print(json.dumps(row),flush=True)
       continue
      raise RuntimeError('Preparation failed '+c['id']+': '+prep.stderr[-2000:]+prep.stdout[-1000:])
-    if timing=='baseline-core':(work/'operator/signing.key').unlink()
-    else:run(['docker','run','--rm','--network','none',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite/mutate-case.js'])
-    if c.get('v2'):run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite-v2/mutate-case.js'])
+    run(['docker','run','--rm','--network','none',*mount(SUITE,'/suite',True),*mount(scanner,'/scanner',True),*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite/mutate-case.js'])
     run(['docker','run','--rm','--network','none',*common,*mount(work,'/work'),'--entrypoint','node',IMAGE,'/suite-compat/setup-case.js','mutate'])
    # Operator data becomes read-only to the unprivileged build. No real credentials.
    run(['docker','run','--rm','--network','none',*mount(work,'/work'),'--entrypoint','sh',IMAGE,'-c','chown -R 1000:1000 /work; chown -R 0:0 /work/operator; chmod -R a+rX /work/operator; if test -f /work/operator/signing.key; then chown 1000:1000 /work/operator/signing.key; chmod 600 /work/operator/signing.key; fi'])
@@ -140,6 +126,7 @@ def main():
    from urllib.parse import urlparse
    allowed_paths={urlparse(e['resolved']).path for loc,e in lock_json['packages'].items() if loc and 'resolved'in e}
    exact_fetch=all(req['path'] in allowed_paths for req in registry_requests) if c.get('compat') else True
+   preflight_no_fetch=not registry_requests if c['stage']=='prepare' and (c['kind'] in ['missing','incompatible','nearest-shadow','private-child','optional','workspace','platform'] or not c['capability']) else True
    reasonpass=receipt.get('reason')==expected['reason']
    runtimepass=result.get('uid')==1000 and result.get('capabilities')=='0000000000000000' and result.get('noNewPrivileges')=='1' and result.get('operatorMountReadOnly') is True
    if c['stage'] not in ['prepare','jev']:runtimepass=runtimepass and result.get('signingKeyAbsent') is True
@@ -148,13 +135,13 @@ def main():
    redactionpass='SYNTHETIC_SECRET_SENTINEL_18273645' not in metadata and 'PRIVATE KEY' not in metadata
    if c['id'].startswith('jev-install-parity-'):
     count=json.loads((work/'prepared.json').read_text())['requests'];advicepass=advicepass and ((count==0) if c['jevMode']=='off' else count>0)
-   row={'id':c['id'],'stage':c['stage'],'expected':expected,'actualExit':result['exitCode'],'actualReason':receipt.get('reason'),'reasonPass':reasonpass,'filesystemPass':fspass,'exactLockedFetchOnly':exact_fetch,'registryRequests':registry_requests if c.get('compat') else None,'runtimePass':runtimepass,'metadataRedacted':redactionpass,'networkPass':networkpass,'inetAttempts':len(attempts),'lifecycleRan':lifecycle,'buildRan':build,'buildInvoked':build_invoked,'installedApprovedTree':installed,'previousUnchanged':unchanged,'passed':result['exitCode']==expected['exitCode'] and reasonpass and fspass and networkpass and advicepass and runtimepass and redactionpass and exact_fetch,'skipped':False,'elapsedMs':result.get('elapsedMs'),'advice':advice,'preparation':json.loads((work/'prepared.json').read_text()) if (work/'prepared.json').exists() else None,'audit':receipt,'stderr':result.get('stderr','')[-1000:]}
+   row={'id':c['id'],'stage':c['stage'],'expected':expected,'actualExit':result['exitCode'],'actualReason':receipt.get('reason'),'reasonPass':reasonpass,'filesystemPass':fspass,'exactLockedFetchOnly':exact_fetch,'preflightNoFetch':preflight_no_fetch,'registryRequests':registry_requests if c.get('compat') else None,'runtimePass':runtimepass,'metadataRedacted':redactionpass,'networkPass':networkpass,'inetAttempts':len(attempts),'lifecycleRan':lifecycle,'buildRan':build,'buildInvoked':build_invoked,'installedApprovedTree':installed,'previousUnchanged':unchanged,'passed':result['exitCode']==expected['exitCode'] and reasonpass and fspass and networkpass and advicepass and runtimepass and redactionpass and exact_fetch and preflight_no_fetch,'skipped':False,'elapsedMs':result.get('elapsedMs'),'advice':advice,'preparation':json.loads((work/'prepared.json').read_text()) if (work/'prepared.json').exists() else None,'audit':receipt,'stderr':result.get('stderr','')[-1000:]}
    if (work/'bundle').exists():row['bundleBytes']=sum(p.stat().st_size for p in (work/'bundle').rglob('*') if p.is_file())
    rows.append(row);print(json.dumps({'id':c['id'],'passed':row['passed'],'reason':row['actualReason'],'exit':row['actualExit']}),flush=True)
    # Persist partial evidence even if a subsequent fixture fails.
-   report={'timingComparator':timing,'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'sourceDirty':bool(run(['git','-C',str(ROOT),'status','--porcelain']).stdout.strip()),'matrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
    (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
-   report={'timingComparator':timing,'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'matrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json').read_bytes()).hexdigest(),'v2MatrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-v2/matrix-v2.json').read_bytes()).hexdigest() if v2 else None,'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
+   report={'mutant':mutant,'sourceCommit':source_commit,'sourceBuildId':source_build,'matrixSha256':hashlib.sha256((ROOT/'ci/npm-bundle-compat-v1/matrix-v1.json').read_bytes()).hexdigest(),'imageId':run(['docker','image','inspect',IMAGE,'--format','{{.Id}}']).stdout.strip(),'workRoot':str(out),'rows':rows}
   (reportdir/'results.json').write_text(json.dumps(report,indent=2)+'\n')
  finally:
   if cid:run(['docker','rm','-f',cid],check=False)
