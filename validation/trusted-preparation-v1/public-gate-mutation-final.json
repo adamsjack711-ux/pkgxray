@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Host-only benign public-document-gate mutation sensitivity",
+  "sourceCommit": "d88cb95a41a1454a0528418d97bb441fad35bf3a",
+  "contractSha256": "033f51826482e9d41e99e3c75b17e91a7780c838b3192c459e99711872440594",
+  "fixtureModuleSha256": "2f220dff115c75be30e69078c6933cd2382b6458039fb73967d9d90e16d05bfc",
+  "originalPublicGateSha256": "6d4798cceb7ab82aec4225cd7d6d056b1c575841d923dafe3c684275aee52ba3",
+  "mutantPublicGateSha256": "029313c9cd46a9ec73fcb8936732dd1c03dbc3993b6d18e619bb74ea7c448ba1",
+  "platform": "darwin",
+  "uid": 501,
+  "observedAt": "2026-11-29T21:00:04.656Z",
+  "networkConfinementMeasured": false,
+  "linuxRunnerEvidence": false,
+  "frozenContractModified": false,
+  "rootSourceModified": false,
+  "controls": {
+    "passed": 1,
+    "total": 1
+  },
+  "mutants": {
+    "detected": 1,
+    "total": 1,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "mode": "current",
+      "caseId": "TP-018",
+      "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+      "expected": {
+        "exit": 3,
+        "reason": "PREP_PUBLIC_INVALID",
+        "outputExists": false,
+        "privateMaterialPublished": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PREP_PUBLIC_INVALID",
+        "kitExists": false,
+        "privateSentinelPublished": false,
+        "installationApproved": false,
+        "evidenceOnly": true,
+        "structuredStdout": true,
+        "stderrEmpty": true
+      },
+      "expectedMatched": true,
+      "inputTreeUnchanged": true,
+      "rawStdoutRetained": false,
+      "privateFixtureRetained": false
+    },
+    {
+      "mode": "public-document-gate-removed",
+      "caseId": "TP-018",
+      "preparerBuildId": "fb2b372ff20c96feac1797c58fb04eabdd227277d2d8d44c8fa02895cd3dc190",
+      "expected": {
+        "exit": 3,
+        "reason": "PREP_PUBLIC_INVALID",
+        "outputExists": false,
+        "privateMaterialPublished": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "PREP_KIT_CREATED",
+        "kitExists": true,
+        "privateSentinelPublished": true,
+        "installationApproved": false,
+        "evidenceOnly": true,
+        "structuredStdout": true,
+        "stderrEmpty": true
+      },
+      "expectedMatched": false,
+      "inputTreeUnchanged": true,
+      "rawStdoutRetained": false,
+      "privateFixtureRetained": false
+    }
+  ]
+}

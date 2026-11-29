@@ -1,0 +1,32 @@
+✖ TPR-002 source trust revocation before first inventory cannot publish older active trust (710.973833ms)
+ℹ {"caseId":"TPR-002","changed":true,"actualReason":"PREP_KIT_CREATED","outputExists":true,"currentStatus":"revoked","publishedStatus":"active"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.624209
+
+✖ failing tests:
+
+test at test/trusted-preparation-source-trust.test.js:11:1
+✖ TPR-002 source trust revocation before first inventory cannot publish older active trust (710.973833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'PREP_KIT_CREATED'
+  - 'PREP_INPUT_INVALID'
+          ^
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/test/trusted-preparation-source-trust.test.js:34:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PREP_KIT_CREATED',
+    expected: 'PREP_INPUT_INVALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

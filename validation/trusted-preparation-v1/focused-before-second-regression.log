@@ -1,0 +1,34 @@
+✔ fixed Linux preparation runtime accepts matching nonroot host UID/GID (1.975875ms)
+✔ root or mismatched real/effective/saved/filesystem UID/GID cannot sign (0.590875ms)
+✔ every capability set and no-new-privileges are mandatory (0.335791ms)
+✔ required root/source/input read-only mounts cannot be missing or writable (0.524209ms)
+✔ nested writable mounts and extra host mounts including virtual descendants are refused (0.693208ms)
+✔ virtual filesystem mount types and writable output are checked (0.362958ms)
+✔ network interface or unavailable network observations refuse signing (0.125541ms)
+✔ fixed executable, job path, argument count and Linux platform are required (0.106833ms)
+✔ only fixed child environment is accepted, including NODE/GIT/credential absence (0.223083ms)
+✔ malformed or duplicated boundary evidence cannot imply a protected runtime (0.202625ms)
+✔ direct host invocation refuses structurally without secret/path diagnostics (50.384958ms)
+✔ TPR-001 expiry during final cleanup refuses without publishing a kit (724.070708ms)
+ℹ {"caseId":"TPR-001","advanced":true,"actualReason":"PREP_TRUST_INVALID","outputExists":false}
+✔ returns exact canonical public documents, original bytes and independent byte digests (20.862417ms)
+✔ private or unknown fields are rejected in every copied document and signer (9.986084ms)
+✔ private PEM, appended private PEM or prose and noncanonical PEM are refused (9.71575ms)
+✔ unused signers cannot hide extra private fields or appended key material (4.964958ms)
+✔ only canonical Ed25519 public keys are supported (2.419125ms)
+✔ top-level freshness and canonical ISO intervals fail closed (6.111125ms)
+✔ valid expired and revoked rotation records remain public without selecting them (1.980667ms)
+✔ review policy license labels and category/evidence namespaces cannot carry arbitrary strings (9.159041ms)
+✔ signer record dates still require canonical nonempty intervals (5.547375ms)
+✔ scanner build IDs, exact configuration and maximum age are bounded (10.739416ms)
+✔ signer identifiers, statuses, purposes and record counts are bounded (11.276084ms)
+✔ revocations must be unique bounded exact digests (11.374542ms)
+✔ duplicate JSON keys and source-file aliases do not enter a kit (2.51975ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 786.877791

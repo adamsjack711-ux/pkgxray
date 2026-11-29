@@ -1,0 +1,38 @@
+✔ trusted preparation freezes20 cases with five creations and15 refusals (0.97ms)
+✔ trusted preparation fixtures have portable tar bytes and private input key permissions (289.26525ms)
+✔ fixed Linux preparation runtime accepts matching nonroot host UID/GID (1.974125ms)
+✔ root or mismatched real/effective/saved/filesystem UID/GID cannot sign (0.577833ms)
+✔ every capability set and no-new-privileges are mandatory (0.353292ms)
+✔ required root/source/input read-only mounts cannot be missing or writable (1.066417ms)
+✔ nested writable mounts and extra host mounts including virtual descendants are refused (0.392083ms)
+✔ virtual filesystem mount types and writable output are checked (0.49425ms)
+✔ network interface or unavailable network observations refuse signing (0.166458ms)
+✔ fixed executable, job path, argument count and Linux platform are required (0.115209ms)
+✔ only fixed child environment is accepted, including NODE/GIT/credential absence (0.410666ms)
+✔ malformed or duplicated boundary evidence cannot imply a protected runtime (0.228625ms)
+✔ direct host invocation refuses structurally without secret/path diagnostics (48.618167ms)
+✔ TPR-001 expiry during final cleanup refuses without publishing a kit (821.010583ms)
+ℹ {"caseId":"TPR-001","advanced":true,"actualReason":"PREP_TRUST_INVALID","outputExists":false}
+✔ returns exact canonical public documents, original bytes and independent byte digests (21.965916ms)
+✔ private or unknown fields are rejected in every copied document and signer (11.585458ms)
+✔ private PEM, appended private PEM or prose and noncanonical PEM are refused (12.111166ms)
+✔ unused signers cannot hide extra private fields or appended key material (5.542083ms)
+✔ only canonical Ed25519 public keys are supported (2.443958ms)
+✔ top-level freshness and canonical ISO intervals fail closed (7.277ms)
+✔ valid expired and revoked rotation records remain public without selecting them (2.271709ms)
+✔ review policy license labels and category/evidence namespaces cannot carry arbitrary strings (10.817959ms)
+✔ signer record dates still require canonical nonempty intervals (6.252417ms)
+✔ scanner build IDs, exact configuration and maximum age are bounded (14.077166ms)
+✔ signer identifiers, statuses, purposes and record counts are bounded (13.41875ms)
+✔ revocations must be unique bounded exact digests (13.035ms)
+✔ duplicate JSON keys and source-file aliases do not enter a kit (2.880792ms)
+✔ TPR-002 source trust revocation before first inventory cannot publish older active trust (811.191583ms)
+ℹ {"caseId":"TPR-002","changed":true,"actualReason":"PREP_INPUT_INVALID","outputExists":false,"currentStatus":"revoked","publishedStatus":null}
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 886.435208

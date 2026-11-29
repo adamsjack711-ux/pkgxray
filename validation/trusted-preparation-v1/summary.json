@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "scope": "One local Linux arm64 fixture runner; staged-archive preparation and keyless dependency review only.",
+  "sourceCommits": [
+    "d88cb95a41a1454a0528418d97bb441fad35bf3a"
+  ],
+  "baseline": {
+    "sourceCommit": "1c5c6e68714674083f2c11a6e976fc90f5f5bf6a",
+    "passed": 0,
+    "total": 20,
+    "unsupported": 20,
+    "skipped": 0
+  },
+  "candidate": {
+    "runs": [
+      {
+        "passed": 20,
+        "total": 20,
+        "unsupported": 0,
+        "skipped": 0
+      },
+      {
+        "passed": 20,
+        "total": 20,
+        "unsupported": 0,
+        "skipped": 0
+      },
+      {
+        "passed": 20,
+        "total": 20,
+        "unsupported": 0,
+        "skipped": 0
+      }
+    ],
+    "matchedCases": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "approvedReviews": {
+      "numerator": 9,
+      "denominator": 9
+    },
+    "successfulEvidencePreparations": {
+      "numerator": 15,
+      "denominator": 15
+    },
+    "negativeCasesRefused": {
+      "numerator": 51,
+      "denominator": 51
+    },
+    "unauthorizedReviewSuccesses": {
+      "numerator": 0,
+      "denominator": 51
+    },
+    "expectedAuditReasons": {
+      "numerator": 75,
+      "denominator": 75
+    },
+    "networkFreeTraces": {
+      "numerator": 75,
+      "denominator": 75
+    },
+    "boundedExecutions": {
+      "numerator": 75,
+      "denominator": 75
+    },
+    "unchangedInputTrees": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "absentLifecycleMarkers": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "publicPrivacyChecks": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "skipped": 0
+  },
+  "timing": {
+    "units": "milliseconds, Docker invocation wall time including startup; tiny fixtures, not the frozen 100-dependency workload or added install latency",
+    "preparationAll": {
+      "samples": 60,
+      "p95": 2263.480707999999
+    },
+    "preparationSuccessful": {
+      "samples": 15,
+      "p95": 2357.955958
+    },
+    "keylessReview": {
+      "samples": 15,
+      "p95": 1325.4071669999994
+    }
+  },
+  "size": {
+    "units": "uncompressed bytes for seven-file public review kit, not a dependency archive bundle",
+    "samples": 15,
+    "min": 14674,
+    "p95": 22380,
+    "max": 22380
+  },
+  "componentIds": {
+    "scanner": "b53f08ea8f978b8e0e15a70c86b9af18d62febc6102f41b96214aada45c01e73",
+    "controller": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+    "preparer": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651"
+  },
+  "images": {
+    "producer": {
+      "name": "pkgxray-trusted-preparation:local",
+      "id": "sha256:b570237461fa4288f544f4f28f763ccb68175a778d6c562914c43244d72dcdd4",
+      "architecture": "arm64"
+    },
+    "verifier": {
+      "name": "pkgxray-protected-pr:local",
+      "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+      "architecture": "arm64"
+    }
+  }
+}

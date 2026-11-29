@@ -1,0 +1,32 @@
+✖ TPR-001 expiry during final cleanup refuses without publishing a kit (714.434709ms)
+ℹ {"caseId":"TPR-001","advanced":true,"actualReason":"PREP_KIT_CREATED","outputExists":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 776.205417
+
+✖ failing tests:
+
+test at test/trusted-preparation-expiry.test.js:11:1
+✖ TPR-001 expiry during final cleanup refuses without publishing a kit (714.434709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'PREP_KIT_CREATED'
+  - 'PREP_TRUST_INVALID'
+          ^
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-trusted-preparation/test/trusted-preparation-expiry.test.js:32:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PREP_KIT_CREATED',
+    expected: 'PREP_TRUST_INVALID',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
