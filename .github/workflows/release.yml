@@ -40,6 +40,8 @@ permissions:
 
 jobs:
   validate:
+    # Action-only releases use their own tags and do not republish the npm CLI.
+    if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'action-')
     runs-on: ubuntu-latest
     outputs:
       archive-sha256: ${{ steps.digest.outputs.sha256 }}
