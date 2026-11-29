@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "python-public-eight-v1",
+  "cohortSha256": "995c0f1a257b2250d41cd34dcf5462ba05f41fb681b325ec5a354aeafac0654f",
+  "mode": "network-static-scan",
+  "selection": "Eight declared exact-version public PyPI controls; one wheel each using the existing universal-wheel preference. No replacement on acquisition or scan failure and no selection by verdict.",
+  "labelPolicy": "Established-package controls selected before scanning; assumed/unlabelled, not independently certified benign. No false-positive rate, recall, prevalence or detection-accuracy denominator.",
+  "sourceContentReturned": false,
+  "packageCodeExecuted": false,
+  "packagesInstalled": false,
+  "jevRequested": false,
+  "engine": {
+    "name": "pkgxray",
+    "version": "1.5.1",
+    "buildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e"
+  },
+  "nodeVersion": "v26.8.2",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "runnerSha256": "ae379e3c75c96a7a7d0f4cc5f264310b065e7abd27e67b1f1f4f02830a75658d",
+  "startedAt": "2026-11-29T23:49:22.535Z",
+  "rows": [
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "reference": "pypi:six@1.17.0",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "six-1.17.0-py2.py3-none-any.whl",
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+        "registryIntegrity": "sha256-RyHzke2QVB/drKtaz5R6oNPcfSey4ejtor6JcFhsMnQ=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "six-1.17.0.dist-info/RECORD",
+          "filesVerified": 5,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 5,
+        "inventoryFiles": 6,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "six-1.17.0.dist-info/METADATA",
+        "six-1.17.0.dist-info/RECORD",
+        "six-1.17.0.dist-info/WHEEL",
+        "six-1.17.0.dist-info/top_level.txt",
+        "six.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "six.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "packaging",
+      "version": "24.2",
+      "reference": "pypi:packaging@24.2",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "packaging-24.2-py3-none-any.whl",
+        "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+        "registryIntegrity": "sha256-CauxvM0mXAH0o6o/en2wZLNlFNLLoZovaU/mFQRRp1k=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "packaging-24.2.dist-info/RECORD",
+          "filesVerified": 22,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 19,
+        "inventoryFiles": 23,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "packaging-24.2.dist-info/METADATA",
+        "packaging-24.2.dist-info/RECORD",
+        "packaging-24.2.dist-info/WHEEL",
+        "packaging/__init__.py",
+        "packaging/_elffile.py",
+        "packaging/_manylinux.py",
+        "packaging/_musllinux.py",
+        "packaging/_parser.py",
+        "packaging/_structures.py",
+        "packaging/_tokenizer.py",
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/_spdx.py",
+        "packaging/markers.py",
+        "packaging/metadata.py",
+        "packaging/requirements.py",
+        "packaging/specifiers.py",
+        "packaging/tags.py",
+        "packaging/utils.py",
+        "packaging/version.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "packaging/__init__.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "attrs",
+      "version": "24.3.0",
+      "reference": "pypi:attrs@24.3.0",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "attrs-24.3.0-py3-none-any.whl",
+        "sha256": "ac96cd038792094f438ad1f6ff80837353805ac950cd2aa0e0625ef19850c308",
+        "registryIntegrity": "sha256-rJbNA4eSCU9DitH2/4CDc1OAWslQzSqg4GJe8ZhQwwg=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "attrs-24.3.0.dist-info/RECORD",
+          "filesVerified": 34,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 32,
+        "inventoryFiles": 35,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "attr/__init__.py",
+        "attr/__init__.pyi",
+        "attr/_cmp.py",
+        "attr/_cmp.pyi",
+        "attr/_compat.py",
+        "attr/_config.py",
+        "attr/_funcs.py",
+        "attr/_make.py",
+        "attr/_next_gen.py",
+        "attr/_typing_compat.pyi",
+        "attr/_version_info.py",
+        "attr/_version_info.pyi",
+        "attr/converters.py",
+        "attr/converters.pyi",
+        "attr/exceptions.py",
+        "attr/exceptions.pyi",
+        "attr/filters.py",
+        "attr/filters.pyi",
+        "attr/setters.py",
+        "attr/setters.pyi",
+        "attr/validators.py",
+        "attr/validators.pyi",
+        "attrs-24.3.0.dist-info/METADATA",
+        "attrs-24.3.0.dist-info/RECORD",
+        "attrs-24.3.0.dist-info/WHEEL",
+        "attrs/__init__.py",
+        "attrs/__init__.pyi",
+        "attrs/converters.py",
+        "attrs/exceptions.py",
+        "attrs/filters.py",
+        "attrs/setters.py",
+        "attrs/validators.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "attr/__init__.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "certifi",
+      "version": "2024.12.14",
+      "reference": "pypi:certifi@2024.12.14",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "certifi-2024.12.14-py3-none-any.whl",
+        "sha256": "1275f7a45be9464efc1173084eaa30f866fe2e47d389406136d332ed4967ec56",
+        "registryIntegrity": "sha256-EnX3pFvpRk78EXMITqow+Gb+LkfTiUBhNtMy7Uln7FY=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "certifi-2024.12.14.dist-info/RECORD",
+          "filesVerified": 9,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 7,
+        "inventoryFiles": 10,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "certifi-2024.12.14.dist-info/METADATA",
+        "certifi-2024.12.14.dist-info/RECORD",
+        "certifi-2024.12.14.dist-info/WHEEL",
+        "certifi-2024.12.14.dist-info/top_level.txt",
+        "certifi/__init__.py",
+        "certifi/__main__.py",
+        "certifi/core.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "certifi/__init__.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.1",
+      "reference": "pypi:charset-normalizer@3.4.1",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "charset_normalizer-3.4.1-py3-none-any.whl",
+        "sha256": "d98b1668f06378c6dbefec3b92299716b931cd4e6061f3c875a71ced1780ab85",
+        "registryIntegrity": "sha256-2YsWaPBjeMbb7+w7kimXFrkxzU5gYfPIdacc7ReAq4U=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "charset_normalizer-3.4.1.dist-info/RECORD",
+          "filesVerified": 18,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 17,
+        "inventoryFiles": 19,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "charset_normalizer-3.4.1.dist-info/METADATA",
+        "charset_normalizer-3.4.1.dist-info/RECORD",
+        "charset_normalizer-3.4.1.dist-info/WHEEL",
+        "charset_normalizer-3.4.1.dist-info/entry_points.txt",
+        "charset_normalizer-3.4.1.dist-info/top_level.txt",
+        "charset_normalizer/__init__.py",
+        "charset_normalizer/__main__.py",
+        "charset_normalizer/api.py",
+        "charset_normalizer/cd.py",
+        "charset_normalizer/cli/__init__.py",
+        "charset_normalizer/cli/__main__.py",
+        "charset_normalizer/constant.py",
+        "charset_normalizer/legacy.py",
+        "charset_normalizer/md.py",
+        "charset_normalizer/models.py",
+        "charset_normalizer/utils.py",
+        "charset_normalizer/version.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "charset_normalizer/__init__.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "idna",
+      "version": "3.10",
+      "reference": "pypi:idna@3.10",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "idna-3.10-py3-none-any.whl",
+        "sha256": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3",
+        "registryIntegrity": "sha256-lG0ZWg0lnLumEWXojmWUHxbps26m3bl/AEUrrosSh9M=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "idna-3.10.dist-info/RECORD",
+          "filesVerified": 12,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [
+        {
+          "category": "python-source-signal-resource-bound",
+          "file": "idna/uts46data.py"
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 12,
+        "inventoryFiles": 13,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "idna-3.10.dist-info/LICENSE.md",
+        "idna-3.10.dist-info/METADATA",
+        "idna-3.10.dist-info/RECORD",
+        "idna-3.10.dist-info/WHEEL",
+        "idna/__init__.py",
+        "idna/codec.py",
+        "idna/compat.py",
+        "idna/core.py",
+        "idna/idnadata.py",
+        "idna/intranges.py",
+        "idna/package_data.py",
+        "idna/uts46data.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 2,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "idna/__init__.py",
+          "line": null
+        },
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "idna/uts46data.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "tomli",
+      "version": "2.2.1",
+      "reference": "pypi:tomli@2.2.1",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "tomli-2.2.1-py3-none-any.whl",
+        "sha256": "cb55c73c5f4408779d0cf3eef9f762b9c9f147a77de7b258bef0a5628adc85cc",
+        "registryIntegrity": "sha256-y1XHPF9ECHedDPPu+fdiucnxR6d957JYvvClYorchcw=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "tomli-2.2.1.dist-info/RECORD",
+          "filesVerified": 8,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 7,
+        "inventoryFiles": 9,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "tomli-2.2.1.dist-info/METADATA",
+        "tomli-2.2.1.dist-info/RECORD",
+        "tomli-2.2.1.dist-info/WHEEL",
+        "tomli/__init__.py",
+        "tomli/_parser.py",
+        "tomli/_re.py",
+        "tomli/_types.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "tomli/__init__.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.12.2",
+      "reference": "pypi:typing-extensions@4.12.2",
+      "label": "established-control-unlabelled",
+      "status": "scanned",
+      "artifact": {
+        "filename": "typing_extensions-4.12.2-py3-none-any.whl",
+        "sha256": "04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d",
+        "registryIntegrity": "sha256-BOXKA1Hg8/hcaFOVQHLfZZ0NE/rDJNAHIxa2fXeUcA0=",
+        "registryIntegrityVerified": true,
+        "wheelRecord": {
+          "status": "verified",
+          "recordPath": "typing_extensions-4.12.2.dist-info/RECORD",
+          "filesVerified": 4,
+          "algorithms": [
+            "sha256"
+          ],
+          "signatureVerification": "not-performed",
+          "publisherAuthenticated": false
+        }
+      },
+      "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+      "verdict": "review",
+      "decision": "review",
+      "checks": {
+        "source": "completed",
+        "wheelRecord": "verified",
+        "vulnerabilities": "disabled",
+        "directDependencies": "not-requested",
+        "githubMetadata": "disabled",
+        "githubDiff": "disabled",
+        "provenance": "not-requested",
+        "jev": "disabled"
+      },
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "installationAuthorized": false
+      },
+      "analysisLimitations": [],
+      "coverage": {
+        "complete": true,
+        "scannedFiles": 4,
+        "inventoryFiles": 5,
+        "skippedFiles": 0,
+        "truncatedFiles": 0,
+        "behavioralScope": "python-manifests-text-and-limited-source-signals",
+        "artifactScope": "single-wheel",
+        "limitations": [],
+        "reasonsOmitted": 0
+      },
+      "scannedFileNames": [
+        "typing_extensions-4.12.2.dist-info/METADATA",
+        "typing_extensions-4.12.2.dist-info/RECORD",
+        "typing_extensions-4.12.2.dist-info/WHEEL",
+        "typing_extensions.py"
+      ],
+      "scannedFileNamesOmitted": 0,
+      "findingCounts": {
+        "medium:unsupported-behavior": 1,
+        "info:missing-metadata": 1
+      },
+      "findings": [
+        {
+          "severity": "medium",
+          "category": "unsupported-behavior",
+          "file": "typing_extensions.py",
+          "line": null
+        },
+        {
+          "severity": "info",
+          "category": "missing-metadata",
+          "file": "GITHUB_METADATA",
+          "line": null
+        }
+      ],
+      "findingsOmitted": 0
+    }
+  ],
+  "sourceRevision": "f8571e18b7865ed78872cde5bec8d079d05145d8",
+  "worktreeDirtyAtStart": false,
+  "summary": {
+    "planned": 8,
+    "attempted": 8,
+    "scanned": 8,
+    "errors": 0,
+    "verdicts": {
+      "safe": 0,
+      "review": 8,
+      "block": 0,
+      "unknown": 0
+    },
+    "sourceSignalBudgetLimitedCases": 1,
+    "highOrCriticalFindings": 0,
+    "metrics": null
+  },
+  "completedAt": "2026-11-29T23:49:23.519Z"
+}
