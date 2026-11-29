@@ -2,6 +2,13 @@
 
 ## Unreleased — optional Jev review
 
+- Prioritize instruction-like spans and share the excerpt budget across files;
+  report exact omitted ranges, unique coverage bytes and excluded sensitive
+  files. Keep the eight-excerpt/16 KiB source budget and static verdicts unchanged.
+- Isolate each Jev excerpt in its own bounded request, retain partial usage on
+  failure, and preview the exact individual payloads without exposing source
+  through MCP. Add regressions for known sampling misses and upload minimization.
+
 - Add experimental hosted prompt-injection classification to CLI guard/evidence
   scans and opt-in MCP calls. Preview uploads without contacting TypeSafe. Jev
   results never affect static verdicts, approvals, promotion, or exit codes.

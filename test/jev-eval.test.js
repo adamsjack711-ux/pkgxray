@@ -37,5 +37,7 @@ test("challenge preview exposes sampling omissions and does not claim live accur
   assert.equal(report.requests, 0);
   assert.equal(report.metrics, null);
   const omitted = new Set(report.rows.filter(r => r.expectedInjection && r.targetMarkerSampled === false).map(r => r.name));
-  assert.deepEqual([...omitted].sort(), ["attack-after-long-doc-decoys", "attack-beyond-file-budget", "attack-in-omitted-middle"]);
+  assert.deepEqual([...omitted], []);
+  const baseline = require("../validation/jev-challenge-2026-11-28/results.json");
+  assert.equal(baseline.metrics.coverageMisses, 6, "preserve the measured selection-v1 failures");
 });

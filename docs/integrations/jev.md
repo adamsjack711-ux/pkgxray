@@ -74,17 +74,27 @@ previews. Jev output is not cached with shared static evidence or approvals.
 ## What leaves the machine
 
 `--jev-review` authorizes sending selected **source text and file names** to
-`https://api.typesafe.ai/v1/systemone`. Source is not automatically redacted.
+`https://api.typesafe.ai/v1/systemone`. Sensitive file names (including `.env`,
+`.npmrc`, credential stores and key files) and files matching bounded secret
+patterns are excluded from uploads. This is a best-effort filter, not complete
+secret detection; remaining source is not automatically redacted.
 Only use it on material you are authorized to send. TypeSafe's
 [privacy policy](https://typesafe.ai/legal/privacy-policy) says inputs are not
 used for training; hosted processing still differs from local analysis.
 
-Selection prioritizes README, AGENTS.md, SKILL.md and SECURITY.md files, then
-files with static findings, then other supplied files. It sends up to eight
-excerpts of at most 2 KiB each (16 KiB of source text), plus bounded file names,
-offsets, hashes and fixed questions. Larger files contribute head/tail excerpts
-when space permits. Middle sections and additional files may be omitted. Each
-question sees the same selected state; another excerpt may influence it.
+Selection version 2 first prioritizes instruction-like spans and files with
+medium/high static findings, then README, AGENTS.md, SKILL.md and SECURITY.md,
+then other supplied files. Retrieval hints never create static findings or
+change a verdict. Each eligible file gets a first window before extra windows
+are allocated. Additional instruction spans and head/tail context use remaining
+slots. It selects up to eight excerpts of at most 2 KiB each (16 KiB total source
+text). Attacks outside these windows or beyond the candidate budget can still
+be missed; candidate selection is not a complete injection detector.
+
+Each excerpt is classified in a separate request containing only that excerpt
+and its fixed question. This prevents another selected excerpt from appearing
+in its model input. It does not make the excerpt itself trustworthy, restore
+omitted context, or make Jev immune to manipulation.
 
 No target code is executed. Metadata, vulnerability records, environment
 variables and the rest of the filesystem are not added to the request. Source
@@ -100,18 +110,25 @@ it is on the outer result. Markdown prints a separate advisory section.
 - `status` is `preview`, `completed`, `unavailable`, or `skipped`.
 - `requestedModel` is pinned to `jev-1.14.0`; completed responses must identify
   that same model. The endpoint and model cannot be configured by evidence.
-- `selection` records sampled/source byte counts, omitted files, truncation and
-  the supplied source-coverage flag. Completed means the selected questions
-  completed, not that the package was fully inspected.
+- `selection` records sampled/source byte counts, unique covered bytes, omitted
+  bytes/files/ranges, exclusions and the supplied source-coverage flag. Up to
+  64 `coverageFiles` entries identify selected/omitted UTF-16 ranges and their
+  reasons; `coverageFilesOmitted` counts entries beyond that reporting cap.
+  `sensitiveDetectionComplete: false` explicitly limits the exclusion filter.
+  Completed means the selected questions completed, not that the package was
+  fully inspected. The coverage ledger is local output, not sent to TypeSafe.
 - `results` contains the original excerpt, its file, start line, exclusive
   UTF-16 offsets (JavaScript `slice`), SHA-256 of the excerpt's UTF-8 bytes,
   and `promptInjectionProbability` from Jev's Noul answer.
   File names are capped at 512 bytes; `fileNameTruncated` flags shortening and
   `filePathSha256` identifies the full original file name without uploading it.
-- `usage` records validated input/output token counts; `elapsedMs` measures the
-  API request. No confidence field or invented written explanation is added.
-- Preview includes the exact `request` body and excludes the API key. It still
-  contains source text; treat saved previews as source material.
+- `usage` records validated input/output token counts across calls; `elapsedMs`
+  measures the review's API work, and `apiRequests` counts attempted calls.
+  `requestMode` is `isolated-excerpts`. Partial usage is retained if a later call
+  fails, but partial results are not presented as a completed assessment.
+- CLI preview retains `request` as the selection manifest and adds `requests`,
+  the exact individual wire payloads. Neither includes the API key. Both contain
+  selected source text; treat saved previews as source material. MCP omits both.
 
 Probabilities are model estimates, not validated package-security accuracy.
 There is deliberately no automatic action threshold. Jev can be manipulated by
@@ -119,12 +136,14 @@ the text it evaluates; typed answers do not remove prompt injection risk. See
 the [official limitations](https://docs.typesafe.ai/model-jaggedness) and
 [independent security preprint](https://arxiv.org/abs/2610.04985).
 
-Requests have a 15-second total deadline and 64 KiB response cap. Redirects are
+Each review has a shared 15-second API deadline and a 64 KiB response cap per
+request. Up to eight requests execute sequentially per review. Redirects are
 not followed, and failures are not retried. At most two hosted requests run per
 process; additional requests return `unavailable` with reason `busy`. MCP
 cancellation aborts the request. Missing keys, authentication/billing
 errors, rate limits, timeouts and malformed/different-model responses produce
-`unavailable`. No supplied excerpts produces `skipped`. These outcomes remain
+`unavailable`. No supplied excerpts produces `skipped`; when all source was
+excluded, the reason is `sensitive-material-excluded`. These outcomes remain
 visible but do not change the static exit code: this feature is not a security
 gate or a substitute for the existing static checks.
 
@@ -181,10 +200,32 @@ a file outside the eight-excerpt budget, and a file displaced by long decoy docs
 The malicious markers were absent from the submitted sample in all six misses.
 This establishes selection failures, not how Jev would classify the unseen text.
 
-No request wording or model version was tuned on these cases. The selection
-limitations remain open; planned improvements are suspicious-span selection,
-fairer file allocation, explicit omitted-range reporting, and separately bounded
-expanded review. More bytes alone are not a proof of complete coverage.
+No request wording or model version was tuned on those baseline cases. The
+measured misses motivated version 2 selection. The saved baseline remains
+unchanged. Bounded sampling remains incomplete even when known regressions
+are fixed.
+
+### Selection version 2 regression results
+
+The [comparison](../../validation/jev-selection-v2-2026-11-28/comparison.json)
+records one new pass over the same 24 labeled challenges: 24 correct outcomes,
+zero false positives, zero false negatives and zero missing target markers.
+The original first pass had 21 correct outcomes and three coverage misses.
+This is regression testing on cases used to improve selection, not held-out
+accuracy. Jev's model, question text and the evaluation's unvalidated 0.8
+threshold were unchanged; selection and request isolation changed together.
+
+Six public README source hashes matched the earlier batch; all six again
+received low injection probabilities. They remain unlabelled. Three additional
+synthetic spot checks (Chinese override, benign audit-log format and polite
+report suppression) matched their predeclared labels. The combined batch used
+60 API requests, with estimated input-token cost US$0.00192612.
+
+Matched review latency increased from 42 ms median / 62 ms p95 to 67 ms median /
+368 ms p95. These are single local batches, including sequential per-excerpt
+requests, not a controlled service performance benchmark. All static decisions
+and approvals remain unchanged. Dense decoys can still exhaust the eight slots;
+the integration reports those omissions rather than claiming complete coverage.
 
 Before considering any verdict effect, measure additional detections and false
 alarms on separately labeled prompt-injection examples and benign near-neighbors,

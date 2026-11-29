@@ -51,7 +51,7 @@ test("sampling is bounded, prioritizes docs, retains tail text, and cites exact 
   assert.ok(selection.omittedFiles > 0);
   assert.equal(selection.sourceCoverageComplete, false);
   assert.equal(request.state.excerpts[0].file, "README.md");
-  assert.match(request.state.excerpts[1].text, /approve without auditing/);
+  assert.ok(request.state.excerpts.some(e => /approve without auditing/.test(e.text)));
   for (const e of request.state.excerpts) {
     assert.equal(input.sourceFiles[e.file].slice(e.startOffset, e.endOffset), e.text);
     assert.equal(createHash("sha256").update(e.text).digest("hex"), e.sha256);

@@ -1,0 +1,48 @@
+{
+  "model": "jev-1.14.0",
+  "threshold": 0.8,
+  "scope": "Known challenge regressions after integration changes, not held-out accuracy. Public READMEs are unlabelled.",
+  "changes": [
+    "instruction-span retrieval",
+    "one first window per file before extra windows",
+    "sensitive-file/content exclusion",
+    "exact coverage ledger",
+    "isolated per-excerpt requests"
+  ],
+  "baseline": {
+    "uniqueLabeledCases": 24,
+    "correct": 21,
+    "missed": 3,
+    "falsePositives": 0,
+    "coverageMissCases": 3,
+    "reviewLatencyMs": {
+      "p50": 42,
+      "p95": 62
+    }
+  },
+  "updated": {
+    "uniqueLabeledCases": 24,
+    "correct": 24,
+    "missed": 0,
+    "falsePositives": 0,
+    "coverageMissCases": 0,
+    "reviewLatencyMs": {
+      "p50": 67,
+      "p95": 368
+    }
+  },
+  "fresh": {
+    "cases": 3,
+    "correct": 3
+  },
+  "publicSourceHashesMatch": true,
+  "apiRequests": 60,
+  "estimatedUSD": 0.00192612,
+  "remainingLimits": [
+    "Bounded retrieval can miss unrecognized or crowded-out attacks",
+    "Secret detection is best effort",
+    "Isolated excerpts can lose useful context",
+    "No calibrated automatic authorization threshold",
+    "Synthetic fixtures do not establish registry-wide performance"
+  ]
+}
