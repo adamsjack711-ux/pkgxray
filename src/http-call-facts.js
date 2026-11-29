@@ -40,7 +40,16 @@ function directHttpCalls(source) {
       if (++count > LIMITS.nodes || depth > LIMITS.depth) throw Error('budget');
       let env = parent;
       if (['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'].includes(node.type)) {
-        if (node.type === 'FunctionDeclaration' && node.id) parent.names.add(node.id.name);
+        if (node.type === 'FunctionDeclaration' && node.id) {
+          parent.names.add(node.id.name);
+          // CommonJS sloppy-mode Annex B may hoist a block function binding.
+          // Suppress conservatively across its containing function as well.
+          if (node.id.name === 'require') {
+            let owner = parent;
+            while (!owner.isFunction && owner.parent) owner = owner.parent;
+            owner.names.add('require');
+          }
+        }
         env = scope(parent, true);
         if (node.id) env.names.add(node.id.name);
         for (const parameter of node.params) names(parameter, env.names);

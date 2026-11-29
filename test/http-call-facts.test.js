@@ -34,3 +34,11 @@ test('bounded source, AST nodes, depth and invalid syntax never establish a call
     assert.deepEqual(result.calls, []);
   }
 });
+for (const item of require('../ci/v2-engineering-evidence-v1/network-capability-contract-v1.1.json').cases) test(item.id, () => {
+  assert.equal(directHttpCalls(item.source).calls.length, item.expected.helperCalls);
+  const report = auditEvidence({ packageName: 'inert-http-scope', sourceFiles: {
+    'package.json': JSON.stringify({ name: 'inert-http-scope', version: '1.0.0', license: 'MIT' }),
+    [item.file]: item.source
+  }});
+  assert.equal(report.findings.filter(f => f.category === 'network-access').length, item.expected.networkFacts);
+});

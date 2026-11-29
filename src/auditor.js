@@ -3267,7 +3267,7 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
     contentEvalIndex >= 0 ? contentEvalIndex : normChanged ? findDynamicEval(normalized) : -1;
   const hasDynamicEval = dynamicEvalIndex >= 0;
   const hasLiteralEval = !hasDynamicEval && DYNAMIC_EVAL_REGEX.test(content);
-  const directHttp = directHttpCalls(content).calls[0];
+  const directHttp = /\.(?:[cm]?js|jsx|tsx?)$/i.test(file.path) ? directHttpCalls(content).calls[0] : undefined;
   const hasNetwork =
     Boolean(directHttp) ||
     testBoth(NETWORK_REGEX) ||
