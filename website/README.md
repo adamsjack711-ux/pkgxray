@@ -37,7 +37,7 @@ integrity, coverage, and detection tests: `node --test website/test/*.test.mjs`.
 > [`pkgxray-site`](https://github.com/adamsjack711-ux/pkgxray-site) repo is a
 > deploy mirror and must be synced *from here* (copy `index.html`, `app.js`,
 > `home.css`, `styles.css`, `_headers`, `validate.mjs`, `check-home.mjs`, `test/`,
-> `stats/`, `scanner/`, and `assets/`, then run `node stats/build.mjs` and
+> `stats/`, `scanner/`, `prepare-deploy.mjs`, and `assets/`, then run `node stats/build.mjs` and
 > `node validate.mjs` in the mirror). Do not edit the mirror by hand.
 
 ## Local preview
@@ -57,11 +57,19 @@ npm run validate:website
 
 ## Deploy
 
-Direct upload to the Cloudflare Pages project `pkgxray`:
+From the repository root, prepare an empty release directory and upload it to
+the Cloudflare Pages project `pkgxray`:
 
 ```bash
-npx wrangler pages deploy . --project-name=pkgxray
+node website/prepare-deploy.mjs /tmp/pkgxray-site-release
+cd /tmp/pkgxray-site-release
+npx wrangler pages deploy . --project-name=pkgxray --branch=main
 ```
+
+The preparation step adds Cloudflare `email_off` comments to generated HTML
+that does not already have them. This preserves npm `package@version` examples
+on the custom domain without changing frozen historical source pages or data.
+Use a new empty release directory for each run.
 
 Custom domains attach under the project's **Custom domains** tab in the
 Cloudflare dashboard.

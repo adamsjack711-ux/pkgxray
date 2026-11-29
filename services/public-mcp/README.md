@@ -37,7 +37,7 @@ deployment. They do not claim that the same version is published on npm.
 Local alternative:
 
 ```json
-{"mcpServers":{"pkgxray":{"command":"npx","args":["--yes","--package","pkgxray@1.2.1","pkgxray-mcp"],"env":{"PKGXRAY_MCP_ALLOWED_ROOTS":"/absolute/path/to/project"}}}}
+{"mcpServers":{"pkgxray":{"command":"npx","args":["--yes","--package","pkgxray@1.5.0","pkgxray-mcp"],"env":{"PKGXRAY_MCP_ALLOWED_ROOTS":"/absolute/path/to/project"}}}}
 ```
 
 ## Privacy and limits
@@ -82,8 +82,9 @@ The service package version must match the repository's scanner package version.
 The build generates protocol, health and upstream user-agent version information
 from it. `publishedCliVersion` in this service's `package.json` independently
 controls the suggested local install command; advance it only after verifying
-the npm release. Candidate builds can therefore report 1.3.0 while still
-recommending the published 1.2.1 CLI. Building locally changes no deployed service.
+the npm release. Both are currently 1.5.0; a future candidate may advance the scanner while
+retaining the last independently verified published CLI. Building locally changes
+no deployed service.
 
 Deploy with `npm run deploy`, then run:
 

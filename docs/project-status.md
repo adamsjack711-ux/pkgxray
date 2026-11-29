@@ -59,8 +59,8 @@ release matrix must run again against the integrated revision.
 3. Improve large-package worker reliability and remaining computed-target and
    behavioral coverage within bounded analysis, without turning incomplete
    scans into approvals.
-4. Coordinate npm, MCP registry metadata and
-   deployment updates before advertising 1.3 as published.
+4. Keep npm, website and hosted MCP deployment evidence current; submit the
+   prepared 1.5.0 MCP Registry descriptor separately (Registry currently 1.3.0).
 
 These priorities show direction. They are not promised release dates. Public
 proposals and status changes belong in focused issues and pull requests. Work
