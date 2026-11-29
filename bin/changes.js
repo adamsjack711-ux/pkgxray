@@ -23,11 +23,18 @@ async function readJson(file) {
 }
 
 function render(result) {
-  return [`Dependency change review: ${result.verdict.toUpperCase()} (${result.reason})`,
+  const category = value => /^[a-z][a-z0-9-]{0,127}$/.test(value) ? value : "invalid-category";
+  const action = value => ["block","warn","monitor","ignore"].includes(value) ? value : "unknown";
+  const version = value => typeof value === "string" && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(value) ? value : "absent";
+  const verdict = ["safe","review","block"].includes(result.verdict) ? result.verdict : "review";
+  const reason = value => /^UPDATE_[A-Z_]+$/.test(value) ? value : "UPDATE_INPUT_UNSUPPORTED";
+  const reference = value => typeof value === "string" && value.length <= 2048 && !/[\x00-\x1f\x7f]/.test(value) && /^(?:before|after)\.(?:evidence|lock)/.test(value) ? sanitizeForTerminal(value) : "input evidence";
+  return [`Dependency change review: ${verdict.toUpperCase()} (${reason(result.reason)})`,
     "Offline comparison only. No package code ran; no installation is approved.",
-    `Evidence: ${result.evidenceTrust}`, ...result.changes.map(item => `- ${item.type}: ${sanitizeForTerminal(item.location)} (${item.before?.version || "absent"} -> ${item.after?.version || "absent"})`),
-    ...result.facts.map(item => `- ${item.action || "unknown"}: ${item.category} (${item.change}, ${item.count}). Evidence: ${sanitizeForTerminal(item.reference)}`),
-    ...result.limitations.map(item => `- Required review: ${item.code}${item.reference ? ` at ${sanitizeForTerminal(item.reference)}` : ""}`), ""].join("\n");
+    "Evidence consists of caller-supplied observations; receipt authenticity and archive bytes are not verified here.",
+    ...result.changes.map(item => `- ${["added","removed","updated"].includes(item.type) ? item.type : "changed"}: ${sanitizeForTerminal(item.location)} (${version(item.before?.version)} -> ${version(item.after?.version)})`),
+    ...result.facts.map(item => `- ${action(item.action)}: ${category(item.category)} (${["changed","introduced","observed","not-observed"].includes(item.change) ? item.change : "observed"}, ${Number.isSafeInteger(item.count) ? item.count : 0}). Evidence: ${reference(item.reference)}`),
+    ...result.limitations.map(item => `- Required review: ${reason(item.code)}${item.reference ? ` at ${reference(item.reference)}` : ""}`), ""].join("\n");
 }
 async function main(argv) {
   if (argv.length === 1 && ["--help","-h"].includes(argv[0])) {

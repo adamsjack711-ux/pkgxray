@@ -41,6 +41,18 @@ Policy JSON requires `schemaVersion: 1`, `allowedRegistries` (HTTPS origins),
 policy. Unmapped categories, malformed/missing policy and incomplete evidence
 remain REVIEW. Ignoring a category cannot clear a required-evidence hold.
 
+For an explicit exact-string license deny policy, set `deniedLicenses` to an
+array of observed license strings and set `rules["license-policy-violation"]` to
+`block`. The check covers added, changed and unchanged packages. This is literal
+policy matching, not SPDX-expression parsing or a legal compatibility opinion.
+Missing/empty license observations remain unknown.
+
+New packages' nonempty lifecycle scripts and absent/invalid provenance are
+introduced observations evaluated by their configured rules, even though there
+is no old package manifest to compare. Required verified provenance must agree
+with the supplied provenance observation; a `verified` check cannot mask an
+`invalid` or `absent` observation.
+
 Dependency context categories are `dependency-added`, `dependency-removed` and
 `dependency-updated`. Fact changes include `dependency-source-change`,
 `dependency-integrity-change`, `lifecycle-script-change`, `license-change`,
@@ -91,3 +103,5 @@ node --test test/dependency-changes.test.js test/github-action.test.js test/upgr
 
 These are maintainer-authored harmless regression fixtures, not the proposed
 200 independent PR cases, production detection accuracy or Socket parity.
+
+Independent root review found added-package lifecycle/metadata false passes, contradictory provenance and unsafe malformed-category output. The separately frozen v1.1 contract adds 12 regressions without changing the original48 expectations: `node benchmark/update-review-v1/run-v1.1.js`.

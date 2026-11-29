@@ -23,3 +23,16 @@ test('changes CLI rejects unknown/duplicate arguments and documents non-approval
   const help=spawnSync(process.execPath,[cli,'changes','--help'],{encoding:'utf8'});assert.equal(help.status,0);assert.match(help.stdout,/no acquisition or installation approval/);
   for(const args of [['--wat','x'],['--before','a','--before','b'],['--before','a','--after','b','--format','html']]){const r=spawnSync(process.execPath,[cli,'changes',...args],{encoding:'utf8'});assert.notEqual(r.status,0);}
 });
+
+test('independent v1.1 root-review cases close added-package, provenance, license and malformed-category false passes',()=>{
+  const now=Date.now();for(const item of require('../benchmark/update-review-v1/fixtures-v1.1').cases(now)){
+    const result=compareDependencyChanges(item.before,item.after,item.policy,{now});
+    assert.equal(result.verdict,item.expected.verdict,item.id);assert.equal(result.reason,item.expected.reason,item.id);
+    assert.doesNotMatch(JSON.stringify(result),/DO_NOT_ECHO_SUBMITTED_SOURCE/);
+    const markdown=require('../bin/changes').render(result);assert.doesNotMatch(markdown,/DO_NOT_ECHO_SUBMITTED_SOURCE|\u001b/);
+  }
+});
+test('Markdown renderer rejects malformed category fields independently of report validation',()=>{
+  const report={verdict:'review',reason:'UPDATE_EVIDENCE_INCOMPLETE',changes:[],facts:[{category:'\u001b[31mDO_NOT_ECHO_SUBMITTED_SOURCE\n',action:'warn',change:'observed',count:1,reference:'after.evidence'}],limitations:[]};
+  assert.doesNotMatch(require('../bin/changes').render(report),/DO_NOT_ECHO_SUBMITTED_SOURCE|\u001b/);
+});

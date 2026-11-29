@@ -21,6 +21,9 @@ function policyChecked(policy) {
     !Array.isArray(policy.allowedRegistries) || !policy.allowedRegistries.length) throw new Error("policy");
   for (const origin of policy.allowedRegistries) { if (new URL(origin).origin !== origin || !origin.startsWith("https://")) throw new Error("policy"); }
   for (const [category, action] of Object.entries(policy.rules)) if (!/^[a-z][a-z0-9-]{0,127}$/.test(category) || !["block","warn","monitor","ignore"].includes(action)) throw new Error("policy");
+  if (policy.deniedLicenses !== undefined && (!Array.isArray(policy.deniedLicenses) || policy.deniedLicenses.length > 100 ||
+    policy.deniedLicenses.some(value => typeof value !== "string" || !value.trim() || value.length > 256) ||
+    (policy.deniedLicenses.length && policy.rules["license-policy-violation"] !== "block"))) throw new Error("policy");
   return policy;
 }
 function graph(snapshot, policy) {
@@ -67,9 +70,12 @@ function evidence(snapshot, location, node, policy, now, side, limitations) {
   if (policy.requiredEvidence.some(check => supplied.outcome?.assessment?.checks?.[check] !== (check === "provenance" ? "verified" : "completed"))) return fail();
   const manifest = supplied.manifest;
   if (!object(manifest) || !object(manifest.scripts) || !Object.values(manifest.scripts).every(value => typeof value === "string" && value.length <= 16384) ||
-    typeof manifest.license !== "string" || manifest.license.length > 4096 || !Array.isArray(manifest.maintainers) || manifest.maintainers.length > 100 ||
+    typeof manifest.license !== "string" || !manifest.license.trim() || manifest.license.length > 4096 || !Array.isArray(manifest.maintainers) || manifest.maintainers.length > 100 ||
     manifest.maintainers.some(value => typeof value !== "string" || value.length > 256) || !object(manifest.provenance) ||
     !["verified","absent","invalid"].includes(manifest.provenance.status)) return fail();
+  if (policy.requiredEvidence.includes("provenance") && manifest.provenance.status !== "verified") return fail();
+  if (!Array.isArray(supplied.outcome?.report?.findings) || supplied.outcome.report.findings.some(finding =>
+    !/^[a-z][a-z0-9-]{0,127}$/.test(finding?.category))) return fail();
   const probe = compareUpgradeFindings(supplied.outcome, supplied.outcome);
   if (probe.status !== "compared") return fail();
   return { ...supplied, reference, manifest: { scripts: Object.fromEntries(["preinstall","install","postinstall"].filter(key => manifest.scripts[key] !== undefined).map(key => [key, manifest.scripts[key]])),
@@ -103,6 +109,11 @@ function compareDependencyChanges(before, after, rawPolicy, { now = Date.now() }
       }
     }
     if (newEvidence) {
+      if (!a) {
+        if (Object.keys(newEvidence.manifest.scripts).length) fact("lifecycle-script-change", "introduced", location, undefined, newEvidence.manifest.scripts, `${newEvidence.reference}.manifest.scripts`);
+        if (newEvidence.manifest.provenance.status !== "verified") fact("provenance-change", "introduced", location, undefined, newEvidence.manifest.provenance, `${newEvidence.reference}.manifest.provenance`);
+      }
+      if (policy.deniedLicenses?.includes(newEvidence.manifest.license)) fact("license-policy-violation", "observed", location, oldEvidence?.manifest.license, newEvidence.manifest.license, `${newEvidence.reference}.manifest.license`);
       const empty = { ...newEvidence.outcome, report: { findings: [] } };
       const delta = compareUpgradeFindings(oldEvidence?.outcome || empty, newEvidence.outcome);
       if (delta.status !== "compared") result.limitations.push({ code: "UPDATE_EVIDENCE_INCOMPLETE", reference: newEvidence.reference });
