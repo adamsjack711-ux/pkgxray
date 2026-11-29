@@ -53,6 +53,6 @@ if(phase==='setup'){
  function own(dir){fs.chownSync(dir,1000,1000);if(fs.lstatSync(dir).isDirectory())for(const n of fs.readdirSync(dir))if(!fs.lstatSync(path.join(dir,n)).isSymbolicLink())own(path.join(dir,n));}own('/work/fault-node');own('/work/fault-npm');
 }else if(phase==='mutate'){
  const e=read('/work/bundle/manifest.json'),p=read('/work/operator/policy.json'),d=e.body.dependencies.find(x=>x.name==='fixture-leaf')||e.body.dependencies.at(-1),archive='/work/bundle/archives/'+d.archiveSha256+'.tgz';
- if(kind==='missing-archive-warm-cache')fs.unlinkSync(archive);if(kind==='altered-archive-warm-cache')fs.appendFileSync(archive,'inert alteration');if(kind==='revoked-approval'){p.revokedArtifacts=[d.archiveSha256];write('/work/operator/policy.json',p);}
+ if(kind==='missing-archive-warm-cache')fs.unlinkSync(archive);if(kind==='altered-archive-warm-cache')fs.appendFileSync(archive,'inert alteration');if(kind==='revoked-approval'){p.revokedArtifacts=[d.archiveSha256];fs.chmodSync('/work/operator/policy.json',0o644);try{write('/work/operator/policy.json',p);}finally{fs.chmodSync('/work/operator/policy.json',0o444);}}
  fs.unlinkSync('/work/operator/signing.key');
 }
