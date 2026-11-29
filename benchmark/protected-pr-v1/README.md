@@ -31,3 +31,6 @@ Fixture iteration notes: Docker Desktop cannot bind this host's `/var/folders` t
 
 
 A harness portability follow-up selects the native Linux caller's nonzero uid/gid so private mode0600 receipts remain readable by that caller. macOS-hosted Docker demonstrations retain uid/gid10001. The native Linux host branch is unmeasured here; it is not scored as a native CI-host acceptance cell. Verification still runs inside Linux and retains private receipts, zero capabilities and no-new-privileges.
+
+
+Future `--output` captures also retain only the generated fixture's public operator `selection.json`, `trust.json`, `scan-policy.json` and `review-policy.json`. The private signing key and unused event data are excluded. These are copies of independently provisioned fixture inputs for audit; production verification still receives trust independently rather than bootstrapping it from an envelope. This retention was added after the recorded69 final decisions and does not supply the missing old keys. New captures must be identified as new runs.
