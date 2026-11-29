@@ -54,3 +54,13 @@ test('unmapped well-formed category strings cannot become a submitted-text echo 
   assert.doesNotMatch(JSON.stringify(result),/private-marker-do-not-echo/);
   assert.match(result.facts.find(f=>f.change==='introduced').categorySha256,/^[a-f0-9]{64}$/);
 });
+
+test('not-observed unmapped categories remain informational without echoing submitted labels',()=>{
+  const item=require('../benchmark/update-review-v1/fixtures').fixtures().find(c=>c.id==='finding-not-observed');
+  item.before.evidence['node_modules/alpha'].outcome.report.findings[0].category='private-removed-marker-do-not-echo';
+  const result=compareDependencyChanges(item.before,item.after,item.policy);
+  assert.equal(result.verdict,'safe');assert.equal(result.reason,'UPDATE_REVIEW_COMPLETE');
+  assert.doesNotMatch(JSON.stringify(result),/private-removed-marker-do-not-echo/);
+  assert.doesNotMatch(require('../bin/changes').render(result),/private-removed-marker-do-not-echo/);
+  const fact=result.facts.find(f=>f.change==='not-observed');assert.equal(fact.action,'monitor');assert.match(fact.categorySha256,/^[a-f0-9]{64}$/);
+});

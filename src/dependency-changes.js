@@ -138,13 +138,12 @@ function compareDependencyChanges(before, after, rawPolicy, { now = Date.now() }
   let blocked = false, warned = false;
   for (const item of result.facts) {
     // No-longer-observed findings are informative and never a proof of resolution.
-    item.action = item.change === "not-observed" ? "monitor" : Object.hasOwn(policy.rules, item.category) ? policy.rules[item.category] : undefined;
-    if (!item.action) {
-      result.limitations.push({ code: "UPDATE_POLICY_UNAVAILABLE", reference: item.reference });
-      // Even a syntactically valid unrecognized label can contain submitted
-      // text. Retain its identity as a digest, not an arbitrary output string.
-      item.categorySha256 = hash(item.category); item.category = "unmapped-category";
-    }
+    const configured = Object.hasOwn(policy.rules, item.category);
+    item.action = item.change === "not-observed" ? "monitor" : configured ? policy.rules[item.category] : undefined;
+    if (!item.action) result.limitations.push({ code: "UPDATE_POLICY_UNAVAILABLE", reference: item.reference });
+    // Informational not-observed entries need no policy hold, but their labels
+    // are still untrusted. Redaction is independent of the resulting action.
+    if (!configured) { item.categorySha256 = hash(item.category); item.category = "unmapped-category"; }
     blocked ||= item.action === "block"; warned ||= item.action === "warn";
   }
   if (result.truncated) result.limitations.push({ code: "UPDATE_EVIDENCE_INCOMPLETE", reference: "facts" });
