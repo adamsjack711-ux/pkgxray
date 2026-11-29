@@ -82,8 +82,10 @@ preparation and obtain policy from a protected maintainer-controlled revision.
 A pull request author can fabricate observations or weaken a PR-authored policy.
 This comparison does not authenticate imported snapshots and must not be used as
 the sole approval or mandatory security gate over attacker-authored snapshots.
-Authenticated receipt ingestion and protected evidence production remain 2.0
-work; the current lane provides offline change intelligence and explicit holds.
+The local [authenticated observation CLI](authenticated-changes.md) now produces
+and verifies signed scanner observations from exact local archives. The Action
+integration and protected PR evidence production remain 2.0 work; these existing
+Action inputs still provide raw offline change intelligence and explicit holds.
 
 ## Scope and validation
 
