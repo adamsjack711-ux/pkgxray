@@ -12,7 +12,9 @@ const MANIFEST = /(?:^|\/)(?:plugin|hooks|mcp|\.mcp|settings(?:\.local)?)\.json$
 // Local skill/plugin snapshots only. Never loads a plugin, resolves remote
 // references, executes hooks, or follows package-controlled filesystem links.
 const SKIP_DIRS = new Set([".git", "node_modules", ".aws", ".ssh", ".kube", ".docker", ".gnupg"]);
-const TEXT = /\.(?:md|rst|txt|json|ya?ml|toml|[cm]?[jt]sx?|py|sh|bash|zsh|ps1|rb|go|rs|pth|start)$/i;
+// XML schemas/templates are inspected as bounded UTF-8 text only. No XML
+// parser, external entity expansion, schema validation or import resolution runs.
+const TEXT = /\.(?:md|rst|txt|json|ya?ml|toml|xml|xsd|[cm]?[jt]sx?|py|sh|bash|zsh|ps1|rb|go|rs|pth|start)$/i;
 const INSTRUCTION = /(?:^|\/)(?:SKILL|AGENTS|CLAUDE|GEMINI)\.md$/i;
 const SECRET_PATH = /(?:^|\/)(?:\.env(?:\.[^/]*)?|\.npmrc|\.pypirc|credentials|id_(?:rsa|dsa|ecdsa|ed25519))(?:$|\/)|\.(?:pem|key|p12|pfx|keystore)$/i;
 const utf8 = new TextDecoder("utf-8", { fatal: true });

@@ -32,6 +32,15 @@ missing files and exhausted budgets remain coverage limitations. The command
 ledger is capped at 500 entries across the scan, with explicit omissions.
 Other existing file, entry, byte and manifest traversal limits still apply.
 
+Bundled `.xml` templates and `.xsd` schemas are candidates for the same bounded
+UTF-8 text collection. Their whole text, including XML comments, reaches the
+neutral prompt-injection checks. They are not treated as JavaScript unless a
+runtime reference explicitly selects the file. This does not parse XML, expand
+entities, validate schemas, resolve imports, fetch external content or model
+embedded scripts/XSLT. Binary/invalid-UTF-8 files, credentials, links and exhausted
+budgets remain excluded. Full collection of XML text does not clear the skill's
+mandatory behavioral REVIEW hold.
+
 Inspected Node script targets are marked as runtime source, so a `.txt` suffix
 does not suppress JavaScript behavioral checks. The scanner does not claim
 Python/shell/Ruby behavioral parity or resolve transitive imports and external
