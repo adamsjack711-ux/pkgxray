@@ -1,0 +1,764 @@
+✖ OS-001 unsupported-metadata root cpu (12.630792ms)
+✖ OS-002 unsupported-metadata root cpu (2.796292ms)
+✖ OS-003 unsupported-metadata root cpu (2.285416ms)
+✖ OS-004 unsupported-metadata lock-root cpu (2.124333ms)
+✖ OS-005 unsupported-metadata lock-root cpu (2.121916ms)
+✖ OS-006 unsupported-metadata lock-root cpu (3.011458ms)
+✖ OS-007 unsupported-metadata lock-dependency cpu (2.315584ms)
+✖ OS-008 unsupported-metadata lock-dependency cpu (2.035958ms)
+✖ OS-009 unsupported-metadata lock-dependency cpu (2.158209ms)
+✖ OS-010 unsupported-metadata archive cpu (3.171333ms)
+✖ OS-011 unsupported-metadata archive cpu (2.255208ms)
+✖ OS-012 unsupported-metadata archive cpu (1.983ms)
+✖ OS-013 unsupported-metadata root libc (2.006666ms)
+✖ OS-014 unsupported-metadata root libc (1.928292ms)
+✖ OS-015 unsupported-metadata root libc (1.79ms)
+✖ OS-016 unsupported-metadata lock-root libc (1.753167ms)
+✖ OS-017 unsupported-metadata lock-root libc (1.942333ms)
+✖ OS-018 unsupported-metadata lock-root libc (1.791792ms)
+✖ OS-019 unsupported-metadata lock-dependency libc (1.889834ms)
+✖ OS-020 unsupported-metadata lock-dependency libc (1.964625ms)
+✖ OS-021 unsupported-metadata lock-dependency libc (1.980666ms)
+✖ OS-022 unsupported-metadata archive libc (2.95025ms)
+✖ OS-023 unsupported-metadata archive libc (2.036417ms)
+✖ OS-024 unsupported-metadata archive libc (2.064583ms)
+✖ OS-025 unsupported-metadata root engines (2.124291ms)
+✖ OS-026 unsupported-metadata root engines (1.988833ms)
+✖ OS-027 unsupported-metadata root engines (1.791459ms)
+✖ OS-028 unsupported-metadata lock-root engines (1.743334ms)
+✖ OS-029 unsupported-metadata lock-root engines (2.031416ms)
+✖ OS-030 unsupported-metadata lock-root engines (2.012583ms)
+✖ OS-031 unsupported-metadata lock-dependency engines (1.947041ms)
+✖ OS-032 unsupported-metadata lock-dependency engines (1.726375ms)
+✖ OS-033 unsupported-metadata lock-dependency engines (1.75775ms)
+✖ OS-034 unsupported-metadata archive engines (2.594291ms)
+✖ OS-035 unsupported-metadata archive engines (1.958ms)
+✖ OS-036 unsupported-metadata archive engines (1.904834ms)
+✖ OS-037 malformed-flag null optional (1.873291ms)
+✖ OS-038 malformed-flag string optional (1.697708ms)
+✖ OS-039 malformed-flag number optional (2.012834ms)
+✖ OS-040 malformed-flag object optional (2.080291ms)
+✖ OS-041 malformed-flag null dev (1.873708ms)
+✖ OS-042 malformed-flag string dev (1.801417ms)
+✖ OS-043 malformed-flag number dev (1.86125ms)
+✖ OS-044 malformed-flag object dev (1.779959ms)
+✖ OS-045 malformed-flag null devOptional (1.739292ms)
+✖ OS-046 malformed-flag string devOptional (2.662917ms)
+✖ OS-047 malformed-flag number devOptional (1.943417ms)
+✖ OS-048 malformed-flag object devOptional (1.757458ms)
+✖ OS-049 role-mismatch required-false-devOptional  (1.921667ms)
+✖ OS-050 role-mismatch optional-false-devOptional  (2.023625ms)
+✖ OS-051 role-mismatch shared-dev-missing-devOptional  (1.721583ms)
+✖ OS-052 role-mismatch shared-dev-wrong-optional  (1.859ms)
+✖ OS-053 shared-dev-positive   (1.841333ms)
+✖ OS-054 model-tamper removed  (1.717791ms)
+✖ OS-055 model-tamper changed-to-required-peers  (1.918583ms)
+✔ OS-056 model-isolation-reject ordinary  (2.872334ms)
+✔ OS-057 model-isolation-accept ordinary  (2.669208ms)
+✔ OS-058 model-isolation-reject npm-required-peers-v1  (3.112292ms)
+✔ OS-059 model-isolation-accept npm-required-peers-v1  (2.795959ms)
+✖ OS-060 peer-intersection root peerDependencies (1.894625ms)
+✖ OS-061 peer-intersection root peerDependenciesMeta (1.8055ms)
+✖ OS-062 peer-intersection lock-root peerDependencies (1.81ms)
+✖ OS-063 peer-intersection lock-root peerDependenciesMeta (1.857875ms)
+✖ OS-064 peer-intersection lock-dependency peerDependencies (1.845542ms)
+✖ OS-065 peer-intersection lock-dependency peerDependenciesMeta (1.683416ms)
+✖ OS-066 peer-intersection archive peerDependencies (1.811375ms)
+✖ OS-067 peer-intersection archive peerDependenciesMeta (1.724291ms)
+✖ OS-068 strict-completeness optional-node  (1.106584ms)
+✖ OS-069 strict-completeness optional-required-descendant  (1.139375ms)
+✖ OS-070 strict-completeness optional-file  (0.885542ms)
+✔ OS-071 legacy-default-preserved   (0.714417ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 5
+ℹ fail 66
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.918792
+
+✖ failing tests:
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-001 unsupported-metadata root cpu (12.630792ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-002 unsupported-metadata root cpu (2.796292ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-003 unsupported-metadata root cpu (2.285416ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-004 unsupported-metadata lock-root cpu (2.124333ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-005 unsupported-metadata lock-root cpu (2.121916ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-006 unsupported-metadata lock-root cpu (3.011458ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-007 unsupported-metadata lock-dependency cpu (2.315584ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-008 unsupported-metadata lock-dependency cpu (2.035958ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-009 unsupported-metadata lock-dependency cpu (2.158209ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-010 unsupported-metadata archive cpu (3.171333ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-011 unsupported-metadata archive cpu (2.255208ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-012 unsupported-metadata archive cpu (1.983ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-013 unsupported-metadata root libc (2.006666ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-014 unsupported-metadata root libc (1.928292ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-015 unsupported-metadata root libc (1.79ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-016 unsupported-metadata lock-root libc (1.753167ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-017 unsupported-metadata lock-root libc (1.942333ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-018 unsupported-metadata lock-root libc (1.791792ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-019 unsupported-metadata lock-dependency libc (1.889834ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-020 unsupported-metadata lock-dependency libc (1.964625ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-021 unsupported-metadata lock-dependency libc (1.980666ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-022 unsupported-metadata archive libc (2.95025ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-023 unsupported-metadata archive libc (2.036417ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-024 unsupported-metadata archive libc (2.064583ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-025 unsupported-metadata root engines (2.124291ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-026 unsupported-metadata root engines (1.988833ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-027 unsupported-metadata root engines (1.791459ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-028 unsupported-metadata lock-root engines (1.743334ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-029 unsupported-metadata lock-root engines (2.031416ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-030 unsupported-metadata lock-root engines (2.012583ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-031 unsupported-metadata lock-dependency engines (1.947041ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-032 unsupported-metadata lock-dependency engines (1.726375ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-033 unsupported-metadata lock-dependency engines (1.75775ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-034 unsupported-metadata archive engines (2.594291ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-035 unsupported-metadata archive engines (1.958ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-036 unsupported-metadata archive engines (1.904834ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-037 malformed-flag null optional (1.873291ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-038 malformed-flag string optional (1.697708ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-039 malformed-flag number optional (2.012834ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-040 malformed-flag object optional (2.080291ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-041 malformed-flag null dev (1.873708ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-042 malformed-flag string dev (1.801417ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-043 malformed-flag number dev (1.86125ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-044 malformed-flag object dev (1.779959ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-045 malformed-flag null devOptional (1.739292ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-046 malformed-flag string devOptional (2.662917ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-047 malformed-flag number devOptional (1.943417ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-048 malformed-flag object devOptional (1.757458ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-049 role-mismatch required-false-devOptional  (1.921667ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-050 role-mismatch optional-false-devOptional  (2.023625ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-051 role-mismatch shared-dev-missing-devOptional  (1.721583ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-052 role-mismatch shared-dev-wrong-optional  (1.859ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-053 shared-dev-positive   (1.841333ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-054 model-tamper removed  (1.717791ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-055 model-tamper changed-to-required-peers  (1.918583ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-060 peer-intersection root peerDependencies (1.894625ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-061 peer-intersection root peerDependenciesMeta (1.8055ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-062 peer-intersection lock-root peerDependencies (1.81ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-063 peer-intersection lock-root peerDependenciesMeta (1.857875ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-064 peer-intersection lock-dependency peerDependencies (1.845542ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-065 peer-intersection lock-dependency peerDependenciesMeta (1.683416ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-066 peer-intersection archive peerDependencies (1.811375ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-067 peer-intersection archive peerDependenciesMeta (1.724291ms)
+  Error: Complete-optionals capability prerequisite unavailable; baseline feature coverage is unsupported, not a passed refusal.
+      at supported (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:25:50)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:77:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'OPTIONAL_CAPABILITY_UNSUPPORTED'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-068 strict-completeness optional-node  (1.106584ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async rejects (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:51:39)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:65:8)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-069 strict-completeness optional-required-descendant  (1.139375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async rejects (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:51:39)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:65:8)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/bundle-optionals-regressions.test.js:54:34
+✖ OS-070 strict-completeness optional-file  (0.885542ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: Approved file missing after install: node_modules/parent/index.js
+      at async rejects (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:51:39)
+      at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:65:8)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Approved file missing after install: node_modules/parent/index.js
+        at verifyInstalled (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/src/install.js:188:66)
+        at async waitForActual (node:assert:615:5)
+        at async strict.rejects (node:assert:738:25)
+        at async rejects (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:51:39)
+        at async TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-compatibility-contract/test/bundle-optionals-regressions.test.js:65:8)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
