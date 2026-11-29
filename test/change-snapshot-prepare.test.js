@@ -149,6 +149,11 @@ test("nonidentifier license values refuse without echoing their content", async 
   await refused(f, "UPDATE_SNAPSHOT_INPUT_INVALID");
 });
 
+test("identifier-shaped private license labels cannot enter signed metadata", async t => {
+  const f = await fixture(t, { license: "PRIVATE-LICENSE-MARKER-73925" });
+  await refused(f, "UPDATE_SNAPSHOT_INPUT_INVALID");
+});
+
 test("symlink archive inputs are rejected", async t => {
   const f = await fixture(t), link = path.join(f.root, "alias.tgz"); await fs.symlink(f.archives["node_modules/fixture-parent"], link);
   f.archives["node_modules/fixture-parent"] = link; await f.write(); await refused(f, "UPDATE_SNAPSHOT_ARCHIVE_INVALID");

@@ -10,10 +10,10 @@ const crypto = require("node:crypto");
 const artifact = require("./artifact");
 const { guardExtension } = require("./quarantine");
 const shared = require("./change-snapshot");
-const { readBytes, readJson, parseJson, loadContext, hash, fingerprint, fail, fresh, makeEnvelope, snapshotIdentity } = shared;
+const { readBytes, readJson, parseJson, loadContext, hash, fingerprint, fail, fresh, makeEnvelope, snapshotIdentity, SUPPORTED_LICENSES } = shared;
 const HEX = /^[a-f0-9]{64}$/;
 const object = value => value && typeof value === "object" && !Array.isArray(value);
-const known = new Set(["UPDATE_SNAPSHOT_INPUT_INVALID", "UPDATE_SNAPSHOT_ARCHIVE_INVALID", "UPDATE_SNAPSHOT_EVIDENCE_INVALID", "UPDATE_SNAPSHOT_SCAN_INCOMPLETE", "UPDATE_SNAPSHOT_SIGNING_INVALID"]);
+const known = new Set(["UPDATE_SNAPSHOT_INPUT_INVALID", "UPDATE_SNAPSHOT_ARCHIVE_INVALID", "UPDATE_SNAPSHOT_EVIDENCE_INVALID", "UPDATE_SNAPSHOT_SCAN_INCOMPLETE", "UPDATE_SNAPSHOT_SIGNING_INVALID", "UPDATE_SNAPSHOT_CONTEXT_INVALID", "UPDATE_SNAPSHOT_POLICY_INVALID"]);
 
 async function signingKey(file, signer) {
   try {
@@ -70,8 +70,9 @@ function projectMetadata(manifest, pkg) {
   if (manifest.name !== pkg.name || manifest.version !== pkg.version ||
       fingerprint(manifest.dependencies || {}) !== fingerprint(pkg.entry.dependencies || {}) ||
       ["optionalDependencies", "peerDependencies", "peerDependenciesMeta", "workspaces", "os", "cpu", "libc", "bundledDependencies", "bundleDependencies"].some(key => Object.hasOwn(manifest, key))) fail("UPDATE_SNAPSHOT_INPUT_INVALID");
-  // v1 supports single SPDX-style identifiers only, never arbitrary license prose.
-  if (typeof manifest.license !== "string" || !/^[A-Za-z0-9][A-Za-z0-9.+-]{0,127}$/.test(manifest.license)) fail("UPDATE_SNAPSHOT_INPUT_INVALID");
+  // Only reviewed v1 license labels may enter metadata, never arbitrary prose
+  // or an identifier-shaped string that could carry confidential package data.
+  if (typeof manifest.license !== "string" || !SUPPORTED_LICENSES.includes(manifest.license)) fail("UPDATE_SNAPSHOT_INPUT_INVALID");
   const scripts = {};
   if (manifest.scripts !== undefined && !object(manifest.scripts)) fail("UPDATE_SNAPSHOT_INPUT_INVALID");
   for (const hook of ["preinstall", "install", "postinstall"]) {
