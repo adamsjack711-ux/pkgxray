@@ -145,11 +145,17 @@ control characters, Windows device names, dot/empty components and trailing dots
 or spaces), duplicate/case-colliding members, unexpected
 root directories and missing Cargo.toml are refused. The archive root and the
 normalized generated Cargo.toml package name/version must match the pin. The
-manifest check supports ordinary double-quoted generated identity fields, not a
-full TOML grammar; unsupported identity declarations stay REVIEW. Manifests
-containing triple-quoted multiline strings are conservatively refused for identity
-matching, so metadata strings cannot impersonate package declarations. This can
-leave otherwise legitimate generated manifests unresolved.
+manifest check supports one explicit bare `[package]` table and ordinary
+single-line double-quoted identity fields. A bounded lexical reader skips
+unrelated basic/literal multiline metadata, comments, arrays and inline tables
+without interpreting identity-like lines inside them. It rejects ambiguous,
+duplicate, quoted/dotted or inherited identity declarations, repeated package tables, malformed strings
+and unsupported syntax. The reader independently limits input to 256 KiB and
+container nesting to 32. It is not a full TOML validator: unrelated scalar ranges,
+all table/key semantic conflicts, Cargo configuration, workspace inheritance and
+build semantics are not evaluated.
+Unsupported declarations stay REVIEW. See the
+[TOML 1.0 string/key syntax](https://toml.io/en/v1.0.0#string) for lexical rules.
 
 After validation, supported UTF-8 text is collected in virtual provenance paths
 such as `cargo/itoa@1.0.14/src/lib.rs`. A different virtual namespace is allocated

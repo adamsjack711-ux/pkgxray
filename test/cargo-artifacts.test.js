@@ -122,5 +122,68 @@ test("multiline TOML metadata cannot impersonate package identity declarations",
   const fake=`package.name = "wrong"\npackage.version = "9.9.9"\ndescription = '''\n[package]\nname="sample"\nversion="1.2.3"\n'''\n`;
   assert.equal(manifestIdentity(fake,{name:"sample",version:"1.2.3"}),false);
   const basic='[package]\nname="sample"\nversion="1.2.3"\ndescription = """multiline example"""\n';
-  assert.equal(manifestIdentity(basic,{name:"sample",version:"1.2.3"}),false);
+  assert.equal(manifestIdentity(basic,{name:"sample",version:"1.2.3"}),true);
+});
+
+test("Cargo identity ignores valid literal/basic multiline values and comments without reading their fake declarations",()=>{
+  const dep={name:"sample",version:"1.2.3"};
+  for (const quoted of [
+    '"""\n[package]\nname="wrong"\nversion="9.9.9"\n"""',
+    "'''\n[package]\nname='wrong'\nversion='9.9.9'\n'''",
+    '"""Escaped delimiter: \\""" still inside\n[package]\nname="wrong"\n"""',
+    '"""line ending \\\n  continuation with # and [package]"""',
+    '""""quoted edges""""', "''''quoted edges''''"
+  ]) {
+    const content=`# Fake delimiter: ''' and """\n[package]\ndescription = ${quoted}\nname="sample" # '''\nversion="1.2.3"\n`;
+    assert.equal(manifestIdentity(content,dep),true,quoted);
+  }
+  const containers='[package]\nname="sample"\nversion="1.2.3"\nkeywords=["[package]", "name=wrong",\n """multiline\nversion="9.9.9"\n""",]\nmetadata={ nested=["[package]"], example="name=wrong" }\n';
+  assert.equal(manifestIdentity(containers,dep),true);
+});
+
+test("Cargo identity abstains on aliases, inheritance, duplicate package declarations and malformed value tails",()=>{
+  const dep={name:"sample",version:"1.2.3"}, valid='[package]\nname="sample"\nversion="1.2.3"\n';
+  for (const content of [
+    valid+'[package]\n', valid+'["package"]\n', valid+'[[package]]\n',
+    valid+'[package.name]\nvalue="other"\n', valid+'[package."version"]\nvalue="other"\n',
+    'package.name="wrong"\n'+valid, '"package"={name="wrong"}\n'+valid,
+    '[package]\n"name"="sample"\nversion="1.2.3"\n',
+    '[package]\n"na\\u006de"="sample"\nversion="1.2.3"\n',
+    '[package]\nname="sample"\nversion.workspace=true\n',
+    '[package]\nname="sample"\nversion="1.2.3"\nversion.workspace=true\n',
+    '[package]\nname="sample"\nversion="""1.2.3"""\n',
+    '[package]\nname="sample"\nversion=\'1.2.3\'\n',
+    valid+'name="sample"\n', valid+'"name"="sample"\n',
+    valid+'description="ok" unexpected\n', valid+'description="""ok""" trailing\n',
+    valid+'description="""unterminated\n', valid+"description='''unterminated\n",
+    valid+'description="not a valid \\q escape"\n', valid+'description="not a scalar \\uD800"\n',
+    valid+'description="newline\ninside"\n', valid+'description="""bad \\ tail"""\n',
+    valid+'metadata=["ok"\n[package]\nname="other"\n',
+    valid+'metadata={name="ok",}\n', valid+'metadata={name="ok",name="other"}\n',
+    valid+'metadata='+"[".repeat(34)+'true'+"]".repeat(34)+'\n',
+    valid+'# invalid control \u0001\n', valid+'description="ok"\rname="other"\n',
+    'description="""\n'+valid+'"""\n',
+    '[package]\ndescription="""\nname="sample"\nversion="1.2.3"\n"""\nname="wrong"\nversion="9.9.9"\n',
+    "[package]\ndescription='''\nname=\"sample\"\nversion=\"1.2.3\"\n'''\nname=\"wrong\"\nversion=\"9.9.9\"\n",
+    valid+'description="""bad quote run""""""\n',
+    valid+'description="""bad unicode \\U00110000"""\n'
+  ]) assert.equal(manifestIdentity(content,dep),false,JSON.stringify(content));
+  assert.equal(manifestIdentity(valid+"#".repeat(256*1024),dep),false);
+  assert.equal(manifestIdentity(valid+"#"+"é".repeat(128*1024),dep),false);
+});
+
+test("Cargo identity reads only supported single-line identity strings and ordinary generated tables",()=>{
+  const content='[package]\nname="sa\\u006dple"\nversion="1.2.3"\ndescription="""\nA normal generated description.\n"""\n[dependencies.other]\nversion="0.1"\ndefault-features=false\n[target.\'cfg(unix)\'.dependencies.other]\nversion="0.2"\n[[bin]]\nname="one"\n[[bin]]\nname="two"\n';
+  assert.equal(manifestIdentity(content,{name:"sample",version:"1.2.3"}),true);
+  assert.equal(manifestIdentity(content,{name:"other",version:"1.2.3"}),false);
+});
+
+test("verified crate with multiline description reaches identity inspection and bounded source collection",async t=>{
+  const manifest='[package]\nname="sample"\nversion="1.2.3"\ndescription="""\nAn ordinary multiline description.\n"""\n';
+  const f=await crate(t,{files:{"Cargo.toml":manifest}});
+  const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+  assert.equal(result.artifacts[0].checksumStatus,"verified");
+  assert.equal(result.artifacts[0].identityStatus,"matched");
+  assert.equal(result.coverage.complete,true);
+  assert.equal(result.sourceFiles["cargo/sample@1.2.3/Cargo.toml"],manifest);
 });

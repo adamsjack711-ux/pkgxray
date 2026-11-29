@@ -12,6 +12,7 @@ const path = require("node:path");
 const { TextDecoder } = require("node:util");
 const { createUpstreamPolicy } = require("./cache-upstream-policy");
 const { runCapture } = require("./bounded-process");
+const { manifestIdentity } = require("./cargo-toml-identity");
 const CRATES_SOURCES = new Set(["registry+https://github.com/rust-lang/crates.io-index", "sparse+https://index.crates.io/"]);
 const LIMITS = Object.freeze({ maxArtifacts: 5, maxArchiveBytes: 8 * 1024 * 1024, maxExpandedBytes: 32 * 1024 * 1024,
   maxEntries: 2000, maxSourceFiles: 200, maxSourceFileBytes: 256 * 1024, maxSourceBytes: 8 * 1024 * 1024, timeoutMs: 15000 });
@@ -130,22 +131,6 @@ async function readText(file, cap, deadline, signal) {
     if (bytes.includes(0)) throw new Error("Binary source is not inspected as text");
     return { content:utf8.decode(bytes),bytes:count };
   } finally { await handle.close(); }
-}
-function manifestIdentity(content,dep) {
-  // Matching identity-like lines inside multiline metadata would be ambiguous.
-  // Generated manifests outside this conservative subset stay unresolved.
-  if (content.includes('"""') || content.includes("'''")) return false;
-  const fields = new Map(); let inPackage = false;
-  for (const line of content.split(/\r?\n/)) {
-    const header = /^\s*\[([^\]]+)\]\s*(?:#.*)?$/.exec(line);
-    if (header) { inPackage = header[1] === "package"; continue; }
-    if (!inPackage) continue;
-    const assignment = /^\s*(name|version)\s*=\s*("(?:[^"\\]|\\.)*")\s*(?:#.*)?$/.exec(line);
-    if (!assignment) { if (/^\s*(?:name|version)\s*(?:=|\.)/.test(line)) return false; continue; }
-    if (fields.has(assignment[1])) return false;
-    try { fields.set(assignment[1],JSON.parse(assignment[2])); } catch { return false; }
-  }
-  return fields.get("name") === dep.name && fields.get("version") === dep.version;
 }
 async function collect(root,dep,limits,budget,deadline,signal) {
   const paths = [], directories = [root], reasons = new Set();
