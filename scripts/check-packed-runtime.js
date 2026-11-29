@@ -72,6 +72,7 @@ async function main() {
   if (process.argv.length !== 3) throw new Error("Usage: check-packed-runtime.js <trusted-unpacked-package-directory>");
   const root = path.resolve(process.argv[2]);
   const pkg = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
+  assert.equal(require(path.join(root, "src/artifact")).BUILD_ID, require("../src/artifact").BUILD_ID, "Packed runtime differs from the validated source build");
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-packed-runtime-"));
   try {
     await fs.writeFile(path.join(cwd, ".pkgxray.json"), "{}\n");
