@@ -12,8 +12,21 @@ function run(env = process.env, execute = spawnSync) {
   let target = env.INPUT_LOCKFILE || "";
   const pkg = env.INPUT_PACKAGE || "";
   if (target && pkg) throw new Error("Set lockfile or package, not both");
+  const changes = [env["INPUT_CHANGES-BEFORE"], env["INPUT_CHANGES-AFTER"], env["INPUT_CHANGES-POLICY"]];
+  const changesMode = changes.some(Boolean);
+  function withinWorkspace(file) {
+    if (typeof file !== "string" || /[\r\n\0]/.test(file)) throw new Error("Invalid change-review file");
+    const resolved = fs.realpathSync(path.resolve(workspace, file));
+    const relative = path.relative(workspace, resolved);
+    if (!relative || relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative) || !fs.statSync(resolved).isFile()) throw new Error("Change-review files must be within GITHUB_WORKSPACE");
+    return resolved;
+  }
   let args;
-  if (pkg) {
+  if (changesMode) {
+    if (target || pkg || changes.some(value => !value)) throw new Error("Set all changes inputs without lockfile/package inputs");
+    const [before, after, policy] = changes.map(withinWorkspace);
+    args = ["changes", "--before", before, "--after", after, "--policy", policy, "--format", "json"];
+  } else if (pkg) {
     if (!/^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(pkg)) {
       throw new Error("package must be an exact npm name@version");
     }
@@ -47,12 +60,14 @@ function run(env = process.env, execute = spawnSync) {
   const json = JSON.parse(fs.readFileSync(report, "utf8"));
   const verdict = json.report?.verdict || json.verdict || json.worstDecision;
   const expected = { 0: "safe", 2: "block", 3: "review" }[result.status];
-  if (verdict !== expected || json.scanError) throw new Error("Scanner report is incomplete or disagrees with its exit code");
+  if (verdict !== expected || json.scanError || (changesMode && (json.advisoryOnly !== true || json.installationApproved !== false || !["compared","partial","unavailable"].includes(json.status)))) throw new Error("Scanner report is incomplete or disagrees with its exit code");
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `verdict=${verdict}\nreport=${report}\n`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY,
     `### pkgxray: ${verdict.toUpperCase()}\n\nSource was not executed. The JSON report is available at the action's report output.\n`);
   console.log(`pkgxray: ${verdict.toUpperCase()}`);
-  return verdict === "block" || (verdict === "review" && failOn === "review") ? 1 : 0;
+  // Unknown graphs, missing evidence or unavailable policy can never be cleared
+  // by the Action warning threshold. A policy pass is not install approval.
+  return (changesMode && json.status !== "compared") || verdict === "block" || (verdict === "review" && failOn === "review") ? 1 : 0;
 }
 
 if (require.main === module) {

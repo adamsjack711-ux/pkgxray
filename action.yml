@@ -12,6 +12,12 @@ inputs:
     description: Manifest path relative to the workspace. Defaults to a root lockfile, then package.json.
   package:
     description: Exact npm name@version to scan instead of a manifest.
+  changes-before:
+    description: Before snapshot JSON for offline npm dependency-change review. Set with changes-after and changes-policy.
+  changes-after:
+    description: After snapshot JSON for offline dependency-change review. Mutually exclusive with lockfile/package.
+  changes-policy:
+    description: Explicit offline change-review policy JSON. Incomplete comparisons fail regardless of fail-on.
 outputs:
   verdict:
     description: safe, review, or block. Scanner errors fail the action.

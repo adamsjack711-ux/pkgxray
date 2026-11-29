@@ -52,3 +52,30 @@ test("Action owns its threshold when a project disables CLI failures", t => {
   assert.equal(run({ ...env, "INPUT_FAIL-ON": "block" }), 0);
   assert.equal(run({ ...env, "INPUT_FAIL-ON": "review" }), 1);
 });
+
+test("Action change-review mode owns its policy result and cannot clear missing evidence", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-action-changes-"));
+  t.after(() => fs.rmSync(root, {recursive:true,force:true}));
+  for (const name of ["before","after","policy"]) fs.writeFileSync(path.join(root,name+".json"),"{}");
+  const env = {GITHUB_WORKSPACE:root,RUNNER_TEMP:root,"INPUT_CHANGES-BEFORE":"before.json","INPUT_CHANGES-AFTER":"after.json","INPUT_CHANGES-POLICY":"policy.json"};
+  for(const [verdict,status,exitCode,failOn,expected] of [["safe","compared",0,"block",0],["review","compared",3,"block",0],["review","compared",3,"review",1],["review","partial",3,"block",1],["review","unavailable",3,"block",1],["block","compared",2,"block",1]]) {
+    assert.equal(run({...env,"INPUT_FAIL-ON":failOn},(_node,args,options)=>{
+      assert.equal(args[1],"changes");assert.equal(options.shell,false);
+      fs.writeSync(options.stdio[1],JSON.stringify({verdict,status,advisoryOnly:true,installationApproved:false}));return {status:exitCode};
+    }),expected);
+  }
+  assert.throws(()=>run({...env,INPUT_PACKAGE:"ms@2.1.3"}));
+  assert.throws(()=>run({...env,"INPUT_CHANGES-POLICY":""}));
+  assert.throws(()=>run(env,(_node,_args,options)=>{fs.writeSync(options.stdio[1],JSON.stringify({verdict:"safe",status:"compared",installationApproved:true}));return {status:0};}));
+});
+
+test("Action executes real offline change-review CLI and holds missing evidence despite workspace failOn never",t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"pkgxray-action-change-real-"));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const fixtures=require('../benchmark/update-review-v1/fixtures').fixtures();
+  fs.writeFileSync(path.join(root,'.pkgxray.json'),JSON.stringify({failOn:'never'}));
+  const env={...process.env,GITHUB_WORKSPACE:root,RUNNER_TEMP:root,PKGXRAY_FAIL_ON:'never',"INPUT_CHANGES-BEFORE":"before.json","INPUT_CHANGES-AFTER":"after.json","INPUT_CHANGES-POLICY":"policy.json"};
+  for(const [id,expected]of [['no-change',0],['missing-candidate-evidence',1],['credential-finding-added',1]]){
+    const item=fixtures.find(item=>item.id===id);for(const key of ['before','after','policy'])fs.writeFileSync(path.join(root,key+'.json'),JSON.stringify(item[key]));
+    assert.equal(run(env),expected,id);
+  }
+});

@@ -35,6 +35,7 @@ function printUsage() {
       "                     # --no-vulnerability-check skips the OSV lookup entirely (offline / air-gapped use).",
       "                     #   If OSV is merely unreachable you don't need this: the static scan still runs and",
       "                     #   the report cites the missing CVE check.",
+      "  pkgxray changes --before BEFORE.json --after AFTER.json --policy POLICY.json [--format json]  # offline dependency update review",
       "  pkgxray bundle <prepare|verify|install|build> [project-dir] [options]  # signed dependency bundles; see bundle --help",
       "  pkgxray install [project-dir] [--format json]  # install approved npm lockfile archives offline; lifecycle scripts disabled",
       "  pkgxray audit <package-lock.json|yarn.lock|pnpm-lock.yaml|package.json> [--deep|--deep-all]  # OSV; --deep scans blocked deps, --deep-all scans all resolved deps",
@@ -372,6 +373,10 @@ function readInput(file) {
 }
 
 async function main() {
+  if (process.argv[2] === "changes") {
+    await require("./changes").main(process.argv.slice(3));
+    return;
+  }
   if (process.argv[2] === "bundle") {
     await require("./bundle").main(process.argv.slice(3));
     return;
