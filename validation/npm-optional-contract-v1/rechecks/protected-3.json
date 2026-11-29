@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "contractId": "protected-pr-v1.1",
+  "contractSha256": "35c86df82339b6267638e0584c3628f0ff6a9df72b21059d1fd916aa52649273",
+  "sourceCommit": "aab3d702822b18962829d3c827d5cbb7a8d32ee3",
+  "runtimeBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+  "controllerStable": true,
+  "runtimeStable": true,
+  "image": {
+    "name": "pkgxray-protected-pr:local",
+    "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+    "architecture": "arm64",
+    "os": "linux"
+  },
+  "scope": "One local managed Linux Docker runner; no hosted Action or native OS compatibility claim.",
+  "total": 1,
+  "passed": 1,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "PR-023",
+      "fixture": "extra-dev-bind",
+      "expected": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "receiptWritten": true,
+        "installationApproved": false,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "hooksExecuted": 0,
+        "inputsChanged": false,
+        "nodeModulesChanged": false,
+        "receiptPath": "/output/result.json",
+        "stdoutStructuredDecision": true,
+        "reviewReason": null
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "reviewReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "commandAttempted": true,
+      "passed": true,
+      "reasonPass": true,
+      "verdictPass": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "inputUnchanged": true,
+      "lifecycleAbsent": true,
+      "hooksAbsent": true,
+      "executionPass": true,
+      "successfulExecCount": 1,
+      "privacyPass": true,
+      "networkConnections": 0,
+      "tracePresent": true,
+      "preparationNetworkAbsent": true,
+      "durationMs": 277.180125,
+      "runnerUid": 10001,
+      "runnerGid": 10001,
+      "submittedOptionsBound": true,
+      "requiresIgnoredOptions": false,
+      "selection": {
+        "schemaVersion": 1,
+        "repositoryId": "fixture/repo",
+        "baseCommit": "01f0d29cb00a1af181b47c5e54858e8c29336524",
+        "headCommit": "ff7242cea73799c027a71b2133249c68740c2c70",
+        "scannerBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a"
+      },
+      "expectedInputs": {
+        "beforeManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLockfileSha256": "0c585d002933e0f377caa026c4b3b2b92e192c1d5fcdfe854d4ded70fa8355e7",
+        "afterManifestSha256": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLockfileSha256": "0c585d002933e0f377caa026c4b3b2b92e192c1d5fcdfe854d4ded70fa8355e7"
+      },
+      "expectedSnapshots": {
+        "before": "e349feb960a185708229871d525c77c2b5f1c3c02e4c41fc7dade9adcda4a603",
+        "after": "e349feb960a185708229871d525c77c2b5f1c3c02e4c41fc7dade9adcda4a603"
+      },
+      "decision": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_CONTEXT_INVALID",
+        "verdict": "review",
+        "status": "unavailable",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": null,
+        "scannerBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": null,
+          "after": null
+        },
+        "inputDigests": {
+          "beforeManifest": null,
+          "beforeLock": null,
+          "afterManifest": null,
+          "afterLock": null
+        },
+        "envelopeFileDigests": {
+          "before": null,
+          "after": null
+        },
+        "reviewReason": null,
+        "decisionSha256": "66f015926c31216ad9ed04af4e77743a9e6e6376300d16c03334ab22bf8ca07e"
+      },
+      "stderr": "",
+      "error": null
+    }
+  ]
+}
