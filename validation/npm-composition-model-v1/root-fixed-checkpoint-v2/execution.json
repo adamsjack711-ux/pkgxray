@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "fixedSourceCommit": "b1e59024",
+  "priorExportSetupFailure": "root-fixed-checkpoint-v1 preserved: omitted CI fixture contracts and lint metadata, no source or expectations changed; complete fixed Git tree excluding historical validation now exported",
+  "scope": "Pure trusted host model/proof and inert fixtures; no actual npm, registry, package scripts, provider or key generation; NOT full workspace installation qualification",
+  "fixedExportFiles": 1494,
+  "exportUnchanged": true,
+  "archiveSha256": "81f69c19fee7778e451d0af96cde150967d32ba064d19c8ba95cbfa1f392b266",
+  "rows": [
+    {
+      "name": "model",
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "ci/npm-composition-model-v1/run.cjs",
+        "--label",
+        "candidate-review",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-workspace-composition/validation/npm-composition-model-v1/root-fixed-checkpoint-v2/model-results.json"
+      ],
+      "startedAt": "2026-11-30T06:49:27.816765+00:00",
+      "completedAt": "2026-11-30T06:49:27.971059+00:00",
+      "exit": 0,
+      "tapCounts": {}
+    },
+    {
+      "name": "proof",
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "test/npm-composition-proof.test.js"
+      ],
+      "startedAt": "2026-11-30T06:49:27.971081+00:00",
+      "completedAt": "2026-11-30T06:49:28.183115+00:00",
+      "exit": 0,
+      "tapCounts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "regressions",
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "--test",
+        "--test-reporter=tap",
+        "test/bundle-complete-optionals.test.js",
+        "test/bundle-required-peers.test.js",
+        "test/install-bin-identity.test.js",
+        "test/install-file-attribution.test.js"
+      ],
+      "startedAt": "2026-11-30T06:49:28.183134+00:00",
+      "completedAt": "2026-11-30T06:49:28.706165+00:00",
+      "exit": 0,
+      "tapCounts": {
+        "tests": 48,
+        "pass": 48,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "scripts/lint.js"
+      ],
+      "startedAt": "2026-11-30T06:49:28.706201+00:00",
+      "completedAt": "2026-11-30T06:49:43.125433+00:00",
+      "exit": 0,
+      "tapCounts": {}
+    }
+  ]
+}
