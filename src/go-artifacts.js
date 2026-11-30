@@ -38,6 +38,7 @@ function validIdentity(dep) {
   if (!dep.name.startsWith("gopkg.in/") && /\/v[\d.]+$/.test(dep.name) && !/\/v(?:[2-9]|[1-9]\d+)$/.test(dep.name)) return false;
   const suffix = dep.name.startsWith("gopkg.in/") ? /\.v(0|[1-9]\d*)(?:-unstable)?$/.exec(dep.name) : /\/v([1-9]\d*)$/.exec(dep.name);
   if (dep.name.startsWith("gopkg.in/") && !suffix) return false;
+  if (dep.name.endsWith(".v0-unstable")) return false;
   return suffix ? suffix[1] === match[1] && !dep.version.endsWith("+incompatible") && (dep.name.startsWith("gopkg.in/") || !["0", "1"].includes(match[1]))
     : ["0", "1"].includes(match[1]) || dep.version.endsWith("+incompatible");
 }
@@ -74,6 +75,7 @@ async function readArchive(file, cap, deadline, signal) {
   } finally { await handle.close(); }
 }
 function inspectZip(bytes, dep, limits = LIMITS) {
+  limits = limitsFor(limits);
   if (!validIdentity(dep) || !Buffer.isBuffer(bytes) || bytes.length > limits.maxArchiveBytes) throw new Error("Go archive input outside supported bounds");
   if (bytes.length < 22) throw new Error("Go zip directory missing");
   let end = bytes.length - 22;

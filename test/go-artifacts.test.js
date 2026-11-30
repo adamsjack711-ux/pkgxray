@@ -32,7 +32,7 @@ test("Go h1 golden vector is invariant to ZIP entry order and compression", () =
 test("Go proxy URL escapes uppercase and pins public HTTPS origin/path/socket addresses", async () => {
   assert.equal(downloadUrl({ ...dep, name: "example.com/Upper/Module", version: "v1.2.3-RC.1" }), "https://proxy.golang.org/example.com/!upper/!module/@v/v1.2.3-!r!c.1.zip");
   const url = downloadUrl(dep);
-  for(const name of ["example.com/mod/v0","example.com/mod/v01","example.com/CON","example.com/.hidden","example.com/foo~1","example.com/foo~1.bar","example.com/v1.2","gopkg.in/x"]) assert.throws(()=>downloadUrl({...dep,name}));
+  for(const name of ["example.com/mod/v0","example.com/mod/v01","example.com/CON","example.com/.hidden","example.com/foo~1","example.com/foo~1.bar","example.com/v1.2","gopkg.in/x","gopkg.in/foo.v0-unstable"]) assert.throws(()=>downloadUrl({...dep,name}));
   for (const wrong of [url.replace("https:", "http:"), url + "?key=secret", url + "#fragment", url.replace("proxy.golang.org", "user:pass@proxy.golang.org"), url.replace("v1.2.3", "v9.9.9"), "https://storage.googleapis.com/other/file.zip", "https://127.0.0.1/file.zip"]) assert.throws(() => validateDownload(wrong, dep));
   const checked = validateDownload(url, dep, (_, options, callback) => callback(null, [{ address: "127.0.0.1", family: 4 }]));
   await assert.rejects(new Promise((resolve, reject) => checked.lookup("proxy.golang.org", {}, (error, value) => error ? reject(error) : resolve(value))), /non-public/);
@@ -87,6 +87,7 @@ test("source and artifact budgets remain visible and have hard ceilings", async 
   assert.equal(result.coverage.complete, false); assert.equal(result.coverage.omitted, 1);
   assert.equal(result.coverage.sourceFiles, 1); assert.equal(result.artifacts[0].sourceStatus, "partial");
   for (const [key, cap] of Object.entries(LIMITS)) await assert.rejects(verifyGoArtifacts([dep], { [key]: cap + 1 }));
+  assert.throws(()=>inspectZip(zip(files),dep,{maxArchiveBytes:LIMITS.maxArchiveBytes+1}));
 });
 test("lowered expanded/member budgets reject before ZIP inflation", () => {
   const zlib=require("node:zlib"),original=zlib.inflateRawSync;
