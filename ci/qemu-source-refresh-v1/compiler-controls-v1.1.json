@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "qemu-source-refresh-compiler-controls-v1.1",
+  "scope": "Additive source-derived DEFAULTS policy binding. Original11controls and original125 observations unchanged. Mutually consistent captured metadata cannot substitute another policy digest for trusted selected source DEFAULTS.",
+  "configSourceSha256": "2dcdd492667108664489b3149a0da803b5fcd0c68eb4c0c9995b69aeb8255e19",
+  "expectedPolicySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+  "cases": [
+    {
+      "id": "QREF-CC012",
+      "variant": "consistent-wrong-policy",
+      "mutation": "Rewrite report.policySha256 plus every row.policySha256 and behavioral.vmEvidence.policySha256 and quiet-mapping behavioral value to the same wrong valid64hex while source/config bytes remain unchanged.",
+      "expected": "reject"
+    }
+  ]
+}
