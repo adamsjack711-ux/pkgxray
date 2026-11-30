@@ -1,0 +1,24 @@
+{"id": "valid", "expected": "accept", "actual": "accept", "passed": true, "skipped": false, "storedPassedFlagsRemainTrue": true, "method": "Complete223case independent retained-byte/source/crypto/oracle replay", "startedAt": "2026-11-30T03:08:44.289611+00:00", "completedAt": "2026-11-30T03:08:46.805046+00:00", "diagnostic": null}
+Traceback (most recent call last):
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/test-controls.py", line 75, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/test-controls.py", line 32, in main
+    cid='GRAPH-C01'if item['id']=='cleared-policy-hold'else'GRAPH-021';target,row=clone(cid);fixture=extra if cid=='GRAPH-C01'else models[cid];check(target,row,fixture);d=target/cid;kind=item['id']
+                                                                                                                                               ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/test-controls.py", line 29, in check
+    c=m.Checker();need(c.source_build(source_root)==source,'Protected source');c.case(root,item,row,source,models);c.signatures_valid()
+                                                                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/recheck-bytes.py", line 75, in case
+    need(row['id']==item['id']and row['passed']is True and row['skipped']is False,'Mandatory row failed');same(row['expected'],item['expected']);d=root/item['id'];same(self.doc(root/(item['id']+'-result.json')),row);configured=self.doc(d/'configured-projects.json');need(row['projectBytesUnchanged']is True and row['lifecycleAbsent']is True and not(root/'GRAPH_LIFECYCLE_RAN').exists(),'Filesystem/lifecycle');same(configured,{side:self.project(d,side)[2]for side in['before','after']});base=['/usr/local/bin/node','/scanner/bin/audit.js','changes'];policyPath='/output/'+item['id']+'/policy.json';scanPath='/output/'+item['id']+'/scan-policy.json';evidencePath='/output/'+item['id']+'/evidence.json';processes={}
+                                                                                                                                                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/recheck-bytes.py", line 21, in doc
+    def doc(self,p):return parse(self.raw(p))
+                                 ~~~~~~~~^^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/recheck-bytes.py", line 20, in raw
+    p=pathlib.Path(p).absolute();need(all(not x.is_symlink()for x in[p,*p.parents]),'Symlinked input');need(p.is_file()and p.stat().st_size<=64*1024*1024 and p.suffix!='.key','Missing/unsafe/private file');data=p.read_bytes();key=str(p);need(key not in self.reads or self.reads[key]['sha256']==digest(data),'Input changed');self.reads[key]={'path':key,'sha256':digest(data),'bytes':len(data)};return data
+                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1/recheck-bytes.py", line 6, in need
+    if not v:raise ValueError(m)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: Symlinked input

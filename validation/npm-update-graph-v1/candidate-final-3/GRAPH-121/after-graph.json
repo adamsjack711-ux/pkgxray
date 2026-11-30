@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "location": "node_modules/spine-1-0",
+      "name": "spine-1-0",
+      "version": "1.0.1",
+      "entry": {
+        "version": "1.0.1",
+        "resolved": "https://registry.npmjs.org/spine-1-0/-/spine-1-0-1.0.1.tgz",
+        "integrity": "sha512-3LiusqDNrI/viKplctFQmVg6M9Ak9DMgu1kR2lZE1ouwlmM7Nq513KS5pATmSEAKqVVmjeCQV6wFugVcN+RljA==",
+        "dependencies": {
+          "probe-1": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/probe-1",
+      "name": "probe-1",
+      "version": "1.1.0",
+      "entry": {
+        "version": "1.1.0",
+        "resolved": "https://registry.npmjs.org/probe-1/-/probe-1-1.1.0.tgz",
+        "integrity": "sha512-uQzwwkl4dV4gKclqKS+p72RIY7CEdhGDO5LLN6WlhcHUEAuMRlBEMzsNyFvv+B1bV+fNwSroCS5VWmMO1IDL7Q=="
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "node_modules/spine-1-0",
+      "field": "dependencies",
+      "name": "probe-1",
+      "spec": "^1.0.0",
+      "target": "node_modules/probe-1",
+      "version": "1.1.0",
+      "direct": false
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "spine-1-0",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-1-0",
+      "version": "1.0.1",
+      "direct": true
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "added",
+      "location": "node_modules/@fixture/probe-10",
+      "before": null,
+      "after": {
+        "name": "@fixture/probe-10",
+        "version": "1.0.0",
+        "sourceSha256": "7c98643c17b74d27bbfba4b6fde2f59dae2578cf6156d3f4c0c698a82b69dc3a",
+        "integritySha256": "26b4f29266b8552141622b477bee2f72100a80051b31531405f996c721279628"
+      }
+    },
+    {
+      "type": "updated",
+      "location": "node_modules/spine-10-9",
+      "before": {
+        "name": "spine-10-9",
+        "version": "1.0.0",
+        "sourceSha256": "65c5b9935bdcd5d6c679406bd1faead4dfe5d439bd9c89e992fb74c0102f64cb",
+        "integritySha256": "198cf23bcf827a97ee64b69141a2d0949acc5b8b650c3b1a7a4b895fe604dcf7"
+      },
+      "after": {
+        "name": "spine-10-9",
+        "version": "1.0.1",
+        "sourceSha256": "3a9a1e825f067a7018ade7d6a1cfc1a273eea4ed40042e347960fd051080b61b",
+        "integritySha256": "42d804076b7b0dc3865267cdd1c4d2d28d4c399f72fdacfda4637a3a0ac71657"
+      }
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "node_modules/@fixture/spine-10-8",
+        "field": "dependencies",
+        "name": "spine-10-9",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-10-9",
+        "version": "1.0.0",
+        "direct": false
+      },
+      "after": {
+        "from": "node_modules/@fixture/spine-10-8",
+        "field": "dependencies",
+        "name": "spine-10-9",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-10-9",
+        "version": "1.0.1",
+        "direct": false
+      }
+    },
+    {
+      "before": null,
+      "after": {
+        "from": "node_modules/spine-10-9",
+        "field": "dependencies",
+        "name": "@fixture/probe-10",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-10",
+        "version": "1.0.0",
+        "direct": false
+      }
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-added",
+      "change": "observed",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "afterSha256": "a6cefddd91cfef5688eb3c0f88504f6395efaf14f85371c7f44b0d28dccdf6fd",
+      "reference": "after.lock.packages[\"node_modules/@fixture/probe-10\"]",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "lifecycle-script-change",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": null,
+      "afterSha256": "936ed0463fdd2859f8beb9d76f5a56d09fe24d1e8de4e8f9b895bb6ce3eb894e",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-10\"].manifest.scripts",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "provenance-change",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": null,
+      "afterSha256": "774a5957e1e1b76e5ba7d6a9b803e215b28d31ac0fae1df873a96758e7fb35ef",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-10\"].manifest.provenance",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "supply-chain-signal",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": null,
+      "afterSha256": "0b5a1aa86d3a6c9e491feb436fc8b4b086caaae06d079be6d2fab733b30b3ad5",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-10\"].outcome.report.findings[2]",
+      "count": 1,
+      "severity": "info",
+      "action": "monitor"
+    },
+    {
+      "category": "install-hook",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": null,
+      "afterSha256": "f6250b0bef5d536a7b9c1b02d4a05e8b568da49693328e31c29f25cf4659c570",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-10\"].outcome.report.findings[0]",
+      "count": 1,
+      "severity": "medium",
+      "action": "monitor"
+    },
+    {
+      "category": "missing-metadata",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": null,
+      "afterSha256": "ea91324216bf704a09247f9db77de6f1c1e980d41c2de21f2e746a5c7b1d9738",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-10\"].outcome.report.findings[1]",
+      "count": 1,
+      "severity": "info",
+      "action": "monitor"
+    },
+    {
+      "category": "dependency-updated",
+      "change": "observed",
+      "location": "node_modules/spine-10-9",
+      "beforeSha256": "f747e907ca1b098e4d98fb2314879b2a90add5de091b2973c57d6c77b8162cdc",
+      "afterSha256": "048f65702e91112455fcc3c77c827a7d8c74357a192361dce561845cca26a2ef",
+      "reference": "after.lock.packages[\"node_modules/spine-10-9\"]",
+      "count": 1,
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+  "inputSha256": {
+    "before": "9a026a65712e896d99107ebc8ec2fb6bcf9711ee6142266f1d20f2dec31ed9d1",
+    "after": "52024f9951188487eb39d9f1e8a399cee1fc1a598b1f23c5c9c7ed157f57614d"
+  },
+  "counts": {
+    "dependenciesBefore": 11,
+    "dependenciesAfter": 12,
+    "changes": 2,
+    "edgesBefore": 11,
+    "edgesAfter": 12,
+    "edgeChanges": 2,
+    "facts": 7
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "befa1ea20ae424b6f1682f1a3cc2c4dec3372f83c8de3767db66d347c588351e",
+    "after": "59aed7a6b0a87e30e7973b9f582dc75bf9b56ecca639ad96d2c0ce5c2bb1e83e"
+  },
+  "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

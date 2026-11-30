@@ -1,0 +1,69 @@
+{
+  "id": "GRAPH-N15",
+  "family": "missing-policy",
+  "expected": {
+    "exit": 3,
+    "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+    "snapshotWritten": false,
+    "installationApproved": false,
+    "networkAttempts": 0,
+    "lifecycleExecutions": 0,
+    "projectFilesChanged": false
+  },
+  "passed": true,
+  "skipped": false,
+  "producers": {
+    "before": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-N15/before-project",
+        "--archives",
+        "/output/GRAPH-N15/before-archives.json",
+        "--evidence",
+        "/output/GRAPH-N15/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-N15/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-N15/policy.json",
+        "--key",
+        "/tmp/graph-private-2JlyQd/GRAPH-N15/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-N15/before-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T03:00:39.292Z",
+      "completedAt": "2026-11-30T03:00:39.612Z",
+      "exit": 3,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "da0a806af9b4ff59798794c3a5de9787f4ad9b73e9febca58f23024d3b923e8a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "status": "unavailable",
+        "verdict": "review",
+        "reason": "UPDATE_SNAPSHOT_POLICY_INVALID",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "evidenceAuthenticated": false,
+        "changes": [],
+        "facts": [],
+        "limitations": [
+          {
+            "code": "UPDATE_SNAPSHOT_POLICY_INVALID"
+          }
+        ]
+      }
+    }
+  },
+  "snapshotWritten": false,
+  "projectBytesUnchanged": true,
+  "lifecycleAbsent": true
+}

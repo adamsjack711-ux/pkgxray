@@ -1,0 +1,127 @@
+{
+  "format": "pkgxray-change-snapshot-v1",
+  "purpose": "dependency-review",
+  "signerId": "graph-fixture",
+  "body": {
+    "schemaVersion": 1,
+    "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+    "scanPolicySha256": "f05cca9060078d9589ea3925245f52d8cd48fdb8a9b29b80801531475a433c69",
+    "reviewPolicySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+    "manifestSha256": "0717014c8cf87cc9d92edf22d4f19eae6928011afc700a3d06e734fe623bbe85",
+    "lockfileSha256": "fcfafc8852481fa86c350527e50a7566dc16ce25ec5bbc1597e62a49d357f535",
+    "issuedAt": "2026-11-30T03:00:42.942Z",
+    "validUntil": "2026-11-30T04:00:42.543Z",
+    "vulnerabilityEvidenceSha256": "fa794a04c5e23e45971ec1d9acb2f4b57c877b388ad0644de2f22b785c4af2cd",
+    "snapshot": {
+      "schemaVersion": 1,
+      "manifest": {
+        "dependencies": {
+          "spine-1-0": "^1.0.0"
+        }
+      },
+      "lock": {
+        "lockfileVersion": 3,
+        "packages": {
+          "": {
+            "dependencies": {
+              "spine-1-0": "^1.0.0"
+            }
+          },
+          "node_modules/spine-1-0": {
+            "version": "1.0.0",
+            "resolved": "https://registry.npmjs.org/spine-1-0/-/spine-1-0-1.0.0.tgz",
+            "integrity": "sha512-8oHR1OZ9GNrFzjaJibTTT/0pUD1a+s/oQAuzm8VTuwm18GOsSyjU6UwNwUQeeRNXHVie1FgO5y6OF97B1LWsRg=="
+          }
+        }
+      },
+      "evidence": {
+        "node_modules/spine-1-0": {
+          "binding": {
+            "name": "spine-1-0",
+            "version": "1.0.0",
+            "integrity": "sha512-8oHR1OZ9GNrFzjaJibTTT/0pUD1a+s/oQAuzm8VTuwm18GOsSyjU6UwNwUQeeRNXHVie1FgO5y6OF97B1LWsRg==",
+            "artifactSha256": "1431e8ba1170bd5d91be4867a90f42378118335316371bb31c9b6c411cf9aed0"
+          },
+          "observedAt": "2026-11-30T03:00:42.942Z",
+          "validUntil": "2026-11-30T04:00:42.543Z",
+          "manifest": {
+            "scripts": {
+              "postinstall": "sha256:43c17c9b393ade730c1559d55b2a8277274858609260cf3c5bf3756aeeb341d0"
+            },
+            "license": "MIT",
+            "maintainers": [],
+            "provenance": {
+              "status": "unavailable"
+            }
+          },
+          "outcome": {
+            "assessment": {
+              "engine": {
+                "name": "pkgxray",
+                "version": "1.5.1",
+                "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747"
+              },
+              "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+              "checks": {
+                "source": "completed",
+                "vulnerabilities": "completed",
+                "directDependencies": "not-requested",
+                "provenance": "not-requested"
+              },
+              "authorization": {
+                "mandatoryHoldReasons": [],
+                "behavioralCoverage": "completed",
+                "explicitOverride": false
+              },
+              "decision": "review"
+            },
+            "report": {
+              "projectionVersion": 1,
+              "findings": [
+                {
+                  "category": "install-hook",
+                  "severity": "medium",
+                  "identitySha256": "6f4decb66483eb00983b05bc0af5879e0fa40166b18fdebbfa1bda8a88e580a1",
+                  "fileSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+                  "line": 1
+                },
+                {
+                  "category": "missing-metadata",
+                  "severity": "info",
+                  "identitySha256": "c7dd240e47b42aef22998638d6433c46b066bcf1deb6bfecc7e5c1bad25617de",
+                  "fileSha256": "6d0c40efd665a7f1867586cae85eaa662bdd4a071f7f580384735a6df1e6ffc1",
+                  "line": 1
+                },
+                {
+                  "category": "supply-chain-signal",
+                  "severity": "info",
+                  "identitySha256": "496dec31a080c6d8d5ad642826f499b75b3b911d0f27ea4f65904eda854b4e3c",
+                  "fileSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519",
+                  "line": 1
+                }
+              ]
+            }
+          },
+          "observationReceipt": {
+            "analysisSha256": "a61b92673e69a67caf26d5c21ab919a5f1ccbb22e1d7771dec99df9da2d1df8a",
+            "evidenceSha256": "72145821fdc5d815d8cb2b0daeb1729bec728a2c1080ecebd83dd13d94bfd11a"
+          },
+          "metadataCoverage": {
+            "ownership": "unavailable",
+            "provenance": "unavailable"
+          }
+        }
+      }
+    },
+    "artifacts": [
+      {
+        "location": "node_modules/spine-1-0",
+        "name": "spine-1-0",
+        "version": "1.0.0",
+        "integrity": "sha512-8oHR1OZ9GNrFzjaJibTTT/0pUD1a+s/oQAuzm8VTuwm18GOsSyjU6UwNwUQeeRNXHVie1FgO5y6OF97B1LWsRg==",
+        "archiveSha256": "1431e8ba1170bd5d91be4867a90f42378118335316371bb31c9b6c411cf9aed0"
+      }
+    ]
+  },
+  "signature": "Y6DB/Wbl1SMleYGaMksoCCqaI2mgx3Q09l08U+7PJtbigPeYo4pqFLj3SbZdDbPxzC0c8+LFF2PW0FvL5uEjBw=="
+}

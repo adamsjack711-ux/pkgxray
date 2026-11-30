@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-unregistered",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "baseline": {
+    "cases": 223,
+    "passed": 223,
+    "positive": 206,
+    "controls": 17,
+    "skipped": 0
+  },
+  "candidate": {
+    "runs": 3,
+    "cases": 669,
+    "passed": 669,
+    "positive": 618,
+    "controls": 51,
+    "skipped": 0
+  },
+  "independent": {
+    "passed": 669,
+    "total": 669,
+    "skipped": 0,
+    "signaturesVerified": 1242,
+    "archiveVisits": 13806,
+    "positivePassed": 618,
+    "refusalsPassed": 51
+  },
+  "uniqueSupportedGraphScenarios": 206,
+  "measuredProductImprovement": false,
+  "measuredGain": "Added source-bound end-to-end engineering coverage; samecorrectbaseline/candidateoutcomes",
+  "originalFailureIteration": {
+    "completed": 67,
+    "passed": 47,
+    "failed": 20,
+    "exit": 137,
+    "eligible": false,
+    "reason": "Incomplete12-rule fixture policy correctly held introduced INFO categories; bothsources reevaluated with explicitlyfrozen14-rulepolicy; original206/16 expectedmodels unchanged"
+  },
+  "n16Limit": "No retained pre-call ENOENT witness; only trusted frozen key-deletion-code, exact suppliedpath/process and actualSIGNING_INVALID. Privatekeys neverread/reconstructed bycheckers.",
+  "sourceRuntimeUnchanged": true,
+  "paidProviderCalls": 0,
+  "proposedRecord": "../npm-update-graph-proposed-v1/evidence.json",
+  "reproduction": [
+    "python3 ci/npm-update-graph-v1/run-v1.1.py --source baseline --label UNIQUE",
+    "python3 ci/npm-update-graph-v1/run-v1.1.py --source candidate --label UNIQUE",
+    "python3 ci/npm-update-graph-audit-v1/compile.py --output validation/UNIQUE"
+  ]
+}

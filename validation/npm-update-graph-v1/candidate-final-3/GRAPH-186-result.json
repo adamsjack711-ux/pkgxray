@@ -1,0 +1,469 @@
+{
+  "id": "GRAPH-186",
+  "family": "prod-to-dev-update",
+  "expected": {
+    "exit": 0,
+    "reason": "UPDATE_REVIEW_COMPLETE",
+    "status": "compared",
+    "advisoryOnly": true,
+    "installationApproved": false,
+    "evidenceAuthenticated": true,
+    "changes": [
+      {
+        "type": "updated",
+        "location": "node_modules/@fixture/probe-6",
+        "before": {
+          "name": "@fixture/probe-6",
+          "version": "1.0.0"
+        },
+        "after": {
+          "name": "@fixture/probe-6",
+          "version": "1.1.0"
+        }
+      }
+    ],
+    "edgeChanges": [
+      {
+        "before": {
+          "from": "",
+          "field": "dependencies",
+          "name": "@fixture/probe-6",
+          "spec": "^1.0.0",
+          "target": "node_modules/@fixture/probe-6",
+          "version": "1.0.0",
+          "direct": true
+        },
+        "after": null
+      },
+      {
+        "before": null,
+        "after": {
+          "from": "",
+          "field": "devDependencies",
+          "name": "@fixture/probe-6",
+          "spec": "^1.0.0",
+          "target": "node_modules/@fixture/probe-6",
+          "version": "1.1.0",
+          "direct": true
+        }
+      }
+    ],
+    "edgesBefore": [
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/probe-6",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-6",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-0",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-0",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-0",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-2",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-2",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-0",
+        "field": "dependencies",
+        "name": "spine-6-1",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-1",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-2",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-4",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-2",
+        "field": "dependencies",
+        "name": "spine-6-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-3",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-4",
+        "field": "dependencies",
+        "name": "spine-6-5",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-5",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-1",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-2",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-2",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-1",
+        "field": "dependencies",
+        "name": "spine-6-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-3",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-3",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-4",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-3",
+        "field": "dependencies",
+        "name": "spine-6-5",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-5",
+        "version": "1.0.0",
+        "direct": false
+      }
+    ],
+    "edgesAfter": [
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-0",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-0",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "",
+        "field": "devDependencies",
+        "name": "@fixture/probe-6",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-6",
+        "version": "1.1.0",
+        "direct": true
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-0",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-2",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-2",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-0",
+        "field": "dependencies",
+        "name": "spine-6-1",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-1",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-2",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-4",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-2",
+        "field": "dependencies",
+        "name": "spine-6-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-3",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-6-4",
+        "field": "dependencies",
+        "name": "spine-6-5",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-5",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-1",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-2",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-2",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-1",
+        "field": "dependencies",
+        "name": "spine-6-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-3",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-3",
+        "field": "dependencies",
+        "name": "@fixture/spine-6-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-6-4",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-6-3",
+        "field": "dependencies",
+        "name": "spine-6-5",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-6-5",
+        "version": "1.0.0",
+        "direct": false
+      }
+    ],
+    "nodeCountBefore": 7,
+    "nodeCountAfter": 7,
+    "networkAttempts": 0,
+    "lifecycleExecutions": 0,
+    "projectFilesChanged": false
+  },
+  "passed": true,
+  "skipped": false,
+  "producers": {
+    "before": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-186/before-project",
+        "--archives",
+        "/output/GRAPH-186/before-archives.json",
+        "--evidence",
+        "/output/GRAPH-186/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-186/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-186/policy.json",
+        "--key",
+        "/tmp/graph-private-DuEknk/GRAPH-186/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-186/before-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T03:11:36.236Z",
+      "completedAt": "2026-11-30T03:11:37.323Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "2dfaa64c8b1fa12a801bf2d8eec7ac05fb871848f350abc6ed1829e3f6bcbf21",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "snapshotSha256": "b0e1471c9afa2a41633eb98c880b8333abcdafc8a027fd4a80461dd3e17bc535",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    "after": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-186/after-project",
+        "--archives",
+        "/output/GRAPH-186/after-archives.json",
+        "--evidence",
+        "/output/GRAPH-186/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-186/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-186/policy.json",
+        "--key",
+        "/tmp/graph-private-DuEknk/GRAPH-186/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-186/after-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T03:11:37.325Z",
+      "completedAt": "2026-11-30T03:11:38.364Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "9ab75c236bd5bd1fe8f0f34562eef359faa12b0d19801dc49bdf4667e314e592",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "snapshotSha256": "c0179be578e2a3b5c79700788b669e03c7492e939fd8aed8ce657b6fdc7e4280",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    }
+  },
+  "checkedGraphs": true,
+  "signaturesVerified": 2,
+  "artifactsVerified": 14,
+  "comparison": {
+    "args": [
+      "/usr/local/bin/node",
+      "/scanner/bin/audit.js",
+      "changes",
+      "--before",
+      "/output/GRAPH-186/before-snapshot.json",
+      "--after",
+      "/output/GRAPH-186/after-snapshot.json",
+      "--policy",
+      "/output/GRAPH-186/policy.json",
+      "--trust",
+      "/output/GRAPH-186/trust.json",
+      "--scan-policy",
+      "/output/GRAPH-186/scan-policy.json",
+      "--before-project",
+      "/output/GRAPH-186/before-project",
+      "--after-project",
+      "/output/GRAPH-186/after-project",
+      "--format",
+      "json"
+    ],
+    "startedAt": "2026-11-30T03:11:38.396Z",
+    "completedAt": "2026-11-30T03:11:38.796Z",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "stdoutSha256": "b25c6fd6105b4bc7621177ae3fa42fe162115181c167a643226caa26a6f5c5eb",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data": {
+      "schemaVersion": 1,
+      "advisoryOnly": true,
+      "installationApproved": false,
+      "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+      "changes": [
+        {
+          "type": "updated",
+          "location": "node_modules/@fixture/probe-6",
+          "before": {
+            "name": "@fixture/probe-6",
+            "version": "1.0.0",
+            "sourceSha256": "96738c51c5408181d0f7863ccc9d22eeea5f95b56c00abff74523a2ca1344662",
+            "integritySha256": "6bdb1454f44df16a690518163cb44b420ed642d4f0ca51ccf00d2714a3dee7fa"
+          },
+          "after": {
+            "name": "@fixture/probe-6",
+            "version": "1.1.0",
+            "sourceSha256": "91178ff3c601055e73ee3e7d83ba714d47b062f4f51bc5c432f309cf0e2ca1e5",
+            "integritySha256": "b43d0dafcdbc4861b1fbb79492f4c75151806877396491f8881af7b202d63fec"
+          }
+        }
+      ],
+      "edgeChanges": [
+        {
+          "before": {
+            "from": "",
+            "field": "dependencies",
+            "name": "@fixture/probe-6",
+            "spec": "^1.0.0",
+            "target": "node_modules/@fixture/probe-6",
+            "version": "1.0.0",
+            "direct": true
+          },
+          "after": null
+        },
+        {
+          "before": null,
+          "after": {
+            "from": "",
+            "field": "devDependencies",
+            "name": "@fixture/probe-6",
+            "spec": "^1.0.0",
+            "target": "node_modules/@fixture/probe-6",
+            "version": "1.1.0",
+            "direct": true
+          }
+        }
+      ],
+      "facts": [
+        {
+          "category": "dependency-updated",
+          "change": "observed",
+          "location": "node_modules/@fixture/probe-6",
+          "beforeSha256": "f412ef9bde885b0639d97b1e60626086741b37328383033c3e8d21ec53720df3",
+          "afterSha256": "570ffc5f421aaf4747a4fe8727e78a34d9ef94d1868fa56196b3d0228d36fef9",
+          "reference": "after.lock.packages[\"node_modules/@fixture/probe-6\"]",
+          "count": 1,
+          "action": "monitor"
+        }
+      ],
+      "limitations": [],
+      "truncated": false,
+      "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+      "inputSha256": {
+        "before": "77e55e99ebcb8f039645121dc42710e0dec4c14d347e136b95c4266094a7ab94",
+        "after": "ad06dd755098ea57255ca97e1722c6ac34b1515c2c0f6d3fced1126ba0119a37"
+      },
+      "counts": {
+        "dependenciesBefore": 7,
+        "dependenciesAfter": 7,
+        "changes": 1,
+        "edgesBefore": 11,
+        "edgesAfter": 11,
+        "edgeChanges": 2,
+        "facts": 1
+      },
+      "status": "compared",
+      "verdict": "safe",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "evidenceAuthenticated": true,
+      "snapshots": {
+        "before": "b0e1471c9afa2a41633eb98c880b8333abcdafc8a027fd4a80461dd3e17bc535",
+        "after": "c0179be578e2a3b5c79700788b669e03c7492e939fd8aed8ce657b6fdc7e4280"
+      },
+      "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "metadataCoverage": {
+        "ownership": "unavailable",
+        "provenance": "unavailable"
+      }
+    }
+  },
+  "projectBytesUnchanged": true,
+  "lifecycleAbsent": true
+}

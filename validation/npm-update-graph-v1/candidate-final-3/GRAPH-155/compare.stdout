@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "added",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "before": null,
+      "after": {
+        "name": "probe-15",
+        "version": "1.1.0",
+        "sourceSha256": "03d0aa41130fd326372e789fb75f8f490e4b848de9682788b3518d6bb12697a4",
+        "integritySha256": "0d48276bed645fc146b157443bfaee91f474ef7cbc659b555c20ce86bd4ad4e7"
+      }
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "node_modules/spine-15-14",
+        "field": "dependencies",
+        "name": "probe-15",
+        "spec": "^1.0.0",
+        "target": "node_modules/probe-15",
+        "version": "1.0.0",
+        "direct": false
+      },
+      "after": {
+        "from": "node_modules/spine-15-14",
+        "field": "dependencies",
+        "name": "probe-15",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-15-14/node_modules/probe-15",
+        "version": "1.1.0",
+        "direct": false
+      }
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-added",
+      "change": "observed",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "beforeSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "afterSha256": "0565984b1b4566dd1056d7da396538c5d9e86d359c09bc72e2b3f9630a8aada1",
+      "reference": "after.lock.packages[\"node_modules/spine-15-14/node_modules/probe-15\"]",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "lifecycle-script-change",
+      "change": "introduced",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "beforeSha256": null,
+      "afterSha256": "936ed0463fdd2859f8beb9d76f5a56d09fe24d1e8de4e8f9b895bb6ce3eb894e",
+      "reference": "after.evidence[\"node_modules/spine-15-14/node_modules/probe-15\"].manifest.scripts",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "provenance-change",
+      "change": "introduced",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "beforeSha256": null,
+      "afterSha256": "774a5957e1e1b76e5ba7d6a9b803e215b28d31ac0fae1df873a96758e7fb35ef",
+      "reference": "after.evidence[\"node_modules/spine-15-14/node_modules/probe-15\"].manifest.provenance",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "supply-chain-signal",
+      "change": "introduced",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "beforeSha256": null,
+      "afterSha256": "0b5a1aa86d3a6c9e491feb436fc8b4b086caaae06d079be6d2fab733b30b3ad5",
+      "reference": "after.evidence[\"node_modules/spine-15-14/node_modules/probe-15\"].outcome.report.findings[2]",
+      "count": 1,
+      "severity": "info",
+      "action": "monitor"
+    },
+    {
+      "category": "install-hook",
+      "change": "introduced",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "beforeSha256": null,
+      "afterSha256": "f6250b0bef5d536a7b9c1b02d4a05e8b568da49693328e31c29f25cf4659c570",
+      "reference": "after.evidence[\"node_modules/spine-15-14/node_modules/probe-15\"].outcome.report.findings[0]",
+      "count": 1,
+      "severity": "medium",
+      "action": "monitor"
+    },
+    {
+      "category": "missing-metadata",
+      "change": "introduced",
+      "location": "node_modules/spine-15-14/node_modules/probe-15",
+      "beforeSha256": null,
+      "afterSha256": "ea91324216bf704a09247f9db77de6f1c1e980d41c2de21f2e746a5c7b1d9738",
+      "reference": "after.evidence[\"node_modules/spine-15-14/node_modules/probe-15\"].outcome.report.findings[1]",
+      "count": 1,
+      "severity": "info",
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+  "inputSha256": {
+    "before": "618e2922844ba385d824256d281e73ab8c78c6ba5f60049990a86bc8aaba15e2",
+    "after": "ab95595bf20b6ad7cbe66f547ebc39daba85022334bdda4303f886a0ae9b8566"
+  },
+  "counts": {
+    "dependenciesBefore": 17,
+    "dependenciesAfter": 18,
+    "changes": 1,
+    "edgesBefore": 32,
+    "edgesAfter": 32,
+    "edgeChanges": 1,
+    "facts": 6
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "fcf0e408ec1abd6184548b29f767c1a7fd449061758c32101cee4401a50e9e8c",
+    "after": "c9c29b32b89896b834b092cd524d922222e153893203f652d02fc611102d5a7d"
+  },
+  "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "id": "GRAPH-204",
+  "family": "dev-only-root",
+  "expected": {
+    "exit": 0,
+    "reason": "UPDATE_REVIEW_COMPLETE",
+    "status": "compared",
+    "advisoryOnly": true,
+    "installationApproved": false,
+    "evidenceAuthenticated": true,
+    "changes": [
+      {
+        "type": "added",
+        "location": "node_modules/only-dev",
+        "before": null,
+        "after": {
+          "name": "only-dev",
+          "version": "1.0.0"
+        }
+      }
+    ],
+    "edgeChanges": [
+      {
+        "before": null,
+        "after": {
+          "from": "",
+          "field": "devDependencies",
+          "name": "only-dev",
+          "spec": "^1.0.0",
+          "target": "node_modules/only-dev",
+          "version": "1.0.0",
+          "direct": true
+        }
+      }
+    ],
+    "edgesBefore": [],
+    "edgesAfter": [
+      {
+        "from": "",
+        "field": "devDependencies",
+        "name": "only-dev",
+        "spec": "^1.0.0",
+        "target": "node_modules/only-dev",
+        "version": "1.0.0",
+        "direct": true
+      }
+    ],
+    "nodeCountBefore": 0,
+    "nodeCountAfter": 1,
+    "networkAttempts": 0,
+    "lifecycleExecutions": 0,
+    "projectFilesChanged": false
+  },
+  "passed": true,
+  "skipped": false,
+  "producers": {
+    "before": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-204/before-project",
+        "--archives",
+        "/output/GRAPH-204/before-archives.json",
+        "--evidence",
+        "/output/GRAPH-204/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-204/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-204/policy.json",
+        "--key",
+        "/tmp/graph-private-DuEknk/GRAPH-204/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-204/before-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T03:12:37.597Z",
+      "completedAt": "2026-11-30T03:12:37.984Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "e769fb57ef1544bd0b8c80b4e5f603e2e72524300c0145bb06f95ee46d896be4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "snapshotSha256": "86575d6344ee116486c5c5626dd5eddee909f825dde201b231a8190698f3ea93",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    "after": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-204/after-project",
+        "--archives",
+        "/output/GRAPH-204/after-archives.json",
+        "--evidence",
+        "/output/GRAPH-204/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-204/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-204/policy.json",
+        "--key",
+        "/tmp/graph-private-DuEknk/GRAPH-204/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-204/after-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T03:12:37.985Z",
+      "completedAt": "2026-11-30T03:12:38.531Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "071dac39c8e7f3e5430ec27c9d5367a336ef4ae186487b60a8aa361407f7ec05",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "snapshotSha256": "12587eaa98860f36f251d87c5c63621db0cb8907edce5688cd5241fd447927ed",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    }
+  },
+  "checkedGraphs": true,
+  "signaturesVerified": 2,
+  "artifactsVerified": 1,
+  "comparison": {
+    "args": [
+      "/usr/local/bin/node",
+      "/scanner/bin/audit.js",
+      "changes",
+      "--before",
+      "/output/GRAPH-204/before-snapshot.json",
+      "--after",
+      "/output/GRAPH-204/after-snapshot.json",
+      "--policy",
+      "/output/GRAPH-204/policy.json",
+      "--trust",
+      "/output/GRAPH-204/trust.json",
+      "--scan-policy",
+      "/output/GRAPH-204/scan-policy.json",
+      "--before-project",
+      "/output/GRAPH-204/before-project",
+      "--after-project",
+      "/output/GRAPH-204/after-project",
+      "--format",
+      "json"
+    ],
+    "startedAt": "2026-11-30T03:12:38.555Z",
+    "completedAt": "2026-11-30T03:12:39.047Z",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "stdoutSha256": "fa9ad858e5de289dd834f204b7ae7e757f51c106134eb06e5b479f9991227d2e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data": {
+      "schemaVersion": 1,
+      "advisoryOnly": true,
+      "installationApproved": false,
+      "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+      "changes": [
+        {
+          "type": "added",
+          "location": "node_modules/only-dev",
+          "before": null,
+          "after": {
+            "name": "only-dev",
+            "version": "1.0.0",
+            "sourceSha256": "3043a7b98672b61fa61a69b0a5b89eaeccbeb31d2419b8b5076c91c92eab0464",
+            "integritySha256": "681c496f44ee09cbe4812489e636e80a2c88249e13daaffc4c9c7d615661b4e9"
+          }
+        }
+      ],
+      "edgeChanges": [
+        {
+          "before": null,
+          "after": {
+            "from": "",
+            "field": "devDependencies",
+            "name": "only-dev",
+            "spec": "^1.0.0",
+            "target": "node_modules/only-dev",
+            "version": "1.0.0",
+            "direct": true
+          }
+        }
+      ],
+      "facts": [
+        {
+          "category": "dependency-added",
+          "change": "observed",
+          "location": "node_modules/only-dev",
+          "beforeSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "afterSha256": "c910b851e04c9aa044d6402d0a499fc7f2dbd67125707ad5db488fba37d61acf",
+          "reference": "after.lock.packages[\"node_modules/only-dev\"]",
+          "count": 1,
+          "action": "monitor"
+        },
+        {
+          "category": "lifecycle-script-change",
+          "change": "introduced",
+          "location": "node_modules/only-dev",
+          "beforeSha256": null,
+          "afterSha256": "936ed0463fdd2859f8beb9d76f5a56d09fe24d1e8de4e8f9b895bb6ce3eb894e",
+          "reference": "after.evidence[\"node_modules/only-dev\"].manifest.scripts",
+          "count": 1,
+          "action": "monitor"
+        },
+        {
+          "category": "provenance-change",
+          "change": "introduced",
+          "location": "node_modules/only-dev",
+          "beforeSha256": null,
+          "afterSha256": "774a5957e1e1b76e5ba7d6a9b803e215b28d31ac0fae1df873a96758e7fb35ef",
+          "reference": "after.evidence[\"node_modules/only-dev\"].manifest.provenance",
+          "count": 1,
+          "action": "monitor"
+        },
+        {
+          "category": "supply-chain-signal",
+          "change": "introduced",
+          "location": "node_modules/only-dev",
+          "beforeSha256": null,
+          "afterSha256": "0b5a1aa86d3a6c9e491feb436fc8b4b086caaae06d079be6d2fab733b30b3ad5",
+          "reference": "after.evidence[\"node_modules/only-dev\"].outcome.report.findings[2]",
+          "count": 1,
+          "severity": "info",
+          "action": "monitor"
+        },
+        {
+          "category": "install-hook",
+          "change": "introduced",
+          "location": "node_modules/only-dev",
+          "beforeSha256": null,
+          "afterSha256": "f6250b0bef5d536a7b9c1b02d4a05e8b568da49693328e31c29f25cf4659c570",
+          "reference": "after.evidence[\"node_modules/only-dev\"].outcome.report.findings[0]",
+          "count": 1,
+          "severity": "medium",
+          "action": "monitor"
+        },
+        {
+          "category": "missing-metadata",
+          "change": "introduced",
+          "location": "node_modules/only-dev",
+          "beforeSha256": null,
+          "afterSha256": "ea91324216bf704a09247f9db77de6f1c1e980d41c2de21f2e746a5c7b1d9738",
+          "reference": "after.evidence[\"node_modules/only-dev\"].outcome.report.findings[1]",
+          "count": 1,
+          "severity": "info",
+          "action": "monitor"
+        }
+      ],
+      "limitations": [],
+      "truncated": false,
+      "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+      "inputSha256": {
+        "before": "0cd5660cd21c9e50f05f13fc59a3260a08d229bf5b193ae9fb75ba82cec83aee",
+        "after": "662d9ae9a6db74a10902809910874116368cad96f270547ac3ed0c105f4d43fb"
+      },
+      "counts": {
+        "dependenciesBefore": 0,
+        "dependenciesAfter": 1,
+        "changes": 1,
+        "edgesBefore": 0,
+        "edgesAfter": 1,
+        "edgeChanges": 1,
+        "facts": 6
+      },
+      "status": "compared",
+      "verdict": "safe",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "evidenceAuthenticated": true,
+      "snapshots": {
+        "before": "86575d6344ee116486c5c5626dd5eddee909f825dde201b231a8190698f3ea93",
+        "after": "12587eaa98860f36f251d87c5c63621db0cb8907edce5688cd5241fd447927ed"
+      },
+      "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "metadataCoverage": {
+        "ownership": "unavailable",
+        "provenance": "unavailable"
+      }
+    }
+  },
+  "projectBytesUnchanged": true,
+  "lifecycleAbsent": true
+}
