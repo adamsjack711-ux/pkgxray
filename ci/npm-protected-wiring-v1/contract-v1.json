@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeRuntimeChanges": true,
+  "baselineCommit": "49279412",
+  "baselineBuildId": "0841664870cf24c807b67874e7610b754e7cb02fb5b461e3357ddffd23ba48ad",
+  "scope": "Additional wiring/regression contract; does not replace full606 or nativeLinux8. No actual runner/VM/provider/package execution authorized by this contract.",
+  "fullAcceptance": [
+    {
+      "path": "ci/npm-workspace-contract-v1/matrix-v1.json",
+      "sha256": "ee71ba3fb66976115564c8125a618dc59c7fb9e009cc2596c85b24cea3a5eb4e"
+    },
+    {
+      "path": "ci/npm-workspace-contract-v1.1/matrix-supplement-v1.json",
+      "sha256": "af6225ef97db341e897966b226e5cd8cb84fdf492c4a72e92fff553cf3f0d31b"
+    }
+  ],
+  "fullAcceptanceCases": 606,
+  "releaseReady": false,
+  "publicationConstraint": "No userspace pre-rename timestamp or caller callback establishes publication-time freshness under arbitrary scheduler pause; protected selection must remain unavailable absent a stronger independently trusted boundary.",
+  "cases": [
+    {
+      "id": "PW001",
+      "setup": "stage CLI exposes the actual verified composition stage",
+      "expectedReason": "STAGE_TREE_VERIFIED",
+      "expectedExit": 0,
+      "filesystem": "private stage only; original roots unchanged",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW002",
+      "setup": "missing bundle refuses before stage creation",
+      "expectedReason": "BUNDLE_MISSING",
+      "expectedExit": 3,
+      "filesystem": "no stage or install",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW003",
+      "setup": "denied inactive dependency refuses before npm",
+      "expectedReason": "DEPENDENCY_DENIED",
+      "expectedExit": 3,
+      "filesystem": "no stage or install",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW004",
+      "setup": "revoked approval at dispatch refuses",
+      "expectedReason": "APPROVAL_REVOKED",
+      "expectedExit": 3,
+      "filesystem": "previous install unchanged",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW005",
+      "setup": "changed firstparty source invalidates generation preparation",
+      "expectedReason": "GENERATION_INPUT_MISMATCH",
+      "expectedExit": 3,
+      "filesystem": "no selected generation",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW006",
+      "setup": "ambiguous firstparty command in same namespace refuses",
+      "expectedReason": "WORKSPACE_BIN_COLLISION",
+      "expectedExit": 3,
+      "filesystem": "no stage or install",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW007",
+      "setup": "registry and firstparty command collision refuses",
+      "expectedReason": "WORKSPACE_BIN_COLLISION",
+      "expectedExit": 3,
+      "filesystem": "no stage or install",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW008",
+      "setup": "same command in distinct nested namespaces remains supported",
+      "expectedReason": "TREE_VALID",
+      "expectedExit": 0,
+      "filesystem": "exact declared targets retained",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW009",
+      "setup": "protected install cannot accept caller callback authorization",
+      "expectedReason": "PROTECTED_PUBLICATION_UNAVAILABLE",
+      "expectedExit": 3,
+      "filesystem": "previous selection unchanged",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW010",
+      "setup": "protected build cannot run mutable original project",
+      "expectedReason": "PROTECTED_PUBLICATION_UNAVAILABLE",
+      "expectedExit": 3,
+      "filesystem": "no build marker",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW011",
+      "setup": "developer mode transaction is explicit and storage-only until fresh current proof",
+      "expectedReason": "TX_COMMITTED",
+      "expectedExit": 0,
+      "filesystem": "all managed roots verified; no protected eligibility",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW012",
+      "setup": "developer recover never grants build authority",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedExit": 0,
+      "filesystem": "journal-selected exact roots restored; buildAuthorized false",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW013",
+      "setup": "after-final-guard expiry before protected selection",
+      "expectedReason": "PROTECTED_PUBLICATION_UNAVAILABLE",
+      "expectedExit": 3,
+      "filesystem": "A remains selected; unimplemented stronger boundary explicit",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW014",
+      "setup": "missing/changed independently configured source selection refuses",
+      "expectedReason": "GENERATION_INPUT_MISMATCH",
+      "expectedExit": 3,
+      "filesystem": "no selected generation",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW015",
+      "setup": "Jev changes no enforcement outcome",
+      "expectedReason": "identical-enforcement",
+      "expectedExit": 0,
+      "filesystem": "no provider requests in checks",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    },
+    {
+      "id": "PW016",
+      "setup": "ordinary bundle install behavior remains isolated",
+      "expectedReason": "INSTALL_APPROVED",
+      "expectedExit": 0,
+      "filesystem": "existing approved cases preserved",
+      "network": "no unexpected connection; no live Jev",
+      "lifecycleScripts": "never executed"
+    }
+  ]
+}
