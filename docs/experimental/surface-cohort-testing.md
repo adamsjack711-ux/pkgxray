@@ -78,6 +78,13 @@ entries. It never imports target modules. These are application-level guards,
 not a general OS sandbox; mounted/network filesystems are not a supported capture
 source. Scanner-specific limitations and semantic REVIEW holds remain in force.
 
+Rust/Go rows also retain a fixed `coverage.goSourceSignals` projection when
+available: selected file/byte counts, matched/abstained/excluded/budget counters
+and fixed reader ceilings. Unknown text fields are dropped and malformed
+counters become null. Its complete/native-behavior/graph flags remain false;
+collection and source-subset inspection are separate from execution coverage or
+accuracy measurements.
+
 Results retain manifest/build/source-revision identities, per-entry expected and
 observed source hashes, capture sizes, observed SAFE/REVIEW/BLOCK, categorized
 finding counts and coverage counts. VSIX artifact hashes/sizes are projected

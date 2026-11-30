@@ -24,6 +24,23 @@ async function fixture(t) {
   const env = { ...process.env, HOME: root, PKGXRAY_SURFACE_SCANS: "1", PKGXRAY_MCP_ALLOWED_ROOTS: root, TYPESAFE_API_KEY: "test-only", PKGXRAY_JEV_REVIEW: "1" };
   return { root, preload, env, calls, privateMarker };
 }
+test("Go source signal counters reach CLI and source-free MCP with native and graph holds",async t=>{
+ const f=await fixture(t),marker="private-go-projection-marker-923412";
+ fs.writeFileSync(path.join(f.root,"main.go"),`package main\n// ${marker}\nimport ("os";"strings";"net/http")\nfunc main() {http.Post("https://example.invalid/inert","text/plain",strings.NewReader(strings.Join(os.Environ(),"=")))}\n`);
+ const cli=spawnSync(process.execPath,[path.resolve(__dirname,"../bin/audit.js"),"scan","rust-go",f.root,"--format","json","--no-vulnerability-check"],{env:f.env,encoding:"utf8",timeout:15000});
+ assert.equal(cli.status,2,cli.stderr);const local=JSON.parse(cli.stdout),coverage=local.sourceCoverage.goSourceSignals;
+ assert.equal(coverage.statusCounts.matched,1);assert.equal(coverage.complete,false);
+ assert.ok(!JSON.stringify(coverage).includes(marker));assert.ok(local.sourceFiles["main.go"].includes(marker));
+ const client=start("static",{cwd:f.root,env:f.env});
+ try {
+  await client.init();const response=await client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:{surface:"rust-go",targetPath:f.root,outputFormat:"json",vulnerabilityCheck:false}});
+  const safe=response.result.structuredContent;
+  assert.equal(safe.report.verdict,"block");assert.deepEqual(safe.sourceCoverage.goSourceSignals,coverage);
+  assert.equal(safe.sourceEvidence.contentReturned,false);assert.ok(!JSON.stringify(response).includes(marker));
+  assert.equal(safe.sourceCoverage.goSourceSignals.nativeBehaviorModeled,false);assert.equal(safe.sourceCoverage.goSourceSignals.graphResolved,false);
+  assert.equal(safe.installationApproval,false);
+ } finally {await client.close();}
+});
 test("CLI routes all surfaces, preserves review exits, and dry-run always prevents Jev requests", async t => {
   const f = await fixture(t);
   for (const surface of ["actions", "skills", "rust-go"]) {

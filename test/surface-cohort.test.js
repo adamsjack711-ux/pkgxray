@@ -21,6 +21,22 @@ async function fixture(t){
   return{root,file,manifest,save};
 }
 async function pin(f){const plan=await evaluate(f.file);for(let i=0;i<f.manifest.entries.length;i++)f.manifest.entries[i].sourceSha256=plan.rows[i].observedSourceSha256;await f.save();return plan;}
+test("Go source signal coverage survives cohort projection as fixed counters without source or accuracy",async t=>{
+ const marker="private-go-counter-source-672912",f=await fixture(t);
+ await fs.writeFile(path.join(f.root,"rust/main.go"),`package main\n// ${marker}\nfunc main() {}\n`);
+ f.manifest.entries=f.manifest.entries.filter(entry=>entry.surface==="rust-go");await f.save();await pin(f);
+ const run=await evaluate(f.file,{run:true}),coverage=run.rows[0].coverage.goSourceSignals;
+ assert.equal(run.summary.scanned,1);assert.equal(run.summary.metrics,null);
+ assert.equal(coverage.complete,false);assert.equal(coverage.filesReadForSignals,1);
+ assert.deepEqual(coverage.statusCounts,{matched:0,abstained:1,excluded:0,budget:0});
+ assert.equal(coverage.nativeBehaviorModeled,false);assert.equal(coverage.graphResolved,false);
+ assert.ok(!JSON.stringify(run).includes(marker));
+ const poisoned=summarize({report:{verdict:"review"},sourceCoverage:{goSourceSignals:{complete:true,scope:marker,
+  filesReadForSignals:marker,bytesReadForSignals:-1,statusCounts:{matched:0,abstained:marker,excluded:0,budget:0,[marker]:marker},diagnostic:marker,nativeBehaviorModeled:true,graphResolved:true}}});
+ assert.ok(!JSON.stringify(poisoned).includes(marker));assert.equal(poisoned.coverage.goSourceSignals.complete,false);
+ assert.equal(poisoned.coverage.goSourceSignals.filesReadForSignals,null);assert.equal(poisoned.coverage.goSourceSignals.bytesReadForSignals,null);
+ assert.equal(poisoned.coverage.goSourceSignals.statusCounts.abstained,null);
+});
 test("large Actions cohort mode is explicit, preserves source pins and never enables other surface options",async t=>{
   const f=await fixture(t),marker="cohort-large-source-marker-662731";
   await fs.mkdir(path.join(f.root,"actions/local/dist"),{recursive:true});

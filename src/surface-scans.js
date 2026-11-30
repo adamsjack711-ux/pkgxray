@@ -41,6 +41,11 @@ async function scanLocalSurface(surface, targetPath, options = {}) {
 
 function publicSurfaceResult(result) {
   const { sourceFiles, jevReview, ...safe } = result;
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"goSourceSignals")) {
+    const {goSourceSignals,...coverage}=safe.sourceCoverage;
+    const projected=require("./go-source-signals").publicGoSourceCoverage(goSourceSignals);
+    safe.sourceCoverage={...coverage,...(projected?{goSourceSignals:projected}:{})};
+  }
   return require("./source-redaction").redactSourceExcerpts({ ...safe, sourceEvidence: { contentReturned: false, fileCount: Object.keys(sourceFiles || {}).length },
     ...(jevReview ? { jevReview: require("./jev-review").publicJevReview(jevReview) } : {}) });
 }

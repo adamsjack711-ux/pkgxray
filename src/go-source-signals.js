@@ -176,4 +176,12 @@ function inspectGoSources(sourceFiles) {
   return {matches,coverage:{complete:false,scope:"go-whole-environment-stdlib-post-literal-subset",filesReadForSignals:files,bytesReadForSignals:bytes,
     statusCounts:counts,limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
 }
-module.exports={inspectGoSource,inspectGoSources,LIMITS};
+function publicGoSourceCoverage(value) {
+  if(!value||typeof value!=="object"||Array.isArray(value))return undefined;
+  const count=(number,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(number)&&number>=0&&number<=max?number:null;
+  return {complete:false,scope:"go-whole-environment-stdlib-post-literal-subset",
+    filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),
+    statusCounts:Object.fromEntries(["matched","abstained","excluded","budget"].map(key=>[key,count(value.statusCounts?.[key],key==="matched"?LIMITS.maxFiles:Number.MAX_SAFE_INTEGER)])),
+    limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
+}
+module.exports={inspectGoSource,inspectGoSources,publicGoSourceCoverage,LIMITS};

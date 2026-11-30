@@ -2,7 +2,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises"),os=require("node:os"),path=require("node:path");
-const {inspectGoSource,inspectGoSources,LIMITS}=require("../src/go-source-signals");
+const {inspectGoSource,inspectGoSources,publicGoSourceCoverage,LIMITS}=require("../src/go-source-signals");
 const {scanRustGo}=require("../src/rust-go-scan");
 const positive=`package main
 import (
@@ -18,6 +18,23 @@ func main() {
 }
 `;
 function matches(source,file="main.go"){return inspectGoSource(file,source).status==="matched";}
+test("public Go signal coverage has fixed source-free counters and cannot claim complete behavior",()=>{
+ const marker="private-source-marker-402732";
+ const input={complete:true,scope:marker,filesReadForSignals:1,bytesReadForSignals:100,
+  statusCounts:{matched:1,abstained:-1,excluded:marker,budget:0,[marker]:1},limits:{[marker]:marker},
+  nativeBehaviorModeled:true,graphResolved:true,files:[{text:marker}],diagnostic:marker};
+ const projected=publicGoSourceCoverage(input);
+ assert.ok(!JSON.stringify(projected).includes(marker));assert.equal(projected.complete,false);
+ assert.equal(projected.nativeBehaviorModeled,false);assert.equal(projected.graphResolved,false);
+ assert.deepEqual(projected.statusCounts,{matched:1,abstained:null,excluded:null,budget:0});
+ assert.deepEqual(projected.limits,LIMITS);assert.equal(input.complete,true);
+ assert.equal(publicGoSourceCoverage({...input,filesReadForSignals:129}).filesReadForSignals,null);
+ assert.equal(publicGoSourceCoverage({...input,bytesReadForSignals:LIMITS.maxTotalBytes+1}).bytesReadForSignals,null);
+ for(const value of [null,undefined,marker,[],0])assert.equal(publicGoSourceCoverage(value),undefined);
+ const {publicSurfaceResult}=require("../src/surface-scans");
+ const safe=publicSurfaceResult({sourceFiles:{"main.go":marker},sourceCoverage:{goSourceSignals:input},report:{findings:[]}});
+ assert.deepEqual(safe.sourceCoverage.goSourceSignals,projected);assert.ok(!JSON.stringify(safe).includes(marker));
+});
 test("bounded Go source linkage recognizes inert direct, aliases, literals and init forms",()=>{
  assert.ok(matches(positive));
  assert.ok(matches(positive.replace("package main","package library").replace("func main()","func init()")));

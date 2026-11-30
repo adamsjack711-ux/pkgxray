@@ -115,6 +115,11 @@ absence of this narrow match cannot produce installation approval.
 The internal helper consumes the collector's already bounded source map;
 these signal ceilings bound selected text reads, rather than admission or
 enumeration of arbitrary caller-provided maps.
+MCP and offline cohort reports project only fixed Go signal counters and
+ceilings, with native/graph/complete flags fixed false. Unknown text fields and
+invalid counters are not forwarded. Local CLI JSON retains its existing trusted
+source-bearing library-result contract. Signal counters describe this bounded
+grammar inspection, not executed behavior, safety or detection accuracy.
 
 The inert regressions exercise linkage and nearby abstentions. They do not
 establish detection accuracy or label whole-environment transmission malicious.
