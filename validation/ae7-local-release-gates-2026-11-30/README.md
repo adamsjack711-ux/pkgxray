@@ -1,0 +1,11 @@
+# Current ae7 local release gates
+
+The unpublished **1.6.0** candidate at source `8453a4da5988bc9c2d15bd79e0dab27e7db8a45c`, runtime `ae7d915cec2738e4aeadd0ed1570cb207bef03aa9e5994394774964d8ce3c678`, passed local lint, calibration and documentation/website regression gates on macOS Node **26.8.2** / npm **12.0.2**. All **1,376 tracked files** remained byte-identical and Git-clean across the checks and documentation rerun.
+
+The 88 synthetic calibration fixtures passed with zero configured false blocks, full misses or recall drops. The 180 correlated adversarial fixtures and 20 previously inspected former-holdout fixtures retained their baselines, each with zero SAFE misses or false blocks. **These are synthetic engineering regressions, not independent malware-detection accuracy or fresh empirical cases.** REVIEW outcomes remain distinct from BLOCK.
+
+Documentation finished with **10 passes, zero failures and one optional online skip**. The initial attempt had nine passes, one failure and one skip: the gate environment mistakenly assigned `/dev/null` as both npm user and global config, which npm rejected. That failure and its logs are retained. Only the gate environment changed to use distinct empty private config files; the second documentation attempt passed without product or test changes. The documentation walkthrough packs offline with lifecycle scripts disabled and scans an inert fixture; it does not establish byte parity with the separate retained release archive.
+
+Website generation and validation passed for **eight HTML pages and four historical calibration runs**, with no tracked generated-file changes or deployment. JavaScript network-denial guards recorded zero denied attempts; this is not an OS sandbox certificate. No original corpus or labels were accessed, no inspected source was executed, and no live Jev or installation was used. Jev remains advisory-only and installation holds remain in force.
+
+[Aggregate](aggregate.json) preserves the fixed counters, initial environment failure, limitations and private receipt hashes. This checkpoint does not exercise the protected release workflow, artifact transfer, publication, registry provenance/signature, or final-candidate operator update/rollback. Published install commands remain at **1.5.3**. No maturity score changes are made.
