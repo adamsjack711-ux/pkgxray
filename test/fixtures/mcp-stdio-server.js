@@ -90,11 +90,16 @@ function handle(message) {
     if (mode === "close-stdin") {
       // Close the reader before acknowledging initialize, so the client's
       // initialized notification deterministically writes to a closed pipe.
-      process.stdin.pause();
-      process.stdin.on("error", () => {});
-      require("node:fs").closeSync(0);
-      process.stderr.write("fixture: stdin closed on purpose\n");
-      send(response);
+      const input = process.stdin;
+      input.once("close", () => {
+        // destroy unregisters libuv's reader first. Node can leave the standard
+        // descriptor open; close it only after the managed stream has closed.
+        try { require("node:fs").closeSync(0); }
+        catch (error) { if (error.code !== "EBADF") throw error; }
+        process.stderr.write("fixture: stdin closed on purpose\n");
+        send(response);
+      });
+      input.destroy();
       setInterval(() => {}, 1000);
       return;
     }

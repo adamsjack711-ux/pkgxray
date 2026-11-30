@@ -437,6 +437,7 @@ async function enumerateStdio(command, args, options = {}) {
       finish();
       return;
     }
+    if (stdinFailure) return; // Drain bounded output; failed framing cannot succeed.
     lineBuffer += chunk;
     let newline;
     while ((newline = lineBuffer.indexOf("\n")) !== -1) {
@@ -496,16 +497,22 @@ async function enumerateStdio(command, args, options = {}) {
       } catch (error) { failStdin(error); }
     });
 
-  const notify = (message) => {
-    if (transportClosed || stdinFailure) return;
+  const notify = (message) => new Promise((resolve, reject) => {
+    if (transportClosed) { reject(closedTransportError()); return; }
+    const token = Symbol("notification-write");
+    pending.set(token, { resolve, reject });
+    if (stdinFailure) return;
     try {
-      child.stdin.write(`${JSON.stringify(message)}\n`, (error) => { if (error) failStdin(error); });
+      child.stdin.write(`${JSON.stringify(message)}\n`, (error) => {
+        if (error) failStdin(error);
+        else if (pending.delete(token)) resolve();
+      });
     } catch (error) { failStdin(error); }
-  };
+  });
 
   const enumeration = (async () => {
     const initResult = await request(initializeRequest(nextId++));
-    notify(INITIALIZED_NOTIFICATION);
+    await notify(INITIALIZED_NOTIFICATION);
 
     const tools = [];
     const names = new Set(), cursors = new Set();
