@@ -11,6 +11,26 @@ The [current maturity pointer](current-maturity.json) remains Actions **7/10**
 and Cargo/Rust **7/10**, tied to its assessed source snapshots and unchanged
 rubric. A newer build or synthetic test does not inherit an original-case result.
 
+- [Reviewed MCP transport fix](mcp-stdin-transport-fix-2026-11-30/README.md)
+  records current **db7fc43** runtime, awaited notification writes, fatal pipe
+  error handling and safe fixture teardown. The explicit host suite passed
+  1973 tests with five skips and no failures; lint passed. Full Linux and packed
+  checks for this runtime remain pending.
+- [Clean revised Node 20 checks](linux-mcp-stdin-db7-2026-11-30/README.md)
+  retain a safe fixture-only control, two targeted passes and 84 related passes
+  with one sandbox skip, unchanged source and confirmed cleanup.
+- [Frozen 65c Linux full matrix](linux-full-suite-65c-2026-11-30/README.md)
+  preserves the genuine Node 20 pipe failure: 9754 passes, one failure and 130
+  skips across five profiles. Its [retained artifact checks](linux-retained-65c-2026-11-30/README.md)
+  and [Python supplement](linux-python-readers-supplement-65c-2026-11-30/README.md)
+  remain separate passing checks on that older snapshot.
+- [Earlier Node 20 attempt](linux-mcp-stdin-error-45a-2026-11-30/README.md)
+  remains overall not clean despite passing tests: an untracked core was
+  discarded, and its origin remains unknown. A later fixture diagnostic does
+  not retrospectively identify it.
+- [Additional original archive availability](cargo-additional-original-availability-2026-11-30/README.md)
+  retains one HTTP 404 and one deadline with unknown mirror status. No archive
+  body, source analysis, label or scanner result was acquired in that phase.
 - [Cargo materialized namespace fix](cargo-materialized-namespace-fix-2026-11-30/README.md)
   records the later **65c64e** runtime, pre-extraction implicit-directory/depth
   limits, scoped independent review and merged host suite (1963 passes, zero
