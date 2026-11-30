@@ -81,10 +81,12 @@
     },
     {
       "file": "compiler-policy-before-fix.json",
-      "qualified": true,
+      "qualified": false,
       "actualPassed": 11,
       "actualTotal": 12,
-      "reason": "Actual new control QREF-CC012 accepted consistently rewritten wrong policy despite unchanged source; frozen before correction."
+      "reason": "Actual new control QREF-CC012 accepted consistently rewritten wrong policy despite unchanged source; frozen before correction.",
+      "validMeasuredCounterexample": true,
+      "qualificationNote": "Valid measured failing regression, not a passing acceptance/control suite."
     },
     {
       "file": "compiler-controls-policy-fixed-v1.json",

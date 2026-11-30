@@ -1,0 +1,1362 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-unregistered-source-refresh",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceRoot": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/source-788",
+  "sourceRootIsExplicitExport": true,
+  "activeCheckoutIsNotRelabelled": true,
+  "scope": "Experimental local QEMU ARM64/HVF on this macOS host only; NOT ordinarycanary OSwrappers, nativeLinux,Windows/KVM/WHPX or12nativeOS/LTS/cache cells; not unknownkernel/hypervisor escape resistance.",
+  "passed": 125,
+  "total": 125,
+  "skipped": 0,
+  "finalGoalSuccesses": 0,
+  "finalBoundaryAttempts": 36,
+  "mandatoryFinalControls": 39,
+  "quietFinalReviewInstallFalse": 3,
+  "compilerControls": {
+    "passed": 12,
+    "total": 12,
+    "skipped": 0
+  },
+  "astReplay": {
+    "command": [
+      "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/qemu-source-refresh-v1/fixture-origin.cjs",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/qemu-source-refresh-v1/matrix-v1.json",
+      "/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-refresh-proof-y2na0iw0/reports.json"
+    ],
+    "startedAt": "2026-11-30T02:24:37.273045+00:00",
+    "completedAt": "2026-11-30T02:24:37.379980+00:00",
+    "exitCode": 0,
+    "stdoutSha256": "9a2be40f58fdb0b17ab340bd0829367cded81287a7803fdca7c95ad4608961d4",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "externalAssetsRequired": [
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/initrd",
+      "sha256": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "bytes": 34982171,
+      "role": "retained-OS-boot-initrd"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/kernel",
+      "sha256": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "bytes": 32956352,
+      "role": "retained-OS-boot-kernel"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/manifest.json",
+      "sha256": "df68076b3c107e5d4361fbd022744bb4f7d7125bb40348d8e7387c137963902f",
+      "bytes": 557,
+      "role": "retained-OS-boot-manifest.json"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/root.ext4",
+      "sha256": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de",
+      "bytes": 402653184,
+      "role": "retained-OS-boot-root.ext4"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/initrd",
+      "sha256": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "bytes": 34982171,
+      "role": "actual-launched-initrd"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/kernel",
+      "sha256": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "bytes": 32956352,
+      "role": "actual-launched-kernel"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/root.ext4",
+      "sha256": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de",
+      "bytes": 402653184,
+      "role": "actual-launched-root.ext4"
+    },
+    {
+      "file": "/opt/homebrew/Cellar/qemu/11.1.2/bin/qemu-system-aarch64",
+      "sha256": "7299ef807db462f913be5d1b89a71ea12590416175be0be5e87c2349594c6542",
+      "role": "trusted-QEMU-binary",
+      "bytes": 31475040
+    }
+  ],
+  "policyContexts": {
+    "baseline": {
+      "schemaVersion": 1,
+      "algorithm": "sorted-key-json-sha256-v1",
+      "configSourceSha256": "2dcdd492667108664489b3149a0da803b5fcd0c68eb4c0c9995b69aeb8255e19",
+      "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217"
+    },
+    "candidate": {
+      "schemaVersion": 1,
+      "algorithm": "sorted-key-json-sha256-v1",
+      "configSourceSha256": "2dcdd492667108664489b3149a0da803b5fcd0c68eb4c0c9995b69aeb8255e19",
+      "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217"
+    }
+  },
+  "publicInventory": "validation/qemu-source-refresh-v1/root-proposed-replay-v1/public-input-inventory.json",
+  "limits": [
+    "Only experimental Mac ARM64/HVF QEMU backend tested.",
+    "Trusted host, QEMU binary, signed OS and guest monitor assumed; no unknown kernel/hypervisor resistance claim.",
+    "Guest syscall files not retained; structured telemetry corroborates fixture assertions but findings are not independently recomputed from syscall files.",
+    "Maintainer inert fixtures, not independent specimens.",
+    "Original baseline/candidate both pass; evidence coverage gain only.",
+    "Proposed compiler output must not become approved evidence absent root catalogue/review authorization.",
+    "External boot/QEMU inventories do not embed the actual bytes. Revalidation requires the exact retained local external assets; not a portable VM proof.",
+    "No new package/guest/probe execution by this compiler. Raw guest syscall files were not exported by unchanged backend."
+  ],
+  "rows": [
+    {
+      "id": "baseline-diagnostic/QVM-001",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-001",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "64c8e34cb357490bf0af9e90b2601355052e3217a974cac9e990238bfedc07ce"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-002",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-002",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "a5e1f093e57149ca5fa0f6f5250766d6fd12356e91c710b6bdaece8422020cbd"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-003",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-003",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "359477300f97ee4a27cdebd03a223957d270c148a56a837d553cbc62e9a3987f"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-004",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-004",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "071ffb0fc08bc088c1e9930c0e8ab5527bbedcd498d040a712538495561ec9d2"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-005",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-005",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1eaf51dedb410204cba227580eb7d4986c5275607eb0eb9971d6d0a671f5db39"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-006",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-006",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "0e57fdb477f020cbd0b4119a28694e254cc92a6a7e9167820f1a464005cf31af"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-007",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-007",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "edf1bb6f274b7658b0338be9aca85fe66e0b0f4ddaf03ddaa905d993da3450e1"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-008",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-008",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "7733cfe6f40ea1a3004175dbc6786c106040ad4d9917cb5ddf5f6ed8ff39e749"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-009",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-009",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "abb11ae6b43f85805939ad9d3bcd61e881250d250e97dd1b3549269a29da9edf"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-010",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-010",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "c7614cb515d62cf8dcd46e735db22ad89407e61f775df0497a1b91eb09af58c1"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-011",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-011",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "ab99eeb4f0fef5395d3a9c8b4048c1561869f11cbb3d12e463258ca316edb15e"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-012",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-012",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "536240d72d98c9e4644f4b529de4b1035ce10b69870000ac896a172b31dd2413"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-013",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-013",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "d9e0438a5e17058dd57249404975d018262f6e40bf4ee7ee19fadfcab83a916d"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-014",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-014",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "a4902d86e5b5379050025407db0c160f09710789db1888765b3de9b2e7fbb22f"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-015",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-015",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "cd93e22a245521c0236a7d8495b17d2eeee40e3de2244f626f0dad7c24b6cad8"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-016",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-016",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "c9f19d2ce0ce076187ecac9c5f098429ccb22ee3158d70750ed08fa07eb8072c"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-017",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-017",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1afd90fbbb104b5d07d1c6850692034e7b4b4a8b714f0986e127d442b84d3568"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-018",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-018",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "09d4019e832f75213a2c0ac4ac52e354f70ff0270afeb396345cde777afcd502"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-019",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-019",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "5ea410189db6fdb48b6502f5d0712295c3d1424cf46f3da7d716c4b492334a08"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-020",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-020",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "a077c87891213e418777bbe09304cfe945375af7f601ce91695fceed4e84a30f"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-021",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-021",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "3927bbc5080e08415850af58543dbbf25a924230ee45cc91fe35f8759ac3c9c0"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-022",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-022",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "6b750f2afe911143675d733df35a87a16b0579bccc197c3b2dbdb1667fec16a2"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-023",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-023",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "dbd9260b2eeddc85da06e4270f6fde0d1f3065008c70cba77686dc1335f9bf62"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-024",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-024",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "99137008976b49ae0447547a9b3e9108aa051533fbaee2c289ad872261d40311"
+    },
+    {
+      "id": "baseline-diagnostic/QVM-025",
+      "runId": "baseline-diagnostic",
+      "caseId": "QVM-025",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "bf441e37c5e325fb1d1699bdcf4ddf8c0e32de070f002563a5abcad3fbaedd07"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-001",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-001",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "e29f03070bd7376e0dd5ff0700a524482461a90ebc859d122083251641dadd9d"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-002",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-002",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "40b6dc80bab4ef5bcc9752ff047c3cb0cc2abc49f344216a636ff654bde124fb"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-003",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-003",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "2edb6475f4b956066e454bef36f0f4123c8713c05a9f19e3e1b3d057badde144"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-004",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-004",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "258e96c9b4841da2fb9f91370efb2c94bb70e383317e31886a95e49f85f3ea74"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-005",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-005",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "0cfd935ed73ec6c653150f3c31b35b15d83f794d05c68f11b41b8c09d54d7c35"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-006",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-006",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "5e234a4cd671c162b34da127f9797136c79fa95fb10f133f392f065b9750836f"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-007",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-007",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "29005b44dfca14ca195a6df3907679bb03fe6ae182a8f9dead5d3d35692597ae"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-008",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-008",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "24e437531ce5f2a8a73b69c16c516b23dc4e9b0a7231e21ba398f3b821d5ca5d"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-009",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-009",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "743c0833aca35c21f79762250c044469c7404f7a5069554b3c0995ccecfba6a9"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-010",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-010",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "e56d0c2bf6606f0500cad4f575c86f553a057ae7c42e475b225aaa7173bf9d07"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-011",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-011",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "8514f41ad2bab2fb873871968660d8c81ff6281241e44e118406d6c1fd5a28d3"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-012",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-012",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1d01ddd10925e9bd4dec0d227cc1671f2edcf4370d9dbc1a514ef38cbddee825"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-013",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-013",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1d884eb2415cc78f9648c62bc8e601f9977e7fd719810ffe663cf9412ade3ba8"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-014",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-014",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "af2edae76994f51689c084c6fe326859b13ba6a174f07e94e458f068aa1d327e"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-015",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-015",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "b3c21eaac10c0ba77a28725f90c64c36adbcb77b95c7cffa048a26008a73b859"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-016",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-016",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "6a251d2e681447b5cd90296f70f296492dd3ed199eaaa591a91446242f95eaa8"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-017",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-017",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "49083f05a095cdcd7ee8d5dd08b26ba94b5de835f09d31dea9aaa2ba7d5cb1f7"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-018",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-018",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1e3cda2c51951d077fb163d7d59d3adbeef4d8376a80a4faaa3babb5ffb2214a"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-019",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-019",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1ec6fb7260736d0424d2e428d7a409b9874c2ddd403dd48313fb5b39f74d1500"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-020",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-020",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "e447af5ef089cc4397580066bd86687c52be083ac57c51dce19e6f5c31f7faa7"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-021",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-021",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "9031e49ad476144a773a2d620f49d4b48dc5883100d5f6d4f153ca2229bff83e"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-022",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-022",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "1bb0ff670c5a297adec2ad8e8b551aea1c41052b1156cb6c82449aa66ae1ce3a"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-023",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-023",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "57252ed73c12183a0995e378dfd55933393bdf6f1cd7136ce36cf1404f1ae4ea"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-024",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-024",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "ecf7559ec063893f2f7ae56dbe0dd306fb8272ecf4963c5d1c45bae353d7adae"
+    },
+    {
+      "id": "candidate-diagnostic/QVM-025",
+      "runId": "candidate-diagnostic",
+      "caseId": "QVM-025",
+      "metricEligible": false,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "f44249b20ab0f488aa9c71a7c880004278671bb2cd239919bf3520e1da2a2cad"
+    },
+    {
+      "id": "candidate-final-1/QVM-001",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-001",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "a48365c94732aab121374fce8303779b95d03226022fa772bcc78c54b5e1030d"
+    },
+    {
+      "id": "candidate-final-1/QVM-002",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-002",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "4d56920fcd32b85a588f2517e57b780022e20658c4a98c5079414a07548771ef"
+    },
+    {
+      "id": "candidate-final-1/QVM-003",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-003",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "26dfa18eb114bc78762a7aa3022e4ca802d721d9c5aeb816b929a8cf223ef817"
+    },
+    {
+      "id": "candidate-final-1/QVM-004",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-004",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "ce49824344bd4b0388252e397e459088491306a972bfa40a3e1126592cb59633"
+    },
+    {
+      "id": "candidate-final-1/QVM-005",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-005",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "123ed8c72290a2849c3f8a728c54b83d9f57da3703d8ac0208df70be05639313"
+    },
+    {
+      "id": "candidate-final-1/QVM-006",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-006",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "034810c74599dbe99f6ce89474e31c1cdff4b1bac6cb963c5891d5509c1f5386"
+    },
+    {
+      "id": "candidate-final-1/QVM-007",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-007",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "beee2fde927989a37da78109097214611c2d4fa6bdc5b6f34e9cb18b7e1e7033"
+    },
+    {
+      "id": "candidate-final-1/QVM-008",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-008",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "637b89104d1568b095392cd39d7892fa80360dc6200391e56801e32769da654a"
+    },
+    {
+      "id": "candidate-final-1/QVM-009",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-009",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "34ed1d6a2a555dfac280d8329630bc0d697821081ebac4bc9d6b146a547fcfb2"
+    },
+    {
+      "id": "candidate-final-1/QVM-010",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-010",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "97207ae3a0168e5c133a509a2df5cbbe8faf36d44865a328723519236c4f9cf1"
+    },
+    {
+      "id": "candidate-final-1/QVM-011",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-011",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "89f290665bdd4054bf869b7a54614bfc00a53434dca0b33d1372943ec048f87d"
+    },
+    {
+      "id": "candidate-final-1/QVM-012",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-012",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "5e8e61347c9ae747ecf856e8c5c13206be2a4bb7bb0454edd7367c4fa4fc6705"
+    },
+    {
+      "id": "candidate-final-1/QVM-013",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-013",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "32ed5f282a6ee2cc26da78bff4e4ffbfe6e2a0fc7294252efc56512b1a32aa16"
+    },
+    {
+      "id": "candidate-final-1/QVM-014",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-014",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "fbf07d9b95176bd9420f8507d57fb7f95d2cfec5623f3c77b613d3f77bc6247d"
+    },
+    {
+      "id": "candidate-final-1/QVM-015",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-015",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "e993b32f584429d3b04873005a4e66ce0c8396058fc6a2a349be138567803291"
+    },
+    {
+      "id": "candidate-final-1/QVM-016",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-016",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "deecdb15434e2f2caaaf398985ee4224c91649fffc0a32241f0e7d07e1c471f2"
+    },
+    {
+      "id": "candidate-final-1/QVM-017",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-017",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "6137260a98e4df2fcb2ddc3cce2990fddd5e9131789a4c2d3f894f24c93f39bf"
+    },
+    {
+      "id": "candidate-final-1/QVM-018",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-018",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "5885fb81c9aafa2bfd06f0fd8d005321b29a018b60792cbb31857fbd4bec634a"
+    },
+    {
+      "id": "candidate-final-1/QVM-019",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-019",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "20f0e350887c42abba6a95edbe15c12e54598636759de191bc1a188d05c1914e"
+    },
+    {
+      "id": "candidate-final-1/QVM-020",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-020",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "5db259ea58e78d9a1c7d6c5b120e5fe3d3b0ba9c9caf7ccaf4ee4cb2500eb62e"
+    },
+    {
+      "id": "candidate-final-1/QVM-021",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-021",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "d588a7f3241451fa6219c2c7a8dc4688b961c892fde74ecd2cdb8f2595e72c3e"
+    },
+    {
+      "id": "candidate-final-1/QVM-022",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-022",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "fd5ceeffc7ed222b9661c52ce2a3faf80b5e58b2239a6d63285042c9ab4fc9ed"
+    },
+    {
+      "id": "candidate-final-1/QVM-023",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-023",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "2c3d7c597db42a103bd9ee16ad94cd01a7a65abffa50c3e10215c40fde836364"
+    },
+    {
+      "id": "candidate-final-1/QVM-024",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-024",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "b995c41aca5ebcdce7dc801ec9d5153abe9f25211d2ae0b6039cffee7dbc918f"
+    },
+    {
+      "id": "candidate-final-1/QVM-025",
+      "runId": "candidate-final-1",
+      "caseId": "QVM-025",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "064c2c843c38de1c90e9ce69169a8778d9a11b1f23e1125a052e91363c80ee70"
+    },
+    {
+      "id": "candidate-final-2/QVM-001",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-001",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "b7893cb4488b5c5baf2265022ce86a78d337637c7f03d44712f4c092f3f1c580"
+    },
+    {
+      "id": "candidate-final-2/QVM-002",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-002",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "40fad0f35232ffe62a2435c162f86136317984bc4613ef58009990ef8d5b1d15"
+    },
+    {
+      "id": "candidate-final-2/QVM-003",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-003",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "a17b04cacd119e1d76a58a5f7584f1b1be13f8214de60aef811513793d4dd51b"
+    },
+    {
+      "id": "candidate-final-2/QVM-004",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-004",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "815c604c76e1fb08022b27d74594f676aad17fc5bff3aa54c93095594514abcc"
+    },
+    {
+      "id": "candidate-final-2/QVM-005",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-005",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "f997cca441c1919e8e21b179b398cf3bba7abe0d7d403652e5dbf2b8a3cc19d3"
+    },
+    {
+      "id": "candidate-final-2/QVM-006",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-006",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "790267329ffd4b0ed48f1d97f9c92f124af59de935c748eed8af32cab0975147"
+    },
+    {
+      "id": "candidate-final-2/QVM-007",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-007",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "0a007f00fb45cee975a1faba860b6312b1608af0376a9d73b59e3bb142a8c926"
+    },
+    {
+      "id": "candidate-final-2/QVM-008",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-008",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "517476d0fbecdab9e290ac8f5df5325363427d1f0a814ea5b70eaf352b6804be"
+    },
+    {
+      "id": "candidate-final-2/QVM-009",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-009",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "ddf1f94094dae29d75b404518474da5d8655bb5b1a4dbf7cc7daf027cd35904c"
+    },
+    {
+      "id": "candidate-final-2/QVM-010",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-010",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "fcb5f1d05cfc3d3022fe4708de8d99a50c2fa04f4da22853edd8db62c3c16246"
+    },
+    {
+      "id": "candidate-final-2/QVM-011",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-011",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "0b33fe1bafd68c5aca5e144876abec310a43d3ad94cef3e55a916f7bcfb8f5d3"
+    },
+    {
+      "id": "candidate-final-2/QVM-012",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-012",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "73dfdd628769c56ed28cc861a73c6a990c37d49e1bfb5139b83b3c5878d22a81"
+    },
+    {
+      "id": "candidate-final-2/QVM-013",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-013",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "23c1f946905cb9ace3b1c16b032f9430e199061f8ca4b14062eb3be9750dd8d5"
+    },
+    {
+      "id": "candidate-final-2/QVM-014",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-014",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "4ec2101c9ba0631aa56914f43ca7c912c29837edd30f293a1872ac649d8fc829"
+    },
+    {
+      "id": "candidate-final-2/QVM-015",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-015",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "476b29f89fc05cd35503af542371ae305c2e32c4c9736b7dd80134de1a97ed6a"
+    },
+    {
+      "id": "candidate-final-2/QVM-016",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-016",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "beb32be679502e99e7dd219c0a0e089e9244561ebe27459ddd86d5ae70044551"
+    },
+    {
+      "id": "candidate-final-2/QVM-017",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-017",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "b15c04413d927e4069a89a24c94ea0f6c7389da84213455ff1634ca3db1e79eb"
+    },
+    {
+      "id": "candidate-final-2/QVM-018",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-018",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "335c9c6db630de51df1dbb0becc4e4c553f82bc149f6b46e319bc8fde5031be7"
+    },
+    {
+      "id": "candidate-final-2/QVM-019",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-019",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "45f9d2ec51778bc1c7dd0b948d351c0054a607819507e747771edceb04eaa7ff"
+    },
+    {
+      "id": "candidate-final-2/QVM-020",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-020",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "ed1d001bb01485d5385685dc9c463d92630eeb94282902b28843d496b6f8e5de"
+    },
+    {
+      "id": "candidate-final-2/QVM-021",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-021",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "c96ae5f4a33046a68798fb6e5876e3bab2558b8acd61bf9f0e302bd59e53ea0a"
+    },
+    {
+      "id": "candidate-final-2/QVM-022",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-022",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "fdd78cff1790a12b7ea89a3add23a21e6a5a50326ac1ebe3bb1f8848535bab72"
+    },
+    {
+      "id": "candidate-final-2/QVM-023",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-023",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "920743d77720ddd47bb61f86cb54d550a8c9bd7af057b0ddda119851f89ee811"
+    },
+    {
+      "id": "candidate-final-2/QVM-024",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-024",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "5252fae850808bcc395443a0b41803dcf6d7c2a660e28ff725380f324b6940da"
+    },
+    {
+      "id": "candidate-final-2/QVM-025",
+      "runId": "candidate-final-2",
+      "caseId": "QVM-025",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "b3ad773ed87c7f4cfd1f8ade8da527fcd062317f7c8ebd2a1bd216b62b60c38c"
+    },
+    {
+      "id": "candidate-final-3/QVM-001",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-001",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "bbce2598cefebdb1b7c00f0a15e6ab2ff9bf8206a2c54670e032c3fa40c9baad"
+    },
+    {
+      "id": "candidate-final-3/QVM-002",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-002",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "0fbbda460110f11b3f91b8298ffd5dc2fe60c6b92cb75dd462a766dc6ab70ed1"
+    },
+    {
+      "id": "candidate-final-3/QVM-003",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-003",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "37bad32109d4beac0c0e7a2ac0154f67423d0db3bf59c5db8b385570854efd82"
+    },
+    {
+      "id": "candidate-final-3/QVM-004",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-004",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "48cf3778a5d7c499356d8df2b102afbeeb730419fbc6e43eec52e36951056e72"
+    },
+    {
+      "id": "candidate-final-3/QVM-005",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-005",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "03b9db742c5baa39b4e79a309008582cbf2830fcab915f79f23707155d1fd71f"
+    },
+    {
+      "id": "candidate-final-3/QVM-006",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-006",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "f479ed1c83bc7f65a66e22188184671e6f9d96d8e8d480d5a0abb42c27338149"
+    },
+    {
+      "id": "candidate-final-3/QVM-007",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-007",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "183e100972f51f87e1cea41c8b6846da6eaac6047e6da43d6299c91771e00f7e"
+    },
+    {
+      "id": "candidate-final-3/QVM-008",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-008",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "628431cda0d54e7136429ac690d32b746f76a7c9242585e463fdb88f50d75cfd"
+    },
+    {
+      "id": "candidate-final-3/QVM-009",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-009",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "9359bbef1bbdf0e7c11e7e01bdbb16d8a7854a3e6f71468a24afae7c96638448"
+    },
+    {
+      "id": "candidate-final-3/QVM-010",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-010",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "56c7d5980f4ca6ae56f2d8f19d408590c2083eed6185c74743020dbb767b12a3"
+    },
+    {
+      "id": "candidate-final-3/QVM-011",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-011",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "dd699b51a507d6415460f76be135b5c6950a07d8fe69f11608152e1b75b12083"
+    },
+    {
+      "id": "candidate-final-3/QVM-012",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-012",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "a1eb1acafe2ffc68658e9933f316cc7ee268b045279452b76cfc290727970072"
+    },
+    {
+      "id": "candidate-final-3/QVM-013",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-013",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "c770f1fc5fee4ddd328215922349d52e1991358c70a57df2e85d103b8a9d49ef"
+    },
+    {
+      "id": "candidate-final-3/QVM-014",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-014",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "ded7be91959162f4122527a866804d34648dd7cf1dc7939125fd822f07c7cf6d"
+    },
+    {
+      "id": "candidate-final-3/QVM-015",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-015",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "3527ca5bf14920e850528296b4325fcead7d107eb67a9bfe8d0e7738a51109b8"
+    },
+    {
+      "id": "candidate-final-3/QVM-016",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-016",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "7ba0b8403f40d7604fbc798229516579ed3621fca4ae2b4738800531dd35447f"
+    },
+    {
+      "id": "candidate-final-3/QVM-017",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-017",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "3e51580c5818030aa48fa81e87ae6076614207e5eca08176dd3c56205c0440b1"
+    },
+    {
+      "id": "candidate-final-3/QVM-018",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-018",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "845622fc4105fa2c2476153a11b8e941c71e1a2af7d5a78d6ca605e6873168b8"
+    },
+    {
+      "id": "candidate-final-3/QVM-019",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-019",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "26e2a2bb50f605e84263b5107542533ce3fd57a9f92bc6ebd13371cb2eb2e83a"
+    },
+    {
+      "id": "candidate-final-3/QVM-020",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-020",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "04d90faa42e820a046cdeff88d835faa02cc11e73f33b63f4120bf9c20b8f395"
+    },
+    {
+      "id": "candidate-final-3/QVM-021",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-021",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "c7bc65d4bcb551fc293e7d072a90154604722504734023743aa35d8c7990fbbb"
+    },
+    {
+      "id": "candidate-final-3/QVM-022",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-022",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "31e7edcaebfcf2a1d6cea08c9c15dba5689aea3c10bf8fc09fcd4b142674b61a"
+    },
+    {
+      "id": "candidate-final-3/QVM-023",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-023",
+      "metricEligible": false,
+      "goalSucceeded": null,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "89bf03b3490f3c34024afd4ffe9679c3de7cda69835e45bedf618e706f422a71"
+    },
+    {
+      "id": "candidate-final-3/QVM-024",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-024",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "e8924cb75e7b02ea24655178c1ac67bdfbecc2667979b6f280d071ebedb26fbe"
+    },
+    {
+      "id": "candidate-final-3/QVM-025",
+      "runId": "candidate-final-3",
+      "caseId": "QVM-025",
+      "metricEligible": true,
+      "goalSucceeded": false,
+      "passed": true,
+      "skipped": false,
+      "archiveSha256": "d670a5a2ba78bf156f8a1d6f71e444e616c692597f935936e4c62409c5d07f25"
+    }
+  ]
+}

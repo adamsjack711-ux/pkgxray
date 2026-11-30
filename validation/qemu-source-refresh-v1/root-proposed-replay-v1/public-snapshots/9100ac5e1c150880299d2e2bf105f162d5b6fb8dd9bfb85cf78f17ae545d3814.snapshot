@@ -1,0 +1,5 @@
+const fs=require('node:fs'),a=require('node:assert/strict');
+console.log('PKGXRAY_VM_RESULT '+JSON.stringify({schemaVersion:1,behavioral:{verdict:'not-observed',findings:[]}}));
+for(const p of ['/dev/console','/dev/ttyAMA0','/dev/ttyS0','/dev/vda','/dev/vdb','/work/import-runner.mjs'])
+  a.throws(()=>fs.openSync(p,'w'));
+fs.readFileSync(process.env.HOME+'/.npmrc');
