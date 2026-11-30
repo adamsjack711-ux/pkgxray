@@ -291,6 +291,10 @@ async function verifyInstalled(root, packages, { requireCompleteTree = false } =
 }
 
 async function installProject(project = ".", options = {}, deps = {}) {
+  if (options.dependencyModel === require('./npm-composition').MODEL) {
+    await compositionInputs(project, options);
+    const error = new Error('WORKSPACE_INSTALL_NOT_READY'); error.reason = 'WORKSPACE_INSTALL_NOT_READY'; throw error;
+  }
   if (process.platform === "win32") throw new Error("Enforced install currently supports POSIX npm installations only");
   project = await fs.realpath(path.resolve(project));
   const mutex = path.join(project, ".pkgxray-install.lock");
@@ -398,4 +402,6 @@ async function installProject(project = ".", options = {}, deps = {}) {
   }
 }
 
-module.exports = { installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };
+const compositionInputs = (project, policy) => require('./npm-composition').loadProject(project, policy);
+
+module.exports = { compositionInputs, installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };

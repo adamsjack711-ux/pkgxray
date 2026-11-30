@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "status": "partial-product-checkpoint-not-release-gate",
+  "baseCommit": "ad491c300606a572de349dd69d2ff3dd429cfb71",
+  "expectationFreeze": "d2ac1636",
+  "additiveProofFreeze": "e58a5f49",
+  "candidateBuildIdIndependentlyComputed": "ca632240b39f07804bc6c5baabb0cdcbb698c41a544ebd937daf9cee931e4005",
+  "hostScope": {
+    "node": "26.8.2",
+    "os": "darwin",
+    "packageExecution": 0,
+    "npm": 0,
+    "Docker": 0,
+    "network": 0,
+    "provider": 0,
+    "keyGeneration": 0
+  },
+  "results": {
+    "sameFrozen24": {
+      "baseline": {
+        "passed": 0,
+        "unsupported": 24,
+        "total": 24,
+        "skipped": 0
+      },
+      "candidateInitial": {
+        "passed": 1,
+        "total": 24,
+        "failed": 23,
+        "cause": "descriptor-safe firstparty read rejected OS /var symlink ancestor; canonicalize independently selected project root once, still refuse root/member symlink inputs"
+      },
+      "candidateSecond": {
+        "passed": 24,
+        "total": 24,
+        "unsupported": 0,
+        "skipped": 0
+      }
+    },
+    "frozenProofControls": {
+      "passed": 14,
+      "total": 14,
+      "skipped": 0
+    },
+    "existingPureRegressions": {
+      "passed": 48,
+      "total": 48,
+      "skipped": 0
+    },
+    "lint": "passed"
+  },
+  "newProductBehavior": [
+    "single physical workspace/peer/optional/platform graph authority shared by installer preflight and bundle inputs",
+    "all registry artifacts retained in prepare including target-inactive optional closure",
+    "signed composition metadata binds rawroot/member/bin ledger+typedgraph+roles+allregistrytuples+targetsubset+managedroots",
+    "verify recomputes expectedmodel fromlocalproject and independently suppliedpolicy target",
+    "prepare rechecks boundmember/bin/catalog inputs beforeexport",
+    "workspace installation explicitly WORKSPACE_INSTALL_NOT_READY beforemutex/guard/mutation"
+  ],
+  "pending": [
+    "No full142+464 supportedworkspaceinstallation claim",
+    "Complete workspace staging/union verification/multitree journal or protected generation publication not implemented",
+    "Actual runner target/libc attestation beforefutureinstall not implemented; no compositioninstall cancurrently succeed",
+    "Strict publication-time freshness scope unresolved",
+    "No new signedbundle roundtrip/provider/scanner/grant/package test permitted/run",
+    "Pinnednpm reference predictions retain actualmismatches; no arbitrarynormalization chosen",
+    "Peer-flag serialization and morephysicalshape cases need fullreference+acceptance, not inferred from24inputs",
+    "Other15source-bound gates do nottransfer tothisnewruntime"
+  ],
+  "commands": [
+    "node ci/npm-composition-model-v1/run.cjs --label candidate-review --output /NEW-UNUSED-report.json",
+    "node --test test/npm-composition-proof.test.js",
+    "node --test test/bundle-complete-optionals.test.js test/bundle-required-peers.test.js test/install-bin-identity.test.js test/install-file-attribution.test.js",
+    "node scripts/lint.js"
+  ],
+  "sourceSha256": {
+    "src/npm-composition.js": "3caf210ae4b40cb437fd0d0bd109456517be136a8679b52b364e217a2d5647c3",
+    "src/bundle.js": "ec09a8e4d2f81c8536d9548176fd7ee4f5b70b75cd3e4dd265d5f9b31403db68",
+    "src/install.js": "d7faa92ad2c687cf57b61415ed0b5c4c688d03c6511291c95f1cb5b6761a8abd",
+    "test/npm-composition-proof.test.js": "cfe4cdeadd957818503a84e8a3338e2c6be5bb0ae290bf0d0702c7af2cf1569b"
+  }
+}

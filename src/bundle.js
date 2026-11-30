@@ -5,7 +5,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const artifact = require("./artifact");
 const npmRange = require("./npm-range");
-const { validateLock, installProject, installEnvironment } = require("./install");
+const { validateLock, installProject, installEnvironment, compositionInputs } = require("./install");
 const { guardExtension, extractTarball } = require("./quarantine");
 const { receiptAuthorizes } = require("./approval-policy");
 const { reviewIdentity } = require("./review");
@@ -31,7 +31,8 @@ function fresh(doc, reason) {
 }
 const REQUIRED_PEERS_MODEL = "npm-required-peers-v1";
 const COMPLETE_OPTIONALS_MODEL = "npm-complete-optionals-v1";
-const supportedModel = value => value === REQUIRED_PEERS_MODEL || value === COMPLETE_OPTIONALS_MODEL;
+const COMPOSITION_MODEL = require('./npm-composition').MODEL;
+const supportedModel = value => value === REQUIRED_PEERS_MODEL || value === COMPLETE_OPTIONALS_MODEL || value === COMPOSITION_MODEL;
 function completeOptionalShape(manifest) {
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) fail("UNSUPPORTED_INPUT");
   for (const field of ["peerDependencies", "peerDependenciesMeta", "workspaces", "os", "cpu", "libc", "engines"]) {
@@ -79,10 +80,12 @@ async function policyAt(file) {
   // Mutable freshness/revocation/scanner acceptance is checked separately, never weakens content policy.
   p.contentSha256 = artifact.fingerprint({ version: p.version, allowedRegistries: p.allowedRegistries,
     scannerConfig: p.scannerConfig, deniedNames: p.deniedNames, approvalMaxAgeSeconds: p.approvalMaxAgeSeconds,
-    ...(p.dependencyModel ? { dependencyModel: p.dependencyModel } : {}) });
+    ...(p.dependencyModel ? { dependencyModel: p.dependencyModel } : {}),
+    ...(p.dependencyModel === COMPOSITION_MODEL ? { target: p.target } : {}) });
   return p;
 }
 async function inputs(project, policy) {
+  if (policy.dependencyModel === COMPOSITION_MODEL) return compositionInputs(project, policy);
   const manifestBytes = await regular(path.join(project, "package.json"));
   const lockBytes = await regular(path.join(project, "package-lock.json"));
   const manifest = JSON.parse(manifestBytes), lock = JSON.parse(lockBytes);
@@ -221,6 +224,8 @@ async function prepare(options) {
       if (scan.decision !== "allow" && scan.decision !== "review") fail("DEPENDENCY_DENIED");
       const verified = await artifact.verifyFile(`${scan.stagedPath}.tgz`, p.entry.integrity);
       const packageManifest = await json(path.join(scan.stagedPath, "package.json"));
+      if (policy.dependencyModel === COMPOSITION_MODEL) require('./npm-composition').assertArchive(p, packageManifest);
+      else {
       if (policy.dependencyModel === COMPLETE_OPTIONALS_MODEL) completeOptionalShape(packageManifest);
       if (packageManifest.name !== p.name || packageManifest.version !== p.version ||
           artifact.fingerprint(packageManifest.dependencies || {}) !== artifact.fingerprint(p.entry.dependencies || {}) ||
@@ -231,6 +236,7 @@ async function prepare(options) {
           (!policy.dependencyModel && packageManifest.peerDependencies) || packageManifest.workspaces ||
           packageManifest.os || packageManifest.cpu || packageManifest.libc ||
           packageManifest.bundledDependencies || packageManifest.bundleDependencies) fail("DEPENDENCY_SET_MISMATCH");
+      }
       const d = { location: p.location, name: p.name, version: p.version, resolved: p.entry.resolved,
         integrity: p.entry.integrity, archiveSha256: verified.sha256, approval: scan.approval };
       if (scan.decision === "review") {
@@ -259,12 +265,14 @@ async function prepare(options) {
     }
     const now = new Date().toISOString();
     const body = { schemaVersion: 1, ...(policy.dependencyModel ? { dependencyModel: policy.dependencyModel } : {}), manifestSha256: input.manifestSha256, lockfileSha256: input.lockfileSha256,
+      ...(input.composition ? { composition: input.composition.proof } : {}),
       policySha256: policy.contentSha256, policyVersion: policy.version, scannerBuildId: artifact.BUILD_ID,
       evidenceSha256: artifact.fingerprint(evidence), issuedAt: now,
       validUntil: new Date(Math.min(Date.parse(policy.validUntil), Date.parse(evidence.validUntil), Date.now() + policy.approvalMaxAgeSeconds * 1000,
         ...Object.values(evidence.packages).map(e => Date.parse(e.validUntil)))).toISOString(),
       dependencies: dependencies.sort((a,b) => a.location.localeCompare(b.location)) };
     await fs.writeFile(path.join(output, "manifest.json"), JSON.stringify(signed(body, options.signer, key), null, 2));
+    await recheckInputs(options.project, policy, input);
     if (!(await regular(path.join(options.project, "package.json"))).equals(input.manifestBytes) ||
         !(await regular(path.join(options.project, "package-lock.json"))).equals(input.lockBytes)) fail("LOCKFILE_MISMATCH");
     if (!(await regular(options.policy)).equals(policyBytes)) fail("POLICY_MISMATCH");
@@ -272,6 +280,17 @@ async function prepare(options) {
     await fs.rename(output, options.bundle);
     return { reason: "PREPARE_APPROVED", inputSha256: input.lockfileSha256, bundleSha256: bundleIdentity(await json(path.join(options.bundle, "manifest.json"))), bundleFileSha256: hash(await regular(path.join(options.bundle, "manifest.json"))) };
   } finally { await fs.rm(workspace, { recursive: true, force: true }); }
+}
+async function recheckInputs(project, policy, previous) {
+  if (!previous.composition) return;
+  let current; try { current = await inputs(project, policy); } catch { fail('INPUT_CHANGED'); }
+  if (current.manifestSha256 !== previous.manifestSha256 || current.lockfileSha256 !== previous.lockfileSha256 || canonical(current.composition.proof) !== canonical(previous.composition.proof)) fail('INPUT_CHANGED');
+}
+function assertCompositionBinding(input, body) {
+  if (!input.composition) { if (body.composition !== undefined) fail('DEPENDENCY_SET_MISMATCH'); return; }
+  if (body.dependencyModel !== COMPOSITION_MODEL || canonical(input.composition.proof) !== canonical(body.composition)) fail('DEPENDENCY_SET_MISMATCH');
+  const tuples = rows => rows.map(p => [p.location,p.name,p.version,p.resolved,p.integrity]).sort();
+  if (!Array.isArray(body.dependencies) || canonical(tuples(body.dependencies)) !== canonical(tuples(input.composition.proof.registry))) fail('DEPENDENCY_SET_MISMATCH');
 }
 async function verify(options) {
   const manifestBytes = await regular(path.join(options.bundle, "manifest.json"), "BUNDLE_MISSING");
@@ -299,6 +318,7 @@ async function verify(options) {
   if (!policy.scannerBuilds.includes(body.scannerBuildId) || body.scannerBuildId !== artifact.BUILD_ID) fail("SCANNER_UNTRUSTED");
   if (body.policySha256 !== policy.contentSha256 || body.policyVersion !== policy.version || body.dependencyModel !== policy.dependencyModel) fail("POLICY_MISMATCH");
   const input = await inputs(options.project, policy);
+  assertCompositionBinding(input, body);
   if (input.manifestSha256 !== body.manifestSha256) fail("PROJECT_MANIFEST_MISMATCH");
   if (input.lockfileSha256 !== body.lockfileSha256) fail("LOCKFILE_MISMATCH");
   const expected = input.packages.map(p => [p.location,p.name,p.version,p.entry.resolved,p.entry.integrity]).sort();
@@ -327,6 +347,7 @@ async function verify(options) {
 }
 async function install(options) {
   const checked = await verify(options);
+  if (checked.body.dependencyModel === COMPOSITION_MODEL) fail('WORKSPACE_INSTALL_NOT_READY');
   // Reuse the installer's isolated staging, archive recheck, fresh offline cache,
   // installed-byte inventory and atomic promotion. No scanner or network offline.
   const result = await installProject(options.project, { config: checked.policy.scannerConfig }, {
@@ -359,4 +380,4 @@ async function build(options) {
     spawnOptions: { cwd: options.project, env: installEnvironment(path.dirname(options.project)) } });
   return { ...result, reason: "BUILD_APPROVED" };
 }
-module.exports = { prepare, verify, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };
+module.exports = { recheckInputs, assertCompositionBinding, prepare, verify, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };
