@@ -110,7 +110,9 @@ test("the workflow tests the one packed archive before uploading and reuses its 
   assert.match(validate, /EXPECTED_SHA256: \$\{\{ steps\.digest\.outputs\.sha256 \}\}/);
   assert.match(validate, /--archive "\$\(realpath \.pack\/package\.tgz\)"/);
   assert.match(validate, /--archive-sha256 "\$EXPECTED_SHA256"/);
-  assert.match(validate, /--source-root "\$source_root" --source-revision "\$source_revision"/);
+  assert.match(validate, /EXPECTED_SOURCE_REVISION: \$\{\{ github\.sha \}\}/);
+  assert.match(validate, /--source-root "\$source_root" --source-revision "\$EXPECTED_SOURCE_REVISION"/);
+  assert.doesNotMatch(validate, /source_revision="\$\(git rev-parse HEAD\)"/);
   assert.match(validate, /--source-build-id "\$source_build" --output "\$output_parent\/result\.json"/);
   assert.match(validate, /mktemp -d .*RUNNER_TEMP/);
   assert.match(validate, /chmod 600 \.pack\/package\.tgz/);

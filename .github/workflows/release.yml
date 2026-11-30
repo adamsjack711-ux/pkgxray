@@ -95,17 +95,17 @@ jobs:
       - name: Verify that same retained archive through expanded CLI, MCP and SDK checks
         env:
           EXPECTED_SHA256: ${{ steps.digest.outputs.sha256 }}
+          EXPECTED_SOURCE_REVISION: ${{ github.sha }}
         run: |
           set -euo pipefail
           umask 077
           output_parent="$(mktemp -d "$(realpath "$RUNNER_TEMP")/pkgxray-retained-release.XXXXXX")"
           source_root="$(pwd -P)"
-          source_revision="$(git rev-parse HEAD)"
           source_build="$(node -p "require('./src/artifact').BUILD_ID")"
           if ! node scripts/validate-retained-scanner-package.js --run \
             --archive "$(realpath .pack/package.tgz)" \
             --archive-sha256 "$EXPECTED_SHA256" \
-            --source-root "$source_root" --source-revision "$source_revision" \
+            --source-root "$source_root" --source-revision "$EXPECTED_SOURCE_REVISION" \
             --source-build-id "$source_build" --output "$output_parent/result.json" \
             > "$output_parent/stdout.json" 2> "$output_parent/stderr.json"; then
             echo "::error::Retained archive checks failed; raw details stay in private RUNNER_TEMP."
