@@ -141,3 +141,75 @@ retained requested-proof errors and full reports after later errors, lower bound
 pipe/deadline/group reap, caught denied operations, independent unknown counts,
 and deterministic source-free aggregate projection. Actual use requires a new
 separate execution contract after fresh independently sealed labels.
+
+## Implemented infrastructure contract
+
+`scripts/evaluate-git-workflow-input.js` exports `evaluateGitWorkflowInput`.
+It accepts exactly the five primitive string options above and snapshots own data
+properties before any asynchronous work. The CLI accepts exactly the same five
+flag/value pairs. No SDK override, model option, scanner option, transport,
+archive path, alternate label reader or adjustable production limit is accepted.
+
+The implementation reuses the preparation tool's private stable byte reader,
+strict duplicate-key JSON reader and workflow-path subset. It does not invoke
+preparation again, fetch blobs, use an archive route or change that tool's
+protocol. Prepared source strings must reconstruct the raw SHA-256 and Git blob
+OID, including a BOM, and agree with the ordered freeze and contract selections.
+Each case's raw proof is separately pinned and verified. Only those selected
+workflow files are materialized; absent local actions/scripts stay absent.
+
+A requested SDK proof failure is a recorded case error, including a BOM-induced
+mismatch when the current collector strips a BOM. No normalized retry is made.
+The private report is retained whenever the SDK returned and its raw-result seal
+can be verified, even if later source comparison, fresh policy, boundary or
+materialized-file checks fail. Missing/extra/mismatching source counts are not a
+replacement for exact selected-byte equality. `runIntegrityVerified` describes
+candidate/label/input stability; it does not mean every selected case succeeded.
+`validResults` additionally requires a successful case, verified requested proof,
+exact capture, retained raw report and zero observed boundary attempts.
+
+The guard permits inert HTTP agent/socket construction needed to import the SDK,
+but denies network connection/request/listen/DNS methods and every child-process
+entry point. Only the fixed candidate `src/actions-input-flows.js` worker module
+is admitted; its preload and minimal environment are forced even if its caller
+requests different options. Workers inherit the same deny guard. Denied attempts
+are logged even when caught. The log is serialized and capped; overflow,
+contention or interrupted logging makes the boundary count unknown and prevents
+a valid result. No tar, chmod, compiler, interpreter or target program is allowed
+by this guard. Parent Git metadata uses separate fixed trusted commands and a
+sanitized environment.
+
+The child is a detached POSIX process group. Timeout, pipe overflow and child
+errors hard-stop its group, destroy local pipe readers, and settle after the
+direct child closes. A final group-stop is attempted even after ordinary close.
+These controls are not a hostile-code OS sandbox or proof of containment of a
+process that escaped the group. Synchronous bounded reads/hashes/JSON parsing and
+build hashing remain cooperative rather than preemptible operations.
+
+Stdout is a source-free aggregate: selected/results/errors/not-run, invocation
+and return unknowns, selected/captured workflow counts, proof/capture unknowns,
+boundary unknowns, returned versus valid verdict histograms, integrity/error
+enums and the private receipt digest. Case IDs, paths, proof bodies, input text,
+labels and private comparison details stay in 0600 output files. Opaque labels
+are raw-hashed before source parsing and after terminal cases and are never
+text-decoded, including when they contain invalid UTF-8 or invalid JSON.
+
+The implementation and inert regressions are infrastructure validation only.
+No real frozen case has been evaluated by this change. The code author is not a
+blinded adjudicator; actual use still needs independent fresh label sealing and
+a separate approved, pinned execution contract. This change grants no execution
+approval, empirical accuracy result, maturity point or installation authority.
+
+Protected network/process hooks use nonconfigurable getters and harmless setters:
+the SDK worker's own offline initializer can install its restrictions without
+replacing the outer logging deny functions. The allowed worker still logs caught
+attempts after calling the actual SDK offline initializer. This is a cooperative
+trusted-SDK boundary, not protection against arbitrary native code.
+
+Opaque label paths cannot alias any parsed prepared/proof/contract/freeze input.
+Private inputs, outputs and workspace parents must be outside the candidate
+checkout. Output release rereads retained descriptor bytes after sync and then
+checks stable bytes/identity after close. A close error is categorical; uncertain
+or failed owned-output removal is `GIT_EVAL_CLEANUP`. A foreign replacement is
+preserved. Case writes use the inherited phase deadline; terminal private
+receipt release has a separate bounded 15-second cooperative deadline.
