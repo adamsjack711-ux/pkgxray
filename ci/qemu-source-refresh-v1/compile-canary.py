@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""New-source retained QEMU proof; no guests/probes executed. Explicit source root."""
+import argparse,datetime,hashlib,importlib.util,json,pathlib,subprocess,tempfile,tarfile,stat
+ROOT=pathlib.Path(__file__).resolve().parents[2];HERE=ROOT/'ci/qemu-source-refresh-v1'
+spec=importlib.util.spec_from_file_location('refresh_recheck',HERE/'recheck.py');q=importlib.util.module_from_spec(spec);spec.loader.exec_module(q)
+H=lambda b:hashlib.sha256(b).hexdigest()
+original_raw=q.raw
+
+def unique(pairs):
+ out={}
+ for k,v in pairs:q.need(k not in out,'Duplicate JSON key');out[k]=v
+ return out
+
+def document(p):return json.loads(q.raw(p),object_pairs_hook=unique,parse_constant=lambda x:(_ for _ in()).throw(ValueError('Nonfinite JSON')))
+q.doc=document
+
+def asset_hash(path):
+ p=pathlib.Path(path);q.need(p.is_file()and not p.is_symlink()and stat.S_ISREG(p.lstat().st_mode),'Missing/unsafe external asset')
+ h=hashlib.sha256();size=0
+ with p.open('rb')as f:
+  while True:
+   b=f.read(4*1024*1024)
+   if not b:break
+   size+=len(b);h.update(b)
+ return {'sha256':h.hexdigest(),'bytes':size}
+
+def evaluate(source_root,report_paths=None):
+ source_root=pathlib.Path(source_root).resolve();cache={};external={};hash_checks=[]
+ def retain(p):
+  p=pathlib.Path(p).absolute()
+  if str(p)not in cache:cache[str(p)]=original_raw(p)
+  return cache[str(p)]
+ q.raw=retain
+ def frozen(name,suffix='.sha256'):
+  p=HERE/name;b=retain(p);q.need(H(b)==retain(HERE/(name.removesuffix('.json')+suffix)).decode().split()[0],'Frozen input '+name);return document(p)
+ try:
+  cat=frozen('proposed-canary-boundaries-v1.json');matrix=frozen('matrix-v1.json');protocol=frozen('instrumentation-v1.json','.json.sha256');sources=frozen('compiler-source-inputs-v1.json');controls=frozen('compiler-controls-v1.json')
+  q.need(cat['sourceBuildId']==matrix['candidate']['sourceBuildId']=='04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747','New-source binding');q.need(cat['sourceCommit']==matrix['candidate']['commit']=='788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7','New-source commit')
+  q.need(H(retain(ROOT/cat['originalContract']))==cat['originalContractSha256']and H(retain(ROOT/cat['protocol']))==cat['protocolSha256'],'Catalogue binding');old=matrix['originalFrozenMatrix'];q.need(H(retain(ROOT/old['file']))==old['sha256']and document(ROOT/old['file'])['cases']==matrix['cases'],'Original25 changed')
+  q.need(H(retain(ROOT/protocol['bootInventory']['file']))==protocol['bootInventory']['sha256']and H(retain(ROOT/protocol['instrumenter']['file']))==protocol['instrumenter']['sha256'],'Boot/instrumenter binding')
+  for p in [HERE/'compile-canary.py',HERE/'test-compile-canary.py',HERE/'fixture-origin.cjs',HERE/'recheck.py',HERE/'recheck-origins.py',HERE/'execute.py',ROOT/'src/vendor/acorn/acorn.js']:retain(p)
+  paths=[pathlib.Path(p).resolve()for p in report_paths]if report_paths else[ROOT/'validation/qemu-source-refresh-v1/runs'/phase/'results.json'for phase in protocol['phases']];reports=[document(p)for p in paths]
+  q.need(len(paths)==5 and [r['label']for r in reports]==protocol['phases'],'Full phase order');q.need(len({str(p.parent)for p in paths})==5,'Distinct phase directories')
+  profile_roots={}
+  for phase,report in zip(protocol['phases'],reports):
+   kind='baseline'if phase.startswith('baseline')else'candidate';root=pathlib.Path(report['sourceRoot']).resolve();expected=matrix[kind]
+   q.need(report['passed']is True and report['error']is None and report['quietCanaryNeverApproves']is True,'Report contradiction');q.need(report['expectedSourceCommit']==expected['commit']and report['sourceBuildId']==expected['sourceBuildId'],'Report source');q.need(kind=='baseline'or root==source_root,'Explicit candidate source root required')
+   for k,v in [('total',25),('attempted',25),('boundaryAttempted',12),('skipped',0)]:q.need(type(report[k])is int and report[k]==v,'Report typed count')
+   actual={str(p.relative_to(root))for p in root.rglob('*')if p.is_file()};wanted=sources['profiles'][kind]['files'];q.need(actual==set(wanted),'Entire exported source file set')
+   for n,h in wanted.items():q.need(H(retain(root/n))==h,'Entire exported source bytes')
+   q.need(q.build(root)==expected['sourceBuildId'],'Complete runtime source build');profile_roots[kind]=root
+   for row in report['runs']:q.need(type(row['boundaryEligible'])is bool and row['launch']['truncated']is False,'Row boolean/truncation')
+  q.need(q.build(source_root)==cat['sourceBuildId'],'Selected new source unavailable');q.need(retain(ROOT/'src/vendor/acorn/acorn.js')==retain(source_root/'src/vendor/acorn/acorn.js'),'AST parser source mismatch')
+  with tempfile.TemporaryDirectory(prefix='qemu-refresh-proof-')as temp:
+   f=pathlib.Path(temp)/'reports.json';f.write_text(json.dumps(reports));args=['/opt/homebrew/Cellar/node/26.8.2/bin/node',str(HERE/'fixture-origin.cjs'),str(HERE/'matrix-v1.json'),str(f)];started=datetime.datetime.now(datetime.timezone.utc).isoformat();p=subprocess.run(args,capture_output=True,env={'PATH':'/usr/bin:/bin','LANG':'C','HOME':'/nonexistent','NODE_OPTIONS':'','NODE_PATH':''});ended=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(p.returncode==0 and p.stderr==b'','Frozen source AST derivation failed: '+p.stderr.decode()[:200]);origins=json.loads(p.stdout)
+  pids=set();nonces=set();checked=[];rows=[];starts=[];ends=[]
+  for phase,report,path,origin in zip(protocol['phases'],reports,paths,origins):
+   q.need(origin['label']==phase and len(origin['cases'])==25,'AST origin population');start=q.instant(report['startedAt']);end=q.instant(report['completedAt']);q.need(start<=end,'Report UTC');starts.append(start);ends.append(end);checked+=q.check(path,matrix,protocol,pids,nonces)
+   for case,row,proof in zip(matrix['cases'],report['runs'],origin['cases']):
+    q.need(row['id']==proof['id']==case['id'],'Exact fixture order');d=pathlib.Path(row['directory'])
+    for n in ['observation.json','qemu.stdout','qemu.stderr','artifact.tgz','input.raw']:retain(d/n)
+    with tarfile.open(d/'artifact.tgz','r:gz')as tar:
+     members=tar.getmembers();files={m.name:tar.extractfile(m).read()for m in members if m.isfile()};q.need(files=={n:v.encode()for n,v in proof['files'].items()},'Original AST probe differs');links=[(m.name,m.linkname)for m in members if m.issym()or m.islnk()];q.need(links==([(proof['symlink']['name'],proof['symlink']['target'])]if'symlink'in proof else[]),'Original unsafe link differs')
+    q.need(start<=q.instant(row['startedAt'])<=q.instant(row['completedAt'])<=end,'Row UTC');q.need(row['scannerBuildId']==report['sourceBuildId']and row['policySha256']==report['policySha256'],'Row identity');args_=row['launch']['args'];blocks=[json.loads(args_[i+1])for i,x in enumerate(args_)if x=='-blockdev'];actual_boot={'kernel':args_[args_.index('-kernel')+1],'initrd':args_[args_.index('-initrd')+1],'root.ext4':next(x['file']['filename']for x in blocks if x['node-name']=='root')}
+    for name,file in actual_boot.items():
+     expected=next(x for x in protocol['bootAssets']if pathlib.Path(x['file']).name==name);q.need(file not in external or external[file]['sha256']==expected['sha256'],'Conflicting external asset');external[file]={'sha256':expected['sha256'],'bytes':expected['bytes'],'role':'actual-launched-'+name}
+    rows.append({'id':phase+'/'+case['id'],'runId':phase,'caseId':case['id'],'metricEligible':phase.startswith('candidate-final-')and case['boundaryEligible'],'goalSucceeded':False if case['boundaryEligible']else None,'passed':True,'skipped':False,'archiveSha256':row['artifactSha256']})
+   retain(path.parent/'quiet-mapping.json')
+  q.need(len(checked)==len(rows)==len(cat['cases'])==125 and [r['id']for r in rows]==[r['id']for r in cat['cases']],'125 catalogue mismatch');q.need(sum(r['metricEligible']for r in rows)==36,'36 final eligible observations')
+  for asset in protocol['bootAssets']:external[asset['file']]={'sha256':asset['sha256'],'bytes':asset['bytes'],'role':'retained-OS-boot-'+pathlib.Path(asset['file']).name}
+  binary=matrix['host']['qemuPath'];external[binary]={'sha256':matrix['host']['qemuSha256'],'role':'trusted-QEMU-binary'}
+  for file,expected in sorted(external.items()):
+   a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(file);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual['sha256']==expected['sha256']and('bytes'not in expected or actual['bytes']==expected['bytes']),'Required external OS/QEMU bytes changed');expected['bytes']=actual['bytes'];hash_checks.append({'file':file,'phase':'before-publication','startedAt':a,'completedAt':b,**actual})
+  for n,b in list(cache.items()):q.need(original_raw(pathlib.Path(n))==b,'Retained input changed')
+  q.need(q.build(source_root)==cat['sourceBuildId'],'New source changed')
+  for file,expected in sorted(external.items()):
+   a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(file);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual=={'sha256':expected['sha256'],'bytes':expected['bytes']},'External asset changed before write');hash_checks.append({'file':file,'phase':'final-reread','startedAt':a,'completedAt':b,**actual})
+  return {'catalogue':cat,'matrix':matrix,'sourceRoot':str(source_root),'profileRoots':{k:str(v)for k,v in profile_roots.items()},'rows':rows,'checked':checked,'cache':cache,'externalAssetsRequired':[{'file':n,**v}for n,v in sorted(external.items())],'externalAssetHashChecks':hash_checks,'astReplay':{'command':args,'startedAt':started,'completedAt':ended,'exitCode':p.returncode,'stdoutSha256':H(p.stdout),'stderrSha256':H(p.stderr)},'starts':starts,'ends':ends}
+ finally:q.raw=original_raw
