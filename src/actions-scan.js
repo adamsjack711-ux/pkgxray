@@ -520,18 +520,25 @@ async function scanGithubActions(projectPath, options = {}) {
         const file = `.github/workflows/${entry.name}`;
         if (!entry.isFile()) { reasons.push(`${file}: links and special files are not inspected`); skippedFiles++; continue; }
         if (Object.keys(sourceFiles).length >= limits.maxFiles || totalBytes >= limits.maxTotalBytes) { reasons.push("Workflow source budget exhausted"); skippedFiles++; continue; }
-        const handle = await fs.open(path.join(workflows, entry.name), constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
+        const absolute = path.join(workflows, entry.name), named = await fs.lstat(absolute);
+        if (!named.isFile() || named.nlink !== 1) { reasons.push(`${file}: linked or non-regular workflow was omitted`); skippedFiles++; continue; }
+        const handle = await fs.open(absolute, constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
         try {
-          const stat = await handle.stat();
-          const absolute = path.join(workflows, entry.name), current = await fs.lstat(absolute);
-          if (await fs.realpath(absolute) !== absolute || current.dev !== stat.dev || current.ino !== stat.ino) { reasons.push(`${file}: source traversed a link or changed during collection`); skippedFiles++; continue; }
+          const stat = await handle.stat(), current = await fs.lstat(absolute);
+          if (!stat.isFile() || stat.nlink !== 1 || !current.isFile() || current.nlink !== 1 ||
+              named.dev !== stat.dev || named.ino !== stat.ino || named.size !== stat.size || named.mtimeMs !== stat.mtimeMs || named.ctimeMs !== stat.ctimeMs ||
+              current.dev !== stat.dev || current.ino !== stat.ino || current.size !== stat.size || current.mtimeMs !== stat.mtimeMs || current.ctimeMs !== stat.ctimeMs ||
+              await fs.realpath(absolute) !== absolute) { reasons.push(`${file}: source traversed a link or changed during collection`); skippedFiles++; continue; }
           const cap = Math.min(limits.maxFileBytes, limits.maxTotalBytes - totalBytes);
-          if (!stat.isFile() || stat.size > cap) { reasons.push(`${file}: oversized or non-regular workflow was omitted`); skippedFiles++; continue; }
+          if (stat.size > cap) { reasons.push(`${file}: oversized or non-regular workflow was omitted`); skippedFiles++; continue; }
           const buffer = Buffer.alloc(cap + 1);
           let read = 0;
-          while (read < buffer.length) { const chunk = await handle.read(buffer, read, buffer.length - read, read); if (!chunk.bytesRead) break; read += chunk.bytesRead; }
-          const after = await handle.stat();
-          if (await fs.realpath(absolute) !== absolute || after.size !== stat.size || after.mtimeMs !== stat.mtimeMs || after.ctimeMs !== stat.ctimeMs) { reasons.push(`${file}: workflow changed during collection`); skippedFiles++; continue; }
+          while (read < buffer.length) { options.signal?.throwIfAborted(); const chunk = await handle.read(buffer, read, Math.min(64 * 1024, buffer.length - read), read); if (!chunk.bytesRead) break; read += chunk.bytesRead; }
+          const after = await handle.stat(), final = await fs.lstat(absolute);
+          if (!after.isFile() || after.nlink !== 1 || !final.isFile() || final.nlink !== 1 ||
+              after.dev !== stat.dev || after.ino !== stat.ino || after.size !== stat.size || after.mtimeMs !== stat.mtimeMs || after.ctimeMs !== stat.ctimeMs ||
+              final.dev !== after.dev || final.ino !== after.ino || final.size !== after.size || final.mtimeMs !== after.mtimeMs || final.ctimeMs !== after.ctimeMs ||
+              await fs.realpath(absolute) !== absolute) { reasons.push(`${file}: workflow changed during collection`); skippedFiles++; continue; }
           if (read > cap || read !== stat.size) { reasons.push(`${file}: workflow changed or exceeded budget while reading`); skippedFiles++; continue; }
           try { sourceFiles[file] = new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, read)); }
           catch { reasons.push(`${file}: workflow is not valid UTF-8`); skippedFiles++; continue; }

@@ -439,3 +439,74 @@ test("new permission and checkout source reaches Jev without changing authority"
     assert.equal(reviewed.allowed,false);
   }
 });
+
+test("workspace workflow hardlinks cannot import outside-root text into capture or Jev preview", async t => {
+  const container = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-workflow-hardlink-"));
+  t.after(() => fs.rm(container, { recursive: true, force: true }));
+  const root = path.join(container, "selected"), directory = path.join(root, ".github", "workflows");
+  await fs.mkdir(directory, { recursive: true });
+  const marker = "INERT_OUTSIDE_WORKFLOW_MARKER_8d5afe";
+  const outside = path.join(container, "outside.yml"), linked = path.join(directory, "linked.yml");
+  const normal = workflow("      - run: echo inert");
+  await fs.writeFile(outside, `# ${marker}\n${normal}`);
+  await fs.link(outside, linked);
+  await fs.writeFile(path.join(directory, "normal.yml"), normal);
+  assert.equal((await fs.lstat(linked)).nlink, 2);
+  const result = await scanGithubActions(root, { jevReview: "preview", jevOptions: {
+    apiKey: "", request: () => assert.fail("preview must not make a model request")
+  } });
+  assert.equal(Object.hasOwn(result.sourceFiles, ".github/workflows/linked.yml"), false);
+  assert.equal(result.sourceFiles[".github/workflows/normal.yml"], normal);
+  assert.equal(JSON.stringify(result.sourceFiles).includes(marker), false);
+  assert.equal(JSON.stringify(result.jevReview.request).includes(marker), false);
+  assert.ok(result.sourceCoverage.reasons.some(reason => reason.includes("linked or non-regular workflow was omitted")));
+  assert.ok(result.sourceCoverage.skippedFiles >= 1);
+  assert.equal(result.sourceCoverage.complete, false);
+  assert.equal(result.allowed, false);
+  assert.ok(result.assessment.authorization.mandatoryHoldReasons.includes("incomplete-source-scan"));
+});
+
+test("workspace workflow replacement after the final fd snapshot is rejected before source handoff", async t => {
+  const root = await fs.realpath(await fixture(t, workflow("      - run: echo inert")));
+  const selected = path.join(root, ".github", "workflows", "swapped.yml");
+  const replacement = path.join(root, "owned-replacement.yml");
+  const marker = "INERT_REPLACED_WORKFLOW_MARKER_f6d92c";
+  await fs.writeFile(selected, `# ${marker}\n${workflow("      - run: echo before")}`);
+  await fs.writeFile(replacement, workflow("      - run: echo replacement"));
+  const originalOpen = fs.open;
+  let injected = false;
+  fs.open = async function (file, ...args) {
+    const handle = await originalOpen.call(this, file, ...args);
+    if (file === selected) {
+      const originalStat = handle.stat.bind(handle);
+      let calls = 0;
+      handle.stat = async function (...statArgs) {
+        const snapshot = await originalStat(...statArgs);
+        if (++calls === 2) {
+          // Keep the returned fd snapshot from before replacement. The final
+          // named-path check must reject the different inode at the same path.
+          await fs.rename(replacement, selected);
+          injected = true;
+        }
+        return snapshot;
+      };
+    }
+    return handle;
+  };
+  let result;
+  try {
+    result = await scanGithubActions(root, { jevReview: "preview", jevOptions: {
+      apiKey: "", request: () => assert.fail("preview must not make a model request")
+    } });
+  } finally { fs.open = originalOpen; }
+  assert.equal(injected, true);
+  assert.equal(Object.hasOwn(result.sourceFiles, ".github/workflows/swapped.yml"), false);
+  assert.equal(Object.hasOwn(result.sourceFiles, ".github/workflows/ci.yml"), true);
+  assert.equal(JSON.stringify(result.sourceFiles).includes(marker), false);
+  assert.equal(JSON.stringify(result.jevReview.request).includes(marker), false);
+  assert.ok(result.sourceCoverage.reasons.some(reason => reason.includes("workflow changed during collection")));
+  assert.ok(result.sourceCoverage.skippedFiles >= 1);
+  assert.equal(result.sourceCoverage.complete, false);
+  assert.equal(result.allowed, false);
+  assert.ok(result.assessment.authorization.mandatoryHoldReasons.includes("incomplete-source-scan"));
+});
