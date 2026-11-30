@@ -47,7 +47,14 @@ fact. Direct expressions inside shell single quotes still substitute in Actions.
 Declared command-search, interpreter startup or curl configuration bindings
 (including PATH, IFS, BASH_ENV, ENV, HOME and CURL_HOME), and reserved shell
 variables (including RANDOM, SECONDS, LINENO and BASH_*), abstain, including
-assignment/unset forms. Inherited machine state is never resolved.
+assignment/unset forms. Declared YAML environment mappings with `GITHUB_*` or
+`RUNNER_*` names also abstain at workflow, job and step scope. GitHub default
+variables cannot be overwritten by those declarations; the prefix guard is a
+conservative extension of the documented default-variable restriction in the
+[Actions variables reference](https://docs.github.com/en/actions/reference/workflows-and-actions/variables).
+A standalone assignment to such a name inside a supported shell run remains a
+local shell binding and can retain ordinary provenance; it is not modeled as an
+ignored Actions environment declaration. Inherited machine state is never resolved.
 
 Unknown transformations, unset forms, functions, shell aliases, substitutions,
 heredocs, pipelines, compounds, loops, shell conditionals, globs, line

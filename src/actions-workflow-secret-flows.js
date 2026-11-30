@@ -22,7 +22,7 @@ function environment(node, inherited, state) {
   const result = new Map(inherited); if (!node) return result;
   const fields = map(node); if (!fields) stop("env-context");
   for (const [key, value] of fields) {
-    tick(state); const text = scalar(value); if (reservedBinding(key) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || text === undefined) stop("env-context");
+    tick(state); const text = scalar(value); if (/^(?:GITHUB_|RUNNER_)/.test(key) || reservedBinding(key) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || text === undefined) stop("env-context");
     const sources = []; let literal = "";
     for (let at = 0; at < text.length;) {
       tick(state); const match = secret(text, at);
