@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-additive-before-bundle-wiring-and-first-measurement",
+  "original24Unchanged": true,
+  "sourceModelDraftUnmeasured": true,
+  "scope": "Purehostrealbundleinput/model/verification-binding and end-recheck helpers; no signaturegeneration, approvals, package/npm/network execution. Crypto/signature trust end-to-end not claimed.",
+  "cases": [
+    {
+      "id": "SP001",
+      "fixture": "CM002 full exact physical edges",
+      "expected": "root\u2192hoisted leaf2 and member\u2192private leaf1; no fallback"
+    },
+    {
+      "id": "SP002",
+      "fixture": "CM003/004 exact derived role bits",
+      "expected": "sharedproduction defeats rootdev; memberdev-only remainsdev"
+    },
+    {
+      "id": "SP003",
+      "fixture": "CM007 full closure vs target subset",
+      "expected": "inactiveparent retainedallartifacts; requiredchild selected andnonoptional"
+    },
+    {
+      "id": "SP004",
+      "fixture": "CM008 exact physical peer edge",
+      "expected": "registry leaf peer resolvesbound firstparty parent-context host"
+    },
+    {
+      "id": "SP005",
+      "fixture": "raw member-byte change afterinput capture",
+      "expected": "INPUT_CHANGED; no inherited oldproof"
+    },
+    {
+      "id": "SP006",
+      "fixture": "raw firstparty-bin-byte change aftercapture",
+      "expected": "INPUT_CHANGED"
+    },
+    {
+      "id": "SP007",
+      "fixture": "signed model proof schema mutated",
+      "expected": "DEPENDENCY_SET_MISMATCH"
+    },
+    {
+      "id": "SP008",
+      "fixture": "signed target mutated independentpolicyunchanged",
+      "expected": "DEPENDENCY_SET_MISMATCH"
+    },
+    {
+      "id": "SP009",
+      "fixture": "all-artifactset drops inactive artifact",
+      "expected": "DEPENDENCY_SET_MISMATCH"
+    },
+    {
+      "id": "SP010",
+      "fixture": "selected/excluded proof tampered",
+      "expected": "DEPENDENCY_SET_MISMATCH"
+    },
+    {
+      "id": "SP011",
+      "fixture": "archive peer/platform metadata mismatch",
+      "expected": "DEPENDENCY_SET_MISMATCH"
+    },
+    {
+      "id": "SP012",
+      "fixture": "two firstparty aliases oneexactbinfile",
+      "expected": "valid twoaliasbindings onebyteledgerpath"
+    },
+    {
+      "id": "SP013",
+      "fixture": "workspace installer while staging/promotion pending",
+      "expected": "WORKSPACE_INSTALL_NOT_READY beforeguard/anyprojectmutation"
+    },
+    {
+      "id": "SP014",
+      "fixture": "wildcard membercatalog changes aftercapture",
+      "expected": "INPUT_CHANGED"
+    }
+  ],
+  "requiredSignedBindings": [
+    "model/version",
+    "operator target triple",
+    "root+member+firstpartybin rawbyte ledger",
+    "physicaltyped graph",
+    "rolebits",
+    "selected/excluded/allregistryrecords"
+  ],
+  "authority": "Verifier reconstructs expectedproof from localproject and independentlyprovisionedpolicy; signedtarget/body neverselectauthority",
+  "actualRuntimeInstallTarget": "beforefutureworkspaceinstallation, actual trusted Linux/CPU/libc mustmatch independenttarget; portablepreparetargetmaydifferfromhost",
+  "pending": "full staging/tree/promote/actualruntime check remains required; no successful composition install exposed"
+}
