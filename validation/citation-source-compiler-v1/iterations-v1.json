@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-only",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "originalExpectedOutcomesUnchanged": true,
+  "iterations": [
+    {
+      "stage": "first adapter semantic probe",
+      "result": "refused",
+      "reason": "Original42 sidecar is contract-v1.sha256, not contract-v1.json.sha256; corrected only new adapter, raw contract unchanged"
+    },
+    {
+      "stage": "capture v1",
+      "result": "superseded",
+      "reason": "read_text originally reread bytes after text decode; replaced by one recorded bounded raw buffer and TextIOWrapper; v2 exact same 7940 original paths/rawSHA/lengths"
+    },
+    {
+      "stage": "controls initial VALID",
+      "result": "refused",
+      "reason": "Hardlinked disposable copies raised original nlink count; existing prep checker correctly refused. Copies now use ordinary independent inodes, clean overlay must pass before mutations."
+    },
+    {
+      "stage": "controls v2 VALID",
+      "result": "refused",
+      "reason": "New catalog-v2 filenames were not normalized in expected checker-count dispatch; corrected new adapter only"
+    },
+    {
+      "stage": "controls v3",
+      "result": "superseded",
+      "reason": "OMITTED-CASE credited unexpected TypeError from legacy array-format contracts. Kept record, tightened allowed refusal types and used existing structured ledger expectedIDs. No final proof used v3."
+    },
+    {
+      "stage": "controls v4",
+      "result": "16/16",
+      "reason": "Original16 controls clean; additive pre-frozen mandatory-independent-plan and exact sourceCID controls added before hardening"
+    },
+    {
+      "stage": "controls v5",
+      "result": "19/19,0skips",
+      "reason": "Final exact source/command/catalog identity and copied byte/semantic controls clean"
+    }
+  ],
+  "retainedProofDataScope": "All copied source/archive bytes are deliberate inert fixture/trusted-tool proof data, separate from app metadata/log sinks; private .key files and PEM private material refused by capture wrapper. No global privacy claim.",
+  "sourceBoundary": "Old measured compiler/checker files hash-verified unchanged. New source/root/evaluation explicit; no promotion or old-grant authority transfer."
+}
