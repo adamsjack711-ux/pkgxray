@@ -29,7 +29,9 @@ node scripts/prepare-git-workflow-input.js \
 The same four camel-case options are accepted by exported
 `prepareGitWorkflowInput({contractPath, contractSha256, candidateFreezePath,
 candidateFreezeSha256})`. There are no caller modules, callbacks, commands,
-network providers, parsers, deadlines or limit options.
+network providers, parsers, deadlines or limit options. The API snapshots its four
+primitive data fields before asynchronous work; accessor/extra fields are rejected,
+and later caller-object mutation cannot rewrite the pinned inputs or provenance.
 
 The contract has exactly `schemaVersion:1`,
 `kind:"approved-git-workflow-source-preparation-only"`,
@@ -76,8 +78,14 @@ Inputs must be canonical regular single-link 0600 files with immediate canonical
 0700 parents. Stable nofollow/nonblocking FD reads compare device, inode, link,
 size, time and visible path before/after; all input bytes and identities are
 rechecked before exclusive output release. Output has the same private parent/file
-requirements, never replaces an existing receipt, and is removed on failure only
-when its identity belongs to this operation. This is defensive local I/O, not a
+requirements and never replaces an existing receipt. Before release, bounded
+reads through its exclusive read/write descriptor compare every retained byte with
+the encoded payload and compute the returned digest from those actual bytes.
+Successful close and a final named-identity check are part of release. Close
+errors remain categorical; failure removes only an output with this operation's
+identity. An inability to verify/remove owned output is reported categorically
+as `GIT_PREP_CLEANUP`. Consumers must wait for the successful hash-bearing summary;
+this is not an atomic filesystem visibility transaction. This is defensive local I/O, not a
 sandbox against a hostile privileged process continuously rewriting the filesystem.
 
 Fixed bounds are 8 cases, 32 selected files, 256 KiB per source, 8 MiB source
@@ -107,6 +115,7 @@ npm run lint
 
 Tests cover multiple case/path bindings, BOM/raw roundtrip, pin/proof/path/schema
 mismatches, UTF-8/binary holds, JSON duplication/depth, size/count/deadline caps,
-link/mode/mutation guards, exclusive output preservation/cleanup, categorical CLI
+link/mode/mutation guards, API pin snapshotting, retained-byte/sync/close mutation checks,
+exclusive output preservation/cleanup, categorical CLI
 privacy and denied network/subprocess/scanner module imports. No real case input
 is used by these tests.

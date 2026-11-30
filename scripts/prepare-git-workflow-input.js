@@ -76,8 +76,40 @@ function originalText(bytes) {
   if (!Buffer.from(text, 'utf8').equals(bytes)) fail('GIT_PREP_ROUNDTRIP'); return text;
 }
 function encodePayload(payload) { const bytes = Buffer.from(JSON.stringify(payload, null, 2) + '\n'); if (bytes.length > LIMITS.maxPayloadBytes) fail('GIT_PREP_PAYLOAD_BUDGET'); return bytes; }
+function snapshotOptions(options) {
+  const keys = ['contractPath', 'contractSha256', 'candidateFreezePath', 'candidateFreezeSha256'];
+  if (!plain(options) || Reflect.ownKeys(options).length !== keys.length) fail('GIT_PREP_ARGUMENTS');
+  const copy = {};
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(options, key);
+    if (!descriptor || !descriptor.enumerable || !Object.hasOwn(descriptor, 'value') || typeof descriptor.value !== 'string') fail('GIT_PREP_ARGUMENTS');
+    copy[key] = descriptor.value;
+  }
+  if (!hashPin(copy.contractSha256) || !hashPin(copy.candidateFreezeSha256)) fail('GIT_PREP_ARGUMENTS');
+  return Object.freeze(copy);
+}
+function privateFile(stat) { return stat.isFile() && stat.nlink === 1 && (stat.mode & 0o777) === 0o600; }
+async function outputIdentity(handle, file, size, deadline) {
+  remaining(deadline); await privateDirectory(path.dirname(file));
+  const stat = await handle.stat(), named = await fs.lstat(file);
+  if (!privateFile(stat) || !privateFile(named) || !identical(stat, named) || (size !== undefined && stat.size !== size) || await fs.realpath(file) !== file) fail('GIT_PREP_OUTPUT');
+  return stat;
+}
+async function verifyRetainedOutput(handle, file, expected, deadline) {
+  const before = await outputIdentity(handle, file, expected.length, deadline);
+  const buffer = Buffer.alloc(65536), digest = crypto.createHash('sha256'); let offset = 0;
+  while (offset < expected.length) {
+    remaining(deadline);
+    const { bytesRead } = await handle.read(buffer, 0, Math.min(buffer.length, expected.length - offset), offset);
+    if (!bytesRead || !buffer.subarray(0, bytesRead).equals(expected.subarray(offset, offset + bytesRead))) fail('GIT_PREP_OUTPUT');
+    digest.update(buffer.subarray(0, bytesRead)); offset += bytesRead;
+  }
+  const after = await outputIdentity(handle, file, expected.length, deadline);
+  if (!identical(before, after)) fail('GIT_PREP_OUTPUT');
+  return { identity: after, sha256: digest.digest('hex') };
+}
 async function prepareGitWorkflowInput(options = {}) {
-  if (!exact(options, ['contractPath', 'contractSha256', 'candidateFreezePath', 'candidateFreezeSha256']) || !hashPin(options.contractSha256) || !hashPin(options.candidateFreezeSha256)) fail('GIT_PREP_ARGUMENTS');
+  options = snapshotOptions(options);
   const deadline = Date.now() + LIMITS.timeoutMs, snapshots = new Map(); let inputBytes = 0;
   async function load(file, expected, cap) {
     if (snapshots.has(file)) { const saved = snapshots.get(file); if (sha(saved.bytes) !== expected || saved.bytes.length > cap) fail('GIT_PREP_PIN'); return saved.bytes; }
@@ -105,13 +137,30 @@ async function prepareGitWorkflowInput(options = {}) {
     const payload = { schemaVersion: 1, kind: 'private-original-git-workflow-source-preparation', provenance: { contractSha256: options.contractSha256, candidateFreezeSha256: options.candidateFreezeSha256, selectionReceiptSha256: c.selectionReceiptSha256, candidateRevision: freeze.candidateRevision, candidateBuildId: freeze.candidateBuildId, candidateCodeVerified: false, scope: 'exact-selected-git-workflow-blob-bytes', archiveVerified: false, archiveSha256: null, repositoryAuthenticated: false, publisherAuthenticated: false, wholeRepositoryVerified: false }, cases, limits: LIMITS, lineCitationConvention: 'One-based LF-delimited lines; CR and BOM preserved; terminal empty line included.', labelsPending: true, sourceAdjudicationPerformed: false, scannerInvoked: false, modelRequests: 0, targetCodeExecuted: false, compilerInvoked: false, limitations: ['Selected Git object consistency only, not endpoint/publisher/original-archive authentication or SHA-1 collision resistance.', 'No workflow syntax, behavior, runtime selection or execution was interpreted.', 'Candidate freeze metadata is pinned; candidate checkout was not loaded or independently verified by this helper.', 'Source exposure/adjudication and later evaluation require separate receipts and fresh independent context.'] };
     remaining(deadline); const encoded = encodePayload(payload);
     for (const [file, saved] of snapshots) { const current = await readPrivate(file, saved.cap, deadline); if (!identical(saved.identity, current.identity) || !current.bytes.equals(saved.bytes)) fail('GIT_PREP_CHANGED'); }
-    remaining(deadline); await privateDirectory(path.dirname(output)); handle = await fs.open(output, 'wx', 0o600); createdIdentity = await handle.stat(); await handle.writeFile(encoded); await handle.sync(); remaining(deadline);
-    await privateDirectory(path.dirname(output)); const after = await handle.stat(), named = await fs.lstat(output); if (!identical(after, named) || !after.isFile() || after.nlink !== 1 || (after.mode & 0o777) !== 0o600 || after.size !== encoded.length || await fs.realpath(output) !== output) fail('GIT_PREP_OUTPUT');
-    return { schemaVersion: 1, prepared: true, cases: cases.length, selectedFiles: fileCount, sourceBytes, payloadSha256: sha(encoded), labelsPending: true, scannerInvoked: false, archiveVerified: false };
+    remaining(deadline); await privateDirectory(path.dirname(output)); handle = await fs.open(output, 'wx+', 0o600);
+    createdIdentity = await handle.stat(); await outputIdentity(handle, output, 0, deadline);
+    await handle.writeFile(encoded); await handle.sync();
+    const retained = await verifyRetainedOutput(handle, output, encoded, deadline);
+    // Closing is part of release, inside the same categorical failure/cleanup
+    // boundary. A finally-close must not replace an error with a raw OS path.
+    await handle.close(); handle = undefined;
+    remaining(deadline); await privateDirectory(path.dirname(output));
+    const visible = await fs.lstat(output);
+    if (!privateFile(visible) || !identical(retained.identity, visible) || await fs.realpath(output) !== output) fail('GIT_PREP_OUTPUT');
+    remaining(deadline);
+    return { schemaVersion: 1, prepared: true, cases: cases.length, selectedFiles: fileCount, sourceBytes, payloadSha256: retained.sha256, labelsPending: true, scannerInvoked: false, archiveVerified: false };
   } catch (error) {
-    if (createdIdentity) { const current = await fs.lstat(output).catch(() => null); if (current?.dev === createdIdentity.dev && current?.ino === createdIdentity.ino) await fs.unlink(output).catch(() => {}); }
-    fail(/^GIT_PREP_[A-Z0-9_]+$/.test(error.code || '') ? error.code : 'GIT_PREP_FAILED');
-  } finally { await handle?.close(); }
+    if (handle) { try { await handle.close(); } catch {} handle = undefined; }
+    let cleanupFailed = false;
+    if (createdIdentity) {
+      let current;
+      try { current = await fs.lstat(output); } catch (cleanupError) { if (cleanupError.code !== 'ENOENT') cleanupFailed = true; }
+      if (current?.dev === createdIdentity.dev && current?.ino === createdIdentity.ino) {
+        try { await fs.unlink(output); } catch { cleanupFailed = true; }
+      }
+    }
+    fail(cleanupFailed ? 'GIT_PREP_CLEANUP' : /^GIT_PREP_[A-Z0-9_]+$/.test(error.code || '') ? error.code : 'GIT_PREP_FAILED');
+  }
 }
 module.exports = { prepareGitWorkflowInput, validateContract, validateFreeze, workflowPath, parseJson, decodeBlobResponse, originalText, readPrivate, encodePayload, LIMITS };
 if (require.main === module) {

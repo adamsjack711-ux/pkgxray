@@ -146,3 +146,65 @@ privateTest('helper imports and execution remain offline with scanner and subpro
   const result = spawnSync(process.execPath, ['--require',preload,path.resolve(__dirname,'../scripts/prepare-git-workflow-input.js'),'--contract',args.contractPath,'--contract-sha256',args.contractSha256,'--candidate-freeze',args.candidateFreezePath,'--candidate-freeze-sha256',args.candidateFreezeSha256], { encoding:'utf8' });
   assert.equal(result.status, 0, result.stderr); assert.equal(JSON.parse(result.stdout).prepared, true);
 });
+privateTest('API snapshots the exact external pin/path tuple before asynchronous reads', async t => {
+  for (const allFields of [false, true]) {
+    const f = await fixture(t), args = await f.seal(), original = { ...args };
+    const pending = prep.prepareGitWorkflowInput(args);
+    args.contractSha256 = 'f'.repeat(64);
+    if (allFields) { args.contractPath = path.join(f.directory, 'missing-contract'); args.candidateFreezePath = path.join(f.directory, 'missing-freeze'); args.candidateFreezeSha256 = 'e'.repeat(64); }
+    const summary = await pending, retained = await fs.readFile(f.contract.outputPath), payload = JSON.parse(retained);
+    assert.equal(summary.payloadSha256, hash(retained)); assert.equal(payload.provenance.contractSha256, original.contractSha256);
+    assert.equal(payload.provenance.candidateFreezeSha256, original.candidateFreezeSha256);
+  }
+  const f = await fixture(t), args = await f.seal(); let getterCalls = 0;
+  Object.defineProperty(args, 'candidateFreezeSha256', { enumerable: true, get() { getterCalls++; return 'a'.repeat(64); } });
+  await assert.rejects(prep.prepareGitWorkflowInput(args), { code: 'GIT_PREP_ARGUMENTS' }); assert.equal(getterCalls, 0); await noOutput(f);
+});
+privateTest('retained output bytes are verified after sync, not merely their length or in-memory digest', async t => {
+  const f = await fixture(t), args = await f.seal(), open = fs.open;
+  fs.open = async function(file, ...words) {
+    const handle = await open.call(this, file, ...words);
+    if (file === f.contract.outputPath) { const sync = handle.sync.bind(handle); handle.sync = async () => { await sync(); const bytes = await fs.readFile(file); bytes[0] = '['.charCodeAt(0); await fs.writeFile(file, bytes); }; }
+    return handle;
+  };
+  try { await assert.rejects(prep.prepareGitWorkflowInput(args), { code: 'GIT_PREP_OUTPUT' }); } finally { fs.open = open; }
+  await noOutput(f);
+});
+privateTest('output close failure remains categorical and removes only the operation-owned output', async t => {
+  const f = await fixture(t), args = await f.seal(), open = fs.open; let closeAttempts = 0;
+  fs.open = async function(file, ...words) {
+    const handle = await open.call(this, file, ...words);
+    if (file === f.contract.outputPath) { const close = handle.close.bind(handle); handle.close = async () => { closeAttempts++; await close(); throw Object.assign(new Error('INERT_PRIVATE_SENTINEL ' + file), { code: 'EIO' }); }; }
+    return handle;
+  };
+  try { await assert.rejects(prep.prepareGitWorkflowInput(args), error => error.code === 'GIT_PREP_FAILED' && error.message === 'GIT_PREP_FAILED'); } finally { fs.open = open; }
+  assert.ok(closeAttempts > 0); await noOutput(f);
+});
+privateTest('post-read close-time output mutation is not released under a stale retained hash', async t => {
+  const f = await fixture(t), args = await f.seal(), open = fs.open; let changed = false;
+  fs.open = async function(file, ...words) {
+    const handle = await open.call(this, file, ...words);
+    if (file === f.contract.outputPath) { const close = handle.close.bind(handle); handle.close = async () => { await close(); if (!changed) { changed = true; const bytes = await fs.readFile(file); bytes[0] = '['.charCodeAt(0); await fs.writeFile(file, bytes); await fs.utimes(file, new Date(), new Date(Date.now() + 5000)); } }; }
+    return handle;
+  };
+  try { await assert.rejects(prep.prepareGitWorkflowInput(args), { code: 'GIT_PREP_OUTPUT' }); } finally { fs.open = open; }
+  assert.equal(changed, true); await noOutput(f);
+});
+privateTest('close failure never deletes a replacement receipt with a different identity', async t => {
+  const f = await fixture(t), args = await f.seal(), open = fs.open, replacement = await f.write('replacement.json', Buffer.from('inert replacement receipt'));
+  let replaced = false;
+  fs.open = async function(file, ...words) {
+    const handle = await open.call(this, file, ...words);
+    if (file === f.contract.outputPath) { const close = handle.close.bind(handle); handle.close = async () => { await close(); if (!replaced) { replaced = true; await fs.rename(replacement, file); } throw Object.assign(new Error('inert close error'), { code: 'EIO' }); }; }
+    return handle;
+  };
+  try { await assert.rejects(prep.prepareGitWorkflowInput(args), { code: 'GIT_PREP_FAILED' }); } finally { fs.open = open; }
+  assert.equal(await fs.readFile(f.contract.outputPath, 'utf8'), 'inert replacement receipt');
+});
+privateTest('owned-output cleanup failure is categorical and does not claim successful preparation', async t => {
+  const f = await fixture(t), args = await f.seal(), open = fs.open, unlink = fs.unlink;
+  fs.open = async function(file, ...words) { const handle = await open.call(this, file, ...words); if (file === f.contract.outputPath) handle.sync = async () => { throw new Error('inert write release failure'); }; return handle; };
+  fs.unlink = async function(file, ...words) { if (file === f.contract.outputPath) throw Object.assign(new Error('INERT_PRIVATE_SENTINEL ' + file), { code: 'EACCES' }); return unlink.call(this, file, ...words); };
+  try { await assert.rejects(prep.prepareGitWorkflowInput(args), error => error.code === 'GIT_PREP_CLEANUP' && error.message === 'GIT_PREP_CLEANUP'); } finally { fs.open = open; fs.unlink = unlink; }
+  assert.equal((await fs.stat(f.contract.outputPath)).mode & 0o777, 0o600);
+});
