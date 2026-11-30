@@ -83,6 +83,10 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   Explicit `--inspect-large-entrypoints` adds separate bounded large Node
   main/pre/post text inspection in an offline worker. Default limits stay intact;
   larger text does not remove the existing flow/runtime-analysis limits.
+  A [conditional workflow request graph](experimental/actions-workflow-flows.md)
+  connects supported PR-head checkout requests to the next literal workspace
+  script command and configured token requests. It does not read or authenticate
+  the requested revision's script, resolve actual grants or establish execution.
   [Actions scope and API](actions-scan.md).
 - **Skills/plugins:** scans nested instruction files, supported bundled text and
   plugin/hook/MCP command declarations. It reuses the existing prompt-injection
