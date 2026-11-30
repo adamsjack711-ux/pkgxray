@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-actual-npm-reference",
+  "image": "sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+  "node": "22.23.3",
+  "npm": "10.9.9",
+  "method": "One existing LinuxDocker image,pullnever,networknone,nonrootcap0NNP,readonlyroot,tmpfs only; createinertlocalfile tgzs usingtrustedtar, npm offline/ignore-scripts/noaudit/nofund/freshcache. Neverexecute bins/scripts. No product source imported.",
+  "cases": [
+    {
+      "id": "BR-001",
+      "fixture": "scoped-string",
+      "expected": "only unscoped command in root node_modules/.bin"
+    },
+    {
+      "id": "BR-002",
+      "fixture": "multi-bin",
+      "expected": "all declared commands present with corresponding targets"
+    },
+    {
+      "id": "BR-003",
+      "fixture": "nested-bin",
+      "expected": "nested .bin target required, no leakedroot alias"
+    },
+    {
+      "id": "BR-004",
+      "fixture": "collision-A-first",
+      "expected": "one tool command to either exact declared provider target; no thirdtarget"
+    },
+    {
+      "id": "BR-005",
+      "fixture": "collision-B-first",
+      "expected": "one tool command to either exact declared provider target; no thirdtarget"
+    },
+    {
+      "id": "BR-006",
+      "fixture": "root-and-nested-same-command",
+      "expected": "each namespace own declared target"
+    },
+    {
+      "id": "BR-007",
+      "fixture": "missing-declared-target",
+      "expected": "observation-only npm omission/error outcome; product stricttree stillrefuses accordingto BX012"
+    }
+  ],
+  "invariants": [
+    "NoINETroute/interfacebesidesloopback, noexternalURLandno credentials",
+    "No lifecyclemarker or binexecution",
+    "Recordactual version/imageargv/status/linktext/manifest+lockbindings",
+    "Reference file: source remains unsupported in product; thisisnot productacceptance"
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "rows": [
+    {
+      "id": "BL-001",
+      "expectedMethodOutcome": "returned",
+      "actualMethodOutcome": "returned",
+      "passed": true,
+      "result": {
+        "installed": [
+          "node_modules/inert-tree-bin-fixture"
+        ],
+        "skipped": []
+      },
+      "error": null,
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-002",
+      "expectedMethodOutcome": "threw",
+      "actualMethodOutcome": "returned",
+      "passed": false,
+      "result": {
+        "installed": [
+          "node_modules/inert-tree-bin-fixture"
+        ],
+        "skipped": []
+      },
+      "error": null,
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-003",
+      "expectedMethodOutcome": "returned",
+      "actualMethodOutcome": "returned",
+      "passed": true,
+      "result": {
+        "installed": [
+          "node_modules/inert-tree-bin-fixture"
+        ],
+        "skipped": []
+      },
+      "error": null,
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-004",
+      "expectedMethodOutcome": "threw",
+      "actualMethodOutcome": "returned",
+      "passed": false,
+      "result": {
+        "installed": [
+          "node_modules/inert-tree-bin-fixture"
+        ],
+        "skipped": []
+      },
+      "error": null,
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-005",
+      "expectedMethodOutcome": "threw",
+      "actualMethodOutcome": "returned",
+      "passed": false,
+      "result": {
+        "installed": [
+          "node_modules/inert-tree-bin-fixture"
+        ],
+        "skipped": []
+      },
+      "error": null,
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-006",
+      "expectedMethodOutcome": "threw",
+      "actualMethodOutcome": "returned",
+      "passed": false,
+      "result": {
+        "installed": [
+          "node_modules/inert-tree-bin-fixture"
+        ],
+        "skipped": []
+      },
+      "error": null,
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-007",
+      "expectedMethodOutcome": "threw",
+      "actualMethodOutcome": "threw",
+      "passed": true,
+      "result": null,
+      "error": {
+        "code": null,
+        "reason": null,
+        "message": "Unapproved installed link: node_modules/.bin/declared-tool"
+      },
+      "skipped": false,
+      "filesystemUnchanged": true
+    },
+    {
+      "id": "BL-008",
+      "expectedMethodOutcome": "threw",
+      "actualMethodOutcome": "threw",
+      "passed": true,
+      "result": null,
+      "error": {
+        "code": "ENOENT",
+        "reason": null,
+        "message": "ENOENT: no such file or directory, realpath '/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-identity-93yw3ev6/BL-008/project/node_modules/.bin/declared-tool'"
+      },
+      "skipped": false,
+      "filesystemUnchanged": true
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Direct filesystem verifier regression only. Synthetic exact artifact file inventory, not end-to-end installation/approval/scanner or native compatibility evidence. No package code executed.",
+  "startedAt": "2026-11-30T04:29:42.007250+00:00",
+  "completedAt": "2026-11-30T04:29:42.094904+00:00",
+  "sourceRoot": "/Users/jackadamslovell/Documents/pkgxray-2.0-bin-link-verification",
+  "sourceBuildIdBefore": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "sourceBuildIdAfter": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "contractSha256": "21c497986b6396e27bd66bc2f8b3febd6282bb8f448d771def65584598c9c9cf",
+  "probeSha256": "7b6cb05137ad4f9f7b212f6402b73cc0c32d152476310e6644469b83dfbaf9d4",
+  "exit": 1,
+  "stdoutSha256": "8295d7630153b8813de84ae5ea05f5dbebd2170eb2bf1012b29fd50a5755d2f3",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": 4,
+  "total": 8,
+  "skipped": 0,
+  "actualNpmInstalls": 0,
+  "packageCodeExecutions": 0,
+  "readinessGateClaim": false,
+  "fixtureInventories": {
+    "BL-001": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b5769043ab8505c1f1cdf700c07a8822a5be43d92a19e1005d73bc97c3368108"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "219b890890df83a105e43c4765a08e5277fac59a7720be3979b0182ab02c4bc0"
+      }
+    },
+    "BL-002": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b5769043ab8505c1f1cdf700c07a8822a5be43d92a19e1005d73bc97c3368108"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin/undeclared-tool": {
+        "kind": "link",
+        "target": "../inert-tree-bin-fixture/index.js"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "219b890890df83a105e43c4765a08e5277fac59a7720be3979b0182ab02c4bc0"
+      }
+    },
+    "BL-003": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b41bde2e9485019d74941d89bec3cc011b60810ef9656a2b188d687d4e67a166"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin/declared-tool": {
+        "kind": "link",
+        "target": "../inert-tree-bin-fixture/index.js"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5"
+      }
+    },
+    "BL-004": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b41bde2e9485019d74941d89bec3cc011b60810ef9656a2b188d687d4e67a166"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5"
+      }
+    },
+    "BL-005": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b41bde2e9485019d74941d89bec3cc011b60810ef9656a2b188d687d4e67a166"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin/declared-tool": {
+        "kind": "link",
+        "target": "../inert-tree-bin-fixture/index.js"
+      },
+      "project/node_modules/.bin/undeclared-tool": {
+        "kind": "link",
+        "target": "../inert-tree-bin-fixture/index.js"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5"
+      }
+    },
+    "BL-006": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b41bde2e9485019d74941d89bec3cc011b60810ef9656a2b188d687d4e67a166"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin/declared-tool": {
+        "kind": "link",
+        "target": "../inert-tree-bin-fixture/README.md"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5"
+      }
+    },
+    "BL-007": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b41bde2e9485019d74941d89bec3cc011b60810ef9656a2b188d687d4e67a166"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin/declared-tool": {
+        "kind": "link",
+        "target": "../../../outside.js"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5"
+      }
+    },
+    "BL-008": {
+      "fixture.tgz": {
+        "kind": "file",
+        "sha256": "b41bde2e9485019d74941d89bec3cc011b60810ef9656a2b188d687d4e67a166"
+      },
+      "outside.js": {
+        "kind": "file",
+        "sha256": "2a1677cad31c31aee635958b7cebacfc7ac530f25db9739498f67e71864cfeaa"
+      },
+      "project": {
+        "kind": "directory"
+      },
+      "project/node_modules": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin": {
+        "kind": "directory"
+      },
+      "project/node_modules/.bin/declared-tool": {
+        "kind": "link",
+        "target": "../inert-tree-bin-fixture/missing.js"
+      },
+      "project/node_modules/inert-tree-bin-fixture": {
+        "kind": "directory"
+      },
+      "project/node_modules/inert-tree-bin-fixture/README.md": {
+        "kind": "file",
+        "sha256": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2"
+      },
+      "project/node_modules/inert-tree-bin-fixture/index.js": {
+        "kind": "file",
+        "sha256": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d"
+      },
+      "project/node_modules/inert-tree-bin-fixture/package.json": {
+        "kind": "file",
+        "sha256": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5"
+      }
+    }
+  }
+}

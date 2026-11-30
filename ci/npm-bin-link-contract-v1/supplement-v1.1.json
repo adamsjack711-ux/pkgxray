@@ -1,0 +1,975 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-test-implementation-and-source-edits",
+  "cases": [
+    {
+      "id": "BX-001",
+      "packages": [
+        {
+          "location": "node_modules/@fixture/scoped",
+          "manifest": {
+            "name": "@fixture/scoped",
+            "version": "1.0.0",
+            "bin": "./cli.js"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/scoped": "node_modules/@fixture/scoped/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-002",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "./cli.js",
+              "alternate": "second.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js",
+        "node_modules/.bin/alternate": "node_modules/fixture-bin/second.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-003",
+      "packages": [
+        {
+          "location": "node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/parent/node_modules/nested",
+          "manifest": {
+            "name": "nested",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/parent/node_modules/.bin/tool": "node_modules/parent/node_modules/nested/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-004",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/second-provider",
+          "manifest": {
+            "name": "second-provider",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "second.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-005",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/second-provider",
+          "manifest": {
+            "name": "second-provider",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "second.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/second-provider/second.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-006",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/second-provider",
+          "manifest": {
+            "name": "second-provider",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "second.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {},
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISSING",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-007",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/second-provider",
+          "manifest": {
+            "name": "second-provider",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "second.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/other.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-008",
+      "packages": [
+        {
+          "location": "node_modules/@fixture/scoped",
+          "manifest": {
+            "name": "@fixture/scoped",
+            "version": "1.0.0",
+            "bin": "./cli.js"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/@fixture/.bin/scoped": "node_modules/@fixture/scoped/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-009",
+      "packages": [
+        {
+          "location": "node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/parent/node_modules/nested",
+          "manifest": {
+            "name": "nested",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/parent/node_modules/nested/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-010",
+      "packages": [
+        {
+          "location": "node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0",
+            "bin": {
+              "parent": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/parent/node_modules/nested",
+          "manifest": {
+            "name": "nested",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/parent/node_modules/.bin/parent": "node_modules/parent/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-011",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": {
+          "kind": "file",
+          "bytes": "module.exports = 42;\n"
+        }
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-012",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {},
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_TARGET_MISSING",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-013",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {
+            "bin": {
+              "untrusted-lock-name": "other.js"
+            }
+          }
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-014",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      },
+      "alterManifestAfterInventory": true
+    },
+    {
+      "id": "BX-015",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": true,
+          "entry": {
+            "optional": true
+          }
+        }
+      ],
+      "links": {},
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      },
+      "requireCompleteTree": false,
+      "expectedSkipped": 1
+    },
+    {
+      "id": "BX-016",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": true,
+          "entry": {
+            "optional": true
+          }
+        }
+      ],
+      "links": {},
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_TREE_INCOMPLETE",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-017",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "../escape": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {},
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_METADATA_INVALID",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-018",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js",
+              "alternate": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/.bin/alternate",
+        "node_modules/.bin/alternate": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-019",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": {
+          "kind": "absolute-link",
+          "target": "node_modules/fixture-bin/cli.js"
+        }
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-020",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_TREE_INCOMPLETE",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      },
+      "removeApprovedFileAfterInventory": "cli.js"
+    },
+    {
+      "id": "BX-021",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/parent/node_modules/nested",
+          "manifest": {
+            "name": "nested",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISSING",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-022",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/undeclared": {
+          "kind": "directory"
+        }
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-023",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": {
+          "kind": "directory"
+        }
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-024",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        }
+      ],
+      "links": {
+        "node_modules/fixture-bin/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BX-025",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {
+            "bin": {
+              "tool": "cli.js"
+            }
+          }
+        }
+      ],
+      "links": {},
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_METADATA_INVALID",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      },
+      "omitManifestInventory": true
+    },
+    {
+      "id": "BX-026",
+      "packages": [
+        {
+          "location": "node_modules/fixture-bin",
+          "manifest": {
+            "name": "fixture-bin",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": false,
+          "entry": {}
+        },
+        {
+          "location": "node_modules/absent-provider",
+          "manifest": {
+            "name": "absent-provider",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "second.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n",
+            "second.js": "module.exports = 43;\n",
+            "other.js": "module.exports = 44;\n"
+          },
+          "absent": true,
+          "entry": {
+            "optional": true
+          }
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/fixture-bin/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      },
+      "requireCompleteTree": false,
+      "expectedSkipped": 1
+    }
+  ],
+  "rules": [
+    "Declarations derive from exact inventory-bound package.json bytes, never lock entry bin alone",
+    "Each namespace command required once; valid collision permits any exact declared regular target in same namespace; never reject all collisions",
+    "Scoped package string bin uses unscoped package name; nested namespaces isolated",
+    "Missing approvedfile reason/digest and legacyoptionaldefault preserved",
+    "Directunit fixtureinventory is explicitassumption; not signedapproval/endtoend proof"
+  ]
+}
