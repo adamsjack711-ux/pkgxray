@@ -95,6 +95,24 @@ unsupported formats fail closed. This is not a general-purpose VSIX parser or a
 marketplace signature verifier. Real-world compatibility, independent adversarial
 review, complete import semantics and publisher authentication remain outstanding.
 
+## Canonical input binding
+
+The trusted surface host selects canonical paths for both archive sides. The
+adapter carries each selected path into the descriptor reader rather than
+letting a later normalization silently select a different source. The reader
+checks the canonical path, regular-file status and descriptor/path inode before
+reading bytes and checks canonical path, inode and stable metadata again before
+returning them. An intermediate parent directory changed to a filesystem alias
+therefore remains an explicit read failure, including for the baseline archive.
+
+Legacy direct-reader relative paths and explicitly selected ancestor aliases
+are normalized once when no trusted canonical constraint is supplied. Leaf
+symlinks remain rejected. The archive/source byte budgets are unchanged. These
+checks detect the supported persistent normalization/open/read retarget cases;
+they are not an atomic filesystem sandbox, an `openat`/directory-descriptor
+confinement guarantee or a freeze of the archive pair against every concurrent
+filesystem mutation. Trusted capture/snapshot boundaries still matter.
+
 ## Provenance and checks
 
 The minimal core snapshot is packaged under `src/vsix/`; its original file

@@ -20,7 +20,7 @@ async function capture(file, signal, expected) {
   if (!(await fs.lstat(requested)).isFile()) throw new Error("VSIX input must be a regular file, not a link or special file");
   const canonical = await fs.realpath(requested);
   if (expected !== undefined && canonical !== expected) throw new Error("Authorized archive path changed before collection");
-  const bytes = await readVsixBytes(canonical);
+  const bytes = await readVsixBytes(canonical, { expectedPath: canonical });
   signal?.throwIfAborted();
   return bytes;
 }

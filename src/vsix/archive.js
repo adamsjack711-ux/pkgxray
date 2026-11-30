@@ -2,6 +2,7 @@
 // Narrow ZIP reader: in-memory data only, never extracts or starts a process.
 const fs = require('node:fs/promises');
 const { constants } = require('node:fs');
+const path = require('node:path');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const LIMITS = Object.freeze({ archive: 32 * 1024 * 1024, entries: 2000, entry: 4 * 1024 * 1024, total: 64 * 1024 * 1024, ratio: 200 });
@@ -100,18 +101,27 @@ function readZip(bytes) {
   for (const name of fileNames) { const parts = name.split('/'); parts.pop(); while (parts.length) { if (fileNames.has(parts.join('/'))) throw Error('File/directory path collision'); parts.pop(); } }
   return { sha256: sha256(bytes), size: bytes.length, entries };
 }
-async function readVsixBytes(file) {
+async function readVsixBytes(file, { expectedPath } = {}) {
   if (!/\.vsix$/i.test(file)) throw Error('Expected a local .vsix file');
-  const handle = await fs.open(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  if (expectedPath !== undefined && (typeof expectedPath !== 'string' || !path.isAbsolute(expectedPath) || path.resolve(expectedPath) !== expectedPath)) throw Error('Invalid canonical VSIX path constraint');
+  const requested = path.resolve(file);
+  if (!(await fs.lstat(requested)).isFile()) throw Error('Expected a regular VSIX file, not a link or special file');
+  const canonical = await fs.realpath(requested);
+  if (expectedPath !== undefined && canonical !== expectedPath) throw Error('VSIX canonical source changed before descriptor read');
+  const handle = await fs.open(canonical, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
-    const stat = await handle.stat();
+    const stat = await handle.stat(), selected = await fs.lstat(canonical);
     if (!stat.isFile() || stat.size > LIMITS.archive) throw Error('Expected regular VSIX within 32 MiB');
+    // O_NOFOLLOW covers the leaf only. Bind the opened descriptor to the
+    // selected canonical path before reading, including intermediate parents.
+    if (!selected.isFile() || selected.dev !== stat.dev || selected.ino !== stat.ino || await fs.realpath(canonical) !== canonical) throw Error('VSIX canonical source changed before descriptor read');
     const bytes = Buffer.alloc(stat.size + 1);
     let offset = 0;
     while (offset < bytes.length) { const { bytesRead } = await handle.read(bytes, offset, bytes.length - offset, offset); if (!bytesRead) break; offset += bytesRead; }
-    const after = await handle.stat(), current = await fs.lstat(file);
+    const after = await handle.stat(), current = await fs.lstat(canonical);
     if (offset !== stat.size || after.size !== stat.size || after.mtimeMs !== stat.mtimeMs || after.ctimeMs !== stat.ctimeMs ||
-        current.dev !== stat.dev || current.ino !== stat.ino || current.isSymbolicLink()) throw Error('VSIX changed while reading');
+        !current.isFile() || current.dev !== stat.dev || current.ino !== stat.ino || current.size !== after.size || current.mtimeMs !== after.mtimeMs || current.ctimeMs !== after.ctimeMs ||
+        await fs.realpath(canonical) !== canonical) throw Error('VSIX changed while reading');
     return bytes.subarray(0, offset);
   } finally { await handle.close(); }
 }
