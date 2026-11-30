@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: RA001 storage recovery and CLI terminal audit bind validated transaction bundle digest
+not ok 1 - RA001 storage recovery and CLI terminal audit bind validated transaction bundle digest
+  ---
+  duration_ms: 254.029125
+  type: 'test'
+  location: '/Users/jackadamslovell/Documents/pkgxray-2.0-protected-composition/test/npm-workspace-install.test.js:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-protected-composition/test/npm-workspace-install.test.js:54:60)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: RA002 altered session bundle binding cannot supply a successful audit identity
+ok 2 - RA002 altered session bundle binding cannot supply a successful audit identity
+  ---
+  duration_ms: 209.7145
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 536.274167

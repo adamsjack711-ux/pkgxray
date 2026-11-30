@@ -42,3 +42,21 @@ test('DW008 storage recovery is not installation/build authorization',async t=>{
 test('DW009 protected mode refuses, no stage or selected generation is created',async t=>{const f=await fixture(t);f.config.mode='protected-complete-generation';await f.save();await assert.rejects(f.module.install(f.options),{reason:'PROTECTED_PUBLICATION_UNAVAILABLE'});assert.equal(f.stageCalls,0);assert.deepEqual(await fs.readdir(f.config.stateRoot),[]);});
 test('DW012 stale current proof prevents developer build authorization',async t=>{const f=await fixture(t),r=await f.module.install(f.options);f.expire();await assert.rejects(f.module.authorizeBuild(f.options,r),{reason:'POLICY_STALE'});});
 for(const row of require('../ci/npm-protected-wiring-v1/primitive-types-v1.json').cases)test(row.id+' malformed scalar configuration refuses at context admission',async t=>{const f=await fixture(t);if(row.field==='broker.sha256')f.config.broker.sha256=row.value;else f.config[row.field]=row.value;await f.save();await assert.rejects(f.module.context(f.options),{reason:row.expectedReason});assert.equal(f.stageCalls,0);});
+test('RA001 storage recovery and CLI terminal audit bind validated transaction bundle digest',async t=>{
+ const f=await fixture(t),r=await f.module.install(f.options),file=path.join(f.config.stateRoot,'sessions',r.transactionId+'.json'),session=await F.readJson(file);session.owner={pid:2147483647,startTime:null};await fs.writeFile(file,bytes(session));
+ const recovered=await f.module.recover({...f.options,transactionId:r.transactionId});
+ const cliFile=path.join(__dirname,'../bin/bundle.js'),source=await fs.readFile(cliFile,'utf8'),module={exports:{}},stdout=[];
+ const fakeProcess={stderr:{write(){}},exitCode:0};
+ const cliRequire=name=>name==='../src/bundle'?{recover:async()=>recovered}:require(name);
+ vm.runInNewContext('(function(require,module,exports){'+source.replace(/^#![^\n]*\n/,'')+'\n})',{process:fakeProcess,console:{log:text=>stdout.push(text)},Buffer})(cliRequire,module,module.exports);
+ await module.exports.main(['recover',f.project,'--bundle',f.options.bundle,'--policy',f.options.policy,'--workspace-config',f.options.workspaceConfig,'--transaction',r.transactionId,'--audit',f.options.audit]);
+ assert.equal(fakeProcess.exitCode,0);const receipt=JSON.parse(stdout[0]),audit=(await fs.readFile(f.options.audit,'utf8')).trim().split('\n').map(JSON.parse).at(-1);
+ assert.equal(recovered.reason,'INSTALL_RECOVERED');assert.equal(recovered.bundleSha256,f.config.expectedBundleSha256);assert.equal(receipt.artifactSha256,f.config.expectedBundleSha256);assert.equal(audit.artifactSha256,f.config.expectedBundleSha256);
+ for(const value of [recovered,receipt,audit]){assert.equal(value.installationApproved,false);assert.equal(value.buildAuthorized,false);assert.equal(value.storageOnly,true);}
+});
+test('RA002 altered session bundle binding cannot supply a successful audit identity',async t=>{
+ const f=await fixture(t),r=await f.module.install(f.options),file=path.join(f.config.stateRoot,'sessions',r.transactionId+'.json'),session=await F.readJson(file);session.owner={pid:2147483647,startTime:null};session.bindings.bundleSha256='d'.repeat(64);await fs.writeFile(file,bytes(session));
+ const before=await F.snapshot(path.join(f.project,'node_modules'),{projectRoot:f.project,logicalRoot:'node_modules'});
+ await assert.rejects(f.module.recover({...f.options,transactionId:r.transactionId}),{reason:'INSTALL_RECOVERY_REQUIRED'});
+ assert.deepEqual(await F.snapshot(path.join(f.project,'node_modules'),{projectRoot:f.project,logicalRoot:'node_modules'}),before);
+});

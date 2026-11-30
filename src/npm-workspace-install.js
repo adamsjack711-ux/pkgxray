@@ -60,7 +60,9 @@ async function recover(options){
  await writerStopped(session.owner);await c.recheck();
  const broker=await require('./transaction-broker').createRenameBroker({executable:config.broker.executable,expectedSha256:config.broker.sha256});
  const result=await require('./npm-transaction').recover({mode:config.mode,project:config.project,stage:session.stage,stateRoot:config.stateRoot,projectId:config.projectId,transactionId:options.transactionId,broker,bindings:session.bindings,storageAuthority:async()=>{await c.recheck();await writerStopped(session.owner);return {projectId:config.projectId,transactionId:options.transactionId,writerStopped:true};}});
- return {...result,installationApproved:false,buildAuthorized:false};
+ // recover() has validated this binding against the retained plan/journal.
+ // Attribute the storage receipt without granting fresh install/build authority.
+ return {...result,bundleSha256:session.bindings.bundleSha256,installationApproved:false,buildAuthorized:false};
 }
 async function authorizeBuild(options,result){
  const c=await context(options),config=c.config;if(!identifier(result.transactionId))invalid();
