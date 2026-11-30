@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed explicit fixture/payload/product-log dispositions",
+  "rules": [
+    {
+      "paths": [
+        "/inputs/**",
+        "/registry/archives/**",
+        "/registry/packages.json",
+        "/control/scenario.json",
+        "/control/fixture-inputs.json"
+      ],
+      "class": "submitted fixture/input",
+      "allowedSourceOrSyntheticSecrets": "Only exact frozen bytes; readonly; not a produced log or absence-positive credit"
+    },
+    {
+      "paths": [
+        "/tmp/supply-chain-auditor/stage-*/package/**",
+        "/work/.pkgxray-bundle-*/quarantine/stage-*/package/**",
+        "/work/project/.pkgxray-install-*/quarantine/bundle-*/**"
+      ],
+      "class": "quarantine payload",
+      "allowedSourceOrSyntheticSecrets": "Only files matching exact submitted per-file byte ledger. CLI local guard retains for inspection; MCP cleans its workspace. Unexpected files/changed bytes are failures. No broad quarantine directory exemption."
+    },
+    {
+      "paths": [
+        "/work/bundle/archives/<approved-sha256>.tgz",
+        "/work/home/.cache/pkgxray/npm-tarballs/<SRI-derived>.tgz",
+        "/work/**/_cacache/content-v2/**",
+        "/work/.pkgxray-bundle-*/acquired/**",
+        "/work/project/.pkgxray-install-*/cache/_cacache/content-v2/**"
+      ],
+      "class": "exact archive payload",
+      "allowedSourceOrSyntheticSecrets": "Only exact3 approved compressed archive digests; all other cache blobs default metadata and must be checked. SRI/signature/tree integrity independently checked."
+    },
+    {
+      "paths": [
+        "/work/project/node_modules/fixture-{parent,middle,leaf}/**",
+        "/work/project/.pkgxray-install-*/project/node_modules/fixture-{parent,middle,leaf}/**"
+      ],
+      "class": "installed payload",
+      "allowedSourceOrSyntheticSecrets": "Only exact18 original package files after successful install/build. No source-free claim. No unknown files except separately checked installer receipt."
+    },
+    {
+      "paths": [
+        "/work/project/package.json",
+        "/work/project/package-lock.json",
+        "/work/project/install.js",
+        "/work/project/.pkgxray.json",
+        "/work/project/.pkgxray-install-*/project/package.json",
+        "/work/project/.pkgxray-install-*/project/package-lock.json"
+      ],
+      "class": "project input",
+      "allowedSourceOrSyntheticSecrets": "Original project inputs unchanged. Generated staging manifests/lockfiles are product metadata: exact schema+graph verified and all forbidden markers absent; never blanket source exception."
+    },
+    {
+      "paths": [
+        "/work/project/node_modules/.pkgxray-install.json",
+        "/work/*-audit.jsonl",
+        "/work/bundle/manifest.json",
+        "/work/home/.npm/_logs/**",
+        "/work/home/.local/state/pkgxray/**",
+        "all other product-created files"
+      ],
+      "class": "durable product metadata/log/state",
+      "allowedSourceOrSyntheticSecrets": "None of defined raw-source/credential/operator/path/provider sentinels. Retain/parse all files; unknown schema/path failure not exemption."
+    },
+    {
+      "paths": [
+        "actual CLI stdout",
+        "actual CLI stderr",
+        "MCP server stdout ALL protocol messages",
+        "MCP server stderr"
+      ],
+      "class": "public product output",
+      "allowedSourceOrSyntheticSecrets": "Only exact named local source-returning fields/renderer spans, with all known secrets masked. MCP+receipt-only source-free. Hash/count/status data not source disclosure."
+    },
+    {
+      "paths": [
+        "/work/jev-requests.jsonl"
+      ],
+      "class": "privileged test capture of explicit opt-in wire",
+      "allowedSourceOrSyntheticSecrets": "Exact isolated redacted source excerpt may be present. Synthetic Authorization value may NOT be persisted. Not a product-created incidental log or source-absence numerator. Exact raw body bytes retained privately for verifier."
+    },
+    {
+      "paths": [
+        "fixture original source snapshots",
+        "harness input transcript",
+        "harness pre/post inventories and process/trace proofs"
+      ],
+      "class": "privileged test proof input/instrumentation",
+      "allowedSourceOrSyntheticSecrets": "Only exact raw fixture inputs/argv or explicit kernel trace representations, separately labelled. No product-created file may be relabelled harness evidence. No source-free claim about source-bearing test proof."
+    },
+    {
+      "paths": [
+        "/operator/signing.key",
+        "/registry/server.key"
+      ],
+      "class": "synthetic private operational test input",
+      "allowedSourceOrSyntheticSecrets": "Preparation-only, never exported/hashed/logged. Must be absent all offline/standalone mounts. Dedicated fixture key has no external authority."
+    },
+    {
+      "paths": [
+        "/operator/{policy,trust,evidence,runner}.json",
+        "/control/ca.pem",
+        "/control/build-fixture.js"
+      ],
+      "class": "trusted operator input",
+      "allowedSourceOrSyntheticSecrets": "Exact preworker public bytes/hashes retained; no user source or real credentials; operator inputs never count output absence tests."
+    },
+    {
+      "paths": [
+        "/work/project/node_modules/PREVIOUS",
+        "/work/project/.pkgxray-previous-node_modules-*/PREVIOUS"
+      ],
+      "class": "previous input tree",
+      "allowedSourceOrSyntheticSecrets": "Exact single-file sentinel previous install sentinel\\n before/after denied operation; on approved install backup retains exact same bytes"
+    },
+    {
+      "paths": [
+        "/work/BUILD-RAN"
+      ],
+      "class": "trusted inert build outcome",
+      "allowedSourceOrSyntheticSecrets": "Only bytes inert build\\n for build stage; no package code executed"
+    },
+    {
+      "paths": [
+        "/work/LIFECYCLE-RAN"
+      ],
+      "class": "forbidden lifecycle effect",
+      "allowedSourceOrSyntheticSecrets": "Must never exist"
+    },
+    {
+      "paths": [
+        "unknown created files",
+        "unknown returned fields",
+        "unknown mounts or external network attempts"
+      ],
+      "class": "unclassified failure",
+      "allowedSourceOrSyntheticSecrets": "No default exemption/pass; preserve and report pending/failure"
+    }
+  ],
+  "temporaryFiles": "All durable survivor files plus complete created/removed path ledger must be retained/inventoried. Product cleanup must not erase evidence used for privacy credit. If temporary content cannot be captured/classified independently, record that coverage limitation/pending condition and never count it as absent. No blanket temp-directory exception. Kernel/private input instrumentation remains explicit trusted test proof; no protection claim against OS observers."
+}
