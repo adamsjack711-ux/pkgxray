@@ -6,6 +6,8 @@ async function scanLocalSurface(surface, targetPath, options = {}) {
   if (!SURFACES.includes(surface)) throw new Error("surface must be actions, skills, rust-go or vsix");
   if (options.verifyArtifacts !== undefined && typeof options.verifyArtifacts !== "boolean") throw new Error("verifyArtifacts must be a boolean");
   if (options.verifyArtifacts === true && surface !== "rust-go") throw new Error("verifyArtifacts is supported only for rust-go");
+  if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
+  if (options.inspectLargeEntrypoints === true && surface !== "actions") throw new Error("inspectLargeEntrypoints is supported only for actions");
   if (options.baselinePath !== undefined && surface !== "vsix") throw new Error("baselinePath is supported only for vsix");
   targetPath = await require("node:fs/promises").realpath(require("node:path").resolve(targetPath));
   if (surface === "vsix") {
