@@ -13,6 +13,19 @@ MODULES.push('src/rust-flow-ir.js', 'src/rust-flow-analysis.js');
 MODULES.push('src/actions-input-bindings.js', 'src/actions-input-discovery.js', 'src/actions-input-modules.js', 'src/actions-input-flows.js', 'src/actions-input-flows-core.js');
 const TOOL = 'audit_local_supply_chain_surface';
 function fail(code) { const e = new Error(code); e.code = code; return e; }
+function offlineGuardSource(logPath) {
+  // Serialized trusted preload. SDK worker isolation may assign its own deny
+  // functions, but those assignments must not remove the outer attempt log.
+  function install(log) {
+    const deny = () => { require('node:fs').appendFileSync(log, 'denied\n'); throw new Error('packed-smoke-external-operation-denied'); };
+    const lock = (object, key) => Object.defineProperty(object, key, { get: () => deny, set: () => {}, configurable: false, enumerable: true });
+    for (const [module, keys] of [['node:http', ['request', 'get']], ['node:https', ['request', 'get']], ['node:net', ['connect', 'createConnection']], ['node:tls', ['connect']], ['node:dns', ['lookup', 'resolve', 'resolve4', 'resolve6']], ['node:child_process', ['spawn', 'spawnSync', 'exec', 'execSync', 'execFile', 'execFileSync', 'fork']]]) for (const key of keys) lock(require(module), key);
+    lock(globalThis, 'fetch'); lock(require('node:net').Socket.prototype, 'connect');
+    for (const key of ['lookup', 'resolve', 'resolve4', 'resolve6']) lock(require('node:dns').promises, key);
+    require('node:module').syncBuiltinESMExports();
+  }
+  return `(${install.toString()})(${JSON.stringify(logPath)});\n`;
+}
 function parseArgs(args) {
   const options = { run: false };
   for (let i = 0; i < args.length; i++) {
@@ -365,7 +378,7 @@ async function runSmoke(options = {}) {
     env.PKGXRAY_MCP_ALLOWED_ROOTS = path.join(snapshot, 'skills');
     const guard = path.join(temp, 'offline-boundary.cjs');
     const deniedOperations = path.join(temp, 'denied-operations');
-    await fs.writeFile(guard, `const deny=()=>{require('node:fs').appendFileSync(${JSON.stringify(deniedOperations)}, 'denied\\n');throw new Error('packed-smoke-external-operation-denied')};\nfor(const [module,keys] of [['node:http',['request','get']],['node:https',['request','get']],['node:net',['connect','createConnection']],['node:tls',['connect']],['node:dns',['lookup','resolve','resolve4','resolve6']],['node:child_process',['spawn','spawnSync','exec','execSync','execFile','execFileSync','fork']]])for(const key of keys)require(module)[key]=deny;\nglobalThis.fetch=deny;require('node:net').Socket.prototype.connect=deny;for(const key of ['lookup','resolve','resolve4','resolve6'])require('node:dns').promises[key]=deny;\n`);
+    await fs.writeFile(guard, offlineGuardSource(deniedOperations), { mode: 0o600 });
     const nodeArgs = ['--require', guard], rows = [];
     for (const row of sample.rows) {
       const result = await command(process.execPath, [...nodeArgs, path.join(candidate, 'bin/audit.js'), ...(row.surface === 'python-evidence' ? ['--file', path.join(snapshot, row.target), '--format', 'json'] : ['scan', row.surface, path.join(snapshot, row.target), '--format', 'json', '--no-vulnerability-check', ...(row.extra || [])])], { cwd: temp });
@@ -432,5 +445,5 @@ async function runSmoke(options = {}) {
     return record;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
-module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, MODULES };
+module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, offlineGuardSource, MODULES };
 if (require.main === module) Promise.resolve().then(() => runSmoke(parseArgs(process.argv.slice(2)))).then(result => process.stdout.write(JSON.stringify(result, null, 2) + '\n')).catch(error => { process.stderr.write(JSON.stringify({ passed: false, error: /^[a-z-]+$/.test(error.code || '') ? error.code : 'smoke-failed' }) + '\n'); process.exitCode = 1; });

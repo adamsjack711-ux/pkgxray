@@ -6,7 +6,19 @@ const path = require('node:path');
 const os = require('node:os');
 const { EventEmitter } = require('node:events');
 const { PassThrough } = require('node:stream');
-const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, MODULES } = require('../scripts/validate-scanner-package');
+const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, offlineGuardSource, MODULES } = require('../scripts/validate-scanner-package');
+test('inherited worker boundary still logs caught attempts after SDK offline initialization', async t => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-guard-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const guard = path.join(root, 'guard.cjs'), denied = path.join(root, 'denied.log');
+  const worker = path.join(root, 'worker.cjs'), driver = path.join(root, 'driver.cjs');
+  await fs.writeFile(guard, offlineGuardSource(denied));
+  await fs.writeFile(worker, `require(${JSON.stringify(path.resolve(__dirname, '../src/vsix/offline.js'))}).denyExternalEffects();\n(async()=>{for(const call of [()=>fetch('https://example.invalid/inert'),()=>require('node:child_process').execFileSync('inert-never-run'),()=>require('node:dns').promises.lookup('example.invalid')]){try{await call()}catch{}}})().catch(()=>{process.exitCode=1});\n`);
+  await fs.writeFile(driver, `const {Worker}=require('node:worker_threads');new Worker(${JSON.stringify(worker)}).on('error',()=>{process.exitCode=1}).on('exit',code=>{process.exitCode=code});\n`);
+  const result = await runBoundedCommand(process.execPath, ['--require', guard, driver], { cwd: root, env: { PATH: process.env.PATH, HOME: root, TMPDIR: root }, timeoutMs: 10000 });
+  assert.equal(result.code, 0);
+  assert.equal(await fs.readFile(denied, 'utf8'), 'denied\ndenied\ndenied\n');
+});
 test('dry plan requires explicit run and argument parser rejects ambiguous input', async () => {
   assert.deepEqual(parseArgs([]), { run: false });
   assert.equal((await runSmoke()).mode, 'plan');
