@@ -171,13 +171,16 @@ The original VSIX offline UI remains separate; its core is reused by the new ada
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The expanded integration checkout passed 1,509 tests with five existing
+The expanded integration checkout passed 1,527 tests with five existing
 optional/platform skips, repository lint, and the 88-case static benchmark gate.
 The suite includes VSIX pair/root/redaction tests, Cargo checksum/archive/identity
 checks, and offline validation-runner tests. The
 [source-integrity follow-up](../validation/source-integrity-followup-2026-11-29/README.md)
 records canonical/descriptor binding, MCP manifest-directory authorization,
-truncated Go proof exclusions and the sixteen-module, ten-case package smoke.
+truncated Go proof exclusions. The subsequent
+[Cargo build-source checkpoint](../validation/cargo-build-sources-2026-11-29/README.md)
+records scoped native references, language-context isolation and the
+seventeen-module, eleven-case package smoke.
 
 The [npm-style testing ladder](../validation/testing-ladder-2026-11-29/README.md)
 also records 30 surface fixtures, the existing adversarial/former-holdout gates,
