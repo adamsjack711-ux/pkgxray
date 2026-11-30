@@ -42,9 +42,18 @@ callers. Public scanner inputs do not accept a serialized authority override.
   caller may override it. Conditional input-to-sink source relationships can be
   described without an attacker or secret origin claim.
 - In `workspace` context, bind an exact local action invocation only when its
-  source identity is actually the captured workspace identity. A PR/dynamic/
-  otherwise unbound checkout invalidates the base-snapshot binding. Mere local
-  path coincidence is insufficient. Unsupported source epochs remain gaps.
+  source identity is actually the captured workspace identity. A runner does not
+  start with our captured files: a local `uses: ./action` alone establishes no
+  captured-runtime binding. A resolved invocation edge requires the actual private
+  Git verifier handoff for the expected full revision and every selected metadata,
+  runtime and imported source identity, plus a preceding supported checkout
+  requesting that same literal full revision in the captured workflow repository
+  context. Public `sourceCoverage.gitObjectIntegrity` is never that handoff.
+  A PR/dynamic/different/default/mutable checkout or later unknown mutation kills
+  the identity relation. Mere local path coincidence is insufficient. Unsupported
+  source epochs remain gaps. Without this verified binding, captured action code
+  can still be analyzed with UNKNOWN caller origins and an explicit unresolved
+  invocation; workflow event/secret origins must not be promoted into it.
 - A remote invocation requires a privately verified captured artifact descriptor
   matching its full revision and selected original source identities. No JSON
   descriptor, repository name or claimed checksum supplies this authority.
