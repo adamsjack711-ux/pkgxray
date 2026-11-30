@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-unapproved",
+  "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "fullLedgerSha256": "55a17eba0f0c8a9ca0c56c0541bfaafbf6e629b542b246364a7aedbba2bbed3d",
+  "freezeOrder": "Root reviewed scope; case expectations derive from prereun frozen contracts, not observed outputs; frozen before compiler implementation/aggregation.",
+  "mandatoryCollateral": {
+    "uniqueCases": 156,
+    "repeats": 3,
+    "observations": 468,
+    "selection": "ALL ledger cases without dropping graph/input/privacy/trust failures; supplied observations and boolean-only historical assertion rows stay supporting evidence, never source detection facts."
+  },
+  "limits": [
+    "Internal harmless fixture engineering measurements only; no independent accuracy or matched Socket comparison.",
+    "Ownership/provenance groups validate explicit unavailable metadata, not verified publisher history.",
+    "Three credential policy variants share one source lineage; repeats/wrappers never become independent attack specimens.",
+    "Raw synthetic observations cannot replace genuine source-backed primary cases."
+  ],
+  "metricId": "introduced-risk-facts",
+  "expectedObservations": 33,
+  "expectedUniqueScenarios": 11,
+  "requiredGroups": [
+    "lifecycle",
+    "credentials",
+    "network",
+    "ownership",
+    "provenance",
+    "license"
+  ],
+  "cases": [
+    {
+      "id": "run-1/ER-NETWORK-CHANGE",
+      "caseId": "ER-NETWORK-CHANGE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "network",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "network-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network"
+    },
+    {
+      "id": "run-1/ER-NETWORK-UNCHANGED",
+      "caseId": "ER-NETWORK-UNCHANGED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "network",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network"
+    },
+    {
+      "id": "run-1/ER-LIFECYCLE-CHANGE",
+      "caseId": "ER-LIFECYCLE-CHANGE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "lifecycle",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle"
+    },
+    {
+      "id": "run-1/ER-LIFECYCLE-UNCHANGED",
+      "caseId": "ER-LIFECYCLE-UNCHANGED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "lifecycle",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle"
+    },
+    {
+      "id": "run-1/ER-LICENSE-CHANGE",
+      "caseId": "ER-LICENSE-CHANGE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "license",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "license-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license"
+    },
+    {
+      "id": "run-1/ER-LICENSE-UNCHANGED",
+      "caseId": "ER-LICENSE-UNCHANGED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "license",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license"
+    },
+    {
+      "id": "run-1/ER-OWNERSHIP-UNAVAILABLE",
+      "caseId": "ER-OWNERSHIP-UNAVAILABLE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "ownership",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ownership"
+    },
+    {
+      "id": "run-1/ER-PROVENANCE-UNAVAILABLE",
+      "caseId": "ER-PROVENANCE-UNAVAILABLE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "provenance",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-provenance"
+    },
+    {
+      "id": "run-1/ER-IGNORE-INTRODUCED",
+      "caseId": "ER-IGNORE-INTRODUCED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-1/ER-CREDENTIAL-BLOCK",
+      "caseId": "ER-CREDENTIAL-BLOCK",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-1/ER-CREDENTIAL-WARN",
+      "caseId": "ER-CREDENTIAL-WARN",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-2/ER-NETWORK-CHANGE",
+      "caseId": "ER-NETWORK-CHANGE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "network",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "network-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network"
+    },
+    {
+      "id": "run-2/ER-NETWORK-UNCHANGED",
+      "caseId": "ER-NETWORK-UNCHANGED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "network",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network"
+    },
+    {
+      "id": "run-2/ER-LIFECYCLE-CHANGE",
+      "caseId": "ER-LIFECYCLE-CHANGE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "lifecycle",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle"
+    },
+    {
+      "id": "run-2/ER-LIFECYCLE-UNCHANGED",
+      "caseId": "ER-LIFECYCLE-UNCHANGED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "lifecycle",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle"
+    },
+    {
+      "id": "run-2/ER-LICENSE-CHANGE",
+      "caseId": "ER-LICENSE-CHANGE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "license",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "license-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license"
+    },
+    {
+      "id": "run-2/ER-LICENSE-UNCHANGED",
+      "caseId": "ER-LICENSE-UNCHANGED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "license",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license"
+    },
+    {
+      "id": "run-2/ER-OWNERSHIP-UNAVAILABLE",
+      "caseId": "ER-OWNERSHIP-UNAVAILABLE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "ownership",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ownership"
+    },
+    {
+      "id": "run-2/ER-PROVENANCE-UNAVAILABLE",
+      "caseId": "ER-PROVENANCE-UNAVAILABLE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "provenance",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-provenance"
+    },
+    {
+      "id": "run-2/ER-IGNORE-INTRODUCED",
+      "caseId": "ER-IGNORE-INTRODUCED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-2/ER-CREDENTIAL-BLOCK",
+      "caseId": "ER-CREDENTIAL-BLOCK",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-2/ER-CREDENTIAL-WARN",
+      "caseId": "ER-CREDENTIAL-WARN",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-3/ER-NETWORK-CHANGE",
+      "caseId": "ER-NETWORK-CHANGE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "network",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "network-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network"
+    },
+    {
+      "id": "run-3/ER-NETWORK-UNCHANGED",
+      "caseId": "ER-NETWORK-UNCHANGED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "network",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network"
+    },
+    {
+      "id": "run-3/ER-LIFECYCLE-CHANGE",
+      "caseId": "ER-LIFECYCLE-CHANGE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "lifecycle",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle"
+    },
+    {
+      "id": "run-3/ER-LIFECYCLE-UNCHANGED",
+      "caseId": "ER-LIFECYCLE-UNCHANGED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "lifecycle",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle"
+    },
+    {
+      "id": "run-3/ER-LICENSE-CHANGE",
+      "caseId": "ER-LICENSE-CHANGE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "license",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "license-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license"
+    },
+    {
+      "id": "run-3/ER-LICENSE-UNCHANGED",
+      "caseId": "ER-LICENSE-UNCHANGED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "license",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license"
+    },
+    {
+      "id": "run-3/ER-OWNERSHIP-UNAVAILABLE",
+      "caseId": "ER-OWNERSHIP-UNAVAILABLE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "ownership",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ownership"
+    },
+    {
+      "id": "run-3/ER-PROVENANCE-UNAVAILABLE",
+      "caseId": "ER-PROVENANCE-UNAVAILABLE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "provenance",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-provenance"
+    },
+    {
+      "id": "run-3/ER-IGNORE-INTRODUCED",
+      "caseId": "ER-IGNORE-INTRODUCED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-3/ER-CREDENTIAL-BLOCK",
+      "caseId": "ER-CREDENTIAL-BLOCK",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    },
+    {
+      "id": "run-3/ER-CREDENTIAL-WARN",
+      "caseId": "ER-CREDENTIAL-WARN",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "credentials",
+      "scope": "introduced-risk-facts",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read"
+    }
+  ]
+}
