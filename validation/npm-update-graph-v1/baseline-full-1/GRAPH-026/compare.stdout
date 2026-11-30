@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "added",
+      "location": "node_modules/@fixture/probe-6",
+      "before": null,
+      "after": {
+        "name": "@fixture/probe-6",
+        "version": "1.0.0",
+        "sourceSha256": "96738c51c5408181d0f7863ccc9d22eeea5f95b56c00abff74523a2ca1344662",
+        "integritySha256": "6bdb1454f44df16a690518163cb44b420ed642d4f0ca51ccf00d2714a3dee7fa"
+      }
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": null,
+      "after": {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/probe-6",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-6",
+        "version": "1.0.0",
+        "direct": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-added",
+      "change": "observed",
+      "location": "node_modules/@fixture/probe-6",
+      "beforeSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "afterSha256": "f412ef9bde885b0639d97b1e60626086741b37328383033c3e8d21ec53720df3",
+      "reference": "after.lock.packages[\"node_modules/@fixture/probe-6\"]",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "lifecycle-script-change",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-6",
+      "beforeSha256": null,
+      "afterSha256": "936ed0463fdd2859f8beb9d76f5a56d09fe24d1e8de4e8f9b895bb6ce3eb894e",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].manifest.scripts",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "provenance-change",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-6",
+      "beforeSha256": null,
+      "afterSha256": "774a5957e1e1b76e5ba7d6a9b803e215b28d31ac0fae1df873a96758e7fb35ef",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].manifest.provenance",
+      "count": 1,
+      "action": "monitor"
+    },
+    {
+      "category": "unmapped-category",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-6",
+      "beforeSha256": null,
+      "afterSha256": "0b5a1aa86d3a6c9e491feb436fc8b4b086caaae06d079be6d2fab733b30b3ad5",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].outcome.report.findings[2]",
+      "count": 1,
+      "severity": "info",
+      "categorySha256": "0c481b1177ee9720093082bfa3fb3aab7874fc1d0894b44c2c11d8ccdcef513d"
+    },
+    {
+      "category": "install-hook",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-6",
+      "beforeSha256": null,
+      "afterSha256": "f6250b0bef5d536a7b9c1b02d4a05e8b568da49693328e31c29f25cf4659c570",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].outcome.report.findings[0]",
+      "count": 1,
+      "severity": "medium",
+      "action": "monitor"
+    },
+    {
+      "category": "unmapped-category",
+      "change": "introduced",
+      "location": "node_modules/@fixture/probe-6",
+      "beforeSha256": null,
+      "afterSha256": "ea91324216bf704a09247f9db77de6f1c1e980d41c2de21f2e746a5c7b1d9738",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].outcome.report.findings[1]",
+      "count": 1,
+      "severity": "info",
+      "categorySha256": "9d96bf677c37fb721e9c14f5f1a05ec2da61e26e77c78b2307049d2fc0945da4"
+    }
+  ],
+  "limitations": [
+    {
+      "code": "UPDATE_POLICY_UNAVAILABLE",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].outcome.report.findings[2]"
+    },
+    {
+      "code": "UPDATE_POLICY_UNAVAILABLE",
+      "reference": "after.evidence[\"node_modules/@fixture/probe-6\"].outcome.report.findings[1]"
+    }
+  ],
+  "truncated": false,
+  "policySha256": "fbe67789a4e5e20bdf7f7802e6cffcda2a1b4ccdabf58e8dae2dc86334c381af",
+  "inputSha256": {
+    "before": "6ab4d25dfaa94f02354f8c5f61431ec17dd9775d07b2201f6fbd502a195714c3",
+    "after": "c312994810562b58d7f5b31475275372c8fcf50ad2e66315618eb53a0b89913b"
+  },
+  "counts": {
+    "dependenciesBefore": 6,
+    "dependenciesAfter": 7,
+    "changes": 1,
+    "edgesBefore": 10,
+    "edgesAfter": 11,
+    "edgeChanges": 1,
+    "facts": 6
+  },
+  "status": "partial",
+  "verdict": "review",
+  "reason": "UPDATE_POLICY_UNAVAILABLE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "88939ae14771b6c3de4779a7705564270c6e9fe455d8c47bb6b98835bc70d810",
+    "after": "a80a782c66dd82b069fb75dcd397bab77dbbd49af7220fc1cd185f85daea164c"
+  },
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

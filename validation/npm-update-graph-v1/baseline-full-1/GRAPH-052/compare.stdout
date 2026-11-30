@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "removed",
+      "location": "node_modules/@fixture/probe-12",
+      "before": {
+        "name": "@fixture/probe-12",
+        "version": "1.0.0",
+        "sourceSha256": "fa8f843f4684fd66a910bc77e3b13f32699c865bbf78a323a1c8fc63a9313f48",
+        "integritySha256": "54e5d4c0f90c7a527ef3e4bb261d6dfa2ec1abecb53be22728917e337f0329d1"
+      },
+      "after": null
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/probe-12",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-12",
+        "version": "1.0.0",
+        "direct": true
+      },
+      "after": null
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-removed",
+      "change": "observed",
+      "location": "node_modules/@fixture/probe-12",
+      "beforeSha256": "917731bfd3b9ae8364ecbba01c82a8f619c96926155796231969b1ddec6c8917",
+      "afterSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "reference": "before.lock.packages[\"node_modules/@fixture/probe-12\"]",
+      "count": 1,
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "fbe67789a4e5e20bdf7f7802e6cffcda2a1b4ccdabf58e8dae2dc86334c381af",
+  "inputSha256": {
+    "before": "024ac53a6dd406ecc26493e9d6865d3a27844c31c6d4c4611bcec235f4cde50c",
+    "after": "d9033b4a705a7e795916a72b61605291016760c146b1461b81086bd6de8200c1"
+  },
+  "counts": {
+    "dependenciesBefore": 13,
+    "dependenciesAfter": 12,
+    "changes": 1,
+    "edgesBefore": 24,
+    "edgesAfter": 23,
+    "edgeChanges": 1,
+    "facts": 1
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "5ea50fd771e886dbefa49e53c1c6ef0c7f33a156751502d9f15a4ae2b83872ce",
+    "after": "42897724bd504368a0cf113661fc7e6bc936bd77b978a66f1ce7415ca8a1b95f"
+  },
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

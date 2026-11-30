@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "scope": "206 declaratively modelled supported npm lockfile-v3 graph comparisons through real offline authenticated snapshot producer and CLI comparison;16 mandatory refusal controls. Internal harmless engineering fixtures only, no independent package labels or Socket parity.",
+  "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "sourceBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "startedAt": "2026-11-30T02:22:36.058Z",
+  "completedAt": "2026-11-30T02:22:36.545Z",
+  "positiveTotal": 0,
+  "positivePassed": 0,
+  "sourceRefusalTotal": 1,
+  "compareRefusalTotal": 0,
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "diagnostic": true,
+  "privateKeysRetained": false,
+  "lifecycleMarkerAbsent": true,
+  "rows": [
+    {
+      "id": "GRAPH-N13",
+      "family": "missing-evidence",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+        "snapshotWritten": false,
+        "installationApproved": false,
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      },
+      "passed": true,
+      "skipped": false,
+      "producers": {
+        "before": {
+          "args": [
+            "/usr/local/bin/node",
+            "/scanner/bin/audit.js",
+            "changes",
+            "snapshot",
+            "--project",
+            "/output/GRAPH-N13/before-project",
+            "--archives",
+            "/output/GRAPH-N13/before-archives.json",
+            "--evidence",
+            "/output/GRAPH-N13/evidence.json",
+            "--scan-policy",
+            "/output/GRAPH-N13/scan-policy.json",
+            "--policy",
+            "/output/GRAPH-N13/policy.json",
+            "--key",
+            "/tmp/graph-private-q4hiHS/GRAPH-N13/fixture.key",
+            "--signer",
+            "graph-fixture",
+            "--output",
+            "/output/GRAPH-N13/before-snapshot.json",
+            "--format",
+            "json"
+          ],
+          "startedAt": "2026-11-30T02:22:36.111Z",
+          "completedAt": "2026-11-30T02:22:36.458Z",
+          "exit": 3,
+          "signal": null,
+          "error": null,
+          "stdoutSha256": "a60cd87404536f2346ef7da459bb638e89d681590d97822a6169059c7f392af2",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "data": {
+            "schemaVersion": 1,
+            "status": "unavailable",
+            "verdict": "review",
+            "reason": "UPDATE_SNAPSHOT_EVIDENCE_INVALID",
+            "advisoryOnly": true,
+            "installationApproved": false,
+            "evidenceAuthenticated": false,
+            "changes": [],
+            "facts": [],
+            "limitations": [
+              {
+                "code": "UPDATE_SNAPSHOT_EVIDENCE_INVALID"
+              }
+            ]
+          }
+        }
+      },
+      "snapshotWritten": false,
+      "projectBytesUnchanged": true,
+      "lifecycleAbsent": true
+    }
+  ]
+}

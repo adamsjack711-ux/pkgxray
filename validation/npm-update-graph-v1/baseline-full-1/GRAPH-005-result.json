@@ -1,0 +1,306 @@
+{
+  "id": "GRAPH-005",
+  "family": "unchanged",
+  "expected": {
+    "exit": 0,
+    "reason": "UPDATE_REVIEW_COMPLETE",
+    "status": "compared",
+    "advisoryOnly": true,
+    "installationApproved": false,
+    "evidenceAuthenticated": true,
+    "changes": [],
+    "edgeChanges": [],
+    "edgesBefore": [
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "spine-5-0",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-0",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "spine-5-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-4",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "",
+        "field": "devDependencies",
+        "name": "dev-tool-5",
+        "spec": "^1.0.0",
+        "target": "node_modules/dev-tool-5",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "node_modules/@fixture/spine-5-1",
+        "field": "dependencies",
+        "name": "spine-5-2",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-2",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-5-3",
+        "field": "dependencies",
+        "name": "spine-5-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-4",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-5-0",
+        "field": "dependencies",
+        "name": "@fixture/spine-5-1",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-5-1",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-5-2",
+        "field": "dependencies",
+        "name": "@fixture/spine-5-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-5-3",
+        "version": "1.0.0",
+        "direct": false
+      }
+    ],
+    "edgesAfter": [
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "spine-5-0",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-0",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "",
+        "field": "dependencies",
+        "name": "spine-5-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-4",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "",
+        "field": "devDependencies",
+        "name": "dev-tool-5",
+        "spec": "^1.0.0",
+        "target": "node_modules/dev-tool-5",
+        "version": "1.0.0",
+        "direct": true
+      },
+      {
+        "from": "node_modules/@fixture/spine-5-1",
+        "field": "dependencies",
+        "name": "spine-5-2",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-2",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/@fixture/spine-5-3",
+        "field": "dependencies",
+        "name": "spine-5-4",
+        "spec": "^1.0.0",
+        "target": "node_modules/spine-5-4",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-5-0",
+        "field": "dependencies",
+        "name": "@fixture/spine-5-1",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-5-1",
+        "version": "1.0.0",
+        "direct": false
+      },
+      {
+        "from": "node_modules/spine-5-2",
+        "field": "dependencies",
+        "name": "@fixture/spine-5-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/spine-5-3",
+        "version": "1.0.0",
+        "direct": false
+      }
+    ],
+    "nodeCountBefore": 6,
+    "nodeCountAfter": 6,
+    "networkAttempts": 0,
+    "lifecycleExecutions": 0,
+    "projectFilesChanged": false
+  },
+  "passed": true,
+  "skipped": false,
+  "producers": {
+    "before": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-005/before-project",
+        "--archives",
+        "/output/GRAPH-005/before-archives.json",
+        "--evidence",
+        "/output/GRAPH-005/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-005/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-005/policy.json",
+        "--key",
+        "/tmp/graph-private-AkGSDp/GRAPH-005/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-005/before-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T02:15:54.489Z",
+      "completedAt": "2026-11-30T02:15:55.472Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "67d9b66b8a851f213c18670ba9ff45cd0b492e88c35d9c2234b4ce3efed3e8b6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "snapshotSha256": "910ed3bbcfffdbaa50573cf4cbb63acdf74e35cf62f4fc48e8ccb529a40b0dce",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    },
+    "after": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-005/after-project",
+        "--archives",
+        "/output/GRAPH-005/after-archives.json",
+        "--evidence",
+        "/output/GRAPH-005/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-005/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-005/policy.json",
+        "--key",
+        "/tmp/graph-private-AkGSDp/GRAPH-005/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-005/after-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T02:15:55.474Z",
+      "completedAt": "2026-11-30T02:15:56.451Z",
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "02d9f33bb0238dda1445ef940d974fd2af5ee791092d862921e2b4f769fe9fb6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "reason": "UPDATE_SNAPSHOT_CREATED",
+        "snapshotSha256": "526f9d83ce355f7a22cdea0937c85dc36e0c9bc8698defdf6a430bb70d972768",
+        "advisoryOnly": true,
+        "installationApproved": false
+      }
+    }
+  },
+  "comparison": {
+    "args": [
+      "/usr/local/bin/node",
+      "/scanner/bin/audit.js",
+      "changes",
+      "--before",
+      "/output/GRAPH-005/before-snapshot.json",
+      "--after",
+      "/output/GRAPH-005/after-snapshot.json",
+      "--policy",
+      "/output/GRAPH-005/policy.json",
+      "--trust",
+      "/output/GRAPH-005/trust.json",
+      "--scan-policy",
+      "/output/GRAPH-005/scan-policy.json",
+      "--before-project",
+      "/output/GRAPH-005/before-project",
+      "--after-project",
+      "/output/GRAPH-005/after-project",
+      "--format",
+      "json"
+    ],
+    "startedAt": "2026-11-30T02:15:56.489Z",
+    "completedAt": "2026-11-30T02:15:56.901Z",
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "stdoutSha256": "e2b58e831ac73670bef321138162d8253c4d02b43037fe4f808e6851139a737d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data": {
+      "schemaVersion": 1,
+      "advisoryOnly": true,
+      "installationApproved": false,
+      "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+      "changes": [],
+      "edgeChanges": [],
+      "facts": [],
+      "limitations": [],
+      "truncated": false,
+      "policySha256": "fbe67789a4e5e20bdf7f7802e6cffcda2a1b4ccdabf58e8dae2dc86334c381af",
+      "inputSha256": {
+        "before": "4e67d559c630ba32a87e328b4f9f9a5769201b35d809ad858aa7132612a5c9c5",
+        "after": "c7d38775a1997dbdbaa10926f9569d31aa7f1367cb3618aaf0c3f09e07205874"
+      },
+      "counts": {
+        "dependenciesBefore": 6,
+        "dependenciesAfter": 6,
+        "changes": 0,
+        "edgesBefore": 7,
+        "edgesAfter": 7,
+        "edgeChanges": 0,
+        "facts": 0
+      },
+      "status": "compared",
+      "verdict": "safe",
+      "reason": "UPDATE_REVIEW_COMPLETE",
+      "evidenceAuthenticated": true,
+      "snapshots": {
+        "before": "910ed3bbcfffdbaa50573cf4cbb63acdf74e35cf62f4fc48e8ccb529a40b0dce",
+        "after": "526f9d83ce355f7a22cdea0937c85dc36e0c9bc8698defdf6a430bb70d972768"
+      },
+      "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "metadataCoverage": {
+        "ownership": "unavailable",
+        "provenance": "unavailable"
+      }
+    }
+  },
+  "checkedGraphs": true,
+  "signaturesVerified": 2,
+  "artifactsVerified": 12,
+  "projectBytesUnchanged": true,
+  "lifecycleAbsent": true
+}

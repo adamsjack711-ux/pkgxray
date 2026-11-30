@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "removed",
+      "location": "node_modules/probe-11",
+      "before": {
+        "name": "probe-11",
+        "version": "1.0.0",
+        "sourceSha256": "5807c8c1c4cb3438b28cb62488447385cb0f0bdd08d102245294dcacfa01aa51",
+        "integritySha256": "8d1a6295ad25068fa30217956f39eac66bebffa2fff6aa446dee053f94c5a772"
+      },
+      "after": null
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "",
+        "field": "dependencies",
+        "name": "probe-11",
+        "spec": "^1.0.0",
+        "target": "node_modules/probe-11",
+        "version": "1.0.0",
+        "direct": true
+      },
+      "after": null
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-removed",
+      "change": "observed",
+      "location": "node_modules/probe-11",
+      "beforeSha256": "c9017ee0cb9c6631d6fac04da7b10041ed7334f4e07f0e69bc8d52318eaa38f4",
+      "afterSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "reference": "before.lock.packages[\"node_modules/probe-11\"]",
+      "count": 1,
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "fbe67789a4e5e20bdf7f7802e6cffcda2a1b4ccdabf58e8dae2dc86334c381af",
+  "inputSha256": {
+    "before": "f0be578212a41e8906cedb05c024064953f00756cfb739ccce6fe4e33475b70b",
+    "after": "e684a45d6328795691cf3925f30df9105cddae48b9a4a5bf8e71ceed8b5680e0"
+  },
+  "counts": {
+    "dependenciesBefore": 12,
+    "dependenciesAfter": 11,
+    "changes": 1,
+    "edgesBefore": 13,
+    "edgesAfter": 12,
+    "edgeChanges": 1,
+    "facts": 1
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "6f357b34e0fd58cec6de28f3df09ab92f262ef907f812c15b1027b61e184cf73",
+    "after": "7f9f33c63a81301e821da2757bc50f7931cb276442ef95a30cfbf28ff0f48f6e"
+  },
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}
