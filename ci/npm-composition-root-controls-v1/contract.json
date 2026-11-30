@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-root-review-fixes",
+  "baselineCommit": "b1e59024",
+  "scope": "Additive pure model and archive metadata controls, not install acceptance; original 24, 14, 142 and 464 expectations remain unchanged",
+  "command": "node ci/npm-composition-root-controls-v1/run.cjs --output /NEW-report.json",
+  "cases": [
+    {"id":"RCM001","stage":"archive-metadata","fixture":"inert leaf manifest with empty dependency maps; lock omits empty maps","expectedReason":"ALLOW","expectedFilesystem":"report only; no install mutation","expectedNetwork":"no network"},
+    {"id":"RCM002","stage":"composition","fixture":"CM001 plus a workspace link below a nonexistent package parent","expectedReason":"DEPENDENCY_SET_MISMATCH","expectedFilesystem":"report only; no install mutation","expectedNetwork":"no network"},
+    {"id":"RCM003","stage":"archive-metadata","fixture":"lock and archive disagree on executable target for the same command","expectedReason":"DEPENDENCY_SET_MISMATCH","expectedFilesystem":"report only; no install mutation","expectedNetwork":"no network"},
+    {"id":"RCM004","stage":"archive-metadata","fixture":"equivalent named-package string bin and normalized lock object bin","expectedReason":"ALLOW","expectedFilesystem":"report only; no install mutation","expectedNetwork":"no network"}
+  ],
+  "expectedSuiteExit": 0,
+  "packageExecution": false,
+  "newKeyGeneration": false,
+  "productOrReadinessCredit": false
+}
