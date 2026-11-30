@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "scope": "Copied inert checker JSON only; originals unchanged; positive compilation and fail-closed compiler mutations, not product enforcement tests.",
+  "passed": 12,
+  "total": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "valid",
+      "passed": true,
+      "compilerExit": 0,
+      "stderr": "",
+      "outputCreated": true
+    },
+    {
+      "id": "omitted-audit-check",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Independent evidence omits or fails a mandatory check",
+      "outputCreated": false
+    },
+    {
+      "id": "duplicate-artifact-row",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Artifact case omitted/duplicated/mismatched",
+      "outputCreated": false
+    },
+    {
+      "id": "omitted-boundary-check",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Mandatory immutable operator boundary check missing or failed",
+      "outputCreated": false
+    },
+    {
+      "id": "changed-report-binding",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Independent source report bytes changed after recheck",
+      "outputCreated": false
+    },
+    {
+      "id": "extended-expiry",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Original freshness window mismatch/expired",
+      "outputCreated": false
+    },
+    {
+      "id": "wrong-trust-group",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Trust group mismatch",
+      "outputCreated": false
+    },
+    {
+      "id": "historical-relabel",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Independent candidate/population source binding mismatch",
+      "outputCreated": false
+    },
+    {
+      "id": "unknown-optional-boolean",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Optional independent byte checks incomplete",
+      "outputCreated": false
+    },
+    {
+      "id": "optional-bad-reason",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Optional corroboration row contradicts raw reason/status",
+      "outputCreated": false
+    },
+    {
+      "id": "optional-hidden-skip",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Optional corroboration row contradicts raw reason/status",
+      "outputCreated": false
+    },
+    {
+      "id": "byte-hidden-skip",
+      "passed": true,
+      "compilerExit": 1,
+      "stderr": "Engineering proof compilation refused: Independent engineering checks incomplete",
+      "outputCreated": false
+    }
+  ]
+}
