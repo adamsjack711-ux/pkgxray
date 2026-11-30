@@ -79,7 +79,7 @@ async function runScannerTransition({ previousRoot, candidateRoot, previousBuild
   const manifest = name => `[package]\nname="${name}"\nversion="0.0.0"\n`;
   const read = '::std::fs::read_to_string("inert-transition-input.txt").unwrap()';
   const fixtures = [
-    { id: 'actions-pinned', surface: 'actions', verdict: 'review', requiredCategories: [], files: {
+    { id: 'actions-root', surface: 'actions', verdict: 'review', requiredCategories: [], files: {
       'action.yml': 'name: inert transition\nruns:\n  using: node20\n  main: index.js\n', 'index.js': 'module.exports = 1;\n' } },
     { id: 'actions-interpolation', surface: 'actions', verdict: 'block', requiredCategories: ['actions-script-injection'], files: {
       '.github/workflows/ci.yml': 'on: pull_request\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo "${{ github.event.pull_request.title }}"\n' } },
