@@ -1,13 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-// Run `pkgxray guard` across a large corpus of popular npm packages and prove
-// the "0 false blocks" claim at scale. Zero-dependency, like the rest of pkgxray.
-//
-// The headline signal is FALSE BLOCKS: a `block` decision on a genuinely-benign
-// popular package. That count must be 0. `review` is expected and by design
-// (governance findings like lonely-maintainer, missing provenance) and is NOT a
-// false positive. Packages that fail to resolve (unpublished/deprecated since
-// the list was captured) are recorded as `error`, never counted as a block.
+// Run `pkgxray guard` on a selected public cohort. Popularity is not a benign
+// label: heuristic BLOCK results require manual review before being counted as
+// false positives. The compatibility exit gate counts unresolved candidates.
+// Failed scans remain visible in the attempted-scan denominator.
 //
 // Usage:
 //   node scripts/validate-at-scale.js [--ecosystem <npm|pypi>] [--list <file>]
@@ -15,7 +11,7 @@
 //        [--cohort <name>] [--emit-stats <file> --run-id <id>]
 //
 // --ecosystem picks the guard scheme (npm:/pypi:) and the default corpus list
-// (validation/top1000.txt vs validation/top-pypi-1000.txt). PyPI runs prove the
+// (the dated, version-pinned utility cohort vs validation/top-pypi-1000.txt). PyPI runs prove the
 // same "0 heuristic false blocks" claim against the top PyPI packages; pair with
 // `--cohort pypi` so the results directory never mixes with the npm numbers.
 //
@@ -41,7 +37,7 @@ const AUDIT = path.join(ROOT, 'bin', 'audit.js');
 
 // Guard schemes keyed by ecosystem, and the default corpus list for each.
 const ECOSYSTEMS = {
-  npm: { scheme: 'npm', defaultList: path.join(ROOT, 'src', 'data', 'top1000.txt') },
+  npm: { scheme: 'npm', defaultList: path.join(ROOT, 'validation', 'cohorts', 'npm-utility-popularity-2026-11-30', 'packages.txt') },
   pypi: { scheme: 'pypi', defaultList: path.join(ROOT, 'validation', 'top-pypi-1000.txt') },
 };
 
@@ -82,9 +78,11 @@ function parseArgs(argv) {
     process.exit(2);
   }
   a.scheme = eco.scheme;
-  // Default the corpus list to the ecosystem's canonical top-list unless the
-  // caller passed an explicit --list.
-  if (!a.list) a.list = eco.defaultList;
+  // Label the dated default separately from historical cohorts.
+  if (!a.list) {
+    a.list = eco.defaultList;
+    if (a.ecosystem === 'npm' && !a.cohort) a.cohort = 'npm-utility-popularity-2026-11-30';
+  }
   // A cohort run keeps its results in its own directory so it can never be
   // conflated with the default (npm top-1000) numbers.
   if (!a.outDir) {
@@ -336,14 +334,12 @@ function buildReport(a, pkgs, results, wallMs) {
   L.push('');
   L.push(`Corpus: \`${path.relative(ROOT, a.list)}\` · ${pkgs.length} packages · concurrency ${a.concurrency} · ${(wallMs / 1000).toFixed(0)}s wall.`);
   L.push('');
-  L.push('The gate for 1.0 is **heuristic false blocks = 0**: a `block` on a');
-  L.push('genuinely-benign popular package driven by static/behavioral heuristics.');
-  L.push('A block that carries a **known-vulnerability** finding is a *true* positive —');
-  L.push('the package has a published CVE and pkgxray must never allow it away — so');
-  L.push('vuln blocks are reported separately, not counted against the target. `review`');
-  L.push('includes incomplete analysis and governance/provenance signals; its rate');
-  L.push('must be evaluated separately from false blocks. Packages that no longer resolve');
-  L.push('are `error`, never `block`.');
+  L.push('Public cohort packages are not benign labels. Heuristic BLOCK results');
+  L.push('are candidates for manual false-positive review, not established false positives.');
+  L.push('Known-vulnerability and documented-capability blocks are reported separately.');
+  L.push('REVIEW includes incomplete analysis and governance/provenance signals;');
+  L.push('its rate must be evaluated separately. Failed scans remain in the denominator.');
+  L.push('The compatibility exit gate requires zero unresolved heuristic BLOCK candidates.');
   L.push('');
   L.push('## Headline');
   L.push('');
@@ -351,7 +347,7 @@ function buildReport(a, pkgs, results, wallMs) {
   L.push(`|---|---:|---:|`);
   L.push(`| safe/allow | ${(by.safe || []).length} | ${pct((by.safe || []).length, scanned)}% |`);
   L.push(`| review | ${reviews.length} | ${pct(reviews.length, scanned)}% |`);
-  L.push(`| block (known-vuln, correct) | ${vulnBlocks.length} | ${pct(vulnBlocks.length, scanned)}% |`);
+  L.push(`| block (known-vulnerability advisory) | ${vulnBlocks.length} | ${pct(vulnBlocks.length, scanned)}% |`);
   L.push(`| block (defensible, real capability) | ${defensibleBlocks.length} | ${pct(defensibleBlocks.length, scanned)}% |`);
   L.push(`| block (heuristic) | ${heuristicBlocks.length} | ${pct(heuristicBlocks.length, scanned)}% |`);
   L.push(`| error/unresolved | ${(by.error || []).length} | ${pct((by.error || []).length, scanned)}% |`);
@@ -429,7 +425,7 @@ async function main() {
   console.error('');
   console.error('=== summary ===');
   console.error(counts);
-  console.error(`heuristic false blocks: ${heuristicBlocks.length}  (must be 0)`);
+  console.error(`heuristic BLOCK candidates: ${heuristicBlocks.length}  (manual review required; compatibility gate requires 0)`);
   console.error(`correct blocks (known CVE): ${vulnBlocks.length}`);
   console.error(`defensible blocks (documented): ${defensibleBlocks.length}${defensibleBlocks.length ? ' -> ' + defensibleBlocks.map((r) => r.package).join(', ') : ''}`);
   if (heuristicBlocks.length) console.error('  ->', heuristicBlocks.map((r) => r.package).join(', '));
@@ -445,4 +441,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(2); });
-module.exports = { buildReport };
+module.exports = { buildReport, readList, parseArgs };

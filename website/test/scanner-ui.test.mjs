@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 function scene() {
+  let activeElement;
   class Element {
     constructor(tag = 'div') { this.tag = tag; this.events = {}; this.children = []; this.hidden = true; this.disabled = false; this.value = ''; }
     set innerHTML(_) { throw Error('Untrusted HTML insertion'); }
@@ -13,7 +14,7 @@ function scene() {
     replaceChildren() { this.children = []; this.text = ''; }
     addEventListener(type, fn) { this.events[type] = fn; }
     setAttribute() {}
-    focus() {}
+    focus() { activeElement = this; }
     click() { this.events.click?.({ preventDefault() {} }); }
   }
   const ids = Object.fromEntries(['form', 'reference', 'start', 'cancel', 'status', 'result', 'download'].map(id => [id, new Element()]));
@@ -24,19 +25,22 @@ function scene() {
     terminate() { this.terminated = true; }
     send(data) { this.onmessage({ data }); }
   }
-  const context = vm.createContext({ document: { querySelectorAll: () => [], getElementById: id => ids[id.replace('cold-scan-', '')], createElement: tag => new Element(tag), createTextNode: text => { const n = new Element(); n.textContent = text; return n; } }, Worker, URL, Blob,
+  const context = vm.createContext({ document: { get activeElement() { return activeElement; }, querySelectorAll: () => [], getElementById: id => ids[id.replace('cold-scan-', '')], createElement: tag => new Element(tag), createTextNode: text => { const n = new Element(); n.textContent = text; return n; } }, Worker, URL, Blob,
     setTimeout(fn) { timers.set(++sequence, fn); return sequence; }, clearTimeout(id) { timers.delete(id); } });
   const source = fs.readFileSync(new URL('../scanner/ui.mjs', import.meta.url), 'utf8').replaceAll('import.meta.url', JSON.stringify('https://pkgxray.ca/scanner/ui.mjs'));
   vm.runInContext(source, context);
-  return { ids, workers, timers, submit(value) { ids.reference.value = value; ids.form.events.submit({ preventDefault() {} }); } };
+  return { ids, workers, timers, active: () => activeElement, submit(value) { ids.reference.value = value; ids.form.events.submit({ preventDefault() {} }); } };
 }
+const active = scene => scene.active();
 test('scan cancellation and deadline terminate workers and restore usable controls', () => {
   for (const cause of ['cancel', 'timeout']) {
     const s = scene(); s.submit('fixture'); assert.equal(s.ids.start.disabled, true);
     assert.equal(s.workers[0].message.reference, 'fixture');
+    assert.equal(active(s), s.ids.cancel);
     if (cause === 'cancel') s.ids.cancel.click(); else [...s.timers.values()][0]();
     assert.equal(s.workers[0].terminated, true); assert.equal(s.ids.start.disabled, false);
     assert.equal(s.ids.reference.disabled, false); assert.equal(s.ids.result.hidden, true);
+    assert.equal(active(s), s.ids.start);
     assert.match(s.ids.status.textContent, /No security verdict/);
   }
 });
@@ -57,4 +61,13 @@ test('hostile findings are rendered as text, bidi is exposed, and advisory URLs 
   const nodes = all(s.ids.result);
   assert.equal(nodes.some(n => ['img', 'script', 'iframe'].includes(n.tag)), false);
   assert.ok(nodes.filter(n => n.tag === 'a').every(n => new URL(n.href).origin === 'https://osv.dev'));
+});
+
+test('completion restores focus from Cancel but does not steal focus elsewhere', () => {
+  for (const moved of [false,true]) {
+    const s=scene();s.submit('fixture');
+    if (moved) s.ids.download.focus();
+    s.workers[0].send({error:'Unavailable'});
+    assert.equal(active(s),moved?s.ids.download:s.ids.start);
+  }
 });

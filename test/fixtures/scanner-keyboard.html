@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Inert scanner keyboard fixture</title>
+<style>:focus-visible{outline:3px solid #16823b;outline-offset:3px}body{font:18px system-ui;max-width:50rem;margin:3rem auto}button,input{font:inherit;margin:1rem}</style></head><body>
+<h1>Inert scanner keyboard fixture</h1><p>This tests production UI keyboard behavior. No package is fetched, scanned or executed.</p>
+<form id="cold-scan-form"><label for="cold-scan-reference">Package or repository</label><input id="cold-scan-reference"><button id="cold-scan-start" type="submit">Scan source</button><button id="cold-scan-cancel" type="button" hidden>Cancel</button><button type="button" data-scan-example="npm:react">react</button></form>
+<p id="cold-scan-status" role="status" aria-live="polite">Ready.</p><article id="cold-scan-result" hidden></article><button id="cold-scan-download" hidden>Download JSON report</button>
+<script type="module">
+window.Worker = class {
+  postMessage() { this.onmessage({data:{stage:'Synthetic waiting state: activate Cancel with Space.'}}); }
+  terminate() { document.body.dataset.workerTerminated='true'; }
+};
+await import('/website/scanner/ui.mjs');
+</script></body></html>
