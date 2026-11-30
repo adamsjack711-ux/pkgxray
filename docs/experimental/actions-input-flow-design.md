@@ -402,6 +402,11 @@ The contextual evaluator supports immutable/mutable lexical bindings, aliases,
 plain captured arrays/objects, destructuring, primitive string operations and
 supported JSON serialization, bounded disjunctive branches, early return/throw,
 first-order local functions and exact collected same-format CJS/ESM modules.
+Supported branch refinement includes bounded truth, strict equality and `typeof`
+predicates over tracked value identities. Unsupported coercive/numeric predicates
+retain gaps. ESM initialized immutable const/function exports are supported;
+mutable live export bindings remain unresolved. Captured const-object heap aliases
+can still mutate and are tracked as shared objects, not frozen values.
 Branch states stay separate: an API from one alternative is not paired with a
 value from an incompatible alternative. Explicitly awaited local async helpers
 are supported within the same bounds; unawaited async interleaving, unknown
