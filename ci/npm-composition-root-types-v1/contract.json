@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-lock-firstparty-shape-fix",
+  "baselineRuntimeCommit": "a4a73fbc",
+  "scope": "Pure inert input type controls only; original4+5+24+14+142+464 unchanged",
+  "command": "node ci/npm-composition-root-types-v1/run.cjs --output /NEW-report.json",
+  "stage": "composition-inputs",
+  "fixture": "CM001 with one typed locked map substituted, or valid semantic empty maps",
+  "expectedSuiteExit": 0,
+  "expectedFilesystem": "report and exact source snapshot only; no installation mutation",
+  "expectedNetwork": "no network",
+  "productOrReadinessCredit": false,
+  "cases": [
+    {
+      "id": "RMT001",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "dependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT002",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "dependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT003",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "dependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT004",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "dependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT005",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "dependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT006",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "dependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT007",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "devDependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT008",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "devDependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT009",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "devDependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT010",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "devDependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT011",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "devDependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT012",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "devDependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT013",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "optionalDependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT014",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "optionalDependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT015",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "optionalDependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT016",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "optionalDependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT017",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "optionalDependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT018",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "optionalDependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT019",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT020",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT021",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT022",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT023",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT024",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT025",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependenciesMeta",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT026",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependenciesMeta",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT027",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependenciesMeta",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT028",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependenciesMeta",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT029",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependenciesMeta",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT030",
+      "kind": "invalid-lock-map",
+      "location": "",
+      "field": "peerDependenciesMeta",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT031",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "dependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT032",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "dependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT033",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "dependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT034",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "dependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT035",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "dependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT036",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "dependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT037",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "devDependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT038",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "devDependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT039",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "devDependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT040",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "devDependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT041",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "devDependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT042",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "devDependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT043",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "optionalDependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT044",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "optionalDependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT045",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "optionalDependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT046",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "optionalDependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT047",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "optionalDependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT048",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "optionalDependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT049",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependencies",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT050",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependencies",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT051",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependencies",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT052",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependencies",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT053",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependencies",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT054",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependencies",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT055",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependenciesMeta",
+      "valueKind": "null",
+      "value": null,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT056",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependenciesMeta",
+      "valueKind": "false",
+      "value": false,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT057",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependenciesMeta",
+      "valueKind": "zero",
+      "value": 0,
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT058",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependenciesMeta",
+      "valueKind": "empty-string",
+      "value": "",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT059",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependenciesMeta",
+      "valueKind": "array",
+      "value": [],
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT060",
+      "kind": "invalid-lock-map",
+      "location": "packages/app",
+      "field": "peerDependenciesMeta",
+      "valueKind": "string",
+      "value": "INERT",
+      "expectedReason": "UNSUPPORTED_INPUT"
+    },
+    {
+      "id": "RMT061",
+      "kind": "valid-empty-root-maps",
+      "expectedReason": "ALLOW"
+    },
+    {
+      "id": "RMT062",
+      "kind": "valid-empty-member-maps",
+      "expectedReason": "ALLOW"
+    }
+  ]
+}
