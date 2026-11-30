@@ -100,6 +100,9 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   bounded source. Supplied separate Go metadata h1 assertions are also checked.
   Go uses only its fixed public proxy under a conservative ZIP/path subset;
   checksum-database authentication and native semantics remain unresolved.
+  A bounded Go source reader recognizes a narrow whole-environment-to-HTTP POST
+  chain under ordinary standard-library semantics. Its separate coverage ledger
+  does not establish compilation, reachability or completed network activity.
   No build tools or target code execute.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
 - **VSIX updates:** reuses the existing offline comparison core on a before/after
@@ -143,13 +146,18 @@ These filesystem-backed scans are available through the CLI and opt-in
 `surface: "actions" | "skills" | "rust-go" | "vsix"` and `targetPath` under the server's
 operator-approved roots. The tool follows the existing `audit` tool permission.
 Rust/Go can set `vulnerabilityCheck: false` and explicitly request
-`verifyArtifacts: true` for bounded Cargo acquisition. VSIX uses `targetPath`
+`verifyArtifacts: true` for bounded Cargo/Go acquisition. VSIX uses `targetPath`
 for the after archive and requires `baselinePath` for the before archive; both
 must be regular files under operator-approved roots. Optional `jevReview: "preview"`
 returns references, not source text; `"live"` also requires the existing trusted
 `PKGXRAY_JEV_REVIEW=1`. Source maps, finding snippets and Jev excerpt text are
 removed from MCP output. Callers cannot supply keys, endpoints or trusted test
 options. One surface scan runs at a time per MCP process.
+
+The trusted host binds collection to its selected canonical target and baseline.
+Collectors reject detected path changes; bounded reads also check file identity.
+These consistency checks do not provide an atomic filesystem snapshot or an OS
+sandbox against concurrent filesystem changes.
 
 The PyPI guard accepts `pypiArtifact: "auto" | "sdist" | "wheel"` alongside its
 existing Jev option. The hosted MCP and website do not expose these local scans.
