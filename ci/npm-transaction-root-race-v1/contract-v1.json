@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "4e65eca03dea01547bae3fcdb50734c5140766c6",
+  "scope": "Actual local owned inert temporary FS only; separately compiled trusted C copies with test-only stdin/stdout rendezvous immediately before rename syscall; no product source edits, npm, provider, key or network calls",
+  "instrumentation": "After target preflight and immediately before platform rename: write READY to stdout and await one byte from stdin. Parent creates exact inert competing target then releases helper. Never ship instrumented copy.",
+  "cases": [
+    {
+      "id": "RR001",
+      "variant": "Original atomic NOREPLACE flag retained",
+      "expectedExit": 1,
+      "expectedErrno": "EEXIST",
+      "expectedFilesystem": "Exact source inode/content remains; exact racing target inode/content remains; outside sentinel unchanged"
+    },
+    {
+      "id": "RR002",
+      "variant": "Only atomic NOREPLACE flag replaced by zero",
+      "expectedExit": 0,
+      "expectedFilesystem": "Target becomes exact source inode/content; original target lost; outside unchanged",
+      "expectedQualification": "Frozen preservation expectation fails; mutation detected"
+    }
+  ],
+  "budgets": {
+    "childSeconds": 10,
+    "compileSeconds": 30,
+    "maxOutputBytes": 4096
+  },
+  "linuxProof": false,
+  "powerLossProof": false
+}
