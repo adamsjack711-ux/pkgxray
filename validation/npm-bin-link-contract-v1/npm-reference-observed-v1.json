@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "referenceOnly": true,
+  "readinessGateClaim": false,
+  "node": "v22.23.3",
+  "npm": "10.9.9",
+  "uid": 10001,
+  "networkInterfaces": [
+    "lo"
+  ],
+  "networkSyscallsMeasured": false,
+  "status": [
+    "Uid:\t10001\t10001\t10001\t10001",
+    "Gid:\t10001\t10001\t10001\t10001",
+    "CapInh:\t0000000000000000",
+    "CapPrm:\t0000000000000000",
+    "CapEff:\t0000000000000000",
+    "CapBnd:\t0000000000000000",
+    "CapAmb:\t0000000000000000",
+    "NoNewPrivs:\t1"
+  ],
+  "rows": [
+    {
+      "id": "BR-001",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-001/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:19.234Z",
+        "completedAt": "2026-11-30T04:34:19.470Z",
+        "stdoutSha256": "3de2b4cf483d5123583ad562e0f121561a0f8aaac3a0ca970daeb2477107b80b",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-001/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:19.470Z",
+        "completedAt": "2026-11-30T04:34:19.649Z",
+        "stdoutSha256": "06f4668b812b330f1370858c5075cff2fcf82a7c67f42aeb0838779e9961ebdd",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "@fixture/scoped",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": "./cli.js",
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "ed9b0d79af5ac2ac08ccda82fb516eee69cb7f42633d57c49b1128fe79b1f7b2",
+          "archive": "/tmp/bin-reference-T291Zh/BR-001/archives/0/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "@fixture/scoped": "file:/tmp/bin-reference-T291Zh/BR-001/archives/0/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "@fixture/scoped": "file:/tmp/bin-reference-T291Zh/BR-001/archives/0/archive.tgz"
+            }
+          },
+          "node_modules/@fixture/scoped": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-psInw4GQpS1mW3BfJlqk2Ttw7sxcleK5llliKeKoejd6djAcjTOPdQx1BY31jbomWgE4DR4b2iFzh436odSEfA==",
+            "hasInstallScript": true,
+            "bin": {
+              "scoped": "cli.js"
+            }
+          }
+        }
+      },
+      "links": {
+        "node_modules/.bin/scoped": {
+          "linkText": "../@fixture/scoped/cli.js",
+          "resolved": "node_modules/@fixture/scoped/cli.js"
+        }
+      },
+      "observationOnly": false
+    },
+    {
+      "id": "BR-002",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-002/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:19.652Z",
+        "completedAt": "2026-11-30T04:34:19.840Z",
+        "stdoutSha256": "b21c7777af05aa0b4c4f0d3a4e142a8c7fbc88bedbd0cacf2582d501d30b4866",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-002/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:19.840Z",
+        "completedAt": "2026-11-30T04:34:20.026Z",
+        "stdoutSha256": "026dbb8d36dbc65b7f6d02c4aff461928ddb9ae8d606beef297a1381540eb9b2",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "multi",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "first": "cli.js",
+              "second": "second.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "acd2cbaacb3c0654e666a65ec9b483702fca93a6dcdb58f85fc087b289d0fc3b",
+          "archive": "/tmp/bin-reference-T291Zh/BR-002/archives/0/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "multi": "file:/tmp/bin-reference-T291Zh/BR-002/archives/0/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "multi": "file:/tmp/bin-reference-T291Zh/BR-002/archives/0/archive.tgz"
+            }
+          },
+          "node_modules/multi": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-7Ux8SRu7s4xkGUnVFTOURCEjqqMCsJ6lFBJSUqw+OwMQAZCCQJKdvbKp3BW393jTZz+iRIhVg7AL/KUBokrCxg==",
+            "hasInstallScript": true,
+            "bin": {
+              "first": "cli.js",
+              "second": "second.js"
+            }
+          }
+        }
+      },
+      "links": {
+        "node_modules/.bin/first": {
+          "linkText": "../multi/cli.js",
+          "resolved": "node_modules/multi/cli.js"
+        },
+        "node_modules/.bin/second": {
+          "linkText": "../multi/second.js",
+          "resolved": "node_modules/multi/second.js"
+        }
+      },
+      "observationOnly": false
+    },
+    {
+      "id": "BR-003",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-003/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:20.032Z",
+        "completedAt": "2026-11-30T04:34:20.251Z",
+        "stdoutSha256": "62a5d144449d4ea2d67545be059921733965549cc2fe1f642cf3a815f6103239",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-003/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:20.251Z",
+        "completedAt": "2026-11-30T04:34:20.437Z",
+        "stdoutSha256": "b5428a536236e01c5436109cb24f3816760d65df827600dd317d8c8a6f80617b",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "cli.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "b0d7b63c8b140b7997b66b8a2fe04c38ea69d347c0ddb5ab063beff0095b6419",
+          "archive": "/tmp/bin-reference-T291Zh/BR-003/archives/0/archive.tgz"
+        },
+        {
+          "manifest": {
+            "name": "child",
+            "version": "2.0.0",
+            "dependencies": {},
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "7186453f0eed9736bace7771323389043adc33a3847429f28360d156bb45970f",
+          "archive": "/tmp/bin-reference-T291Zh/BR-003/archives/1/archive.tgz"
+        },
+        {
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0",
+            "dependencies": {
+              "child": "file:/tmp/bin-reference-T291Zh/BR-003/archives/0/archive.tgz"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "9d51c54669b2c087b757fa1b4b963dc8bb1f06ed452a6e03956e9427d563d4fb",
+          "archive": "/tmp/bin-reference-T291Zh/BR-003/archives/2/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "parent": "file:/tmp/bin-reference-T291Zh/BR-003/archives/2/archive.tgz",
+          "child": "file:/tmp/bin-reference-T291Zh/BR-003/archives/1/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "child": "file:/tmp/bin-reference-T291Zh/BR-003/archives/1/archive.tgz",
+              "parent": "file:/tmp/bin-reference-T291Zh/BR-003/archives/2/archive.tgz"
+            }
+          },
+          "node_modules/child": {
+            "version": "2.0.0",
+            "resolved": "file:archives/1/archive.tgz",
+            "integrity": "sha512-q2eHXoAFR3j1dAmIvFmZJQ4qCsL8ngK+Lk3JRqARrZXK9RCVuTP+Ol9bc1PCyBApsoL2iBn2JTlypCtsPrAP2Q==",
+            "hasInstallScript": true
+          },
+          "node_modules/parent": {
+            "version": "1.0.0",
+            "resolved": "file:archives/2/archive.tgz",
+            "integrity": "sha512-+F3QFyfScOT2gfOEcEOrbDZvzfvsQ1O2TioKxldieGWqZuozJf+2SyzimVZ889XbcjGthW0nq6sDtLthm8rm5A==",
+            "hasInstallScript": true,
+            "dependencies": {
+              "child": "file:/tmp/bin-reference-T291Zh/BR-003/archives/0/archive.tgz"
+            }
+          },
+          "node_modules/parent/node_modules/child": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-fqiEnPNrBT1Mz+OA3be7Ugv3yliSVgywHmBhGbLLr8K993Q5BYUGgUzJ0vh1EuH9+x8B5Cr5z/zbPqPlzxH2ww==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "cli.js"
+            }
+          }
+        }
+      },
+      "links": {
+        "node_modules/parent/node_modules/.bin/tool": {
+          "linkText": "../child/cli.js",
+          "resolved": "node_modules/parent/node_modules/child/cli.js"
+        }
+      },
+      "observationOnly": false
+    },
+    {
+      "id": "BR-004",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-004/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:20.442Z",
+        "completedAt": "2026-11-30T04:34:20.646Z",
+        "stdoutSha256": "b064aebf05158cb06f005c52ee4f80504d9b17cc5f0bae9daaa67f8b1846dd86",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-004/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:20.646Z",
+        "completedAt": "2026-11-30T04:34:20.832Z",
+        "stdoutSha256": "337a22bf73dc1b9e2da20cbcbfa8737d1b27d56bd692208155862f0d4cecf6af",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "provider-a",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "cli.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "2ba7df7d38f09c8edd26452a021e7d86ba2965a680f19c89946c103caf21a346",
+          "archive": "/tmp/bin-reference-T291Zh/BR-004/archives/0/archive.tgz"
+        },
+        {
+          "manifest": {
+            "name": "provider-b",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "second.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "80af05fd4456820ce78cfd96a17519571e686965008f01682d025fd75e858452",
+          "archive": "/tmp/bin-reference-T291Zh/BR-004/archives/1/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "provider-a": "file:/tmp/bin-reference-T291Zh/BR-004/archives/0/archive.tgz",
+          "provider-b": "file:/tmp/bin-reference-T291Zh/BR-004/archives/1/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "provider-a": "file:/tmp/bin-reference-T291Zh/BR-004/archives/0/archive.tgz",
+              "provider-b": "file:/tmp/bin-reference-T291Zh/BR-004/archives/1/archive.tgz"
+            }
+          },
+          "node_modules/provider-a": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-O0xXnWUeHtTNUkJLBbA1X2lOzHxefACmkh/QW6xv3SEiEF0W8V9AvA6QrlcS8wbR8K6r9C5iSYQQeUWCH4ijtg==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "node_modules/provider-b": {
+            "version": "1.0.0",
+            "resolved": "file:archives/1/archive.tgz",
+            "integrity": "sha512-vnI0ob8kOktIyJ22e+b1noObICAwKpD7C8BXtfGT+oQAffJTBA4CYU7x30UMAwd/sDYpPEDwty2NjdMGs23C8Q==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "second.js"
+            }
+          }
+        }
+      },
+      "links": {
+        "node_modules/.bin/tool": {
+          "linkText": "../provider-a/cli.js",
+          "resolved": "node_modules/provider-a/cli.js"
+        }
+      },
+      "observationOnly": false
+    },
+    {
+      "id": "BR-005",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-005/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:20.836Z",
+        "completedAt": "2026-11-30T04:34:21.033Z",
+        "stdoutSha256": "30ff6d0651824d8f3ebd3ad421184ece39ec5b48f9064182d5d42adf6879cd7a",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-005/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:21.033Z",
+        "completedAt": "2026-11-30T04:34:21.215Z",
+        "stdoutSha256": "486101311958ef4552330925c8e643dfb03efeafe7e67df775f2f96030efd88f",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "provider-a",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "cli.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "2ba7df7d38f09c8edd26452a021e7d86ba2965a680f19c89946c103caf21a346",
+          "archive": "/tmp/bin-reference-T291Zh/BR-005/archives/0/archive.tgz"
+        },
+        {
+          "manifest": {
+            "name": "provider-b",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "second.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "80af05fd4456820ce78cfd96a17519571e686965008f01682d025fd75e858452",
+          "archive": "/tmp/bin-reference-T291Zh/BR-005/archives/1/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "provider-b": "file:/tmp/bin-reference-T291Zh/BR-005/archives/1/archive.tgz",
+          "provider-a": "file:/tmp/bin-reference-T291Zh/BR-005/archives/0/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "provider-a": "file:/tmp/bin-reference-T291Zh/BR-005/archives/0/archive.tgz",
+              "provider-b": "file:/tmp/bin-reference-T291Zh/BR-005/archives/1/archive.tgz"
+            }
+          },
+          "node_modules/provider-a": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-O0xXnWUeHtTNUkJLBbA1X2lOzHxefACmkh/QW6xv3SEiEF0W8V9AvA6QrlcS8wbR8K6r9C5iSYQQeUWCH4ijtg==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "node_modules/provider-b": {
+            "version": "1.0.0",
+            "resolved": "file:archives/1/archive.tgz",
+            "integrity": "sha512-vnI0ob8kOktIyJ22e+b1noObICAwKpD7C8BXtfGT+oQAffJTBA4CYU7x30UMAwd/sDYpPEDwty2NjdMGs23C8Q==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "second.js"
+            }
+          }
+        }
+      },
+      "links": {
+        "node_modules/.bin/tool": {
+          "linkText": "../provider-a/cli.js",
+          "resolved": "node_modules/provider-a/cli.js"
+        }
+      },
+      "observationOnly": false
+    },
+    {
+      "id": "BR-006",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-006/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:21.220Z",
+        "completedAt": "2026-11-30T04:34:21.431Z",
+        "stdoutSha256": "7d81ea5747f1282fd4f54aa2c2c620bc957213c23b173cdc66dd5cef210f2e92",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-006/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:21.431Z",
+        "completedAt": "2026-11-30T04:34:21.616Z",
+        "stdoutSha256": "a21ea4bc9a3f6ee2f1f9b2835c3309dc991ad21ab8ed60bc1307f5c49daef220",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "cli.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "6fed1b15e1de92143246fb787074c631ea4cc35fd4572af4799e3be8828af8e4",
+          "archive": "/tmp/bin-reference-T291Zh/BR-006/archives/0/archive.tgz"
+        },
+        {
+          "manifest": {
+            "name": "child",
+            "version": "2.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "second.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "fce6c071906564bb53cff734f245249022243e9f93aae3084e1d59f93c0961d9",
+          "archive": "/tmp/bin-reference-T291Zh/BR-006/archives/1/archive.tgz"
+        },
+        {
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0",
+            "dependencies": {
+              "child": "file:/tmp/bin-reference-T291Zh/BR-006/archives/0/archive.tgz"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "86dee8ec6e74558358346ca55268c88058a1dee431161584616487da1382600e",
+          "archive": "/tmp/bin-reference-T291Zh/BR-006/archives/2/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "parent": "file:/tmp/bin-reference-T291Zh/BR-006/archives/2/archive.tgz",
+          "child": "file:/tmp/bin-reference-T291Zh/BR-006/archives/1/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "child": "file:/tmp/bin-reference-T291Zh/BR-006/archives/1/archive.tgz",
+              "parent": "file:/tmp/bin-reference-T291Zh/BR-006/archives/2/archive.tgz"
+            }
+          },
+          "node_modules/child": {
+            "version": "2.0.0",
+            "resolved": "file:archives/1/archive.tgz",
+            "integrity": "sha512-2ZM83zYKT81C1c8ie4zG2gE8rmLQ6lt680QQWPU2GnLTDkC2l+5Lwmf0a468NzpPuJxeszakpmYdapC/YQxDqg==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "second.js"
+            }
+          },
+          "node_modules/parent": {
+            "version": "1.0.0",
+            "resolved": "file:archives/2/archive.tgz",
+            "integrity": "sha512-geRy+pa7boq90bUxcm7EUcHyDNIYIhREZJ+YNT2AlonwkmvwrKsT1WYZqMKCAruxnP2fkCGUnRJZnTG07c1vRg==",
+            "hasInstallScript": true,
+            "dependencies": {
+              "child": "file:/tmp/bin-reference-T291Zh/BR-006/archives/0/archive.tgz"
+            }
+          },
+          "node_modules/parent/node_modules/child": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-//6pVK3RxjZDP18Kk7zW3nFZLEjHlwcDYwJccRZcEMoJAuwi8YOZp8tBOg92JDS9fLC1uT4fwLrP6u4usVvqfA==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "cli.js"
+            }
+          }
+        }
+      },
+      "links": {
+        "node_modules/.bin/tool": {
+          "linkText": "../child/second.js",
+          "resolved": "node_modules/child/second.js"
+        },
+        "node_modules/parent/node_modules/.bin/tool": {
+          "linkText": "../child/cli.js",
+          "resolved": "node_modules/parent/node_modules/child/cli.js"
+        }
+      },
+      "observationOnly": false
+    },
+    {
+      "id": "BR-007",
+      "matchedFrozenReference": true,
+      "scriptsExecuted": 0,
+      "markerAbsent": true,
+      "lockProcess": {
+        "args": [
+          "install",
+          "--package-lock-only",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-007/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:21.619Z",
+        "completedAt": "2026-11-30T04:34:21.809Z",
+        "stdoutSha256": "d5b9641b40a2b96e163420f8d27f02ac52d526c08b0e2504637eb0c887355e49",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "installProcess": {
+        "args": [
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--no-update-notifier",
+          "--cache=/tmp/bin-reference-T291Zh/BR-007/cache"
+        ],
+        "exit": 0,
+        "signal": null,
+        "startedAt": "2026-11-30T04:34:21.809Z",
+        "completedAt": "2026-11-30T04:34:21.986Z",
+        "stdoutSha256": "70cece813e31e3120f32d2501ddf0ec9257d225f62e99e2f2a0b61c6c3f03700",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": ""
+      },
+      "artifacts": [
+        {
+          "manifest": {
+            "name": "missing",
+            "version": "1.0.0",
+            "dependencies": {},
+            "bin": {
+              "tool": "cli.js"
+            },
+            "scripts": {
+              "postinstall": "node lifecycle-marker.js"
+            }
+          },
+          "archiveSha256": "8c4ebe8d137ac1c150382b18ef804a6812fc6ef410ad4f6746728d53fe7856d8",
+          "archive": "/tmp/bin-reference-T291Zh/BR-007/archives/0/archive.tgz"
+        }
+      ],
+      "projectManifest": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "dependencies": {
+          "missing": "file:/tmp/bin-reference-T291Zh/BR-007/archives/0/archive.tgz"
+        },
+        "scripts": {
+          "postinstall": "node absent-root-marker.js"
+        }
+      },
+      "lock": {
+        "name": "inert-reference-project",
+        "version": "1.0.0",
+        "lockfileVersion": 3,
+        "requires": true,
+        "packages": {
+          "": {
+            "name": "inert-reference-project",
+            "version": "1.0.0",
+            "hasInstallScript": true,
+            "dependencies": {
+              "missing": "file:/tmp/bin-reference-T291Zh/BR-007/archives/0/archive.tgz"
+            }
+          },
+          "node_modules/missing": {
+            "version": "1.0.0",
+            "resolved": "file:archives/0/archive.tgz",
+            "integrity": "sha512-FOzpDCSRrTwBTCsH4EbrdgJffXxJuU0CiO3bZwNIIH2KC26kBujqNHW5Jp3wR472bCzzlH9+iOq/8+0s+wbAWw==",
+            "hasInstallScript": true,
+            "bin": {
+              "tool": "cli.js"
+            }
+          }
+        }
+      },
+      "links": {},
+      "observationOnly": true
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "skipped": 0,
+  "hostExecution": {
+    "args": [
+      "run",
+      "--rm",
+      "--pull=never",
+      "-i",
+      "--network",
+      "none",
+      "--user",
+      "10001:10001",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "128",
+      "--memory",
+      "256m",
+      "--tmpfs",
+      "/tmp:rw,nosuid,size=128m,uid=10001,gid=10001,mode=0700",
+      "--entrypoint",
+      "/usr/local/bin/node",
+      "sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+      "-",
+      "--worker"
+    ],
+    "startedAt": "2026-11-30T04:34:18.928Z",
+    "completedAt": "2026-11-30T04:34:22.047Z",
+    "exit": 0,
+    "stdoutSha256": "55de549d9dec8b9c605d23aea8c28c9f997da3d0b2f220fad3a7d53151a54b4d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scriptSha256": "e24fe87b8bcf02f20ab0499f0e24460e35092295eb885efef293368d8fad7413"
+  }
+}

@@ -6,7 +6,8 @@ const sync = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
-const rootSource = path.resolve(__dirname, '..');
+const harnessRoot = path.resolve(__dirname, '..');
+const rootSource = path.resolve(process.env.PKGXRAY_BIN_SOURCE_ROOT || harnessRoot);
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 function sourceBuild(root) {
   const names = ['package.json', 'components/compose/package.json', 'components/compose/LICENSE'];
@@ -22,11 +23,14 @@ function sourceBuild(root) {
 }
 const buildBefore = sourceBuild(rootSource);
 if (process.env.PKGXRAY_BIN_EXPECTED_BUILD) assert.equal(buildBefore, process.env.PKGXRAY_BIN_EXPECTED_BUILD, 'Independent source identity before importing installer');
-const { verifyInstalled } = require('../src/install');
-assert.equal(require('../src/artifact').BUILD_ID, buildBefore);
-const contractPath = path.join(rootSource, 'ci/npm-bin-link-contract-v1/supplement-v1.1.json');
+const { verifyInstalled } = require(path.join(rootSource, 'src/install.js'));
+assert.equal(require(path.join(rootSource, 'src/artifact.js')).BUILD_ID, buildBefore);
+const contractPath = path.join(harnessRoot, 'ci/npm-bin-link-contract-v1/supplement-v1.1.json');
 assert.equal(hash(sync.readFileSync(contractPath)), sync.readFileSync(contractPath.replace('.json', '.sha256'), 'utf8').trim());
 const contract = JSON.parse(sync.readFileSync(contractPath));
+const scopePath = path.join(harnessRoot, 'ci/npm-bin-link-contract-v1/scope-components-v1.json');
+assert.equal(hash(sync.readFileSync(scopePath)), sync.readFileSync(scopePath.replace('.json', '.sha256'), 'utf8').trim());
+contract.cases.push(...JSON.parse(sync.readFileSync(scopePath)).cases);
 async function snapshot(root) {
   const result = {};
   async function walk(rel = '') {

@@ -156,15 +156,33 @@ async function resolveTrustedNpmCli(project, options = {}) {
 }
 
 async function verifyInstalled(root, packages, { requireCompleteTree = false } = {}) {
+  root = await fs.realpath(root);
   const expected = new Map();
   const expectedArtifacts = new Map();
+  const manifestPaths = new Set();
+  const manifestBytes = new Map();
+  const namespaces = new Set();
+  // Consume package identity tuples, rather than matching node_modules text
+  // inside a scope or mistaking a package basename for a container.
+  function binNamespace(location) {
+    const parts = location.split("/");
+    let index = 0, namespace;
+    while (index < parts.length) {
+      if (parts[index] !== "node_modules") throw new Error("Invalid installed package location");
+      namespace = `${parts.slice(0, ++index).join("/")}/.bin`;
+      const name = parts[index]?.startsWith("@") ? parts.slice(index, index + 2).join("/") : parts[index];
+      if (typeof name !== "string" || !NAME.test(name)) throw new Error("Invalid installed package location");
+      index += name.startsWith("@") ? 2 : 1;
+    }
+    return namespace;
+  }
+  const presentPackages = [];
   const installed = [];
   const skipped = [];
   for (const pkg of packages) {
     try { await fs.lstat(path.join(root, pkg.location)); }
     catch (error) {
-      // Signed bundles select an exact complete tree. npm may exit successfully
-      // after omitting an optional package, which cannot satisfy that proof.
+      // Bundle selections require every selected optional as well as required node.
       if (error.code === "ENOENT" && requireCompleteTree) {
         const incomplete = new Error(`Selected package missing after install: ${pkg.location}`);
         incomplete.reason = "INSTALL_TREE_INCOMPLETE";
@@ -175,6 +193,9 @@ async function verifyInstalled(root, packages, { requireCompleteTree = false } =
       throw error;
     }
     installed.push(pkg.location);
+    presentPackages.push(pkg);
+    namespaces.add(binNamespace(pkg.location));
+    if (pkg.files.has("package.json")) manifestPaths.add(`${pkg.location}/package.json`);
     for (const [rel, digest] of pkg.files) {
       const file = `${pkg.location}/${rel}`;
       expected.set(file, digest);
@@ -182,22 +203,27 @@ async function verifyInstalled(root, packages, { requireCompleteTree = false } =
     }
   }
   const seen = new Set();
+  const executableEntries = [];
   async function walk(rel) {
     for (const entry of await fs.readdir(path.join(root, rel), { withFileTypes: true })) {
       const file = `${rel}/${entry.name}`;
       const full = path.join(root, file);
-      if (entry.isDirectory()) await walk(file);
-      else if (entry.isSymbolicLink()) {
-        const target = path.relative(root, await fs.realpath(full)).split(path.sep).join("/");
-        if (path.posix.basename(rel) !== ".bin" || !expected.has(target)) throw new Error(`Unapproved installed link: ${file}`);
-      } else if (entry.isFile()) {
+      if (namespaces.has(rel) || entry.isSymbolicLink()) {
+        // Do not follow executable links (or a forged executable directory).
+        executableEntries.push({ file, full, link: entry.isSymbolicLink() ? await fs.readlink(full) : null });
+      } else if (entry.isDirectory()) await walk(file);
+      else if (entry.isFile()) {
         if (file === "node_modules/.package-lock.json") continue;
-        if (!expected.has(file) || hash(await fs.readFile(full)) !== expected.get(file)) throw new Error(`Unapproved installed bytes: ${file}`);
+        if (!expected.has(file)) throw new Error(`Unapproved installed bytes: ${file}`);
+        const bytes = await fs.readFile(full);
+        if (hash(bytes) !== expected.get(file)) throw new Error(`Unapproved installed bytes: ${file}`);
+        if (manifestPaths.has(file)) manifestBytes.set(file, bytes);
         seen.add(file);
       } else throw new Error(`Unsupported installed entry: ${file}`);
     }
   }
   await walk("node_modules");
+  // Preserve missing-file attribution before evaluating executable declarations.
   for (const file of expected.keys()) if (!seen.has(file)) {
     const incomplete = new Error(`Approved file missing after install: ${file}`);
     if (requireCompleteTree) {
@@ -206,6 +232,60 @@ async function verifyInstalled(root, packages, { requireCompleteTree = false } =
       if (typeof digest === "string" && /^[a-f0-9]{64}$/.test(digest)) incomplete.artifactDigest = digest;
     }
     throw incomplete;
+  }
+  function binFailure(reason, digest) {
+    const error = new Error(reason);
+    error.reason = reason;
+    if (typeof digest === "string" && /^[a-f0-9]{64}$/.test(digest)) error.artifactDigest = digest;
+    return error;
+  }
+  const commands = new Map();
+  for (const pkg of presentPackages) {
+    const bytes = manifestBytes.get(`${pkg.location}/package.json`);
+    // Small callers may supply only a byte inventory. Such an inventory cannot
+    // authorize executable declarations from an unbound lockfile bin field.
+    if (!bytes) {
+      if (pkg.entry.bin !== undefined) throw binFailure("INSTALL_BIN_METADATA_INVALID", pkg.artifactSha256);
+      continue;
+    }
+    let manifest;
+    try {
+      manifest = JSON.parse(bytes);
+      if (!object(manifest)) throw new Error("manifest");
+      validateBin(manifest);
+    } catch { throw binFailure("INSTALL_BIN_METADATA_INVALID", pkg.artifactSha256); }
+    const name = typeof manifest.name === "string" ? manifest.name.split("/").at(-1) : null;
+    const bins = typeof manifest.bin === "string" ? { [name]: manifest.bin } : manifest.bin || {};
+    if (typeof manifest.bin === "string" && (!name || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(name))) {
+      throw binFailure("INSTALL_BIN_METADATA_INVALID", pkg.artifactSha256);
+    }
+    const namespace = binNamespace(pkg.location);
+    for (const [command, target] of Object.entries(bins)) {
+      const file = `${pkg.location}/${path.posix.normalize(target)}`;
+      if (!expected.has(file)) throw binFailure("INSTALL_BIN_TARGET_MISSING", pkg.artifactSha256);
+      const link = `${namespace}/${command}`;
+      if (!commands.has(link)) commands.set(link, { targets: new Set(), digests: new Set() });
+      // npm can choose one provider when legitimate declarations collide in a
+      // namespace. Every permissible winner must declare this exact command.
+      commands.get(link).targets.add(file);
+      commands.get(link).digests.add(pkg.artifactSha256);
+    }
+  }
+  const linked = new Set();
+  for (const entry of executableEntries) {
+    const command = commands.get(entry.file);
+    const target = entry.link === null ? null : path.relative(root, path.resolve(path.dirname(entry.full), entry.link)).split(path.sep).join("/");
+    if (!command || entry.link === null || path.isAbsolute(entry.link) || entry.link.includes("\\") || !command.targets.has(target)) {
+      throw binFailure("INSTALL_BIN_MISMATCH", expectedArtifacts.get(target));
+    }
+    let resolved;
+    try { resolved = path.relative(root, await fs.realpath(entry.full)).split(path.sep).join("/"); }
+    catch { throw binFailure("INSTALL_BIN_MISMATCH", expectedArtifacts.get(target)); }
+    if (resolved !== target) throw binFailure("INSTALL_BIN_MISMATCH", expectedArtifacts.get(target));
+    linked.add(entry.file);
+  }
+  for (const [file, command] of commands) if (!linked.has(file)) {
+    throw binFailure("INSTALL_BIN_MISSING", command.digests.size === 1 ? [...command.digests][0] : null);
   }
   return { installed, skipped };
 }
