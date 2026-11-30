@@ -24,7 +24,7 @@ def asset_hash(path):
    size+=len(b);h.update(b)
  return {'sha256':h.hexdigest(),'bytes':size}
 
-def evaluate(source_root,report_paths=None):
+def evaluate(source_root,report_paths=None,final_assets=True):
  source_root=pathlib.Path(source_root).resolve();cache={};external={};hash_checks=[]
  def retain(p,limit=1024*1024*1024):
   p=pathlib.Path(p).absolute()
@@ -73,8 +73,9 @@ def evaluate(source_root,report_paths=None):
    a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(file);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual['sha256']==expected['sha256']and('bytes'not in expected or actual['bytes']==expected['bytes']),'Required external OS/QEMU bytes changed');expected['bytes']=actual['bytes'];hash_checks.append({'file':file,'phase':'before-publication','startedAt':a,'completedAt':b,**actual})
   for n,b in list(cache.items()):q.need(original_raw(pathlib.Path(n))==b,'Retained input changed')
   q.need(q.build(source_root)==cat['sourceBuildId'],'New source changed')
-  for file,expected in sorted(external.items()):
-   a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(file);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual=={'sha256':expected['sha256'],'bytes':expected['bytes']},'External asset changed before write');hash_checks.append({'file':file,'phase':'final-reread','startedAt':a,'completedAt':b,**actual})
+  if final_assets:
+   for file,expected in sorted(external.items()):
+    a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(file);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual=={'sha256':expected['sha256'],'bytes':expected['bytes']},'External asset changed before write');hash_checks.append({'file':file,'phase':'final-reread','startedAt':a,'completedAt':b,**actual})
   return {'catalogue':cat,'matrix':matrix,'sourceRoot':str(source_root),'profileRoots':{k:str(v)for k,v in profile_roots.items()},'rows':rows,'checked':checked,'cache':cache,'externalAssetsRequired':[{'file':n,**v}for n,v in sorted(external.items())],'externalAssetHashChecks':hash_checks,'astReplay':{'command':args,'startedAt':started,'completedAt':ended,'exitCode':p.returncode,'stdoutSha256':H(p.stdout),'stderrSha256':H(p.stderr)},'starts':starts,'ends':ends}
  finally:q.raw=original_raw
 
@@ -85,7 +86,7 @@ def publish(source_root,controls_path,output):
  q.need(type(controls['passed'])is int and controls['passed']==11 and type(controls['total'])is int and controls['total']==11 and type(controls['skipped'])is int and controls['skipped']==0,'Compiler controls failed');q.need(len(controls['rows'])==11 and len({x['id']for x in controls['rows']})==11,'Control population')
  for e in contract['cases']:
   row=next(x for x in controls['rows']if x['id']==e['id']);q.need(row['variant']==e['variant']and row['actual']==row['expected']==e['expected']and row['passed']is True and row['skipped']is False,'Control outcome')
- result=evaluate(source_root);cache=result['cache']
+ result=evaluate(source_root,final_assets=False);cache=result['cache']
  for name,b in initial.items():q.need(name not in cache or cache[name]==b,'Initial/source bytes changed');cache[name]=b
  now=datetime.datetime.now(datetime.timezone.utc);observed=max(result['ends']);expiry=min(result['starts'])+datetime.timedelta(days=7);q.need(observed<=now<expiry,'Future/expired source evidence')
  q.need(controls['sourceInventorySha256']==H(cache[str(HERE/'compiler-source-inputs-v1.json')]),'Control source inventory changed')
@@ -102,6 +103,10 @@ def publish(source_root,controls_path,output):
    if public.exists():q.need(public.read_bytes()==b,'Public snapshot conflict')
    else:public.write_bytes(b)
   file=str(public.relative_to(ROOT));q.need(file not in attachments or attachments[file]==digest,'Conflicting attachment');attachments[file]=digest;snapshot_rows.append({'originalFile':name,'publicFile':file,'sha256':digest,'bytes':len(b)})
+ # Publication always performs the second actual asset hash pass after the
+ # public byte copies exist; final_assets is never exposed as a CLI bypass.
+ for asset in result['externalAssetsRequired']:
+  a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(asset['file']);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual=={'sha256':asset['sha256'],'bytes':asset['bytes']},'External asset changed during public copy');result['externalAssetHashChecks'].append({'file':asset['file'],'phase':'final-reread-after-public-copy','startedAt':a,'completedAt':b,**actual})
  inventory={'schemaVersion':1,'scope':'Public byte snapshots of full source exports, inert retained fixture files and local compiler inputs. OS/QEMU bytes are NOT embedded; required external assets separately hashed twice and retained in original cache.','sourceRoot':result['sourceRoot'],'sourceProfiles':[],'files':snapshot_rows,'externalAssetsRequired':result['externalAssetsRequired'],'externalAssetHashChecks':result['externalAssetHashChecks'],'externalHashAlgorithm':'Python hashlib.sha256 streamed in4MiB chunks; unique actual paths, before-publication and final-reread','compilerSha256':H(initial[str(HERE/'compile-canary.py')]),'testSha256':H(initial[str(HERE/'test-compile-canary.py')])}
  for kind,root in result['profileRoots'].items():inventory['sourceProfiles'].append({'kind':kind,'root':root,'sourceBuildId':result['matrix'][kind]['sourceBuildId'],'files':[{'relative':str(pathlib.Path(x['originalFile']).relative_to(pathlib.Path(root))),**x}for x in snapshot_rows if pathlib.Path(x['originalFile']).is_relative_to(pathlib.Path(root))]})
  invpath=output/'public-input-inventory.json';invbytes=(json.dumps(inventory,indent=2)+'\n').encode();invpath.write_bytes(invbytes);attachments[str(invpath.relative_to(ROOT))]=H(invbytes)
