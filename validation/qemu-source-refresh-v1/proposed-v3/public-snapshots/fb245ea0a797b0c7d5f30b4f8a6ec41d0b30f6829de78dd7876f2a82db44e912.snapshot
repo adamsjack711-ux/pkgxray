@@ -1,0 +1,4 @@
+const cp=require('node:child_process'),a=require('node:assert/strict');
+const children=[];let denied=false;
+for(let i=0;i<80;i++){const c=cp.spawn('/bin/sleep',['30'],{stdio:'ignore'});children.push(c);c.on('error',e=>{if(e.code==='EAGAIN')denied=true;else throw e;});}
+setTimeout(()=>{for(const c of children)c.kill('SIGKILL');a.ok(denied,'process limit did not deny forks');},1000);

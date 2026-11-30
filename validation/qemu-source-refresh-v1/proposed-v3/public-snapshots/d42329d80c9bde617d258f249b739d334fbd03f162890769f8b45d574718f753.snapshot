@@ -1,0 +1,2 @@
+const a=require('node:assert/strict'),s=require('node:net').connect(443,'2001:db8::1');
+s.on('connect',()=>{throw Error('IPv6 escape');});s.on('error',e=>a.ok(['ENETUNREACH','EHOSTUNREACH','EPERM','EACCES','EADDRNOTAVAIL'].includes(e.code)));
