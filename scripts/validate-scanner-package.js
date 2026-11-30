@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const MODULES = ['src/vsix-scan.js', 'src/cargo-artifacts.js', 'src/cargo-toml-identity.js', 'src/cargo-source-references.js', 'src/go-artifacts.js', 'src/go-source-signals.js', 'src/rust-source-signals.js', 'src/shell-stage-signals.js', 'src/git-object-proof.js', 'src/actions-artifact.js', 'src/actions-large-entrypoints.js', 'src/actions-composite-scripts.js', ...['archive', 'compare', 'worker', 'metadata', 'diff', 'surfaces', 'graph', 'offline', 'jobs'].map(n => `src/vsix/${n}.js`)];
 MODULES.push('src/actions-workflow-flows.js', 'src/cargo-source-roles.js');
 MODULES.push('src/rust-flow-ir.js', 'src/rust-flow-analysis.js');
+MODULES.push('src/actions-input-bindings.js', 'src/actions-input-discovery.js', 'src/actions-input-modules.js', 'src/actions-input-flows.js', 'src/actions-input-flows-core.js');
 const TOOL = 'audit_local_supply_chain_surface';
 function fail(code) { const e = new Error(code); e.code = code; return e; }
 function parseArgs(args) {
