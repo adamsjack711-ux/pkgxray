@@ -14,7 +14,18 @@ function recipe(node,cli,stage,privateRoot){if(!path.isAbsolute(node)||!path.isA
 async function trustedNpm(project,explicit,facts,target){const cli=await require('./install').resolveTrustedNpmCli(project,{explicit}),bytes=await model.readBound(cli,2*1024*1024);let cursor=path.dirname(cli),version;
  for(let i=0;i<5;i++){try{const m=JSON.parse(await model.readBound(path.join(cursor,'package.json')));if(m.name==='npm'){version=m.version;break;}}catch{}const parent=path.dirname(cursor);if(parent===cursor)break;cursor=parent;}
  const identity={...facts,npmVersion:version,npmCliSha256:sha(bytes)};assertRuntime(identity,target);return{cli,identity};}
-async function populate({project,stage,policy,archives,captured,npmCli}){
+async function dispatchNpm(invocation, verifyBeforeNpm, expected) {
+ if(typeof verifyBeforeNpm!=='function')fail('AUTHORITY_CHECK_UNAVAILABLE');
+ let token;try{token=await verifyBeforeNpm();}catch(error){if(error?.reason)throw error;fail('AUTHORITY_CHECK_UNAVAILABLE');}
+ const now=Date.now();
+ if(!token||token.reason!=='STAGE_DISPATCH_AUTHORIZED'||token.bundleSha256!==expected.bundleSha256||token.inputSha256!==expected.inputSha256||!Number.isFinite(Date.parse(token.checkedAt))||Date.parse(token.checkedAt)>now||!Number.isFinite(Date.parse(token.validUntil))||Date.parse(token.validUntil)<=now)fail('AUTHORITY_CHECK_UNAVAILABLE');
+ // This is a decision-time guard, not an atomic wallclock publication primitive.
+ // No await or project hook runs between this guard and dispatch.
+ await require('./bounded-process').runCapture(invocation.command,invocation.args,invocation);
+ return {checkedAt:token.checkedAt,validUntil:token.validUntil};
+}
+async function populate({project,stage,policy,archives,captured,npmCli,verifiedBundleSha256,verifyBeforeNpm}){
+ if(typeof verifyBeforeNpm!=='function'||!/^[a-f0-9]{64}$/.test(verifiedBundleSha256||''))fail('AUTHORITY_CHECK_UNAVAILABLE');
  const facts=runtimeFacts();assertHostRuntime(facts,policy.target);project=await fs.realpath(project);stage=path.resolve(stage);
  const rel=path.relative(project,stage);if(!rel||!rel.startsWith('..'+path.sep)&&rel!=='..')fail('WORKSPACE_PATH_INVALID');
  const tool=await trustedNpm(project,npmCli,facts,policy.target);const helpers=require('./npm-composition-stage');const prepared=await helpers.stageInputs(project,stage,policy,archives,{captured});
@@ -22,9 +33,11 @@ async function populate({project,stage,policy,archives,captured,npmCli}){
  try{
   const packages=[],budget={files:0,bytes:0};
   for(const pkg of prepared.input.packages){const archive=prepared.archives.find(a=>a.location===pkg.location);const verified=await require('./artifact').verifyFile(archive.path,pkg.entry.integrity);if(verified.sha256!==archive.sha256)fail('ARCHIVE_DIGEST_MISMATCH');const extracted=await fs.mkdtemp(path.join(privateRoot,'quarantine','artifact-'));await require('./quarantine').extractTarball(archive.path,extracted);const files=await require('./install').inventory(extracted,budget);if(files.has('npm-shrinkwrap.json'))fail('UNSUPPORTED_INPUT');const manifest=JSON.parse(await model.readBound(path.join(extracted,'package.json')));model.assertArchive(pkg,manifest);packages.push({...pkg,files,artifactSha256:archive.sha256});if((await require('./artifact').verifyFile(archive.path,pkg.entry.integrity)).sha256!==archive.sha256)fail('ARCHIVE_DIGEST_MISMATCH');}
-  const invocation=recipe(process.execPath,tool.cli,stage,privateRoot);await require('./bounded-process').runCapture(invocation.command,invocation.args,invocation);
+  for(const pkg of prepared.input.packages){const archive=prepared.archives.find(a=>a.location===pkg.location);if((await require('./artifact').verifyFile(archive.path,pkg.entry.integrity)).sha256!==archive.sha256)fail('ARCHIVE_DIGEST_MISMATCH');}
+  await trustedNpm(project,tool.cli,runtimeFacts(),policy.target);
+  const invocation=recipe(process.execPath,tool.cli,stage,privateRoot);const dispatchAuthority=await dispatchNpm(invocation,verifyBeforeNpm,{bundleSha256:verifiedBundleSha256,inputSha256:prepared.input.lockfileSha256});
   const afterTool=await trustedNpm(project,tool.cli,runtimeFacts(),policy.target);if(afterTool.cli!==tool.cli)fail('RUNTIME_UNSUPPORTED');await require('./bundle').recheckInputs(project,policy,prepared.input);
-  const result=await helpers.verifyTree(stage,prepared,packages);return{...result,reason:'STAGE_TREE_VERIFIED',stage,prepared,runtime:tool.identity,expectedRunnerImageId:PROFILE.expectedRunnerImageId,installationApproved:false};
+  const result=await helpers.verifyTree(stage,prepared,packages);return{...result,reason:'STAGE_TREE_VERIFIED',stage,prepared,runtime:tool.identity,expectedRunnerImageId:PROFILE.expectedRunnerImageId,dispatchAuthority,installationApproved:false};
  }finally{await fs.rm(privateRoot,{recursive:true,force:true});}
 }
-module.exports={PROFILE,runtimeFacts,assertHostRuntime,assertRuntime,recipe,populate};
+module.exports={PROFILE,runtimeFacts,assertHostRuntime,assertRuntime,recipe,dispatchNpm,populate};

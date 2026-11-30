@@ -24,12 +24,12 @@ function declarations(manifest) {
   return d.map(s => relative(s, true)).sort();
 }
 function matches(pattern, location) { const a=pattern.split('/'), b=location.split('/'); return a.length === b.length && a.every((p,i)=>p === '*' || p === b[i]); }
-function shape(m) {
+function shape(m, registry = false) {
   if (!object(m)) fail('UNSUPPORTED_INPUT');
   for (const field of ['overrides','bundledDependencies','bundleDependencies','engines','engineStrict','devEngines','packageManager']) if (Object.hasOwn(m,field)) fail('UNSUPPORTED_INPUT');
   for (const field of ['dependencies','devDependencies','optionalDependencies','peerDependencies']) {
     if (m[field] !== undefined && !object(m[field])) fail('UNSUPPORTED_INPUT');
-    for (const [name,spec] of Object.entries(m[field] || {})) if (!NAME.test(name) || !range.validRange(spec)) fail('UNSUPPORTED_INPUT');
+    for (const [name,spec] of Object.entries(m[field] || {})) if (!NAME.test(name) || typeof spec !== 'string' || !(registry && field === 'devDependencies') && !range.validRange(spec)) fail('UNSUPPORTED_INPUT');
   }
   if (m.peerDependenciesMeta !== undefined && !object(m.peerDependenciesMeta)) fail('UNSUPPORTED_INPUT');
   for (const [name,meta] of Object.entries(m.peerDependenciesMeta || {})) if (!Object.hasOwn(m.peerDependencies || {},name) || !object(meta) || Object.keys(meta).some(k=>k!=='optional') || typeof meta.optional !== 'boolean') fail('UNSUPPORTED_INPUT');
@@ -113,7 +113,7 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
       const id=packageLocation(location,locations);if (id.name!==firstParty.get(e.resolved).name) fail('FIRST_PARTY_MISMATCH');links[location]=e.resolved;byLocation.set(location,{location:e.resolved,name:id.name,version:firstParty.get(e.resolved).version});continue;
     }
     if (!location.includes('node_modules/')) fail('FIRST_PARTY_MISMATCH');
-    const id=packageLocation(location,locations);shape(e);if (!range.validVersion(e.version) || e.name!==undefined && e.name!==id.name || e.inBundle || e.link!==undefined) fail('UNSUPPORTED_INPUT');
+    const id=packageLocation(location,locations);shape(e,true);if (!range.validVersion(e.version) || e.name!==undefined && e.name!==id.name || e.inBundle || e.link!==undefined) fail('UNSUPPORTED_INPUT');
     let url;try {url=new URL(e.resolved);artifact.integrityEntries(e.integrity);}catch {fail('UNSUPPORTED_INPUT');}
     if (url.protocol!=='https:' || url.username || url.password || url.hash || url.search || !allowedRegistries.includes(url.origin)) fail('UNSUPPORTED_INPUT');
     const p={location,name:id.name,version:e.version,entry:e,namespace:id.namespace};registry.push(p);byLocation.set(location,p);
@@ -193,7 +193,7 @@ async function loadProject(project,policy) {
   return {manifestBytes,lockBytes,packages:composition.registry,manifestSha256:hash(manifestBytes),lockfileSha256:hash(lockBytes),composition};
 }
 function assertArchive(pkg,manifest) {
-  shape(manifest);if(manifest.workspaces!==undefined || manifest.name!==pkg.name || manifest.version!==pkg.version)fail('DEPENDENCY_SET_MISMATCH');
+  shape(manifest,true);if(manifest.workspaces!==undefined || manifest.name!==pkg.name || manifest.version!==pkg.version)fail('DEPENDENCY_SET_MISMATCH');
   for(const field of ['dependencies','optionalDependencies','peerDependencies','peerDependenciesMeta'])if(canonical(manifest[field] || {})!==canonical(pkg.entry[field] || {}))fail('DEPENDENCY_SET_MISMATCH');
   for(const field of ['os','cpu','libc'])if(canonical(manifest[field])!==canonical(pkg.entry[field]))fail('DEPENDENCY_SET_MISMATCH');
   // npm normalizes string bins to the unscoped package command in lockfiles.

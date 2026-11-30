@@ -71,8 +71,8 @@ function optionalRoles(packages, roleEdges) {
     }
   }
 }
-async function policyAt(file) {
-  const p = await json(file, "POLICY_MISSING"); fresh(p, "POLICY_STALE");
+function checkedPolicy(p) {
+  fresh(p, "POLICY_STALE");
   if (p.schemaVersion !== 1 || typeof p.version !== "string" || !Array.isArray(p.allowedRegistries) ||
       !Array.isArray(p.scannerBuilds) || !Array.isArray(p.deniedNames) || !Array.isArray(p.revokedArtifacts) ||
       !Number.isSafeInteger(p.approvalMaxAgeSeconds) || p.approvalMaxAgeSeconds <= 0 || !p.scannerConfig) fail("UNSUPPORTED_INPUT");
@@ -84,6 +84,7 @@ async function policyAt(file) {
     ...(p.dependencyModel === COMPOSITION_MODEL ? { target: p.target } : {}) });
   return p;
 }
+async function policyAt(file) { return checkedPolicy(await json(file, "POLICY_MISSING")); }
 async function inputs(project, policy) {
   if (policy.dependencyModel === COMPOSITION_MODEL) return compositionInputs(project, policy);
   const manifestBytes = await regular(path.join(project, "package.json"));
@@ -352,10 +353,29 @@ async function stage(options) {
   const captured = await inputs(options.project, checked.policy);
   assertCompositionBinding(captured, checked.body);
   const archives = Object.fromEntries(checked.body.dependencies.map(p => [p.location, { path: path.join(options.bundle, 'archives', p.archiveSha256+'.tgz'), sha256: p.archiveSha256 }]));
-  const result = await require('./npm-composition-populate').populate({project:options.project,stage:options.stage,policy:checked.policy,archives,captured,npmCli:options.npmCli});
+  // Closed over independently selected expected inputs. Submitted options cannot
+  // replace this verifier with a callback or a reported approval flag.
+  const verifyBeforeNpm = async () => {
+    const current = await verify(options);
+    if(current.bundleSha256!==checked.bundleSha256||current.inputSha256!==captured.lockfileSha256)fail('DEPENDENCY_SET_MISMATCH');
+    await recheckInputs(options.project,current.policy,captured);
+    const [policyBytes,trustBytes,envelopeBytes]=await Promise.all([regular(options.policy,'POLICY_MISSING'),regular(options.trust,'TRUST_MISSING'),regular(path.join(options.bundle,'manifest.json'),'BUNDLE_MISSING')]);
+    if(hash(envelopeBytes)!==checked.bundleFileSha256)fail('BUNDLE_CHANGED');
+    const policy=checkedPolicy(JSON.parse(policyBytes)),trust=JSON.parse(trustBytes),envelope=JSON.parse(envelopeBytes);
+    fresh(trust,'TRUST_STALE');fresh(envelope.body,'BUNDLE_EXPIRED');
+    if(trust.schemaVersion!==1||!trust.signers||!Array.isArray(trust.revokedBundles))fail('UNSUPPORTED_INPUT');
+    const signer=trust.signers[envelope.signerId];if(!signer)fail('SIGNER_UNKNOWN');if(signer.status!=='active')fail('SIGNER_REVOKED');fresh(signer,'SIGNER_REVOKED');if(trust.revokedBundles.includes(current.bundleSha256))fail('BUNDLE_REVOKED');
+    const {signature,...payload}=envelope;let valid=false;try{const key=crypto.createPublicKey(signer.publicKey);valid=key.asymmetricKeyType==='ed25519'&&crypto.verify(null,Buffer.from(canonical(payload)),key,Buffer.from(signature,'base64'));}catch{}if(!valid)fail('SIGNATURE_INVALID');
+    if(!policy.scannerBuilds.includes(artifact.BUILD_ID)||envelope.body.scannerBuildId!==artifact.BUILD_ID)fail('SCANNER_UNTRUSTED');
+    if(policy.contentSha256!==envelope.body.policySha256||policy.version!==envelope.body.policyVersion||policy.dependencyModel!==COMPOSITION_MODEL)fail('POLICY_MISMATCH');
+    for(const dependency of envelope.body.dependencies){if(policy.deniedNames.includes(dependency.name))fail('DEPENDENCY_DENIED');approvalCheck(dependency,policy,artifact.BUILD_ID);}
+    const deadline=Math.min(Date.parse(policy.validUntil),Date.parse(trust.validUntil),Date.parse(signer.validUntil),Date.parse(envelope.body.validUntil),...envelope.body.dependencies.map(d=>Date.parse(d.approval.issuedAt)+policy.approvalMaxAgeSeconds*1000));
+    return {reason:'STAGE_DISPATCH_AUTHORIZED',bundleSha256:current.bundleSha256,inputSha256:current.inputSha256,checkedAt:new Date().toISOString(),validUntil:new Date(deadline).toISOString()};
+  };
+  const result = await require('./npm-composition-populate').populate({project:options.project,stage:options.stage,policy:checked.policy,archives,captured,npmCli:options.npmCli,verifiedBundleSha256:checked.bundleSha256,verifyBeforeNpm});
   const current = await verify(options);
   await recheckInputs(options.project, current.policy, captured);
-  return {reason:'STAGE_TREE_VERIFIED',stage:result.stage,dependencyTreeSha256:result.dependencyTreeSha256,installed:result.installed,excluded:result.excluded,bundleSha256:current.bundleSha256,inputSha256:current.inputSha256,runtime:result.runtime,expectedRunnerImageId:result.expectedRunnerImageId,installationApproved:false};
+  return {reason:'STAGE_TREE_VERIFIED',stage:result.stage,dependencyTreeSha256:result.dependencyTreeSha256,installed:result.installed,excluded:result.excluded,bundleSha256:current.bundleSha256,inputSha256:current.inputSha256,runtime:result.runtime,dispatchAuthority:result.dispatchAuthority,expectedRunnerImageId:result.expectedRunnerImageId,installationApproved:false};
 }
 async function install(options) {
   const checked = await verify(options);
