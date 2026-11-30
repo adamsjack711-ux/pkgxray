@@ -1,0 +1,2553 @@
+{
+  "schemaVersion": 1,
+  "scope": "ActualtrustedCpureFSmacOSprimitive reason+completefrozenFS/inode/type/link/outsidepreservation assertions; notLinuxkernel/powerloss/hostilewriterproof",
+  "tool": {
+    "binary": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-pemg6q/transaction-rename",
+    "sha256": "50db5abe9c7b22c2e9b44438c7da2583da539582efde09d4a18cfb5fb055cedb",
+    "compiler": "/usr/bin/cc",
+    "compilerRealPath": "/usr/bin/cc",
+    "compilerSha256": "21df4f5520528e31b8632cfb3b4b57a3f2a33126693828bf69d1976f537aaec7",
+    "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "argv": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-workspace-composition/src/transaction-rename.c",
+      "-o",
+      "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-pemg6q/transaction-rename"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "HOME": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-pemg6q",
+      "TMPDIR": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-pemg6q"
+    },
+    "compileExit": 0,
+    "compileStdout": "",
+    "compileStderr": "",
+    "sourceSha256": "9db87d16a3980587aa0fb88823b86fa69f35dc2ef1abcb28c35b4a2b5a811b65",
+    "platform": "darwin",
+    "arch": "arm64",
+    "hostNode": "v26.8.2"
+  },
+  "passed": 19,
+  "total": 19,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "RB001",
+      "expected": "OK",
+      "actual": "OK",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309107",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309108",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309104",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309105",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309107",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309106",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": null,
+        "target": {
+          "device": "16777231",
+          "inode": "33309107",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309108",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309104",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309105",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309106",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309107",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            }
+          }
+        }
+      },
+      "stdout": "{\"ok\":true,\"device\":\"16777231\",\"inode\":\"33309107\"}\n",
+      "stderr": ""
+    },
+    {
+      "id": "RB002",
+      "expected": "OK",
+      "actual": "OK",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309114",
+          "mode": 493,
+          "links": "3",
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33309115",
+              "mode": 420,
+              "links": "1",
+              "type": "regular",
+              "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+            }
+          }
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309116",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309110",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309111",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309114",
+                  "mode": 493,
+                  "links": "3",
+                  "type": "directory",
+                  "entries": {
+                    "file": {
+                      "device": "16777231",
+                      "inode": "33309115",
+                      "mode": 420,
+                      "links": "1",
+                      "type": "regular",
+                      "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                    }
+                  }
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309112",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": null,
+        "target": {
+          "device": "16777231",
+          "inode": "33309114",
+          "mode": 493,
+          "links": "3",
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33309115",
+              "mode": 420,
+              "links": "1",
+              "type": "regular",
+              "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+            }
+          }
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309116",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309110",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309111",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309112",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309114",
+                  "mode": 493,
+                  "links": "3",
+                  "type": "directory",
+                  "entries": {
+                    "file": {
+                      "device": "16777231",
+                      "inode": "33309115",
+                      "mode": 420,
+                      "links": "1",
+                      "type": "regular",
+                      "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "stdout": "{\"ok\":true,\"device\":\"16777231\",\"inode\":\"33309114\"}\n",
+      "stderr": ""
+    },
+    {
+      "id": "RB003",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309120",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309121",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309122",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309117",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309118",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309120",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309119",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309121",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+                }
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309120",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309121",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309122",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309117",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309118",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309120",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309119",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309121",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+                }
+              }
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB004",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309126",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309127",
+          "mode": 493,
+          "links": "3",
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33309128",
+              "mode": 420,
+              "links": "1",
+              "type": "regular",
+              "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+            }
+          }
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309129",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309123",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309124",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309126",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309125",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309127",
+                  "mode": 493,
+                  "links": "3",
+                  "type": "directory",
+                  "entries": {
+                    "file": {
+                      "device": "16777231",
+                      "inode": "33309128",
+                      "mode": 420,
+                      "links": "1",
+                      "type": "regular",
+                      "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309126",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309127",
+          "mode": 493,
+          "links": "3",
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33309128",
+              "mode": 420,
+              "links": "1",
+              "type": "regular",
+              "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+            }
+          }
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309129",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309123",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309124",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309126",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309125",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309127",
+                  "mode": 493,
+                  "links": "3",
+                  "type": "directory",
+                  "entries": {
+                    "file": {
+                      "device": "16777231",
+                      "inode": "33309128",
+                      "mode": 420,
+                      "links": "1",
+                      "type": "regular",
+                      "sha256": "ca0b4a30d70f552dac6e79ac402e387dfd8ff06dd8bfa25d5a783c1299511e71"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB005",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309133",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309134",
+          "mode": 493,
+          "links": "2",
+          "type": "directory",
+          "entries": {}
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309135",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309130",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309131",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309133",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309132",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309134",
+                  "mode": 493,
+                  "links": "2",
+                  "type": "directory",
+                  "entries": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309133",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309134",
+          "mode": 493,
+          "links": "2",
+          "type": "directory",
+          "entries": {}
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309135",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309130",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309131",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309133",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309132",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309134",
+                  "mode": 493,
+                  "links": "2",
+                  "type": "directory",
+                  "entries": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB006",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309139",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309140",
+          "mode": 493,
+          "links": "1",
+          "type": "symlink",
+          "linkText": "../a/source"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309141",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309136",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309137",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309139",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309138",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309140",
+                  "mode": 493,
+                  "links": "1",
+                  "type": "symlink",
+                  "linkText": "../a/source"
+                }
+              }
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309139",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33309140",
+          "mode": 493,
+          "links": "1",
+          "type": "symlink",
+          "linkText": "../a/source"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33309141",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309136",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309137",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309139",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309138",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "target": {
+                  "device": "16777231",
+                  "inode": "33309140",
+                  "mode": 493,
+                  "links": "1",
+                  "type": "symlink",
+                  "linkText": "../a/source"
+                }
+              }
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB007",
+      "expected": "ELOOP",
+      "actual": "ELOOP",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309147",
+          "mode": 493,
+          "links": "1",
+          "type": "symlink",
+          "linkText": "real"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309148",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309142",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309143",
+              "mode": 493,
+              "links": "4",
+              "type": "directory",
+              "entries": {
+                "real": {
+                  "device": "16777231",
+                  "inode": "33309146",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                },
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309147",
+                  "mode": 493,
+                  "links": "1",
+                  "type": "symlink",
+                  "linkText": "real"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309144",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309147",
+          "mode": 493,
+          "links": "1",
+          "type": "symlink",
+          "linkText": "real"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309148",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309142",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309143",
+              "mode": 493,
+              "links": "4",
+              "type": "directory",
+              "entries": {
+                "real": {
+                  "device": "16777231",
+                  "inode": "33309146",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                },
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309147",
+                  "mode": 493,
+                  "links": "1",
+                  "type": "symlink",
+                  "linkText": "real"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309144",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=62\n"
+    },
+    {
+      "id": "RB008",
+      "expected": "ELOOP",
+      "actual": "ELOOP",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309152",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309154",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309149",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309150",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309152",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309151",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "source-alias": {
+              "device": "16777231",
+              "inode": "33309153",
+              "mode": 493,
+              "links": "1",
+              "type": "symlink",
+              "linkText": "a"
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309152",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309154",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309149",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309150",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309152",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309151",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "source-alias": {
+              "device": "16777231",
+              "inode": "33309153",
+              "mode": 493,
+              "links": "1",
+              "type": "symlink",
+              "linkText": "a"
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=62\n"
+    },
+    {
+      "id": "RB009",
+      "expected": "ELOOP",
+      "actual": "ELOOP",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309158",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309160",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309155",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309156",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309158",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309157",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "target-alias": {
+              "device": "16777231",
+              "inode": "33309159",
+              "mode": 493,
+              "links": "1",
+              "type": "symlink",
+              "linkText": "b"
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309158",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309160",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309155",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309156",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309158",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309157",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "target-alias": {
+              "device": "16777231",
+              "inode": "33309159",
+              "mode": 493,
+              "links": "1",
+              "type": "symlink",
+              "linkText": "b"
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=62\n"
+    },
+    {
+      "id": "RB010",
+      "expected": "EINVAL",
+      "actual": "EINVAL",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309161",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309162",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309164",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309163",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309165",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309161",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309162",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309164",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309163",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309161",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309162",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309164",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309163",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309165",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309161",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309162",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309164",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309163",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=22\n"
+    },
+    {
+      "id": "RB011",
+      "expected": "ESTALE",
+      "actual": "ESTALE",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309169",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309170",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309166",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309167",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309169",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309168",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309169",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309170",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309166",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309167",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309169",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309168",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=70\n"
+    },
+    {
+      "id": "RB012",
+      "expected": "ENOENT",
+      "actual": "ENOENT",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": null,
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309175",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309171",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309172",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309174",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309173",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": null,
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309175",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309171",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309172",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309174",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309173",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=2\n"
+    },
+    {
+      "id": "RB013",
+      "expected": "ENOTDIR",
+      "actual": "ENOTDIR",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "type": "unresolved",
+          "code": "ENOTDIR"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309181",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309176",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309177",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309179",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309178",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "not-directory": {
+              "device": "16777231",
+              "inode": "33309180",
+              "mode": 420,
+              "links": "1",
+              "type": "regular",
+              "sha256": "a980343b97b2998489510772983316be705b2f0c026de57bcba57b4f15da5af9"
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "type": "unresolved",
+          "code": "ENOTDIR"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309181",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309176",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309177",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309179",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309178",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            },
+            "not-directory": {
+              "device": "16777231",
+              "inode": "33309180",
+              "mode": 420,
+              "links": "1",
+              "type": "regular",
+              "sha256": "a980343b97b2998489510772983316be705b2f0c026de57bcba57b4f15da5af9"
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=20\n"
+    },
+    {
+      "id": "RB014",
+      "expected": "TX_CONTEXT_INVALID",
+      "actual": "TX_CONTEXT_INVALID",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309185",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309186",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309182",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309183",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309185",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "altered-broker": {
+              "device": "16777231",
+              "inode": "33309187",
+              "mode": 448,
+              "links": "1",
+              "type": "regular",
+              "sha256": "c7a3f9a8d7258c58f723635f77cfbcbebeaee0ce6f815fda8c9199ef79f96b7b"
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309184",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309185",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309186",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309182",
+          "mode": 493,
+          "links": "5",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309183",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309185",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "altered-broker": {
+              "device": "16777231",
+              "inode": "33309187",
+              "mode": 448,
+              "links": "1",
+              "type": "regular",
+              "sha256": "c7a3f9a8d7258c58f723635f77cfbcbebeaee0ce6f815fda8c9199ef79f96b7b"
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309184",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "RB015",
+      "expected": "TX_CONTEXT_INVALID",
+      "actual": "TX_CONTEXT_INVALID",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309191",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309192",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309188",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309189",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309191",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309190",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309191",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309192",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309188",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309189",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309191",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309190",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "RB016",
+      "expected": "EINVAL",
+      "actual": "EINVAL",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309196",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309197",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309193",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309194",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309196",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309195",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309196",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309197",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309193",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309194",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309196",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309195",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=22\n"
+    },
+    {
+      "id": "RB017",
+      "expected": "ENOENT",
+      "actual": "ENOENT",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": null,
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309202",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309198",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309199",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309201",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309200",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": null,
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309202",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309198",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309199",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309201",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309200",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=2\n"
+    },
+    {
+      "id": "RB018",
+      "expected": "EMLINK",
+      "actual": "EMLINK",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309206",
+          "mode": 420,
+          "links": "2",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309209",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309203",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309204",
+              "mode": 493,
+              "links": "4",
+              "type": "directory",
+              "entries": {
+                "hardlink": {
+                  "device": "16777231",
+                  "inode": "33309206",
+                  "mode": 420,
+                  "links": "2",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                },
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309206",
+                  "mode": 420,
+                  "links": "2",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309205",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309206",
+          "mode": 420,
+          "links": "2",
+          "type": "regular",
+          "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309209",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309203",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309204",
+              "mode": 493,
+              "links": "4",
+              "type": "directory",
+              "entries": {
+                "hardlink": {
+                  "device": "16777231",
+                  "inode": "33309206",
+                  "mode": 420,
+                  "links": "2",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                },
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309206",
+                  "mode": 420,
+                  "links": "2",
+                  "type": "regular",
+                  "sha256": "404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309205",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=31\n"
+    },
+    {
+      "id": "RB019",
+      "expected": "EINVAL",
+      "actual": "EINVAL",
+      "passed": true,
+      "skipped": false,
+      "filesystemChecked": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309214",
+          "mode": 420,
+          "links": "1",
+          "type": "FIFO"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309215",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309210",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309211",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309214",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "FIFO"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309212",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33309214",
+          "mode": 420,
+          "links": "1",
+          "type": "FIFO"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33309215",
+          "mode": 420,
+          "links": "1",
+          "type": "regular",
+          "sha256": "550a1db2e94afacbb1eed3dbdb862ac70f228d32b3978239c429e3e3f1df4940"
+        },
+        "caseTree": {
+          "device": "16777231",
+          "inode": "33309210",
+          "mode": 493,
+          "links": "4",
+          "type": "directory",
+          "entries": {
+            "a": {
+              "device": "16777231",
+              "inode": "33309211",
+              "mode": 493,
+              "links": "3",
+              "type": "directory",
+              "entries": {
+                "source": {
+                  "device": "16777231",
+                  "inode": "33309214",
+                  "mode": 420,
+                  "links": "1",
+                  "type": "FIFO"
+                }
+              }
+            },
+            "b": {
+              "device": "16777231",
+              "inode": "33309212",
+              "mode": 493,
+              "links": "2",
+              "type": "directory",
+              "entries": {}
+            }
+          }
+        }
+      },
+      "stdout": "",
+      "stderr": "ERRNO=22\n"
+    }
+  ]
+}
