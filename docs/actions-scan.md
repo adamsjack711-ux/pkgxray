@@ -33,7 +33,7 @@ The scanner handles a bounded subset of block-mapping YAML with single-line
 plain/quoted scalars and run block scalars. Flow collections, anchors, aliases,
 multiline action references, complex quoted escapes, and other unsupported syntax
 produce visible coverage reasons. It is not a general YAML parser. Remote actions, downloaded scripts, containers, repository settings, secret
-policy, JavaScript imports/dependencies and runtime behavior are not transitively
+policy, general JavaScript imports/dependencies and runtime behavior are not transitively
 audited. Local reference collection is described below. Names are not checked against a trusted catalog, so this
 slice makes no typosquat or publisher-identity claims.
 
@@ -85,6 +85,23 @@ admission or resolved local-action references. A workflow named `action.yml`
 does not gain action authority from its basename; dual-role requests stay
 unresolved. The collected `workflowFiles`/`actionFiles` ledgers preserve these
 roles separately from Node `runtimeFiles`.
+
+The declared-input extension connects supported action metadata, caller origins,
+bounded lexical JavaScript value flow and four conditional sink roles: shell
+command, executable path, explicit interpreter code argument and secret-context
+outbound request body. It supports a bounded literal relative CJS/ESM import
+subset with captured module-format context, not package/dependency loading.
+Caller linkage requires the exact privately verified selected-action context;
+ordinary local scans do not acquire revision authority. A separate SDK-only
+`expectedActionGitRevision`/`actionGitObjectProof` pair verifies selected action
+metadata, runtime/import and configuration bytes independently of the caller
+workflow snapshot. The existing all-source proof pair remains separate.
+Unsupported syntax, contexts, ambiguous loader behavior and exhausted bounds
+remain explicit gaps; original selected text alone reaches Jev. Read the
+[declared scope, proof ordering and interpreter limitations](experimental/actions-input-flow-design.md)
+before consuming these medium, conditional REVIEW facts. They do not establish
+actual input values, path feasibility for arbitrary JavaScript, execution,
+network delivery or malicious intent, and never authorize installation.
 
 For JavaScript actions with a recognized `runs.using`, literal `main`, `pre` and
 `post` `.js`/`.cjs`/`.mjs` candidates are read relative to the action directory.

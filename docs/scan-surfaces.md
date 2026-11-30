@@ -81,7 +81,11 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   event interpolation and download-to-interpreter commands. Literal local actions
   and reusable workflows are traced within shared source limits; supported JS
   main/pre/post entrypoints, composite action declarations and Dockerfiles reach
-  static analysis and Jev selection. Remote actions, imports, container contents,
+  static analysis and Jev selection. A bounded declared-input AST extension
+  connects supported bindings, relative CJS/ESM imports, mutation/control flow
+  and four conditional sink roles; selected-action Git proof authority is
+  SDK-only. [Scope and limitations](experimental/actions-input-flow-design.md).
+  Remote actions, general package imports, container contents,
   unsupported YAML constructs and name ownership remain unmodeled.
   Explicit `--inspect-large-entrypoints` adds separate bounded large Node
   main/pre/post text inspection in an offline worker. Default limits stay intact;
