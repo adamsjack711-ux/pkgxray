@@ -376,6 +376,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const stat = await fs.lstat(requested);
   if (!stat.isFile() && !stat.isDirectory()) throw new Error("Rust/Go scan requires a regular manifest or project directory, not a link/special file");
   const root = await fs.realpath(stat.isDirectory() ? requested : path.dirname(requested));
+  if (options.expectedRootPath !== undefined && root !== options.expectedRootPath) throw new Error("Canonical source root changed before collection");
   const explicit = stat.isFile() ? path.basename(requested) : null;
   const { sourceFiles, sourceCoverage } = await collectProject(root, explicit, limits, options.signal);
   const present = new Set(sourceCoverage.manifestsPresent || Object.keys(sourceFiles));

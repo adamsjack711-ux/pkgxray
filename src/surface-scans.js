@@ -1,6 +1,14 @@
 "use strict";
 
+const fs = require("node:fs/promises");
+const path = require("node:path");
 const SURFACES = Object.freeze(["actions", "skills", "rust-go", "vsix"]);
+async function canonicalInput(value, expected) {
+  if (expected !== undefined && (typeof expected !== "string" || !path.isAbsolute(expected) || path.resolve(expected) !== expected)) throw new Error("Invalid canonical source constraint");
+  const canonical = await fs.realpath(path.resolve(value));
+  if (expected !== undefined && canonical !== expected) throw new Error("Authorized source path changed before collection");
+  return canonical;
+}
 async function scanLocalSurface(surface, targetPath, options = {}) {
   options.signal?.throwIfAborted();
   if (!SURFACES.includes(surface)) throw new Error("surface must be actions, skills, rust-go or vsix");
@@ -9,10 +17,14 @@ async function scanLocalSurface(surface, targetPath, options = {}) {
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
   if (options.inspectLargeEntrypoints === true && surface !== "actions") throw new Error("inspectLargeEntrypoints is supported only for actions");
   if (options.baselinePath !== undefined && surface !== "vsix") throw new Error("baselinePath is supported only for vsix");
-  targetPath = await require("node:fs/promises").realpath(require("node:path").resolve(targetPath));
+  targetPath = await canonicalInput(targetPath, options.expectedTargetPath);
+  const stat = await fs.lstat(targetPath);
+  if (!stat.isFile() && !stat.isDirectory()) throw new Error("Source target changed or is not a regular file or directory");
+  options = { ...options, expectedTargetPath: targetPath, expectedRootPath: stat.isDirectory() ? targetPath : path.dirname(targetPath) };
   if (surface === "vsix") {
     if (typeof options.baselinePath !== "string" || !options.baselinePath) throw new Error("vsix requires a baselinePath");
-    options = { ...options, baselinePath: await require("node:fs/promises").realpath(require("node:path").resolve(options.baselinePath)) };
+    const baselinePath = await canonicalInput(options.baselinePath, options.expectedBaselinePath);
+    options = { ...options, baselinePath, expectedBaselinePath: baselinePath };
   }
   let result;
   // Lazy loading keeps unrelated startup paths and the browser bundle intact.

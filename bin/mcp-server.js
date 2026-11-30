@@ -717,7 +717,7 @@ async function handleRequest(request, signal) {
         const { scanLocalSurface, publicSurfaceResult } = require("../src/surface-scans");
         // Jev is invoked here so operator gating and source redaction match
         // existing MCP tools; trusted review options never come from callers.
-        const scan = await scanLocalSurface(args.surface, args.targetPath, { vulnerabilityCheck: args.vulnerabilityCheck, ...(args.verifyArtifacts !== undefined ? {verifyArtifacts:args.verifyArtifacts} : {}), ...(args.inspectLargeEntrypoints !== undefined ? {inspectLargeEntrypoints:args.inspectLargeEntrypoints} : {}), ...(args.baselinePath ? {baselinePath:args.baselinePath} : {}), signal });
+        const scan = await scanLocalSurface(args.surface, args.targetPath, { expectedTargetPath: args.targetPath, vulnerabilityCheck: args.vulnerabilityCheck, ...(args.verifyArtifacts !== undefined ? {verifyArtifacts:args.verifyArtifacts} : {}), ...(args.inspectLargeEntrypoints !== undefined ? {inspectLargeEntrypoints:args.inspectLargeEntrypoints} : {}), ...(args.baselinePath ? {baselinePath:args.baselinePath,expectedBaselinePath:args.baselinePath} : {}), signal });
         if (args.jevReview) scan.jevReview = await require("../src/jev-review").reviewWithJev(
           { sourceFiles: scan.sourceFiles, sourceCoverage: scan.sourceCoverage }, scan.report,
           { dryRun: args.jevReview === "preview", signal });

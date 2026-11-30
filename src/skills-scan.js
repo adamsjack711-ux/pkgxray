@@ -35,6 +35,7 @@ async function scanAgentSkills(projectPath, options = {}) {
   const root = path.resolve(projectPath);
   if (!(await fs.lstat(root)).isDirectory()) throw new Error("Skill scan root must be a directory, not a link");
   const canonicalRoot = await fs.realpath(root);
+  if (options.expectedRootPath !== undefined && canonicalRoot !== options.expectedRootPath) throw new Error("Canonical source root changed before collection");
   if (canonicalRoot !== root) throw new Error("Skill scan root must not traverse filesystem links");
   const maxEntries = limit(options.maxEntries, 5000, 20000);
   const maxFiles = limit(options.maxFiles, 300, 1000);

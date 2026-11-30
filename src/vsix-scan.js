@@ -13,12 +13,13 @@ const { authorizationFor } = require("./approval-policy");
 const comparisons = new Comparisons();
 const SEMANTIC_GAP = "VSIX publisher trust, extension-host behavior, native code, transitive dependencies and runtime downloads are not fully verified";
 
-async function capture(file, signal) {
+async function capture(file, signal, expected) {
   if (typeof file !== "string" || !file || file.includes("\0")) throw new Error("VSIX scan requires two local archive paths");
   signal?.throwIfAborted();
   const requested = path.resolve(file);
   if (!(await fs.lstat(requested)).isFile()) throw new Error("VSIX input must be a regular file, not a link or special file");
   const canonical = await fs.realpath(requested);
+  if (expected !== undefined && canonical !== expected) throw new Error("Authorized archive path changed before collection");
   const bytes = await readVsixBytes(canonical);
   signal?.throwIfAborted();
   return bytes;
@@ -78,7 +79,7 @@ function comparisonSummary(comparison) {
 
 async function scanVsixUpdate(beforePath, afterPath, options = {}) {
   if (![undefined, "preview", "live"].includes(options.jevReview)) throw new Error("jevReview must be preview or live");
-  const before = await capture(beforePath, options.signal), after = await capture(afterPath, options.signal);
+  const before = await capture(beforePath, options.signal, options.expectedBaselinePath), after = await capture(afterPath, options.signal, options.expectedTargetPath);
   let comparison;
   try { comparison = await comparisons.run(before, after, { signal: options.signal }); }
   catch {

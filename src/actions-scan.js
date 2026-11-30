@@ -452,6 +452,7 @@ async function scanGithubActions(projectPath, options = {}) {
   const requested = path.resolve(projectPath);
   if (!(await fs.lstat(requested)).isDirectory()) throw new Error("Project root must be a real directory, not a symlink");
   const root = await fs.realpath(requested);
+  if (options.expectedRootPath !== undefined && root !== options.expectedRootPath) throw new Error("Canonical source root changed before collection");
   const sourceFiles = Object.create(null), reasons = [];
   let totalBytes = 0, skippedFiles = 0;
   const workflows = path.join(root, ".github", "workflows");
