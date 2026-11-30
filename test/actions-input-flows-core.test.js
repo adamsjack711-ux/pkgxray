@@ -76,6 +76,26 @@ test("inherited object/array and opaque request properties are gaps, while real 
  assert.deepEqual(roles(run(cp+`const o={};o.toString=${input};cp.exec(o.toString);`)),["shell-command"]);
 });
 
+test("known CJS/runtime and standard API result shapes are not guessed undefined",()=>{
+ const moduleShape=run(cp+`if(module.filename===undefined)cp.exec(${input});`);noFacts(moduleShape);gap(moduleShape,"unknown-property");
+ for(const condition of ["__dirname===undefined","__filename===undefined","!__dirname","typeof process.env.INPUT_COMMAND===undefined",`String(${input})===undefined`,`('prefix'+${input})===undefined`,`JSON.stringify({value:${input}})===undefined`,`cp.spawn('inert-tool',[])===undefined`,`fetch('https://example.invalid/inert',{method:'POST',body:'public'})===undefined`])noFacts(run(cp+`if(${condition})cp.exec(${input});`));
+ const backpressure=run(cp+`const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST'});if(!req.write('public'))cp.exec(${input});`);assert.deepEqual(roles(backpressure),["shell-command"]);
+});
+
+test("input string-or-undefined type guards and non-NaN alias identity preserve feasible sink types",()=>{
+ for(const guard of ["x===undefined","undefined===x","typeof x==='undefined'","'undefined'===typeof x","typeof x==='number'","x!==x","x!=x"]){const r=run(cp+`const x=${input};if(${guard})cp.exec(x);`);noFacts(r);}
+ for(const guard of ["x!==undefined","undefined!==x","typeof x==='string'","x===x","x==x"]){assert.deepEqual(roles(run(cp+`const x=${input};if(${guard})cp.exec(x);`)),["shell-command"],guard);}
+ for(const derive of [`String(${input})`,`'prefix'+${input}`,`JSON.stringify({value:${input}})`,`JSON.stringify(${input})`])noFacts(run(cp+`const x=${derive};const y=x;if(x!==y)cp.exec(x);`));
+ for(const derive of [`${input}+undefined`,`${input}+process.env.INPUT_FLAG`]){const r=run(cp+`const x=${derive};if(x!==x)cp.exec(x);`);noFacts(r);gap(r,"unknown-transform");}
+ noFacts(run(cp+`const x=${input};if(x===NaN)cp.exec(x);`));
+ const absentJSON=run(`const token=${secret};if(typeof token==='undefined')fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify({token,other:${input}})});`,{bindings:{token:"secret-context",command:"event-untrusted"}});noFacts(absentJSON);
+ const absentArray=run(`const token=${secret};if(token===undefined)fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify([token,${input}])});`,{bindings:{token:"secret-context",command:"event-untrusted"}});noFacts(absentArray);
+ noFacts(run(cp+`const x=${input};if(x!==undefined&&x===undefined)cp.exec(x);`));
+ noFacts(run(cp+`const x=${input};if(x==='left'&&x==='right')cp.exec(x);`));
+ noFacts(run(cp+`function guard(x){if(typeof x==='undefined')cp.exec(x);}guard(${input});`));
+ assert.deepEqual(roles(run(cp+`function guard(x){if(typeof x==='string')cp.exec(x);}guard(${input});`)),["shell-command"]);
+});
+
 test("literal-dead code, early returns, branch-local aliases and overwritten values do not manufacture flow",()=>{
  noFacts(run(cp+`if(false)cp.exec(${input});function dormant(){cp.exec(${input});}`));
  noFacts(run(cp+`function choose(x){return 'public';cp.exec(x);}choose(${input});`));
@@ -132,6 +152,11 @@ test("only sensitive configured input body data reaches outbound body facts, nev
  for(const expression of [`JSON.stringify({value:${secret}},[])`,`JSON.stringify({get value(){return ${secret};}})`,`JSON.stringify({toJSON(){return ${secret};}})`]){const r=run(body.replace(secret,expression),{origin:"secret-context"});noFacts(r);assert.ok(Object.values(r.coverage.gapCounts).some(Boolean));}
 });
 
+test("BigInt nested in modeled JSON cannot bypass stringify failure through an unknown input field",()=>{
+ for(const object of [`{token:${secret},n:1n}`,`{token:${secret},nested:{n:1n}}`,`{token:${secret},nested:[1n]}`,`[${secret},{nested:[1n]}]`]){const r=run(`fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify(${object})});`,{origin:"secret-context"});noFacts(r);gap(r,"unknown-transform");}
+ for(const object of [`{token:${secret},n:1}`,`{token:${secret},nested:{n:'1'}}`,`[${secret},{nested:[1]}]`])assert.deepEqual(roles(run(`fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify(${object})});`,{origin:"secret-context"})),["request-body"]);
+});
+
 test("captured Node request handles preserve body aliases, encoding and end-state without transport execution",()=>{
  for(const protocol of ["http","https"]){const source=`const net=require('node:${protocol}');const req=net.request('${protocol}://example.invalid/inert',{method:'POST'});const alias=req;alias.write(${secret},'utf8');req.end();`;assert.deepEqual(roles(run(source,{origin:"secret-context"})),["request-body"]);}
  noFacts(run(`const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST',headers:{Authorization:${secret}}});req.end('public');`,{origin:"secret-context"}));
@@ -181,6 +206,22 @@ test("ESM dependency source order and link failures cannot retain facts from an 
  const options={format:"esm",sources,references,formats:Object.fromEntries(Object.keys(sources).map(file=>[file,"esm"]))};
  noFacts(run("export {value} from './redact.mjs';import './sink.mjs';",options));
  const failing=run("import {missing} from './helper.mjs';",{format:"esm",sources:{"helper.mjs":`import {exec} from 'node:child_process';exec(${input});export const present='inert';`},formats:{"helper.mjs":"esm"},references:[{from:"main.js",request:"./helper.mjs",target:"helper.mjs",kind:"esm",status:"collected"}]});noFacts(failing);gap(failing,"module-edge");
+});
+
+test("mutable ESM export specifiers cannot snapshot stale input while const object/function aliases stay live",()=>{
+ const edge={from:"main.js",request:"./helper.mjs",target:"helper.mjs",kind:"esm",status:"collected"};
+ const options=helper=>({format:"esm",sources:{"helper.mjs":helper},formats:{"helper.mjs":"esm"},references:[edge]});
+ for(const helper of [
+  `let command=${input};export {command};command='public';`,
+  `let command=${input};export {command as default};command='public';`,
+  `let command=${input};export {command as named};command='public';`,
+  `let command=${input};export {command};export function reset(){command='public';}`
+ ]){const name=helper.includes('as default')?'default':helper.includes('as named')?'named':'command';const source=`import {exec} from 'node:child_process';import {${name} as value} from './helper.mjs';exec(value);`;const r=run(source,options(helper));noFacts(r);gap(r,"unsupported-syntax");}
+ const mutableReset=run("import {exec} from 'node:child_process';import {command,reset} from './helper.mjs';reset();exec(command);",options(`let command=${input};export {command};export function reset(){command='public';}`));noFacts(mutableReset);gap(mutableReset,"unsupported-syntax");
+ for(const helper of [`const command=${input};export {command};`,`export {read};function read(){return ${input};}`]){const isFunction=helper.includes('function read');const r=run(`import {exec} from 'node:child_process';import {${isFunction?'read':'command'}} from './helper.mjs';exec(${isFunction?'read()':'command'});`,options(helper));assert.deepEqual(roles(r),["shell-command"]);}
+ const reset=run("import {exec} from 'node:child_process';import {state,reset} from './helper.mjs';reset();exec(state.command);",options(`export const state={command:${input}};export function reset(){state.command='public';}`));noFacts(reset);
+ const genuine=run("import {exec} from 'node:child_process';import {read} from './helper.mjs';exec(read());",options(`export function read(){return ${input};}`));assert.deepEqual(roles(genuine),["shell-command"]);
+ const forward=run("import {exec} from 'node:child_process';import {command} from './helper.mjs';exec(command);",options(`export {command};const command=${input};`));noFacts(forward);gap(forward,"uninitialized-binding");
 });
 
 test("lifecycle roots and invocation contexts stay independent; missing caller/defaults are not literal-clean",()=>{
