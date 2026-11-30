@@ -85,6 +85,7 @@ const SHARED_FLAGS = new Map([
   ["-h", set("help", true)],
   ["--format", value("format")],
   ["--file", value("file")],
+  ["--jev-gate", (options) => { options.jevGate = true; options.jevReview = true; }],
   ["--jev-review", set("jevReview", true)],
   ["--jev-review-dry-run", (options) => { options.jevReview = true; options.jevReviewDryRun = true; }],
   ["--quarantine-root", value("quarantineRoot")],
@@ -242,9 +243,11 @@ function validate(options) {
       throw new Error("vm-scan uses a fixed disposable scenario and cannot promote packages or accept policy overrides");
     }
   }
-  if (options.jevReview && !["audit", "guard"].includes(options.command)) {
-    throw new Error("--jev-review is supported only for guard and evidence scans");
+  if (options.jevReview && !["audit", "guard", "auditLockfile"].includes(options.command)) {
+    throw new Error("--jev-review is supported only for guard and evidence scans, or deep lockfile audits");
   }
+  require("../../src/jev-integration").reviewOptions(options);
+  if (options.command === "auditLockfile" && options.jevReview && !options.deepAll) throw new Error("Jev lockfile review requires --deep-all to inspect every dependency");
 }
 
 function parseArgs(argv) {

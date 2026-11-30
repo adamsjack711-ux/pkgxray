@@ -6823,7 +6823,7 @@ function copyState(value, context = stateContext(), depth = 0) {
   if (value instanceof Map) {
     const out = new Map();
     context.copies.set(value, out);
-    for (const [key, item] of value) out.set(key, copyState(item, context, depth + 1));
+    for (const [key, item] of value) out.set(key, item && typeof item === 'object' ? copyState(item, context, depth + 1) : item);
     return out;
   }
   // One key list per node: this function runs for every node of every
@@ -6844,56 +6844,175 @@ function copyState(value, context = stateContext(), depth = 0) {
   }
   const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? [] : {};
   context.copies.set(value, out);
-  for (const key of keys) out[key] = key === 'node' ? value[key] : copyState(value[key], context, depth + 1);
+  // Primitive fields (bits, kind, value) are returned unchanged by copyState
+  // without counting work, so they are assigned directly.
+  for (const key of keys) {
+    const item = value[key];
+    out[key] = key === 'node' || !item || typeof item !== 'object' ? item : copyState(item, context, depth + 1);
+  }
   return out;
 }
+// Two copies of one state, exactly as two consecutive copyState calls with
+// fresh contexts would make them, from a single traversal. Returns { a, b }
+// for an object (memoized, so aliases and cycles map consistently in both
+// copies). One work counter is exact: the second copyState would visit the
+// same nodes in the same order, so it could only exceed the budget where the
+// first already had.
+function copyStatePair(value, context, depth) {
+  const previous = context.copies.get(value);
+  if (previous !== undefined) return previous;
+  stateTick(context, depth);
+  if (value instanceof Map) {
+    const pair = { a: new Map(), b: new Map() };
+    context.copies.set(value, pair);
+    for (const [key, item] of value) {
+      if (item && typeof item === 'object') {
+        const copies = copyStatePair(item, context, depth + 1);
+        pair.a.set(key, copies.a); pair.b.set(key, copies.b);
+      } else {
+        pair.a.set(key, item); pair.b.set(key, item);
+      }
+    }
+    return pair;
+  }
+  const keys = Object.keys(value);
+  if (value.kind === 'function' && value.node && value.scope && keys.length === 4) {
+    const pair = {
+      a: { bits: value.bits, kind: 'function', node: value.node, scope: null },
+      b: { bits: value.bits, kind: 'function', node: value.node, scope: null }
+    };
+    context.copies.set(value, pair);
+    const scopes = copyStatePair(value.scope, context, depth + 1);
+    pair.a.scope = scopes.a; pair.b.scope = scopes.b;
+    return pair;
+  }
+  if (value.bits !== undefined && keys.length === 1) {
+    const pair = { a: { bits: value.bits }, b: { bits: value.bits } };
+    context.copies.set(value, pair);
+    return pair;
+  }
+  const pair = value instanceof Scope ? { a: new Scope(), b: new Scope() }
+    : Array.isArray(value) ? { a: [], b: [] } : { a: {}, b: {} };
+  context.copies.set(value, pair);
+  for (const key of keys) {
+    const item = value[key];
+    if (key === 'node' || !item || typeof item !== 'object') {
+      pair.a[key] = item; pair.b[key] = item;
+    } else {
+      const copies = copyStatePair(item, context, depth + 1);
+      pair.a[key] = copies.a; pair.b[key] = copies.b;
+    }
+  }
+  return pair;
+}
+// Memo of joins already built in this context, keyed by the ordered tuple of
+// joined identities. Returns the join object; joinMemo.seen reports whether it
+// already existed (a module field rather than a result array: this runs for
+// every join).
 function joinMemo(values, context, create) {
   let table = context.joins;
   for (const value of values) {
     if (!table.has(value)) table.set(value, new Map());
     table = table.get(value);
   }
-  if (table.has(null)) return [table.get(null), true];
-  const out = create(); table.set(null, out); return [out, false];
+  if (table.has(null)) { joinMemo.seen = true; return table.get(null); }
+  const out = create(); table.set(null, out); joinMemo.seen = false; return out;
 }
 function merge(...values) { return joinValues(values, stateContext()); }
+// Loop form of the join; it runs for every value of every branch join, so it
+// avoids the intermediate arrays and closures of filter/every/flatMap. Order
+// of first appearance is preserved everywhere it was observable (alternatives,
+// prop keys), and missing entries still join against fresh clean() values.
 function joinValues(values, context, depth = 0) {
-  const present = values.filter(Boolean);
-  if (present.length === 1) return present[0];
-  if (present.length && present.every(v => v === present[0])) return present[0];
+  const present = [];
+  for (const v of values) if (v) present.push(v);
+  const count = present.length;
+  if (count === 1) return present[0];
+  const first = present[0];
+  let identical = count > 0, functions = count > 0, sameKind = count > 0, sameValue = count > 0;
+  let callable = false, hasProps = false, hasElements = false, bits = 0;
+  for (const v of present) {
+    if (v !== first) identical = false;
+    if (!(v.kind === 'function' && v.node === first.node)) functions = false;
+    if (v.node || v.target || v.kind === 'alternatives') callable = true;
+    if (v.kind !== first.kind) sameKind = false;
+    if (!(Object.hasOwn(v, 'value') && v.value === first.value)) sameValue = false;
+    if (v.props) hasProps = true;
+    if (v.elements) hasElements = true;
+    bits |= v.bits;
+  }
+  if (identical) return first;
   stateTick(context, depth);
-  const [out, seen] = joinMemo(present, context, () => ({ bits: present.reduce((n, v) => n | v.bits, 0) }));
-  if (seen) return out;
-  if (present.length && present.every(v => v.kind === 'function' && v.node === present[0].node)) {
-    out.kind = 'function'; out.node = present[0].node;
-    out.scope = joinStates(null, present.map(v => v.scope), context, depth + 1);
+  const out = joinMemo(present, context, () => ({ bits }));
+  if (joinMemo.seen) return out;
+  if (functions) {
+    out.kind = 'function'; out.node = first.node;
+    const scopes = [];
+    for (const v of present) scopes.push(v.scope);
+    out.scope = joinStates(null, scopes, context, depth + 1);
   }
   // A callable is more than its kind: dropping node/scope/target at a branch
   // join produced malformed functions and TypeErrors on ordinary TS helpers.
-  else if (present.some(v => v.node || v.target || v.kind === 'alternatives')) {
-    const alternatives = [...new Set(present.flatMap(v => v.alternatives || [v]))];
-    Object.assign(out, { kind: 'alternatives', alternatives: alternatives.slice(0, 16), overflow: alternatives.length > 16 || present.some(v => v.overflow) });
+  else if (callable) {
+    const unique = new Set();
+    let overflow = false;
+    for (const v of present) {
+      const options = v.alternatives || [v];
+      if (Array.isArray(options)) { for (let i = 0; i < options.length; i++) if (i in options) unique.add(options[i]); }
+      else unique.add(options);
+      if (v.overflow) overflow = true;
+    }
+    const alternatives = [...unique];
+    out.kind = 'alternatives';
+    out.alternatives = alternatives.slice(0, 16);
+    out.overflow = alternatives.length > 16 || overflow;
     return out;
   }
-  if (present.length && present.every(v => v.kind === present[0].kind)) out.kind = present[0].kind;
-  if (present.length && present.every(v => Object.hasOwn(v, 'value') && v.value === present[0].value)) out.value = present[0].value;
-  const keys = new Set(present.flatMap(v => v.props ? [...v.props.keys()] : []));
-  if (keys.size || present.some(v => v.props)) out.props = new Map([...keys].map(k => [k, joinValues(present.map(v => v.props?.get(k) || clean()), context, depth + 1)]));
-  if (present.some(v => v.elements)) {
-    const length = Math.max(...present.map(v => v.elements?.length || 0));
-    out.elements = Array.from({ length }, (_, i) => joinValues(present.map(v => v.elements?.[i] || clean()), context, depth + 1));
+  if (sameKind) out.kind = first.kind;
+  if (sameValue) out.value = first.value;
+  const keys = new Set();
+  for (const v of present) if (v.props) for (const k of v.props.keys()) keys.add(k);
+  if (keys.size || hasProps) {
+    const entries = [];
+    for (const k of keys) {
+      const items = [];
+      for (const v of present) items.push(v.props?.get(k) || clean());
+      entries.push([k, joinValues(items, context, depth + 1)]);
+    }
+    out.props = new Map(entries);
+  }
+  if (hasElements) {
+    let length = 0;
+    for (const v of present) length = Math.max(length, v.elements?.length || 0);
+    const elements = new Array(length);
+    for (let i = 0; i < length; i++) {
+      const items = [];
+      for (const v of present) items.push(v.elements?.[i] || clean());
+      elements[i] = joinValues(items, context, depth + 1);
+    }
+    out.elements = elements;
   }
   return out;
 }
 function joinStates(dest, scopes, context = stateContext(), depth = 0) {
-  if (scopes.every(s => !s)) return null;
+  let any = false;
+  for (const s of scopes) if (s) { any = true; break; }
+  if (!any) return null;
   stateTick(context, depth);
-  const [out, seen] = joinMemo(scopes, context, () => dest || new Scope());
-  if (seen) return out;
-  out.parent = joinStates(out.parent, scopes.map(s => s?.parent), context, depth + 1);
-  const keys = new Set(scopes.flatMap(s => s ? [...s.vars.keys()] : []));
+  const out = joinMemo(scopes, context, () => dest || new Scope());
+  if (joinMemo.seen) return out;
+  const parents = [];
+  for (const s of scopes) parents.push(s?.parent);
+  out.parent = joinStates(out.parent, parents, context, depth + 1);
+  const keys = new Set();
+  for (const s of scopes) if (s) for (const key of s.vars.keys()) keys.add(key);
   // Read all branches before changing a destination that might be one of them.
-  const entries = [...keys].map(key => [key, scopes.map(s => s?.get(key) || clean())]);
+  const entries = [];
+  for (const key of keys) {
+    const values = [];
+    for (const s of scopes) values.push(s?.get(key) || clean());
+    entries.push([key, values]);
+  }
   for (const [key, values] of entries) out.vars.set(key, joinValues(values, context, depth + 1));
   return out;
 }
@@ -7422,8 +7541,16 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       const context = stateContext();
       return { scope: scope.clone(context), exports: copyState(result.exports, context) };
     }
+    // Equivalent to [snapshot(scope), snapshot(scope)] in one traversal.
+    function snapshotPair(scope) {
+      const context = stateContext();
+      const scopes = copyStatePair(scope, context, 0);
+      const exported = result.exports;
+      const exports = exported && typeof exported === 'object' ? copyStatePair(exported, context, 0) : { a: exported, b: exported };
+      return [{ scope: scopes.a, exports: exports.a }, { scope: scopes.b, exports: exports.b }];
+    }
     function branches(scope, left, right) {
-      const a = snapshot(scope), b = snapshot(scope);
+      const [a, b] = snapshotPair(scope);
       result.exports = a.exports;
       const va = left(a.scope); a.exports = result.exports;
       result.exports = b.exports;
@@ -7578,7 +7705,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
   }
   return { analyze };
 }
-module.exports = { createFlowAnalysis };
+module.exports = { createFlowAnalysis, internals: { Scope, stateContext, copyState, copyStatePair, joinValues, joinStates } };
 
 return module.exports; })();
 pure["runtime-loaders"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load(".", spec);
@@ -7693,13 +7820,21 @@ const { shellUploadHints } = require("./shell-flows");
 // Strings/comments stay opaque except for literal property/module names. No
 // code is evaluated. Findings are REVIEW: legitimate API authentication can
 // legitimately put a secret in an outbound request.
+// Exactly the UTF-16 code units /\s/ matches (ECMAScript WhiteSpace and
+// LineTerminator), without a regex call per character.
+function isWhitespaceUnit(code) {
+  if (code <= 0x20) return code === 0x20 || (code >= 0x09 && code <= 0x0d);
+  if (code < 0xa0) return false;
+  return code === 0xa0 || code === 0x1680 || (code >= 0x2000 && code <= 0x200a) || code === 0x2028 ||
+    code === 0x2029 || code === 0x202f || code === 0x205f || code === 0x3000 || code === 0xfeff;
+}
 function lexicalFlowHints(source) {
   const tokens = [];
   const limit = Math.min(source.length, 1024 * 1024);
   let i = 0;
   while (i < limit && tokens.length < 60000) {
     const start = i, c = source[i];
-    if (/\s/.test(c)) { i++; continue; }
+    if (isWhitespaceUnit(source.charCodeAt(i))) { i++; continue; }
     if (source.startsWith('//', i)) { const end = source.indexOf('\n', i + 2); i = end < 0 ? limit : end; continue; }
     if (source.startsWith('/*', i)) { const end = source.indexOf('*/', i + 2); i = end < 0 ? limit : end + 2; continue; }
     if (c === '"' || c === "'" || c === '`') {
@@ -7858,7 +7993,7 @@ function sensitiveFlowHints(source, options = {}) {
   const shell = !options.filePath || /\.(?:sh|bash|zsh)$/.test(options.filePath) || /^\s*(?:#![^\n]*\n)?curl\s/.test(source);
   return [...hints, ...(shell ? shellUploadHints(source) : [])].slice(0, 8);
 }
-module.exports = { sensitiveFlowHints };
+module.exports = { sensitiveFlowHints, isWhitespaceUnit };
 
 return module.exports; })();
 pure["audit/text"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
@@ -9652,6 +9787,23 @@ pure["audit/rules/credentials"] = (() => { const module = { exports: {} }; const
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("../../credential-targets");
 const { clipAround, snippetForPatterns } = require("../text");
 
+// Returns text => whether ANY target in the list can match it, in one combined
+// pass per flag set; the ordered per-target loop then runs only when one can.
+// Exact because targets are stateless (no g/y flag) and use no
+// back-references, so the alternation matches precisely when some target does.
+function anyTargetMatcher(targets) {
+  const groups = new Map();
+  for (const { re } of targets) {
+    if (/[gy]/.test(re.flags) || /\\[1-9]|\\k</.test(re.source)) throw new Error(`credential target cannot be combined: ${re}`);
+    if (!groups.has(re.flags)) groups.set(re.flags, []);
+    groups.get(re.flags).push(`(?:${re.source})`);
+  }
+  const combined = [...groups].map(([flags, sources]) => new RegExp(sources.join("|"), flags));
+  return (text) => combined.some((re) => re.test(text));
+}
+const mayMatchCredentialTarget = anyTargetMatcher(SUSPICIOUS_READ_TARGETS);
+const mayMatchAgentConfigTarget = anyTargetMatcher(AGENT_CONFIG_READ_TARGETS);
+
 const FILE_READ_REGEX = /\b(?:readFileSync|readFile|createReadStream|fs\.read|fs\.openSync|fs\.open\s*\(|fsp\.read|open\s*\(|Get-Content|cat\s|type\s|file_get_contents)\b/i;
 const HOMEDIR_REGEX = /\b(?:os\.homedir\(\)|process\.env\.HOME|process\.env\.USERPROFILE|homedir\(\)|expanduser\(['"]~|Path\.home\(\))\b/i;
 
@@ -9693,8 +9845,10 @@ function inspectCredentialAccess(scan, findings) {
   content = scan.code;
   lower = scan.codeLower;
   normalized = scan.codeNorm;
-  for (const target of SUSPICIOUS_READ_TARGETS) {
-    const match = target.re.exec(content);
+  const contentMayMatch = mayMatchCredentialTarget(content);
+  const normalizedMayMatch = normChanged && mayMatchCredentialTarget(normalized);
+  for (const target of contentMayMatch || normalizedMayMatch ? SUSPICIOUS_READ_TARGETS : []) {
+    const match = contentMayMatch ? target.re.exec(content) : null;
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
       const sev = credentialSeverity(target, content);
       findings.push({
@@ -9709,7 +9863,7 @@ function inspectCredentialAccess(scan, findings) {
       return;
     }
     // Same target, but only after folding split-string obfuscation.
-    if (normChanged) {
+    if (normalizedMayMatch) {
       const nmatch = target.re.exec(normalized);
       if (nmatch && looksLikeCredentialRead(normalized, scan.codeNlower, nmatch.index)) {
         findings.push({
@@ -9746,8 +9900,10 @@ function inspectCredentialAccess(scan, findings) {
 // de-obfuscated text too so a split-fragment path still matches.
 function inspectAgentConfigAccess(scan, findings) {
   const { file, content, lower, normalized, normChanged } = scan;
-  for (const target of AGENT_CONFIG_READ_TARGETS) {
-    const match = target.re.exec(content);
+  const contentMayMatch = mayMatchAgentConfigTarget(content);
+  const normalizedMayMatch = normChanged && mayMatchAgentConfigTarget(normalized);
+  for (const target of contentMayMatch || normalizedMayMatch ? AGENT_CONFIG_READ_TARGETS : []) {
+    const match = contentMayMatch ? target.re.exec(content) : null;
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
       findings.push({
         severity: "high",
@@ -9759,7 +9915,7 @@ function inspectAgentConfigAccess(scan, findings) {
       });
       return;
     }
-    if (normChanged) {
+    if (normalizedMayMatch) {
       const nmatch = target.re.exec(normalized);
       if (nmatch && looksLikeCredentialRead(normalized, scan.nlower, nmatch.index)) {
         findings.push({
@@ -9776,7 +9932,7 @@ function inspectAgentConfigAccess(scan, findings) {
   }
 }
 
-module.exports = { inspectCredentialAccess, inspectAgentConfigAccess };
+module.exports = { inspectCredentialAccess, inspectAgentConfigAccess, anyTargetMatcher };
 
 return module.exports; })();
 pure["audit/rules/destructive"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit/rules", spec);

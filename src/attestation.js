@@ -30,7 +30,6 @@
 // negative result means we don't re-hit npm on every audit).
 
 const fs = require("node:fs/promises");
-const fssync = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const https = require("node:https");

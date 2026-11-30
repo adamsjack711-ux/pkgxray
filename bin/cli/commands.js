@@ -32,10 +32,7 @@ function allowsExecution(options) {
   return options.allowExecution === true || process.env.PKGXRAY_ALLOW_EXECUTION === "1";
 }
 
-async function runJevReview(evidence, report, options) {
-  if (!options.jevReviewDryRun) process.stderr.write("pkgxray: Jev review sends sampled source excerpts and file names to TypeSafe; advisory only.\n");
-  return require("../../src/jev-review").reviewWithJev(evidence, report, { dryRun: options.jevReviewDryRun });
-}
+
 
 async function vmSetup() {
   await require("../../services/local-vm/build.cjs").buildVm();
@@ -72,6 +69,7 @@ async function guard(options, config) {
     result = await guardExtension(options.reference, {
       ...options,
       config,
+      jevIncludeSource: true,
       scanErrorPolicy: config.scanErrorPolicy,
       keepStaging: !options.artifact,
       reviewScope: "local-user",
@@ -96,9 +94,7 @@ async function guard(options, config) {
 
   const adjusted = result.report;
   const finalVerdict = result.allowed ? "allow" : result.outcome === "UNSAFE" ? "block" : result.decision;
-  // Run only after the static guard and its authorization have finished.
-  // Advisory results cannot reach receipt, promotion, or review decisions.
-  if (options.jevReview) result.jevReview = await runJevReview({ sourceFiles: result.sourceFiles || {}, sourceCoverage: result.sourceCoverage }, adjusted, options);
+
 
   if (options.format === "json") {
     writeJson(options.receiptOnly ? { ...result, sourceFiles: undefined } : result);
@@ -288,12 +284,12 @@ async function evidenceAudit(options, config) {
     sha256: evidence.sha256 || (evidence.dist && evidence.dist.sha256) || null,
     evidence
   });
+  await require("../../src/jev-integration").integrateJev(evidence, adjusted, { ...options, jevIncludeSource: true });
   const finalVerdict = cfg.guardDecision(adjusted, {
     policy: config.policy, config, sourceCoverage: evidence.sourceCoverage,
     dependencyAudit: evidence.dependencyAudit, vulnerabilityScanError: evidence.vulnerabilityScanError
   });
 
-  if (options.jevReview) adjusted.jevReview = await runJevReview(evidence, adjusted, options);
 
   if (options.format === "json") {
     writeJson(adjusted);

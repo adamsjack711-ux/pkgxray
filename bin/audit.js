@@ -46,6 +46,8 @@ function printUsage() {
       "  pkgxray --format json < evidence.json",
       "  pkgxray --file evidence.json --format markdown",
       "  Add --jev-review to guard or evidence scans for optional hosted advisory text classification.",
+      "  --jev-gate opts into live Jev review before approval: high scores or failures require REVIEW.",
+      "  Lockfile audits require --deep-all with Jev flags.",
       "  --jev-review-dry-run previews the upload without sending it; live requests use TYPESAFE_API_KEY.",
       "",
       "Advanced:",
@@ -126,6 +128,8 @@ async function main() {
     await unconfigured(options);
     return;
   }
+
+  if (require("../src/jev-integration").reviewOptions(options).mode === "live") process.stderr.write("pkgxray: Jev sends sampled source excerpts and file names to TypeSafe.\n");
 
   // Load the shared policy once, at startup, for every surface. A CLI
   // `--policy` flag is the highest-precedence override (it wins over the file

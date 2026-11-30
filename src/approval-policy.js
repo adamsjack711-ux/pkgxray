@@ -4,7 +4,7 @@
 // authorization to ignore checks that could not establish behavioral coverage.
 const MANDATORY_CATEGORIES = Object.freeze([
   "incomplete-source-scan", "incomplete-dependency-scan", "unsupported-behavior",
-  "flow-analysis-gap", "unresolved-runtime-execution", "unverified-provenance"
+  "jev-prompt-injection", "jev-review-unavailable", "flow-analysis-gap", "unresolved-runtime-execution", "unverified-provenance"
 ]);
 function authorizationFor(report, { sourceCoverage, dependencyAudit } = {}) {
   const reasons = new Set((report.findings || []).map(f => f.category)
@@ -24,6 +24,7 @@ function receiptAuthorizes(receipt, { allowReview = false, requireProvenance = p
       !["completed", "partial"].includes(a.behavioralCoverage) ||
       receipt.sourceComplete !== true || receipt.checks?.source !== "completed" ||
       receipt.checks?.vulnerabilities !== "completed") return false;
+  if (a.mandatoryHoldReasons.some(r => r === "jev-prompt-injection" || r === "jev-review-unavailable")) return false;
   if (receipt.checks?.provenance === "invalid") return false;
   if (requireProvenance && receipt.checks?.provenance !== "verified") return false;
   if (receipt.decision !== "allow" && !(allowReview && receipt.decision === "review")) return false;

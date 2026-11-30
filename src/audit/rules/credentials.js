@@ -3,6 +3,23 @@
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("../../credential-targets");
 const { clipAround, snippetForPatterns } = require("../text");
 
+// Returns text => whether ANY target in the list can match it, in one combined
+// pass per flag set; the ordered per-target loop then runs only when one can.
+// Exact because targets are stateless (no g/y flag) and use no
+// back-references, so the alternation matches precisely when some target does.
+function anyTargetMatcher(targets) {
+  const groups = new Map();
+  for (const { re } of targets) {
+    if (/[gy]/.test(re.flags) || /\\[1-9]|\\k</.test(re.source)) throw new Error(`credential target cannot be combined: ${re}`);
+    if (!groups.has(re.flags)) groups.set(re.flags, []);
+    groups.get(re.flags).push(`(?:${re.source})`);
+  }
+  const combined = [...groups].map(([flags, sources]) => new RegExp(sources.join("|"), flags));
+  return (text) => combined.some((re) => re.test(text));
+}
+const mayMatchCredentialTarget = anyTargetMatcher(SUSPICIOUS_READ_TARGETS);
+const mayMatchAgentConfigTarget = anyTargetMatcher(AGENT_CONFIG_READ_TARGETS);
+
 const FILE_READ_REGEX = /\b(?:readFileSync|readFile|createReadStream|fs\.read|fs\.openSync|fs\.open\s*\(|fsp\.read|open\s*\(|Get-Content|cat\s|type\s|file_get_contents)\b/i;
 const HOMEDIR_REGEX = /\b(?:os\.homedir\(\)|process\.env\.HOME|process\.env\.USERPROFILE|homedir\(\)|expanduser\(['"]~|Path\.home\(\))\b/i;
 
@@ -44,8 +61,10 @@ function inspectCredentialAccess(scan, findings) {
   content = scan.code;
   lower = scan.codeLower;
   normalized = scan.codeNorm;
-  for (const target of SUSPICIOUS_READ_TARGETS) {
-    const match = target.re.exec(content);
+  const contentMayMatch = mayMatchCredentialTarget(content);
+  const normalizedMayMatch = normChanged && mayMatchCredentialTarget(normalized);
+  for (const target of contentMayMatch || normalizedMayMatch ? SUSPICIOUS_READ_TARGETS : []) {
+    const match = contentMayMatch ? target.re.exec(content) : null;
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
       const sev = credentialSeverity(target, content);
       findings.push({
@@ -60,7 +79,7 @@ function inspectCredentialAccess(scan, findings) {
       return;
     }
     // Same target, but only after folding split-string obfuscation.
-    if (normChanged) {
+    if (normalizedMayMatch) {
       const nmatch = target.re.exec(normalized);
       if (nmatch && looksLikeCredentialRead(normalized, scan.codeNlower, nmatch.index)) {
         findings.push({
@@ -97,8 +116,10 @@ function inspectCredentialAccess(scan, findings) {
 // de-obfuscated text too so a split-fragment path still matches.
 function inspectAgentConfigAccess(scan, findings) {
   const { file, content, lower, normalized, normChanged } = scan;
-  for (const target of AGENT_CONFIG_READ_TARGETS) {
-    const match = target.re.exec(content);
+  const contentMayMatch = mayMatchAgentConfigTarget(content);
+  const normalizedMayMatch = normChanged && mayMatchAgentConfigTarget(normalized);
+  for (const target of contentMayMatch || normalizedMayMatch ? AGENT_CONFIG_READ_TARGETS : []) {
+    const match = contentMayMatch ? target.re.exec(content) : null;
     if (match && looksLikeCredentialRead(content, lower, match.index)) {
       findings.push({
         severity: "high",
@@ -110,7 +131,7 @@ function inspectAgentConfigAccess(scan, findings) {
       });
       return;
     }
-    if (normChanged) {
+    if (normalizedMayMatch) {
       const nmatch = target.re.exec(normalized);
       if (nmatch && looksLikeCredentialRead(normalized, scan.nlower, nmatch.index)) {
         findings.push({
@@ -127,4 +148,4 @@ function inspectAgentConfigAccess(scan, findings) {
   }
 }
 
-module.exports = { inspectCredentialAccess, inspectAgentConfigAccess };
+module.exports = { inspectCredentialAccess, inspectAgentConfigAccess, anyTargetMatcher };

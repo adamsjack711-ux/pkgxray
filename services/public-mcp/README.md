@@ -9,6 +9,9 @@ the experimental VM runner.
 - `audit_agent_extension_supply_chain`: static analysis of caller-supplied
   source, at most 16 files and 16 KiB including names. Uses the same pure engine
   as the browser extension. No package download or execution occurs.
+  Optional `jevReview: "preview" | "live"` and `jevGate: true` use the shared
+  Jev adapter. Live/gate requests upload selected source to TypeSafe using
+  maintainer-funded test credits; no caller account or key is needed.
 - `check_npm_package_metadata`: exact-version public npm metadata and OSV
   advisory lookup. It does not inspect tarballs, scan dependencies, or verify
   provenance. Missing upstream evidence is reported as unavailable.
@@ -17,6 +20,27 @@ Neither tool approves installation. Supplied snippets cannot establish that a
 published artifact is safe. Use the local `guard_agent_extension_install` tool
 for a complete artifact scan. VM execution, filesystem operations, caller-chosen
 URLs, shell commands and user policy changes are not exposed here.
+
+## Free Jev testing — live now
+
+Jev is available on this public endpoint using maintainer-funded TypeSafe
+credits. No TypeSafe account, caller API key or payment setup is required.
+Call `audit_agent_extension_supply_chain` with these arguments:
+
+```json
+{
+  "sourceFiles": { "README.md": "Paste the text you want checked here." },
+  "jevReview": "live"
+}
+```
+
+Use `jevReview: "preview"` to inspect excerpt references without sending them
+to TypeSafe. Use `jevGate: true` instead for an explicit decision gate: scores
+>= 0.9 or an unavailable requested review require REVIEW. Low scores never
+clear static findings. The threshold is experimental; bounded sampling can miss
+attacks. Selected source text and file names are sent to TypeSafe on live/gate
+requests, so remove secrets and submit only material you are permitted to share.
+Hosted results never approve installation. Normal source and rate limits apply.
 
 ## Connect
 
@@ -116,3 +140,31 @@ with `npm run test:live`. Reports under `reports/` are ignored by git.
 Rollback uses `wrangler rollback <previous-version-id>` after inspecting
 `wrangler versions list`. The npm release and official Registry descriptor
 have their own release and publication procedures.
+
+## Jev deployment and usage
+
+Set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
+
+```sh
+wrangler secret put TYPESAFE_API_KEY
+wrangler d1 migrations apply pkgxray-jev-usage --remote
+wrangler deploy
+```
+
+The `JEV_USAGE` D1 binding stores daily model-level counters only. Read them
+with the maintainer's authenticated Wrangler login:
+
+```sh
+wrangler d1 execute pkgxray-jev-usage --remote --json --command 'SELECT * FROM jev_usage_daily ORDER BY day DESC'
+```
+
+No source, file names, package labels, IPs or keys are stored in the ledger.
+Token totals include only validated API usage returned to this service;
+failed requests can consume unreported tokens. They do not represent account
+balance or organization-wide spend. Read remaining credits in TypeSafe's console.
+Preview makes no Jev request and does not increment counters. Accounting errors
+set `usageRecorded: false` without discarding the security decision.
+
+Gate threshold is 0.9: a high score or an unavailable requested review holds at
+REVIEW, never installation approval. The gate cannot lower a static BLOCK.
+See [Jev integration](../../docs/integrations/jev.md) for sampling limits.

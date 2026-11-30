@@ -1,5 +1,11 @@
 "use strict";
 
+// Outbound network policy shared by every fetch pkgxray makes on a caller's
+// behalf: registry and GitHub downloads (quarantine, github), MCP server
+// connections (mcp-client) and the cache server's upstreams. isPublicAddress
+// decides whether an IP may be contacted at all; createUpstreamPolicy pins a
+// base origin and re-validates every resolved address and redirect against it.
+
 const dns = require("node:dns");
 const net = require("node:net");
 

@@ -1,7 +1,7 @@
 "use strict";
 
 const { createHash } = require("node:crypto");
-const { normalizeEvidence } = require("./auditor");
+const { normalizeEvidence } = require("./audit/evidence");
 const MAX_EXCERPTS = 8;
 const EXCERPT_BYTES = 2048;
 const MAX_COVERAGE_FILES = 64;
