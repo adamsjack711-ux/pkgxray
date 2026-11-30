@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeProbeAndFix": true,
+  "baselineRuntimeCommit": "21c07d43f95a3519972edee817c290bb9606cbed",
+  "cases": [
+    {
+      "id": "RA001",
+      "setup": "Real temporary developer transaction+journal with explicitly mocked bundle proof and native rename client; original owner observation set to known-dead fixture PID. Successful actual storage recovery result passed through actual CLI receipt serializer.",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedBundleSha256": "Validated original transaction session bundleSha256",
+      "expectedTerminalArtifactSha256": "Same validated bundleSha256",
+      "installationApproved": false,
+      "buildAuthorized": false,
+      "storageOnly": true,
+      "filesystem": "Committed dependency tree preserved; audit receipt contains exact bundle digest; no package code or real native broker execution."
+    },
+    {
+      "id": "RA002",
+      "setup": "Replace session bundleSha256 with a different well-formed digest while retaining original plan and journal.",
+      "expectedReason": "INSTALL_RECOVERY_REQUIRED",
+      "expectedSuccessReceipt": false,
+      "filesystem": "No installed bytes changed; no successful recovery digest/authorization returned."
+    }
+  ],
+  "scope": "Audit attribution and refusal only; no protected-selection, nativeLinux or full606 credit. Old39/general/final checkpoint evidence immutable."
+}
