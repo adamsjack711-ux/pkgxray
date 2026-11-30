@@ -69,3 +69,10 @@ test("all-source preflight also snapshots its pin and raw proof before asynchron
   options.expectedGitRevision="0".repeat(40);options.gitObjectProof.commitBase64="";options.gitObjectProof.trees.length=0;
   const result=await pending;assert.equal(result.sourceCoverage.gitObjectIntegrity.revision,f.proofB.expectedRevision);assert.equal(result.sourceCoverage.gitObjectIntegrity.selectedPathsVerified,true);
 });
+test("known invalid later step schema cannot leave an earlier resolved invocation in an invalid job",async t=>{
+  for(const tail of["      - uses:\n          invalid: map\n","      - uses: owner/repo@v1\n        with: scalar\n","      - uses: owner/repo@v1\n        run: echo inert\n","      - run: echo inert\n        with:\n          invalid: value\n","      - run:\n          invalid: map\n","      - uses: owner/repo@v1\n        env: scalar\n","      - uses: owner/repo@v1\n        with:\n          nested:\n            invalid: map\n","      - run: echo inert\n        invented-field: scalar\n"]){
+    const f=await fixture(t),file=path.join(f.root,".github/workflows/check.yml");await fs.appendFile(file,tail);const result=await scanGithubActions(f.root,f.options),context=getCollectedActionContext(getScannedActionInputContext(result));assert.equal(context.invocations.length,0);assert.ok(context.gaps.includes("invocation-context"));
+  }
+  const f=await fixture(t),file=path.join(f.root,".github/workflows/check.yml");await fs.appendFile(file,"      - run: echo inert\n        env:\n          OPAQUE: inert\n        if: success()\n");
+  const valid=await scanGithubActions(f.root,f.options);assert.equal(getCollectedActionContext(getScannedActionInputContext(valid)).invocations[0].identityResolved,true);
+});

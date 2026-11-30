@@ -74,6 +74,15 @@ function sourceProfiles(sources, roles, references, gaps) {
   }
   return profiles;
 }
+function validInvocationStepShape(step) {
+  const fields=step.fields, uses=fields.has("uses"), run=fields.has("run");
+  if ([...fields.keys()].some(key=>!["name","id","uses","run","with","env","if","shell","working-directory","timeout-minutes","continue-on-error"].includes(key))) return false;
+  if (uses===run || (uses && scalar(fields.get("uses"))===undefined) || (run && !["scalar","block"].includes(fields.get("run")?.kind))) return false;
+  if (fields.has("with") && (!uses || !mapping(fields.get("with")) || [...fields.get("with").children.values()].some(value=>!["scalar","block"].includes(value.kind)))) return false;
+  if (uses && ["shell","working-directory"].some(key=>fields.has(key))) return false;
+  if (fields.has("env") && (!mapping(fields.get("env")) || [...fields.get("env").children.values()].some(value=>!["scalar","block"].includes(value.kind)))) return false;
+  return !["if","shell","working-directory","timeout-minutes","continue-on-error"].some(key=>fields.has(key)&&!["scalar","block"].includes(fields.get(key)?.kind));
+}
 function invocationProfiles(sources, roles, profiles, identities, localReferences, ambiguous, gaps) {
   const invocations = [];
   for (const [file, role] of roles) {
@@ -82,7 +91,7 @@ function invocationProfiles(sources, roles, profiles, identities, localReference
     const jobs = mapping(root.get("jobs")); if (!eventName(root) || ["name", "run-name"].some(key => root.has(key) && !validWorkflowDescription(root.get(key))) || !jobs || [...jobs.keys()].some(name => !validWorkflowIdentifier(name)) || (root.has("permissions") && !readConfiguredPermissionRequest(root.get("permissions"))) || [...root.keys()].some(key => !["name", "run-name", "on", "jobs", "permissions"].includes(key))) { gaps.add("invocation-context"); continue; }
     for (const job of jobs.values()) {
       const fields = mapping(job), steps = fields?.get("steps");
-      if (!fields || (fields.has("name") && !validWorkflowDescription(fields.get("name"))) || [...fields.keys()].some(key => !["name", "runs-on", "steps", "permissions"].includes(key)) || !Array.isArray(steps?.children) || !validWorkflowStepIds(steps.children) || steps.children.some(step => step.fields.has("name") && !validWorkflowDescription(step.fields.get("name"))) || (fields.has("permissions") && !readConfiguredPermissionRequest(fields.get("permissions"))) || !/^(?:ubuntu-(?:latest|22\.04|24\.04)|macos-latest)$/.test(scalar(fields.get("runs-on")) || "")) { gaps.add("invocation-context"); continue; }
+      if (!fields || (fields.has("name") && !validWorkflowDescription(fields.get("name"))) || [...fields.keys()].some(key => !["name", "runs-on", "steps", "permissions"].includes(key)) || !Array.isArray(steps?.children) || !validWorkflowStepIds(steps.children) || !steps.children.every(validInvocationStepShape) || steps.children.some(step => step.fields.has("name") && !validWorkflowDescription(step.fields.get("name"))) || (fields.has("permissions") && !readConfiguredPermissionRequest(fields.get("permissions"))) || !/^(?:ubuntu-(?:latest|22\.04|24\.04)|macos-latest)$/.test(scalar(fields.get("runs-on")) || "")) { gaps.add("invocation-context"); continue; }
       let revision;
       for (const step of steps.children) {
         const nodes = step.fields, uses = scalar(nodes.get("uses"));
