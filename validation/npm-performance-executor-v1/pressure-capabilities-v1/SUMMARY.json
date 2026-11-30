@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "purpose": "READ-ONLY CAPABILITIES ONLY",
+  "sourceSha256": "f8d2973381bff7bb283a410788bf24d05c24cb88633c2c834e7dbfb07c361d66",
+  "eligible": false,
+  "quiet": false,
+  "timedSamples": 0,
+  "eligibilityWindowCollected": false,
+  "blockers": [
+    "root-reported graph223 and three repeats active",
+    "two short capability samples are not300s quiet observation",
+    "no trusted executor implementation/mount/runtime eligibility approval"
+  ],
+  "hostProcessCounts": [
+    1271,
+    1271
+  ],
+  "hostRusageMissingCounts": [
+    285,
+    285
+  ],
+  "ownPerfRusageAvailable": [
+    true,
+    true
+  ],
+  "thermal": [
+    {
+      "available": true,
+      "rawValue": 0,
+      "labels": {
+        "0": "nominal",
+        "1": "fair",
+        "2": "serious",
+        "3": "critical"
+      }
+    },
+    {
+      "available": true,
+      "rawValue": 0,
+      "labels": {
+        "0": "nominal",
+        "1": "fair",
+        "2": "serious",
+        "3": "critical"
+      }
+    }
+  ],
+  "guestProbesSucceeded": [
+    true,
+    true
+  ],
+  "guestMissingFixedFiles": [
+    {
+      "/sys/fs/cgroup/memory.events": {
+        "available": false,
+        "errno": 2
+      }
+    },
+    {
+      "/sys/fs/cgroup/memory.events": {
+        "available": false,
+        "errno": 2
+      }
+    }
+  ],
+  "guestUnreadablePidIoCounts": [
+    103,
+    103
+  ],
+  "headerSources": {
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libproc.h": "246d87709fc6b9157ce5cf3c475656ac48e0e1ae8bbdc46cf45acd34294448cd",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/resource.h": "1067178025c5fd88c9a1b8206a07c2695ef94dd471fe2783f06c512995382961",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSProcessInfo.h": "9a0afc4ec2f1ffd7b5c4c7d1ab1a0cc40f321239a68b80a3624a764a15c7c5b3"
+  },
+  "commands": [
+    {
+      "label": "sdk",
+      "command": [
+        "/usr/bin/xcrun",
+        "--show-sdk-path"
+      ],
+      "startedAt": "2026-11-30T02:41:13.998101+00:00",
+      "completedAt": "2026-11-30T02:41:14.012179+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "5cb2cff3541ae65432805aa9d9bbfa3454381ef60694cc7b47eed0e2bf973aaf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "host-config",
+      "command": [
+        "/usr/sbin/sysctl",
+        "hw.logicalcpu",
+        "hw.memsize",
+        "vm.loadavg",
+        "vm.swapusage",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "startedAt": "2026-11-30T02:41:14.015088+00:00",
+      "completedAt": "2026-11-30T02:41:14.020147+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "3fa70767d53f970c68e70fef6767116edb7760399fd5bd9a84e51183df48abea",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "host-vmstat",
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "startedAt": "2026-11-30T02:41:14.020169+00:00",
+      "completedAt": "2026-11-30T02:41:14.024222+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "dc19bf9dc98fa4304042f3014f6b6448c93086fdb3b9a68802e3f35160c44312",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "host-thermal-cli",
+      "command": [
+        "/usr/bin/pmset",
+        "-g",
+        "therm"
+      ],
+      "startedAt": "2026-11-30T02:41:14.024260+00:00",
+      "completedAt": "2026-11-30T02:41:14.038558+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "96de6076213225f787270bff80efd2011e0ad142953c37697dc547f77d302892",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "host-iostat",
+      "command": [
+        "/usr/sbin/iostat",
+        "-d",
+        "-c",
+        "2",
+        "-w",
+        "1"
+      ],
+      "startedAt": "2026-11-30T02:41:14.038611+00:00",
+      "completedAt": "2026-11-30T02:41:15.050791+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "9073ab8b533dff01baf5c051e31e9aac3d5646d3591d3f632c1fb3bb39cf674a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "host-pids-1",
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,uid=,time=,lstart="
+      ],
+      "startedAt": "2026-11-30T02:41:15.052919+00:00",
+      "completedAt": "2026-11-30T02:41:15.083821+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "111b3782a00104bb33a0dadae29cc586e40c023d6dd1efceb53c82200f2bca4d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "guest-1",
+      "command": [
+        "/opt/homebrew/bin/colima",
+        "--profile",
+        "pkgxray-perf-v1",
+        "ssh",
+        "--",
+        "python3",
+        "-B",
+        "-c",
+        "import pathlib,json,os,time,datetime,subprocess\n\ndef read(file):\n try:return {'available':True,'text':pathlib.Path(file).read_text()}\n except OSError as e:return {'available':False,'errno':e.errno}\nfiles=['/proc/stat','/proc/meminfo','/proc/vmstat','/proc/diskstats','/proc/loadavg','/proc/pressure/cpu','/proc/pressure/io','/proc/pressure/memory','/proc/sys/kernel/random/boot_id','/sys/fs/cgroup/cgroup.controllers','/sys/fs/cgroup/cpu.stat','/sys/fs/cgroup/io.stat','/sys/fs/cgroup/memory.events','/sys/fs/cgroup/system.slice/memory.events','/sys/fs/cgroup/system.slice/memory.current']\nprocesses=[]\nfor p in pathlib.Path('/proc').iterdir():\n if not p.name.isdigit():continue\n processes.append({'pid':int(p.name),'stat':read(p/'stat'),'io':read(p/'io'),'cgroup':read(p/'cgroup')})\ncgroups={}\nfor pattern in ['**/cpu.stat','**/io.stat','**/memory.events','**/memory.current','**/memory.pressure']:\n for p in pathlib.Path('/sys/fs/cgroup').glob(pattern):\n  if len(cgroups)>=2048:raise RuntimeError('Cgroup capability budget exceeded')\n  cgroups[str(p)]=read(p)\ndocker=subprocess.run(['docker','ps','-a','--no-trunc','--format','json'],capture_output=True,text=True)\nprint(json.dumps({'schemaVersion':1,'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'monotonicNs':str(time.monotonic_ns()),'probePid':os.getpid(),'clockTicks':os.sysconf('SC_CLK_TCK'),'pageSize':os.sysconf('SC_PAGE_SIZE'),'files':{f:read(f)for f in files},'processes':processes,'cgroups':cgroups,'docker':{'exitCode':docker.returncode,'stdout':docker.stdout,'stderr':docker.stderr},'quiet':False,'eligible':False}))"
+      ],
+      "startedAt": "2026-11-30T02:41:15.093656+00:00",
+      "completedAt": "2026-11-30T02:41:15.550562+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "dfa0072bacec7791b82ddcc3dae5343f06588f4281c8bf3ef36506f5e6e18d29",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "host-pids-2",
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,uid=,time=,lstart="
+      ],
+      "startedAt": "2026-11-30T02:41:17.555231+00:00",
+      "completedAt": "2026-11-30T02:41:17.585188+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "e20269b3f258fe6dcc2ce682c57cedc369244d0b805233daa74d11c7445181ae",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    },
+    {
+      "label": "guest-2",
+      "command": [
+        "/opt/homebrew/bin/colima",
+        "--profile",
+        "pkgxray-perf-v1",
+        "ssh",
+        "--",
+        "python3",
+        "-B",
+        "-c",
+        "import pathlib,json,os,time,datetime,subprocess\n\ndef read(file):\n try:return {'available':True,'text':pathlib.Path(file).read_text()}\n except OSError as e:return {'available':False,'errno':e.errno}\nfiles=['/proc/stat','/proc/meminfo','/proc/vmstat','/proc/diskstats','/proc/loadavg','/proc/pressure/cpu','/proc/pressure/io','/proc/pressure/memory','/proc/sys/kernel/random/boot_id','/sys/fs/cgroup/cgroup.controllers','/sys/fs/cgroup/cpu.stat','/sys/fs/cgroup/io.stat','/sys/fs/cgroup/memory.events','/sys/fs/cgroup/system.slice/memory.events','/sys/fs/cgroup/system.slice/memory.current']\nprocesses=[]\nfor p in pathlib.Path('/proc').iterdir():\n if not p.name.isdigit():continue\n processes.append({'pid':int(p.name),'stat':read(p/'stat'),'io':read(p/'io'),'cgroup':read(p/'cgroup')})\ncgroups={}\nfor pattern in ['**/cpu.stat','**/io.stat','**/memory.events','**/memory.current','**/memory.pressure']:\n for p in pathlib.Path('/sys/fs/cgroup').glob(pattern):\n  if len(cgroups)>=2048:raise RuntimeError('Cgroup capability budget exceeded')\n  cgroups[str(p)]=read(p)\ndocker=subprocess.run(['docker','ps','-a','--no-trunc','--format','json'],capture_output=True,text=True)\nprint(json.dumps({'schemaVersion':1,'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'monotonicNs':str(time.monotonic_ns()),'probePid':os.getpid(),'clockTicks':os.sysconf('SC_CLK_TCK'),'pageSize':os.sysconf('SC_PAGE_SIZE'),'files':{f:read(f)for f in files},'processes':processes,'cgroups':cgroups,'docker':{'exitCode':docker.returncode,'stdout':docker.stdout,'stderr':docker.stderr},'quiet':False,'eligible':False}))"
+      ],
+      "startedAt": "2026-11-30T02:41:17.595502+00:00",
+      "completedAt": "2026-11-30T02:41:17.928756+00:00",
+      "exitCode": 0,
+      "stdoutSha256": "159655477c70d84b5768e0cb23dd8ce164c35a0b36af83ae812548c76fa3ee00",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capabilityOnly": true
+    }
+  ],
+  "profileConfigOrMountChanges": false,
+  "unrelatedProcessesStopped": false,
+  "limits": [
+    "CPU raw libproc units retained but not assumed nanoseconds until primary definition verified; ps cumulative TIME independently available.",
+    "Unreadable PID/cgroup fields are explicit unavailable, never zero.",
+    "No unrelated commandlines/environments collected; host numeric PID/PPID/UID/CPU/start only, guest stat/io/cgroup only."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T02:49:03.486656+00:00",
+  "collectionStartMonotonicNs": "719530938482666",
+  "collectionEndMonotonicNs": "719530981682625",
+  "command": [
+    "/usr/sbin/ioreg",
+    "-l",
+    "-r",
+    "-c",
+    "IOBlockStorageDriver",
+    "-a"
+  ],
+  "filteredActualNumericStatistics": [
+    {
+      "entryId": 4294970051,
+      "class": "IOBlockStorageDriver",
+      "statistics": {
+        "Bytes (Read)": 0,
+        "Bytes (Write)": 0,
+        "Errors (Read)": 0,
+        "Errors (Write)": 0,
+        "Latency Time (Read)": 0,
+        "Latency Time (Write)": 0,
+        "Operations (Read)": 0,
+        "Operations (Write)": 0,
+        "Retries (Read)": 0,
+        "Retries (Write)": 0,
+        "Total Time (Read)": 0,
+        "Total Time (Write)": 0
+      },
+      "serviceBusyStateNotDiskBusy": 0,
+      "serviceBusyTimeNotDiskBusy": 162791,
+      "wholeBsdMedia": []
+    },
+    {
+      "entryId": 4294970177,
+      "class": "IOBlockStorageDriver",
+      "statistics": {
+        "Bytes (Read)": 2803221127168,
+        "Bytes (Write)": 1305055461376,
+        "Errors (Read)": 0,
+        "Errors (Write)": 0,
+        "Latency Time (Read)": 0,
+        "Latency Time (Write)": 0,
+        "Operations (Read)": 66272339,
+        "Operations (Write)": 87052834,
+        "Retries (Read)": 0,
+        "Retries (Write)": 0,
+        "Total Time (Read)": 16967338328513,
+        "Total Time (Write)": 4700243842895
+      },
+      "serviceBusyStateNotDiskBusy": 0,
+      "serviceBusyTimeNotDiskBusy": 110192291,
+      "wholeBsdMedia": [
+        "disk0",
+        "disk1",
+        "disk3",
+        "disk2"
+      ]
+    },
+    {
+      "entryId": 4296104655,
+      "class": "IOBlockStorageDriver",
+      "statistics": {
+        "Bytes (Read)": 1030328832,
+        "Bytes (Write)": 0,
+        "Errors (Read)": 0,
+        "Errors (Write)": 0,
+        "Latency Time (Read)": 0,
+        "Latency Time (Write)": 0,
+        "Operations (Read)": 1523,
+        "Operations (Write)": 0,
+        "Retries (Read)": 0,
+        "Retries (Write)": 0,
+        "Total Time (Read)": 3966984653,
+        "Total Time (Write)": 0
+      },
+      "serviceBusyStateNotDiskBusy": 0,
+      "serviceBusyTimeNotDiskBusy": 7076791,
+      "wholeBsdMedia": [
+        "disk8"
+      ]
+    },
+    {
+      "entryId": 4294990476,
+      "class": "IOBlockStorageDriver",
+      "statistics": {
+        "Bytes (Read)": 6332873728,
+        "Bytes (Write)": 0,
+        "Errors (Read)": 0,
+        "Errors (Write)": 0,
+        "Latency Time (Read)": 0,
+        "Latency Time (Write)": 0,
+        "Operations (Read)": 171098,
+        "Operations (Write)": 0,
+        "Retries (Read)": 0,
+        "Retries (Write)": 0,
+        "Total Time (Read)": 290904158652,
+        "Total Time (Write)": 0
+      },
+      "serviceBusyStateNotDiskBusy": 0,
+      "serviceBusyTimeNotDiskBusy": 22163333,
+      "wholeBsdMedia": [
+        "disk4",
+        "disk5"
+      ]
+    },
+    {
+      "entryId": 4294990514,
+      "class": "IOBlockStorageDriver",
+      "statistics": {
+        "Bytes (Read)": 105503022080,
+        "Bytes (Write)": 0,
+        "Errors (Read)": 0,
+        "Errors (Write)": 0,
+        "Latency Time (Read)": 0,
+        "Latency Time (Write)": 0,
+        "Operations (Read)": 3363043,
+        "Operations (Write)": 0,
+        "Retries (Read)": 0,
+        "Retries (Write)": 0,
+        "Total Time (Read)": 5911027930126,
+        "Total Time (Write)": 0
+      },
+      "serviceBusyStateNotDiskBusy": 0,
+      "serviceBusyTimeNotDiskBusy": 15241791,
+      "wholeBsdMedia": [
+        "disk6",
+        "disk7"
+      ]
+    }
+  ],
+  "filter": "Drop all other properties/volume labels/serials; retain entryIDs, whole BSD numbers and numeric stats only",
+  "quiet": false,
+  "eligible": false
+}

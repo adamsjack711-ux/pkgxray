@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "purpose": "READ-ONLY AGGREGATE STORAGE CAPABILITY ONLY",
+  "sourceSha256": "1d92950a455847655d867b89ae6a92fb82bb22f1d69605af3340708b8ed44ec4",
+  "quiet": false,
+  "eligible": false,
+  "eligibilityWindowCollected": false,
+  "timedSamples": 0,
+  "rootReportsGraphAcceptanceActive": true,
+  "driverCounts": [
+    5,
+    5
+  ],
+  "completedRequestCountersAvailable": true,
+  "totalTimeUnit": "nanoseconds per official IOStorageFamily header; request-completion routine updates counters",
+  "pendingIoOrTrueBusyGaugeVerified": false,
+  "serviceBusyFieldsAreNotDiskUtilization": true,
+  "cannotClaimCompletedTimeIsUpperBoundForOutstandingRequests": true,
+  "primarySources": [
+    {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/IOStorageFamily/main/IOBlockStorageDriver.h",
+      "sha256": "61b9dee6666f0569d82089454e1cabb02e8beeabc3c1a1d8095d6757bd701bcd",
+      "bytes": 59282,
+      "retrievedAt": "2026-11-30T02:49:01.159263+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/IOStorageFamily/main/IOBlockStorageDriver.cpp",
+      "sha256": "2b592995cdd38f3c314940f6f85ac0b8f8523864332b9cd74ee6e9d7710b752e",
+      "bytes": 118245,
+      "retrievedAt": "2026-11-30T02:49:01.330985+00:00"
+    }
+  ],
+  "commands": [
+    {
+      "label": "os-version",
+      "command": [
+        "/usr/bin/sw_vers",
+        "-productVersion"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "kernel",
+      "command": [
+        "/usr/bin/uname",
+        "-r"
+      ],
+      "exitCode": 0,
+      "stdoutSha256": "102990c6feb491879bb08b28b84afdf1cea669328db8eaa6929464f9ddbe9d14",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "iostat-extended-capability",
+      "command": [
+        "/usr/sbin/iostat",
+        "-x",
+        "-c",
+        "1"
+      ],
+      "exitCode": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "85077aa0bd3737c7e575be97f30755d0bd4ae4be0416f90d24502e72de7032cd"
+    }
+  ],
+  "limitations": [
+    "Completed request total time omits in-flight requests until their completion; no verified aggregate pending/inflight gauge exposed here.",
+    "iostat-x unsupported on this host.",
+    "IOServiceBusyState/BusyTime describe IOService activity, not physical block busy time.",
+    "No logical PID-IO subtraction from physical counters; unavailable privileged-PID data remains unknown.",
+    "Filtered probe never records hardware serials/volume labels/process commandlines/credentials."
+  ]
+}
