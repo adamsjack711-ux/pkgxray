@@ -56,7 +56,13 @@ function bins(m,base) {
     const rel=relative(target.replace(/^\.\//,'')); return {command,path:(base ? base+'/' : '')+rel};
   }).sort((a,b)=>a.command.localeCompare(b.command));
 }
-function metadata(m) { if(!object(m))fail('FIRST_PARTY_MISMATCH');return Object.fromEntries(FIELDS.filter(f=>Object.hasOwn(m,f)).map(f=>[f,m[f]])); }
+function metadata(m) {
+  if(!object(m))fail('FIRST_PARTY_MISMATCH');
+  const maps=['dependencies','devDependencies','optionalDependencies','peerDependencies','peerDependenciesMeta'];
+  const result=Object.fromEntries(FIELDS.filter(f=>f!=='bin'&&!maps.includes(f)&&Object.hasOwn(m,f)).map(f=>[f,m[f]]));
+  for(const field of maps)result[field]=m[field] || {};
+  result.bin=bins(m,'');return result;
+}
 function packageLocation(location,members) {
   const member=members.filter(p=>location.startsWith(p+'/node_modules/')).sort((a,b)=>b.length-a.length)[0];
   let rest=member ? location.slice(member.length+1) : location;
