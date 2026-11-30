@@ -250,3 +250,8 @@ hashes, static checks and Jev preview; no source was uploaded to Jev for that ch
 
 Format references: [wheel specification](https://packaging.python.org/en/latest/specifications/binary-distribution-format/)
 and [Python startup files](https://docs.python.org/3/library/site.html).
+
+The [current source-analysis maturity snapshot](../validation/scanner-maturity-source-followup-2026-11-29/README.md)
+credits Go partial behavior coverage at 6/10; other components remain unchanged.
+These are manual engineering judgments, not detection accuracy or installation
+approval. Older scorecards and their historical gaps remain intact.
