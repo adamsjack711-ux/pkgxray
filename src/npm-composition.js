@@ -168,6 +168,14 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
     if(p.entry.peer!==undefined && typeof p.entry.peer!=='boolean')fail('UNSUPPORTED_INPUT');
   }
   const selected=registry.filter(p=>active.has(p.location)).map(p=>p.location),excluded=registry.filter(p=>!active.has(p.location)).map(p=>p.location);
+  // A concrete .bin pathname can authorize only one declared target. npm's
+  // winner depends on reification order; accepting an arbitrary winner would
+  // make the signed graph an ambiguous installed-byte plan. Separate physical
+  // namespaces remain independent, and inactive optional nodes create no link.
+  const commandTargets=new Map();
+  function bindCommand(namespace,bin){const command=namespace+'/'+bin.command,previous=commandTargets.get(command);if(previous!==undefined&&previous!==bin.path)fail('WORKSPACE_BIN_COLLISION');commandTargets.set(command,bin.path);}
+  for(const bin of firstPartyBins)bindCommand('node_modules/.bin',bin);
+  for(const p of registry.filter(p=>active.has(p.location)))for(const bin of bins({...p.entry,name:p.name},p.location))bindCommand((p.namespace?p.namespace+'/':'')+'node_modules/.bin',bin);
   const managedRoots=[...new Set(['node_modules',...locations.map(p=>p+'/node_modules'),...registry.map(p=>(p.namespace?p.namespace+'/':'')+'node_modules')])].sort();
   const proof={schemaVersion:1,model:MODEL,target,runtime:require('./npm-composition-populate').PROFILE,registry:registry.map(p=>({location:p.location,name:p.name,version:p.version,resolved:p.entry.resolved,integrity:p.entry.integrity})),firstPartyBins,inputs:inputs.sort((a,b)=>a.path.localeCompare(b.path)),members,links:Object.fromEntries(Object.entries(links).sort()),edges:edges.sort((a,b)=>canonical(a).localeCompare(canonical(b))),roles,selected,excluded,managedRoots};
   return {...proof,registry,installationApproved:false,proof};
