@@ -15,7 +15,7 @@ def build(root):
  return h.hexdigest()
 def main():
  a=argparse.ArgumentParser();a.add_argument('--source',choices=['baseline','candidate'],required=True);a.add_argument('--label',required=True);a.add_argument('--case');v=a.parse_args();contract=json.loads((HERE/'contract-v1.json').read_bytes());selected=contract[v.source];out=ROOT/'validation/npm-update-graph-v1'/v.label;out.mkdir();os.chmod(out,0o777)
- for name in ['cases-v1.json','refusals-v1.json','contract-v1.json','adapter-contract-v1.json']:
+ for name in ['cases-v1.json','refusals-v1.json','contract-v1.json','adapter-contract-v1.json','adapter-protocol-v1.1.json']:
   assert SHA((HERE/name).read_bytes())==(HERE/(name+'.sha256')).read_text().split()[0],'Frozen expectation changed'
  work=pathlib.Path(tempfile.mkdtemp(prefix='update-graph-'+v.label+'-',dir=pathlib.Path.home()/'.cache/pkgxray-optional-acceptance'));scanner=work/'scanner';scanner.mkdir();subprocess.run(['tar','-xf','-','-C',str(scanner)],input=run(['git','archive',selected['commit'],'src','bin','package.json','components/compose'],cwd=ROOT).stdout,check=True);assert build(scanner)==selected['buildId'];inputs=work/'inputs';inputs.mkdir();(inputs/'selection.json').write_text(json.dumps({**selected,'caseId':v.case})+'\n')
  harness={p.name:SHA(p.read_bytes())for p in HERE.iterdir()if p.is_file()};args=['docker','run','--rm','--pull=never','--network','none','--read-only','--user','1000:1000','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','768m','--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=512m,uid=1000,gid=1000,mode=0700']
