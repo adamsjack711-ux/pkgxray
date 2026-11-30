@@ -116,6 +116,10 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   Supported local and verified-artifact root Cargo build-source references share
   existing collection limits; unresolved or refused targets stay explicit gaps.
   Native source context cannot suppress independently selected Go evidence.
+  [Declared Cargo source roles](experimental/cargo-declared-source-flow.md) bind
+  supported build and procedural-macro entrypoints to fully captured manifest
+  and source hashes before adding typed Rust flow facts. These conditional
+  REVIEW facts do not establish build selection, invocation or execution.
   No build tools or target code execute.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
 - **VSIX updates:** reuses the existing offline comparison core on a before/after
