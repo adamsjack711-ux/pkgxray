@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-risk-policy-compiler-controls-v1",
+  "freezeOrder": "Frozen before contradiction probe execution and before corrective compiler edits.",
+  "scope": "Pure supporting-row compiler validation on deep-copied harmless actual fixtures; not a release evidence population.",
+  "cases": [
+    {
+      "id": "valid-control",
+      "expected": "accept"
+    },
+    {
+      "id": "raw-install-approval",
+      "expected": "reject"
+    },
+    {
+      "id": "raw-bool-exit",
+      "expected": "reject"
+    },
+    {
+      "id": "auth-install-approval",
+      "expected": "reject"
+    },
+    {
+      "id": "protected-install-approval",
+      "expected": "reject"
+    },
+    {
+      "id": "action-unexpected-child",
+      "expected": "reject"
+    },
+    {
+      "id": "required-verifier-trace-missing",
+      "expected": "reject"
+    }
+  ]
+}
