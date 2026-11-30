@@ -11,11 +11,20 @@ The [current maturity pointer](current-maturity.json) remains Actions **7/10**
 and Cargo/Rust **7/10**, tied to its assessed source snapshots and unchanged
 rubric. A newer build or synthetic test does not inherit an original-case result.
 
+- [Cargo materialized namespace fix](cargo-materialized-namespace-fix-2026-11-30/README.md)
+  records the later **65c64e** runtime, pre-extraction implicit-directory/depth
+  limits, scoped independent review and merged host suite (1963 passes, zero
+  failures, five skips). Its [exact packed archive](packed-cargo-namespace-65c-2026-11-30/README.md)
+  passed 31 module, 24 CLI and five MCP checks, plus a checksum-bound namespace
+  rejection requiring one listing and zero extraction/permission commands.
 - [Workflow source identity fix](actions-workflow-source-links-fix-2026-11-30/README.md)
   records the later **82464ff** runtime, scoped independent code review and
   merged host suite (1954 passes, zero failures, five skips). It rejects linked
   or replaced workflows before capture/Jev handoff; earlier ae7 artifact and
   platform results do not transfer to this changed runtime.
+- [Packed workflow source exclusion](packed-workflow-source-boundary-824-2026-11-30/README.md)
+  retains the preceding 82464ff artifact's actual SDK and fifth keyless MCP
+  boundary checks. It remains a separate snapshot from the later 65c archive.
 - [Three frozen original workflow evaluations](actions-three-frozen-workflow-evaluation-2026-11-30/README.md)
   retain exact capture, independent source-only labels and the observed workflow
   coverage gap, without detection-accuracy claims.
