@@ -16,7 +16,8 @@ const { runCapture } = require("../src/bounded-process");
 const artifact = require("../src/artifact");
 
 async function fixture(t, { scripts = false, bins = false } = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-install-test-"));
+  // Exercise npm file-spec handling under spaces, URL punctuation and literal escapes.
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-install-test space %20 #?-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const project = path.join(root, "project");
   await fs.mkdir(project);
@@ -155,7 +156,10 @@ test("npm cannot fall back to a registry when a snapshot disappears", async t =>
   await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
     const lock = JSON.parse(await fs.readFile(path.join(opts.spawnOptions.cwd, "package-lock.json")));
     for (const [location, entry] of Object.entries(lock.packages)) {
-      if (location) await fs.rm(require("node:url").fileURLToPath(entry.resolved));
+      if (location) {
+        assert.ok(entry.resolved.startsWith("file:"));
+        await fs.rm(entry.resolved.slice("file:".length));
+      }
     }
     assert.ok(args.includes("--offline"));
     assert.ok(args.includes("--ignore-scripts"));

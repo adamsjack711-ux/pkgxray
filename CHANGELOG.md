@@ -6,6 +6,21 @@
 - Add opt-in decision gating to evidence, guard and deep-all lockfile scans across CLI and local MCP. High scores or unavailable reviews require REVIEW; low scores never clear static findings.
 - Offer free maintainer-funded Jev review/gating in the public MCP with bounded source uploads, redacted responses and private daily request/token counters.
 
+## 1.5.3 (unreleased) — fail-closed checks and npm archive paths
+
+In an OSV advisory replay, Package X-Ray 1.5.2 returned BLOCK for all 3,382 known Shai-Hulud versions tested.
+
+The published 1.5.2 scanner API replayed recorded OSV findings against synthetic manifests. It returned BLOCK for all 3,382 OSV-listed versions and for 0 of 1,083 neighbouring versions with no OSV finding. Those neighbours were not independently verified clean, and 132 listed versions had no eligible comparison. With package identity alone and no advisory evidence, all 3,382 returned SAFE in this replay. This verifies advisory matching; it did not test package contents, unknown-malware detection, or whether the install gate stopped a real install.
+
+The advisory replay is separate from the published 1.5.2 fail-closed regression failures (15 of 22 checks failed). This local 1.5.3 candidate includes PR #139:
+
+- Keep unchecked vulnerability results at REVIEW and preserve guard decisions and mandatory holds across CLI and MCP scans.
+- Return nonzero for BLOCK without a baseline and fail closed when recheck evaluations are unavailable.
+- Pass the loaded policy to scans, warn when configuration weakens failure policy, and pin the Action scan-error policy to fail-closed.
+- Use npm file-path specs for approved local archives so spaces and literal percent characters survive npm resolution. Preserve integrity verification, lifecycle disabling and promotion checks.
+
+Unreleased: verify the fixed published package and exact Action revision before announcing it. The separate Windows archive test remains unverified on Windows.
+
 ## 1.5.2 (2026-11-29) — detection engine refactor
 
 - Split the static auditor into focused modules while preserving its public API, reports and verdicts.
