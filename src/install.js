@@ -3,6 +3,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const os = require("node:os");
 const artifact = require("./artifact");
 const cfg = require("./config");
 const npmRange = require("./npm-range");
@@ -155,6 +156,8 @@ async function resolveTrustedNpmCli(project, options = {}) {
 }
 
 async function verifyInstalled(root, packages) {
+  const modules = await fs.lstat(path.join(root, "node_modules"));
+  if (!modules.isDirectory() || modules.isSymbolicLink()) throw new Error("Installed node_modules must be a real directory");
   const expected = new Map();
   const installed = [];
   const skipped = [];
@@ -168,8 +171,10 @@ async function verifyInstalled(root, packages) {
     for (const [rel, digest] of pkg.files) expected.set(`${pkg.location}/${rel}`, digest);
   }
   const seen = new Set();
+  const budget = { files: 0, bytes: 0 };
   async function walk(rel) {
     for (const entry of await fs.readdir(path.join(root, rel), { withFileTypes: true })) {
+      if (++budget.files > 100000) throw new Error("Install output entry budget exceeded");
       const file = `${rel}/${entry.name}`;
       const full = path.join(root, file);
       if (entry.isDirectory()) await walk(file);
@@ -177,7 +182,8 @@ async function verifyInstalled(root, packages) {
         const target = path.relative(root, await fs.realpath(full)).split(path.sep).join("/");
         if (path.posix.basename(rel) !== ".bin" || !expected.has(target)) throw new Error(`Unapproved installed link: ${file}`);
       } else if (entry.isFile()) {
-        if (file === "node_modules/.package-lock.json") continue;
+        budget.bytes += (await fs.lstat(full)).size;
+        if (budget.bytes > 512 * 1024 * 1024) throw new Error("Install output byte budget exceeded");
         if (!expected.has(file) || hash(await fs.readFile(full)) !== expected.get(file)) throw new Error(`Unapproved installed bytes: ${file}`);
         seen.add(file);
       } else throw new Error(`Unsupported installed entry: ${file}`);
@@ -188,12 +194,44 @@ async function verifyInstalled(root, packages) {
   return { installed, skipped };
 }
 
+async function protectedTemporaryPath(root) {
+  let cursor = root;
+  // Validate every canonical ancestor; never select a parent as a temp base.
+  for (let depth = 0; depth < 256; depth += 1) {
+    const stat = await fs.stat(cursor);
+    if (!stat.isDirectory() || (stat.uid !== 0 && stat.uid !== process.getuid()) ||
+        ((stat.mode & 0o022) && !(stat.mode & 0o1000))) return false;
+    const parent = path.dirname(cursor);
+    if (parent === cursor) return true;
+    cursor = parent;
+  }
+  return false;
+}
+
+// Older npm releases parse file specs relative to an unescaped cwd URL.
+// Keep their entire private staging path free of URL punctuation as well as
+// giving each approved archive a generated basename.
+async function npmWorkspace() {
+  for (const candidate of new Set([os.tmpdir(), "/tmp"])) {
+    let root;
+    try { root = await fs.realpath(candidate); }
+    catch (error) { if (["ENOENT", "ENOTDIR", "EACCES"].includes(error.code)) continue; throw error; }
+    if (!/^[a-zA-Z0-9_./-]+$/.test(root)) continue;
+    // Neither the private child nor an ancestor may be renamed by another UID.
+    if (!(await protectedTemporaryPath(root))) continue;
+    try { return await fs.mkdtemp(path.join(root, "pkgxray-install-")); }
+    catch (error) { if (!["ENOENT", "ENOTDIR", "EACCES", "EPERM", "EROFS"].includes(error.code)) throw error; }
+  }
+  throw new Error("Enforced install requires a temporary directory with a URL-safe path");
+}
+
 async function installProject(project = ".", options = {}, deps = {}) {
   if (process.platform === "win32") throw new Error("Enforced install currently supports POSIX npm installations only");
   project = await fs.realpath(path.resolve(project));
   const mutex = path.join(project, ".pkgxray-install.lock");
   await fs.mkdir(mutex, { mode: 0o700 }); // Exclusive; concurrent installs must fail.
   let workspace;
+  let npmRoot;
   try {
     for (const name of ["npm-shrinkwrap.json"]) {
       try { await fs.lstat(path.join(project, name)); }
@@ -208,8 +246,11 @@ async function installProject(project = ".", options = {}, deps = {}) {
     const initialFilePolicy = artifact.fingerprint(cfg.loadConfig({ cwd: project }).config);
     const config = options.config || cfg.loadConfig({ cwd: project }).config;
     workspace = await fs.mkdtemp(path.join(project, ".pkgxray-install-"));
-    const stage = path.join(workspace, "project");
+    npmRoot = await npmWorkspace();
+    const stage = path.join(npmRoot, "project");
     await fs.mkdir(stage);
+    const archiveStage = path.join(stage, ".pkgxray-archives");
+    await fs.mkdir(archiveStage);
     const guard = deps.guard || guardExtension;
     const budget = { bytes: 0, files: 0 };
     const approvals = [];
@@ -242,15 +283,18 @@ async function installProject(project = ".", options = {}, deps = {}) {
       pkg.files = await inventory(scan.stagedPath, budget);
       if (pkg.files.has("npm-shrinkwrap.json")) throw new Error("Package-local shrinkwrap is not supported by enforced install");
       const bin = typeof packageManifest.bin === "string" ? { [pkg.name.split("/").at(-1)]: packageManifest.bin } : packageManifest.bin;
-      // npm file specs take filesystem paths; URL encoding would be encoded again
-      // by npm-package-arg (for example, a space would become a literal %20).
-      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:${archive}`,
+      // npm versions disagree on escaping absolute file specs containing URL
+      // punctuation. Give npm only generated, stage-relative names; integrity
+      // still pins the copied bytes to the exact archive approved above.
+      const archiveName = `${verified.sha256}.tgz`;
+      await fs.copyFile(archive, path.join(archiveStage, archiveName));
+      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:.pkgxray-archives/${archiveName}`,
         integrity: `sha256-${Buffer.from(verified.sha256, "hex").toString("base64")}` };
       approvals.push({ path: pkg.location, ...a });
     }
     await fs.writeFile(path.join(stage, "package.json"), manifestBytes);
     await fs.writeFile(path.join(stage, "package-lock.json"), JSON.stringify(rewritten));
-    const home = path.join(workspace, "home");
+    const home = path.join(npmRoot, "home");
     await fs.mkdir(home);
     const userconfig = path.join(home, "user.npmrc");
     const globalconfig = path.join(home, "global.npmrc");
@@ -261,22 +305,32 @@ async function installProject(project = ".", options = {}, deps = {}) {
     const npmCli = await resolveTrustedNpmCli(project, { explicit: deps.npmCli });
     await (deps.run || runCapture)(process.execPath, [npmCli, "ci", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "--no-update-notifier",
       "--include=dev", "--include=optional", "--include=peer", "--registry=http://127.0.0.1:9",
-      `--cache=${path.join(workspace, "cache")}`, `--userconfig=${userconfig}`, `--globalconfig=${globalconfig}`],
+      `--cache=${path.join(npmRoot, "cache")}`, `--userconfig=${userconfig}`, `--globalconfig=${globalconfig}`],
     { timeoutMs: 300000, maxBytes: 4 * 1024 * 1024, spawnOptions: { cwd: stage, env: installEnvironment(home) } });
     await fs.mkdir(path.join(stage, "node_modules"), { recursive: true });
-    const checked = await verifyInstalled(stage, packages);
+    // Check before removing metadata so a replaced root cannot redirect deletion.
+    const modules = await fs.lstat(path.join(stage, "node_modules"));
+    if (!modules.isDirectory() || modules.isSymbolicLink()) throw new Error("Installed node_modules must be a real directory");
+    // The hidden npm lock has temporary URLs and is not approved package data.
+    await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
+    await verifyInstalled(stage, packages);
+    // Copy only the verified tree back onto the project filesystem, preserving
+    // links for a second verification before promotion. The OS temporary
+    // directory may be on another filesystem.
+    const promotionStage = path.join(workspace, "project");
+    await fs.mkdir(promotionStage);
+    await fs.cp(path.join(stage, "node_modules"), path.join(promotionStage, "node_modules"), { recursive: true, dereference: false, verbatimSymlinks: true });
+    const checked = await verifyInstalled(promotionStage, packages);
     if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
         !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
     if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");
     // A trusted caller may revalidate independently managed trust/policy and
     // durable audit availability immediately before promotion.
     await deps.beforePromote?.();
-    // npm's hidden lock contains temporary file URLs that will no longer exist.
-    await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
     const receipt = { schemaVersion: 1, command: "install", manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes),
       scannerBuildId: artifact.BUILD_ID, policySha256: artifact.fingerprint(config), lifecycleScripts: "disabled", acquisition: "approved-local-archives",
       ...checked, approvals, installedAt: new Date().toISOString() };
-    await fs.writeFile(path.join(stage, "node_modules/.pkgxray-install.json"), JSON.stringify(receipt, null, 2), { mode: 0o600 });
+    await fs.writeFile(path.join(promotionStage, "node_modules/.pkgxray-install.json"), JSON.stringify(receipt, null, 2), { mode: 0o600 });
     const target = path.join(project, "node_modules");
     let backupPath = null;
     try {
@@ -285,13 +339,16 @@ async function installProject(project = ".", options = {}, deps = {}) {
       backupPath = path.join(project, `.pkgxray-previous-node_modules-${crypto.randomUUID()}`);
       await fs.rename(target, backupPath);
     } catch (error) { if (error.code !== "ENOENT") throw error; }
-    try { await fs.rename(path.join(stage, "node_modules"), target); }
+    try { await fs.rename(path.join(promotionStage, "node_modules"), target); }
     catch (error) { if (backupPath) await fs.rename(backupPath, target); throw error; }
     return { decision: "allow", installed: checked.installed.length, skipped: checked.skipped, project,
       receiptPath: path.join(target, ".pkgxray-install.json"), backupPath, lifecycleScripts: "disabled" };
   } finally {
-    if (workspace) await fs.rm(workspace, { recursive: true, force: true });
-    await fs.rmdir(mutex);
+    const roots = [npmRoot, workspace].filter(Boolean);
+    const cleanup = await Promise.allSettled(roots.map(root => fs.rm(root, { recursive: true, force: true })));
+    try { await fs.rmdir(mutex); } catch (error) { cleanup.push({ status: "rejected", reason: error }); }
+    const failures = cleanup.filter(result => result.status === "rejected").map(result => result.reason);
+    if (failures.length) throw new AggregateError(failures, "Installation cleanup incomplete; private staging directories or the install lock may remain");
   }
 }
 
