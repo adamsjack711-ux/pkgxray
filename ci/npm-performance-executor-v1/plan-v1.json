@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "planId": "pkgxray-dedicated-performance-executor-v1",
+  "status": "frozen-proposed-unapproved-no-VM-or-timing-execution",
+  "executionAuthorized": false,
+  "timedSamples": 0,
+  "runtimeHandshake": {
+    "requiredBeforeAnyCandidateExecution": true,
+    "candidateCommit": null,
+    "candidateBuildId": null,
+    "reason": "Citation-grounding runtime batch pending in isolated worktree; old ac673 evidence/grants remain historical only.",
+    "forbiddenImplicitGrantBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+    "requireNewVersionedEvaluationAndReviewedGrantSet": true
+  },
+  "workload": {
+    "id": "100-dependencies-4vcpu-8gb-v1",
+    "immutableThresholdsMs": {
+      "coldPreparationP95": 30000,
+      "warmPreparationP95": 5000,
+      "addedOfflineInstallP95": 2000
+    },
+    "samples": {
+      "cold": 100,
+      "warm": 100,
+      "pairs": 100
+    },
+    "pairedOrder": "Odd baseline\u2192candidate; even candidate\u2192baseline; no timing overlap",
+    "statistic": "Nearest rank95th sorted value for100samples; paired delta p95, never subtraction of marginal p95s",
+    "failures": "Record every attempt; any failed/null/timeout/skip makescohortineligible; never drop, substitute, rerun-until-pass or reset denominator"
+  },
+  "profile": {
+    "name": "pkgxray-perf-v1",
+    "mustNotExistBeforeCreation": true,
+    "existingProfilesNeverModified": [
+      "default",
+      "aegis-5b-pilot",
+      "tcpdump-lab"
+    ],
+    "activate": false,
+    "template": false,
+    "sshAgent": false,
+    "sshConfig": false,
+    "portForwarder": "none",
+    "runtime": "docker",
+    "architecture": "aarch64",
+    "vmType": "vz",
+    "mountType": "virtiofs",
+    "configuredCpuCount": 4,
+    "configuredMemoryBytes": 8589934592,
+    "configuredRootDiskGiB": 20,
+    "configuredRuntimeDiskGiB": 20,
+    "physicalHostDedicated": false,
+    "bootImage": {
+      "localCachedCandidate": "/Users/jackadamslovell/Library/Caches/colima/caches/b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3",
+      "sha256": "1fc0354f4f99734ce3886628cc7af8b0437c1a1d391b126bd09cba0df35ee53f",
+      "observedFormat": "gzip compressed image; uncompressed size3758096384 bytes modulo2^32",
+      "eligibility": "NOT approved boot input yet; validate original official version/digest and local format/decompression handling before creation. No silent download fallback."
+    }
+  },
+  "mounts": [
+    {
+      "source": "SANITIZED_FROZEN_SOURCE_EXPORT",
+      "guest": "/pkgxray-source",
+      "writable": false,
+      "requirements": "No HOME/.ssh/.aws/.npmrc/.env/.git/privatecredentials; export only approved tracked runtime, pinned executor and harmless inputs via explicit allowlist; reject symlinks/specialfiles."
+    },
+    {
+      "source": "OWN_NEW_PERF_RESULTS_DIRECTORY",
+      "guest": "/pkgxray-results",
+      "writable": true,
+      "requirements": "New operator-owned0700directory with only fixture keys/grants, samplecache/staging/reports; never userhome or another project."
+    }
+  ],
+  "proposedCreateArgv": [
+    "colima",
+    "--profile",
+    "pkgxray-perf-v1",
+    "start",
+    "--activate=false",
+    "--template=false",
+    "--ssh-agent=false",
+    "--ssh-config=false",
+    "--port-forwarder=none",
+    "--runtime=docker",
+    "--arch=aarch64",
+    "--vm-type=vz",
+    "--mount-type=virtiofs",
+    "--cpus=4",
+    "--memory=8",
+    "--disk=20",
+    "--root-disk=20",
+    "--kubernetes=false",
+    "--binfmt=false",
+    "--vz-rosetta=false",
+    "--network-address=false",
+    "--disk-image=APPROVED_LOCAL_BOOT_IMAGE",
+    "--mount=SANITIZED_FROZEN_SOURCE_EXPORT:/pkgxray-source",
+    "--mount=OWN_NEW_PERF_RESULTS_DIRECTORY:/pkgxray-results:w"
+  ],
+  "dockerAccess": {
+    "explicitEveryCommand": true,
+    "context": "colima-pkgxray-perf-v1",
+    "neverDockerContextUse": true,
+    "neverChangeDockerHostOrGlobalContext": true,
+    "example": [
+      "docker",
+      "--context",
+      "colima-pkgxray-perf-v1",
+      "ps",
+      "--all",
+      "--format",
+      "json"
+    ],
+    "guestSocketNeverMountedIntoWorker": true
+  },
+  "image": {
+    "sourceContext": "colima",
+    "id": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "observedOS": "linux",
+    "observedArchitecture": "arm64",
+    "observedSizeBytes": 83698926,
+    "node": "22.23.3",
+    "npm": "10.9.9",
+    "transport": "Explicit local docker --context colima image save bydigest; SHA256 savedtar; docker --context newprofile image load; inspect target exactsameimage/layer/configdigests; no pull/login/credentialforwarding.",
+    "importedContainerEnvironmentAllowlist": [
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ],
+    "workerRun": "--pull=never --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges; syntheticprepkeyonlywhereexplicitlyrequired"
+  },
+  "eligibility": {
+    "beforeVm": "Root review plan; new finalized citation source/evaluation/grants; profilecollisionrefusal; freehostRAM/disk; approvedlocalbootimage; mounts sanitized/allowlisted; no currentacceptance overlap",
+    "beforeCohort": "Exactly4guestCPUs;configured8GiB vsactualMemTotal recordedseparately;guestkernel/rootdisk/runtime/pinnedimage/Node/npm;0otherguestcontainers;noresourcepressure/CPUsteal;hostVM/process/load/thermalmeasurements recorded;fixedcontext unchanged;exactRO/RWmount whitelist;agent/configforwardingoff",
+    "quietWindowProposal": "Atleast5minuteswithoutpkgxrayacceptance,otherguestcontainersorobvioushostCPU/IOload;host1minload<=5.0 onobserved10logicalCPUs. Root mustapproveeligibilityrule, not adjustaftertimings. Otherprojects are onlyobserved, neverstopped orreconfigured.",
+    "duringCohort": "Sequentialcohorts/samplesonly; non-overlap lock for own acceptance/timing jobs; monitorhost/guestCPU/memory/disk/containercounts; externalcontention invalidatescohortbutallattemptsremainretained; no pretenddedicatedphysicalhost",
+    "failClosed": "Unexpectedprofile/mount/image/context/source/grant/cpu/memory/marker/network/cache state ormissingrequiredobservation prevents timing credit"
+  },
+  "measurementBoundary": {
+    "timer": "Monotonic clockinside longlived controlledworker around actualCLIspawn\u2192exit; no straceeither side; separateinstrumentedcorrectnesssmoke first",
+    "coldPreparation": "NewprivateHOME/XDG/npm/pkgxray/quarantine/outputper sample;emptyappcachemanifest;explicitlocalHTTPSregistryfetch+verify+real scan+reviewgrant validation+sign/exportinside timer; fixture/serversetup excluded. OS pagecache notclaimedcold.",
+    "warmPreparation": "Untimedidenticalprimeonprivatecache,thenfreshoutputandfulltimedprepare;recordactualarchivecache/refetch/rescanbehavior. Currentpreparemayrefetcheveryartifact; never inferhit orskipmandatorychecks.",
+    "baselineInstall": "Actualpinnednpmci --offline --ignore-scripts --no-audit --no-fund withfrozenbaselineflags/emptyprivateconfig and verifiedpreprimedcache; clean node_modules;exactsame100archivebytes",
+    "candidateInstall": "Actualbundleinstall including signature/currentpolicy/artifactverification, freshinternalverifiedcacheconstruction, staging/treeverify/promotion. Externalpreprimedcache is NOT assumed consumed; asymmetriccacheworkflows stated explicitly.",
+    "outsideTimers": "All500file/digest/SRI/signature/receiptchecks,markers/projectimmutability/cachemanifestsandnetworkcorrectness; bundlebytes/filesreportedseparately. No packagepayload execution."
+  },
+  "requiredPreflights": [
+    "Plainnpm100offlinecachepriming+exact500files/nohooks/network-none onexistingpinnedimage (untimed, no sourceapproval)",
+    "Newruntimeactual100REVIEW/eligibilityscan; reviewedfixedIDs only; oldacgrantsetmustrefuse; changedbytes/evidence/policy/no-grant controls",
+    "Newruntimeprotected100prepare/verify/offlineinstallwithnativeROoperator/grant authority andall14stage/audit/networkcontrols fromsmokev1 repeatedonfresh newevaluation",
+    "DedicatedVMactualkernel/resource/context/mount/image/containerinventory+instrumentedcorrectnesssmoke before anyuninstrumentedcohort"
+  ],
+  "pending": [
+    "Rootplanapproval",
+    "Finalcitationruntimecommit/BID andnewversionedevaluation/grants",
+    "Approvedbootimageprovenance/format",
+    "Concretefrozenexecutor/priming/timer andnegativecontrols",
+    "Quiescenthostwindow",
+    "AnyVMcreationortimingrun"
+  ],
+  "sources": [
+    "Installedcolima0.10.3 version/starthelp/sshhelp",
+    "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/cmd/start.go",
+    "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/environment/vm/lima/yaml.go"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only planning inventory only; no VM creation, activation, configuration change or timings",
+  "observedAt": "2026-11-30T00:48:57.885420+00:00",
+  "commands": {
+    "colimaVersion": [
+      "colima",
+      "version"
+    ],
+    "profiles": [
+      "colima",
+      "list",
+      "--json"
+    ],
+    "dockerContexts": [
+      "docker",
+      "context",
+      "ls",
+      "--format",
+      "json"
+    ],
+    "hostResources": [
+      "sysctl",
+      "-n",
+      "hw.ncpu",
+      "hw.memsize",
+      "hw.model"
+    ],
+    "hostLoad": [
+      "uptime"
+    ]
+  },
+  "observations": {
+    "colimaVersion": "colima version 0.10.3\ngit commit: 00f6c297e92a82c04a4ab507db0a61435650d7e8\n\nruntime: docker\narch: aarch64\nclient: v29.8.0\nserver: v29.5.2",
+    "profiles": "{\"name\":\"default\",\"status\":\"Running\",\"arch\":\"aarch64\",\"cpus\":4,\"memory\":8589934592,\"disk\":32212254720,\"runtime\":\"docker\"}\n{\"name\":\"aegis-5b-pilot\",\"status\":\"Running\",\"arch\":\"aarch64\",\"cpus\":2,\"memory\":3221225472,\"disk\":21474836480,\"runtime\":\"docker\"}\n{\"name\":\"tcpdump-lab\",\"status\":\"Stopped\",\"arch\":\"aarch64\",\"cpus\":2,\"memory\":2147483648,\"disk\":21474836480}",
+    "dockerContexts": "{\"Current\":true,\"Description\":\"colima\",\"DockerEndpoint\":\"unix:///Users/jackadamslovell/.colima/default/docker.sock\",\"Error\":\"\",\"Name\":\"colima\"}\n{\"Current\":false,\"Description\":\"colima [profile=aegis-5b-pilot]\",\"DockerEndpoint\":\"unix:///Users/jackadamslovell/.colima/aegis-5b-pilot/docker.sock\",\"Error\":\"\",\"Name\":\"colima-aegis-5b-pilot\"}\n{\"Current\":false,\"Description\":\"Current DOCKER_HOST based configuration\",\"DockerEndpoint\":\"unix:///var/run/docker.sock\",\"Error\":\"\",\"Name\":\"default\"}",
+    "hostResources": "10\n34359738368\nMac13,1",
+    "hostLoad": "17:48  up 8 days,  5:52, 5 users, load averages: 6.50 9.42 10.92"
+  },
+  "eligibleNow": false,
+  "reasons": [
+    "Host load exceeds observed logicalCPU count; active otherprofiles remainuntouched.",
+    "Citationruntime/evaluation/newgrantset pending.",
+    "Dedicatedprofile notcreated/approved.",
+    "Cachedbootimage provenance/format awaitingvalidation."
+  ],
+  "newProfileCreated": false,
+  "timedSamples": 0
+}
