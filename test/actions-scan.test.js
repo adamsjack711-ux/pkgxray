@@ -309,6 +309,19 @@ test("nested env and input keys named uses do not create local action reads", as
   assert.ok(!JSON.stringify(result).includes("never-read-marker"));
 });
 
+test("control characters in workflow names remain explicit omissions without contaminating citations", async t => {
+  if(process.platform==="win32")return t.skip("Windows refuses control characters in file names");
+  const root=await fixture(t,workflow("      - run: echo inspected"));
+  const name="untrusted-name\nfragment.yml";
+  await fs.writeFile(path.join(root,".github/workflows",name),workflow("      - run: echo uninspected"));
+  const result=await scanGithubActions(root);
+  assert.equal(result.sourceCoverage.skippedFiles,1);
+  assert.ok(result.sourceCoverage.reasons.includes("Workflow names with control characters are outside the supported path subset"));
+  assert.equal(Object.keys(result.sourceFiles).length,1);
+  assert.ok(!JSON.stringify(result).includes("untrusted-name"));
+  assert.equal(result.report.verdict,"review");assert.equal(result.allowed,false);
+});
+
 test("referenced JavaScript build output retains linked export evidence while unrelated co-location stays review", async t => {
   const root = await fixture(t, workflow("      - uses: ./local/check"));
   await writeFiles(root, {

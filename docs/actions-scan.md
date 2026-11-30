@@ -40,7 +40,7 @@ slice makes no typosquat or publisher-identity claims.
 Limits are 100 collected files shared by workflows and local targets, 256 KiB
 per file, 4 MiB total source, 1,000 workflow-directory entries, 200 local
 reference attempts and eight traversal levels. Callers can lower these limits. Oversized files,
-invalid UTF-8, missing workflows, links, unreadable files, and exhausted budgets
+invalid UTF-8, workflow names containing control characters, missing workflows, links, unreadable files, and exhausted budgets
 remain visible as source gaps. The scanner refuses a symlink project root or
 workflow directory. It only reads regular workflow files with no-follow and
 bounded reads where supported by Node and the OS.

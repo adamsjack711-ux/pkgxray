@@ -467,6 +467,7 @@ async function scanGithubActions(projectPath, options = {}) {
         options.signal?.throwIfAborted();
         if (++entries > 1000) { reasons.push("Workflow directory inventory limit reached"); break; }
         if (!/\.ya?ml$/i.test(entry.name)) continue;
+        if (/[\x00-\x1f\x7f-\x9f]/.test(entry.name)) { reasons.push("Workflow names with control characters are outside the supported path subset"); skippedFiles++; continue; }
         const file = `.github/workflows/${entry.name}`;
         if (!entry.isFile()) { reasons.push(`${file}: links and special files are not inspected`); skippedFiles++; continue; }
         if (Object.keys(sourceFiles).length >= limits.maxFiles || totalBytes >= limits.maxTotalBytes) { reasons.push("Workflow source budget exhausted"); skippedFiles++; continue; }
