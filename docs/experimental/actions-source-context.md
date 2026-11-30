@@ -1,0 +1,63 @@
+# Actions source context in the trusted SDK
+
+`scanGithubActions(directory, options)` and the Actions branch of
+`scanLocalSurface` accept a trusted in-process `sourceContext` option:
+
+- `workspace` is the default and preserves existing behavior: inspect bounded
+  `.github/workflows` files, selected root action metadata, workspace-relative
+  local action/reusable-workflow references and supported entrypoints.
+- `action-repository` inspects a captured action repository rather than its
+  caller's workspace. Initial admission requires one safely captured root
+  `action.yml` or `action.yaml`. Missing, ambiguous or unsafe root metadata stays
+  an explicit REVIEW coverage gap; there is no workflow fallback. The scanner
+  does not enumerate or probe `.github/workflows` as a workflow directory.
+
+In repository context, executable composite `uses: ./...` declarations remain
+**caller-workspace-relative and unresolved**. A same-spelled directory inside
+this action repository is not the caller workspace. The scanner records a
+bounded unresolved reference with a hash of the spelling before normalizing,
+checking filesystem metadata, opening or reading that local target. No repository decoy is admitted.
+Dynamic, malformed and budget-omitted declarations retain existing parser gaps.
+
+Root action Node `main`, `pre` and `post` fields remain action-relative.
+Supported `GITHUB_ACTION_PATH` / `github.action_path` anchored composite scripts
+retain their existing exact-path, role, no-link, stable-read and shared-budget
+checks. Explicitly declared runtime paths are still evaluated under those
+checks; repository mode does not grant filesystem authority or resolve unknown
+imports, shell semantics, runtime bindings or the dependency graph.
+
+```js
+const result = await scanGithubActions(capturedActionDirectory, {
+  sourceContext: "action-repository",
+  expectedGitRevision: externallyPinnedRevision,
+  gitObjectProof: capturedRawObjectProof,
+  jevReview: "preview",
+  jevOptions: { apiKey: "" }
+});
+```
+
+Only the files actually collected in this context enter the optional Git object
+selection proof, static analysis and ordinary Jev source selection. A proof can
+therefore verify the selected action sources while maintenance files and
+workspace targets remain uninspected. This does not authenticate repository
+origin, verify omitted blobs, select the caller's build, complete source coverage
+or approve installation. Proof failure still occurs before worker/classification
+or Jev handoff. Preview preserves the entire static report and actual
+installation-authorization policy.
+
+`sourceCoverage.sourceContext` reports the fixed enum.
+`workspaceRelativeReferencesUnresolved` counts the unresolved local-use references
+actually recorded within the traversal ceiling, not an unbounded total of all
+possible workspace dependencies. Reaching a reference ceiling retains its gap.
+`sourceLimits` reports the existing lowered file, byte, reference and depth
+limits; no ceiling is increased. Public MCP/cohort projection permits only the
+fixed context enum and validated numeric fields, with malformed or historical
+missing values unknown (`null`). Raw unresolved spellings are not copied into
+these fields.
+
+Unsupported contexts and use of this option for other local surfaces are
+rejected. This change introduces no CLI/MCP parameter, acquisition callback,
+remote request, target execution or live Jev request. A future pinned archive
+adapter can explicitly request repository context, but must separately verify
+its archive, identity and source handoff. REVIEW/native/source holds remain.
+No new empirical accuracy, score increase or release is established here.

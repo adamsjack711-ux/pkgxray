@@ -1,0 +1,57 @@
+{
+  "sourceWorktree": "pkgxray-vsix-review",
+  "sourceDirectory": "examples/vsix-review",
+  "sourceCommit": "ee472baa7f470d7f73d401b7eaa778ddcf5fa9ba",
+  "snapshotDate": "2026-11-29",
+  "sourceStatus": "Core modules copied from existing uncommitted prototype; no UI/server/watcher/history imported.",
+  "files": [
+    {
+      "path": "archive.js",
+      "sha256": "e3c7564937135269f8553f696375fa4caf9e9f65a1ed86dc94dd36f7ae01dcfa"
+    },
+    {
+      "path": "compare.js",
+      "sha256": "dbd5cfb4a78216b140c594c752dc44e2a7577c909f52f0f05fad48a59f79f95f"
+    },
+    {
+      "path": "worker.js",
+      "sha256": "dea134fcaf3ecd9ba7e47f0871c4f62c09b2e8cedf1f428d6d5e3f9a38c3e465"
+    },
+    {
+      "path": "metadata.js",
+      "sha256": "560ed7597a9c98d9f63ba304afd96db45ba9ed588a265ebd00f3afabca616521"
+    },
+    {
+      "path": "diff.js",
+      "sha256": "0e3c9b6517f838739df523957063fb48aebf48e83769a28e7aee88a791f3ed2c"
+    },
+    {
+      "path": "surfaces.js",
+      "sha256": "bb7a614b5907a8be9d140f131ea648f3e19b22a3a171cfcb7d0ff1237cb69aaf"
+    },
+    {
+      "path": "graph.js",
+      "sha256": "67b4803ed15209f7a2d232215c2e1e1be078512ef469e6738129c67b28b9efd2"
+    },
+    {
+      "path": "offline.js",
+      "sha256": "ac59ccc6c5286942fe7ea836b733649136bcbd6a3c6fd77b545917bee712a90e"
+    },
+    {
+      "path": "jobs.js",
+      "sha256": "d87fea137aca3dee8db759339be7f1245450ffc7991bad74176aff47ad7427f2"
+    }
+  ],
+  "localAdaptations": [
+    "jobs.js accepts an AbortSignal for wrapper cancellation; static workers retain denyExternalEffects.",
+    "archive.js verifies canonical path, descriptor metadata and path inode before and after bounded capture, retaining the host-selected archive constraint.",
+    "compare.js admits bounded Python, Ruby, PowerShell and shell text after existing source candidates, shares unchanged budgets, and distinguishes opaque executable inventory.",
+    "worker.js inspects admitted non-JavaScript scripts in an isolated non-npm text pass and recomputes combined findings while retaining an explicit runtime-semantics hold."
+  ],
+  "testFixture": {
+    "sourcePath": "fixtures.js",
+    "sha256": "b0f569825a556bb941fb54012477d7048b07ac359f1817e8a18e71a567f3f8b9",
+    "adaptation": "Test-only fixture functions copied to test/helpers/vsix-fixture.js; writer CLI removed and archive import redirected."
+  },
+  "importedRuntimeDirectory": "src/vsix"
+}

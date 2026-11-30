@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "assessmentType": "provisional-engineering-maturity-pinned-actions-integrity",
+  "measurement": false,
+  "notDetectionAccuracy": true,
+  "notSafetyProbability": true,
+  "notIndependentSecurityAudit": true,
+  "assessedAt": "2026-11-30T16:12:57.283698+00:00",
+  "assessmentLocalDate": "2026-11-30",
+  "assessmentTimeZone": "America/Vancouver",
+  "sourceRevision": "a7706b099b3d58942613036bd56e53c4087ae578",
+  "scannerBuildId": "26a837f6ce64995f65c9b71b71292f438debf624a9a91bed615acb75b05e8c61",
+  "sourceCleanBeforeReport": true,
+  "priorAssessment": {
+    "path": "validation/rust-shell-source-followup-2026-11-30/scorecard.json",
+    "sha256": "a678b31d0eb45aeea22b9051f82d14354246bf2ec711a0a85ebee51170752e51",
+    "originalFilesModified": false
+  },
+  "rubric": {
+    "weighting": "Five equally weighted 0\u20132 qualitative criteria; 0 absent/unevidenced, 1 partial/small evidence, 2 substantial within explicitly supported scope. Engineering 2 does not mean independently audited or bug-free.",
+    "criteria": [
+      {
+        "id": "inputIntegrity",
+        "label": "Supported-input identity and integrity",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "behaviorCoverage",
+        "label": "Executable/configuration behavior coverage",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "empiricalEvidence",
+        "label": "Recorded empirical validation",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "engineering",
+        "label": "Bounds, errors, tests and CLI/MCP integration",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "releaseMaturity",
+        "label": "Published/operational maturity of the assessed layer",
+        "range": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "decisionPolicy": [
+    "Use exactly the prior five equally weighted 0..2 criteria.",
+    "Real unlabelled acquisition/compatibility controls justify small empirical evidence 1, not independent accuracy or evidence 2.",
+    "No component increases solely for synthetic fixtures, passing regression gates, preserved REVIEW holds or live toy model labels.",
+    "Input integrity 2 refers to implemented expected-checksum/identity checks in the explicitly supported subset, not publisher trust or universal ecosystem coverage.",
+    "Engineering 2 retains the earlier bounded-integration assessment, not independent audit or absence of bugs.",
+    "All new surface/cross-surface layers remain unpublished at release 0; npm reference release 2 concerns its established baseline and does not mark this candidate released.",
+    "No overall average, safety percentage or detection rate is computed."
+  ],
+  "rows": [
+    {
+      "id": "npm-reference",
+      "name": "npm reference (established published baseline)",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 2
+      },
+      "score": 8,
+      "maximum": 10,
+      "previousScore": 8,
+      "componentChanges": {},
+      "scoreChange": 0
+    },
+    {
+      "id": "python",
+      "name": "Python wheels/source checks",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 6,
+      "componentChanges": {},
+      "scoreChange": 0
+    },
+    {
+      "id": "actions",
+      "name": "Actions workspace and selected pinned root-artifact POSIX SDK",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 5,
+      "componentChanges": {
+        "inputIntegrity": {
+          "from": 1,
+          "to": 2,
+          "reason": "Implemented fixed public-origin full-revision acquisition with an external archive SHA-256 pin, bounded extraction/materialized inventory, forced repository context and captured Git blob verification before analysis; supported root-action POSIX SDK scope only."
+        }
+      },
+      "scoreChange": 1
+    },
+    {
+      "id": "skills",
+      "name": "Agent skills/plugins",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "componentChanges": {},
+      "scoreChange": 0
+    },
+    {
+      "id": "cargo",
+      "name": "Selected Cargo/Rust artifacts and bounded stdout source linkage",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 6,
+      "componentChanges": {},
+      "scoreChange": 0
+    },
+    {
+      "id": "go",
+      "name": "Go inventory, selected artifacts and narrow source linkage",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 6,
+      "componentChanges": {},
+      "scoreChange": 0
+    },
+    {
+      "id": "vsix",
+      "name": "VSIX update adapter",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "componentChanges": {},
+      "scoreChange": 0
+    },
+    {
+      "id": "jev-cross-surface",
+      "name": "New cross-surface Jev layer",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "componentChanges": {},
+      "scoreChange": 0
+    }
+  ],
+  "overallAverageComputed": false,
+  "independentCodeAndRubricReview": true,
+  "limitations": [
+    "Input integrity 2 credits a supported optional root-action POSIX SDK path, not unpinned workspace scans, a CLI/MCP acquisition route, publisher authentication or universal ecosystem coverage.",
+    "The single real control is unlabelled development compatibility. Initial failure and exposed retest remain one unique selected case, not accuracy evidence or an independent holdout.",
+    "Behavior and empirical evidence stay 1. Rust typed flow and repeated synthetic/compatibility checks do not establish substantial general semantics or independently labelled detection evidence.",
+    "All expanded layers remain unpublished at release 0; installation authority stays false. The 10/10 goal is not complete."
+  ]
+}

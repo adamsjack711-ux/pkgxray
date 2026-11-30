@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "type": "public-unlabelled-vsix-compatibility-controls",
+  "sourceRevision": "bab37e0956289263393056610c6ee03710d9f52c",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "nodeVersion": "v26.8.2",
+  "selection": {
+    "selectedAt": "2026-11-29T23:46:58.786474+00:00",
+    "rule": "Three manually selected public theme extensions for small archive compatibility controls; two newest stable universal versions at metadata capture, no replacement for failures. Version/platform selection precedes any scanner invocation. All controls unlabelled.",
+    "entries": [
+      {
+        "id": "dracula-theme.theme-dracula",
+        "beforeVersion": "2.25.0",
+        "afterVersion": "2.25.1",
+        "targetPlatform": "universal",
+        "expectedLabel": "unlabelled",
+        "apiRoot": "https://open-vsx.org/api/dracula-theme/theme-dracula"
+      },
+      {
+        "id": "sdras.night-owl",
+        "beforeVersion": "2.1.0",
+        "afterVersion": "2.1.1",
+        "targetPlatform": "universal",
+        "expectedLabel": "unlabelled",
+        "apiRoot": "https://open-vsx.org/api/sdras/night-owl"
+      },
+      {
+        "id": "zhuangtongfa.material-theme",
+        "beforeVersion": "3.20.6",
+        "afterVersion": "3.20.7",
+        "targetPlatform": "universal",
+        "expectedLabel": "unlabelled",
+        "apiRoot": "https://open-vsx.org/api/zhuangtongfa/material-theme"
+      }
+    ],
+    "scanned": false
+  },
+  "initialMetadataObservations": {
+    "dracula-theme.theme-dracula": {
+      "metadataUrl": "https://open-vsx.org/api/dracula-theme/theme-dracula",
+      "metadataSha256": "557b5477ea2c8e5e83e18683339cd36dbb5076fdbb7ff0f1976e4662428e6ee9",
+      "metadataBytes": 3589
+    },
+    "sdras.night-owl": {
+      "metadataUrl": "https://open-vsx.org/api/sdras/night-owl",
+      "metadataSha256": "a1b30427b2322258ee68dbd8d122d884b014b778e155dbe9fa3ae4405b3a1363",
+      "metadataBytes": 3017
+    },
+    "zhuangtongfa.material-theme": {
+      "metadataUrl": "https://open-vsx.org/api/zhuangtongfa/material-theme",
+      "metadataSha256": "6a9b310a224d5f60104d3d01d9e6b8407db9a60cf1527be03400cef97ccd4743",
+      "metadataBytes": 8585
+    }
+  },
+  "attempts": [
+    {
+      "name": "initial-acquisition",
+      "selectedArtifactCount": 6,
+      "acquired": 0,
+      "errors": {
+        "redirect-host-rejected": 6
+      },
+      "scannerInvoked": false
+    },
+    {
+      "name": "corrected-transport-same-inputs",
+      "selectedArtifactCount": 6,
+      "acquired": 6,
+      "registryChecksumMatches": 6,
+      "errors": {}
+    }
+  ],
+  "transportCorrection": {
+    "recordedAt": "2026-11-29T23:47:49.137444+00:00",
+    "initialAttemptSha256": "f4607d557716c151477924d559d0da4578ab5525eb7170e1701493daf8161cc0",
+    "initialErrors": 6,
+    "initialErrorCategory": "redirect-host-rejected",
+    "observedFrom": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.1/file/dracula-theme.theme-dracula-2.25.1.sha256",
+    "observedStatus": 302,
+    "addedHttpsHost": "openvsx.eclipsecontent.org",
+    "reason": "Original acquisition allowlist lacked the CDN host returned by official Open VSX endpoint. Retry same six pinned versions, no substitutions or detector changes. Original failed observations retained."
+  },
+  "acquisitionBounds": {
+    "perArtifactBytes": 8388608,
+    "metadataBytes": 1048576,
+    "checksumBytes": 4096,
+    "redirects": 2,
+    "socketTimeoutSeconds": 20,
+    "requestDeadlineSeconds": 35
+  },
+  "artifacts": [
+    {
+      "id": "dracula-theme.theme-dracula",
+      "role": "before",
+      "version": "2.25.0",
+      "targetPlatform": "universal",
+      "metadataUrl": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.0",
+      "metadataSha256": "1d6ad048eb3531f29d2fd787824bf2fe7c07bd0ce1959af1fe732686d99f3b87",
+      "metadataBytes": 3596,
+      "publishedAt": "2024-07-17T03:27:53.289272Z",
+      "downloadUrl": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.0/file/dracula-theme.theme-dracula-2.25.0.vsix",
+      "registrySha256Url": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.0/file/dracula-theme.theme-dracula-2.25.0.sha256",
+      "sha256": "814c102fc167805860483600515d781c601be1f6d09fc3e799b528877c0c34cb",
+      "bytes": 463159,
+      "registrySha256": "814c102fc167805860483600515d781c601be1f6d09fc3e799b528877c0c34cb",
+      "registryChecksumMatched": true,
+      "finalDownloadHost": "openvsx.eclipsecontent.org",
+      "filename": "dracula-theme.theme-dracula-2.25.0.vsix",
+      "acquired": true
+    },
+    {
+      "id": "dracula-theme.theme-dracula",
+      "role": "after",
+      "version": "2.25.1",
+      "targetPlatform": "universal",
+      "metadataUrl": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.1",
+      "metadataSha256": "557b5477ea2c8e5e83e18683339cd36dbb5076fdbb7ff0f1976e4662428e6ee9",
+      "metadataBytes": 3589,
+      "publishedAt": "2024-09-06T03:29:53.212374Z",
+      "downloadUrl": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.1/file/dracula-theme.theme-dracula-2.25.1.vsix",
+      "registrySha256Url": "https://open-vsx.org/api/dracula-theme/theme-dracula/2.25.1/file/dracula-theme.theme-dracula-2.25.1.sha256",
+      "sha256": "f4d8c28fc64874b1b959cc90dbd39c84d5d35c9cf203e32b7a758dc9abf5b1cb",
+      "bytes": 483084,
+      "registrySha256": "f4d8c28fc64874b1b959cc90dbd39c84d5d35c9cf203e32b7a758dc9abf5b1cb",
+      "registryChecksumMatched": true,
+      "finalDownloadHost": "openvsx.eclipsecontent.org",
+      "filename": "dracula-theme.theme-dracula-2.25.1.vsix",
+      "acquired": true
+    },
+    {
+      "id": "sdras.night-owl",
+      "role": "before",
+      "version": "2.1.0",
+      "targetPlatform": "universal",
+      "metadataUrl": "https://open-vsx.org/api/sdras/night-owl/2.1.0",
+      "metadataSha256": "7b52bac9ddb58eef5ad2bd06a326b2e88f9fbd9048320ea8575a422c49247fbd",
+      "metadataBytes": 3009,
+      "publishedAt": "2024-12-30T03:28:53.583141Z",
+      "downloadUrl": "https://open-vsx.org/api/sdras/night-owl/2.1.0/file/sdras.night-owl-2.1.0.vsix",
+      "registrySha256Url": "https://open-vsx.org/api/sdras/night-owl/2.1.0/file/sdras.night-owl-2.1.0.sha256",
+      "sha256": "25f687324809f3720924a2add20a0cc42e663548df8acdd8fcb8611188eedc4b",
+      "bytes": 1441588,
+      "registrySha256": "25f687324809f3720924a2add20a0cc42e663548df8acdd8fcb8611188eedc4b",
+      "registryChecksumMatched": true,
+      "finalDownloadHost": "openvsx.eclipsecontent.org",
+      "filename": "sdras.night-owl-2.1.0.vsix",
+      "acquired": true
+    },
+    {
+      "id": "sdras.night-owl",
+      "role": "after",
+      "version": "2.1.1",
+      "targetPlatform": "universal",
+      "metadataUrl": "https://open-vsx.org/api/sdras/night-owl/2.1.1",
+      "metadataSha256": "d861e7411d8355bb290097c0a5157af314c67acef372f6906e5458b19a2b7fae",
+      "metadataBytes": 3017,
+      "publishedAt": "2025-01-01T03:32:58.240458Z",
+      "downloadUrl": "https://open-vsx.org/api/sdras/night-owl/2.1.1/file/sdras.night-owl-2.1.1.vsix",
+      "registrySha256Url": "https://open-vsx.org/api/sdras/night-owl/2.1.1/file/sdras.night-owl-2.1.1.sha256",
+      "sha256": "5ddeaad8d4afedbd1d6d514ed3641c92963270db558119401de5e1cc6f3bc1e3",
+      "bytes": 1441564,
+      "registrySha256": "5ddeaad8d4afedbd1d6d514ed3641c92963270db558119401de5e1cc6f3bc1e3",
+      "registryChecksumMatched": true,
+      "finalDownloadHost": "openvsx.eclipsecontent.org",
+      "filename": "sdras.night-owl-2.1.1.vsix",
+      "acquired": true
+    },
+    {
+      "id": "zhuangtongfa.material-theme",
+      "role": "before",
+      "version": "3.20.6",
+      "targetPlatform": "universal",
+      "metadataUrl": "https://open-vsx.org/api/zhuangtongfa/material-theme/3.20.6",
+      "metadataSha256": "063478269301cd7b41bde7878d8e01fb7168589866bf2302e32bf49c1456b25d",
+      "metadataBytes": 8577,
+      "publishedAt": "2026-10-30T03:44:50.357190Z",
+      "downloadUrl": "https://open-vsx.org/api/zhuangtongfa/material-theme/3.20.6/file/zhuangtongfa.material-theme-3.20.6.vsix",
+      "registrySha256Url": "https://open-vsx.org/api/zhuangtongfa/material-theme/3.20.6/file/zhuangtongfa.material-theme-3.20.6.sha256",
+      "sha256": "69551844e1d36eb94db9a5b6daabf01e9f7ec956e7bb8e8594767c6d4ff1dd47",
+      "bytes": 343700,
+      "registrySha256": "69551844e1d36eb94db9a5b6daabf01e9f7ec956e7bb8e8594767c6d4ff1dd47",
+      "registryChecksumMatched": true,
+      "finalDownloadHost": "openvsx.eclipsecontent.org",
+      "filename": "zhuangtongfa.material-theme-3.20.6.vsix",
+      "acquired": true
+    },
+    {
+      "id": "zhuangtongfa.material-theme",
+      "role": "after",
+      "version": "3.20.7",
+      "targetPlatform": "universal",
+      "metadataUrl": "https://open-vsx.org/api/zhuangtongfa/material-theme/3.20.7",
+      "metadataSha256": "6a9b310a224d5f60104d3d01d9e6b8407db9a60cf1527be03400cef97ccd4743",
+      "metadataBytes": 8585,
+      "publishedAt": "2026-11-20T03:42:43.349229Z",
+      "downloadUrl": "https://open-vsx.org/api/zhuangtongfa/material-theme/3.20.7/file/zhuangtongfa.material-theme-3.20.7.vsix",
+      "registrySha256Url": "https://open-vsx.org/api/zhuangtongfa/material-theme/3.20.7/file/zhuangtongfa.material-theme-3.20.7.sha256",
+      "sha256": "7d672be680049324c68b333065b370ecc001d0df0d233eba2b80fb301cdfbf05",
+      "bytes": 344249,
+      "registrySha256": "7d672be680049324c68b333065b370ecc001d0df0d233eba2b80fb301cdfbf05",
+      "registryChecksumMatched": true,
+      "finalDownloadHost": "openvsx.eclipsecontent.org",
+      "filename": "zhuangtongfa.material-theme-3.20.7.vsix",
+      "acquired": true
+    }
+  ],
+  "scanSummary": {
+    "cases": 3,
+    "scanned": 3,
+    "planned": 0,
+    "errors": 0,
+    "notRun": 0,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 3,
+      "block": 0
+    },
+    "byDeclaredLabel": {
+      "unlabelled": {
+        "safe": 0,
+        "review": 3,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "benign": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "malicious": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      }
+    },
+    "metrics": null
+  },
+  "aggregateFindingCounts": {
+    "info:code-execution": 1,
+    "info:dynamic-require": 1,
+    "info:extension-capabilities-changed": 1,
+    "info:file-changed": 27,
+    "info:missing-metadata": 6,
+    "info:network-access": 1,
+    "medium:executable-file-changed": 3,
+    "medium:flow-analysis-gap": 22,
+    "medium:unsupported-behavior": 3
+  },
+  "aggregateCoverage": {
+    "completePairs": 0,
+    "incompletePairs": 3,
+    "scannedFiles": 162,
+    "skippedFiles": 179,
+    "truncatedFiles": 0
+  },
+  "archiveBytes": 4517344,
+  "boundaries": {
+    "extensionCodeExecuted": false,
+    "extensionInstalledOrActivated": false,
+    "jevRequested": false,
+    "sourceUploadedToJev": false,
+    "scanNetworkRequested": false,
+    "acquisitionNetworkRequested": true,
+    "publisherAuthenticated": false,
+    "registrySignatureVerified": false
+  },
+  "privateEvidenceSha256": {
+    "selection.json": "5c0006223f09a64e750f2ebf4c516bf42f5ae75d65825b69a37b588d13c5639f",
+    "pinned-selection.json": "9cef36745def185c489994bcfc0159516a25b1c331139f250634aeda18502d4f",
+    "acquisition.json": "f4607d557716c151477924d559d0da4578ab5525eb7170e1701493daf8161cc0",
+    "transport-correction.json": "201fbdc683633297b34a203606749fe1936837653bd6bb9e2accecedc26f7830",
+    "manifest-unpinned.json": "82a12504534f5615366e07a2c8e97855ff56530d897fe446cabfad3751cc49dd",
+    "manifest.json": "44095a4da3cb99173cdca9dbb424ebf4543abdc79ece02260c8694f9f0b88edc",
+    "initial-plan.json": "7ed4b05179a78e299acd285a818baceeb7109d34f9b085e77b0380c7d4c72318",
+    "pinned-plan.json": "1a5ae0074dd0d269b4a54cbc911fc3677f8f289f7acb8b7d85686c829de3bfde",
+    "scan-results.json": "9e1851dd3e84e2f9f32995ce0875281a59dcc6b66ed0c9ee14cd59cf9489ff26",
+    "acquire.py": "e53d6c0ea60d43c4fa10fb85f53e42d846d3f0d4dd26c4a7212afdcc91f1b547",
+    "transport-corrected/acquire.py": "b2270de25fc7d6f9f2a6055dab3d73657d2283952e87ce6878ea17e485b29d72",
+    "transport-corrected/acquisition.json": "813fcc087d8f1678818cd699f186da31cbb27414aa9a403b8a79c44dc3fa5a3d"
+  },
+  "cohortRunnerSha256": "620f5642d6b827a44bab24c05d5ec6e0a17e468396c2d370d4fbbf7e4ae659c9",
+  "reproducibility": "Exact archives/metadata retained privately. Public manifest records relative paths that require the privately captured archives, or newly acquired bytes matching the recorded hashes, before rerunning. Registry metadata and checksums can change; hashes record observed bytes."
+}

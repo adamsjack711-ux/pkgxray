@@ -149,6 +149,29 @@ jobs:
       - name: Calibration benchmark
         run: node ./benchmark/run.js
 
+  expanded-surface-packed:
+    # Exercise the extracted package, not only checkout imports. The archive
+    # utilities used by the explicit Actions/Cargo SDK cases are POSIX-only;
+    # Windows rejection remains covered by the regular cross-platform suite.
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ["18", "22", "26"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ matrix.node }}
+      # Packs this clean checkout offline with lifecycle scripts disabled. The
+      # fixture driver denies network/child-process calls except fixed trusted
+      # archive utilities for hash-bound inert SDK fixtures. No target executes,
+      # dependency installs, live Jev or publication occur.
+      - name: Verify packed CLI, MCP and SDK boundaries
+        run: node scripts/validate-scanner-package.js --run
+
   sandbox-linux:
     # Ubuntu 24.04's hosted AppArmor policy blocks bubblewrap's network
     # namespace setup. Exercise actual confinement on a supported runner

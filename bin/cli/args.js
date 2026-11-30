@@ -88,6 +88,10 @@ const SHARED_FLAGS = new Map([
   ["--jev-gate", (options) => { options.jevGate = true; options.jevReview = true; }],
   ["--jev-review", set("jevReview", true)],
   ["--jev-review-dry-run", (options) => { options.jevReview = true; options.jevReviewDryRun = true; }],
+  ["--pypi-artifact", (options, take) => {
+    options.pypiArtifact = take();
+    if (options.command !== "guard" || !String(options.reference).startsWith("pypi:") || !["auto", "sdist", "wheel"].includes(options.pypiArtifact)) throw new Error("--pypi-artifact requires guard pypi:... and auto, sdist or wheel");
+  }],
   ["--quarantine-root", value("quarantineRoot")],
   ["--promote-to", value("promoteTo")],
   // Match installProject evidence so its action-bound review ID is reusable.

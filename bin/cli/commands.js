@@ -79,7 +79,7 @@ async function guard(options, config) {
     // A guard that crashes / times out must not exit to an unclear state.
     // Route it through the config's scan-error policy (fail-closed → review),
     // never a bare crash-to-1-or-silent-safe.
-    const verdict = cfg.verdictForScanError(config);
+    const verdict = String(options.reference).startsWith("pypi:") ? "review" : cfg.verdictForScanError(config);
     process.stderr.write(`pkgxray: guard failed to complete (${error.message}); treating as ${verdict}\n`);
     // Under --format json, a JSON consumer must still receive a parseable
     // verdict on stdout — otherwise the degraded review is indistinguishable

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "assessmentType": "provisional-engineering-maturity",
+  "measurement": false,
+  "notDetectionAccuracy": true,
+  "notSafetyProbability": true,
+  "sourceRevision": "50b374d1511c9871e7b5d46f8049509264f5ab50",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "assessedAt": "2026-11-29T23:39:30.148Z",
+  "rubric": {
+    "weighting": "Five equally weighted 0–2 qualitative criteria; 0 absent/unevidenced, 1 partial/small evidence, 2 substantial within explicitly supported scope. Engineering 2 does not mean independently audited or bug-free.",
+    "criteria": [
+      {
+        "id": "inputIntegrity",
+        "label": "Supported-input identity and integrity",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "behaviorCoverage",
+        "label": "Executable/configuration behavior coverage",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "empiricalEvidence",
+        "label": "Recorded empirical validation",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "engineering",
+        "label": "Bounds, errors, tests and CLI/MCP integration",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "releaseMaturity",
+        "label": "Published/operational maturity of the assessed layer",
+        "range": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "timing": "Scores fixed before the new npm-style testing stage; passing regression fixtures does not automatically raise empirical or release scores.",
+  "releaseScope": "New branch adapters are unpublished. Shared Jev as a whole has existing experimental published integration; giving that broader scope release 1 would produce 6/10; the new cross-surface layer scores 5/10.",
+  "rows": [
+    {
+      "id": "npm-reference",
+      "name": "npm reference",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 2
+      },
+      "score": 8,
+      "maximum": 10,
+      "rationale": "Published input/receipt/provenance path and broad engineering coverage; behavior remains incomplete and the recent source-only third-party sample yielded REVIEW holds, not malicious BLOCKs.",
+      "evidence": [
+        "docs/benchmark.md",
+        "validation/external-static-2026-11-29/summary.json"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python wheels/source checks",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "rationale": "Registry/RECORD checks and narrow source signals; real controls are unlabelled, full Python semantics and source limits remain.",
+      "evidence": [
+        "validation/python-public-2026-11-29/README.md",
+        "docs/experimental/python-behavior-signals.md"
+      ]
+    },
+    {
+      "id": "actions",
+      "name": "GitHub Actions",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 0,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 4,
+      "maximum": 10,
+      "rationale": "Local YAML subset, permission/ref/source checks and bounded interfaces; remote inputs and real external workflow cohorts remain.",
+      "evidence": [
+        "docs/actions-scan.md",
+        "test/actions-scan.test.js"
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Agent skills/plugins",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 0,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 4,
+      "maximum": 10,
+      "rationale": "Bounded local instructions, script references and source checks; host semantics, external commands and real cohorts remain.",
+      "evidence": [
+        "docs/experimental/skill-command-references.md",
+        "test/skills-scan.test.js"
+      ]
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo/Rust artifact path",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 0,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "rationale": "Selected public crate checksum/identity checks and one real smoke; native Rust behavior is not modeled. This is narrower than complete Rust project coverage.",
+      "evidence": [
+        "validation/cargo-artifact-2026-11-29/README.md",
+        "docs/experimental/rust-go-scans.md"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go inventory path",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 0,
+        "empiricalEvidence": 0,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 3,
+      "maximum": 10,
+      "rationale": "Declared minimum/checksum inventory and OSV candidates; no selected graph, Go artifact h1 verification or native behavior model.",
+      "evidence": [
+        "docs/experimental/rust-go-scans.md",
+        "test/rust-go-scan.test.js"
+      ]
+    },
+    {
+      "id": "vsix",
+      "name": "VSIX update adapter",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 0,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 4,
+      "maximum": 10,
+      "rationale": "Local archive hashes/declared identity and static update comparison; no publisher authentication or external compatibility cohort. Original UI remains separate.",
+      "evidence": [
+        "docs/experimental/vsix-jev-adapter.md",
+        "test/vsix-scan.test.js"
+      ]
+    },
+    {
+      "id": "jev-cross-surface",
+      "name": "New cross-surface Jev layer",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "rationale": "Live synthetic prompt-injection evidence with one below-threshold target and three unscored probes; not package-malware classification. Existing published shared adapter is a separate scope.",
+      "evidence": [
+        "validation/jev-surfaces-2026-11-29/README.md",
+        "docs/experimental/jev-surface-evaluation.md"
+      ]
+    }
+  ]
+}

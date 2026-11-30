@@ -2,6 +2,7 @@
 "use strict";
 
 const fs = require("node:fs");
+const { redactSourceExcerpts } = require("../src/source-redaction");
 const path = require("node:path");
 const os = require("node:os");
 const { renderMarkdown } = require("../src/auditor");
@@ -20,6 +21,9 @@ const AUDIT_TOOL_NAME = "audit_agent_extension_supply_chain";
 const GUARD_TOOL_NAME = "guard_agent_extension_install";
 const LOCKFILE_AUDIT_TOOL_NAME = "audit_lockfile_supply_chain";
 const LOCKFILE_TRIAGE_TOOL_NAME = "triage_lockfile_supply_chain";
+const SURFACE_TOOL_NAME = "audit_local_supply_chain_surface";
+const SURFACE_ENABLED = process.env.PKGXRAY_SURFACE_SCANS === "1";
+let surfaceBusy = false;
 const COMPOSE_TOOL_NAME = "analyze_package_composition";
 const COMPOSE_ENABLED = process.env.PKGXRAY_COMPOSE === "1";
 let composeBusy = false;
@@ -62,6 +66,7 @@ const CONFIG_TOOL_KEY = Object.freeze({
   [LOCKFILE_AUDIT_TOOL_NAME]: "audit",
   [LOCKFILE_TRIAGE_TOOL_NAME]: "recheck",
   [VM_TOOL_NAME]: "guard",
+  [SURFACE_TOOL_NAME]: "audit",
   [COMPOSE_TOOL_NAME]: "compose"
 });
 
@@ -72,6 +77,7 @@ for (const w of CONFIG_WARNINGS) {
 
 // Whether an MCP tool is exposed under the effective config.
 function toolExposed(mcpToolName) {
+  if (mcpToolName === SURFACE_TOOL_NAME && !SURFACE_ENABLED) return false;
   if (mcpToolName === COMPOSE_TOOL_NAME && !COMPOSE_ENABLED) return false;
   if (mcpToolName === VM_TOOL_NAME && !VM_ENABLED) return false;
   const key = CONFIG_TOOL_KEY[mcpToolName];
@@ -222,6 +228,7 @@ function guardToolDefinition() {
           description:
             "Exact package reference, preferably npm:name@version. Local file:path or directory references must resolve under an operator-approved root."
         },
+        pypiArtifact: { type: "string", enum: ["auto", "sdist", "wheel"], description: "PyPI artifact to inspect. Auto prefers an sdist; wheel selects one wheel, preferring a universal wheel. Does not scan every platform variant." },
         jevReview: JEV_SCHEMA,
         jevGate: JEV_GATE_SCHEMA,
         quarantineRoot: {
@@ -370,6 +377,24 @@ function lockfileTriageToolDefinition() {
   };
 }
 
+function surfaceToolDefinition() {
+  return {
+    name: SURFACE_TOOL_NAME, title: "Audit a local supply-chain surface (experimental)",
+    description: "Read bounded local GitHub workflows, agent skills/plugins, Cargo.lock/go.mod/go.sum evidence, or a local VSIX update pair under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled; optional Cargo/Go artifact verification downloads bounded public archives. Optional large Actions entrypoint inspection uses an offline resource-limited worker. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: !JEV_LIVE_ENABLED, openWorldHint: true },
+    inputSchema: { type: "object", additionalProperties: false, required: ["surface", "targetPath"], properties: {
+      surface: { type: "string", enum: ["actions", "skills", "rust-go", "vsix"] },
+      targetPath: { type: "string", description: "Local source directory, Rust/Go manifest, or AFTER.vsix archive under operator-approved roots" },
+      vulnerabilityCheck: { type: "boolean", default: true, description: "For Rust/Go only: query OSV for parsed dependency candidates; this does not resolve the selected or reachable build graph" },
+      verifyArtifacts: { type: "boolean", default: false, description: "Rust/Go only: opt-in bounded Cargo SHA-256 or public Go proxy h1 archive verification and static source inspection; no publisher authentication or native execution model" },
+      inspectLargeEntrypoints: { type: "boolean", default: false, description: "Actions only: opt-in bounded large literal Node main/pre/post bundle inspection in an offline resource-limited worker; behavior remains incomplete" },
+      baselinePath: { type: "string", description: "Required only for vsix: BEFORE.vsix archive under operator-approved roots" },
+      jevReview: JEV_SCHEMA,
+      outputFormat: { type: "string", enum: ["markdown", "json"], default: "markdown" }
+    } }
+  };
+}
+
 function composeToolDefinition() {
   return {
     name: COMPOSE_TOOL_NAME, title: "Trace data between local packages",
@@ -403,7 +428,7 @@ function listTools() {
     auditToolDefinition(),
     guardToolDefinition(),
     lockfileAuditToolDefinition(),
-    lockfileTriageToolDefinition(), vmToolDefinition(), composeToolDefinition()
+    lockfileTriageToolDefinition(), vmToolDefinition(), composeToolDefinition(), surfaceToolDefinition()
   ].filter((t) => toolExposed(t.name));
 }
 
@@ -411,13 +436,13 @@ const TOOL_NAMES = new Set([
   AUDIT_TOOL_NAME,
   GUARD_TOOL_NAME,
   LOCKFILE_AUDIT_TOOL_NAME,
-  LOCKFILE_TRIAGE_TOOL_NAME, VM_TOOL_NAME, COMPOSE_TOOL_NAME
+  LOCKFILE_TRIAGE_TOOL_NAME, VM_TOOL_NAME, COMPOSE_TOOL_NAME, SURFACE_TOOL_NAME
 ]);
 
 // Acquisition's parser is the authority for classification AND path semantics.
 // In particular, do not separately decode URLs or maintain a prefix allowlist.
 const TOOL_SCHEMAS = new Map([
-  auditToolDefinition(), guardToolDefinition(), lockfileAuditToolDefinition(), lockfileTriageToolDefinition(), vmToolDefinition(), composeToolDefinition()
+  auditToolDefinition(), guardToolDefinition(), lockfileAuditToolDefinition(), lockfileTriageToolDefinition(), vmToolDefinition(), composeToolDefinition(), surfaceToolDefinition()
 ].map(tool => [tool.name, tool.inputSchema]));
 
 function toolOptions(toolName, args) {
@@ -518,7 +543,25 @@ function validateToolCall(toolName, args) {
     }
     if (spec.enum && !spec.enum.includes(value)) return `${key} must be ${spec.enum.map(v => `'${v}'`).join(" or ")}`;
   }
-  if (toolName === COMPOSE_TOOL_NAME) {
+  if (toolName === SURFACE_TOOL_NAME) {
+    if (typeof args.targetPath !== "string" || !args.targetPath || args.targetPath.length > 4096 || args.targetPath.includes("\0")) return "targetPath must be a non-empty local path";
+    if (!["actions", "skills", "rust-go", "vsix"].includes(args.surface)) return "surface must be actions, skills, rust-go or vsix";
+    if (args.verifyArtifacts === true && args.surface !== "rust-go") return "verifyArtifacts requires rust-go";
+    if (args.inspectLargeEntrypoints === true && args.surface !== "actions") return "inspectLargeEntrypoints requires actions";
+    if (args.baselinePath !== undefined && args.surface !== "vsix") return "baselinePath requires vsix";
+    const resolved = resolveOperatorPath(args.targetPath);
+    if (!resolved) return "targetPath is unreadable or outside the operator-approved filesystem roots";
+    const stat = fs.statSync(resolved);
+    if (args.surface === "rust-go" && stat.isFile() && resolveOperatorPath(path.dirname(resolved)) !== path.dirname(resolved)) return "Rust/Go manifest scans require an operator-approved containing directory for source collection";
+    if (args.surface === "vsix") {
+      if (!stat.isFile()) return "vsix targetPath must be a regular AFTER.vsix archive";
+      if (typeof args.baselinePath !== "string" || !args.baselinePath || args.baselinePath.length > 4096 || args.baselinePath.includes("\0")) return "vsix requires a baselinePath";
+      const baseline = resolveOperatorPath(args.baselinePath);
+      if (!baseline || !fs.statSync(baseline).isFile()) return "baselinePath is unreadable or outside the operator-approved filesystem roots";
+      args.baselinePath = baseline;
+    } else if (!stat.isDirectory() && !(args.surface === "rust-go" && stat.isFile())) return "targetPath must be a directory (or Cargo.lock/go.mod/go.sum for rust-go)";
+    args.targetPath = resolved;
+  } else if (toolName === COMPOSE_TOOL_NAME) {
     if (typeof args.projectPath !== "string" || !args.projectPath || args.projectPath.length > 4096 || args.projectPath.includes("\0")) return "projectPath must be a non-empty local path";
     const resolved = resolveOperatorPath(args.projectPath);
     if (!resolved) return "projectPath is unreadable or outside the operator-approved filesystem roots";
@@ -541,6 +584,7 @@ function validateToolCall(toolName, args) {
     let parsed;
     try { parsed = parseReference(args.reference); }
     catch { return "invalid package reference"; }
+    if (args.pypiArtifact !== undefined && parsed.type !== "pypi") return "pypiArtifact requires a pypi: reference";
     if (parsed.type === "local") {
       const resolved = resolveOperatorPath(parsed.path);
       if (!resolved) {
@@ -672,6 +716,26 @@ async function handleRequest(request, signal) {
     const validationError = validateToolCall(name, args);
     if (validationError) {
       return invalidParams(id, validationError);
+    }
+
+    if (name === SURFACE_TOOL_NAME) {
+      if (surfaceBusy) return invalidParams(id, "Surface scanner is busy; retry after the current scan");
+      surfaceBusy = true;
+      try {
+        if (resolveOperatorPath(args.targetPath) !== args.targetPath || (args.baselinePath && resolveOperatorPath(args.baselinePath) !== args.baselinePath)) return invalidParams(id, "Source root changed; retry");
+        const { scanLocalSurface, publicSurfaceResult } = require("../src/surface-scans");
+        // Jev is invoked here so operator gating and source redaction match
+        // existing MCP tools; trusted review options never come from callers.
+        const scan = await scanLocalSurface(args.surface, args.targetPath, { expectedTargetPath: args.targetPath, vulnerabilityCheck: args.vulnerabilityCheck, ...(args.verifyArtifacts !== undefined ? {verifyArtifacts:args.verifyArtifacts} : {}), ...(args.inspectLargeEntrypoints !== undefined ? {inspectLargeEntrypoints:args.inspectLargeEntrypoints} : {}), ...(args.baselinePath ? {baselinePath:args.baselinePath,expectedBaselinePath:args.baselinePath} : {}), signal });
+        if (args.jevReview) scan.jevReview = await require("../src/jev-review").reviewWithJev(
+          { sourceFiles: scan.sourceFiles, sourceCoverage: scan.sourceCoverage }, scan.report,
+          { dryRun: args.jevReview === "preview", signal });
+        signal?.throwIfAborted();
+        const safe = publicSurfaceResult(scan);
+        const text = args.outputFormat === "json" ? JSON.stringify(safe) : renderMarkdown(safe.report) +
+          (safe.jevReview ? require("../src/jev-review").renderJevReview(safe.jevReview) : "");
+        return { jsonrpc: "2.0", id, result: { content: textContent(text), structuredContent: safe } };
+      } finally { surfaceBusy = false; }
     }
 
     if (name === COMPOSE_TOOL_NAME) {
@@ -960,25 +1024,6 @@ function publicGuardResult(result) {
   return redactSourceExcerpts(safe);
 }
 
-function redactSourceExcerpts(value, location = []) {
-  if (Array.isArray(value)) return value.map((child, index) => redactSourceExcerpts(child, [...location, String(index)]));
-  if (!value || typeof value !== "object") return value;
-  const out = {};
-  for (const [key, child] of Object.entries(value)) {
-    // These two scanner-authored fields describe coverage; they are not
-    // package source text. Only preserve recognized statuses at exact paths.
-    const coverageStatus = key === "source" && location.length === 2 &&
-      ["assessment", "approval"].includes(location[0]) && location[1] === "checks" &&
-      ["completed", "partial", "disabled", "skipped", "failed", "not-requested"].includes(child);
-    if (coverageStatus) out[key] = child;
-    else if (["content", "source", "sourceText", "snippet", "excerpt"].includes(key) && typeof child === "string") {
-      out[key] = "<redacted>";
-    } else {
-      out[key] = redactSourceExcerpts(child, [...location, key]);
-    }
-  }
-  return out;
-}
 
 function renderGuardMarkdown(result) {
   const lines = [
@@ -992,7 +1037,7 @@ function renderGuardMarkdown(result) {
   lines.push(...require("../src/review-plan").renderReviewPlan(result.reviewPlan));
   if (result.assessment) {
     const checks = result.assessment.checks;
-    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}.`,
+    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}${checks.wheelRecord ? `; wheel RECORD ${sanitizeForTerminal(checks.wheelRecord)}` : ""}.`,
       "A passing verdict means no blocking findings within these checks; it is not proof of harmlessness.", "");
   }
 

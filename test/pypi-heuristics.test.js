@@ -107,3 +107,48 @@ test("a package with neither package.json nor a Python manifest still reports mi
   const r = audit({ "randomfile.py": "print('hi')\n" });
   assert.ok(hasCategory(r, "missing-package-json"));
 });
+
+const wheelMetadata = "Metadata-Version: 2.1\nName: pkg\nVersion: 1.0.0\n\nDescription\n";
+function auditWheelMetadata(sourceFiles, extra = {}) {
+  return auditEvidence({ ecosystem: "PyPI", packageName: "pkg", npmMetadata: { name: "pkg", version: "1.0.0" }, sourceFiles, ...extra });
+}
+
+test("PyPI wheel core metadata removes npm-only manifest noise while retaining behavioral REVIEW", () => {
+  for (const metadata of [wheelMetadata, wheelMetadata.split("\n\n")[0] + "\n", "metadata-version: 2.1\r\nname: pkg\r\nversion: 1.0.0\r\nSummary: folded\r\n description\r\n\r\nName: body-is-not-identity\r\n"]) {
+    const report = auditWheelMetadata({ "pkg-1.0.0.dist-info/METADATA": metadata });
+    assert.equal(hasCategory(report, "missing-package-json"), false);
+    assert.equal(hasCategory(report, "unsupported-behavior"), true);
+    assert.equal(report.verdict, "review");
+  }
+  const normalized = auditWheelMetadata({ "pkg_demo-1.0.0.dist-info/METADATA": wheelMetadata.replace("Name: pkg", "Name: Pkg_demo") }, { packageName: "pkg-demo" });
+  assert.equal(hasCategory(normalized, "missing-package-json"), false);
+});
+
+test("missing, nested, ambiguous or malformed wheel identity keeps the manifest gap", () => {
+  const file = "pkg-1.0.0.dist-info/METADATA";
+  for (const sourceFiles of [
+    {},
+    { "vendored/pkg-1.0.0.dist-info/METADATA": wheelMetadata },
+    { [file]: wheelMetadata, "other-1.0.0.dist-info/METADATA": wheelMetadata },
+    ...[
+      wheelMetadata.replace("Metadata-Version: 2.1\n", ""),
+      wheelMetadata.replace("Name: pkg\n", ""),
+      wheelMetadata.replace("Version: 1.0.0\n", ""),
+      wheelMetadata.replace("Name: pkg\n", "Name: pkg\nname: other\n"),
+      wheelMetadata.replace("Name: pkg\n", "Name: pkg\n continued\n"),
+      wheelMetadata.replace("Name: pkg", "Name: other"),
+      wheelMetadata.replace("Version: 1.0.0", "Version: 2.0.0"),
+      wheelMetadata.replace("Metadata-Version: 2.1", "Metadata-Version: unknown"),
+      wheelMetadata.replace("\n\nDescription", "\nMalformed header"),
+      "Summary: " + "x".repeat(64 * 1024) + "\n" + wheelMetadata
+    ].map(content => ({ [file]: content }))
+  ]) {
+    const report = auditWheelMetadata(sourceFiles);
+    assert.equal(hasCategory(report, "missing-package-json"), true);
+    assert.notEqual(report.verdict, "safe");
+  }
+});
+
+test("wheel-shaped metadata does not hide a missing npm manifest", () => {
+  assert.equal(hasCategory(auditWheelMetadata({ "pkg-1.0.0.dist-info/METADATA": wheelMetadata }, { ecosystem: "npm" }), "missing-package-json"), true);
+});

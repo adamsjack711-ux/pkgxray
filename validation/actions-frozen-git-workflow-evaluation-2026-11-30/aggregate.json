@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "frozen-original-git-workflow-evaluation-aggregate",
+  "candidateRevision": "6179fa532d368943ef2918cacec541db0bbe86c2",
+  "candidateBuildId": "7f0b6cad67578e34431f81e0584b50469e0acc8c9ca1dd79a9a8770c1068b2bf",
+  "evaluationReceiptSha256": "15663d95c0b721572fed16c06a9b4cc3c148b9ad86ca12317a7f71ef78674f7b",
+  "labelsSha256": "899aa410110803cf9d16b3f35a61ba1ae635ae0aaf3db932364640eef387dd5d",
+  "postTerminalComparisonSha256": "f7cbe8a57559bccc93b01bf3d0f2c3482902a5081d1391176843905f0c766e3d",
+  "selected": 1,
+  "results": 1,
+  "validResults": 1,
+  "errors": 0,
+  "notRun": 0,
+  "runIntegrityVerified": true,
+  "selectedGitFilesVerified": 1,
+  "sourceBytes": 13103,
+  "sdkGitProofVerified": 1,
+  "exactOriginalCaptures": 1,
+  "missingFiles": 0,
+  "extraFiles": 0,
+  "mismatchingFiles": 0,
+  "returnedReportVerdicts": {
+    "review": 1
+  },
+  "independentSourceJudgments": {
+    "unknown": 1
+  },
+  "annotationStatusCounts": {
+    "present": 6,
+    "unresolved": 2,
+    "absent": 4
+  },
+  "annotationCitationsVerified": 12,
+  "sdkFindingCategories": {
+    "incomplete-source-scan": 1,
+    "actions-oidc-permission": 1,
+    "actions-unpinned-reference": 1
+  },
+  "sdkFindingSeverities": {
+    "medium": 3
+  },
+  "workflowGraph": {
+    "matchedChains": 0,
+    "abstained": 1,
+    "yamlSubsetGaps": 1
+  },
+  "shellStageReader": {
+    "filesInspected": 0,
+    "matched": 0
+  },
+  "declaredInputFlow": {
+    "rootsAnalyzed": 0,
+    "facts": 0
+  },
+  "sourceJudgmentScope": "Outer selected workflow and visible staging wrapper only; embedded stage content, runtime and transitive behavior unresolved. Absent annotations do not establish whole-repository or decoded-program absence/safety.",
+  "labelsUnsealedOnlyAfterTerminalEvaluation": true,
+  "freshIndependentModelAdjudication": true,
+  "externalHumanSecurityAudit": false,
+  "archiveVerified": false,
+  "publisherAuthenticated": false,
+  "wholeRepositoryVerified": false,
+  "deniedAttempts": 0,
+  "boundaryCountsUnknownCases": 0,
+  "liveJevRequests": 0,
+  "targetCodeExecuted": false,
+  "compilerInvoked": false,
+  "installationAuthorized": false,
+  "accuracyComputed": false,
+  "scoresChanged": false,
+  "independentFamiliesEstablished": false,
+  "futureExposure": "Evaluated and labels unsealed; ineligible as untouched holdout.",
+  "limitations": [
+    "Independent model judgment of decoded-program intent is unknown; no binary malware classification denominator.",
+    "Annotations apply only to the outer selected workflow and staging wrapper; embedded stage was not decoded/executed.",
+    "The scanner returned configuration/coverage REVIEW signals; workflow graph abstained on YAML subset, shell-stage reader inspected zero files and no declared-input runtime roots were analyzed.",
+    "One case establishes neither independent families nor accuracy/recall/false-positive rate.",
+    "Case is permanently exposed after this evaluation; future replays cannot be untouched holdouts."
+  ]
+}

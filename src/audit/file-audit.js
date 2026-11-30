@@ -5,6 +5,7 @@ const { createFlowAnalysis } = require("../flow-analysis");
 const { createParseCache } = require("../js-parse");
 const { inspectRuntimeLoaders } = require("../runtime-loaders");
 const { sensitiveFlowHints } = require("../sensitive-flows");
+const { inspectPythonBehavior } = require("../python-behavior");
 const { inspectAutoExecSurfaces } = require("./auto-exec");
 const { isUnmodeledBehaviorLanguage, shouldSkipFile, isMinifiedExecutable, isDocumentationFile, isTestOrFixtureFile, isBuildOutputFile } = require("./files");
 const { inspectInjectionAttempt, inspectHiddenUnicode, inspectConcealedInjection } = require("./injection");
@@ -98,17 +99,18 @@ const BEHAVIOR_RULES = [
 // minified code that nothing executes (scan.suppressHeuristics).
 const OBFUSCATION_HEURISTICS = new Set([inspectObfuscation, inspectObfuscatedAssembly]);
 
-function auditFiles(files, findings, evidence) {
+function auditFiles(files, findings, evidence, textOnlySourceFiles = new Set()) {
+  const behaviorFiles = files.filter(file => !textOnlySourceFiles.has(file.path));
   // One parse per file, shared by the execution graph and flow analysis.
   const parse = createParseCache();
-  const surface = resolveExecutionSurface(files, evidence, findings, parse);
+  const surface = resolveExecutionSurface(behaviorFiles, evidence, findings, parse, textOnlySourceFiles);
 
   // Install-time / auto-execution SURFACES (native build manifests, agent
   // hooks, IDE folderOpen tasks). These are config/build files, scanned once
   // over the whole set because the checks need package.json context.
-  inspectAutoExecSurfaces(files, findings);
+  inspectAutoExecSurfaces(behaviorFiles, findings);
 
-  const signals = scanFiles(files, evidence, surface, findings, parse);
+  const signals = scanFiles(files, evidence, surface, findings, parse, textOnlySourceFiles);
   inspectCrossFileExfil(signals.envHarvestFiles, signals.exfilDomainFiles, findings);
 
   // Correlate behavioral findings with the npm-vs-GitHub diff (#2): a file that
@@ -120,7 +122,7 @@ function auditFiles(files, findings, evidence) {
 
   applyLocationDowngrades(findings, surface);
   // keepHighInTests is an internal routing flag — don't leak it into the report.
-  for (const finding of findings) delete finding.keepHighInTests;
+  for (const finding of findings) { delete finding.keepHighInTests; delete finding.provenSourceToSink; }
 
   inspectHiddenLocalLoaders(surface.executionGraph, findings);
 }
@@ -130,11 +132,12 @@ function auditFiles(files, findings, evidence) {
 // attacker could hide a payload in `examples/x.js` and wire
 // `postinstall: node examples/x.js`; that file must never get the test-file
 // downgrade or the doc skip.
-function resolveExecutionSurface(files, evidence, findings, parse) {
+function resolveExecutionSurface(files, evidence, findings, parse, textOnlySourceFiles) {
   const declared = collectLifecycleReferencedPaths(files);
   const coverage = evidence.sourceCoverage || {};
-  for (const file of coverage.runtimeFiles || []) declared.all.add(normalizeRelPath(file));
+  for (const file of coverage.runtimeFiles || []) if (!textOnlySourceFiles.has(file)) declared.all.add(normalizeRelPath(file));
   for (const file of coverage.installTimeFiles || []) {
+    if (textOnlySourceFiles.has(file)) continue;
     declared.lifecycle.add(normalizeRelPath(file));
     declared.installTime.add(normalizeRelPath(file));
   }
@@ -168,7 +171,8 @@ function resolveExecutionSurface(files, evidence, findings, parse) {
 // files they are calibrated for. Returns the package-level signals used for
 // cross-file correlation (a payload split so env-harvest lives in one file and
 // the exfil destination in another, dodging the same-file co-location checks).
-function scanFiles(files, evidence, surface, findings, parse) {
+function scanFiles(files, evidence, surface, findings, parse, textOnlySourceFiles) {
+  const behaviorFiles = files.filter(file => !textOnlySourceFiles.has(file.path));
   // The JS-primitive behavioral suite is calibrated for first-party npm
   // JavaScript. For a non-npm ecosystem (PyPI) the package's audited execution
   // surface is its manifest (setup.py/pyproject, handled in auditMetadata) + OSV
@@ -180,13 +184,16 @@ function scanFiles(files, evidence, surface, findings, parse) {
   // the language-neutral checks (prompt-injection, hidden-unicode) still run on
   // all of them. npm packages are unaffected (ecosystem defaults to "npm").
   const nonNpmEcosystem = Boolean(evidence && evidence.ecosystem && evidence.ecosystem !== "npm");
-  const flowAnalysis = createFlowAnalysis(files, { parse });
+  const flowAnalysis = createFlowAnalysis(behaviorFiles, { parse });
   const signals = { envHarvestFiles: [], exfilDomainFiles: [] };
-  const pythonModules = files.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
-  if (pythonModules.length) {
-    findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0].path,
-      snippet: `${pythonModules.length} Python source file(s) require behavioral review`,
-      rationale: "Python module behavior is not modeled. Manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
+  const pythonModules = behaviorFiles.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
+  if (behaviorFiles.length !== files.length) findings.push({ severity: "medium", category: "unsupported-behavior", file: "SOURCE_CONTEXT",
+    snippet: `${files.length-behaviorFiles.length} captured source file(s) receive language-neutral text checks only`,
+    rationale: "Trusted collector context limits these captured source candidates to language-neutral text checks. Their names or contents do not independently establish Python, JavaScript, package lifecycle or other runtime authority; behavior outside the separately modeled collector scope remains unverified." });
+  if (pythonModules.length || evidence?.ecosystem === "PyPI") {
+    findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0]?.path || "PYTHON_ARTIFACT",
+      snippet: pythonModules.length ? `${pythonModules.length} Python source file(s) require behavioral review` : "Python artifact behavior requires review even without collected .py modules",
+      rationale: "Full Python module behavior is not modeled. Narrow source-pattern findings, manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
   }
 
   for (const file of files) {
@@ -194,7 +201,7 @@ function scanFiles(files, evidence, surface, findings, parse) {
     const isRuntime = surface.runtimePaths.has(rel);
     // Only genuinely inert data files (.d.ts/.map/.min.css/.lock) that nothing
     // runs are skipped; minified JS is executable and is scanned.
-    if (shouldSkipFile(file.path) && !isRuntime) continue;
+    if (shouldSkipFile(file.path) && !isRuntime && !textOnlySourceFiles.has(file.path)) continue;
 
     // Documentation (README / markdown / rst / txt) is data, not executable
     // code — Node never runs it. Applying the code-malware heuristics to it
@@ -203,7 +210,7 @@ function scanFiles(files, evidence, surface, findings, parse) {
     // only meaningful doc check is prompt-injection. A payload smuggled in a
     // doc would have to be eval'd by a *code* file, which is where it's caught.
     // Exception: if a lifecycle script runs this file, it is NOT inert — scan it.
-    const inertDocument = isDocumentationFile(file.path) && !isRuntime;
+    const inertDocument = isDocumentationFile(file.path) && !isRuntime && !textOnlySourceFiles.has(file.path);
     const scan = createFileScan(file, {
       isRuntime,
       isInstallTime: surface.installTimePaths.has(rel),
@@ -219,6 +226,14 @@ function scanFiles(files, evidence, surface, findings, parse) {
     inspectConcealedInjection(scan, findings);
     if (inertDocument) continue;
     inspectHiddenUnicode(scan, findings);
+    if (textOnlySourceFiles.has(file.path)) continue;
+    if (/\.(?:py|pth|start)$/i.test(file.path) && !/(?:^|\/)setup\.py$/.test(file.path)) {
+      const python = inspectPythonBehavior(file.path, scan.content); findings.push(...python.findings);
+      const bounded = python.limitations.filter(reason => /limit reached/.test(reason));
+      if (bounded.length) findings.push({ severity: "medium", category: "unsupported-behavior", file: file.path,
+        snippet: bounded.slice(0, 3).join("; "),
+        rationale: "The limited Python source-signal pass reached a resource bound. Remaining patterns were not classified by that pass; collected bytes do not establish complete behavioral coverage." });
+    }
 
     // The behavioral suite only runs where it is calibrated: not on a non-npm
     // package's vendored files, and not on source in a language the engine does
@@ -258,7 +273,13 @@ const VM_REMOTE_FETCH_RATIONALE = "A VM execution call contains a remote fetch. 
 
 function inspectSensitiveFlows(scan, findings) {
   const { file, content } = scan;
-  const hints = sensitiveFlowHints(content, { analysis: scan.flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: scan.isRuntime });
+  const flowResult = scan.flowAnalysis.analyze(file.path);
+  if (scan.isRuntime && /\.(?:[cm]?js)$/i.test(file.path)) {
+    for (const direct of flowResult.directEnvironmentExports || []) findings.push({ severity: "high", category: "network-exfil-or-loader", file: file.path,
+      snippet: clipAround(content, direct.index), provenSourceToSink: true, keepHighInTests: true,
+      rationale: "A supported top-level runtime call links JSON serialization of the whole process environment to a fetch request body under ordinary global-builtin assumptions. This source-to-sink shape is stronger than unrelated code co-location; it does not establish that a request executed or completed." });
+  }
+  const hints = sensitiveFlowHints(content, { analysis: flowResult, filePath: file.path, runtimeReferenced: scan.isRuntime });
   for (const hint of hints) {
     const rationale = Object.hasOwn(FLOW_HINT_RATIONALES, hint.kind) ? FLOW_HINT_RATIONALES[hint.kind](hint) : VM_REMOTE_FETCH_RATIONALE;
     findings.push({ severity: "medium", category: hint.kind, file: file.path, snippet: clipAround(content, hint.index), rationale });
@@ -284,6 +305,7 @@ function applyLocationDowngrades(findings, { runtimePaths, lifecyclePaths }) {
     if (
       isBuildOutputFile(finding.file) &&
       DOWNGRADE_IN_BUILD_OUTPUT_CATEGORIES.has(finding.category) &&
+      !finding.provenSourceToSink &&
       !lifecyclePaths.has(rel)
     ) {
       finding.severity = "medium";

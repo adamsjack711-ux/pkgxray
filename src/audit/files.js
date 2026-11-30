@@ -12,7 +12,7 @@ const SKIP_FILE_EXTENSIONS = [".d.ts", ".map", ".min.css", ".lock"];
 // minification itself reads as obfuscation and would false-positive on
 // legitimately-bundled vendor code.
 const MINIFIED_CODE_EXTENSIONS = [".min.js", ".min.mjs"];
-const DOCUMENTATION_EXTENSIONS = [".md", ".markdown", ".rst", ".txt"];
+const DOCUMENTATION_EXTENSIONS = [".md", ".markdown", ".rst", ".txt", ".xml", ".xsd"];
 
 // Source files in a language the behavioral (JS-primitive) engine does NOT
 // model. The co-location detectors (env-harvest+network, dynamic-require,

@@ -1,0 +1,15 @@
+{
+  "name": "pypi-module-direct-decoded-exec",
+  "expect": "block",
+  "cohort": "pypi",
+  "note": "Inert synthetic direct decoded-execution structure; inspected as data, never run. Does not establish that every occurrence of this source pattern is malicious.",
+  "evidence": {
+    "packageName": "inert-python-module",
+    "ecosystem": "PyPI",
+    "sourceFiles": {
+      "pyproject.toml": "[project]\nname=\"inert-python-module\"\nversion=\"1.0.0\"\n",
+      "demo/module.py": "import base64\nexec(base64.b64decode(\"aW5lcnQ=\"))\n"
+    }
+  },
+  "expectFinding": "code-execution"
+}

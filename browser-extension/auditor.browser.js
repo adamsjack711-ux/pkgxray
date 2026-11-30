@@ -7155,6 +7155,107 @@ function normalizeFile(file) {
   }
   return out.join('/');
 }
+
+// Stronger than a same-file credential/network co-occurrence: a conservative
+// straight-line top-level proof of whole process.env serialization in fetch's
+// body. Dormant functions, control-flow branches and unknown calls do not earn
+// this fact. It is deliberately narrower than the general taint interpreter.
+function directEnvironmentExports(ast) {
+  const globals = new Set(['process', 'JSON', 'fetch']);
+  const shadowed = new Set();
+  let work = 0;
+  const tick = depth => { if (++work > 50000 || depth > 128) throw Error('direct export budget'); };
+  function binding(pattern, depth = 0) {
+    if (!pattern) return;
+    tick(depth);
+    if (pattern.type === 'Identifier') { if (globals.has(pattern.name)) shadowed.add(pattern.name); }
+    else if (pattern.type === 'AssignmentPattern') binding(pattern.left, depth + 1);
+    else if (pattern.type === 'RestElement') binding(pattern.argument, depth + 1);
+    else if (pattern.type === 'ArrayPattern') for (const child of pattern.elements) binding(child, depth + 1);
+    else if (pattern.type === 'ObjectPattern') for (const property of pattern.properties) binding(property.type === 'RestElement' ? property.argument : property.value, depth + 1);
+  }
+  function root(node) {
+    while (node?.type === 'MemberExpression' || node?.type === 'ChainExpression') node = node.type === 'MemberExpression' ? node.object : node.expression;
+    return node?.type === 'Identifier' ? node.name : null;
+  }
+  try {
+    const stack = [[ast, 0]];
+    while (stack.length) {
+      const [node, depth] = stack.pop(); tick(depth);
+      // Static imports/re-exports run their dependencies before this module's
+      // body regardless of textual order; unknown side effects may replace globals.
+      if (node.type === 'ImportDeclaration' || (['ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type) && node.source)) return [];
+      if (node.type === 'VariableDeclarator') binding(node.id);
+      if (['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'].includes(node.type)) { binding(node.id); for (const parameter of node.params) binding(parameter); }
+      if (['ClassDeclaration', 'ClassExpression'].includes(node.type)) binding(node.id);
+      if (node.type === 'CatchClause') binding(node.param);
+      if (['AssignmentExpression', 'UpdateExpression'].includes(node.type) || (node.type === 'UnaryExpression' && node.operator === 'delete')) {
+        if (node.type === 'AssignmentExpression') binding(node.left);
+        const name = root(node.left || node.argument);
+        if (globals.has(name) || ['globalThis', 'global', 'window'].includes(name)) return [];
+      }
+      for (const value of Object.values(node)) {
+        if (Array.isArray(value)) { for (const child of value) if (child?.type) stack.push([child, depth + 1]); }
+        else if (value && typeof value === 'object' && value.type) stack.push([value, depth + 1]);
+      }
+    }
+    if (shadowed.size) return [];
+    const constants = new Map(), UNKNOWN = Symbol('unresolved'), ENVIRONMENT = Symbol('whole environment'), SERIALIZED = Symbol('serialized environment');
+    function literalHttpTarget(text) {
+      if (typeof text !== 'string' || /[\\\x00-\x20\x7f]/.test(text)) return false;
+      try { const target = new URL(text); return ['http:', 'https:'].includes(target.protocol) && Boolean(target.hostname) && !target.username && !target.password && !target.port; }
+      catch { return false; }
+    }
+    const key = node => node?.computed ? node.property?.type === 'Literal' ? node.property.value : null : node?.property?.name;
+    const member = (node, object, property) => node?.type === 'MemberExpression' && !node.optional && node.object?.type === 'Identifier' && node.object.name === object && key(node) === property;
+    function value(node, depth = 0) {
+      if (!node) return UNKNOWN;
+      tick(depth);
+      if (node.type === 'Literal') return node.value === null || ['string', 'number', 'boolean'].includes(typeof node.value) ? node.value : UNKNOWN;
+      if (node.type === 'Identifier') return constants.has(node.name) ? constants.get(node.name) : UNKNOWN;
+      if (member(node, 'process', 'env')) return ENVIRONMENT;
+      if (node.type === 'CallExpression' && !node.optional && member(node.callee, 'JSON', 'stringify') && node.arguments.length === 1) {
+        return value(node.arguments[0], depth + 1) === ENVIRONMENT ? SERIALIZED : UNKNOWN;
+      }
+      if (node.type === 'ObjectExpression') {
+        const props = new Map();
+        for (const p of node.properties) {
+          if (p.type !== 'Property' || p.kind !== 'init' || p.method || p.computed) return UNKNOWN;
+          const name = p.key.type === 'Identifier' ? p.key.name : p.key.value;
+          if (typeof name !== 'string' || name === '__proto__' || props.has(name)) return UNKNOWN;
+          const entry = value(p.value, depth + 1); if (entry === UNKNOWN) return UNKNOWN;
+          props.set(name, entry);
+        }
+        return props;
+      }
+      return UNKNOWN;
+    }
+    for (const statement of ast.body) {
+      tick(0);
+      if (statement.type === 'EmptyStatement' || statement.type === 'FunctionDeclaration') continue;
+      if (statement.type === 'ExpressionStatement' && statement.expression.type === 'Literal') continue;
+      if (statement.type === 'VariableDeclaration' && statement.kind === 'const') {
+        for (const declaration of statement.declarations) {
+          if (declaration.id.type !== 'Identifier' || constants.has(declaration.id.name)) return [];
+          const entry = value(declaration.init); if (entry === UNKNOWN) return [];
+          constants.set(declaration.id.name, entry);
+        }
+        continue;
+      }
+      if (statement.type !== 'ExpressionStatement') return [];
+      const call = statement.expression;
+      if (call.type !== 'CallExpression' || call.optional || call.callee.type !== 'Identifier' || call.callee.name !== 'fetch' || call.arguments.length !== 2) return [];
+      const destination = value(call.arguments[0]), options = value(call.arguments[1]);
+      if (!literalHttpTarget(destination) || !(options instanceof Map) || options.size !== 2 || options.get('body') !== SERIALIZED) return [];
+      // Only an actual body-bearing request earns the proof; GET/HEAD and
+      // implicit defaults do not describe the supported transfer shape.
+      const method = options.get('method');
+      if (typeof method !== 'string' || !/^[A-Za-z]+$/.test(method) || !['POST', 'PUT', 'PATCH', 'DELETE'].includes(method.toUpperCase())) return [];
+      return [{ index: call.start }];
+    }
+  } catch { /* Syntax/resource/semantic uncertainty preserves weaker review. */ }
+  return [];
+}
 function createFlowAnalysis(files, { parse = parseModule } = {}) {
   const sources = new Map(files.map(f => [normalizeFile(f.path), f.content || '']));
   const cache = new Map(), active = new Set();
@@ -7164,7 +7265,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
     if (cache.has(file)) return cache.get(file);
     if (active.has(file)) return { hints: [], exports: clean(), status: 'cycle' };
     const source = sources.get(file);
-    const result = { hints: [], exports: clean(), status: 'parsed', gaps: [] };
+    const result = { hints: [], exports: clean(), status: 'parsed', gaps: [], directEnvironmentExports: [] };
     cache.set(file, result);
     if (source === undefined) { result.status = 'missing'; return result; }
     if (source.length > 1024 * 1024 || (totalBytes += source.length) > 8 * 1024 * 1024 || cache.size > 512) {
@@ -7175,6 +7276,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       // Acorn parses syntax only. No dynamic imports or source callbacks run.
       ast = parse(source);
     } catch { result.status = 'unsupported'; return result; }
+    result.directEnvironmentExports = directEnvironmentExports(ast);
     // Keep default and named ESM exports in one namespace. A default value
     // must not replace named exports (or inherit their properties).
     if (ast.body.some(n => n.type.startsWith('Export'))) {
@@ -8049,6 +8151,308 @@ function sensitiveFlowHints(source, options = {}) {
 module.exports = { sensitiveFlowHints, isWhitespaceUnit };
 
 return module.exports; })();
+pure["python-behavior"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load(".", spec);
+// A small, pure syntax signal, not a Python parser, interpreter or taint engine.
+// No imports, network, file reads, decoding or target execution occur here.
+const MAX_SOURCE_UNITS = 1024 * 1024;
+const MAX_TOKENS = 50000;
+const MAX_FINDINGS = 20;
+const DECODERS = new Set([
+  "base64.b64decode", "base64.b85decode", "base64.a85decode", "marshal.loads",
+  "zlib.decompress", "lzma.decompress", "codecs.decode", "binascii.unhexlify",
+  "binascii.a2b_base64", "bytes.fromhex"
+]);
+const FETCHERS = new Set(["urllib.request.urlopen", "requests.get", "requests.post"]);
+const MODULES = new Set(["base64", "marshal", "zlib", "lzma", "codecs", "binascii", "urllib.request", "requests"]);
+const startName = c => Boolean(c && /[A-Za-z_\u0080-\uffff]/.test(c));
+const partName = c => Boolean(c && /[A-Za-z_0-9\u0080-\uffff]/.test(c));
+
+function lex(content) {
+  const tokens = [], limitations = new Set();
+  let index = 0, line = 1, malformed = false, dynamicStrings = false;
+  const add = (kind, value, start, end, firstLine, extra = {}) => tokens.push({ kind, value, start, end, line: firstLine, ...extra });
+  while (index < content.length) {
+    if (tokens.length >= MAX_TOKENS) return { tokens: [], limitations: ["Python token limit reached; behavioral patterns were not classified"], malformed: true };
+    const char = content[index];
+    if (char === "\n" || char === "\r") {
+      const start = index++; if (char === "\r" && content[index] === "\n") index++;
+      add("newline", "\n", start, index, line++); continue;
+    }
+    if (/\s/.test(char)) { index++; continue; }
+    if (char === "#") { while (index < content.length && !/[\r\n]/.test(content[index])) index++; continue; }
+    if (char === "\\" && /[\r\n]/.test(content[index + 1] || "")) {
+      index++; if (content[index++] === "\r" && content[index] === "\n") index++; line++; continue;
+    }
+    let prefix = "", quoteIndex = index;
+    if (startName(char)) {
+      let end = index + 1; while (partName(content[end])) end++;
+      const name = content.slice(index, end);
+      if (/^(?:r|u|b|br|rb|f|fr|rf|t|tr|rt)$/i.test(name) && /['"]/.test(content[end] || "")) { prefix = name.toLowerCase(); quoteIndex = end; }
+      else { add("name", name, index, end, line); index = end; continue; }
+    }
+    if (content[quoteIndex] === "'" || content[quoteIndex] === '"') {
+      const start = index, firstLine = line, quote = content[quoteIndex];
+      const triple = content.slice(quoteIndex, quoteIndex + 3) === quote.repeat(3), width = triple ? 3 : 1;
+      let cursor = quoteIndex + width, closed = false;
+      for (; cursor < content.length;) {
+        if (content.slice(cursor, cursor + width) === quote.repeat(width)) { cursor += width; closed = true; break; }
+        if (!triple && /[\r\n]/.test(content[cursor])) break;
+        if (content[cursor] === "\\") {
+          cursor++;
+          if (content[cursor] === "\r" && content[cursor + 1] === "\n") { cursor += 2; line++; }
+          else { if (/[\r\n]/.test(content[cursor] || "")) line++; cursor++; }
+          continue;
+        }
+        if (content[cursor] === "\r") { if (content[cursor + 1] === "\n") cursor++; line++; }
+        else if (content[cursor] === "\n") line++;
+        cursor++;
+      }
+      if (!closed) { malformed = true; limitations.add("Unterminated Python string; behavioral patterns were not classified"); break; }
+      if (/[ft]/.test(prefix)) { dynamicStrings = true; limitations.add("Interpolated/template strings are opaque; bindings and behavior were not classified"); }
+      add("string", "", start, cursor, firstLine, { prefix, quoteIndex, width }); index = cursor; continue;
+    }
+    if (/\d/.test(char)) {
+      const start = index++; while (/[\w.]/.test(content[index] || "")) index++;
+      add("number", content.slice(start, index), start, index, line); continue;
+    }
+    const pair = content.slice(index, index + 2);
+    if ([":=", "==", "!=", "<=", ">=", "+=", "-=", "*=", "/=", "%=", "|=", "&=", "^=", "->", "**", "//"].includes(pair)) {
+      add("punct", pair, index, index + 2, line); index += 2;
+    } else { add("punct", char, index, index + 1, line); index++; }
+  }
+  const stack = [], close = { ")": "(", "]": "[", "}": "{" };
+  for (const token of tokens) {
+    if (["(", "[", "{"].includes(token.value)) stack.push(token.value);
+    if (Object.hasOwn(close, token.value) && stack.pop() !== close[token.value]) malformed = true;
+  }
+  if (stack.length) malformed = true;
+  if (malformed) limitations.add("Malformed or unsupported Python lexical structure; behavioral patterns were not classified");
+  return { tokens, limitations: [...limitations], malformed, dynamicStrings };
+}
+
+function statements(tokens) {
+  const out = []; let statement = [], depth = 0;
+  for (const token of tokens) {
+    if (["(", "[", "{"].includes(token.value)) depth++;
+    if ([")", "]", "}"].includes(token.value)) depth--;
+    if ((token.kind === "newline" || token.value === ";") && depth === 0) { if (statement.length) out.push(statement); statement = []; }
+    else if (token.kind !== "newline") statement.push(token);
+  }
+  if (statement.length) out.push(statement);
+  return out;
+}
+
+function bindings(tokens) {
+  const trusted = new Map([["bytes", { canonical: "bytes", at: -1 }], ["compile", { canonical: "compile", at: -1 }]]);
+  const statementsList = statements(tokens), imported = new Map(), limitations = new Set();
+  let ambiguous = false;
+  for (const statement of statementsList) {
+    const values = statement.map(t => t.value);
+    if (values.includes("builtins") || values.includes("__builtins__")) { ambiguous = true; limitations.add("Builtins namespace access leaves Python bindings unresolved"); }
+    if (values[0] === "import") {
+      for (const group of values.slice(1).join(" ").split(",")) {
+        const words = group.trim().split(/\s+/), as = words.indexOf("as");
+        const module = words.slice(0, as < 0 ? words.length : as).join("");
+        const name = as < 0 ? module.split(".")[0] : words[as + 1];
+        if (!name) continue;
+        if (!imported.has(name)) imported.set(name, []);
+        imported.get(name).push({ module, alias: as >= 0, at: statement[0].start });
+        if (as < 0 && MODULES.has(module)) trusted.set(name, { canonical: name, at: statement[0].start, module });
+      }
+    } else if (values[0] === "from") {
+      const at = values.indexOf("import"), module = values.slice(1, at).join("");
+      if (at < 0) continue;
+      if (values.slice(at + 1).includes("*")) { ambiguous = true; limitations.add("Wildcard imports leave Python bindings unresolved"); continue; }
+      const names = values.slice(at + 1);
+      if (names.some(v => ["(", ")"].includes(v))) { ambiguous = true; limitations.add("Parenthesized from-import bindings are outside the supported subset"); continue; }
+      for (const group of names.join(" ").split(",")) {
+        const words = group.trim().split(/\s+/), name = words[0], alias = words[1] === "as", local = alias ? words[2] : name;
+        if (!/^[A-Za-z_]\w*$/.test(name) || (alias ? words.length !== 3 || !/^[A-Za-z_]\w*$/.test(local || "") : words.length !== 1)) { ambiguous = true; limitations.add("Unsupported from-import syntax leaves Python bindings unresolved"); continue; }
+        if (!local) continue;
+        if (!imported.has(local)) imported.set(local, []);
+        imported.get(local).push({ module: `${module}.${name}`, alias, at: statement[0].start });
+        if (!alias && (DECODERS.has(`${module}.${name}`) || FETCHERS.has(`${module}.${name}`))) trusted.set(local, { canonical: `${module}.${name}`, at: statement[0].start });
+      }
+    }
+  }
+  const watched = new Set(["exec", "eval", ...trusted.keys()]), rebound = new Set();
+  for (const [name, records] of imported) {
+    if (watched.has(name) && (records.length !== 1 || records[0].alias || !trusted.has(name))) rebound.add(name);
+    // Importing any symbol called exec/eval replaces the builtin.
+    if (["exec", "eval", "bytes", "compile"].includes(name)) rebound.add(name);
+  }
+  for (const statement of statementsList) {
+    const values = statement.map(t => t.value), names = statement.filter(t => t.kind === "name");
+    if (["import", "from"].includes(values[0])) continue;
+    if (values.includes("import")) { ambiguous = true; limitations.add("Conditional on-line import bindings are outside the supported subset"); }
+    if (statement.some(t => ["globals", "locals", "vars", "setattr", "delattr", "builtins", "__builtins__", "__dict__"].includes(t.value))) {
+      ambiguous = true; limitations.add("Dynamic namespace/object access leaves Python bindings unresolved");
+    }
+    if (["del", "global", "nonlocal", "case"].includes(values[0])) {
+      for (const token of names) if (watched.has(token.value)) rebound.add(token.value);
+    }
+    const prefix = new Set();
+    const boundedTargets = (begin, endValue) => {
+      let end = begin;
+      for (; end < Math.min(statement.length, begin + 256); end++) if (values[end] === endValue) break;
+      if (values[end] !== endValue) { ambiguous = true; limitations.add("Python binding syntax exceeded the conservative inspection subset"); return; }
+      for (let j = begin; j < end; j++) if (watched.has(values[j])) rebound.add(values[j]);
+    };
+    for (let i = 0; i < statement.length; i++) {
+      const value = values[i];
+      if (statement[i].kind === "name" && watched.has(value)) {
+        prefix.add(value);
+        if (values[i + 1] === ":") rebound.add(value);
+      }
+      if (["=", ":=", "+=", "-=", "*=", "/=", "%=", "|=", "&=", "^="].includes(value)) for (const name of prefix) rebound.add(name);
+      if (["def", "class"].includes(value) && watched.has(values[i + 1])) rebound.add(values[i + 1]);
+      if (value === "def" && (i === 0 || (i === 1 && values[0] === "async"))) {
+        // Match the whole parameter list, not a colon inside an annotation or
+        // a closing parenthesis belonging to a default-value call.
+        let begin = i + 1;
+        while (begin < Math.min(statement.length, i + 32) && values[begin] !== "(") begin++;
+        let nesting = 0, end = begin;
+        for (; end < Math.min(statement.length, begin + 256); end++) {
+          if (values[end] === "(") nesting++;
+          if (values[end] === ")" && --nesting === 0) break;
+          if (watched.has(values[end])) rebound.add(values[end]);
+        }
+        if (values[begin] !== "(" || values[end] !== ")" || nesting !== 0) { ambiguous = true; limitations.add("Python parameter bindings exceeded the conservative inspection subset"); }
+      }
+      if (value === "lambda" || value === "for") boundedTargets(i + 1, value === "for" ? "in" : ":");
+      if (value === "as") {
+        if (watched.has(values[i + 1])) rebound.add(values[i + 1]);
+        else if (values[i + 1] === "(") boundedTargets(i + 2, ")");
+      }
+    }
+  }
+  if (rebound.size) limitations.add("Rebound, aliased or shadowed Python names were excluded from high-confidence patterns");
+  return { trusted, rebound, ambiguous, limitations: [...limitations] };
+}
+
+function parseExpression(tokens, cursor, state, depth = 0, grouped = false) {
+  if (depth > 64 || ++state.work > 200000) { state.exhausted = true; return null; }
+  const skip = () => { if (grouped) while (tokens[cursor]?.kind === "newline") cursor++; };
+  skip(); let token = tokens[cursor], node;
+  if (!token) return null;
+  if (token.value === "(") {
+    const inner = parseExpression(tokens, cursor + 1, state, depth + 1, true);
+    if (!inner) return null;
+    cursor = inner.cursor; while (tokens[cursor]?.kind === "newline") cursor++;
+    if (tokens[cursor]?.value !== ")") return null;
+    cursor++; node = inner.node;
+  } else if (["name", "string", "number"].includes(token.kind)) { node = { type: token.kind, token }; cursor++; }
+  else return null;
+  let chain = 0;
+  while (true) {
+    if (++chain > 128) { state.exhausted = true; return null; }
+    skip(); token = tokens[cursor];
+    if (token?.value === "." && tokens[cursor + 1]?.kind === "name") {
+      node = { type: "attribute", object: node, property: tokens[cursor + 1].value }; cursor += 2;
+    } else if (token?.value === "(") {
+      cursor++; const args = [];
+      while (tokens[cursor]?.kind === "newline") cursor++;
+      while (tokens[cursor]?.value !== ")") {
+        if (args.length >= 16) return null;
+        const arg = parseExpression(tokens, cursor, state, depth + 1, true);
+        if (!arg) return null;
+        args.push(arg.node); cursor = arg.cursor;
+        while (tokens[cursor]?.kind === "newline") cursor++;
+        if (tokens[cursor]?.value === ")") break;
+        if (tokens[cursor]?.value !== ",") return null;
+        cursor++; while (tokens[cursor]?.kind === "newline") cursor++;
+      }
+      if (tokens[cursor]?.value !== ")") return null;
+      cursor++; node = { type: "call", callee: node, args };
+    } else break;
+  }
+  return { node, cursor };
+}
+function dotted(node) {
+  if (node?.type === "name") return [node.token.value];
+  if (node?.type === "attribute") { const base = dotted(node.object); return base ? [...base, node.property] : null; }
+  return null;
+}
+function literal(node, content) {
+  if (node?.type !== "string" || /[ft]/.test(node.token.prefix)) return null;
+  const t = node.token, value = content.slice(t.quoteIndex + t.width, t.end - t.width);
+  return { value: value.includes("\\") ? null : value, bytes: t.prefix.includes("b") };
+}
+function canonical(node, scope, at) {
+  const parts = dotted(node); if (!parts || scope.rebound.has(parts[0])) return null;
+  const binding = scope.trusted.get(parts[0]);
+  if (!binding || binding.at > at) return null;
+  const name = [binding.canonical, ...parts.slice(1)].join(".");
+  if (name.startsWith("urllib.request.") && binding.module !== "urllib.request" && parts[0] === "urllib") return null;
+  return name;
+}
+function sourceKind(node, scope, at, content, depth = 0) {
+  if (!node || depth > 64) return null;
+  if (node.type === "call") {
+    const name = canonical(node.callee, scope, at);
+    if (DECODERS.has(name) && node.args.length === 1 && (literal(node.args[0], content) || sourceKind(node.args[0], scope, at, content, depth + 1))) return "decoded";
+    if (name === "compile" && node.args.length === 3 && ["exec", "eval", "single"].includes(literal(node.args[2], content)?.value) && !literal(node.args[2], content)?.bytes) return sourceKind(node.args[0], scope, at, content, depth + 1);
+    if (node.callee.type === "attribute" && node.callee.property === "decode" && node.args.length === 0) return sourceKind(node.callee.object, scope, at, content, depth + 1);
+    if (node.callee.type === "attribute" && node.callee.property === "read" && node.args.length === 0 && node.callee.object.type === "call") {
+      const fetch = node.callee.object, fetchName = canonical(fetch.callee, scope, at), url = literal(fetch.args[0], content);
+      if (fetchName === "urllib.request.urlopen" && fetch.args.length === 1 && url && !url.bytes && /^https?:\/\//i.test(url.value || "")) return "network-fetched";
+    }
+  }
+  if (node.type === "attribute" && ["text", "content"].includes(node.property) && node.object.type === "call") {
+    const fetch = node.object, name = canonical(fetch.callee, scope, at), url = literal(fetch.args[0], content);
+    if (["requests.get", "requests.post"].includes(name) && fetch.args.length === 1 && url && !url.bytes && /^https?:\/\//i.test(url.value || "")) return "network-fetched";
+  }
+  return null;
+}
+
+function startupFindings(filePath, content) {
+  const findings = [], limitations = [];
+  const normalized = filePath.replace(/\\/g, "/");
+  const eligible = /^[^/]+\.(?:pth|start)$/i.test(normalized) || /^[^/]+\.data\/(?:purelib|platlib)\/[^/]+\.(?:pth|start)$/i.test(normalized);
+  if (!eligible) return { findings, limitations: ["Nested startup configuration was not treated as automatic site-packages startup"] };
+  const pth = /\.pth$/i.test(normalized);
+  const lines = content.split(/\r\n|\r|\n/);
+  for (let index = 0; index < lines.length; index++) {
+    if (findings.length >= MAX_FINDINGS) { limitations.push("Python finding limit reached"); break; }
+    const line = lines[index];
+    if (pth ? !/^import[ \t]/.test(line) : !/^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*:[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*$/.test(line.trim())) continue;
+    findings.push({ severity: "medium", category: "python-startup-hook", file: filePath, line: index + 1,
+      snippet: line.slice(0, 300), rationale: pth
+        ? "This potential site-packages .pth file contains an executable import line. Python startup can execute such lines; installation location, interpreter version, matching .start suppression and imported behavior were not established."
+        : "This potential site-packages .start file names a startup callable for supporting Python versions. Installation location, interpreter support and callable behavior were not established." });
+  }
+  return { findings, limitations };
+}
+
+function inspectPythonBehavior(filePath, content) {
+  const findings = [], limitations = new Set();
+  if (typeof filePath !== "string" || typeof content !== "string") return { findings, limitations: ["Python behavioral input must be source text with a file path"] };
+  if (content.length > MAX_SOURCE_UNITS) return { findings, limitations: ["Python source limit reached; behavioral patterns were not classified"] };
+  if (/\.(?:pth|start)$/i.test(filePath)) return startupFindings(filePath, content);
+  if (!/\.py$/i.test(filePath)) return { findings, limitations: [] };
+  const view = lex(content); view.limitations.forEach(l => limitations.add(l));
+  if (view.malformed || view.dynamicStrings) return { findings, limitations: [...limitations] };
+  const scope = bindings(view.tokens); scope.limitations.forEach(l => limitations.add(l));
+  if (scope.ambiguous) return { findings, limitations: [...limitations] };
+  const state = { work: 0, exhausted: false };
+  for (let index = 0; index < view.tokens.length; index++) {
+    const token = view.tokens[index];
+    if (token.kind !== "name" || !["exec", "eval"].includes(token.value) || view.tokens[index + 1]?.value !== "(" || view.tokens[index - 1]?.value === "." || scope.rebound.has(token.value)) continue;
+    const parsed = parseExpression(view.tokens, index, state);
+    if (state.exhausted) { limitations.add("Python expression work limit reached"); break; }
+    if (!parsed || parsed.node.type !== "call" || parsed.node.callee.type !== "name" || parsed.node.callee.token !== token || !parsed.node.args.length) { limitations.add("Dynamic-execution expression outside the supported nested subset was not classified"); continue; }
+    const source = sourceKind(parsed.node.args[0], scope, token.start, content);
+    if (!source) { limitations.add("Dynamic-execution input outside the supported nested subset was not classified"); continue; }
+    findings.push({ severity: "high", category: "code-execution", file: filePath, line: token.line,
+      snippet: content.slice(token.start, Math.min(content.length, token.start + 300)),
+      rationale: `Python source directly spells a ${source} source-expression pattern nested in ${token.value}(). This is a dynamic payload execution signal; binding provenance, reachability, actual runtime values, execution and payload behavior remain unresolved.` });
+    if (findings.length >= MAX_FINDINGS) { limitations.add("Python finding limit reached"); break; }
+  }
+  return { findings, limitations: [...limitations] };
+}
+module.exports = { inspectPythonBehavior };
+
+return module.exports; })();
 pure["audit/text"] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load("audit", spec);
 function fileBaseName(path) {
   const lastSlash = Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\"));
@@ -8654,7 +9058,7 @@ const SKIP_FILE_EXTENSIONS = [".d.ts", ".map", ".min.css", ".lock"];
 // minification itself reads as obfuscation and would false-positive on
 // legitimately-bundled vendor code.
 const MINIFIED_CODE_EXTENSIONS = [".min.js", ".min.mjs"];
-const DOCUMENTATION_EXTENSIONS = [".md", ".markdown", ".rst", ".txt"];
+const DOCUMENTATION_EXTENSIONS = [".md", ".markdown", ".rst", ".txt", ".xml", ".xsd"];
 
 // Source files in a language the behavioral (JS-primitive) engine does NOT
 // model. The co-location detectors (env-harvest+network, dynamic-require,
@@ -11559,6 +11963,7 @@ const { createFlowAnalysis } = require("../flow-analysis");
 const { createParseCache } = require("../js-parse");
 const { inspectRuntimeLoaders } = require("../runtime-loaders");
 const { sensitiveFlowHints } = require("../sensitive-flows");
+const { inspectPythonBehavior } = require("../python-behavior");
 const { inspectAutoExecSurfaces } = require("./auto-exec");
 const { isUnmodeledBehaviorLanguage, shouldSkipFile, isMinifiedExecutable, isDocumentationFile, isTestOrFixtureFile, isBuildOutputFile } = require("./files");
 const { inspectInjectionAttempt, inspectHiddenUnicode, inspectConcealedInjection } = require("./injection");
@@ -11652,17 +12057,18 @@ const BEHAVIOR_RULES = [
 // minified code that nothing executes (scan.suppressHeuristics).
 const OBFUSCATION_HEURISTICS = new Set([inspectObfuscation, inspectObfuscatedAssembly]);
 
-function auditFiles(files, findings, evidence) {
+function auditFiles(files, findings, evidence, textOnlySourceFiles = new Set()) {
+  const behaviorFiles = files.filter(file => !textOnlySourceFiles.has(file.path));
   // One parse per file, shared by the execution graph and flow analysis.
   const parse = createParseCache();
-  const surface = resolveExecutionSurface(files, evidence, findings, parse);
+  const surface = resolveExecutionSurface(behaviorFiles, evidence, findings, parse, textOnlySourceFiles);
 
   // Install-time / auto-execution SURFACES (native build manifests, agent
   // hooks, IDE folderOpen tasks). These are config/build files, scanned once
   // over the whole set because the checks need package.json context.
-  inspectAutoExecSurfaces(files, findings);
+  inspectAutoExecSurfaces(behaviorFiles, findings);
 
-  const signals = scanFiles(files, evidence, surface, findings, parse);
+  const signals = scanFiles(files, evidence, surface, findings, parse, textOnlySourceFiles);
   inspectCrossFileExfil(signals.envHarvestFiles, signals.exfilDomainFiles, findings);
 
   // Correlate behavioral findings with the npm-vs-GitHub diff (#2): a file that
@@ -11674,7 +12080,7 @@ function auditFiles(files, findings, evidence) {
 
   applyLocationDowngrades(findings, surface);
   // keepHighInTests is an internal routing flag — don't leak it into the report.
-  for (const finding of findings) delete finding.keepHighInTests;
+  for (const finding of findings) { delete finding.keepHighInTests; delete finding.provenSourceToSink; }
 
   inspectHiddenLocalLoaders(surface.executionGraph, findings);
 }
@@ -11684,11 +12090,12 @@ function auditFiles(files, findings, evidence) {
 // attacker could hide a payload in `examples/x.js` and wire
 // `postinstall: node examples/x.js`; that file must never get the test-file
 // downgrade or the doc skip.
-function resolveExecutionSurface(files, evidence, findings, parse) {
+function resolveExecutionSurface(files, evidence, findings, parse, textOnlySourceFiles) {
   const declared = collectLifecycleReferencedPaths(files);
   const coverage = evidence.sourceCoverage || {};
-  for (const file of coverage.runtimeFiles || []) declared.all.add(normalizeRelPath(file));
+  for (const file of coverage.runtimeFiles || []) if (!textOnlySourceFiles.has(file)) declared.all.add(normalizeRelPath(file));
   for (const file of coverage.installTimeFiles || []) {
+    if (textOnlySourceFiles.has(file)) continue;
     declared.lifecycle.add(normalizeRelPath(file));
     declared.installTime.add(normalizeRelPath(file));
   }
@@ -11722,7 +12129,8 @@ function resolveExecutionSurface(files, evidence, findings, parse) {
 // files they are calibrated for. Returns the package-level signals used for
 // cross-file correlation (a payload split so env-harvest lives in one file and
 // the exfil destination in another, dodging the same-file co-location checks).
-function scanFiles(files, evidence, surface, findings, parse) {
+function scanFiles(files, evidence, surface, findings, parse, textOnlySourceFiles) {
+  const behaviorFiles = files.filter(file => !textOnlySourceFiles.has(file.path));
   // The JS-primitive behavioral suite is calibrated for first-party npm
   // JavaScript. For a non-npm ecosystem (PyPI) the package's audited execution
   // surface is its manifest (setup.py/pyproject, handled in auditMetadata) + OSV
@@ -11734,13 +12142,16 @@ function scanFiles(files, evidence, surface, findings, parse) {
   // the language-neutral checks (prompt-injection, hidden-unicode) still run on
   // all of them. npm packages are unaffected (ecosystem defaults to "npm").
   const nonNpmEcosystem = Boolean(evidence && evidence.ecosystem && evidence.ecosystem !== "npm");
-  const flowAnalysis = createFlowAnalysis(files, { parse });
+  const flowAnalysis = createFlowAnalysis(behaviorFiles, { parse });
   const signals = { envHarvestFiles: [], exfilDomainFiles: [] };
-  const pythonModules = files.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
-  if (pythonModules.length) {
-    findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0].path,
-      snippet: `${pythonModules.length} Python source file(s) require behavioral review`,
-      rationale: "Python module behavior is not modeled. Manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
+  const pythonModules = behaviorFiles.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
+  if (behaviorFiles.length !== files.length) findings.push({ severity: "medium", category: "unsupported-behavior", file: "SOURCE_CONTEXT",
+    snippet: `${files.length-behaviorFiles.length} captured source file(s) receive language-neutral text checks only`,
+    rationale: "Trusted collector context limits these captured source candidates to language-neutral text checks. Their names or contents do not independently establish Python, JavaScript, package lifecycle or other runtime authority; behavior outside the separately modeled collector scope remains unverified." });
+  if (pythonModules.length || evidence?.ecosystem === "PyPI") {
+    findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0]?.path || "PYTHON_ARTIFACT",
+      snippet: pythonModules.length ? `${pythonModules.length} Python source file(s) require behavioral review` : "Python artifact behavior requires review even without collected .py modules",
+      rationale: "Full Python module behavior is not modeled. Narrow source-pattern findings, manifest, vulnerability and text checks cannot establish behavioral safety, including import-time execution." });
   }
 
   for (const file of files) {
@@ -11748,7 +12159,7 @@ function scanFiles(files, evidence, surface, findings, parse) {
     const isRuntime = surface.runtimePaths.has(rel);
     // Only genuinely inert data files (.d.ts/.map/.min.css/.lock) that nothing
     // runs are skipped; minified JS is executable and is scanned.
-    if (shouldSkipFile(file.path) && !isRuntime) continue;
+    if (shouldSkipFile(file.path) && !isRuntime && !textOnlySourceFiles.has(file.path)) continue;
 
     // Documentation (README / markdown / rst / txt) is data, not executable
     // code — Node never runs it. Applying the code-malware heuristics to it
@@ -11757,7 +12168,7 @@ function scanFiles(files, evidence, surface, findings, parse) {
     // only meaningful doc check is prompt-injection. A payload smuggled in a
     // doc would have to be eval'd by a *code* file, which is where it's caught.
     // Exception: if a lifecycle script runs this file, it is NOT inert — scan it.
-    const inertDocument = isDocumentationFile(file.path) && !isRuntime;
+    const inertDocument = isDocumentationFile(file.path) && !isRuntime && !textOnlySourceFiles.has(file.path);
     const scan = createFileScan(file, {
       isRuntime,
       isInstallTime: surface.installTimePaths.has(rel),
@@ -11773,6 +12184,14 @@ function scanFiles(files, evidence, surface, findings, parse) {
     inspectConcealedInjection(scan, findings);
     if (inertDocument) continue;
     inspectHiddenUnicode(scan, findings);
+    if (textOnlySourceFiles.has(file.path)) continue;
+    if (/\.(?:py|pth|start)$/i.test(file.path) && !/(?:^|\/)setup\.py$/.test(file.path)) {
+      const python = inspectPythonBehavior(file.path, scan.content); findings.push(...python.findings);
+      const bounded = python.limitations.filter(reason => /limit reached/.test(reason));
+      if (bounded.length) findings.push({ severity: "medium", category: "unsupported-behavior", file: file.path,
+        snippet: bounded.slice(0, 3).join("; "),
+        rationale: "The limited Python source-signal pass reached a resource bound. Remaining patterns were not classified by that pass; collected bytes do not establish complete behavioral coverage." });
+    }
 
     // The behavioral suite only runs where it is calibrated: not on a non-npm
     // package's vendored files, and not on source in a language the engine does
@@ -11812,7 +12231,13 @@ const VM_REMOTE_FETCH_RATIONALE = "A VM execution call contains a remote fetch. 
 
 function inspectSensitiveFlows(scan, findings) {
   const { file, content } = scan;
-  const hints = sensitiveFlowHints(content, { analysis: scan.flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: scan.isRuntime });
+  const flowResult = scan.flowAnalysis.analyze(file.path);
+  if (scan.isRuntime && /\.(?:[cm]?js)$/i.test(file.path)) {
+    for (const direct of flowResult.directEnvironmentExports || []) findings.push({ severity: "high", category: "network-exfil-or-loader", file: file.path,
+      snippet: clipAround(content, direct.index), provenSourceToSink: true, keepHighInTests: true,
+      rationale: "A supported top-level runtime call links JSON serialization of the whole process environment to a fetch request body under ordinary global-builtin assumptions. This source-to-sink shape is stronger than unrelated code co-location; it does not establish that a request executed or completed." });
+  }
+  const hints = sensitiveFlowHints(content, { analysis: flowResult, filePath: file.path, runtimeReferenced: scan.isRuntime });
   for (const hint of hints) {
     const rationale = Object.hasOwn(FLOW_HINT_RATIONALES, hint.kind) ? FLOW_HINT_RATIONALES[hint.kind](hint) : VM_REMOTE_FETCH_RATIONALE;
     findings.push({ severity: "medium", category: hint.kind, file: file.path, snippet: clipAround(content, hint.index), rationale });
@@ -11838,6 +12263,7 @@ function applyLocationDowngrades(findings, { runtimePaths, lifecyclePaths }) {
     if (
       isBuildOutputFile(finding.file) &&
       DOWNGRADE_IN_BUILD_OUTPUT_CATEGORIES.has(finding.category) &&
+      !finding.provenSourceToSink &&
       !lifecyclePaths.has(rel)
     ) {
       finding.severity = "medium";
@@ -12362,7 +12788,7 @@ function auditMetadata(evidence, findings) {
         if (m.kind === "setup.py") inspectSetupPy(m.path, m.content, findings);
         else if (m.kind === "pyproject.toml") inspectPyprojectBuild(m.path, m.content, findings);
       }
-    } else {
+    } else if (!(evidence.ecosystem === "PyPI" && hasPythonWheelMetadata(evidence))) {
       findings.push({
         severity: "info",
         category: "missing-package-json",
@@ -12379,6 +12805,37 @@ function auditMetadata(evidence, findings) {
   inspectKnownVulnerabilities(evidence.knownVulnerabilities, findings);
   inspectVulnerabilityScanGap(evidence, findings);
   inspectNpmVsGithubDiff(evidence, findings);
+}
+
+function hasPythonWheelMetadata(evidence) {
+  const candidates = evidence.sourceFiles.filter(file => /^[^/\\]+\.dist-info\/METADATA$/.test(file.path));
+  if (candidates.length !== 1) return false;
+  const header = candidates[0].content.split(/\r?\n\r?\n/, 1)[0];
+  if (header.length > 64 * 1024) return false;
+  const fields = new Map();
+  let identity = false;
+  for (const line of header.split(/\r?\n/)) {
+    if (!line) continue;
+    if (/^[ \t]/.test(line)) {
+      if (identity) return false; // Ambiguous/folded identity remains incomplete.
+      continue;
+    }
+    const match = /^([^:\x00-\x20\x7f]+):[ \t]*([^\r\n]*)$/.exec(line);
+    if (!match) return false;
+    const key = match[1].toLowerCase();
+    identity = ["metadata-version", "name", "version"].includes(key);
+    if (!identity) continue;
+    if (fields.has(key)) return false;
+    fields.set(key, match[2].trim());
+  }
+  const name = fields.get("name"), version = fields.get("version");
+  if (!/^\d+\.\d+$/.test(fields.get("metadata-version") || "") ||
+      !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name || "") ||
+      !/^[A-Za-z0-9][A-Za-z0-9.!+_-]*$/.test(version || "")) return false;
+  const normalizeName = value => value.toLowerCase().replace(/[-_.]+/g, "-");
+  if (evidence.packageName && normalizeName(name) !== normalizeName(evidence.packageName)) return false;
+  if (evidence.npmMetadata?.version && version !== evidence.npmMetadata.version) return false;
+  return true;
 }
 
 function inspectProvenance(evidence, findings) {
@@ -12574,7 +13031,7 @@ function inspectGithubMetadata(evidence, findings) {
       });
     } else if (meta.reason === "not-github") {
       // Not a GitHub URL at all — skip silently.
-    } else {
+    } else if (!(evidence.ecosystem === "PyPI" && hasPythonWheelMetadata(evidence))) {
       findings.push({
         severity: "info",
         category: "github-fetch",
@@ -13077,8 +13534,10 @@ function auditEvidence(input, options = {}) {
   const evidence = normalizeEvidence(input);
   const findings = [];
 
-  auditMetadata(evidence, findings);
-  auditFiles(evidence.sourceFiles, findings, evidence);
+  // Collector-owned context only; raw evidence cannot grant neutral-only scope.
+  const textOnlySourceFiles = options.textOnlySourceFiles instanceof Set ? new Set(options.textOnlySourceFiles) : new Set();
+  auditMetadata({ ...evidence, sourceFiles: evidence.sourceFiles.filter(file => !textOnlySourceFiles.has(file.path)) }, findings);
+  auditFiles(evidence.sourceFiles, findings, evidence, textOnlySourceFiles);
 
   // Opt-in typosquat heuristic. Enablement threads from config/CLI through
   // `options.typosquat` (true, or an object carrying maxDistance/minLen tuning —
