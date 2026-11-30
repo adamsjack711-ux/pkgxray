@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "measurement": "explicit-opt-in-large-JavaScript-entrypoint-scope-operational-check",
+  "scannerSourceRevision": "ced42a17c4875c8e96eb67686542e5e9492f65d1",
+  "scannerBuildId": "63ac58e0397bea5fb628ae82d4d7d7a0fe4d00f3d4c7f655fe766440152c0b76",
+  "node": "v26.8.2",
+  "sourceClean": true,
+  "startedAt": "2026-11-30T00:09:11.933Z",
+  "completedAt": "2026-11-30T00:09:16.452Z",
+  "scopeChangedFromBaseline": true,
+  "labels": "Three unlabelled public Actions controls; no accuracy or benignity claim.",
+  "metrics": null,
+  "networkRequested": false,
+  "jevRequested": false,
+  "targetCodeExecuted": false,
+  "sourceContentReturned": false,
+  "sourcePinsMatchedBeforeAndAfter": 3,
+  "inputs": [
+    {
+      "id": "actions-checkout",
+      "sourceIdentity": {
+        "kind": "git",
+        "revision": "11bd71901bbe5b1630ceea73d27597364c9af683",
+        "originSha256": "d208694f0c6bafcc85c43bf998637d17c10ff2a09d807325ed8f31a1d86e299d"
+      },
+      "sourceSha256": "a135deb8a46ec00b62edefdb4265f78636f8ca45e17f7f42509cdb849d5e86ad"
+    },
+    {
+      "id": "actions-setup-node",
+      "sourceIdentity": {
+        "kind": "git",
+        "revision": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "originSha256": "8897425776cbef7ddfca2275e536ecc0c26b313161de2235c5aa9fda8ce961fc"
+      },
+      "sourceSha256": "ee5ffb7e4d08004f499c0ecf86dc9e567f365b893b719067bae9462a5f238e75"
+    },
+    {
+      "id": "actions-cache",
+      "sourceIdentity": {
+        "kind": "git",
+        "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
+        "originSha256": "4e2bd20486651fdbe4021d83068ed3c7b6b08c1e3d46e96de84dd930df297a51"
+      },
+      "sourceSha256": "78e4b6625b65fe2cab56082a93a91f498f625252fd5a10f75a5134e80a26e41a"
+    }
+  ],
+  "summary": {
+    "selected": 3,
+    "scanned": 3,
+    "errors": 0,
+    "review": 3,
+    "block": 0,
+    "beforeScannedFiles": 29,
+    "afterScannedFiles": 34,
+    "beforeSkippedReferenceAttempts": 7,
+    "afterSkippedReferenceAttempts": 1,
+    "distinctLargeFilesInspected": 5,
+    "largeBytesInspected": 14313790,
+    "coveredPreviouslyOversizedReferenceAttempts": 6,
+    "workerCompleted": 3,
+    "highOrCriticalFindings": 0,
+    "combinedCoverageFlagStillFalse": 3
+  },
+  "largeLimits": {
+    "maxFileBytes": 4194304,
+    "maxTotalBytes": 8388608,
+    "maxFiles": 8,
+    "timeoutMs": 15000
+  },
+  "workerLimits": {
+    "maxOldGenerationSizeMb": 256,
+    "maxYoungGenerationSizeMb": 32,
+    "maxReportBytes": 1048576,
+    "maxActiveWorkers": 2
+  },
+  "largeSourceIdentities": [
+    {
+      "inputId": "actions-checkout",
+      "file": "dist/index.js",
+      "bytes": 1348912,
+      "sha256": "9a320e563c4dc21e2291453f0c922906ef8d98cbf4961dfadb2eb4f1a0fcc15e",
+      "status": "heuristics-completed"
+    },
+    {
+      "inputId": "actions-setup-node",
+      "file": "dist/setup/index.js",
+      "bytes": 3932728,
+      "sha256": "1aa014a3691d373745d38a1380aaea96148f4f6c33ea3d7e5fc8b2d305e328c2",
+      "status": "heuristics-completed"
+    },
+    {
+      "inputId": "actions-setup-node",
+      "file": "dist/cache-save/index.js",
+      "bytes": 3590848,
+      "sha256": "81f20db56a0d37f2d1d012a3ac63934ba7f76591057d233c71e810e87152ec80",
+      "status": "heuristics-completed"
+    },
+    {
+      "inputId": "actions-cache",
+      "file": "dist/restore/index.js",
+      "bytes": 2720609,
+      "sha256": "92aacd5587d89fe59019afb5fa6f963a3080aa6080c3b5a14774dfef54531da5",
+      "status": "heuristics-completed"
+    },
+    {
+      "inputId": "actions-cache",
+      "file": "dist/save/index.js",
+      "bytes": 2720693,
+      "sha256": "a19f877cfb259bb57d75125981a2ed8b74053f5b3ebf31e60b46bd6a2b780a3c",
+      "status": "heuristics-completed"
+    }
+  ],
+  "aggregateFindingOccurrences": {
+    "medium:incomplete-source-scan": 3,
+    "medium:actions-write-permission": 10,
+    "medium:actions-unpinned-reference": 71,
+    "info:actions-local-source": 47,
+    "medium:actions-oidc-permission": 3,
+    "medium:credential-access": 1,
+    "medium:flow-analysis-gap": 5,
+    "medium:network-exfil-or-loader": 5,
+    "medium:unresolved-runtime-execution": 5,
+    "medium:environment-access": 4
+  },
+  "evidenceDigests": {
+    "originalReceiptSha256": "1650ba958276effd59c25e34b31669a141cfd5ada2f61e088d36828048c616bc",
+    "newReceiptSha256": "07286661ba28acb7bba9427fe4a001ec8139e48bf9a718a4ca229d25d09b58ff",
+    "manifestSha256": "d1255c09d06680fa6289e744afc6edf0152f6f9c0d2cc17617764876a83e8ead",
+    "prePlanBytesSha256": "774ff797052895cee26e2fa1a6b110eb8093996dbbca58087c0777c254ba2213",
+    "postPlanBytesSha256": "a08a0f64a1be513689b6c4b2ccf937f5b79fdb8587c0476f024fe1da183716a2",
+    "privateRecipeSha256": "8c8bd493e029f7310a4a95f0e5ea0bceeb6c4fb106ecb807753d9844f2d59b3f"
+  },
+  "limitations": [
+    "Default source limits and original baseline remain unchanged; this is a broader opt-in collection scope, not same-scope accuracy improvement.",
+    "Pre/post full snapshot pins and stable per-file reads are observations, not an OS-level atomic multi-file freeze.",
+    "All five acquired large files exceed existing one-MiB flow/execution graph bounds; these semantic gaps remain visible.",
+    "Full JavaScript runtime, transitive imports, native behavior and dynamic checkouts are not modeled.",
+    "No failed selection was substituted. Existing private source artifacts and raw categorical receipts are not redistributed."
+  ]
+}
