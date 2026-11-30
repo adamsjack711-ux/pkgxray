@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "92ec8c14383191f4c0cced6f91f42295a5a0ba40",
+  "observedHelperReasonChecks": {
+    "matched": 19,
+    "attempted": 19,
+    "skipped": 0
+  },
+  "fullFrozenContractCasesQualified": 0,
+  "review": [
+    "Frozen RB expectations include source/destination and outside-sentinel preservation for every negative case. Current harness checks reason codes, selected success byte outcomes, and error redaction but lacks complete preservation assertions.",
+    "Most native tests bypass JavaScript broker.renameNoReplace; mandatory-wrapper success and error mapping need explicit tests.",
+    "Retained helper pass counts do not qualify all filesystem or network invariants in the frozen acceptance contract."
+  ],
+  "nextAction": "Strengthen harness against unchanged frozen expectations and add separately frozen wrapper controls; rerun fixed source independently."
+}
