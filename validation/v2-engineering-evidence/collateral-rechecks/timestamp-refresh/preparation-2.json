@@ -1,0 +1,1938 @@
+{
+  "schemaVersion": 1,
+  "contractId": "trusted-preparation-v1",
+  "contractSha256": "033f51826482e9d41e99e3c75b17e91a7780c838b3192c459e99711872440594",
+  "sourceCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+  "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+  "scannerStable": true,
+  "controllerStable": true,
+  "preparerStable": true,
+  "images": {
+    "producer": {
+      "name": "pkgxray-trusted-preparation:local",
+      "id": "sha256:b570237461fa4288f544f4f28f763ccb68175a778d6c562914c43244d72dcdd4",
+      "architecture": "arm64"
+    },
+    "verifier": {
+      "name": "pkgxray-protected-pr:local",
+      "id": "sha256:b0b353a7a4febb827cc59fc163457bb73a2a679c9b8e7318b6c199ca08371620",
+      "architecture": "arm64"
+    }
+  },
+  "scope": "Actual Linux keyed producer and keyless verifier containers on one host; no native host matrix or hosted workflow claim.",
+  "total": 20,
+  "passed": 20,
+  "unsupported": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "TP-001",
+      "fixture": "direct",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 33,
+          "passed": true
+        }
+      },
+      "verifierTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": 10001,
+      "verifierGid": 10001,
+      "publicFiles": [
+        "inputs/after.json",
+        "inputs/before.json",
+        "operator/review-policy.json",
+        "operator/scan-policy.json",
+        "operator/selection.json",
+        "operator/trust.json",
+        "preparation-receipt.json"
+      ],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "dd95d3398029717f19327c4bb04a29775ba2ffda0ac5111df77d189c0f24d4dd",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "dd95d3398029717f19327c4bb04a29775ba2ffda0ac5111df77d189c0f24d4dd"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_KIT_CREATED",
+        "status": "prepared",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "a64577f6f418327a6fa47c800b3604929d729b7b",
+          "headCommit": "04a30a53728733f14a90d59e3744f6197381f9be"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+        "signerId": "local",
+        "signerPublicKeySha256": "534dc367c23b28a997b4094e542dd3c5e0cef7701267c6695c6ab932752f95f1",
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "dd95d3398029717f19327c4bb04a29775ba2ffda0ac5111df77d189c0f24d4dd",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "dd95d3398029717f19327c4bb04a29775ba2ffda0ac5111df77d189c0f24d4dd"
+        },
+        "snapshots": {
+          "before": "f26d27652a04a01573bb2b2f0f59711296ef6deb9e40dbaec9f5cefa7d8083aa",
+          "after": "bb4a2df17398d64638fa75108f1a8d824007e865f70f6724e66bcd9a269dc36e"
+        },
+        "exportedFiles": {
+          "operator/trust.json": "787cb0ccbbdeaaa5273b0ccd798c74c7177ac0eecdde943b045a255384df384d",
+          "operator/scan-policy.json": "265453f784467db857e11038698e89f6b83c7fb2de52bf7cefd7916cf15814f1",
+          "operator/review-policy.json": "8600d27733cdfa9e77d580a9a661612d1115f576d518b123c5f843b70b974f4f",
+          "operator/selection.json": "f72125ca228c33d0b1fd1886b1d1b301c4bcfc4e98111c4be69ea402328d9f02",
+          "inputs/before.json": "60e0b3c4f37f1f3461180b4d4d7e49ba544c7118f68596f3b0b9dc66cabfd825",
+          "inputs/after.json": "b3c7b77ea6f0a03211df87c09ffd42050d2cf239d0227176ebf03e0d71dfc8e5"
+        },
+        "issuedAt": "2026-11-30T00:07:36.660Z",
+        "validUntil": "2026-11-30T01:07:33.717Z",
+        "receiptSha256": "9cdfd36e816763894615bc38ef614c60bd99cb24205f30916873c1e95d9bd4f4"
+      },
+      "verifyReceipt": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "a64577f6f418327a6fa47c800b3604929d729b7b",
+          "headCommit": "04a30a53728733f14a90d59e3744f6197381f9be"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "f26d27652a04a01573bb2b2f0f59711296ef6deb9e40dbaec9f5cefa7d8083aa",
+          "after": "bb4a2df17398d64638fa75108f1a8d824007e865f70f6724e66bcd9a269dc36e"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "dd95d3398029717f19327c4bb04a29775ba2ffda0ac5111df77d189c0f24d4dd",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "dd95d3398029717f19327c4bb04a29775ba2ffda0ac5111df77d189c0f24d4dd"
+        },
+        "envelopeFileDigests": {
+          "before": "60e0b3c4f37f1f3461180b4d4d7e49ba544c7118f68596f3b0b9dc66cabfd825",
+          "after": "b3c7b77ea6f0a03211df87c09ffd42050d2cf239d0227176ebf03e0d71dfc8e5"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "a0fac6444b7613a06042c97e8125597c79e1f1c553f5b79fc70072c3f8a35a6d"
+      },
+      "durationMs": {
+        "prepare": 2796.6002909999997,
+        "verify": 1627.7964169999996
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-002",
+      "fixture": "transitive",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 43,
+          "passed": true
+        }
+      },
+      "verifierTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": 10001,
+      "verifierGid": 10001,
+      "publicFiles": [
+        "inputs/after.json",
+        "inputs/before.json",
+        "operator/review-policy.json",
+        "operator/scan-policy.json",
+        "operator/selection.json",
+        "operator/trust.json",
+        "preparation-receipt.json"
+      ],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "4ec6bee1da20bad69a32217da451043f8b13a33ec67ef9f269406bc6f6efb061",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "4ec6bee1da20bad69a32217da451043f8b13a33ec67ef9f269406bc6f6efb061"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_KIT_CREATED",
+        "status": "prepared",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "62e2d0748514fe9239a334e58dcd26b5e0f68036",
+          "headCommit": "8e674745a48d58163dfb166d6b3d63fac648396e"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+        "signerId": "local",
+        "signerPublicKeySha256": "d252cff8048d10b380fdcf562d4d5512fcd77a522267602285830f4bbbbe9ce2",
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "4ec6bee1da20bad69a32217da451043f8b13a33ec67ef9f269406bc6f6efb061",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "4ec6bee1da20bad69a32217da451043f8b13a33ec67ef9f269406bc6f6efb061"
+        },
+        "snapshots": {
+          "before": "23da95acaf43bcba067ca2ac83b8915e1dc1459205649f4d278be1d8eb92f3aa",
+          "after": "d7c286194e6f38af2c6e55751e38b9c80f7a6fcca67d3e88639f2367d1108093"
+        },
+        "exportedFiles": {
+          "operator/trust.json": "b798c92f09b12e66c552c5cd5965ea9f5a4874683f950053263e9f9b4bce1a60",
+          "operator/scan-policy.json": "a64d512b401529f7dd2914f17f2084e87a7250eef2293b5551d32458de86fd60",
+          "operator/review-policy.json": "8600d27733cdfa9e77d580a9a661612d1115f576d518b123c5f843b70b974f4f",
+          "operator/selection.json": "d2ca57984481b10879971728c7469a81a3ebf4b283afe14eb94788f739b1c4f3",
+          "inputs/before.json": "0579b281fcf922b0771270413c056cddb6fbf14418b8431c101a9f48d50fa294",
+          "inputs/after.json": "575c6c0b67bdd87040a9ab1368655e8fac5ed59821368df80fbef9730be25d93"
+        },
+        "issuedAt": "2026-11-30T00:07:41.618Z",
+        "validUntil": "2026-11-30T01:07:38.406Z",
+        "receiptSha256": "48f52069fb5253f56c9ac82beed01fba8b6fc6255853a26ea20e8fd9007654ce"
+      },
+      "verifyReceipt": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "62e2d0748514fe9239a334e58dcd26b5e0f68036",
+          "headCommit": "8e674745a48d58163dfb166d6b3d63fac648396e"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "23da95acaf43bcba067ca2ac83b8915e1dc1459205649f4d278be1d8eb92f3aa",
+          "after": "d7c286194e6f38af2c6e55751e38b9c80f7a6fcca67d3e88639f2367d1108093"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "4ec6bee1da20bad69a32217da451043f8b13a33ec67ef9f269406bc6f6efb061",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "4ec6bee1da20bad69a32217da451043f8b13a33ec67ef9f269406bc6f6efb061"
+        },
+        "envelopeFileDigests": {
+          "before": "0579b281fcf922b0771270413c056cddb6fbf14418b8431c101a9f48d50fa294",
+          "after": "575c6c0b67bdd87040a9ab1368655e8fac5ed59821368df80fbef9730be25d93"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "624fdead1774cd63675738a5bef6306bfc76d12bdd43bbd327c3b3ea41d370eb"
+      },
+      "durationMs": {
+        "prepare": 3031.916,
+        "verify": 1685.0947500000002
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-003",
+      "fixture": "safe-change",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "verifyExit": 0,
+        "verifyReason": "PR_REVIEW_SAFE"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 38,
+          "passed": true
+        }
+      },
+      "verifierTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": 10001,
+      "verifierGid": 10001,
+      "publicFiles": [
+        "inputs/after.json",
+        "inputs/before.json",
+        "operator/review-policy.json",
+        "operator/scan-policy.json",
+        "operator/selection.json",
+        "operator/trust.json",
+        "preparation-receipt.json"
+      ],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "fa33216b46be53a735ec6ef6b9f944f0125d5509c3a025745cda15ed946957b9",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "7f929b4cb2b0b2e301cbe300c861fe9576db9d2d085630ec8d221af54f7579bd"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_KIT_CREATED",
+        "status": "prepared",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "b488c18c4846872779c2447bc72c6e2be556724c",
+          "headCommit": "270f5ca2e07e7dbf0edf1509a792215027a57ee0"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+        "signerId": "local",
+        "signerPublicKeySha256": "df40e598db8e813e20f826108bd370fd293f2be8bc35a6f03d48c1083ef9df03",
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "fa33216b46be53a735ec6ef6b9f944f0125d5509c3a025745cda15ed946957b9",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "7f929b4cb2b0b2e301cbe300c861fe9576db9d2d085630ec8d221af54f7579bd"
+        },
+        "snapshots": {
+          "before": "d61786b40541a572014812866f655fcdc3dd617dc321ecdcee76ab68d753abb4",
+          "after": "73b1557dabc116d5083be0ec189e6a78bdf33116f51bc3a544fe46f119b4cc11"
+        },
+        "exportedFiles": {
+          "operator/trust.json": "a69a2b4421d7fb4f73cba37bfade9ecf8d931c2c29e3f75d6ba4c2866eb5bc8a",
+          "operator/scan-policy.json": "a88879a3634d04be2e78155e25ff59c24cd1a0d64d53fd2f230fc9c3ace47efd",
+          "operator/review-policy.json": "8600d27733cdfa9e77d580a9a661612d1115f576d518b123c5f843b70b974f4f",
+          "operator/selection.json": "0247207c43b7a04230ae08669970b4918de887ebd24cc067ba9c69e58804e978",
+          "inputs/before.json": "453bfc814c1a118c7bba0e508b8d3287b8a99e2c67c7d85a63a420872f0ea0ae",
+          "inputs/after.json": "19e2f64b36f30af295429893bc8e3df2530fc5e6f8026a121456eea4153c2fb0"
+        },
+        "issuedAt": "2026-11-30T00:07:46.521Z",
+        "validUntil": "2026-11-30T01:07:43.409Z",
+        "receiptSha256": "f21a3c4a7e20814bf3bc8ac472851486773db6dfd694f456e406508aa8c2f0fd"
+      },
+      "verifyReceipt": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_SAFE",
+        "verdict": "safe",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "b488c18c4846872779c2447bc72c6e2be556724c",
+          "headCommit": "270f5ca2e07e7dbf0edf1509a792215027a57ee0"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "d61786b40541a572014812866f655fcdc3dd617dc321ecdcee76ab68d753abb4",
+          "after": "73b1557dabc116d5083be0ec189e6a78bdf33116f51bc3a544fe46f119b4cc11"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "fa33216b46be53a735ec6ef6b9f944f0125d5509c3a025745cda15ed946957b9",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "7f929b4cb2b0b2e301cbe300c861fe9576db9d2d085630ec8d221af54f7579bd"
+        },
+        "envelopeFileDigests": {
+          "before": "453bfc814c1a118c7bba0e508b8d3287b8a99e2c67c7d85a63a420872f0ea0ae",
+          "after": "19e2f64b36f30af295429893bc8e3df2530fc5e6f8026a121456eea4153c2fb0"
+        },
+        "reviewReason": "UPDATE_REVIEW_COMPLETE",
+        "decisionSha256": "1450e1ffb34370781d83c7a9a5327250bb041d956930a2becb1086f2b9dc292c"
+      },
+      "durationMs": {
+        "prepare": 2922.530458000001,
+        "verify": 1279.9799999999996
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-004",
+      "fixture": "policy-block",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 2,
+        "verifyReason": "PR_REVIEW_BLOCKED",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "verifyExit": 2,
+        "verifyReason": "PR_REVIEW_BLOCKED"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 33,
+          "passed": true
+        }
+      },
+      "verifierTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": 10001,
+      "verifierGid": 10001,
+      "publicFiles": [
+        "inputs/after.json",
+        "inputs/before.json",
+        "operator/review-policy.json",
+        "operator/scan-policy.json",
+        "operator/selection.json",
+        "operator/trust.json",
+        "preparation-receipt.json"
+      ],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "308470b0a62f34c61c64cccf1ea04a91f9ccda86473315a8157d2c01fbf2e45c",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "b6592085b5f9a8b5f22243e1d1e6b171d193136d4a5fc173300ac75ef0707264"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_KIT_CREATED",
+        "status": "prepared",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "f6a4c3a8e7923739c36e67a0a001e66c8866932b",
+          "headCommit": "bf119b2a5447f63dfab897e22ebdada66902f521"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+        "signerId": "local",
+        "signerPublicKeySha256": "0f87fd62893de1452bdfa2843474600d46e539fdbb78370e560b334363853752",
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "308470b0a62f34c61c64cccf1ea04a91f9ccda86473315a8157d2c01fbf2e45c",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "b6592085b5f9a8b5f22243e1d1e6b171d193136d4a5fc173300ac75ef0707264"
+        },
+        "snapshots": {
+          "before": "0e338510354e567c9aab181bdfecc2f4260a164227a265cd3d3001f74074f9b2",
+          "after": "7f7c2e61b927000aabe13e0a134abd2f052c44a985c69626a0eb6e49a1a82c28"
+        },
+        "exportedFiles": {
+          "operator/trust.json": "397118aa5c15cc2ffc2d52d6f4e41a165c69dce6df1da5871c6147cfe23f5465",
+          "operator/scan-policy.json": "7fd1a6e5e9fd4a7fd3acd9781a352eceb7aa71669afa8dff6e45108875a0b406",
+          "operator/review-policy.json": "8600d27733cdfa9e77d580a9a661612d1115f576d518b123c5f843b70b974f4f",
+          "operator/selection.json": "dc9b9f69d0f8996e349e656cba01de31a3e8b93d3c068404772f56dc3f7773fa",
+          "inputs/before.json": "b2b8f04c67421cd6450437a31cc921959e4d37ed8a35838d24af65bea84550c7",
+          "inputs/after.json": "dada0a52f7fdf765182ece62e23ac4d912a5ca057cfb52f0a539855f06e0755f"
+        },
+        "issuedAt": "2026-11-30T00:07:50.484Z",
+        "validUntil": "2026-11-30T01:07:47.892Z",
+        "receiptSha256": "a0acf141d96bdc2124510568cb72bfd8ed77e2a70c98c68914b7a985f3f71b0a"
+      },
+      "verifyReceipt": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_BLOCKED",
+        "verdict": "block",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "f6a4c3a8e7923739c36e67a0a001e66c8866932b",
+          "headCommit": "bf119b2a5447f63dfab897e22ebdada66902f521"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "0e338510354e567c9aab181bdfecc2f4260a164227a265cd3d3001f74074f9b2",
+          "after": "7f7c2e61b927000aabe13e0a134abd2f052c44a985c69626a0eb6e49a1a82c28"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "308470b0a62f34c61c64cccf1ea04a91f9ccda86473315a8157d2c01fbf2e45c",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "b6592085b5f9a8b5f22243e1d1e6b171d193136d4a5fc173300ac75ef0707264"
+        },
+        "envelopeFileDigests": {
+          "before": "b2b8f04c67421cd6450437a31cc921959e4d37ed8a35838d24af65bea84550c7",
+          "after": "dada0a52f7fdf765182ece62e23ac4d912a5ca057cfb52f0a539855f06e0755f"
+        },
+        "reviewReason": "UPDATE_POLICY_BLOCK",
+        "decisionSha256": "2909d30513732f2c84bd0d70d065c10ae44de91fe4ce039598cc2b960b34efe3"
+      },
+      "durationMs": {
+        "prepare": 2435.855125,
+        "verify": 1274.1693339999983
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-005",
+      "fixture": "policy-warn",
+      "expected": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": true,
+        "outputExists": true,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": 3,
+        "verifyReason": "PR_REVIEW_REQUIRED",
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 0,
+        "prepareReason": "PREP_KIT_CREATED",
+        "verifyExit": 3,
+        "verifyReason": "PR_REVIEW_REQUIRED"
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 33,
+          "passed": true
+        }
+      },
+      "verifierTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": 10001,
+      "verifierGid": 10001,
+      "publicFiles": [
+        "inputs/after.json",
+        "inputs/before.json",
+        "operator/review-policy.json",
+        "operator/scan-policy.json",
+        "operator/selection.json",
+        "operator/trust.json",
+        "preparation-receipt.json"
+      ],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "689288bf25ebacb43ddc706627243f1755c4a47f6a42a54a26c952e63a9fad3e",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "054226c3eb755e347e14a1a07b32a41c88eeed2ed12e4bf700e1d4c751ffcbd5"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_KIT_CREATED",
+        "status": "prepared",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "27db645f0ddbbc6043f33a96b891204e12a21320",
+          "headCommit": "664faf449f3e3eed2383daaaeec1128fb37a6258"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651",
+        "signerId": "local",
+        "signerPublicKeySha256": "b62e842cbe038ce5f39324ef207aacfbf72f37870ac161dc7dce2c554982deb7",
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "689288bf25ebacb43ddc706627243f1755c4a47f6a42a54a26c952e63a9fad3e",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "054226c3eb755e347e14a1a07b32a41c88eeed2ed12e4bf700e1d4c751ffcbd5"
+        },
+        "snapshots": {
+          "before": "d9829e5c858a4bf920855f8838bf901fe74a38abdfc9f3eaa58417f18234d758",
+          "after": "15a3dbdc7109043179b8efefea3488f2ddbb053709ddf5a507d62bf428ab64eb"
+        },
+        "exportedFiles": {
+          "operator/trust.json": "b0b7d4e42057e77abd7c855031adbcec03c154ea709edf58918d76dbb805b119",
+          "operator/scan-policy.json": "6595f2d5cf06967fbe6f7fa394310a8e82749105e3bbb8c9312d2261cf6b68b4",
+          "operator/review-policy.json": "98e6cd1fa60c7c8f9717df9689c1738931157cd856b9884055c1edace99367bf",
+          "operator/selection.json": "a4c3f7ed12dd6740b87d371ad71c961c2d72e03c2d4e5ca4d459c4445d8d2ac0",
+          "inputs/before.json": "827745874fce84bc61820ce0c4ca9b35ca6cfdbd56cee984a06fbd58b80332af",
+          "inputs/after.json": "f729138a037751b9bdcb71efa0b5adf3de9dbfb2cd0738bd9cb659f579de9cdc"
+        },
+        "issuedAt": "2026-11-30T00:07:54.567Z",
+        "validUntil": "2026-11-30T01:07:51.854Z",
+        "receiptSha256": "8f893eb44d3359ae41ba52ec496dd4f696252d791b01f460730704a7dc9e7f35"
+      },
+      "verifyReceipt": {
+        "schemaVersion": 1,
+        "reason": "PR_REVIEW_REQUIRED",
+        "verdict": "review",
+        "status": "compared",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "selection": {
+          "repositoryId": "fixture/repo",
+          "baseCommit": "27db645f0ddbbc6043f33a96b891204e12a21320",
+          "headCommit": "664faf449f3e3eed2383daaaeec1128fb37a6258"
+        },
+        "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+        "snapshots": {
+          "before": "d9829e5c858a4bf920855f8838bf901fe74a38abdfc9f3eaa58417f18234d758",
+          "after": "15a3dbdc7109043179b8efefea3488f2ddbb053709ddf5a507d62bf428ab64eb"
+        },
+        "inputDigests": {
+          "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "beforeLock": "689288bf25ebacb43ddc706627243f1755c4a47f6a42a54a26c952e63a9fad3e",
+          "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+          "afterLock": "054226c3eb755e347e14a1a07b32a41c88eeed2ed12e4bf700e1d4c751ffcbd5"
+        },
+        "envelopeFileDigests": {
+          "before": "827745874fce84bc61820ce0c4ca9b35ca6cfdbd56cee984a06fbd58b80332af",
+          "after": "f729138a037751b9bdcb71efa0b5adf3de9dbfb2cd0738bd9cb659f579de9cdc"
+        },
+        "reviewReason": "UPDATE_POLICY_WARN",
+        "decisionSha256": "8b818ff4a2fb4c34876f753bc9b5bfdeccafc804561a134a053ab50b57792a71"
+      },
+      "durationMs": {
+        "prepare": 2495.7257500000014,
+        "verify": 1243.2678750000014
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-006",
+      "fixture": "unknown-plan-field",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PLAN_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PLAN_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "92faa7b3406b1d729fd649c9f919379f54ba48c935413e499385c6974c5a8e4d",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "92faa7b3406b1d729fd649c9f919379f54ba48c935413e499385c6974c5a8e4d"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_PLAN_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 260.6363749999982,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-007",
+      "fixture": "missing-commit",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_INPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_INPUT_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 16,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "24de84ac3fe6a29332e36e97d75d07ba0a742f5aed594bab8f470a1cb30b5e71",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "24de84ac3fe6a29332e36e97d75d07ba0a742f5aed594bab8f470a1cb30b5e71"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_INPUT_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 1086.8884169999983,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-008",
+      "fixture": "missing-transitive-archive",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "9f111b53ca5a95ff25077296e2c74dbee7e875ca174d505480b1ffd81ba7e505",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "9f111b53ca5a95ff25077296e2c74dbee7e875ca174d505480b1ffd81ba7e505"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_ARTIFACT_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 1412.461374999999,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-009",
+      "fixture": "corrupt-archive",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "ba1bd6c29b73faf411e66aa84eabe8a943c96b5242950837a868c85eb5e9e0a9",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "ba1bd6c29b73faf411e66aa84eabe8a943c96b5242950837a868c85eb5e9e0a9"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_ARTIFACT_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 1351.1348749999997,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-010",
+      "fixture": "after-corrupt-archive",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_ARTIFACT_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 28,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "5a47fa251a056aee97787ba8276290d73e9e6c6ffaefdbd5cbc2d27d2cfdcd0d",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "5a47fa251a056aee97787ba8276290d73e9e6c6ffaefdbd5cbc2d27d2cfdcd0d"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_ARTIFACT_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 1658.9772080000002,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-011",
+      "fixture": "missing-feed",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "a30ae2315e22bdf5906af00c2c503206d6d6b8129f596c570eec4412f79b8da6",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "a30ae2315e22bdf5906af00c2c503206d6d6b8129f596c570eec4412f79b8da6"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_EVIDENCE_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 1584.698375,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-012",
+      "fixture": "stale-feed",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_EVIDENCE_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "31ae3bd53ed4f12fa9c1051caa3944120cea8bc34172f8201a20c6890500029e",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "31ae3bd53ed4f12fa9c1051caa3944120cea8bc34172f8201a20c6890500029e"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_EVIDENCE_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 1488.4492919999975,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-013",
+      "fixture": "cve-source-skipped",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_SCAN_INCOMPLETE",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_SCAN_INCOMPLETE",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 23,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "cb2adf244bf1085171bca7277d1617938b431cf27acc06b298a62c83543d0287",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "cb2adf244bf1085171bca7277d1617938b431cf27acc06b298a62c83543d0287"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_SCAN_INCOMPLETE",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 9388.710167000005,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-014",
+      "fixture": "unknown-signer",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "dd7b7671e6df923208aca90a57ee9f3c9d7dc51389247add63295ea2a1097391",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "dd7b7671e6df923208aca90a57ee9f3c9d7dc51389247add63295ea2a1097391"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_TRUST_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 859.7592909999948,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-015",
+      "fixture": "key-mismatch",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_TRUST_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "d73594deeed1b040b3d113c95d3a0a5b5af0d60d8ec74243f936eead2ca03a9b",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "d73594deeed1b040b3d113c95d3a0a5b5af0d60d8ec74243f936eead2ca03a9b"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_TRUST_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 757.3323329999985,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-016",
+      "fixture": "private-pem-as-public",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "0678d9409a7be1204081cff26955ba96df5980354a007412092449e21b1923ba",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "0678d9409a7be1204081cff26955ba96df5980354a007412092449e21b1923ba"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_PUBLIC_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 764.994375000002,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-017",
+      "fixture": "unused-signer-private-field",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "1781f5238ff00d5673e0a76f461804ac85f85cbb2e2555814fb64e18c2079266",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "1781f5238ff00d5673e0a76f461804ac85f85cbb2e2555814fb64e18c2079266"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_PUBLIC_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 716.9972500000003,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-018",
+      "fixture": "review-policy-secret",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": false,
+        "existingOutputUnchanged": false,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_PUBLIC_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "546f1ea439c2ee3e39c2b1cc7ea7c20a947e8b243182ce0bdcd0c016434433f9",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "546f1ea439c2ee3e39c2b1cc7ea7c20a947e8b243182ce0bdcd0c016434433f9"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_PUBLIC_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 626.143624999997,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-019",
+      "fixture": "existing-nonempty",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": true,
+        "existingOutputUnchanged": true,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [
+        "PREVIOUS_OUTPUT"
+      ],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "c9d7b903e6efc6fea937476cba20986aba586eb4bc608fde62de4d402100d2c4",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "c9d7b903e6efc6fea937476cba20986aba586eb4bc608fde62de4d402100d2c4"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_OUTPUT_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 257.6233749999956,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    },
+    {
+      "id": "TP-020",
+      "fixture": "existing-empty",
+      "expected": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "structuredStdout": true,
+        "evidenceOnly": true,
+        "installationApproved": false,
+        "publicKitPublished": false,
+        "outputExists": true,
+        "existingOutputUnchanged": true,
+        "inputTreeUnchanged": true,
+        "networkConnections": 0,
+        "lifecycleExecutions": 0,
+        "privateMaterialPublished": false,
+        "verifyExit": null,
+        "verifyReason": null,
+        "verifierPrivateKeyMounted": false
+      },
+      "actual": {
+        "prepareExit": 3,
+        "prepareReason": "PREP_OUTPUT_INVALID",
+        "verifyExit": null,
+        "verifyReason": null
+      },
+      "supported": true,
+      "unsupported": false,
+      "skipped": false,
+      "passed": true,
+      "receiptPass": true,
+      "bindingPass": true,
+      "exactPublic": true,
+      "publicationPass": true,
+      "verificationPass": true,
+      "sourceUnchanged": true,
+      "privacyPass": true,
+      "lifecycleAbsent": true,
+      "outputUnchanged": true,
+      "producerTrace": {
+        "present": true,
+        "inetAttempts": 0,
+        "execution": {
+          "count": 1,
+          "passed": true
+        }
+      },
+      "verifierTrace": null,
+      "producerUid": 501,
+      "producerGid": 20,
+      "verifierUid": null,
+      "verifierGid": null,
+      "publicFiles": [],
+      "expectedInputs": {
+        "beforeManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "beforeLock": "6532303c397dc6272233a19990a66453a802e8362ca34a73ef716e9043f229e1",
+        "afterManifest": "e068643cd6ec8850dc1d292c61658501aa632cd11c11631b6b9fc75e0a8c768e",
+        "afterLock": "6532303c397dc6272233a19990a66453a802e8362ca34a73ef716e9043f229e1"
+      },
+      "prepareReceipt": {
+        "schemaVersion": 1,
+        "reason": "PREP_OUTPUT_INVALID",
+        "advisoryOnly": true,
+        "evidenceOnly": true,
+        "installationApproved": false
+      },
+      "verifyReceipt": null,
+      "durationMs": {
+        "prepare": 293.6007079999981,
+        "verify": null
+      },
+      "stderr": {
+        "prepare": "",
+        "verify": ""
+      }
+    }
+  ]
+}

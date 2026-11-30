@@ -1,0 +1,774 @@
+{
+  "schemaVersion": 1,
+  "method": "Independent retained-file rehash, frozen expectation comparison, Ed25519 signature and canonical identity checks, main process exit recovery and executable/INET trace audit; no runner success flags trusted.",
+  "pins": {
+    "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+    "controllerBuildId": "1accbda6caca304172c07a8b8c9e2e60a8d67f0f33cd403a71826dae43dd862a",
+    "preparerBuildId": "db219d0314be30ebba1590e16aa677d8d17a118e999a68e497f018bede15e651"
+  },
+  "counts": {
+    "cases": 60,
+    "kits": 15,
+    "snapshots": 30,
+    "publicFiles": 105,
+    "artifactDeclarations": 39,
+    "producerTraces": 60,
+    "verifierTraces": 15
+  },
+  "passed": 60,
+  "total": 60,
+  "skipped": 0,
+  "sourceCommits": {
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f"
+  },
+  "reportSha256": {
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json": "f67a8b94d8bbed74b132407d70ce14accb43e107870a0678e8b29e8c6b83ef93",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json": "bc0066c3acd63cd9e20e3f758f52b4f4bf3157ee8caeeace9c1eaab6b14b30e1",
+    "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json": "08ff9e3f02001fcc9dc69e915cb52facdb80986430799a1d86e20c17c1063701"
+  },
+  "limitations": [
+    "Original Git objects, source archives, local vulnerability feed and original input/output trees are not retained; commit-to-project binding, archive-byte integrity, input immutability, negative no-publication and previous-output preservation remain harness-attested.",
+    "Public artifact declarations are checked for signed internal consistency; no source archive bytes were independently rehashed.",
+    "Trace coverage is limited to retained network/execve syscalls; no independent mount/kernel attestation is retained.",
+    "Historical signatures and intervals do not reauthorize expired trust or prove current revocation status."
+  ],
+  "rows": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-001",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "3b40f2397e42552526d6b1145e61d2468f4524c731b94a44172f03ab21a40963"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "ab65f2023f4afc9f557d1da79f4cd93c3eafcabc06bfe6a3efb3ea1fa1f7be48"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-002",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 43,
+        "sha256": "03d2a7b10d4b37d04616b124e240c6a9d337f869bce83feb0c5e45616746b09c"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "20d0ea489fb2ca2d6d4457631db5b528388d81ef706261f724be4b3ec5609c39"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-003",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 38,
+        "sha256": "0f647d942797ea6790c4d66ab621534e3f18f7c31e60ceb4b37e250a0d296f3b"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "c2fc58f637f054c3a5e0cda3d2a6d58de0ef21c7bcb443e122631a92fd500da7"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-004",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "283065d6a8a1a82f0690e63444ca0ca6eaf1e2fbad7c6524cb1ab78725bc62f0"
+      },
+      "verifierTrace": {
+        "exit": 2,
+        "execs": 23,
+        "sha256": "3844816c5df72e0493abbe5c026e93c2d26f957433c423f07c7be87a973f43e6"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-005",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "0db155b9849c474daf18faf430cb63d68248628c97026adebef0ef1da0fba94e"
+      },
+      "verifierTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "90e5584eca7f54820b3f34bc11d7947b1946ed91c8d33939b097c597298ab29a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-006",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "12728178c8dcb97666c3e75fa5136b8145da9410baf05f42de732d2f2e7ce2a0"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-007",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 16,
+        "sha256": "33cd4ff59896995a9e69598f2776d288d9ce08339987a6b2eed99c87d5254c2c"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-008",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "9b78b67f990e613ceb26899b1f0ac557aab60895eff591a4c5196906dc6c2f67"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-009",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "779191e8e4149dedf17e0186c899f84f2bd41ab6c822a9e6fba283beb1089653"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-010",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 28,
+        "sha256": "96d5c926e2277f99c36867adda1c008251426fda5bfddab83a54c258212957bc"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-011",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "f86a0a6940327a88db4949d72017e27f76b564da5abd2fb4cddea50f695b1d29"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-012",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "3b57e975fe0530289f88f9693572da13311f10f4022856190cfd1932587b1fd1"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-013",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "6038cdce064182582d5c19b612a1dd2e57a4bc8a6edff3ed057f71f2e09023f5"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-014",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "19815b68dd5948129ebd39e9e2f61ce2129b847528662a99aadf01fd132ffd5a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-015",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "fcdc3c195fbc45c49f91ed970dae782b591dd73bc8ba8078162155e243cf1acc"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-016",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "b70c89fdc6d08f1d8b0d3b8382b23529dbc76166502453ae9fd82b6018f7f52a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-017",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "8a7b2acded4f3ed80662d5d14f081f4d56c7dc85d20b04ebd834de25e20f96fd"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-018",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "819f2ec15ae43fed98669e7c7019dbd3203cfaff0d0aa31471b543bb00a48164"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-019",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "885e2afe9064ee2e6db22a51a853a8fc9e0f55ff03d5d92356b60ae79cee535c"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "id": "TP-020",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "258c0e97bb57430546f406cf2b6bd34de29dda5ce42ed828674aeacae5718701"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-001",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "ea40159baa01671918c2a2c7681736d94ef043fec0cda92c6a1f16e37c67f67a"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "2200e282308547d687504185a21e41ba689b1123b6d5138340de798f9cca3b6c"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-002",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 43,
+        "sha256": "1d8af495e619a4ea891b72b27fc29d942c85535902a63169964b2ae10b29e419"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "a6ccc2420209f205e0029ddf9a51b9a16ac2b1041a9ed448fc530a34c602a447"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-003",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 38,
+        "sha256": "dc70d29242fdcd0d2da90a21261345b34d58b35ad52f8ccecc7d7c25c3a9360b"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "de8bb5f0e701d0df15898c9927fb3aa783ed32b408da0c641199170fa0b02807"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-004",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "41924df4d2f99709bf742c18e045d7e3f1e2ff661bbb0c9cb6e44b2e695e0c0f"
+      },
+      "verifierTrace": {
+        "exit": 2,
+        "execs": 23,
+        "sha256": "639e97f3962a0cdcf4772e3c10712e1437a05aa8700b59f5ce88efd79fc54d21"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-005",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "da7f3492ee92db6f2071e125c1f263d69691943eab54909b9fc5be773a8b3ac7"
+      },
+      "verifierTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "0d5b32a5905533c75f87b44f0244a24da4c533a574734c2f716c2eeb839f6cd2"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-006",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "1052ec7a6116d3b35a99c26d2c8d1c5d7f50586b7ddc308ef5d5adecd4324b2d"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-007",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 16,
+        "sha256": "32dc430188f0aa135ce7aa3556f5c9ddfba3492cb0bf80224403e6f956ec44c8"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-008",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "8e42a495573b65d66d6992671c541bc6e337ee4580e098c7e2f1b5d8c3a99915"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-009",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "fc1997fff1456eddb92e3ab057fce43d9f119c8750efa6f71ecc6887b89680d1"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-010",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 28,
+        "sha256": "91c20548406b4f6aeb49ff1708b55a980d9150f605de00d01473e5718c22cfae"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-011",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "ee75a8e8e0c28621f7b145fa677e347293e18ae95a062fe7b8b05bb5ff127532"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-012",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "9583634f9e6d61cb3c9687b9c9bd98cef183d7a953d8a6454853139b18be0890"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-013",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "ca09bd434bd53cf207bfc944a4c3b43d577b5bac9376b69f3684ca49e72962e4"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-014",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "fd4e5e22ae68e250e955d254af78aca30bf295c07e4ba609391b63fc4363d3c3"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-015",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "6d6c98b3b5325881d2cebd0772b32a44129d45e7ad10ca533b6c57113176f7ce"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-016",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "166e23adac546a2ed08c371302022ed34c55095d4086779878edffb52f381b5d"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-017",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "49951f3badd884ce174efc957a8da391b3349661e6f5fa9070f03e993516de17"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-018",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "b669852355a91dcd620d3a43beb794ba7d5a2d3207c6c860a4082d46f1063a6b"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-019",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "cb81ec82f8a60f0f833c2034e4e4daaee62f3cb0bc4e8041a75e051ff1938a56"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "id": "TP-020",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "9118e75f69abe37ebd42cb8cdccee16beb62f8d7e24428b0ef2ea6e69ed09c0b"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-001",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "670ce006dfa53059630fc11f69d8c45d0efd62d627d4bc9ea85fd4e5707603e7"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "32dbba4a939c25522c4a3cda7bb7a4a25ef6565be67a36e4837663d4ce7baf18"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-002",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 43,
+        "sha256": "ec0e6b828901913c5be7e7caf9294e266eb1828a0bc5f8231f0a31b912f56769"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "b4c6bce1f226e5f1af5fc4f7239a90e5e600de8109290aabe0fd4b3bf735fe08"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-003",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 38,
+        "sha256": "e09e691c746b8322629421f01c5a31232746b619461f8e7d044f7928f147625d"
+      },
+      "verifierTrace": {
+        "exit": 0,
+        "execs": 23,
+        "sha256": "aa2f25a155d4c331a5b256abc1ad72953ce4c76710039bfe1c2626e3b1de4f17"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-004",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "de6ef5e968a6c4e597e46f0fad03225cebae70f2f44771d2cb42aac0f39d8fb3"
+      },
+      "verifierTrace": {
+        "exit": 2,
+        "execs": 23,
+        "sha256": "e89fc39a651f5bece1b6a8deb75a9532727a1b9954f6a6b2a651e724ea95de32"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-005",
+      "producerTrace": {
+        "exit": 0,
+        "execs": 33,
+        "sha256": "f00de584375a1847edca1e6f8dee9ce7ec732f4753dff16c1c58112e57297cf8"
+      },
+      "verifierTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "58200a0ddf049ac046a0603f55bc7dabe1893fe80ba928135835dfe1bdb8e6ef"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-006",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "28065e68804123dc3b831a19b9bfc6fe4046d86891cf663ad9ab31864986342d"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-007",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 16,
+        "sha256": "642698839eedd5d49ee64e1e093d91b9da006190ac8207248b9c3b620e03152e"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-008",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "e3a9b9891fe980f2b2deb56b9dec4501fdc231beea7b90b9bda89da6f3cc98b1"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-009",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "6f2b2230bbcfa0e5c08462cd96818cb997962a068e45ef90d7ba6c48bb14fe2a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-010",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 28,
+        "sha256": "727c56956c0512c2b044ce8b3bf3bd49ac689e84fc56c411abe0c71566a2293b"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-011",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "e21b18618000a452e81cf7279bc10295ede2ea1f56b991e03c731332ed075df7"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-012",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "9cd2bb57aee2a77b992e50b11900c52f04406cc33725b636b59bd08968f47ea2"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-013",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 23,
+        "sha256": "2ce4b05a761219e14aecec400361352470347acd0939e3f4286452a809275ec4"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-014",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "46a2e0ce05c5462cb185e77efc827ec46d3dafcfc56d30b01c923ccd501279a5"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-015",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "485ae1c549e1cb655f61ff566043bf7c0ebc4be63f271a9c15a6128bad4c2699"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-016",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "33e5810572eca315aa048d72f7c61ce05d6b158e569f14bfaee42c91bb3e91fe"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-017",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "40e9d4eb19d9228a6aa81a78030c3255b3b03b2eeb0da714a0d557cf173aa18a"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-018",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "fd169d7a57c5b7eb0b5c86b8b768c14a1a2183692a59cb38ca87f3b791169afd"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-019",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "89d2d0573cac5069cf0d6f727e7be9b6b72c2e44c33f777da7e4161611f81b64"
+      },
+      "passed": true,
+      "errors": []
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "id": "TP-020",
+      "producerTrace": {
+        "exit": 3,
+        "execs": 1,
+        "sha256": "7b9d5e04308dcb14ab5eeeadb0ff4bd2c3a2910846bacb7de519641dcb2d0ddf"
+      },
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

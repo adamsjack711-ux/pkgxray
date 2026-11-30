@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "scope": "Complete156supportcases perrepeat,3actualtimestamped repeats; exactcommands and rawoutputs retained",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "total": 468,
+  "passed": 468,
+  "skipped": 0,
+  "groups": {
+    "raw-v1.1": {
+      "passed": 36,
+      "total": 36,
+      "skipped": 0
+    },
+    "raw-v1.2": {
+      "passed": 6,
+      "total": 6,
+      "skipped": 0
+    },
+    "raw-v1.3": {
+      "passed": 30,
+      "total": 30,
+      "skipped": 0
+    },
+    "preparation-regressions": {
+      "passed": 6,
+      "total": 6,
+      "skipped": 0
+    },
+    "auth-linux": {
+      "passed": 93,
+      "total": 93,
+      "skipped": 0
+    },
+    "action": {
+      "passed": 24,
+      "total": 24,
+      "skipped": 0
+    },
+    "raw": {
+      "passed": 144,
+      "total": 144,
+      "skipped": 0
+    },
+    "protected-original": {
+      "passed": 66,
+      "total": 66,
+      "skipped": 0
+    },
+    "protected": {
+      "passed": 3,
+      "total": 3,
+      "skipped": 0
+    },
+    "preparation": {
+      "passed": 60,
+      "total": 60,
+      "skipped": 0
+    }
+  },
+  "executions": [
+    {
+      "label": "raw-v1.1-1",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.1.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:01.025903Z",
+      "completedAt": "2026-11-30T00:06:03.444436Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.1-1.json",
+      "stdoutSha256": "56b8b283dfa41545f08be3fd5bf02af1925225109accd5846729dd0663a2db89",
+      "stderr": "raw-v1.1-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.2-1",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.2.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:03.561257Z",
+      "completedAt": "2026-11-30T00:06:04.121489Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.2-1.json",
+      "stdoutSha256": "fa269ce4ee5e12f35c9decf5e0ac1628fcc3fd186f5664dd1a23496509e95d86",
+      "stderr": "raw-v1.2-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.3-1",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.3.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:04.242799Z",
+      "completedAt": "2026-11-30T00:06:06.332202Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.3-1.json",
+      "stdoutSha256": "39616b25ef3e4f481ab6b2f2920e27143b7a876653104561118fd5061e4a0a55",
+      "stderr": "raw-v1.3-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preparation-regressions-1",
+      "args": [
+        "node",
+        "--test",
+        "test/trusted-preparation-expiry.test.js",
+        "test/trusted-preparation-source-trust.test.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:06.464669Z",
+      "completedAt": "2026-11-30T00:06:07.564969Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "preparation-regressions-1.log",
+      "stdoutSha256": "cab5ae4e4c4ae44e96ddec399f79a4abbcbb24ddfc47d337dbc8a10a280db2fe",
+      "stderr": "preparation-regressions-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.1-2",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.1.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:07.683201Z",
+      "completedAt": "2026-11-30T00:06:10.233609Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.1-2.json",
+      "stdoutSha256": "56b8b283dfa41545f08be3fd5bf02af1925225109accd5846729dd0663a2db89",
+      "stderr": "raw-v1.1-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.2-2",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.2.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:10.348862Z",
+      "completedAt": "2026-11-30T00:06:10.863211Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.2-2.json",
+      "stdoutSha256": "fa269ce4ee5e12f35c9decf5e0ac1628fcc3fd186f5664dd1a23496509e95d86",
+      "stderr": "raw-v1.2-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.3-2",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.3.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:10.997361Z",
+      "completedAt": "2026-11-30T00:06:13.034861Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.3-2.json",
+      "stdoutSha256": "39616b25ef3e4f481ab6b2f2920e27143b7a876653104561118fd5061e4a0a55",
+      "stderr": "raw-v1.3-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preparation-regressions-2",
+      "args": [
+        "node",
+        "--test",
+        "test/trusted-preparation-expiry.test.js",
+        "test/trusted-preparation-source-trust.test.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:13.148243Z",
+      "completedAt": "2026-11-30T00:06:14.212906Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "preparation-regressions-2.log",
+      "stdoutSha256": "18643a7303a883634bf9ef1f66fca034852c5a75b4700b2ed9c05d54ab608f51",
+      "stderr": "preparation-regressions-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.1-3",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.1.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:14.323771Z",
+      "completedAt": "2026-11-30T00:06:16.667686Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.1-3.json",
+      "stdoutSha256": "56b8b283dfa41545f08be3fd5bf02af1925225109accd5846729dd0663a2db89",
+      "stderr": "raw-v1.1-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.2-3",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.2.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:16.780034Z",
+      "completedAt": "2026-11-30T00:06:17.254102Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.2-3.json",
+      "stdoutSha256": "fa269ce4ee5e12f35c9decf5e0ac1628fcc3fd186f5664dd1a23496509e95d86",
+      "stderr": "raw-v1.2-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-v1.3-3",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run-v1.3.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:17.362134Z",
+      "completedAt": "2026-11-30T00:06:19.232805Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-v1.3-3.json",
+      "stdoutSha256": "39616b25ef3e4f481ab6b2f2920e27143b7a876653104561118fd5061e4a0a55",
+      "stderr": "raw-v1.3-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preparation-regressions-3",
+      "args": [
+        "node",
+        "--test",
+        "test/trusted-preparation-expiry.test.js",
+        "test/trusted-preparation-source-trust.test.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host environment; no credential values recorded; no paid transport invoked",
+      "startedAt": "2026-11-30T00:06:19.342940Z",
+      "completedAt": "2026-11-30T00:06:20.370539Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "preparation-regressions-3.log",
+      "stdoutSha256": "537cb38bdec84ec688da1a946147adca377a30f76b183ea275952ae185a2ef59",
+      "stderr": "preparation-regressions-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "auth-linux-1",
+      "args": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "10001:10001",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001,mode=0700",
+        "--mount",
+        "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence,target=/scanner,readonly",
+        "--env",
+        "EXPECTED_BUILD_ID=ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "--env",
+        "LAUNCHER_SOURCE_COMMIT=5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+        "--entrypoint",
+        "node",
+        "pkgxray-bundle-pilot:local",
+        "/scanner/ci/npm-optional-contract-v1/recheck-auth-linux.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host; container env only explicit nonsecret BUILD_ID/launcher above plus trusted image defaults",
+      "launcherCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+      "startedAt": "2026-11-30T00:06:02.251678Z",
+      "completedAt": "2026-11-30T00:06:15.699732Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "auth-linux-1.json",
+      "stdoutSha256": "168cb42a0d8bd43a2c311dcb5367d5373febb18c9469b775a2211fdbcc53fb1b",
+      "stderr": "auth-linux-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "action-1",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/action-demo.js",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-1-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host; container env only explicit nonsecret BUILD_ID/launcher above plus trusted image defaults",
+      "launcherCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+      "startedAt": "2026-11-30T00:06:15.811693Z",
+      "completedAt": "2026-11-30T00:06:27.933699Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "action-1.json",
+      "stdoutSha256": "6f4733a5aafe94baa6a99f9cade87ac2ecf549581918cc8f2a43b94020f733fa",
+      "stderr": "action-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "auth-linux-2",
+      "args": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "10001:10001",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001,mode=0700",
+        "--mount",
+        "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence,target=/scanner,readonly",
+        "--env",
+        "EXPECTED_BUILD_ID=ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "--env",
+        "LAUNCHER_SOURCE_COMMIT=5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+        "--entrypoint",
+        "node",
+        "pkgxray-bundle-pilot:local",
+        "/scanner/ci/npm-optional-contract-v1/recheck-auth-linux.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host; container env only explicit nonsecret BUILD_ID/launcher above plus trusted image defaults",
+      "launcherCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+      "startedAt": "2026-11-30T00:06:28.095027Z",
+      "completedAt": "2026-11-30T00:06:37.595462Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "auth-linux-2.json",
+      "stdoutSha256": "aea355f943beb9384877ff407cc7936cb15e0a6fa680530742021dc59eecf0bf",
+      "stderr": "auth-linux-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "action-2",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/action-demo.js",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-2-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host; container env only explicit nonsecret BUILD_ID/launcher above plus trusted image defaults",
+      "launcherCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+      "startedAt": "2026-11-30T00:06:37.703607Z",
+      "completedAt": "2026-11-30T00:06:49.793194Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "action-2.json",
+      "stdoutSha256": "a8ceeb2a47a219a018883d4dc56d468169b734faaa2169289d0ef6b4b8edf5cc",
+      "stderr": "action-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "auth-linux-3",
+      "args": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        "10001:10001",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--read-only",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001,mode=0700",
+        "--mount",
+        "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence,target=/scanner,readonly",
+        "--env",
+        "EXPECTED_BUILD_ID=ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+        "--env",
+        "LAUNCHER_SOURCE_COMMIT=5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+        "--entrypoint",
+        "node",
+        "pkgxray-bundle-pilot:local",
+        "/scanner/ci/npm-optional-contract-v1/recheck-auth-linux.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host; container env only explicit nonsecret BUILD_ID/launcher above plus trusted image defaults",
+      "launcherCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+      "startedAt": "2026-11-30T00:06:49.962473Z",
+      "completedAt": "2026-11-30T00:07:01.368681Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "auth-linux-3.json",
+      "stdoutSha256": "297ead0cd2026c900d94f240ef8e85c4291cdb2e961fb647efaf326147a9ce75",
+      "stderr": "auth-linux-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "action-3",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/action-demo.js",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-3-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": "inherited host; container env only explicit nonsecret BUILD_ID/launcher above plus trusted image defaults",
+      "launcherCommit": "5f8a46283ce5d8b5dcaab4736f6c3ea64e948a6f",
+      "startedAt": "2026-11-30T00:07:01.484560Z",
+      "completedAt": "2026-11-30T00:07:12.782162Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "action-3.json",
+      "stdoutSha256": "aa851acf94eb158363872c1489a561ff60c9cb3052440932cbcb2436c3953a78",
+      "stderr": "action-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-1",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:06:51.069373Z",
+      "completedAt": "2026-11-30T00:06:55.738110Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-1.json",
+      "stdoutSha256": "b9234b7da709d8448addaea9f23792b01d3cbd9c2eaa27dce2d15a6ac83ed1c5",
+      "stderr": "raw-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "protected-original-1",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/run.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-1-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:06:55.853754Z",
+      "completedAt": "2026-11-30T00:07:32.556929Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "protected-original-1.json",
+      "stdoutSha256": "399eb31690de3f97f56415ddf8084e96780d03199d7d0e4b7b4dc5ed2f8b3a3f",
+      "stderr": "protected-original-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "protected-1",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/run-v1.1.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-1-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:07:32.679636Z",
+      "completedAt": "2026-11-30T00:07:33.696349Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "protected-1.json",
+      "stdoutSha256": "99fd803e5aac0362e5df6f64e94b4164ef3e04fe34203d65ea4cd9765dced183",
+      "stderr": "protected-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preparation-1",
+      "args": [
+        "node",
+        "benchmark/trusted-preparation-v1/run.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:07:33.813880Z",
+      "completedAt": "2026-11-30T00:08:23.221110Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "preparation-1.json",
+      "stdoutSha256": "f67a8b94d8bbed74b132407d70ce14accb43e107870a0678e8b29e8c6b83ef93",
+      "stderr": "preparation-1.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-2",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:06:51.069472Z",
+      "completedAt": "2026-11-30T00:06:55.737897Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-2.json",
+      "stdoutSha256": "b9234b7da709d8448addaea9f23792b01d3cbd9c2eaa27dce2d15a6ac83ed1c5",
+      "stderr": "raw-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "protected-original-2",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/run.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-2-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:06:55.853542Z",
+      "completedAt": "2026-11-30T00:07:32.272396Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "protected-original-2.json",
+      "stdoutSha256": "cfd546d3ae2f30848d905ac9dabd0b756d598b3658aa32f38b220a98f894f0f5",
+      "stderr": "protected-original-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "protected-2",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/run-v1.1.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-2-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:07:32.390379Z",
+      "completedAt": "2026-11-30T00:07:33.444515Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "protected-2.json",
+      "stdoutSha256": "c98c99681e53d8dfa516cd906e2b695b6a13358cbc95a00987207eb3e6ff1d30",
+      "stderr": "protected-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preparation-2",
+      "args": [
+        "node",
+        "benchmark/trusted-preparation-v1/run.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:07:33.560473Z",
+      "completedAt": "2026-11-30T00:08:22.445807Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "preparation-2.json",
+      "stdoutSha256": "bc0066c3acd63cd9e20e3f758f52b4f4bf3157ee8caeeace9c1eaab6b14b30e1",
+      "stderr": "preparation-2.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "raw-3",
+      "args": [
+        "node",
+        "benchmark/update-review-v1/run.js"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:06:51.069337Z",
+      "completedAt": "2026-11-30T00:06:55.737897Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "raw-3.json",
+      "stdoutSha256": "b9234b7da709d8448addaea9f23792b01d3cbd9c2eaa27dce2d15a6ac83ed1c5",
+      "stderr": "raw-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "protected-original-3",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/run.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-3-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:06:55.853290Z",
+      "completedAt": "2026-11-30T00:07:33.357776Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "protected-original-3.json",
+      "stdoutSha256": "6b4d52fbf954c4b229d32e5ea85d6b0c4092d96d279ba1bb10844ba193f3ba14",
+      "stderr": "protected-original-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "protected-3",
+      "args": [
+        "node",
+        "benchmark/protected-pr-v1/run-v1.1.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-3-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:07:33.473991Z",
+      "completedAt": "2026-11-30T00:07:34.404498Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "protected-3.json",
+      "stdoutSha256": "d3b719ffa8bd31bf3b97db190c28fd282b9c2e5c21609bc16f7102ac2e5feb8d",
+      "stderr": "protected-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "preparation-3",
+      "args": [
+        "node",
+        "benchmark/trusted-preparation-v1/run.js",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3-cases"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "environment": {
+        "HOME": "/Users/jackadamslovell",
+        "PATH": "/Users/jackadamslovell/.local/bin:/Users/jackadamslovell/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0WVnpq5:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0a1j06l:/Users/jackadamslovell/.codex/packages/app-server-daemon/releases/0.171.0-aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.codex/tmp/arg0-macos/codex-arg0ouvMPU:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/jackadamslovell/.local/bin:/opt/homebrew/sbin:/Users/jackadamslovell/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS",
+        "LANG": "C.UTF-8"
+      },
+      "startedAt": "2026-11-30T00:07:34.523494Z",
+      "completedAt": "2026-11-30T00:08:23.573422Z",
+      "runtimeBuildIdBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "runtimeBuildIdAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "exit": 0,
+      "stdout": "preparation-3.json",
+      "stdoutSha256": "08ff9e3f02001fcc9dc69e915cb52facdb80986430799a1d86e20c17c1063701",
+      "stderr": "preparation-3.stderr",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "timestampMeaning": "Actual UTC captured immediately before/after each subprocess, not inferred from snapshot signing/preparation receipts",
+  "serializationCorrection": "expanded-executions-{1,2,3}.original-framing retains original literal trailing backslash-n framing; .json corrects only final framing bytes to real newline. UTC/commands/fields untouched.",
+  "limitations": [
+    "Host and Linux executions distinguished; no native OS matrix or GitHub deployment claim",
+    "Concurrent preparation repeats isolated; no performance claim",
+    "Linux container Git sourceCommit may be null; launcher recorded separately, runtimeBID verified before/after"
+  ]
+}
