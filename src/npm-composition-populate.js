@@ -37,7 +37,7 @@ async function populate({project,stage,policy,archives,captured,npmCli,verifiedB
   await trustedNpm(project,tool.cli,runtimeFacts(),policy.target);
   const invocation=recipe(process.execPath,tool.cli,stage,privateRoot);const dispatchAuthority=await dispatchNpm(invocation,verifyBeforeNpm,{bundleSha256:verifiedBundleSha256,inputSha256:prepared.input.lockfileSha256});
   const afterTool=await trustedNpm(project,tool.cli,runtimeFacts(),policy.target);if(afterTool.cli!==tool.cli)fail('RUNTIME_UNSUPPORTED');await require('./bundle').recheckInputs(project,policy,prepared.input);
-  const result=await helpers.verifyTree(stage,prepared,packages);return{...result,reason:'STAGE_TREE_VERIFIED',stage,prepared,runtime:tool.identity,expectedRunnerImageId:PROFILE.expectedRunnerImageId,dispatchAuthority,installationApproved:false};
+  const result=await helpers.verifyTree(stage,prepared,packages);return{...result,reason:'STAGE_TREE_VERIFIED',stage,prepared,runtime:tool.identity,expectedRunnerImageId:PROFILE.expectedRunnerImageId,dispatchAuthority,verification:{prepared,packages},installationApproved:false};
  }finally{await fs.rm(privateRoot,{recursive:true,force:true});}
 }
 module.exports={PROFILE,runtimeFacts,assertHostRuntime,assertRuntime,recipe,dispatchNpm,populate};

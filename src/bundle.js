@@ -346,7 +346,7 @@ async function verify(options) {
   }
   return { reason: "VERIFY_APPROVED", inputSha256: input.lockfileSha256, bundleSha256, bundleFileSha256: hash(manifestBytes), body, policy };
 }
-async function stage(options) {
+async function stageComposition(options, detailed = false) {
   const checked = await verify(options);
   if (checked.body.dependencyModel !== COMPOSITION_MODEL) fail('UNSUPPORTED_INPUT');
   if (typeof options.stage !== 'string') fail('UNSUPPORTED_INPUT');
@@ -375,11 +375,19 @@ async function stage(options) {
   const result = await require('./npm-composition-populate').populate({project:options.project,stage:options.stage,policy:checked.policy,archives,captured,npmCli:options.npmCli,verifiedBundleSha256:checked.bundleSha256,verifyBeforeNpm});
   const current = await verify(options);
   await recheckInputs(options.project, current.policy, captured);
-  return {reason:'STAGE_TREE_VERIFIED',stage:result.stage,dependencyTreeSha256:result.dependencyTreeSha256,installed:result.installed,excluded:result.excluded,bundleSha256:current.bundleSha256,inputSha256:current.inputSha256,runtime:result.runtime,dispatchAuthority:result.dispatchAuthority,expectedRunnerImageId:result.expectedRunnerImageId,installationApproved:false};
+  const safe = {reason:'STAGE_TREE_VERIFIED',stage:result.stage,dependencyTreeSha256:result.dependencyTreeSha256,installed:result.installed,excluded:result.excluded,bundleSha256:current.bundleSha256,inputSha256:current.inputSha256,runtime:result.runtime,dispatchAuthority:result.dispatchAuthority,expectedRunnerImageId:result.expectedRunnerImageId,installationApproved:false};
+  return detailed ? {safe, captured, verification:result.verification, authorize:verifyBeforeNpm} : safe;
 }
+async function stage(options) { return stageComposition(options); }
+// Internal integration entry point: verifier is constructed here, never supplied
+// by a package, workspace configuration, Jev, or CLI caller.
+async function stageForTransaction(options) { return stageComposition(options, true); }
 async function install(options) {
   const checked = await verify(options);
-  if (checked.body.dependencyModel === COMPOSITION_MODEL) fail('WORKSPACE_INSTALL_NOT_READY');
+  if (checked.body.dependencyModel === COMPOSITION_MODEL) {
+    if (!options.workspaceConfig) fail('WORKSPACE_INSTALL_NOT_READY');
+    return require('./npm-workspace-install').install(options);
+  }
   // Reuse the installer's isolated staging, archive recheck, fresh offline cache,
   // installed-byte inventory and atomic promotion. No scanner or network offline.
   const result = await installProject(options.project, { config: checked.policy.scannerConfig }, {
@@ -408,8 +416,10 @@ async function build(options) {
   const result = await install(options);
   const config = await json(options.runnerConfig);
   if (config.schemaVersion !== 1 || !Array.isArray(config.buildArgs) || config.buildArgs.some(x => typeof x !== "string") || !path.isAbsolute(config.buildArgs[0] || "")) fail("UNSUPPORTED_INPUT");
+  if (result.mode === 'developer-in-place') await require('./npm-workspace-install').authorizeBuild(options, result);
   await runCapture(process.execPath, config.buildArgs, { timeoutMs: 60000, maxBytes: 1024 * 1024,
     spawnOptions: { cwd: options.project, env: installEnvironment(path.dirname(options.project)) } });
   return { ...result, reason: "BUILD_APPROVED" };
 }
-module.exports = { recheckInputs, assertCompositionBinding, prepare, verify, stage, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };
+async function recover(options) { return require('./npm-workspace-install').recover(options); }
+module.exports = { recover, recheckInputs, assertCompositionBinding, prepare, verify, stage, stageForTransaction, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };

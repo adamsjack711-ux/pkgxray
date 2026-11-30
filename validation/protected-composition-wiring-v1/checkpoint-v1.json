@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "status": "WIP isolated runtime integration; native protected acceptance pending",
+  "baselineCommit": "49279412",
+  "baselineComparable": {
+    "cases": 17,
+    "passed": 15,
+    "failed": 2,
+    "skipped": 0
+  },
+  "candidateComparable": {
+    "cases": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+  },
+  "additionalOrchestration": {
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "proofAndNativeBroker": "explicit mocks; real journal/tree/temporary filesystem"
+  },
+  "independentTreeCollisionControls": {
+    "cases": 2,
+    "passed": 2,
+    "sensitivityChecks": 1,
+    "passedSensitivity": 1,
+    "scope": "ambiguous prepared graph; copied removal of sole guard must accept both otherwise-valid targets"
+  },
+  "existingCli": {
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "full606": {
+    "cases": 606,
+    "executed": 0,
+    "passed": 0,
+    "unsupportedBaseline": 606,
+    "candidateMeasured": 0
+  },
+  "nativeLinux8": {
+    "executed": 0,
+    "passed": 0,
+    "required": 8
+  },
+  "protectedPublicationAvailable": false,
+  "releaseReady": false,
+  "sourceFilesSha256": {
+    "bin/bundle.js": "2026efe55a42e6d14d2351aff3730bba04dbdc30857c4e522c27e5eeb2d75d45",
+    "src/bundle.js": "64acd63a6ae2dea40d53cb4343c2d4ed877da4ec81fa14c84d7cff3ee6a3360c",
+    "src/npm-composition.js": "5209f183a0d568499ac74f0e6db717fcc13af0e134d503c6e326e2f35869957b",
+    "src/npm-composition-stage.js": "439c0684f6b20d392ff875a5ef093581365afcc7d7616d8d4aae98162e4f8805",
+    "src/npm-composition-populate.js": "7281a00df903deccf45545aa24e867deb9b3be2b3c44121187252ce9f1747a2d",
+    "src/npm-workspace-install.js": "40f75658326890b5d80d8f39c355e33bc8fba699410a0b282c4fe3bf03860779"
+  },
+  "testFilesSha256": {
+    "test/npm-protected-wiring.test.js": "3627781fd95f57955e9713f9d0b59c19eaf608a4d7af64676bb45d3c6c206133",
+    "test/npm-composition-collision-tree.test.js": "1ab91f1966bb1ad24f0b26a1848250c2e28fe2ff31318941b28573073a115249",
+    "test/npm-workspace-install.test.js": "e9b90b5b0a81174c463ac9a0a0be9e8400ac3e74a44908a9a598b814eda3a528",
+    "test/npm-composition-proof.test.js": "cfe4cdeadd957818503a84e8a3338e2c6be5bb0ae290bf0d0702c7af2cf1569b",
+    "test/bundle-cli.test.js": "18fd19b556aa75ca707fde08937fbedeff03174ae745e49f8146ad5617f28a41"
+  },
+  "command": [
+    "node",
+    "--test",
+    "test/npm-protected-wiring.test.js",
+    "test/npm-composition-collision-tree.test.js",
+    "test/npm-workspace-install.test.js",
+    "test/npm-composition-proof.test.js",
+    "test/bundle-cli.test.js"
+  ],
+  "limitations": [
+    "Whole immutable protected generation selection is not wired; strict deadline boundary unresolved.",
+    "No historical source-specific readiness gate transfers to candidate.",
+    "No actual npm, package, compiler, provider, key or daemon operation in focused orchestration tests.",
+    "Existing broad suite and signed/native acceptance require separate execution; no claim from mocked proof."
+  ]
+}
