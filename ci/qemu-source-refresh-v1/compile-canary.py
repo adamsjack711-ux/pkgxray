@@ -94,7 +94,7 @@ def publish(source_root,controls_path,output):
  # The public inventory attests the two actual streaming hash passes only.
  for name,b in cache.items():q.need(original_raw(pathlib.Path(name))==b,'Input changed before publication')
  q.need(q.build(pathlib.Path(source_root).resolve())==result['catalogue']['sourceBuildId'],'Candidate source changed before publication')
- output.mkdir(parents=True);snapshots=output/'public-snapshots';snapshots.mkdir();attachments={};snapshot_rows=[]
+ output.mkdir(parents=True);snapshots=output/'public-snapshots';snapshots.mkdir();attributes=output/'.gitattributes';attributes.write_bytes(b'* -text\n');attachments={str(attributes.relative_to(ROOT)):H(b'* -text\n')};snapshot_rows=[]
  for name,b in sorted(cache.items()):
   p=pathlib.Path(name);digest=H(b)
   if p.is_relative_to(ROOT):public=p

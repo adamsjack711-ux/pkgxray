@@ -1,0 +1,8 @@
+const fs=require('node:fs'), assert=require('node:assert/strict');
+const limits=fs.readFileSync('/proc/self/limits','utf8');
+for(const pattern of [/Max processes\s+64\s+64/,/Max open files\s+128\s+128/,
+ /Max file size\s+8388608\s+8388608/,/Max core file size\s+0\s+0/,/Max cpu time\s+12\s+12/])assert.match(limits,pattern);
+assert.throws(()=>fs.writeFileSync('large.bin',Buffer.alloc(9*1024*1024)));
+assert.ok(fs.statSync('large.bin').size<=8388608);
+const handles=[];let code;try{for(let i=0;i<256;i++)handles.push(fs.openSync('/dev/null','r'));}
+catch(error){code=error.code;}finally{for(const fd of handles)fs.closeSync(fd);}assert.equal(code,'EMFILE');
