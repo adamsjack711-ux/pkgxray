@@ -13,6 +13,11 @@ function supportedLiteralStagePath(value, interpreter) {
       /^(?:credentials?|secrets?|passwords?|passwd|shadow|tokens?|private[-_]?key|id_(?:rsa|dsa|ecdsa|ed25519))(?:[._-]|$)/i.test(part))) return false;
   return interpreter === "python3" ? /\.py$/.test(value) : /\.(?:sh|bash)$/.test(value);
 }
+function supportedStageVariable(name) {
+  // A positive namespace avoids claiming an exhaustive list of special shell
+  // variables. Inherited state/readonly bindings remain unverified even here.
+  return name.length <= 64 && /^(?:stage_|script_)[A-Za-z0-9_]+$/.test(name);
+}
 function inspectShellStage(file, text, interpreter) {
   const result = (status, reason) => ({ status, reason, matches: [] });
   if (typeof file !== "string" || !/\.(?:sh|bash)$/.test(file) || /(?:^|\/)(?:docs?|examples?|tests?|fixtures?)(?:\/|$)/i.test(file) || !["shell", "direct"].includes(interpreter)) return result("excluded", "not-referenced-shell");
@@ -28,13 +33,14 @@ function inspectShellStage(file, text, interpreter) {
     const line = lines[n].trim();
     if (line && !line.startsWith("#")) {
       if (/^set[ \t]+-(?:e|u|eu|ue)$/.test(line) && !seenOptions && commands.length === 0) seenOptions = true;
-      else if (commands.length < 2) commands.push({ text: line, index: offset + lines[n].indexOf(line) });
+      else if (commands.length < 3) commands.push({ text: line, index: offset + lines[n].indexOf(line) });
       else return result("abstained", "unsupported-whole-file-syntax");
     }
     offset += lines[n].length + (text[offset + lines[n].length] === "\r" ? 2 : 1);
   }
-  // Match source spelling only. The second form requests a write and a later
-  // interpreter operand with the same literal pathname, not the same file.
+  // Match source spelling only. Staged forms request a write and a later
+  // interpreter operand with the same literal path or named quoted parameter.
+  // They do not establish a shared physical file or runtime binding.
   let match, stageInterpreter, pathname, envelopeKind;
   if (commands.length === 1) {
     match = /^printf[ \t]+'%s'[ \t]+'([A-Za-z0-9+/]+={0,2})'[ \t]*\|[ \t]*base64[ \t]+(?:--decode|-d)[ \t]*\|[ \t]*(sh|bash|python3)[ \t]*$/.exec(commands[0].text);
@@ -44,6 +50,15 @@ function inspectShellStage(file, text, interpreter) {
     const invocation = /^(sh|bash|python3)[ \t]+'([^'\r\n]+)'$/.exec(commands[1].text);
     if (match && invocation && match[2] === invocation[2] && supportedLiteralStagePath(match[2], invocation[1])) {
       stageInterpreter = invocation[1]; pathname = match[2]; envelopeKind = "file-staged-literal-path";
+    }
+  } else if (commands.length === 3) {
+    const assignment = /^([A-Za-z_][A-Za-z0-9_]*)='([^'\r\n]+)'$/.exec(commands[0].text);
+    match = /^printf[ \t]+'%s'[ \t]+'([A-Za-z0-9+/]+={0,2})'[ \t]*\|[ \t]*base64[ \t]+(?:--decode|-d)[ \t]*>[ \t]*"(?:\$([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\})"$/.exec(commands[1].text);
+    const invocation = /^(sh|bash|python3)[ \t]+"(?:\$([A-Za-z_][A-Za-z0-9_]*)|\$\{([A-Za-z_][A-Za-z0-9_]*)\})"$/.exec(commands[2].text);
+    if (assignment && supportedStageVariable(assignment[1]) && match && invocation &&
+        (match[2] || match[3]) === assignment[1] && (invocation[2] || invocation[3]) === assignment[1] &&
+        supportedLiteralStagePath(assignment[2], invocation[1])) {
+      stageInterpreter = invocation[1]; pathname = assignment[2]; envelopeKind = "file-staged-quoted-variable";
     }
   }
   if (!match || !envelopeKind) return result("abstained", "unsupported-stage-envelope");
@@ -59,7 +74,7 @@ function inspectShellStage(file, text, interpreter) {
 }
 function inspectShellStages(sourceFiles, references = []) {
   const matches = [], statuses = { matched: 0, abstained: 0, excluded: 0, budget: 0 }, envelopeCounts = { pipeline: 0, fileStaged: 0 }, selected = new Map();
-  let files = 0, bytes = 0;
+  let files = 0, bytes = 0, quotedVariableStages = 0;
   // Only collector-resolved shell candidates, never arbitrary .sh inventory.
   const edges = Array.isArray(references) ? references : [];
   // A later role conflict must not disappear behind a prefix admission limit.
@@ -75,10 +90,13 @@ function inspectShellStages(sourceFiles, references = []) {
     if (files >= LIMITS.maxFiles || size > LIMITS.maxFileBytes || bytes + size > LIMITS.maxTotalBytes) { statuses.budget++; continue; }
     files++; bytes += size;
     const result = inspectShellStage(file, text, interpreter); statuses[result.status]++; matches.push(...result.matches);
-    for (const match of result.matches) envelopeCounts[match.envelopeKind === "pipeline" ? "pipeline" : "fileStaged"]++;
+    for (const match of result.matches) {
+      envelopeCounts[match.envelopeKind === "pipeline" ? "pipeline" : "fileStaged"]++;
+      if (match.envelopeKind === "file-staged-quoted-variable") quotedVariableStages++;
+    }
   }
   return { matches, coverage: { complete: false, scope: "referenced-literal-base64-interpreter-envelope", filesReadForSignals: files,
-    bytesReadForSignals: bytes, referenceLimitReached: edges.length > LIMITS.maxReferences, statusCounts: statuses, envelopeCounts, limits: LIMITS, decodedSourceReturned: false, decodedBehaviorModeled: false, runtimeBindingsVerified: false } };
+    bytesReadForSignals: bytes, referenceLimitReached: edges.length > LIMITS.maxReferences, statusCounts: statuses, envelopeCounts, quotedVariableStages, limits: LIMITS, decodedSourceReturned: false, decodedBehaviorModeled: false, runtimeBindingsVerified: false } };
 }
 function publicShellStageCoverage(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
@@ -93,7 +111,7 @@ function publicShellStageCoverage(value) {
   return { complete: false, scope: "referenced-literal-base64-interpreter-envelope", filesReadForSignals,
     bytesReadForSignals: count(value.bytesReadForSignals, LIMITS.maxTotalBytes),
     referenceLimitReached: value.referenceLimitReached === true,
-    statusCounts, envelopeCounts,
+    statusCounts, envelopeCounts, quotedVariableStages: envelopeCounts.fileStaged === null ? null : count(value.quotedVariableStages, envelopeCounts.fileStaged),
     limits: { ...LIMITS }, decodedSourceReturned: false, decodedBehaviorModeled: false, runtimeBindingsVerified: false };
 }
 module.exports = { inspectShellStage, inspectShellStages, publicShellStageCoverage, LIMITS };

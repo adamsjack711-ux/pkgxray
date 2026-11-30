@@ -193,9 +193,12 @@ function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
   const shellStages = require("./shell-stage-signals").inspectShellStages(sourceFiles, suppliedCoverage.localReferences);
   sourceCoverage.shellStages = shellStages.coverage;
   for (const match of shellStages.matches) {
-    const staged = match.envelopeKind === "file-staged-literal-path";
+    const quotedVariable = match.envelopeKind === "file-staged-quoted-variable";
+    const staged = quotedVariable || match.envelopeKind === "file-staged-literal-path";
     findings.push(finding(match.file, match.line, "actions-encoded-interpreter-stage",
-      staged
+      quotedVariable
+        ? "This complete supported shell source contains one literal pathname assignment in the supported variable namespace, requests canonical base64 decoding to that quoted parameter, then names the same quoted parameter as an interpreter operand. This is lexical binding/request metadata only: inherited variable/readonly state, traps, runtime bindings, physical file identity, symlinks, races, current directory, overwrite behavior, write success, decoded behavior and execution are unverified. Encoding alone does not establish malicious intent or authorize a BLOCK."
+        : staged
         ? "This complete supported shell source requests canonical literal base64 decoding to a quoted pathname and then names the byte-identical literal pathname as an interpreter operand. This is lexical same-path request metadata only: physical file identity, symlinks, races, current directory, overwrite behavior, write success, runtime bindings, decoded behavior and execution are unverified. Encoding alone does not establish malicious intent or authorize a BLOCK."
         : "This complete supported shell source contains a canonical literal base64 pipeline ending in an interpreter. Decoding was data-only. Runtime command bindings, pipeline success, decoded-language behavior, branch selection and execution are not established. Encoding alone does not establish malicious intent or authorize a BLOCK.",
       `Literal decoded stage: ${match.decodedBytes} UTF-8 bytes; SHA-256 ${match.decodedSha256}; interpreter ${match.interpreter}; envelope ${match.envelopeKind}${staged ? `; pathname SHA-256 ${match.pathnameSha256}` : ""}`));
