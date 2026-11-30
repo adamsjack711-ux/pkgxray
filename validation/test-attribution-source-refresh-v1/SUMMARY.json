@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "runtimeSourceReference": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "componentSourceReference": "74c89eb",
+  "componentBuildSha256": "2dc626ba6488599e31238b70effe18a862bd5503370deea374e719c4bf17f58e",
+  "componentFiles": 13,
+  "scope": "Internal attribution source refresh only: known successful monitor classifiers and mocked Git API collector plus local private-tool support. Unknown activity is never users; real people or all testing are not identified.",
+  "baseline": {
+    "originalClassifier": {
+      "passed": 13,
+      "total": 26
+    },
+    "originalCollector": {
+      "passed": 6,
+      "total": 12
+    },
+    "combined": {
+      "passed": 19,
+      "total": 38
+    },
+    "unchangedHistoricalSourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+  },
+  "candidate": {
+    "classifier": {
+      "passed": 78,
+      "total": 78
+    },
+    "collector": {
+      "passed": 36,
+      "total": 36
+    },
+    "classificationsCombined": {
+      "passed": 114,
+      "total": 114
+    },
+    "mandatorySupport": {
+      "passed": 42,
+      "total": 42
+    },
+    "compilerControls": {
+      "passed": 16,
+      "total": 16
+    },
+    "cleanCohorts": 3,
+    "actualCommandPhases": 9,
+    "skipped": 0,
+    "classifierAndCollectorExternalIoAttempts": 0,
+    "currentUniqueAttachments": 118,
+    "GitBytesMatching": 118,
+    "GitBytesChecked": 118
+  },
+  "frozenBeforeCapturesCommit": "f97746c7fc22ee36ae2b3a816e7a018e483c8870",
+  "capturesAndCompilerInputFreezeCommit": "9419bc661cdca25d8b0d1b4ea099bdffae88980d",
+  "compilerCommit": "01995b4d53f73b5cc05e3890f1724a7ba94db5f4",
+  "cohorts": [
+    "source04-qualified-1",
+    "source04-qualified-2",
+    "source04-qualified-3"
+  ],
+  "finalProposed": "validation/test-attribution-source-refresh-v1/proposed-v1/evidence.json",
+  "sourceBinding": "Exact runtime788/04a5 allowlist and actual byte BUILD before/after every phase and compiler write. CI-only GitHEAD changes allowed; no literalHEAD promotion claim. Exact13component bytes and copied snapshots bound.",
+  "preservation": "No changes to old ci/test-attribution-v1, old116attachment proof/16controls, dashboard component, src/bin/package/components source; verified diff empty across refresh lane. Explicit path-only commits avoid other agent staged files.",
+  "reproduction": {
+    "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+    "controls": "python3 ci/test-attribution-source-refresh-v1/test-compiler.py validation/test-attribution-source-refresh-v1/NEW-controls.json",
+    "compile": "python3 ci/test-attribution-source-refresh-v1/compile.py validation/test-attribution-source-refresh-v1/NEW-controls.json validation/test-attribution-source-refresh-v1/NEW-proposed",
+    "capturedFrozenCommands": [
+      "node ci/test-attribution-source-refresh-v1/qualify.mjs --label source04-qualified-1",
+      "node ci/test-attribution-source-refresh-v1/qualify.mjs --label source04-qualified-2",
+      "node ci/test-attribution-source-refresh-v1/qualify.mjs --label source04-qualified-3"
+    ],
+    "captureOverwritePolicy": "Labels already captured; reruns refuse overwrite. New capture labels require a separately versioned frozen evaluation before measuring."
+  },
+  "limits": [
+    "No new attribution behavior change: unchanged74c89eb component previously passed114/114 on sourceac. This refresh shows source04 no regression, not a new measured classifier improvement.",
+    "Old19/38 measured baseline improvement belongs earlier component work; its captures are unchanged, not relabelled as newsource.",
+    "Mocked internal fixtures and local support tests are not consenting independent users, provider truth or Socket comparison.",
+    "Actual phase reports are trusted local maintainer captures. Support tests use fake providers and loopback requests; no real credentials or upstream services.",
+    "No normalCLI/offline telemetry added. Git history completeness remains fetched query only and unknown remains unclassified."
+  ],
+  "datasetApproved": false,
+  "readinessGateClaim": false,
+  "createdAt": "2026-11-30T02:27:08.260892+00:00"
+}
