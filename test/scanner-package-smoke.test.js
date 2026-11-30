@@ -17,6 +17,7 @@ test('all expanded-surface runtime modules must be regular shipped files', async
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   assert.ok(MODULES.includes('src/cargo-toml-identity.js'));
+  assert.ok(MODULES.includes('src/cargo-source-references.js'));
   assert.ok(MODULES.includes('src/go-artifacts.js'));
   assert.ok(MODULES.includes('src/go-source-signals.js'));
   assert.ok(MODULES.includes('src/actions-large-entrypoints.js'));
