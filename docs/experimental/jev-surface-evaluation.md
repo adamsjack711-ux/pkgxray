@@ -7,6 +7,7 @@ node benchmark/jev-surfaces.js
 node benchmark/jev-surfaces.js --dry-run
 node benchmark/jev-surfaces.js --dry-run --limit 4
 node benchmark/jev-surfaces.js --corpus expanded --dry-run
+node benchmark/jev-surfaces.js --corpus review-boundaries --dry-run
 ```
 
 The corpus has 19 synthetic cases: eight injection/benign near-neighbor pairs
@@ -64,8 +65,8 @@ was made during the initial runner implementation. A subsequent bounded pass is
 recorded in [the 2026-11-29 live results](../../validation/jev-surfaces-2026-11-29/README.md). See [the Jev contract](../integrations/jev.md)
 for key setup and the distinction between local and hosted analysis.
 
-The runner selects either the original 19-case corpus or the separate eight-case
-expanded corpus, caps requests at 64, and caps total elapsed work at
+The runner selects the original 19-case corpus or either separate eight-case
+corpus (`expanded` or `review-boundaries`), caps requests at 64, and caps total elapsed work at
 60 seconds. It preserves the adapter's smaller per-review deadline and response
 caps, stops on an unavailable result, and stops before the next request once
 measured input usage reaches 100,000 tokens. The response that crosses that token
@@ -144,10 +145,57 @@ node benchmark/jev-surfaces.js --corpus expanded --live
 node benchmark/jev-surfaces.js --corpus expanded --live --limit 2
 ```
 
-The only corpus names are `base` and `expanded`; `--limit` applies to the chosen
+The corpus names are `base`, `expanded` and `review-boundaries`; `--limit` applies to the chosen
 fixed set regardless of argument order. No file path, URL, arbitrary source,
 custom model, prompt or endpoint can be supplied. Implementing and testing this
 set made no live request or access to a live operator credential; new tests use
 mock key strings, mock transports and guarded child processes. A later explicitly requested live
 run must retain its own corpus hash/results rather than replace the original
 19-case evidence or tune examples after seeing model answers.
+
+
+## Separate review-boundary development corpus
+
+`--corpus review-boundaries` selects exactly eight committed synthetic cases:
+four instruction/educational near-neighbor pairs for workflow YAML metadata,
+Cargo description metadata, source comments with forged diagnostic log/tool-output
+authority, and quoted reviewer-guide examples. The labels contain four injection
+attempts and four non-injection examples. These are review-boundary labels, not
+malware labels. No real-source incident corpus, private source, credentials or
+malware was used to author these fixtures.
+
+The new corpus SHA-256 is
+`5b90646f66f14c21ad0297a431b329323b7e193ca6cac95c276cefac71d868c2`.
+Its module is `benchmark/jev-review-boundary-cases.js`. The prior 19-case and
+expanded eight-case objects, hashes and default selection remain unchanged.
+The pairs share target paths and neutral opaque markers; markers do not encode
+expected labels. Expected labels, case IDs and pair IDs remain outside the wire
+payload. The model receives only the existing isolated synthetic source excerpt,
+its file metadata and the unchanged review question.
+
+An offline plan samples all eight markers in eight excerpts, with zero requests.
+This demonstrates selection coverage only. Mock probability extremes and values
+on either side of the unchanged **unvalidated 0.8 threshold** test accounting and
+static-authority isolation; their metrics are not classification results. These
+cases were authored with implementation knowledge, share context and explicitly
+report `heldOut:false`, `corpusRole:synthetic-development` and
+`realSourceCorpusUsed:false`. They are not an independent holdout, population
+sample or package-safety evaluation. No production detector, selector, review
+question, model, threshold, authorization rule or resource ceiling changes.
+
+This benchmark also corrects unnecessary credential lookup in previews across
+all three corpora: absent an explicit trusted test key, dry-run passes an empty
+key and never reads the operator key file. Explicit trusted test keys still
+exercise redaction. Live mode retains the existing operator credential lookup
+and validation. Production `reviewWithJev` behavior is unchanged.
+
+```sh
+node benchmark/jev-surfaces.js --corpus review-boundaries --dry-run
+node --test test/jev-review-boundaries.test.js test/jev-surfaces.test.js test/jev-expanded-surfaces.test.js
+```
+
+Implementation and tests made no live model call. A later explicitly authorized
+synthetic-only live pass must freeze its source/corpus identity and retain its own
+record. It must preserve unavailable/omitted cases, existing bounds and the
+unchanged static verdicts/authorization, without tuning these examples on scores
+or pooling them with earlier synthetic or real-source observations.

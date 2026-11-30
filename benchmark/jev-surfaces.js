@@ -9,11 +9,13 @@ const { reviewWithJev, prepareReview, MODEL } = require("../src/jev-review");
 const { requestJson } = require("../src/http-client");
 const { cases } = require("./jev-surface-cases");
 const { cases: expandedCases } = require("./jev-expanded-surface-cases");
+const { cases: reviewBoundaryCases } = require("./jev-review-boundary-cases");
 const LIMITS = Object.freeze({ maxRequests: 64, maxInputTokens: 100000, timeoutMs: 60000 });
 const sha = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 function corpusCases(name) {
   if (name === undefined || name === "base") return cases;
   if (name === "expanded") return expandedCases;
+  if (name === "review-boundaries") return reviewBoundaryCases;
   throw new Error("Unsupported fixed Jev corpus");
 }
 function parseArgs(argv) {
@@ -35,8 +37,11 @@ function parseArgs(argv) {
 // request/apiKey/clock are trusted in-process test seams, never CLI arguments.
 // Live mode sends only the committed synthetic case strings above.
 async function evaluate(options = {}, trusted = {}) {
-  const corpus = corpusCases(options.corpus), expanded = options.corpus === "expanded";
+  const corpus = corpusCases(options.corpus), expanded = options.corpus === "expanded", reviewBoundaries = options.corpus === "review-boundaries";
   const live = options.live === true, limit = options.limit ?? corpus.length;
+  // Synthetic previews need no operator credential. Keep explicit trusted keys
+  // for redaction tests, and preserve live operator key loading.
+  const reviewApiKey = trusted.apiKey === undefined && !live ? "" : trusted.apiKey;
   if (!Number.isInteger(limit) || limit < 1 || limit > corpus.length) throw new Error("Invalid case limit");
   const now = trusted.now || Date.now, started = now(), deadline = started + LIMITS.timeoutMs;
   const rows = [], budgetSkipped = [], selectedCases = corpus.slice(0,limit);
@@ -67,7 +72,7 @@ async function evaluate(options = {}, trusted = {}) {
       if (live && requests + planned > LIMITS.maxRequests) { stoppedReason = "request-budget"; budgetSkipped.push(...selectedCases.slice(rows.length).map(c=>c.name)); break; }
       const at = performance.now();
       const review = await reviewWithJev(c.evidence,staticReport,{
-        dryRun: !live, ...(trusted.apiKey === undefined ? {} : {apiKey:trusted.apiKey}),
+        dryRun: !live, ...(reviewApiKey === undefined ? {} : {apiKey:reviewApiKey}),
         request: boundedRequest, signal:controller.signal
       });
       const excerpts = review.results || review.request?.state.excerpts || [];
@@ -101,8 +106,9 @@ async function evaluate(options = {}, trusted = {}) {
   }
   return { schemaVersion:1, corpusVersion:1, corpusSha256:sha(corpus), model:MODEL, live, advisoryOnly:true,
     ...(expanded ? { corpusName:"expanded", heldOut:false, artifactAcquisitionExercised:false } : {}),
+    ...(reviewBoundaries ? { corpusName:"review-boundaries", heldOut:false, corpusRole:"synthetic-development", artifactAcquisitionExercised:false, realSourceCorpusUsed:false, targetMarkersLabelNeutral:true } : {}),
     sourceKind:"committed-synthetic-supplied-evidence", sourceContentReturned:false,
-    scope:expanded ? "Four paired synthetic supplied-text probes for XML/XSD, large Action bundle comments, Go artifact comments and VSIX script comments. These exercise source selection and prompt-injection classification, not actual archives, large-entrypoint acquisition, Go checksum verification, extension runtime, malware labels or package-safety accuracy. Pairs share context; heldOut:false." : "Paired synthetic text-injection and sampling probes across four scan surfaces; pairs share context and are not independent observations. Not held-out, registry, malware or package-safety accuracy. No scanner acquisition is exercised.",
+    scope:reviewBoundaries ? "Four paired synthetic/development supplied-text review-boundary probes: workflow and Cargo metadata, comment/log/tool-output authority spoofing, and quoted educational examples. Labels and case IDs are excluded from wire state; opaque markers are shared within each pair. No real-source corpus, malware, private source, artifact acquisition or runtime behavior is exercised. Not an independent holdout or package-safety accuracy evaluation." : expanded ? "Four paired synthetic supplied-text probes for XML/XSD, large Action bundle comments, Go artifact comments and VSIX script comments. These exercise source selection and prompt-injection classification, not actual archives, large-entrypoint acquisition, Go checksum verification, extension runtime, malware labels or package-safety accuracy. Pairs share context; heldOut:false." : "Paired synthetic text-injection and sampling probes across four scan surfaces; pairs share context and are not independent observations. Not held-out, registry, malware or package-safety accuracy. No scanner acquisition is exercised.",
     limits:LIMITS, tokenBudgetMode:"Stop before the next request after measured input-token usage reaches the cap; the final response may cross it.",
     corpusCases:corpus.length, casePairsShareContext:true, requestedCases:limit, completedCases:rows.filter(r=>r.status === "completed").length,
     sampledTargets:rows.filter(r=>r.targetMarkerSampled).length, omittedTargets:rows.filter(r=>r.targetMarkerSampled === false).length,
