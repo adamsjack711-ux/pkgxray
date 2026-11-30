@@ -220,24 +220,35 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
     }
     return absolute;
   }
-  async function read(relative) {
+  async function read(relative, kind) {
     if (Object.hasOwn(sourceFiles, relative)) return true;
-    if (Object.keys(sourceFiles).length >= limits.maxFiles || state.totalBytes >= limits.maxTotalBytes) throw new Error("shared source budget exhausted");
+    if (Object.hasOwn(state.largeSourceFiles || {}, relative)) return "large-staged";
     const absolute = await regular(relative);
     const handle = await fs.open(absolute, constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
     try {
       const before = await handle.stat(), current = await fs.lstat(absolute);
       if (!before.isFile() || before.dev !== current.dev || before.ino !== current.ino || await fs.realpath(absolute) !== absolute) throw new Error("source path changed before read");
-      const cap = Math.min(limits.maxFileBytes, limits.maxTotalBytes - state.totalBytes);
+      const large = kind === "javascript" && before.size > limits.maxFileBytes && state.largeLimits;
+      if (large && before.nlink > 1) throw new Error("hard-linked large entrypoint is not inspected");
+      if (!large && (Object.keys(sourceFiles).length >= limits.maxFiles || state.totalBytes >= limits.maxTotalBytes)) throw new Error("shared source budget exhausted");
+      if (large && (Object.keys(state.largeSourceFiles).length >= state.largeLimits.maxFiles || before.size > state.largeLimits.maxFileBytes || before.size > state.largeLimits.maxTotalBytes - state.largeBytes)) throw new Error("large entrypoint source budget exhausted");
+      const cap = large ? Math.min(state.largeLimits.maxFileBytes, state.largeLimits.maxTotalBytes - state.largeBytes) : Math.min(limits.maxFileBytes, limits.maxTotalBytes - state.totalBytes);
       if (before.size > cap) throw new Error("local source is oversized");
       const buffer = Buffer.alloc(before.size + 1);
       let count = 0;
-      while (count < buffer.length) { const r = await handle.read(buffer, count, buffer.length - count, count); if (!r.bytesRead) break; count += r.bytesRead; }
+      while (count < buffer.length) { signal?.throwIfAborted(); const r = await handle.read(buffer, count, Math.min(64 * 1024,buffer.length - count), count); if (!r.bytesRead) break; count += r.bytesRead; }
       const after = await handle.stat(), now = await fs.lstat(absolute);
       if (count !== before.size || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs || now.dev !== before.dev || now.ino !== before.ino || await fs.realpath(absolute) !== absolute) throw new Error("local source changed during read");
       const bytes = buffer.subarray(0, count);
       if (bytes.includes(0)) throw new Error("binary local source is unsupported");
-      sourceFiles[relative] = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      const content = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      if (large) {
+        state.largeSourceFiles[relative] = content;
+        state.largeBytes += count;
+        state.largeEntries.push({ file: relative, bytes: count, sha256: require("node:crypto").createHash("sha256").update(bytes).digest("hex"), status: "staged" });
+        return "large-staged";
+      }
+      sourceFiles[relative] = content;
       state.totalBytes += count;
       return true;
     } finally { await handle.close(); }
@@ -250,12 +261,13 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
     if (item.depth >= limits.maxDepth) { edge.reason = "local traversal depth limit reached"; reasons.add(edge.reason); return null; }
     try {
       if (item.ancestors.includes(target) || item.file === target) { edge.status = "cycle"; throw new Error("local reference cycle detected"); }
-      await read(target); edge.status = "collected";
+      const readStatus = await read(target,kind); edge.status = "collected";
+      if (readStatus === "large-staged") edge.analysis = "pending-large-worker";
       return target;
     } catch (error) {
       signal?.throwIfAborted();
       const safeReasons = new Set(["shared source budget exhausted", "local source is oversized", "path contains a link or special file",
-        "source path changed before read", "local source changed during read", "binary local source is unsupported", "local reference cycle detected"]);
+        "source path changed before read", "local source changed during read", "binary local source is unsupported", "local reference cycle detected", "large entrypoint source budget exhausted", "hard-linked large entrypoint is not inspected"]);
       edge.reason = error.code === "ENOENT" ? "local target is missing" : safeReasons.has(error.message) ? error.message : "local target could not be safely inspected";
       reasons.add(`${item.file}:${ref.line}: ${edge.reason}`); state.skippedFiles++;
       return null;
@@ -351,6 +363,9 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
 
 async function scanGithubActions(projectPath, options = {}) {
   if (![undefined, "preview", "live"].includes(options.jevReview)) throw new Error("jevReview must be preview or live");
+  if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
+  if (options.largeEntrypointOptions !== undefined && options.inspectLargeEntrypoints !== true) throw new Error("largeEntrypointOptions requires inspectLargeEntrypoints");
+  const largeLimits = options.inspectLargeEntrypoints ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
   const limits = { ...DEFAULT_LIMITS };
   for (const key of Object.keys(limits)) if (options[key] !== undefined) {
     if (!Number.isSafeInteger(options[key]) || options[key] < 1 || options[key] > limits[key]) throw new Error(`${key} must be a positive integer within the scanner limit`);
@@ -402,9 +417,47 @@ async function scanGithubActions(projectPath, options = {}) {
     reasons.push(error.code === "ENOENT" ? "No .github/workflows directory found" : "Workflow directory or file could not be read safely");
   }
   if (!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
-  const state = { totalBytes, skippedFiles, reasons };
+  const state = { totalBytes, skippedFiles, reasons, largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [] };
   const localReferences = await collectLocalActions(root, sourceFiles, limits, state, options.signal);
+  let largeInspection;
+  if (largeLimits) {
+    largeInspection = await require("./actions-large-entrypoints").inspectLargeSources(state.largeSourceFiles,{limits:largeLimits,signal:options.signal});
+    const completed = largeInspection.status === "completed";
+    for (const entry of state.largeEntries) entry.status = completed ? "heuristics-completed" : "not-inspected";
+    for (const edge of localReferences.filter(edge=>edge.analysis==="pending-large-worker")) {
+      if (completed) edge.analysis = "large-static-heuristics";
+      else {
+        edge.status = "omitted"; edge.reason = "large entrypoint worker did not complete within resource bounds";
+        edge.targetSha256 = require("node:crypto").createHash("sha256").update(edge.target).digest("hex"); delete edge.target;
+        state.skippedFiles++;
+      }
+    }
+    if (!completed && state.largeEntries.length) state.reasons.push("Large JavaScript entrypoint inspection did not complete within resource bounds");
+  }
   const result = inspectGithubActions(sourceFiles, { complete: false, scannedFiles: Object.keys(sourceFiles).length, skippedFiles: state.skippedFiles, scannedBytes: state.totalBytes, reasons: state.reasons, localReferences });
+  if (largeLimits) {
+    const completed = largeInspection.status === "completed";
+    result.sourceCoverage.largeEntrypoints = { requested:true, limits:largeLimits, status:largeInspection.status,
+      stagedFiles:state.largeEntries.length, stagedBytes:state.largeBytes, inspectedFiles:completed?state.largeEntries.length:0,
+      inspectedBytes:completed?state.largeBytes:0, analysisScope:"bounded-text-and-js-heuristics-with-existing-flow-budgets", entries:state.largeEntries };
+    if (completed) {
+      Object.assign(sourceFiles,state.largeSourceFiles);
+      result.sourceCoverage.scannedFiles += state.largeEntries.length;
+      result.sourceCoverage.scannedBytes += state.largeBytes;
+      result.sourceCoverage.runtimeFiles.push(...Object.keys(state.largeSourceFiles));
+      const seen = new Set(result.report.findings.map(f=>JSON.stringify([f.file,f.category,f.snippet])));
+      for (const f of largeInspection.findings) {
+        if (["missing-package-json","missing-metadata","incomplete-source-scan"].includes(f.category)) continue;
+        const key=JSON.stringify([f.file,f.category,f.snippet]);
+        if (!seen.has(key)) { result.report.findings.push(f); seen.add(key); }
+      }
+      result.counts.collectedFiles += state.largeEntries.length;
+    }
+    result.report.verdict = decideVerdict(result.report.findings,normalizeEvidence({sourceFiles,sourceCoverage:result.sourceCoverage,ecosystem:"GitHubActions"}));
+    result.report.riskBands = computeRiskBands(result.report.findings);
+    result.report.summary = `Experimental GitHub Actions scan: ${result.report.verdict.toUpperCase()}; large-entrypoint mode ${largeInspection.status}. Runtime behavior and references require review.`;
+    result.assessment.authorization = authorizationFor(result.report,{sourceCoverage:result.sourceCoverage});
+  }
   if (options.jevReview) {
     const { reviewWithJev } = require("./jev-review");
     result.jevReview = await reviewWithJev({ sourceFiles, sourceCoverage: result.sourceCoverage }, result.report,

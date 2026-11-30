@@ -122,6 +122,61 @@ These signals follow GitHub's [permission semantics](https://docs.github.com/en/
 and [untrusted checkout guidance](https://docs.github.com/en/actions/reference/security/secure-use#mitigating-the-risks-of-untrusted-code-checkout).
 They preserve existing BLOCK evidence, mandatory holds and Jev's advisory role.
 
+## Optional large JavaScript entrypoint inspection
+
+The default 256-KiB source-file limit remains unchanged. A trusted caller may
+request a separate experimental scope for larger literal Node `main`, `pre` and
+`post` entrypoints:
+
+```js
+const result = await scanGithubActions(projectPath, {
+  inspectLargeEntrypoints: true,
+  largeEntrypointOptions: { timeoutMs: 10000 } // optional; hard limits only lower
+});
+```
+
+The separate budget allows at most four MiB per file, eight MiB total and eight
+distinct large entrypoints. `largeEntrypointOptions` may lower `maxFileBytes`,
+`maxTotalBytes`, `maxFiles` and `timeoutMs`; no hard maximum can be increased.
+This does not enlarge ordinary workflow, Dockerfile or small-entrypoint budgets.
+Only a supported literal Node JavaScript path above the normal per-file limit is
+eligible. Symlinks, hard-linked large files, path escapes, special files, binary
+and malformed UTF-8 input remain omitted. Stable reads bind complete acquired
+bytes to SHA-256; repeated main/post references share one acquired source.
+
+Large text is excluded from the main-thread audit and sent to a trusted offline
+worker with 256-MiB old-heap and 32-MiB young-heap bounds, a 15-second default and
+maximum analysis deadline, a one-MiB result bound and two-worker admission limit.
+The worker never imports, evaluates or executes the inspected source. Existing
+network/process guards apply. Deadline/cancellation paths terminate the worker
+before releasing admission. These are application/JavaScript-heap controls,
+not an OS sandbox, total RSS bound or hard deadline for filesystem acquisition.
+
+`sourceCoverage.largeEntrypoints` separates staged and inspected files/bytes,
+status, limits and full-file SHA-256 identities. A completed worker means the
+existing bounded heuristics ran over those full supplied bytes, **not** that
+JavaScript semantics were fully analyzed. The engine's existing one-MiB
+flow/execution-graph limits and other bounded passes remain; their gaps remain
+in the findings. Runtime imports, execution and dependency semantics are still
+unresolved, and the combined coverage flag remains false.
+
+A failed, busy or timed-out worker retains explicit omissions and does not
+return its staged source as inspected. Existing YAML/other-source BLOCK findings
+survive failure. Successful large-source findings merge into the static report;
+BLOCK remains BLOCK and a quiet result remains REVIEW. Successfully inspected
+large text reaches the existing Jev selector only when preview/live is explicitly
+requested, with the usual excerpt budgets and secret exclusions. Neither Jev
+probabilities nor worker success authorize installation.
+
+```sh
+node --test test/actions-large-entrypoints.test.js test/actions-scan.test.js
+```
+
+The opt-in scope must be recorded separately from the earlier public Actions
+baseline. Reading previously oversized bytes is broader supported collection,
+not a claim of improved malware recall or evidence that the original holds were
+false positives. No target build, package installation or execution is involved.
+
 ## Jev advisory review
 
 Use `options.jevReview: "preview"` for the existing no-network excerpt preview,
