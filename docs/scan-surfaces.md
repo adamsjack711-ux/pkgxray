@@ -54,6 +54,12 @@ not complete behavior analysis. The hold applies even to wheels containing no co
 
 ## Local workflows, skills, Rust/Go and VSIX updates
 
+A separate experimental [pinned root-Action SDK](experimental/actions-pinned-artifact.md)
+accepts a full public GitHub revision, external archive SHA-256 and raw Git proof.
+It enforces repository-only context and selected-byte verification. This is a
+trusted library API, not a new CLI/MCP acquisition route, and it never approves
+installation. Ordinary local scans below do not acquire that verification.
+
 ```sh
 node bin/audit.js scan actions /path/to/project --jev-review-dry-run
 node bin/audit.js scan actions /path/to/project --inspect-large-entrypoints --jev-review-dry-run

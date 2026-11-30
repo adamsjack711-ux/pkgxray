@@ -58,7 +58,7 @@ Repeated subtree objects in a DAG are supported under a separate traversal budge
 
 Git SHA-1 is used as the existing object identifier, with no collision-resistance
 claim. Neither a matching revision nor an operator-supplied pin establishes an
-origin, publisher, signature, trust, or safe execution. A future acquisition
+origin, publisher, signature, trust, or safe execution. The separate [root-artifact SDK](actions-pinned-artifact.md) acquisition
 adapter must independently require an expected archive SHA-256 and preserve
 collection/reference gaps. This primitive performs no archive verification.
 

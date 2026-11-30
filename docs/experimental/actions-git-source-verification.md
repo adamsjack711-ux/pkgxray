@@ -41,9 +41,9 @@ Existing source-file citations retain their ordinary provenance role.
 This is legacy Git SHA-1 object-ID consistency, not a claim of SHA-1 collision
 resistance, repository membership/origin authentication, signature validation,
 archive SHA-256 integrity, runtime safety or complete source/dependency coverage.
-The future artifact adapter still needs an independently supplied archive
-SHA-256, pinned acquisition/identity constraints, safe full extraction and exact
-source handoff. Workspace-relative remote composite references cannot silently
+The separate [pinned root-artifact SDK](actions-pinned-artifact.md) adds a caller-supplied
+archive SHA-256, fixed acquisition/identity constraints, bounded extraction and
+exact source handoff. Those checks are not supplied by this primitive alone. Workspace-relative remote composite references cannot silently
 become action-repository-relative references.
 
 A verified selected source leaves the entire static report and authorization
@@ -54,7 +54,8 @@ partial trees, byte mismatch, BOM mismatch, early worker/model rejection, public
 projection and unchanged static policy. No Git executable, target program,
 archive acquisition or live model request is used by this verifier.
 
-This primitive/library integration is progress toward the
-[maturity target](maturity-target.md), not completion of the artifact path or an
-input-integrity score increase. Actions remains 5/10 until the broader evidence
-supports a new assessment.
+This primitive alone does not earn an integrity point. The subsequent
+[root-artifact integrity assessment](../../validation/actions-pinned-integrity-2026-11-30/README.md)
+credits the complete supported SDK path and raises Actions to 6/10 under the
+unchanged [maturity target](maturity-target.md). Unpinned local scans do not
+inherit archive verification, and publisher/safety/installation claims remain false.
