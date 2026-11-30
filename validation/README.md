@@ -18,6 +18,19 @@ rubric. A newer build or synthetic test does not inherit an original-case result
   record the later implementation, independent code review, full-suite checks,
   exact archive retention and actual keyless MCP/Jev parity. This is a different
   runtime, with its platform and empirical requirements still pending.
+- [Installer-compatible Linux full suite](linux-full-suite-ae7-2026-11-30/README.md)
+  records five passing profiles for source 8453/build ae7, preserving the earlier
+  npm 10.8.2 failures and all 26 skips per profile.
+- [Exact retained ae7 packed matrix](retained-ae7-packed-candidate-2026-11-30/README.md)
+  records three passing Linux profiles using the same actual 209-file archive,
+  plus host checks and keyless original-only Jev preview parity.
+- [Current local release gates](ae7-local-release-gates-2026-11-30/README.md)
+  retain synthetic regression, documentation and website results for that build,
+  with setup failures separate from the corrected rerun.
+- [First verified original Cargo evaluation](cargo-first-original-frozen-evaluation-2026-11-30/README.md)
+  records one checksum-bound original archive, independently sealed source
+  labels and a valid REVIEW result. All three Rust files abstained; it is not
+  a successful behavior detection or an accuracy estimate.
 - [Release reconciliation](release-reconciliation-candidate-2026-11-30/README.md)
   and [local release gates](candidate-160-local-release-gates-2026-11-30/README.md)
   preserve the earlier candidate's upstream security fixes and artifact checks.
