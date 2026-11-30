@@ -106,3 +106,51 @@ test('workflow secret MCP child requires absent key and key-file environment bef
   assert.equal(assertWorkflowSecretMcpEnvironment({PKGXRAY_JEV_REVIEW:'0'}), true);
   for (const env of [{}, {PKGXRAY_JEV_REVIEW:'1'}, {PKGXRAY_JEV_REVIEW:'0',TYPESAFE_API_KEY:'test-only'}, {PKGXRAY_JEV_REVIEW:'0',TYPESAFE_API_KEY:''}, {PKGXRAY_JEV_REVIEW:'0',PKGXRAY_JEV_KEY_FILE:'/inert/never-read'}, Object.assign(Object.create({TYPESAFE_API_KEY:'inherited-test-only'}),{PKGXRAY_JEV_REVIEW:'0'})]) assert.throws(() => assertWorkflowSecretMcpEnvironment(env), {code:'mcp-mode-env'});
 });
+
+test('workflow source boundary MCP mode requires keyless env and actions surface', async () => {
+  const { mcpSmoke } = require('../scripts/validate-scanner-package');
+  assert.equal(mcpSmokeMode('actions', { mode: 'workflow-source-boundary' }), 'workflow-source-boundary');
+  assert.throws(() => mcpSmokeMode('skills', { mode: 'workflow-source-boundary' }), { code: 'mcp-mode' });
+  for (const env of [{ PKGXRAY_JEV_REVIEW: '0', TYPESAFE_API_KEY: '' }, { PKGXRAY_JEV_REVIEW: '0', PKGXRAY_JEV_KEY_FILE: '/inert/never-read' }]) {
+    await assert.rejects(mcpSmoke('inert-never-spawned', [], env, '/inert', 'inert', 100, 'actions', [], 0,
+      { mode: 'workflow-source-boundary' }), { code: 'mcp-mode-env' });
+  }
+});
+
+test('workflow source boundary public assertions require exclusion, retained normal source and fresh holds', () => {
+  const { assertPublicSourceBoundary, NORMAL, LINKED, normalText } = require('../scripts/packed-actions-source-boundary-smoke');
+  const { authorizationFor } = require('../src/approval-policy');
+  const base = { sourceCoverage: { complete: false, scannedFiles: 1, skippedFiles: 1, workflowFiles: [NORMAL], reasons: [`${LINKED}: linked or non-regular workflow was omitted`] },
+    sourceEvidence: { contentReturned: false, fileCount: 1 }, report: { verdict: 'review', findings: [] },
+    allowed: false, installationApproval: false, assessment: { installationAuthorized: false } };
+  base.assessment.authorization = authorizationFor(base.report, { sourceCoverage: base.sourceCoverage });
+  assert.equal(assertPublicSourceBoundary(base, authorizationFor), true);
+  const preview = structuredClone(base);
+  preview.jevReview = { status: 'preview', advisoryOnly: true, contentReturned: false,
+    excerptReferences: [{ file: NORMAL, sha256: require('node:crypto').createHash('sha256').update(normalText).digest('hex') }] };
+  assert.equal(assertPublicSourceBoundary(preview, authorizationFor), true);
+  for (const mutate of [row => row.sourceCoverage.scannedFiles = 2, row => row.sourceCoverage.skippedFiles = 0,
+    row => row.sourceCoverage.workflowFiles = [LINKED], row => row.sourceCoverage.reasons = [],
+    row => row.sourceEvidence.fileCount = 2, row => row.sourceEvidence.contentReturned = true,
+    row => row.assessment.authorization.explicitOverride = true, row => row.assessment.authorization.mandatoryHoldReasons = [],
+    row => row.allowed = true, row => row.installationApproval = true, row => row.assessment.installationAuthorized = true,
+    row => row.jevReview.excerptReferences[0].file = LINKED, row => row.jevReview.excerptReferences[0].sha256 = '0'.repeat(64),
+    row => row.jevReview.status = 'completed', row => row.sourceFiles = {},
+    row => row.extra = require('../scripts/packed-actions-source-boundary-smoke').OUTSIDE_MARKER]) {
+    const changed = structuredClone(preview); mutate(changed);
+    assert.throws(() => assertPublicSourceBoundary(changed, authorizationFor), { code: 'workflow-source-boundary' });
+  }
+});
+
+test('workflow source SDK fixture excludes owned external hardlink before opening and keeps original preview', async t => {
+  const helper = require('../scripts/packed-actions-source-boundary-smoke');
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-source-boundary-test-')));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const fixture = await helper.createSourceBoundaryFixture(path.join(root, 'owned'));
+  const result = await helper.runSourceBoundarySdk({ candidate: path.resolve(__dirname, '..'), selected: fixture.selected });
+  assert.equal(result.hardlinkedWorkflowOmitted, true);
+  assert.equal(result.linkedOpenAttempts, 0);
+  assert.equal(result.normalWorkflowCaptured, true);
+  assert.equal(result.originalOnlyPreview, true);
+  assert.equal(result.modelRequests, 0);
+});

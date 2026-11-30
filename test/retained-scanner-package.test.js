@@ -22,3 +22,26 @@ test('raw high-bit numeric fields never masquerade as ASCII octal',()=>{for(cons
 test('implicit parent spelling is portable and namespace/depth work is bounded',()=>{assert.throws(()=>parse(packed([{path:'package/A/x'},{path:'package/a/y'}])),{code:'retained-tar-alias'});assert.equal(parse(packed([{path:'package/A/x'},{path:'package/A/y'}])).files.length,2);assert.throws(()=>parse(packed([{path:'package/a/b/c'}]),{limits:{pathDepth:2}}),{code:'retained-path-namespace-cap'});assert.throws(()=>parse(packed([{path:'package/a/b/c'}]),{limits:{namespaceEntries:2}}),{code:'retained-path-namespace-cap'});});
 test('Git-clean ignored runtime entries fail before their contents are opened',async t=>{if(process.platform==='win32')return t.skip();const root=await temp(t),cp=require('child_process'),env={PATH:'/usr/bin:/bin',HOME:root,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_TERMINAL_PROMPT:'0'},git=(args)=>cp.execFileSync('/usr/bin/git',['-c','core.hooksPath=/dev/null','-c','user.name=Inert Test','-c','user.email=inert@example.invalid','-C',root,...args],{env,encoding:'utf8',stdio:['ignore','pipe','pipe']});await fs.mkdir(path.join(root,'src'));await fs.mkdir(path.join(root,'bin'));await fs.writeFile(path.join(root,'package.json'),'{"name":"inert"}');await fs.writeFile(path.join(root,'src/a.js'),'// inert');await fs.writeFile(path.join(root,'.gitignore'),'src/private-ignored\n');git(['init','--quiet']);git(['add','package.json','src/a.js','.gitignore']);git(['commit','--quiet','-m','Inert metadata']);const expected=require('../src/artifact').computeBuildId(root),revision=git(['rev-parse','HEAD']).trim();await fs.writeFile(path.join(root,'src/private-ignored'),'inert data never opened');assert.equal(git(['status','--porcelain','--untracked-files=all']),'');const open=fs.open;let opened=false;fs.open=async function(file,...args){if(file===path.join(root,'src/private-ignored'))opened=true;return open.call(this,file,...args);};try{await assert.rejects(runner.sourceIdentity(root,revision,expected,env,Date.now()+3000),{code:'retained-source-untracked-runtime'});assert.equal(opened,false);}finally{fs.open=open;}});
 test('MCP timeout owns process group and close even with inherited descendant pipes',async t=>{if(process.platform==='win32')return t.skip();const root=await temp(t),entry=path.join(root,'trusted-mcp-fixture.cjs'),cp=require('child_process'),original=cp.ChildProcess.prototype.spawn;await fs.writeFile(entry,"require('child_process').spawn(process.execPath,['-e','setTimeout(()=>{},500)'],{stdio:['ignore',1,2]});setInterval(()=>{},1000);");let child,closed=false;cp.ChildProcess.prototype.spawn=function(...args){const r=original.apply(this,args);child=this;child.once('close',()=>{closed=true;});return r;};const start=Date.now();try{await assert.rejects(require('../scripts/validate-scanner-package').mcpSmoke(entry,[],{PATH:'/usr/bin:/bin'},root,'inert',100),{code:'mcp-timeout'});assert.equal(closed,true);assert.equal(child.signalCode,'SIGKILL');assert.ok(Date.now()-start<450);assert.throws(()=>process.kill(child.pid,0),{code:'ESRCH'});}finally{cp.ChildProcess.prototype.spawn=original;if(child?.pid)try{process.kill(-child.pid,'SIGKILL');}catch{}}});
+
+test('keyless workflow source MCP child owns teardown with inherited descendant pipes', async t => {
+  if (process.platform === 'win32') return t.skip();
+  const root = await temp(t), cp = require('node:child_process'), original = cp.ChildProcess.prototype.spawn;
+  let child, closed = false;
+  cp.ChildProcess.prototype.spawn = function (...args) {
+    const result = original.apply(this, args); child = this; child.once('close', () => { closed = true; }); return result;
+  };
+  const start = Date.now();
+  try {
+    const script = "require('node:child_process').spawn(process.execPath,['-e','setTimeout(()=>{},500)'],{stdio:['ignore',1,2]});setInterval(()=>{},1000);";
+    await assert.rejects(require('../scripts/validate-scanner-package').mcpSmoke(
+      path.resolve(__dirname, '../bin/mcp-server.js'), ['-e', script, '--'], { PATH: '/usr/bin:/bin', PKGXRAY_JEV_REVIEW: '0' },
+      root, 'inert-boundary', 100, 'actions', [], 0, { mode: 'workflow-source-boundary' }), { code: 'mcp-timeout' });
+    assert.equal(closed, true);
+    assert.equal(child.signalCode, 'SIGKILL');
+    assert.ok(Date.now() - start < 450);
+    assert.throws(() => process.kill(child.pid, 0), { code: 'ESRCH' });
+  } finally {
+    cp.ChildProcess.prototype.spawn = original;
+    if (child?.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {}
+  }
+});
