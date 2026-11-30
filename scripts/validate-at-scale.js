@@ -83,7 +83,7 @@ function parseArgs(argv) {
     if (a.ecosystem === 'npm' && !a.cohort) a.cohort = 'npm-utility-popularity-2026-11-30';
   }
   // A cohort run keeps its results in its own directory so it can never be
-  // conflated with the default (npm top-1000) numbers.
+  // conflated with historical or other ecosystem numbers.
   if (!a.outDir) {
     a.outDir = a.cohort
       ? path.join(ROOT, 'validation', 'results', a.cohort)

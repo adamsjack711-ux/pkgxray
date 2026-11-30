@@ -1,9 +1,21 @@
-# At-scale validation — top-1000 npm packages
+# At-scale validation cohorts
 
-The [calibration benchmark](../benchmark/) proves the detection engine on a
-curated corpus of labelled fixtures. This harness proves the **"0 heuristic
-false blocks on the top-1000 most-downloaded packages"** claim at scale, against
-real packages nobody wrote as a test. Scope of the claim: [docs/benchmark.md](../docs/benchmark.md#scope-of-the-claim-read-this-first).
+This harness runs static guard checks over selected public packages. Popularity
+is not a benign label: heuristic BLOCK results need manual review before they
+can be classified as false positives. Labelled-fixture evaluation lives in the
+[calibration benchmark](../benchmark/). Neither is a global accuracy estimate.
+
+## Current default: dated, version-pinned utility cohort
+
+The [2026-11-30 UTC snapshot](cohorts/npm-utility-popularity-2026-11-30/README.md)
+contains 250 npm Registry `keywords:utility` search results in popularity-weighted
+response order. It freezes exact versions, the public response and its SHA-256
+before scanning. It is not a global npm ranking or a download ranking. No scan
+batch was run to create it. The archived source and offline replay command are
+committed; the two-entry ingestion fixture runs without network in CI.
+
+Historical lists, runs and their original labels below are preserved. They must
+not be presented as current global ranking results.
 
 ## 2026-10-13 post-1.2.0 engineering rerun
 
@@ -56,25 +68,25 @@ The full per-package results for this run live in the batch-scan workspace
 
 ## Earlier run (2026-07-11, depended-upon snapshot — history)
 
-The [calibration benchmark](../benchmark/) proves the detection engine on a
-curated corpus of labelled fixtures. This harness proves the false-block
-claim at scale, against real packages nobody wrote as a test: it runs
-`pkgxray guard` over the 1,000 most-depended-upon npm packages and reports how
-many get wrongly blocked.
+The historical harness used the 1,000-name most-depended-upon list. Its
+heuristic BLOCKs are candidates for investigation; calling them false positives
+requires a separate review of the package and the cited behavior.
 
 ## Run it
 
 ```bash
-node scripts/validate-at-scale.js                 # full top-1000 (~4-6 min)
-node scripts/validate-at-scale.js --limit 100     # quick sample
+node scripts/validate-at-scale.js                 # 250 frozen utility versions
+node scripts/validate-at-scale.js --limit 100     # first 100 frozen versions
 node scripts/validate-at-scale.js --concurrency 8 --timeout-ms 40000
 ```
 
-Outputs to `validation/results/`:
+Default output: `validation/results/npm-utility-popularity-2026-11-30/`.
+Use `--out-dir` to choose another destination:
 - `report.md` — human-readable summary (the headline table + any false blocks)
 - `results.jsonl` — one JSON record per package (decision, grade, findings, timing)
 
-Exit code is `0` iff **heuristic false blocks == 0**, so CI can gate on it.
+The compatibility exit gate is `0` when unresolved heuristic BLOCK candidates
+are zero. It does not certify that a cohort is benign or establish an accuracy rate.
 
 ## MCP cohort (separate figures, never merged)
 
@@ -134,10 +146,12 @@ and so on.
 
 ## The corpus
 
-[`top1000.txt`](../src/data/top1000.txt) is the canonical "most depended-upon" ranking
-([source](https://gist.github.com/anvaka/8e8fa57c7ee1350e3491)). It is a fixed,
-committed snapshot, so runs are reproducible. Some entries have been unpublished
-since, and they show up as `error`.
+The default is the [dated utility search cohort](cohorts/npm-utility-popularity-2026-11-30/README.md).
+[`top1000.txt`](../src/data/top1000.txt) preserves the 2019 most-depended-upon
+name list ([source](https://gist.github.com/anvaka/8e8fa57c7ee1350e3491)). To use
+that historical list explicitly, pass `--list src/data/top1000.txt --cohort legacy-2019`.
+Its names alone do not reproduce exact archive identities; current resolution,
+advisories and source availability can differ. Failed acquisitions remain errors.
 
 ## Feeding results back into the engine
 
