@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "iterations": [
+    {
+      "stage": "initial-readonly-audit",
+      "outcome": "audit assertion stopped before writing outputs",
+      "reason": "Checker initially disallowed all duplicate attachment entries. Canonical finding-citations carries the identical compiler-expected manifest twice because reviewed combination appends its registered cases file. No conflicting SHA or metric-row duplication."
+    },
+    {
+      "stage": "final-readonly-audit",
+      "outcome": "passed",
+      "change": "Implement requested path/SHA deduplication; retain duplicate count in report. bind() rejects conflicting digests. No source, original proof, approved case, expected outcome or runtime change."
+    },
+    {
+      "stage": "initial-extra-control-inspection",
+      "outcome": "audit setup KeyError before any output write",
+      "reason": "Jev checker report identifies rows by variant instead of id. The explicit schema-specific identifier was used in the repeat; no control result or expectation changed."
+    },
+    {
+      "stage": "final-extra-control-inspection",
+      "outcome": "96/96 qualified validator controls; zero skipped, zero metric denominator credit"
+    }
+  ]
+}
