@@ -211,5 +211,10 @@ after restoration; adapter availability was absent, present, then absent.
 These local checks do not establish a protected hosted run, a signed/reviewed
 release tag, publisher provenance, npm publication, deployment or production
 rollback. They do not transfer previous original-case results to this runtime.
-The full Linux matrix and remaining current-candidate maintainer checks are
-recorded separately as they finish. Release maturity remains unchanged.
+The [full Linux matrix](../validation/linux-full-suite-db7-2026-11-30/README.md),
+[same-archive Linux checks](../validation/linux-retained-db7-2026-11-30/README.md),
+[Python supplement](../validation/linux-python-readers-supplement-db7-2026-11-30/README.md)
+and [local maintainer gates](../validation/db7-local-release-gates-2026-11-30/README.md)
+now have separate completed receipts. Archive/OSV precheck, protected hosted
+validation and publication evidence remain separate requirements. Release
+maturity remains unchanged.

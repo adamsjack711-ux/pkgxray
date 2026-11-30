@@ -16,7 +16,17 @@ rubric. A newer build or synthetic test does not inherit an original-case result
   error handling and safe fixture teardown. The explicit host suite passed
   1973 tests with five skips and no failures; lint passed. Its [exact packed
   artifact](packed-db7-current-2026-11-30/README.md) passed 31 module checks,
-  24 CLI cases and five MCP flows. Full Linux checks remain pending.
+  24 CLI cases and five MCP flows. Its [five-profile Linux matrix](linux-full-suite-db7-2026-11-30/README.md)
+  passed 9760 tests, with zero failures and 130 explicit skips.
+- [Current retained Linux checks](linux-retained-db7-2026-11-30/README.md)
+  passed three profiles on the same 5bbd archive; the separate [Python reader
+  supplement](linux-python-readers-supplement-db7-2026-11-30/README.md) passed
+  five selected tests. Neither relabels full-matrix skips as passes.
+- [Current local maintainer gates](db7-local-release-gates-2026-11-30/README.md)
+  preserve 78/88 exact calibration verdicts with a passing baseline gate,
+  180 exposed adversarial cases, 20 exposed former holdout cases, docs
+  10 passes/one optional skip, lint and eight website pages. These are regression
+  results, with no independent accuracy or score increase.
 - [Published-version local restoration](published-153-db7-restoration-2026-11-30/README.md)
   verified exact published 1.5.3 → db7 candidate → published 1.5.3 on common
   CLI/MCP/policy interfaces. Complete restored reports matched; new adapter
@@ -34,6 +44,10 @@ rubric. A newer build or synthetic test does not inherit an original-case result
   remains overall not clean despite passing tests: an untracked core was
   discarded, and its origin remains unknown. A later fixture diagnostic does
   not retrospectively identify it.
+- [Additional original opaque acquisition](cargo-additional-original-acquisition-2026-11-30/README.md)
+  records one separately frozen derived cache HEAD and GET, with raw original
+  bytes matching the preselected primary-report hash. Manifest verification,
+  source preparation/adjudication and scanner evaluation are separate phases.
 - [Additional original archive availability](cargo-additional-original-availability-2026-11-30/README.md)
   retains one HTTP 404 and one deadline with unknown mirror status. No archive
   body, source analysis, label or scanner result was acquired in that phase.
