@@ -39,4 +39,12 @@ const AGENT_CONFIG_READ_TARGETS = [
   { re: /['"`\/\\]\.gemini\/(?:settings|mcp)\.json/i, label: "Gemini CLI settings/MCP config" }
 ];
 
-module.exports = { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS };
+// Environment variable names that hold credentials, shared by every flow
+// analyzer. A name ending in KEY or containing API_KEY, TOKEN, SECRET, PASS,
+// AUTH or CREDENTIAL counts (OPENAI_API_KEY, STRIPE_KEY, DB_PASSWORD,
+// GITHUB_TOKEN, NPM_AUTH). PUBLIC/PUBLISHABLE keys are excluded: those are
+// meant to be shipped to clients.
+const SECRET_ENV_NAME_RE =
+  /^(?!.*(?:PUBLIC|PUBLISHABLE))(?:.*(?:TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|PRIVATE_?KEY|ACCESS_?KEY|API_?KEY|AUTH(?!OR)|CREDENTIAL).*|(?:.*_)?KEY)$/i;
+
+module.exports = { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS, SECRET_ENV_NAME_RE };

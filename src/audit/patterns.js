@@ -193,4 +193,4 @@ const BULK_ENV_CLONE_REGEXES = [
   /\{\s*\*\*\s*os\.environ\b/
 ];
 
-module.exports = { EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, HIGH_CONFIDENCE_EXFIL_DOMAINS, findExfilDomain, findUrlShortener, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES, substringFinder };
+module.exports = { sliceCallArgs, EXEC_REGEX, DYNAMIC_EVAL_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, HIGH_CONFIDENCE_EXFIL_DOMAINS, findExfilDomain, findUrlShortener, BULK_ENV_REGEXES, BULK_ENV_CLONE_REGEXES, substringFinder };

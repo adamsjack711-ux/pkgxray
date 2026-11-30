@@ -8,7 +8,8 @@ const SECRET = 1, REMOTE = 2, ENV = 4;
 const clean = () => ({ bits: 0 });
 const tagged = kind => ({ bits: 0, kind });
 const literal = value => ({ bits: 0, value });
-const secretKey = key => /TOKEN|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_KEY|CREDENTIAL/i.test(key);
+const { SECRET_ENV_NAME_RE } = require("./credential-targets");
+const secretKey = key => SECRET_ENV_NAME_RE.test(key);
 function stateContext() { return { copies: new Map(), joins: new Map(), work: 0 }; }
 function stateTick(context, depth) {
   if (++context.work > 40000 || depth > 128) throw new Error('flow state budget');
