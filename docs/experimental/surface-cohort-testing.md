@@ -40,6 +40,21 @@ the manifest or automatically accept an observed pin during a scan.
 node scripts/validate-surface-cohort.js --manifest cohort.json --run --output new-results.json
 ```
 
+Actions may explicitly use the separate larger Node-entrypoint scope:
+
+```sh
+node scripts/validate-surface-cohort.js --manifest cohort.json --run --inspect-large-entrypoints --timeout-ms 60000 --output new-large-results.json
+```
+
+The flag applies only to Actions entries, never changes capture/source pins, and
+does not enable acquisition, vulnerability services or Jev. Reports declare the
+requested mode and preserve source-free staging/inspection counts and status.
+Defaults and other surfaces stay unchanged. Treat it as a broader analysis scope,
+not an accuracy improvement measured on an unchanged scanner configuration. The
+ordinary outer capture/worker deadline still applies; the example allows time
+for the inner large-source worker's separate bounded phase. Entries cannot set
+their own worker limits or hidden scanner options in the manifest.
+
 `--run` requires an exact pin match before scanning. Captured bytes are copied
 into a fresh private temporary directory and only that copy is scanned. The
 same source observations therefore bind the digest and scanner input; the

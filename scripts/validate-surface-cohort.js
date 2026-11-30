@@ -125,11 +125,14 @@ function summarize(result) {
   const originalArtifacts=result.comparison?.artifacts;
   const omissionCategories=["adapter-source-budget","native-inventory-only","opaque-executable-inventory-only","unsupported-executable-language","content-hash-only","static-source-budget","invalid-text","scanner-unavailable"];
   const omissionCounts=Object.fromEntries(omissionCategories.filter(key=>Number.isSafeInteger(coverage.omissionCounts?.[key])&&coverage.omissionCounts[key]>=0).map(key=>[key,coverage.omissionCounts[key]]));
+  const large=coverage.largeEntrypoints;
+  const largeEntrypoints=large?.requested===true?{requested:true,status:["completed","not-requested","busy","timeout","report-limit","worker-failed"].includes(large.status)?large.status:"unknown",
+    ...Object.fromEntries(["stagedFiles","stagedBytes","inspectedFiles","inspectedBytes"].map(key=>[key,count(large[key])]))}:null;
   const artifactIdentities=originalArtifacts?Object.fromEntries(["before","after"].map(side=>[side,{sha256:/^[a-f0-9]{64}$/.test(originalArtifacts[side]?.sha256||"")?originalArtifacts[side].sha256:null,size:Number.isSafeInteger(originalArtifacts[side]?.size)?originalArtifacts[side].size:null}])):null;
   return {verdict:result.report.verdict,decision:["review","block","allow"].includes(result.decision)?result.decision:"unknown",findingCounts:counts,
     coverage:{complete:coverage.complete===true,scannedFiles:count(coverage.scannedFiles),skippedFiles:count(coverage.skippedFiles),truncatedFiles:count(coverage.truncatedFiles),
       limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{}),
-      ...(Number.isSafeInteger(coverage.scriptTextFiles)&&coverage.scriptTextFiles>=0?{scriptTextFiles:coverage.scriptTextFiles}:{})},
+      ...(Number.isSafeInteger(coverage.scriptTextFiles)&&coverage.scriptTextFiles>=0?{scriptTextFiles:coverage.scriptTextFiles}:{}),...(largeEntrypoints?{largeEntrypoints}:{})},
     mandatoryHoldReasons:(result.assessment?.authorization?.mandatoryHoldReasons||[]).filter(r=>/^[a-z0-9-]{1,100}$/.test(r)),
     installationAuthorized:false,...(artifactIdentities?{artifactIdentities}: {})};
 }
@@ -140,14 +143,14 @@ async function work(data) {
     pinStatus:!data.entry.sourceSha256?"missing":data.entry.sourceSha256===captured.sourceSha256?"matched":"mismatch"};
   if(!data.run)return {...row,status:"planned"};
   if(row.pinStatus!=="matched")return {...row,status:"error",errorCategory:row.pinStatus==="missing"?"source-pin-required":"source-pin-mismatch"};
-  const result=await require("../src/surface-scans").scanLocalSurface(data.entry.surface,captured.targetPath,{vulnerabilityCheck:false,verifyArtifacts:false,...(captured.baselinePath?{baselinePath:captured.baselinePath}:{})});
+  const result=await require("../src/surface-scans").scanLocalSurface(data.entry.surface,captured.targetPath,{vulnerabilityCheck:false,verifyArtifacts:false,...(data.inspectLargeEntrypoints&&data.entry.surface==="actions"?{inspectLargeEntrypoints:true}:{}),...(captured.baselinePath?{baselinePath:captured.baselinePath}:{})});
   return {...row,status:"scanned",...summarize(result)};
 }
-async function workerEntry(root,entry,run,timeoutMs) {
+async function workerEntry(root,entry,run,timeoutMs,inspectLargeEntrypoints) {
   const workspace=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-cohort-snapshot-")));await fs.chmod(workspace,0o700);
   try {
     return await new Promise(resolve=>{
-      const worker=new Worker(__filename,{workerData:{cohortEntry:true,root,entry,run,workspace},resourceLimits:{maxOldGenerationSizeMb:256,maxYoungGenerationSizeMb:32}});
+      const worker=new Worker(__filename,{workerData:{cohortEntry:true,root,entry,run,workspace,inspectLargeEntrypoints},resourceLimits:{maxOldGenerationSizeMb:256,maxYoungGenerationSizeMb:32}});
       let done=false;
       const finish=async row=>{if(done)return;done=true;clearTimeout(timer);await worker.terminate();resolve(row);};
       const timer=setTimeout(()=>void finish({status:"error",errorCategory:"entry-timeout"}),timeoutMs);
@@ -157,6 +160,7 @@ async function workerEntry(root,entry,run,timeoutMs) {
   } finally {await fs.rm(workspace,{recursive:true,force:true});}
 }
 async function evaluate(manifestPath,options={}) {
+  if(options.inspectLargeEntrypoints!==undefined&&typeof options.inspectLargeEntrypoints!=="boolean")fail("invalid-large-entrypoint-mode");
   const requested=path.resolve(manifestPath),stat=await fs.lstat(requested);if(!stat.isFile())fail("manifest-must-be-regular");
   const file=await fs.realpath(requested),root=path.dirname(file),bytes=await readStable(file,LIMITS.maxManifestBytes);
   let entries;try{entries=validateManifest(JSON.parse(bytes.toString("utf8")));}catch(error){if(error.cohortCode)throw error;fail("invalid-manifest");}
@@ -164,13 +168,13 @@ async function evaluate(manifestPath,options={}) {
   if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>LIMITS.maxTimeoutMs||!Number.isSafeInteger(totalMs)||totalMs<1||totalMs>3600000)fail("invalid-time-budget");
   const report={schemaVersion:1,mode:options.run===true?"offline-snapshot-scan":"offline-plan",manifestSha256:sha(bytes),scannerBuildId:BUILD_ID,nodeVersion:process.version,
     sourceContentReturned:false,packageCodeExecuted:false,networkRequested:false,jevRequested:false,artifactVerificationRequested:false,limits:{...LIMITS,timeoutMs,totalMs},
-    labelPolicy:"Labels are manifest declarations, not independently verified ground truth. Unlabelled BLOCK is an observation, not a false positive. No accuracy metrics are inferred.",startedAt:new Date().toISOString(),rows:[]};
+    labelPolicy:"Labels are manifest declarations, not independently verified ground truth. Unlabelled BLOCK is an observation, not a false positive. No accuracy metrics are inferred.",...(options.inspectLargeEntrypoints?{largeEntrypointInspectionRequested:true}:{}),startedAt:new Date().toISOString(),rows:[]};
   try{report.sourceRevision=execFileSync("git",["rev-parse","HEAD"],{cwd:ROOT,encoding:"utf8",timeout:3000,stdio:["ignore","pipe","ignore"]}).trim();}catch{report.sourceRevision=null;}
   const deadline=Date.now()+totalMs;
   for(const entry of entries){
     const base={id:entry.id,surface:entry.surface,expectedLabel:entry.expectedLabel,...(entry.sourceIdentity?{sourceIdentity:entry.sourceIdentity}:{}),expectedSourceSha256:entry.sourceSha256||null};
     if(Date.now()>=deadline){report.rows.push({...base,status:"not-run",errorCategory:"cohort-deadline"});continue;}
-    let outcome;try{outcome=await workerEntry(root,entry,options.run===true,Math.min(timeoutMs,Math.max(1,deadline-Date.now())));}catch{outcome={status:"error",errorCategory:"worker-setup-or-cleanup-failed"};}
+    let outcome;try{outcome=await workerEntry(root,entry,options.run===true,Math.min(timeoutMs,Math.max(1,deadline-Date.now())),options.inspectLargeEntrypoints===true);}catch{outcome={status:"error",errorCategory:"worker-setup-or-cleanup-failed"};}
     report.rows.push({...base,...outcome});
   }
   report.summary={cases:entries.length,scanned:report.rows.filter(r=>r.status==="scanned").length,planned:report.rows.filter(r=>r.status==="planned").length,
@@ -181,9 +185,9 @@ async function evaluate(manifestPath,options={}) {
 }
 function parseArgs(argv){const options={run:false};let manifestPath;
   for(let i=0;i<argv.length;i++){if(argv[i]==="--manifest"){manifestPath=argv[++i];if(!manifestPath||manifestPath.startsWith("--"))fail("manifest-path-required");}
-    else if(argv[i]==="--run")options.run=true;else if(argv[i]==="--timeout-ms")options.timeoutMs=Number(argv[++i]);else if(argv[i]==="--total-ms")options.totalMs=Number(argv[++i]);else if(argv[i]==="--output"){options.output=argv[++i];if(!options.output||options.output.startsWith("--"))fail("output-path-required");}else if(argv[i]==="--help"||argv[i]==="-h")options.help=true;else fail("unknown-option");}
+    else if(argv[i]==="--run")options.run=true;else if(argv[i]==="--inspect-large-entrypoints")options.inspectLargeEntrypoints=true;else if(argv[i]==="--timeout-ms")options.timeoutMs=Number(argv[++i]);else if(argv[i]==="--total-ms")options.totalMs=Number(argv[++i]);else if(argv[i]==="--output"){options.output=argv[++i];if(!options.output||options.output.startsWith("--"))fail("output-path-required");}else if(argv[i]==="--help"||argv[i]==="-h")options.help=true;else fail("unknown-option");}
   if(!options.help&&!manifestPath)fail("manifest-path-required");return{manifestPath,options};}
-async function main(argv=process.argv.slice(2)){const{manifestPath,options}=parseArgs(argv);if(options.help){process.stdout.write("Usage: node scripts/validate-surface-cohort.js --manifest captured-cohort.json [--run] [--timeout-ms 15000] [--total-ms 900000] [--output new-results.json]\nDefault: local hash plan only; --run requires matching per-entry sourceSha256. No remote acquisition or target execution.\n");return;}
+async function main(argv=process.argv.slice(2)){const{manifestPath,options}=parseArgs(argv);if(options.help){process.stdout.write("Usage: node scripts/validate-surface-cohort.js --manifest captured-cohort.json [--run] [--inspect-large-entrypoints] [--timeout-ms 15000] [--total-ms 900000] [--output new-results.json]\nDefault: local hash plan only; --run requires matching per-entry sourceSha256. No remote acquisition or target execution.\n");return;}
   const report=await evaluate(manifestPath,options),output=JSON.stringify(report,null,2)+"\n";
   if(options.output){const target=path.resolve(options.output);await fs.mkdir(path.dirname(target),{recursive:true});await fs.writeFile(target,output,{flag:"wx",mode:0o600});}else process.stdout.write(output);
   if(report.summary.errors||report.summary.notRun)process.exitCode=1;
