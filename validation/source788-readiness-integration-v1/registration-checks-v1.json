@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T03:26:53.369308+00:00",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "summaryOnly": true,
+  "readinessGateClaim": false,
+  "scorecard": {
+    "passed": 14,
+    "total": 34,
+    "ready": false,
+    "exit": 3,
+    "file": "validation/source788-readiness-integration-v1/scorecard-v1.json",
+    "sha256": "3042c27929e678b952ddcc765d731fcd9b4f3295f8fd3c3fdd49700551966057"
+  },
+  "checks": [
+    {
+      "command": "node --test test/v2-readiness.test.mjs",
+      "exit": 0,
+      "passed": 37,
+      "total": 37,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 290.721459
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0,
+      "result": "syntax, zero-runtime-dependency policy, version sync, browser parity passed"
+    },
+    {
+      "command": "npm run test:docs",
+      "exit": 0,
+      "passed": 10,
+      "total": 11,
+      "failed": 0,
+      "skipped": 1,
+      "durationMs": 917.739708,
+      "skipReason": "Existing opt-in published README/reference test; no publication."
+    }
+  ],
+  "retainedFailure": "post-registration-test-diagnostic-v1.json",
+  "fixtureCorrection": "Explicit empty fixture catalogue models an unreviewed dataset; same rejection reason and omitted-required-row expectations retained. No production evaluator or frozen gate criteria changed.",
+  "graphPacket": "Proposed source-bound graph proof exists but remains outside registered14 until separate root review/replay.",
+  "performance": "No qualified timings; current UNKNOWN_IO_BOUND remains refused.",
+  "privacy": "Draft matrix/supplement only; not credited.",
+  "limits": [
+    "Existing opt-in documentation skip does not count as a zero-skip acceptance run.",
+    "No publish, deployment, external contact or paid/live Jev calls."
+  ]
+}

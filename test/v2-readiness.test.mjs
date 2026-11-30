@@ -102,7 +102,8 @@ test('same-build stale evidence and undersized per-category labels remain unmet'
 });
 test('unreviewed or selectively omitted datasets cannot satisfy the production evaluator',async t=>{
  const root=await setup(t),m=metric('finding-citations'),r=good(m);const item=await proof(root,r);
- let result=await evaluateRaw(index([item]),{evidenceRoot:root,sourceBuildId:source,now});assert.equal(result.metrics.find(x=>x.id===m.id).reason,'DATASET_NOT_APPROVED');
+ // Isolate the unreviewed fixture from newly registered real project datasets.
+ let result=await evaluateRaw(index([item]),{evidenceRoot:root,sourceBuildId:source,now,trustedCatalog:{}});assert.equal(result.metrics.find(x=>x.id===m.id).reason,'DATASET_NOT_APPROVED');
  const catalogue={[m.id]:{cases:[{id:r.rows[0].id},{id:'required-but-omitted'}]}};
  result=await evaluateRaw(index([item]),{evidenceRoot:root,sourceBuildId:source,now,trustedCatalog:catalogue});assert.equal(result.metrics.find(x=>x.id===m.id).reason,'INCOMPLETE_COVERAGE');
 });

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T03:25:09.381417+00:00",
+  "command": "node --test test/v2-readiness.test.mjs",
+  "exit": 1,
+  "passed": 36,
+  "total": 37,
+  "failed": 1,
+  "skipped": 0,
+  "failingCase": "unreviewed or selectively omitted datasets cannot satisfy the production evaluator",
+  "expectedReason": "DATASET_NOT_APPROVED",
+  "actualReason": "INCOMPLETE_COVERAGE",
+  "cause": "Fixture used real finding-citations catalogue, which is now legitimately registered. Fake rows still refused; the test intended an unreviewed dataset.",
+  "plannedCorrection": "Use explicit empty fixture catalogue for unreviewed scenario; preserve exact DATASET_NOT_APPROVED assertion and existing missing-required-row INCOMPLETE_COVERAGE assertion. No evaluator/contract weakening.",
+  "otherChecks": {
+    "lint": "passed",
+    "docs": {
+      "passed": 10,
+      "total": 11,
+      "failed": 0,
+      "skipped": 1,
+      "reason": "Existing opt-in published README/reference check remains skipped; no publish."
+    }
+  }
+}
