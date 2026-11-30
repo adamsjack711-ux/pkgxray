@@ -9,12 +9,13 @@ const { discoverActionInputImports } = require("./actions-input-flows");
 const LIMITS = Object.freeze({ maxReferences: 512, maxDepth: 8, maxPackageBytes: 256 * 1024, maxAstNodes: 200000 });
 function fail(code) { const error = new Error(`ACTIONS_INPUT_${code}`); error.code = error.message; throw error; }
 function remaining(deadline, signal) { signal?.throwIfAborted(); if (Date.now() >= deadline) fail("TIMEOUT"); }
-function safeSegment(part) { return /^[A-Za-z0-9._@-]+$/.test(part) && part.length <= 255 && !sensitivePath(part) && !part.endsWith(".") && !/^(?:\.git|con(?:\..*)?|prn(?:\..*)?|aux(?:\..*)?|nul(?:\..*)?|com[0-9](?:\..*)?|lpt[0-9](?:\..*)?)$/i.test(part); }
+function safeSegment(part) { return /^[A-Za-z0-9._@-]+$/.test(part) && part.length <= 255 && part.toLowerCase()!=="node_modules" && !sensitivePath(part) && !part.endsWith(".") && !/^(?:\.git|con(?:\..*)?|prn(?:\..*)?|aux(?:\..*)?|nul(?:\..*)?|com[0-9](?:\..*)?|lpt[0-9](?:\..*)?)$/i.test(part); }
 // Reject non-existent intermediate components BEFORE lexical '..' reduction.
 // This does not turn missing/../target into an alias for an existing target.
 async function literalTarget(root, from, request, deadline, signal) {
   if (typeof request !== "string" || request.length > 1024 || (!request.startsWith("./") && !request.startsWith("../"))) return null;
   const parts = path.posix.dirname(from) === "." ? [] : path.posix.dirname(from).split("/"), words = request.split("/");
+  if (!parts.every(safeSegment) || words.some(part=>part!=="."&&part!==".."&&!safeSegment(part))) return null;
   for (let n = 0; n < words.length; n++) {
     remaining(deadline, signal); const part = words[n];
     if (part === ".") continue;

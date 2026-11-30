@@ -73,3 +73,13 @@ test("sensitive literal imports and package main references never open or retain
     }
   }
 });
+test("literal imports and package main never descend into node_modules under any portable casing",async t=>{
+  for(const component of["node_modules","NODE_MODULES"]){for(const throughPackage of[false,true]){
+    const target=`${component}/dependency/index.cjs`,f=await setup(t,{[target]:"module.exports = 'inert dependency';",...(throughPackage?{"pkg/package.json":JSON.stringify({main:`../${target}`})}:{})},`require(${JSON.stringify(throughPackage?"./pkg":`./${target}`)});`),open=fs.open,lstat=fs.lstat;let forbidden=0;
+    const denied=file=>typeof file==="string"&&file.split(path.sep).some(part=>part.toLowerCase()==="node_modules");
+    fs.open=async function(file,...args){if(denied(file)){forbidden++;assert.fail("excluded dependency body opened");}return open.call(this,file,...args);};
+    fs.lstat=async function(file,...args){if(denied(file)){forbidden++;assert.fail("excluded dependency path traversed");}return lstat.call(this,file,...args);};
+    try{const result=await collectActionInputModules(f.root,f.capture,f.options);assert.equal(result.moduleReferences[0].status,"unresolved");assert.equal(f.capture.moduleSources.has(target),false);}finally{fs.open=open;fs.lstat=lstat;}
+    assert.equal(forbidden,0);
+  }}
+});
