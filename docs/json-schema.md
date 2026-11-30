@@ -183,7 +183,7 @@ A **diff** against the stored `.pkgxray.lock` baseline, not a full report.
   "format": "npm",
   "totalDeps": 128,
   "updated": 3,
-  "counts": { /* per-bucket sizes */ },
+  "counts": { /* per-bucket sizes, plus noBaselineBlocked: no-baseline deps that are block now */ },
   "worstRegression": "review",   // safe | review | block
   "exitCode": 3,
   "buckets": {
@@ -231,8 +231,13 @@ not proof that all behavior is understood. Incomplete collection adds an
 `incomplete-source-scan` finding and normally prevents promotion.
 
 Lockfile results include `coverage.sourceScan` (`none`, `blocked-only`, or
-`all-resolved`), `coverage.vulnerabilityCheck`, and `coverage.deepFailures`.
-A requested deep scan that errors is REVIEW unless already BLOCK.
+`all-resolved`), `coverage.vulnerabilityCheck`, `coverage.uncheckedDependencies`
+and `coverage.deepFailures`. A dependency that received no vulnerability answer
+carries `vulnerabilityChecked: false` and is REVIEW, not SAFE, unless a human
+allow in `.pkgxray.lock` covers it. A requested deep scan that errors is REVIEW
+unless already BLOCK. Deep results carry the raw `deep.verdict` and the guard's
+`deep.decision`, which includes mandatory holds and the project policy; the
+dependency decision follows `deep.decision`.
 
 ### Guard assessment record
 

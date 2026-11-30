@@ -591,13 +591,17 @@ async function auditLockfile(filePath, options = {}) {
   const queries = Array.from(deps.values());
 
   let osvResults = [];
+  // How many resolved dependencies received a vulnerability answer.
+  let vulnerabilityAnswers = 0;
   if (Array.isArray(options.osvResults)) {
     // Test/injection hook: pre-computed OSV results, index-aligned with the
     // RESOLVED (non-unresolved) deps, in dep-map order. Lets callers exercise
     // the vuln/triage decision logic without hitting the network.
     osvResults = options.osvResults;
+    vulnerabilityAnswers = osvResults.length;
   } else if (options.vulnerabilityCheck !== false) {
     osvResults = await batchOsvQuery(deps, ecosystem.osv, { signal: options.signal });
+    vulnerabilityAnswers = osvResults.length;
   }
   options.signal?.throwIfAborted();
   const osvMs = Date.now() - start;
@@ -641,11 +645,14 @@ async function auditLockfile(filePath, options = {}) {
       continue;
     }
 
-    const osv = osvResults[osvIndex] || {};
+    // No vulnerability answer for this dependency — the check was disabled,
+    // or a supplied result set does not cover it — is not a clean answer.
+    const vulnerabilityChecked = vulnerabilityAnswers > osvIndex;
+    const osv = vulnerabilityChecked ? osvResults[osvIndex] || {} : {};
     osvIndex += 1;
     const vulns = Array.isArray(osv.vulns) ? osv.vulns : [];
     const osvBlocked = vulns.length > 0;
-    let decision = osvBlocked ? "block" : "safe";
+    let decision = osvBlocked ? "block" : vulnerabilityChecked ? "safe" : "review";
     let triaged = false;
     const triageKey = `${dep.name}@${dep.version}`;
     const triageEntry = triageDecisions && triageDecisions.get
@@ -658,6 +665,8 @@ async function auditLockfile(filePath, options = {}) {
         // suppress a FRESH known-vulnerability finding from OSV. Otherwise
         // anyone who can commit .pkgxray.lock could drop an `allow` and neuter
         // the scan. OSV block wins; only when OSV is clean does the allow hold.
+        // An explicit human allow is an operator decision; it still never
+        // outweighs a published vulnerability.
         decision = osvBlocked ? "block" : "safe";
       } else if (triageEntry.decision === "block") {
         // Block stays block; if OSV said safe, still surface as block.
@@ -671,6 +680,7 @@ async function auditLockfile(filePath, options = {}) {
       paths: dep.paths.slice(0, 3),
       decision,
       vulnerabilities: vulns.map((v) => ({ id: v.id, aliases: v.aliases || [] })),
+      ...(vulnerabilityChecked ? {} : { vulnerabilityChecked: false }),
       deep: null,
       triaged
     });
@@ -713,6 +723,7 @@ async function auditLockfile(filePath, options = {}) {
       vulnerabilities: { enabled: options.vulnerabilityCheck !== false,
         completed: options.vulnerabilityCheck !== false && !Array.isArray(options.osvResults),
         evidenceOrigin: Array.isArray(options.osvResults) ? "caller-supplied" : options.vulnerabilityCheck === false ? "none" : "OSV" },
+      uncheckedDependencies: results.filter(r => r.vulnerabilityChecked === false).length,
       sourceScan: options.deepAll ? "all-resolved" : options.deep ? "blocked-only" : "none", deepFailures: results.filter(r => r.deep && r.deep.error).length },
     worstDecision: blocked > 0 ? "block" : reviewed > 0 ? "review" : "safe",
     results
@@ -722,7 +733,7 @@ async function auditLockfile(filePath, options = {}) {
 async function runDeep(results, options, scheme = "npm") {
   if (results.length === 0) return;
   // Lazy-require to avoid a cycle (lockfile -> quarantine -> lockfile).
-  const { guardExtension } = require("./quarantine");
+  const guardExtension = options.deepGuard || require("./quarantine").guardExtension;
   const { mapPool } = require("./pool");
   const concurrency = require("./jev-integration").reviewOptions(options).mode ? 2 : DEEP_CONCURRENCY;
   await mapPool(results, Math.min(concurrency, results.length), async (r) => {
@@ -741,10 +752,19 @@ async function runDeep(results, options, scheme = "npm") {
         jevReview: options.jevReview, jevReviewDryRun: options.jevReviewDryRun,
         jevGate: options.jevGate, jevOptions: options.jevOptions,
         typosquat: options.typosquat,
+        // The project policy (mutes, pinned allows, scan-error handling)
+        // applies to each dependency exactly as it does to `pkgxray guard`.
+        ...(options.config ? { config: options.config, scanErrorPolicy: options.config.scanErrorPolicy } : {}),
+        ...(options.policy ? { policy: options.policy } : {}),
         signal: options.signal
       });
+      // The guard's decision, not its raw report verdict, carries mandatory
+      // holds (incomplete coverage, unverified provenance, Jev gate) and the
+      // policy outcome. Map its allow/review/block onto lockfile vocabulary.
+      const deepDecision = { allow: "safe", review: "review", block: "block" }[result.decision] || "review";
       r.deep = {
         verdict: result.report.verdict,
+        decision: deepDecision,
         ...(result.jevReview ? { jevReview: result.jevReview } : {}),
         ...(result.report.jevGate ? { jevGate: result.report.jevGate } : {}),
         approval: result.approval || null,
@@ -753,9 +773,9 @@ async function runDeep(results, options, scheme = "npm") {
         riskBands: result.report.riskBands || []
       };
       // Upgrade the decision if deep found something worse than OSV did.
-      if (result.report.verdict === "block" && r.decision !== "block") {
+      if (deepDecision === "block" && r.decision !== "block") {
         r.decision = "block";
-      } else if (result.report.verdict === "review" && r.decision === "safe") {
+      } else if (deepDecision !== "safe" && r.decision === "safe") {
         r.decision = "review";
       }
     } catch (error) {
@@ -792,6 +812,10 @@ function renderLockfileMarkdown(result) {
   lines.push(`Total deps: ${result.totalDeps}  ·  scan time: ${result.timings.totalMs} ms`);
   lines.push("");
   if (result.coverage) lines.push(`Source scan: ${result.coverage.sourceScan}; failed deep scans: ${result.coverage.deepFailures}`);
+  if (result.coverage?.uncheckedDependencies) {
+    const n = result.coverage.uncheckedDependencies;
+    lines.push(`Vulnerability check: not run for ${n} ${n === 1 ? "dependency; it remains" : "dependencies; they remain"} REVIEW, not SAFE.`);
+  }
   lines.push(`Decision: **${result.worstDecision.toUpperCase()}**`);
   lines.push(`  safe: ${result.summary.safe}  ·  review: ${result.summary.reviewed}  ·  block: ${result.summary.blocked}`);
   lines.push("");

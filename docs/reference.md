@@ -152,7 +152,10 @@ pkgxray recheck package-lock.json --format json # machine-readable diff
 
 Exit codes key off the worst *regression*: `0` nothing regressed, `2`
 regressed to **block**, `3` regressed to **review**. A dep that was already
-`block` at install is not a new regression. Set `PKGXRAY_CACHE_URL` so a large
+`block` at install is not a new regression. Two more states fail the run
+because they are not "no change": a dep that is **block** now with no usable
+baseline (never triaged, or a stale or forged record) exits `2`, and a dep
+recheck could not evaluate exits `3` unless `scanErrorPolicy` is `fail-open`. Set `PKGXRAY_CACHE_URL` so a large
 tree shares `guard`'s warm cache.
 
 **Version drift** — `recheck` also asks the registry whether a **newer
