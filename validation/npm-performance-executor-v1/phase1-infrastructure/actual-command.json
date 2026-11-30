@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "pkgxray-perf-v1",
+    "start",
+    "--activate=false",
+    "--template=false",
+    "--ssh-agent=false",
+    "--ssh-config=false",
+    "--port-forwarder=none",
+    "--runtime=docker",
+    "--arch=aarch64",
+    "--vm-type=vz",
+    "--mount-type=virtiofs",
+    "--cpus=4",
+    "--memory=8",
+    "--disk=20",
+    "--root-disk=20",
+    "--kubernetes=false",
+    "--binfmt=false",
+    "--vz-rosetta=false",
+    "--network-address=false",
+    "--disk-image=/Users/jackadamslovell/Library/Caches/colima/caches/b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3",
+    "--force-disk-image=false",
+    "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/source:/pkgxray-source",
+    "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/results:/pkgxray-results:w"
+  ],
+  "environmentNames": [
+    "DOCKER_CONFIG",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "LOGNAME",
+    "PATH",
+    "TMPDIR",
+    "USER"
+  ],
+  "startedAt": "2026-11-30T01:13:04.844892+00:00"
+}
