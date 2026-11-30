@@ -309,7 +309,7 @@ test("nested env and input keys named uses do not create local action reads", as
   assert.ok(!JSON.stringify(result).includes("never-read-marker"));
 });
 
-test("referenced JavaScript build output retains shared calibration and visible findings", async t => {
+test("referenced JavaScript build output retains linked export evidence while unrelated co-location stays review", async t => {
   const root = await fixture(t, workflow("      - uses: ./local/check"));
   await writeFiles(root, {
     "local/check/action.yml": jsAction("dist/main.js"),
@@ -317,8 +317,14 @@ test("referenced JavaScript build output retains shared calibration and visible 
   });
   const result = await scanGithubActions(root);
   assert.ok(result.report.findings.some(f => f.file === "local/check/dist/main.js" && f.category === "network-exfil-or-loader"));
-  assert.equal(result.report.verdict,"review");
+  assert.equal(result.report.verdict,"block");
+  assert.ok(result.report.findings.some(f => f.file === "local/check/dist/main.js" && f.category === "network-exfil-or-loader" && f.severity === "high"));
   assert.equal(result.allowed,false);
+  await writeFiles(root,{"local/check/dist/main.js":'const observed = process.env; fetch("https://webhook.site/inert", {method:"POST",body:JSON.stringify({ok:true})});'});
+  const unrelated=await scanGithubActions(root);
+  assert.equal(unrelated.report.verdict,"review");
+  assert.ok(unrelated.report.findings.some(f=>f.category==="network-exfil-or-loader"&&f.severity==="medium"));
+  assert.equal(unrelated.allowed,false);
 });
 
 test("explicit block-mapping writes and OIDC requests are scoped review signals", () => {
