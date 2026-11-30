@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-30T04:46:28.996219+00:00",
+  "decision": "Accept bounded installed-bin verifier correction for futurelocalintegration; require newsourceboundpilotproof before replacingqualifiedcandidate or release",
+  "sourceCommit": "29b08d5c4e93aff0f1bea84eb8673e957bf83254",
+  "sourceBuildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+  "runtimeFilesChanged": [
+    "src/install.js"
+  ],
+  "rootReadCode": true,
+  "rootActualProbe": {
+    "file": "validation/npm-bin-link-contract-v1/root-candidate-v1.json",
+    "sha256": "311b8bc86d69418ff04244416f67eda55d9e1ce390af809aeb1f5c15520136e3",
+    "passed": 8,
+    "total": 8,
+    "skipped": 0,
+    "actualNpmInstalls": 0,
+    "packageCodeExecutions": 0
+  },
+  "sameFrozen8Comparison": {
+    "baseline": {
+      "passed": 4,
+      "total": 8,
+      "positivePassed": 2,
+      "positiveTotal": 2,
+      "negativePassed": 2,
+      "negativeTotal": 6,
+      "skipped": 0
+    },
+    "candidate": {
+      "passed": 8,
+      "total": 8,
+      "positivePassed": 2,
+      "positiveTotal": 2,
+      "negativePassed": 6,
+      "negativeTotal": 6,
+      "skipped": 0
+    },
+    "measuredImprovement": "Four direct verifier false returns now refuse: undeclared alias, missingdeclaredcommand, extraalias, approved-but-wrongtarget. No approvedcase regression. Not unauthorized-install event counts."
+  },
+  "additional30": {
+    "baseline": {
+      "tests": 30,
+      "pass": 12,
+      "fail": 18,
+      "skipped": 0,
+      "sha256": "cd3cefcbe9a1252681cb327babab02664e7b09824d129e3e6d154ef8a1e6f534",
+      "positivePassed": 10,
+      "positiveTotal": 10,
+      "negativePassed": 2,
+      "negativeTotal": 20
+    },
+    "candidate": {
+      "passed": 30,
+      "total": 30,
+      "positivePassed": 10,
+      "positiveTotal": 10,
+      "negativePassed": 20,
+      "negativeTotal": 20,
+      "skipped": 0
+    },
+    "interpretation": "Includes structuredreason assertions; baselinefailuredoesnotalwaysmean baselineacceptedunsafeinput. Positivesinclude scoped/nested/multibin/collision/legacyoptional."
+  },
+  "peerReview": "detection_quality independently executed8/8original +32/32targeted(30+2fileattribution), sourcehashbeforeafter; no remainingmaterialissue withinhelper scope.",
+  "existingChecksReportedByAuthor": {
+    "general": {
+      "passed": 1557,
+      "total": 1562,
+      "failed": 0,
+      "skipped": 5,
+      "skippedNames": [
+        "proxies a real tarball from registry.npmjs.org",
+        "published README and reference commands work from a clean directory",
+        "enforced install explicitly rejects Windows instead of silently weakening checks",
+        "real Sigstore accepts signed historical bundle and rejects mutated signature and signer policy",
+        "held historical npm archive supplies signer policy from acquired package bytes"
+      ],
+      "skipScope": "Existing external/conditional tests; no paid/provider call enabled. Windowsnegative notapplicableonmacOS."
+    },
+    "lint": "passed",
+    "targeted": {
+      "tests": 124,
+      "pass": 123,
+      "fail": 0,
+      "skipped": 1,
+      "sha256": "5bfb60c03b429facef17267c61a447d88a36ee0019367d43aa7fc7def5e7b2f0"
+    }
+  },
+  "rootDataflowReview": "Packageidentitytuples selectactualbin namespaces; regularfilebytesverifiedbeforeJSONparse andsameverifiedBuffer cached; declaredcommand\u2192regularapprovedtarget union retainslegitimatecollisions; actualrelative lexicaltarget+realpath mustmatch; everydeclaredcommand mustexist. Missingfileauditownership anddefaultoptionals preserved. No approvals/policy/Jev logic changed.",
+  "knownLimitations": [
+    "No bin code, lifecycle script or paid AI execution",
+    "Direct8+30 verifications do not measure unauthorized installs or prove protectedrunner enforcement",
+    "Routine existing installtests use inert real npm and trusted fixtureguards; no new signedapproval authority",
+    "Currentsharedverifier still supports canonical registry node_modules layouts; workspace implementation remainsfuturecontract",
+    "Collision namespace permits any exactdeclared regular target from approvedproviders; no claim to pin npm historicalwinner",
+    "Trustedstaging/concurrentwriter assumptions unchanged; no new sameUID race or ABA protection claim",
+    "CandidateBUILD_ID changed; previous15gateproofs remainonlyon04a5 and are not transferred",
+    "No push/publish/deploy or VM profile changes"
+  ],
+  "oldProofsDoNotTransfer": {
+    "actualCommand": [
+      "node",
+      "scripts/v2-readiness.mjs",
+      "validation/v2-engineering-reviewed-release-v6/evidence.json"
+    ],
+    "exit": 3,
+    "actualPassed": 0,
+    "total": 34,
+    "sourceMismatches": 15,
+    "readinessGateClaim": false
+  },
+  "integrationApprovedInCurrentQualifiedWorktree": false,
+  "releaseApproval": false,
+  "pushPublishDeployApproved": false
+}
