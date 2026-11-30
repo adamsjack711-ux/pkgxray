@@ -24,7 +24,7 @@ rubric. A newer build or synthetic test does not inherit an original-case result
 - [Exact retained ae7 packed matrix](retained-ae7-packed-candidate-2026-11-30/README.md)
   records three passing Linux profiles using the same actual 209-file archive,
   plus host checks and keyless original-only Jev preview parity.
-- [Current local release gates](ae7-local-release-gates-2026-11-30/README.md)
+- [Ae7 local release gates](ae7-local-release-gates-2026-11-30/README.md)
   retain synthetic regression, documentation and website results for that build,
   with setup failures separate from the corrected rerun.
 - [First verified original Cargo evaluation](cargo-first-original-frozen-evaluation-2026-11-30/README.md)
@@ -38,6 +38,12 @@ rubric. A newer build or synthetic test does not inherit an original-case result
 - [Exact archive release precheck](ae7-release-archive-precheck-2026-11-30/README.md)
   records a completed clean OSV check on the retained candidate bytes, with the
   scanner self-source check intentionally disabled. This is not publication.
+- [Ae7 packed update and restoration](ae7-packed-transition-2026-11-30/README.md)
+  records five inert cases with identical complete reports and authorization
+  after restoring the prior unpublished candidate; no production update occurred.
+- [Python-enabled Linux reader supplement](linux-python-readers-supplement-ae7-2026-11-30/README.md)
+  records five selected passing security controls and four prospectively filtered
+  tests. The earlier full-suite matrix retains all its original skips.
 - [Release reconciliation](release-reconciliation-candidate-2026-11-30/README.md)
   and [local release gates](candidate-160-local-release-gates-2026-11-30/README.md)
   preserve the earlier candidate's upstream security fixes and artifact checks.
