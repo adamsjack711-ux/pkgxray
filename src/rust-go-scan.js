@@ -530,8 +530,13 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   }
   const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles, truncatedSourcePaths,cargoTargets);
   sourceCoverage.goSourceSignals = goSourceSignals.coverage;
+  const rustSourceSignals = require("./rust-source-signals").inspectRustSources(sourceFiles, truncatedSourcePaths);
+  sourceCoverage.rustSourceSignals = rustSourceSignals.coverage;
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence,{textOnlySourceFiles:cargoTargets});
+  for (const match of rustSourceSignals.matches) report.findings.push({severity:"medium",category:"rust-environment-stdout",file:match.file,
+    line:match.line,index:match.index,snippet:"Whole environment snapshot collected into a standard-library Vec and linked to debug-formatted stdout in main",
+    rationale:"The supported whole-file Rust subset links all environment pairs to a standard-library println debug argument under ordinary std bindings. This conditional source fact may expose sensitive values if compiled and executed, but establishes neither compilation, build selection, execution, successful output nor malicious intent. Native behavior and the full dependency graph remain unmodeled."});
   for (const match of goSourceSignals.matches) report.findings.push({ severity: "high", category: "go-environment-http-post", file: match.file,
     line: match.line, index: match.index, snippet: "Whole os.Environ result linked through strings.Join and strings.NewReader to a literal standard-library HTTP POST in " + match.entrypoint,
     rationale: "The supported bounded source subset links the whole environment to an HTTP POST body under ordinary Go standard-library bindings. This is a conditional source fact, not proof of valid compilation, build selection, execution, network delivery or malicious intent. Other files, native behavior and the full dependency graph remain unmodeled." });

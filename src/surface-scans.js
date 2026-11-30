@@ -59,6 +59,11 @@ function publicSurfaceResult(result) {
     const projected=require("./go-source-signals").publicGoSourceCoverage(goSourceSignals);
     safe.sourceCoverage={...coverage,...(projected?{goSourceSignals:projected}:{})};
   }
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"rustSourceSignals")) {
+    const {rustSourceSignals,...coverage}=safe.sourceCoverage;
+    const projected=require("./rust-source-signals").publicRustSourceCoverage(rustSourceSignals);
+    safe.sourceCoverage={...coverage,...(projected?{rustSourceSignals:projected}:{})};
+  }
   return require("./source-redaction").redactSourceExcerpts({ ...safe, sourceEvidence: { contentReturned: false, fileCount: Object.keys(sourceFiles || {}).length },
     ...(jevReview ? { jevReview: require("./jev-review").publicJevReview(jevReview) } : {}) });
 }

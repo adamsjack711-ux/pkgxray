@@ -411,3 +411,51 @@ node --test test/go-artifacts.test.js test/rust-go-scan.test.js test/cargo-artif
 ```
 
 Primary format reference: [Cargo registry index/download/checksum format](https://doc.rust-lang.org/cargo/reference/registry-index.html).
+
+### Narrow Rust environment-to-stdout source linkage
+
+The Rust source reader adds a **medium-severity REVIEW finding**,
+`rust-environment-stdout`, for one exact whole-file subset: an argument-free
+`fn main()` collects `::std::env::vars_os()` through
+`.collect::<::std::vec::Vec<_>>()` and supplies that complete value to
+`::std::println!("{:?}", value)`. The collected expression may be supplied
+directly or through one immutable local binding used once. The scanner reads
+source as data; it never reads the actual environment, evaluates Rust macros,
+invokes a compiler or runs the target.
+
+This conditional source linkage can expose environment values through stdout if
+compiled and executed under ordinary standard-library bindings. It establishes
+neither valid compilation, selected build targets, runtime reachability,
+successful output, secret presence nor malicious intent. Diagnostic utilities
+can intentionally print the environment. No network, child-process or arbitrary
+Rust behavior claim is made. All native/full-graph holds and installation
+restrictions remain; this finding alone cannot produce BLOCK.
+
+The complete file must contain only that `main` and supported comments. Unknown
+syntax, attributes, imports/aliases, modules, additional functions, mutation,
+shadowing, conditions, unknown calls, other formatting macros, altered format
+strings and other types abstain for the whole file. Raw strings, Unicode/extended
+string escapes and documentation comments are outside this first subset.
+Only `.rs` source filenames are considered; documentation, examples, tests,
+hidden and dependency directories are excluded. A filename does not certify
+build selection. Other native custom Cargo suffixes remain unmodeled.
+
+Separate `sourceCoverage.rustSourceSignals` counters distinguish source-fact
+inspection from collection. Limits are 128 selected files, 4 MiB selected text,
+128 KiB per file, 12,000 tokens per file and 32 nested block comments. Existing
+collector file/byte bounds still apply; retained prefixes of truncated local
+files are excluded. Artifact source files already obey complete-file bounds.
+Source-map enumeration relies on the bounded collector, while these additional
+ceilings bound selected signal reads. Public MCP/cohort projection retains only
+fixed scope, numeric status/read counters and fixed limits; it never returns
+source-valued diagnostics or claims complete native behavior. No real-source
+corpus or held-out outcome was used to design this subset.
+
+Primary references: Rust's [environment snapshot iterator](https://doc.rust-lang.org/std/env/fn.vars_os.html),
+[iterator collection](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.collect),
+[debug formatting](https://doc.rust-lang.org/std/fmt/) and
+[stdout macro](https://doc.rust-lang.org/std/macro.println.html).
+
+```sh
+node --test test/rust-source-signals.test.js test/rust-go-scan.test.js
+```

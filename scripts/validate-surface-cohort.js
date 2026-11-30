@@ -123,6 +123,7 @@ function summarize(result) {
   for(const finding of result.report.findings||[]){const category=/^[a-z0-9-]{1,100}$/.test(finding.category||"")?finding.category:"unknown";const severity=["critical","high","medium","low","info"].includes(finding.severity)?finding.severity:"unknown";const key=`${severity}:${category}`;counts[key]=(counts[key]||0)+1;}
   const coverage=result.sourceCoverage||{},count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
+  const rustSourceSignals=require("../src/rust-source-signals").publicRustSourceCoverage(coverage.rustSourceSignals);
   const cargoBuildReferences=require("../src/cargo-source-references").publicCargoBuildReferences(coverage.cargoBuildReferences);
   const shellStages=require("../src/shell-stage-signals").publicShellStageCoverage(coverage.shellStages);
   const originalArtifacts=result.comparison?.artifacts;
@@ -137,6 +138,7 @@ function summarize(result) {
       ...(shellStages?{shellStages}:{}),
       limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{}),
       ...(Number.isSafeInteger(coverage.scriptTextFiles)&&coverage.scriptTextFiles>=0?{scriptTextFiles:coverage.scriptTextFiles}:{}),...(largeEntrypoints?{largeEntrypoints}:{}),...(goSourceSignals?{goSourceSignals}:{}),
+      ...(rustSourceSignals?{rustSourceSignals}:{}),
       ...(cargoBuildReferences?{cargoBuildReferences}:{}),...(Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?{sensitivePathsExcluded:coverage.sensitivePathsExcluded}:{})},
     mandatoryHoldReasons:(result.assessment?.authorization?.mandatoryHoldReasons||[]).filter(r=>/^[a-z0-9-]{1,100}$/.test(r)),
     installationAuthorized:false,...(artifactIdentities?{artifactIdentities}: {})};
