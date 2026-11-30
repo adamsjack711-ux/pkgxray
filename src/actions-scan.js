@@ -454,6 +454,8 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
 async function scanGithubActions(projectPath, options = {}) {
   if (![undefined, "preview", "live"].includes(options.jevReview)) throw new Error("jevReview must be preview or live");
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
+  if ((options.expectedGitRevision === undefined) !== (options.gitObjectProof === undefined)) throw new Error("Actions Git verification requires both expectedGitRevision and gitObjectProof");
+  if (options.expectedGitRevision !== undefined && (typeof options.expectedGitRevision !== "string" || !/^[a-f0-9]{40}$/.test(options.expectedGitRevision))) throw new Error("Actions expectedGitRevision must be a full lowercase Git SHA-1");
   if (options.largeEntrypointOptions !== undefined && options.inspectLargeEntrypoints !== true) throw new Error("largeEntrypointOptions requires inspectLargeEntrypoints");
   const largeLimits = options.inspectLargeEntrypoints ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
   const limits = { ...DEFAULT_LIMITS };
@@ -511,6 +513,16 @@ async function scanGithubActions(projectPath, options = {}) {
   if (!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
   const state = { totalBytes, skippedFiles, reasons, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [] };
   const localReferences = await collectLocalActions(root, sourceFiles, limits, state, options.signal);
+  // Trusted in-process proof inputs, never discovered in an audited project.
+  // Check the exact captured text before classification, workers or Jev. This
+  // verifies selected Git blob identities, not an archive or repository origin.
+  const gitObjectIntegrity = options.gitObjectProof === undefined ? null : {
+    requested: true,
+    ...require("./git-object-proof").verifyGitObjectProof({
+      expectedRevision: options.expectedGitRevision, proof: options.gitObjectProof,
+      selectedSources: Object.assign(Object.create(null), sourceFiles, state.largeSourceFiles)
+    })
+  };
   let largeInspection;
   if (largeLimits) {
     largeInspection = await require("./actions-large-entrypoints").inspectLargeSources(state.largeSourceFiles,{limits:largeLimits,signal:options.signal});
@@ -527,7 +539,8 @@ async function scanGithubActions(projectPath, options = {}) {
     if (!completed && state.largeEntries.length) state.reasons.push("Large JavaScript entrypoint inspection did not complete within resource bounds");
   }
   const result = inspectGithubActions(sourceFiles, { complete: false, scannedFiles: Object.keys(sourceFiles).length, skippedFiles: state.skippedFiles, scannedBytes: state.totalBytes, reasons: state.reasons, runtimeFiles:[...state.runtimeFiles],
-    actionFiles:[...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file),workflowFiles:[...state.metadataRoles].filter(([,role])=>role==="workflow").map(([file])=>file),localReferences });
+    actionFiles:[...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file),workflowFiles:[...state.metadataRoles].filter(([,role])=>role==="workflow").map(([file])=>file),localReferences,
+    ...(gitObjectIntegrity ? { gitObjectIntegrity } : {}) });
   if (largeLimits) {
     const completed = largeInspection.status === "completed";
     result.sourceCoverage.largeEntrypoints = { requested:true, limits:largeLimits, status:largeInspection.status,
