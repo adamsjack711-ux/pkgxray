@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeImplementation": true,
+  "scope": "Explicit cooperating-developer CLI integration; no protected-generation credit. Complete original606 unchanged.",
+  "config": {
+    "mode": "developer-in-place",
+    "trustedConfiguration": "outside project/bundle/stage/state, regular nofollow singlelink private owner file, canonical private parent",
+    "authority": "full current bundle proof plus exact whole-source and expected bundle selection; no caller guards/outcome injection",
+    "recovery": "durable session exact context plus independently observed original process no longer alive; storage-only never approves install/build"
+  },
+  "cases": [
+    {
+      "id": "DW001",
+      "setup": "valid private independently selected context",
+      "expected": "CONTEXT_VALID",
+      "filesystem": "no changes",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW002",
+      "setup": "config inside project or writable config",
+      "expected": "WORKSPACE_CONTEXT_INVALID",
+      "filesystem": "no stage",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW003",
+      "setup": "wrong expected bundle identity",
+      "expected": "DEPENDENCY_SET_MISMATCH",
+      "filesystem": "no stage",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW004",
+      "setup": "source selection changes after staging",
+      "expected": "GENERATION_INPUT_MISMATCH",
+      "filesystem": "original trees unchanged",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW005",
+      "setup": "current approval revoked before mutation",
+      "expected": "APPROVAL_REVOKED",
+      "filesystem": "original trees unchanged/rollback",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW006",
+      "setup": "valid verified stage and all root inventories",
+      "expected": "TX_COMMITTED",
+      "filesystem": "journal binds all root old/new states; return storageOnly true",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW007",
+      "setup": "recovery session original writer still alive",
+      "expected": "TX_PENDING",
+      "filesystem": "no filesystem mutation",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW008",
+      "setup": "recovery after writer gone",
+      "expected": "INSTALL_RECOVERED",
+      "filesystem": "storage-only return, no install/build authority",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW009",
+      "setup": "protected mode requested",
+      "expected": "PROTECTED_PUBLICATION_UNAVAILABLE",
+      "filesystem": "A unchanged and no build",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW010",
+      "setup": "ordinary bundle install no workspace context",
+      "expected": "legacy-isolated",
+      "filesystem": "existing install route unchanged",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW011",
+      "setup": "verified developer install success",
+      "expected": "INSTALL_APPROVED",
+      "filesystem": "fresh post-transaction current proof+exact tree/source checks required",
+      "network": "no package/provider/network execution in pure controls"
+    },
+    {
+      "id": "DW012",
+      "setup": "developer build current evidence stale",
+      "expected": "deny-current-evidence",
+      "filesystem": "no build dispatch",
+      "network": "no package/provider/network execution in pure controls"
+    }
+  ],
+  "claims": {
+    "nativeLinuxMeasured": false,
+    "protectedEligible": false,
+    "full606Ready": false
+  }
+}
