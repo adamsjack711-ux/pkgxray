@@ -66,7 +66,7 @@ node --test tools/usage-dashboard/*.test.mjs
 The **Separate your testing** section distinguishes:
 
 - **Your automated MCP tests:** requests from successful first-attempt GitHub
-  live-smoke workflow runs whose monitor, workflow and command are independently
+  live-smoke workflow runs whose completed status, UTC timestamps, stable ID and typed attempt/revision metadata are consistent, and whose monitor, workflow and command are independently
   verified at that commit. The reviewed script makes 14 hosted requests and one
   website request; only the 14 hosted requests count. A mocked full execution
   regression verifies this count. Unknown revisions, failures, reruns and runs
@@ -108,3 +108,5 @@ and do not interpret the remainder of any total as confirmed external people.
 Cloudflare adaptive requests are a different measurement from recorded HTTP
 exchanges, so this dashboard displays the buckets separately without claiming
 an exact reconciled external-use total.
+
+The local classifier validates the entire fetched metadata set before publishing fixed counts. Contradictory duplicate IDs, malformed timestamps/identities or invalid completeness flags make attribution unavailable. Valid queued runs remain unquantified; UTC offsets are normalized before comparing days. These checks do not identify external people or instrument previously unmarked traffic.

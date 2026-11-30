@@ -1,0 +1,35 @@
+✔ page renders independent periods, totals, charts and genuine zero errors (19.55025ms)
+✔ unavailable source displays a dash and connection warning while healthy metrics remain (2.236333ms)
+✔ a genuine zero remains available; user count stays unknown and GitHub fields are minimized (1.92075ms)
+✔ failed or malformed sources are unavailable without zeros, leaked secrets or lost healthy sources (0.403833ms)
+✔ incomplete npm days and mismatched periods cannot masquerade as a complete series (0.200375ms)
+✖ only verified completed monitor runs are counted, within the same UTC period and once per run (1.909292ms)
+✔ a run crossing midnight is unclassified, and incomplete history is explicitly labelled (0.570458ms)
+✔ the reviewed monitor actually performs 14 MCP exchanges and one website exchange (20.974208ms)
+✔ private HTTP server rejects foreign origins, rebinding hosts, writes and file traversal (80.887958ms)
+✔ manual tests record only local daily counts with private file permissions, including concurrent updates (17.395916ms)
+✔ test proxy has a fixed destination, never forwards credentials and never persists submitted text (15.849791ms)
+✔ an unavailable upstream is recorded as an attempt, not a received request or real user (1.284333ms)
+✔ oversized submitted evidence is not forwarded or counted as a hosted response (0.823875ms)
+✔ oversized upstream response remains a failed attempt and its text is never persisted (1.490458ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.051875
+
+✖ failing tests:
+
+test at tools/usage-dashboard/monitoring.test.mjs:7:1
+✖ only verified completed monitor runs are counted, within the same UTC period and once per run (1.909292ms)
+  Error: Invalid monitor history
+      at invalid (file:///Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/tools/usage-dashboard/monitoring.mjs:19:33)
+      at summarize (file:///Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/tools/usage-dashboard/monitoring.mjs:51:34)
+      at TestContext.<anonymous> (file:///Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/tools/usage-dashboard/monitoring.test.mjs:8:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
