@@ -104,10 +104,16 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
   const credentialEnvironmentAbsent = mode === 'workflow-secret' ? assertWorkflowSecretMcpEnvironment(env) : false;
   const authorizationFor = mode === 'workflow-secret' ? require(path.resolve(path.dirname(entrypoint), '../src/approval-policy')).authorizationFor : null;
   const checkedRedaction = response => { const result = assertRedacted(response, marker); for (const extra of additionalMarkers) assertRedacted(response, extra); return result; };
-  const child = spawn(process.execPath, [...args, entrypoint], { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
+  const deadline = Date.now() + timeoutMs;
+  const child = spawn(process.execPath, [...args, entrypoint], { cwd, env, detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe'] });
+  const closed = new Promise(resolve => child.once('close', resolve));
+  const stop = () => {
+    try { if (process.platform === 'win32') child.kill('SIGKILL'); else process.kill(-child.pid, 'SIGKILL'); } catch {}
+    child.stdin.destroy(); child.stdout.destroy(); child.stderr.destroy();
+  };
   let pending = new Map(), buffer = '', bytes = 0, counter = 0, failure;
-  const abort = code => { failure = fail(code); for (const p of pending.values()) p.reject(failure); pending.clear(); child.kill('SIGKILL'); };
-  const timer = setTimeout(() => abort('mcp-timeout'), timeoutMs);
+  const abort = code => { if (failure) return; failure = fail(code); for (const p of pending.values()) p.reject(failure); pending.clear(); stop(); };
+  const timer = setTimeout(() => abort('mcp-timeout'), Math.max(1, deadline - Date.now()));
   child.stdin.on('error', () => abort('mcp-input'));
   child.on('error', () => abort('mcp-start'));
   child.on('exit', () => { if (pending.size) abort('mcp-exit'); });
@@ -145,7 +151,7 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface, verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, previewStaticReportUnchanged: true, previewAuthorizationUnchanged: true, installationAuthorized: false, jevLiveDenied: true,
       ...(mode === 'workflow-secret' ? { mode, workflowSecretTemplateMatched: true, matchedChains: 1, secretAvailabilityResolved: false, runtimeBindingsVerified: false, executionObserved: false, freshAuthorizationVerified: true, secretNameAbsent: true, endpointAbsent: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
       ...(mode === 'shell-stage' ? { fileStagedEnvelopeMatched: true, quotedVariableStages: expectedQuotedVariableStages, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
-  } finally { clearTimeout(timer); child.stdin.destroy(); child.kill('SIGKILL'); await new Promise(resolve => { if (child.exitCode !== null || child.signalCode !== null) resolve(); else child.once('close', resolve); }); }
+  } finally { clearTimeout(timer); stop(); await closed; }
 }
 // Serialized only as a trusted fixture driver, never as audited source.
 async function actionsProofCase({ candidate, root, expectedRevision, proof, marker }) {
@@ -375,6 +381,86 @@ async function fixtures(root) {
     { id: 'vsix-theme-pair', surface: 'vsix', target: 'after.vsix', expected: 'review', extra: ['--baseline', path.join(root, 'before.vsix')] }
   ] };
 }
+// Trusted maintainer harness seam shared by fresh-pack and explicitly retained
+// archives. Callers must verify source/archive identity before invoking this.
+async function runPreparedChecks({ candidate, temp, env, command, remaining, sourceRevision, packageInfo, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes, modules }) {
+  const snapshot = path.join(temp, 'snapshots'); await fs.mkdir(snapshot);
+  const sample = await fixtures(snapshot);
+  env.PKGXRAY_MCP_ALLOWED_ROOTS = path.join(snapshot, 'skills');
+  const guard = path.join(temp, 'offline-boundary.cjs');
+  const deniedOperations = path.join(temp, 'denied-operations');
+  await fs.writeFile(guard, offlineGuardSource(deniedOperations), { mode: 0o600 });
+  const nodeArgs = ['--require', guard], rows = [];
+  for (const row of sample.rows) {
+    const result = await command(process.execPath, [...nodeArgs, path.join(candidate, 'bin/audit.js'), ...(row.surface === 'python-evidence' ? ['--file', path.join(snapshot, row.target), '--format', 'json'] : ['scan', row.surface, path.join(snapshot, row.target), '--format', 'json', '--no-vulnerability-check', ...(row.extra || [])])], { cwd: temp });
+    let parsed; try { parsed = JSON.parse(result.stdout); } catch { throw fail('cli-json'); }
+    const actual = parsed.report?.verdict || parsed.verdict;
+    if (actual !== row.expected || result.code !== (row.expected === 'block' ? 2 : 3) || parsed.scanError) throw fail('cli-expectation');
+    if (row.id === 'cargo-missing-checksum' && (parsed.artifactCoverage?.requested !== true || parsed.artifactCoverage?.verified !== 0)) throw fail('cargo-artifact-expectation');
+    if (row.id === 'go-missing-sum' && (parsed.artifactCoverage?.requested !== true || parsed.artifactCoverage?.goChecksumsVerified !== false)) throw fail('go-artifact-expectation');
+    if (row.id === 'actions-large-runtime' && parsed.sourceCoverage?.largeEntrypoints?.inspectedFiles !== 1) throw fail('large-action-expectation');
+    if (row.id === 'actions-root-composite' && (!Object.hasOwn(parsed.sourceFiles || {}, 'scripts/check.sh') || parsed.sourceCoverage?.runtimeFiles?.length !== 0)) throw fail('composite-source-expectation');
+    if (row.id === 'actions-encoded-stage' && (parsed.sourceCoverage?.shellStages?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage'))) throw fail('shell-stage-expectation');
+    if (row.id === 'actions-file-staged-envelope' && (parsed.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('shell-file-stage-expectation');
+    if (row.id === 'actions-quoted-variable-stage' && (parsed.sourceCoverage?.shellStages?.quotedVariableStages !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('shell-variable-stage-expectation');
+    if (row.id === 'rust-environment-stdout' && (parsed.sourceCoverage?.rustSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'rust-environment-stdout') || parsed.installationApproval !== false)) throw fail('rust-source-expectation');
+    if (row.id === 'rust-file-stdout' && (parsed.sourceCoverage?.rustSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'rust-file-stdout' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('rust-file-source-expectation');
+    if (row.id === 'actions-workflow-secret' && (parsed.sourceCoverage?.workflowSecretFlows?.matchedChains !== 1 || parsed.sourceCoverage.workflowSecretFlows.secretAvailabilityResolved !== false || !parsed.report.findings.some(f => f.category === 'actions-secret-context-request-template' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('workflow-secret-expectation');
+    if (row.id === 'actions-workflow-flow' && (parsed.sourceCoverage?.workflowFlows?.matchedChains !== 1 || parsed.sourceCoverage.workflowFlows.requestedSourceBytesVerified !== false || !parsed.report.findings.some(f => f.category === 'actions-checkout-execution-request' && f.severity === 'medium'))) throw fail('workflow-flow-expectation');
+    if (['cargo-declared-build', 'cargo-declared-macro'].includes(row.id) && (parsed.sourceCoverage?.cargoSourceRoles?.references?.filter(ref => ref.flowStatus === 'linked').length !== 1 || !parsed.report.findings.some(f => f.declaredSourceRole === (row.id === 'cargo-declared-build' ? 'cargo-build-main' : 'cargo-proc-macro-function') && f.severity === 'medium'))) throw fail('cargo-declared-flow-expectation');
+    if (row.id.startsWith('cargo-cfg-')) {
+      const expectedCategory = { 'cargo-cfg-stdout': 'rust-file-stdout', 'cargo-cfg-write': 'rust-source-file-write-request', 'cargo-cfg-command': 'rust-source-command-argument-launch-request' }[row.id];
+      const categories = ['rust-file-stdout', 'rust-source-file-write-request', 'rust-source-command-argument-launch-request'];
+      const found = parsed.report.findings.filter(f => categories.includes(f.category));
+      if (expectedCategory ? found.length !== 1 || found[0].category !== expectedCategory || found[0].severity !== 'medium' || found[0].declaredSourceRole !== 'cargo-build-main' : found.length !== 0) throw fail('cargo-cfg-source-expectation');
+      if (parsed.sourceCoverage?.rustSourceSignals?.controlFlow?.statusCounts?.[expectedCategory ? 'matched' : 'analyzed'] !== 1 || parsed.installationApproval !== false) throw fail('cargo-cfg-coverage-expectation');
+    }
+    if (row.id === 'go-inert-environment-post' && (parsed.sourceCoverage?.goSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'go-environment-http-post') || parsed.installationApproval !== false)) throw fail('go-source-expectation');
+    if (row.id === 'cargo-custom-build-source' && (!Object.hasOwn(parsed.sourceFiles || {}, 'tools/custom.payload') || parsed.installationApproval !== false)) throw fail('cargo-build-source-expectation');
+    rows.push({ id: row.id, surface: row.surface, expected: row.expected, actual, exitCode: result.code });
+  }
+  const mcp = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs, env, path.join(snapshot, 'skills'), sample.marker, Math.min(20000, remaining()));
+  const mcpActions = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
+    { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-file-stage') }, path.join(snapshot, 'actions-file-stage'), sample.stagedEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.stagedDecodedMarker, 'staged-fixture.py']);
+  const mcpActionsVariable = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
+    { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-variable-stage') }, path.join(snapshot, 'actions-variable-stage'), sample.variableEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.variableDecodedMarker, 'variable-staged-fixture.py', 'stage_output'], 1);
+  const workflowSecretEnv = { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-workflow-secret') };
+  delete workflowSecretEnv.TYPESAFE_API_KEY;
+  delete workflowSecretEnv.PKGXRAY_JEV_KEY_FILE;
+  const mcpWorkflowSecret = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
+    workflowSecretEnv, path.join(snapshot, 'actions-workflow-secret'),
+    'COPY=', Math.min(20000, remaining()), 'actions', ['INERT_REQUEST_TOKEN', 'https://receiver.invalid/request'], 0, { mode: 'workflow-secret' });
+  const proofDriver = path.join(temp, 'actions-proof-driver.cjs');
+  await fs.writeFile(proofDriver, `(${actionsProofCase.toString()})(${JSON.stringify({ candidate, root: path.join(snapshot, 'actions-proof'), ...sample.gitProofFixture, marker: sample.marker })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-actions-proof-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
+  const proofRun = await command(process.execPath, [...nodeArgs, proofDriver], { cwd: temp });
+  if (proofRun.code !== 0) throw fail('packed-actions-proof');
+  let actionsProof; try { actionsProof = JSON.parse(proofRun.stdout); } catch { throw fail('packed-actions-proof-json'); }
+  if (actionsProof.selectedPathCount !== 2 || actionsProof.mismatchRejectedBeforeJev !== true) throw fail('packed-actions-proof-result');
+  const flowDriver = path.join(temp, 'declared-flow-driver.cjs');
+  await fs.writeFile(flowDriver, `(${declaredFlowCases.toString()})(${JSON.stringify({ candidate, root: snapshot })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-declared-flow-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
+  const flowRun = await command(process.execPath, [...nodeArgs, flowDriver], { cwd: temp });
+  if (flowRun.code !== 0) throw fail('packed-declared-flow');
+  let declaredFlows; try { declaredFlows = JSON.parse(flowRun.stdout); } catch { throw fail('packed-declared-flow-json'); }
+  if (!Array.isArray(declaredFlows) || declaredFlows.length !== 4) throw fail('packed-declared-flow-result');
+  const cfgDriver = path.join(temp, 'rust-control-flow-driver.cjs');
+  await fs.writeFile(cfgDriver, `(${rustControlFlowCases.toString()})(${JSON.stringify({ candidate, root: snapshot })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-rust-control-flow-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
+  const cfgRun = await command(process.execPath, [...nodeArgs, cfgDriver], { cwd: temp });
+  if (cfgRun.code !== 0) throw fail('packed-rust-control-flow');
+  let rustControlFlows; try { rustControlFlows = JSON.parse(cfgRun.stdout); } catch { throw fail('packed-rust-control-flow-json'); }
+  if (!Array.isArray(rustControlFlows) || rustControlFlows.length !== 4) throw fail('packed-rust-control-flow-result');
+  const inputRun = await command(process.execPath, [...nodeArgs, path.join(ROOT, 'scripts/packed-actions-input-flow-smoke.js'), candidate, snapshot], { cwd: temp });
+  if (inputRun.code !== 0) throw fail('packed-actions-input-flow');
+  let actionInputFlows; try { actionInputFlows = JSON.parse(inputRun.stdout); } catch { throw fail('packed-actions-input-flow-json'); }
+  if (!Array.isArray(actionInputFlows) || actionInputFlows.length !== 6 || actionInputFlows.some(row => row.passed !== true || row.installationAuthorized !== false || row.actualNetworkRequests !== 0) || actionInputFlows.reduce((sum, row) => sum + row.rejectedProofsBeforeJev, 0) !== 3) throw fail('packed-actions-input-flow-result');
+  const library = await require('./packed-cargo-library-smoke').runCargoLibraryCases({ candidate, temp, command, deniedPath: deniedOperations });
+  const pinnedAction = await require('./packed-actions-artifact-smoke').runActionsArtifactCase({ candidate, temp, command, deniedPath: deniedOperations });
+  try { await fs.access(deniedOperations); throw fail('unexpected-external-operation'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision, sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes, verifiedRuntimeModules: modules, cli: rows, mcp, mcpActions, mcpActionsVariable, mcpWorkflowSecret, actionsProof, pinnedAction, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), trustedActionsTarCommands: pinnedAction.trustedTarCommands, trustedActionsPermissionCommands: pinnedAction.trustedPermissionCommands, jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX/Cargo/raw-Git/inert action fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo/pinned-Action library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
+  record.declaredFlows = declaredFlows;
+  record.rustControlFlows = rustControlFlows;
+  record.actionInputFlows = actionInputFlows;
+  return record;
+}
 async function runSmoke(options = {}) {
   if (!options.run) return { schema: 'pkgxray-packed-smoke-v1', mode: 'plan', requires: '--run', actions: ['pack trusted checkout with --offline --ignore-scripts', 'verify runtime modules and build identity', 'run packed CLI and MCP with network/process boundary', 'run declared workflow/build/macro SDK flow cases with static policy and original-only Jev parity', 'run four Rust control-flow SDK cases for three sinks and two-arm redaction', 'run six selected-action input SDK cases with four sink roles, lifecycle, imports and mocked Jev parity', 'run two inert Cargo and one pinned-Action artifact library case with fixed trusted archive utilities'], requiredRuntimeModules: MODULES };
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-package-smoke-'));
@@ -405,84 +491,10 @@ async function runSmoke(options = {}) {
     const sourceBuildId = require('../src/artifact').BUILD_ID;
     const packedBuildId = require(path.join(candidate, 'src/artifact')).BUILD_ID;
     if (sourceBuildId !== packedBuildId || candidateInfo.version !== packageInfo.version) throw fail('build-identity-mismatch');
-    const snapshot = path.join(temp, 'snapshots'); await fs.mkdir(snapshot);
-    const sample = await fixtures(snapshot);
-    env.PKGXRAY_MCP_ALLOWED_ROOTS = path.join(snapshot, 'skills');
-    const guard = path.join(temp, 'offline-boundary.cjs');
-    const deniedOperations = path.join(temp, 'denied-operations');
-    await fs.writeFile(guard, offlineGuardSource(deniedOperations), { mode: 0o600 });
-    const nodeArgs = ['--require', guard], rows = [];
-    for (const row of sample.rows) {
-      const result = await command(process.execPath, [...nodeArgs, path.join(candidate, 'bin/audit.js'), ...(row.surface === 'python-evidence' ? ['--file', path.join(snapshot, row.target), '--format', 'json'] : ['scan', row.surface, path.join(snapshot, row.target), '--format', 'json', '--no-vulnerability-check', ...(row.extra || [])])], { cwd: temp });
-      let parsed; try { parsed = JSON.parse(result.stdout); } catch { throw fail('cli-json'); }
-      const actual = parsed.report?.verdict || parsed.verdict;
-      if (actual !== row.expected || result.code !== (row.expected === 'block' ? 2 : 3) || parsed.scanError) throw fail('cli-expectation');
-      if (row.id === 'cargo-missing-checksum' && (parsed.artifactCoverage?.requested !== true || parsed.artifactCoverage?.verified !== 0)) throw fail('cargo-artifact-expectation');
-      if (row.id === 'go-missing-sum' && (parsed.artifactCoverage?.requested !== true || parsed.artifactCoverage?.goChecksumsVerified !== false)) throw fail('go-artifact-expectation');
-      if (row.id === 'actions-large-runtime' && parsed.sourceCoverage?.largeEntrypoints?.inspectedFiles !== 1) throw fail('large-action-expectation');
-      if (row.id === 'actions-root-composite' && (!Object.hasOwn(parsed.sourceFiles || {}, 'scripts/check.sh') || parsed.sourceCoverage?.runtimeFiles?.length !== 0)) throw fail('composite-source-expectation');
-      if (row.id === 'actions-encoded-stage' && (parsed.sourceCoverage?.shellStages?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage'))) throw fail('shell-stage-expectation');
-      if (row.id === 'actions-file-staged-envelope' && (parsed.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('shell-file-stage-expectation');
-      if (row.id === 'actions-quoted-variable-stage' && (parsed.sourceCoverage?.shellStages?.quotedVariableStages !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('shell-variable-stage-expectation');
-      if (row.id === 'rust-environment-stdout' && (parsed.sourceCoverage?.rustSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'rust-environment-stdout') || parsed.installationApproval !== false)) throw fail('rust-source-expectation');
-      if (row.id === 'rust-file-stdout' && (parsed.sourceCoverage?.rustSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'rust-file-stdout' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('rust-file-source-expectation');
-      if (row.id === 'actions-workflow-secret' && (parsed.sourceCoverage?.workflowSecretFlows?.matchedChains !== 1 || parsed.sourceCoverage.workflowSecretFlows.secretAvailabilityResolved !== false || !parsed.report.findings.some(f => f.category === 'actions-secret-context-request-template' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('workflow-secret-expectation');
-      if (row.id === 'actions-workflow-flow' && (parsed.sourceCoverage?.workflowFlows?.matchedChains !== 1 || parsed.sourceCoverage.workflowFlows.requestedSourceBytesVerified !== false || !parsed.report.findings.some(f => f.category === 'actions-checkout-execution-request' && f.severity === 'medium'))) throw fail('workflow-flow-expectation');
-      if (['cargo-declared-build', 'cargo-declared-macro'].includes(row.id) && (parsed.sourceCoverage?.cargoSourceRoles?.references?.filter(ref => ref.flowStatus === 'linked').length !== 1 || !parsed.report.findings.some(f => f.declaredSourceRole === (row.id === 'cargo-declared-build' ? 'cargo-build-main' : 'cargo-proc-macro-function') && f.severity === 'medium'))) throw fail('cargo-declared-flow-expectation');
-      if (row.id.startsWith('cargo-cfg-')) {
-        const expectedCategory = { 'cargo-cfg-stdout': 'rust-file-stdout', 'cargo-cfg-write': 'rust-source-file-write-request', 'cargo-cfg-command': 'rust-source-command-argument-launch-request' }[row.id];
-        const categories = ['rust-file-stdout', 'rust-source-file-write-request', 'rust-source-command-argument-launch-request'];
-        const found = parsed.report.findings.filter(f => categories.includes(f.category));
-        if (expectedCategory ? found.length !== 1 || found[0].category !== expectedCategory || found[0].severity !== 'medium' || found[0].declaredSourceRole !== 'cargo-build-main' : found.length !== 0) throw fail('cargo-cfg-source-expectation');
-        if (parsed.sourceCoverage?.rustSourceSignals?.controlFlow?.statusCounts?.[expectedCategory ? 'matched' : 'analyzed'] !== 1 || parsed.installationApproval !== false) throw fail('cargo-cfg-coverage-expectation');
-      }
-      if (row.id === 'go-inert-environment-post' && (parsed.sourceCoverage?.goSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'go-environment-http-post') || parsed.installationApproval !== false)) throw fail('go-source-expectation');
-      if (row.id === 'cargo-custom-build-source' && (!Object.hasOwn(parsed.sourceFiles || {}, 'tools/custom.payload') || parsed.installationApproval !== false)) throw fail('cargo-build-source-expectation');
-      rows.push({ id: row.id, surface: row.surface, expected: row.expected, actual, exitCode: result.code });
-    }
-    const mcp = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs, env, path.join(snapshot, 'skills'), sample.marker, Math.min(20000, remaining()));
-    const mcpActions = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
-      { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-file-stage') }, path.join(snapshot, 'actions-file-stage'), sample.stagedEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.stagedDecodedMarker, 'staged-fixture.py']);
-    const mcpActionsVariable = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
-      { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-variable-stage') }, path.join(snapshot, 'actions-variable-stage'), sample.variableEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.variableDecodedMarker, 'variable-staged-fixture.py', 'stage_output'], 1);
-    const workflowSecretEnv = { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-workflow-secret') };
-    delete workflowSecretEnv.TYPESAFE_API_KEY;
-    delete workflowSecretEnv.PKGXRAY_JEV_KEY_FILE;
-    const mcpWorkflowSecret = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
-      workflowSecretEnv, path.join(snapshot, 'actions-workflow-secret'),
-      'COPY=', Math.min(20000, remaining()), 'actions', ['INERT_REQUEST_TOKEN', 'https://receiver.invalid/request'], 0, { mode: 'workflow-secret' });
-    const proofDriver = path.join(temp, 'actions-proof-driver.cjs');
-    await fs.writeFile(proofDriver, `(${actionsProofCase.toString()})(${JSON.stringify({ candidate, root: path.join(snapshot, 'actions-proof'), ...sample.gitProofFixture, marker: sample.marker })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-actions-proof-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
-    const proofRun = await command(process.execPath, [...nodeArgs, proofDriver], { cwd: temp });
-    if (proofRun.code !== 0) throw fail('packed-actions-proof');
-    let actionsProof; try { actionsProof = JSON.parse(proofRun.stdout); } catch { throw fail('packed-actions-proof-json'); }
-    if (actionsProof.selectedPathCount !== 2 || actionsProof.mismatchRejectedBeforeJev !== true) throw fail('packed-actions-proof-result');
-    const flowDriver = path.join(temp, 'declared-flow-driver.cjs');
-    await fs.writeFile(flowDriver, `(${declaredFlowCases.toString()})(${JSON.stringify({ candidate, root: snapshot })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-declared-flow-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
-    const flowRun = await command(process.execPath, [...nodeArgs, flowDriver], { cwd: temp });
-    if (flowRun.code !== 0) throw fail('packed-declared-flow');
-    let declaredFlows; try { declaredFlows = JSON.parse(flowRun.stdout); } catch { throw fail('packed-declared-flow-json'); }
-    if (!Array.isArray(declaredFlows) || declaredFlows.length !== 4) throw fail('packed-declared-flow-result');
-    const cfgDriver = path.join(temp, 'rust-control-flow-driver.cjs');
-    await fs.writeFile(cfgDriver, `(${rustControlFlowCases.toString()})(${JSON.stringify({ candidate, root: snapshot })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-rust-control-flow-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
-    const cfgRun = await command(process.execPath, [...nodeArgs, cfgDriver], { cwd: temp });
-    if (cfgRun.code !== 0) throw fail('packed-rust-control-flow');
-    let rustControlFlows; try { rustControlFlows = JSON.parse(cfgRun.stdout); } catch { throw fail('packed-rust-control-flow-json'); }
-    if (!Array.isArray(rustControlFlows) || rustControlFlows.length !== 4) throw fail('packed-rust-control-flow-result');
-    const inputRun = await command(process.execPath, [...nodeArgs, path.join(ROOT, 'scripts/packed-actions-input-flow-smoke.js'), candidate, snapshot], { cwd: temp });
-    if (inputRun.code !== 0) throw fail('packed-actions-input-flow');
-    let actionInputFlows; try { actionInputFlows = JSON.parse(inputRun.stdout); } catch { throw fail('packed-actions-input-flow-json'); }
-    if (!Array.isArray(actionInputFlows) || actionInputFlows.length !== 6 || actionInputFlows.some(row => row.passed !== true || row.installationAuthorized !== false || row.actualNetworkRequests !== 0) || actionInputFlows.reduce((sum, row) => sum + row.rejectedProofsBeforeJev, 0) !== 3) throw fail('packed-actions-input-flow-result');
-    const library = await require('./packed-cargo-library-smoke').runCargoLibraryCases({ candidate, temp, command, deniedPath: deniedOperations });
-    const pinnedAction = await require('./packed-actions-artifact-smoke').runActionsArtifactCase({ candidate, temp, command, deniedPath: deniedOperations });
-    try { await fs.access(deniedOperations); throw fail('unexpected-external-operation'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision: git.stdout.trim(), sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, verifiedRuntimeModules: modules, cli: rows, mcp, mcpActions, mcpActionsVariable, mcpWorkflowSecret, actionsProof, pinnedAction, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), trustedActionsTarCommands: pinnedAction.trustedTarCommands, trustedActionsPermissionCommands: pinnedAction.trustedPermissionCommands, jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX/Cargo/raw-Git/inert action fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo/pinned-Action library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
-    record.declaredFlows = declaredFlows;
-    record.rustControlFlows = rustControlFlows;
-    record.actionInputFlows = actionInputFlows;
+    const record = await runPreparedChecks({ candidate, temp, env, command, remaining, sourceRevision: git.stdout.trim(), packageInfo, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, modules });
     if (options.output) await fs.writeFile(options.output, JSON.stringify(record, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
     return record;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
-module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, assertWorkflowSecretMcpEnvironment, mcpSmokeMode, offlineGuardSource, MODULES };
+module.exports = { parseArgs, runSmoke, runPreparedChecks, mcpSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, assertWorkflowSecretMcpEnvironment, mcpSmokeMode, offlineGuardSource, MODULES };
 if (require.main === module) Promise.resolve().then(() => runSmoke(parseArgs(process.argv.slice(2)))).then(result => process.stdout.write(JSON.stringify(result, null, 2) + '\n')).catch(error => { process.stderr.write(JSON.stringify({ passed: false, error: /^[a-z-]+$/.test(error.code || '') ? error.code : 'smoke-failed' }) + '\n'); process.exitCode = 1; });
