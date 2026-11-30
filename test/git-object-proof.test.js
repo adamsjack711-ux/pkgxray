@@ -111,3 +111,11 @@ test("proof preparation validates all raw objects and returns an immutable snaps
   const poisoned = structuredClone(f.proof); Object.defineProperty(poisoned.trees[0], "base64", { enumerable: true, get() { assert.fail("proof getter executed"); } });
   assert.throws(() => prepareGitObjectProof({ expectedRevision: f.expectedRevision, proof: poisoned }), error => error.code === "GIT_PROOF_SCHEMA");
 });
+test("ordinary at-sign tree and selected path segments support scoped namespaces without path aliases", () => {
+  const { gitProofFixture } = require("./helpers/git-proof-fixture");
+  const files = { "@scope/package/index.js": "const inertScopedFixture = 1;\n", "notes@v1.txt": "inert at-sign filename\n" }, f = gitProofFixture(files);
+  const verified = verify({ expectedRevision: f.expectedRevision, proof: f.proof, selectedSources: files });
+  assert.equal(verified.selectedPathCount, 2); assert.equal(verified.treeInventoryComplete, true); assert.equal(verified.publisherAuthenticated, false);
+  for (const name of ["@scope:pkg", "@scope\\pkg", "@scope%2fpkg", "@scope?pkg", "@scope pkg", "@scope\npkg", "@scope.", ".git", "..", "@scope/../pkg"]) reject(fixture({ rootEntries: [["100644", name, fixture().blob]] }), "PATH");
+  reject(fixture({ rootEntries: [["100644", "@Scope", fixture().blob], ["100644", "@scope", fixture().blob]] }), "DUPLICATE_PATH");
+});

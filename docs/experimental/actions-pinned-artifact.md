@@ -16,6 +16,11 @@ const result = await scanPinnedGithubAction({
 }, { jevReview: "preview" });
 ```
 
+Member/tree paths may contain the ordinary ASCII `@` character, including scoped
+namespace segments. GitHub owner/repository URL names retain their stricter
+character policy and do not admit `@`. This is general filename support, with no
+license-path or package-specific exceptions.
+
 Both pins and the raw proof are explicit operator inputs, not discovered in the
 audited project. Nonempty `actionSubdirectory` is rejected. Inputs/options must
 be own-data records without custom prototypes or accessors. The adapter snapshots
@@ -38,7 +43,7 @@ The only supported archive wrapper is the exact case-sensitive
 is selected or renamed. Listing validation rejects links/special files,
 duplicates and case aliases, file/directory ancestor conflicts, unsafe paths and
 unsupported modes. Portable member segments use ASCII letters/digits/dot/
-underscore/hyphen, reject `.git`, dot/parent components, trailing dots and Windows
+underscore/hyphen/at-sign (`@`), reject `.git`, dot/parent components, trailing dots and Windows
 device names, and are limited to 255 bytes. Repository paths have at most 32
 components; archive paths including the wrapper are limited to 4096 bytes. Exactly one regular root
 `action.yml` or `action.yaml` is required. Nested-only actions and ambiguous root

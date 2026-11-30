@@ -14,7 +14,7 @@ const { scanGithubActions, DEFAULT_LIMITS } = require("./actions-scan");
 const LIMITS = Object.freeze({ maxArchiveBytes: 8 * 1024 * 1024, maxExpandedBytes: 32 * 1024 * 1024, maxEntries: 2000, artifactTimeoutMs: 15000, timeoutMs: 30000 });
 function stop(reason) { const error = new Error(`ACTIONS_ARTIFACT_${reason}`); error.code = error.message; throw error; }
 function remaining(deadline, signal) { signal.throwIfAborted(); const n = deadline - Date.now(); if (n <= 0) stop("TIMEOUT"); return n; }
-function segment(value) { return value.length > 0 && value.length <= 255 && /^[A-Za-z0-9._-]+$/.test(value) && ![".", ".."].includes(value) && !value.endsWith(".") && value.toLowerCase() !== ".git" && !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(value); }
+function segment(value) { return value.length > 0 && value.length <= 255 && /^[A-Za-z0-9._@-]+$/.test(value) && ![".", ".."].includes(value) && !value.endsWith(".") && value.toLowerCase() !== ".git" && !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(value); }
 function member(value) {
   if (typeof value !== "string" || value.length > 4096 || !value) stop("ARCHIVE_LAYOUT");
   const name = value.endsWith("/") ? value.slice(0, -1) : value;
@@ -27,7 +27,7 @@ function record(value, allowed) {
 function settings(input, options, testTransport) {
   record(input, new Set(["owner", "repository", "revision", "expectedArchiveSHA256", "gitObjectProof", "actionSubdirectory"]));
   if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(key => !["owner", "repository", "revision", "expectedArchiveSHA256", "gitObjectProof", "actionSubdirectory"].includes(key))) stop("INPUT");
-  if (typeof input.owner !== "string" || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(input.owner || "") || typeof input.repository !== "string" || input.repository.length > 100 || !segment(input.repository) || /\.git$/i.test(input.repository) ||
+  if (typeof input.owner !== "string" || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(input.owner || "") || typeof input.repository !== "string" || input.repository.length > 100 || !/^[A-Za-z0-9._-]+$/.test(input.repository) || !segment(input.repository) || /\.git$/i.test(input.repository) ||
       typeof input.revision !== "string" || !/^[a-f0-9]{40}$/.test(input.revision) || typeof input.expectedArchiveSHA256 !== "string" || !/^[a-f0-9]{64}$/.test(input.expectedArchiveSHA256) ||
       !input.gitObjectProof || typeof input.gitObjectProof !== "object" || (input.actionSubdirectory !== undefined && input.actionSubdirectory !== "")) stop("INPUT");
   const allowed = new Set([...Object.keys(LIMITS), ...Object.keys(DEFAULT_LIMITS), "signal", "inspectLargeEntrypoints", "largeEntrypointOptions", "jevReview", "jevOptions"]);

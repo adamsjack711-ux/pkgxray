@@ -32,7 +32,7 @@ Every supplied tree is hash-checked and parsed from raw binary entries. Supporte
 canonical modes are `40000`, `100644`, and `100755`. Symlinks, gitlinks and other
 modes are rejected. Entries must follow Git's byte ordering (directories compare
 with a trailing slash), with no duplicate or case-fold-colliding names. Portable
-segments contain only ASCII letters, digits, dot, underscore and hyphen, up to
+segments contain only ASCII letters, digits, dot, underscore, hyphen and at-sign (`@`), up to
 255 bytes. Empty/dot/parent segments, trailing dots, `.git` components and Windows
 device names are rejected. Paths are repository-relative, with slash separators;
 no path normalization or alternative spelling is performed. This deliberately

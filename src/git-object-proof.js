@@ -21,7 +21,7 @@ function decode(value, max) {
   return bytes;
 }
 function segment(name) {
-  return name.length > 0 && name.length <= 255 && /^[A-Za-z0-9._-]+$/.test(name) && ![".", ".."].includes(name) && !name.endsWith(".") &&
+  return name.length > 0 && name.length <= 255 && /^[A-Za-z0-9._@-]+$/.test(name) && ![".", ".."].includes(name) && !name.endsWith(".") &&
     name.toLowerCase() !== ".git" && !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(name);
 }
 function sourcePath(name) {

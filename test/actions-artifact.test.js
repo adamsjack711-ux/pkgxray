@@ -166,3 +166,23 @@ test("Windows is rejected deterministically before staging or transport", async 
   } finally { Object.defineProperty(process, "platform", platform); fs.mkdtemp = mkdir; }
   await failure(pending, "INPUT"); assert.equal(staging, 0); assert.equal(requests, 0);
 });
+test("general at-sign archive segments admit scoped unselected inventory without widening GitHub URL names", { skip: process.platform === "win32" ? "Pinned Action artifact trusted tools currently support POSIX only" : false }, async () => {
+  const f = actionFixture({ files: { "licenses/@scope/package/LICENSE": "inert scoped notice\n", "notes@v1.txt": "inert general filename\n" } });
+  const result = await scan(f.input, {}, transport(f).download);
+  assert.equal(result.sourceCoverage.pinnedActionArtifact.archiveSHA256Verified, true); assert.equal(result.sourceCoverage.gitObjectIntegrity.treeInventoryComplete, true);
+  assert.deepEqual(Object.keys(result.sourceFiles).sort(), ["action.yml", "dist/main.js"]); assert.equal(result.sourceCoverage.gitObjectIntegrity.selectedPathCount, 2);
+  assert.equal(result.allowed, false); assert.equal(result.sourceCoverage.pinnedActionArtifact.publisherAuthenticated, false);
+  const never = () => assert.fail("invalid URL slug reached transport");
+  for (const repository of ["@scope", "fixture@alt", "fixture%40alt", "fixture?x"]) await failure(scan({ ...f.input, repository }, {}, never), "INPUT");
+  for (const owner of ["@fixture", "fixture@alt"]) await failure(scan({ ...f.input, owner }, {}, never), "INPUT");
+});
+test("at-sign archive support preserves unsafe spelling, case alias and link rejection", { skip: process.platform === "win32" ? "Pinned Action artifact trusted tools currently support POSIX only" : false }, async () => {
+  const f = actionFixture(), prefix = `fixture-${f.input.revision}`, metadata = { name: `${prefix}/action.yml`, content: f.files["action.yml"] };
+  for (const name of ["@scope:pkg", "@scope\\pkg", "@scope%2fpkg", "@scope?pkg", "@scope pkg", "@scope.", ".git/@scope", "@scope/../pkg"]) {
+    const fixture = actionFixture({ entries: [metadata, { name: `${prefix}/${name}`, content: "inert unsupported spelling" }] });
+    await failure(scan(fixture.input, {}, transport(fixture).download), "ARCHIVE_LAYOUT");
+  }
+  for (const entries of [[{ name: `${prefix}/@Scope`, content: "inert" }, { name: `${prefix}/@scope`, content: "inert" }], [{ name: `${prefix}/@scope/link`, type: "2", link: "/inert-target" }], [{ name: `${prefix}/@scope/link`, type: "1", link: `${prefix}/action.yml` }]]) {
+    const fixture = actionFixture({ entries: [metadata, ...entries] }); await failure(scan(fixture.input, {}, transport(fixture).download), "ARCHIVE_LAYOUT");
+  }
+});
