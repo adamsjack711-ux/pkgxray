@@ -20,11 +20,12 @@ any release. A green synthetic unit fixture is never real project readiness.
 Run from a trusted checkout:
 
 ```sh
-node scripts/v2-readiness.mjs validation/v2-release/evidence.json
+node scripts/v2-readiness.mjs validation/v2-engineering-reviewed-release-v1/evidence.json
 ```
 
-Six reviewed internal Linux bundle measurements are submitted for the integrated
-candidate in `validation/v2-release/evidence.json` (6/34 gates, not release ready). Missing records
+Eight reviewed internal measurements are submitted for the current candidate in
+`validation/v2-engineering-reviewed-release-v1/evidence.json` (8/34 gates, not release ready).
+They cover six Linux bundle safety measurements, complete supported inventory186/186 and offline trust refusal120/120. The latter populations retain the full146-case exclusion ledger and do not establish all preparation/trust/layout coverage. Missing records
 remain `MISSING_EVIDENCE`, not zero or success. Exit0 means every submitted metric
 meets the frozen numerical/format gates; exit3 means readiness is unmet or input
 invalid. The release workflow uses `--for-release`: 1.x publishes are unaffected;
@@ -68,7 +69,7 @@ metadata. Every reported rate includes numerator, denominator and Wilson95%
 interval. Confidence does not repair biased or correlated labels.
 
 Production evidence also needs a maintainer-reviewed entry in
-`approved-datasets.json`. The catalogue registers only six frozen internal bundle case inventories;
+`approved-datasets.json`. The catalogue registers eight scoped internal fixture inventories;
 independent labels, people and matched comparisons remain unapproved. A proof
 cannot approve its own dataset. Each entry binds its case manifest by path/SHA256 and, for independent
 measurements, the reviewed population digest. Every expected case and its scope,
@@ -115,8 +116,8 @@ node --test test/v2-readiness.test.mjs
 
 ## Retained bundle evidence binding
 
-`scripts/collect-v2-bundle-evidence.mjs` requires all three independent rechecks
-before compiling the six registered measurements. Each checker binds an exact
+`scripts/collect-v2-bundle-evidence.mjs` requires all four independent audit/peer/artifact/native-boundary rechecks
+before compiling the original six safety measurements. The reviewed combination additionally joins the two registered inventory/trust populations after their independent byte checks; see `ci/v2-engineering-evidence-v1/README.md`. Each checker binds an exact
 set of report paths, runtime BUILD_IDs and SHA256s of the same bytes it parsed.
 The compiler refuses changed reports, duplicate/missing bindings, mismatched
 source identities, reused workspaces and omitted mandatory check fields. Every
