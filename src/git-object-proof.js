@@ -69,11 +69,9 @@ function sourceBytes(value) {
   if (value.byteLength > LIMITS.maxSourceBytes) fail("BUDGET");
   return Buffer.from(value); // Snapshot exact bytes, including binary payloads.
 }
-function verifyGitObjectProof(options = {}) {
-  if (!options || typeof options !== "object") fail("SCHEMA");
-  const { expectedRevision, proof, selectedSources } = options;
+function readProof(expectedRevision, proof) {
   oid(expectedRevision); shape(proof, ["version", "commitBase64", "trees"]);
-  if (proof.version !== 1 || !Array.isArray(proof.trees) || proof.trees.length > LIMITS.maxTrees) fail("SCHEMA");
+  if (proof.version !== 1 || !Array.isArray(proof.trees) || Object.getPrototypeOf(proof.trees) !== Array.prototype || Object.keys(proof.trees).length !== proof.trees.length || proof.trees.length > LIMITS.maxTrees) fail("SCHEMA");
   const commit = decode(proof.commitBase64, LIMITS.maxCommitBytes);
   if (objectId("commit", commit) !== expectedRevision) fail("COMMIT_HASH");
   const rootTreeOid = commitTree(commit), trees = new Map(), state = { entries: 0 }; let proofBytes = commit.length;
@@ -104,6 +102,21 @@ function verifyGitObjectProof(options = {}) {
   }
   visit(rootTreeOid, 0, new Set());
   if (reachable.size !== trees.size) fail("UNREACHABLE_TREE");
+  return { rootTreeOid, trees, missing };
+}
+function prepareGitObjectProof(options = {}) {
+  if (!options || typeof options !== "object") fail("SCHEMA");
+  const { expectedRevision, proof } = options;
+  const parsed = readProof(expectedRevision, proof);
+  const snapshots = [];
+  for (let n = 0; n < proof.trees.length; n++) snapshots.push(Object.freeze({ oid: proof.trees[n].oid, base64: proof.trees[n].base64 }));
+  const snapshot = Object.freeze({ version: 1, commitBase64: proof.commitBase64, trees: Object.freeze(snapshots) });
+  return Object.freeze({ proof: snapshot, inventory: Object.freeze({ revision: expectedRevision, rootTreeOid: parsed.rootTreeOid, treeInventoryComplete: parsed.missing.size === 0, verifiedTreeCount: parsed.trees.size, missingTreeCount: parsed.missing.size, wholeRepositoryVerified: false, publisherAuthenticated: false }) });
+}
+function verifyGitObjectProof(options = {}) {
+  if (!options || typeof options !== "object") fail("SCHEMA");
+  const { expectedRevision, proof, selectedSources } = options;
+  const { rootTreeOid, trees, missing } = readProof(expectedRevision, proof);
   let selected;
   if (selectedSources instanceof Map) {
     const size = Object.getOwnPropertyDescriptor(Map.prototype, "size").get.call(selectedSources);
@@ -146,4 +159,4 @@ function publicGitObjectIntegrity(value) {
     treeInventoryComplete: value.treeInventoryComplete === true && value.selectedPathsVerified === true && consistent && missingTreeCount === 0,
     wholeRepositoryVerified: false, publisherAuthenticated: false, selectedPathCount, selectedBytes, verifiedTreeCount, missingTreeCount };
 }
-module.exports = { verifyGitObjectProof, publicGitObjectIntegrity, LIMITS };
+module.exports = { verifyGitObjectProof, prepareGitObjectProof, publicGitObjectIntegrity, LIMITS };

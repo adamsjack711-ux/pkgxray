@@ -74,3 +74,10 @@ verification establishes byte consistency.
 Tests use inert generated raw objects, binary bytes, malformed neighbors, BOM
 mismatches, partial inventories, portable-path/mode/order failures and resource
 bounds. They require no Git command, compiler, target execution, network or Jev.
+
+For acquisition preflight, `prepareGitObjectProof({expectedRevision, proof})`
+validates the same complete bounded raw-object graph and returns a deeply frozen
+raw proof snapshot plus source-free tree inventory metadata. It has no
+`selectedPathsVerified` field and checks no selected blob contents. The snapshot
+is an internal SDK handoff containing caller-supplied raw proof, not a public
+projection. Selected bytes must still pass `verifyGitObjectProof` after capture.

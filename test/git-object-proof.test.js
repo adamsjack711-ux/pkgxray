@@ -101,3 +101,13 @@ test("known Git blob identity and every byte ceiling are independent of fixture 
   const commit = Buffer.from(`tree ${current}\n\nx`);
   reject({ ...f, expectedRevision: hash("commit", commit), proof: { version: 1, commitBase64: commit.toString("base64"), trees } }, "BUDGET");
 });
+test("proof preparation validates all raw objects and returns an immutable snapshot without selected-byte claims", () => {
+  const { prepareGitObjectProof } = require("../src/git-object-proof"), f = fixture(), original = structuredClone(f.proof);
+  const prepared = prepareGitObjectProof({ expectedRevision: f.expectedRevision, proof: original });
+  assert.equal(Object.hasOwn(prepared.inventory, "selectedPathsVerified"), false); assert.equal(prepared.inventory.treeInventoryComplete, true);
+  assert.equal(prepared.inventory.publisherAuthenticated, false); assert.equal(prepared.inventory.wholeRepositoryVerified, false);
+  original.commitBase64 = ""; original.trees.length = 0; assert.equal(verify({ ...f, proof: prepared.proof }).selectedPathsVerified, true);
+  assert.throws(() => { prepared.proof.trees[0].base64 = ""; }, TypeError);
+  const poisoned = structuredClone(f.proof); Object.defineProperty(poisoned.trees[0], "base64", { enumerable: true, get() { assert.fail("proof getter executed"); } });
+  assert.throws(() => prepareGitObjectProof({ expectedRevision: f.expectedRevision, proof: poisoned }), error => error.code === "GIT_PROOF_SCHEMA");
+});
