@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scope": "Root replay of implementation mechanics and actual refusal only; no live native executor or performance evidence",
+  "implementationManifestSha256": "78ae72ee64fa015d29d714fc90e394a958fd89af8a4ad90f479de2cd32cdcc00",
+  "performanceEvidence": false,
+  "timedSamples": 0,
+  "commands": [
+    {
+      "label": "controls",
+      "command": [
+        "python3",
+        "ci/npm-performance-controlled-v1/test-controls.py"
+      ],
+      "startedAt": "2026-11-30T03:09:36.383651+00:00",
+      "completedAt": "2026-11-30T03:09:36.563427+00:00",
+      "exit": 0,
+      "stdoutSha256": "4a07c36d772d9373c875297f1e768100e5faab7105149838d8a3357708032b19",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 61,
+      "total": 61,
+      "reason": null
+    },
+    {
+      "label": "manifest-controls",
+      "command": [
+        "python3",
+        "ci/npm-performance-controlled-v1/test-manifest.py"
+      ],
+      "startedAt": "2026-11-30T03:09:36.563977+00:00",
+      "completedAt": "2026-11-30T03:09:36.959802+00:00",
+      "exit": 0,
+      "stdoutSha256": "b56bd09653953992a21f967f0600bf0b609f66fc3d5cbf1a1827a635ffc79a41",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 7,
+      "total": 7,
+      "reason": null
+    },
+    {
+      "label": "live-refusal",
+      "command": [
+        "python3",
+        "ci/npm-performance-controlled-v1/run.py"
+      ],
+      "startedAt": "2026-11-30T03:09:36.960237+00:00",
+      "completedAt": "2026-11-30T03:09:37.001786+00:00",
+      "exit": 3,
+      "stdoutSha256": "cbd2f771c14654d81168b611eb2f2c637e8bdab9bc3af8b0defc1c20e767740f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": null,
+      "total": null,
+      "reason": "UNKNOWN_IO_BOUND"
+    }
+  ]
+}
