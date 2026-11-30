@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "iterations": [
+    {
+      "path": "collector-baseline-v1/results.json",
+      "qualified": false,
+      "reason": "Adapter execFile mock omitted Node custom promisify stdout/stderr shape; all content branches unavailable. Retained diagnostic, not product baseline."
+    },
+    {
+      "path": "collector-baseline-v2/results.json",
+      "qualified": true,
+      "reason": "Correct execFile promisify contract. Frozen 12 expectations unchanged; 7/12 actual pass, 5 measured product failures, 0 skips and external IO."
+    }
+  ],
+  "scope": "Internal mocked collector only, not measured real usage; simulated evaluation period with real execution UTC timestamps."
+}
