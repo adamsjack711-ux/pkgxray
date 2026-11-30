@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "Benign copied receipt/identity controls only, no sample/guest/provider execution",
+  "checkerSha256": "821689997b925f8a9b50af00d1ae09d150fa6da242aeb8855b644a91577fdaea",
+  "passed": 12,
+  "total": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "expectedAccept": true,
+      "actualAccept": true,
+      "passed": true,
+      "skipped": false,
+      "error": null
+    },
+    {
+      "variant": "old-build",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Scan population/verdict"
+    },
+    {
+      "variant": "allow-claim",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Review changed"
+    },
+    {
+      "variant": "incomplete-source",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Incomplete scan"
+    },
+    {
+      "variant": "missing-row",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Scan case order/set"
+    },
+    {
+      "variant": "duplicate-id",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Old/fabricated/duplicate review identity"
+    },
+    {
+      "variant": "old-grant-match",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Old/fabricated/duplicate review identity"
+    },
+    {
+      "variant": "changed-bytes-consistent-id",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Receipt input/build mismatch"
+    },
+    {
+      "variant": "explicit-override",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Hold/override present"
+    },
+    {
+      "variant": "wrong-time",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Receipt UTC out of execution window"
+    },
+    {
+      "variant": "policy-changed",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Receipt policy mismatch"
+    },
+    {
+      "variant": "id-fabricated",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Old/fabricated/duplicate review identity"
+    }
+  ]
+}
