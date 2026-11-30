@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-broker-supplement-tests",
+  "baselineCommit": "92ec8c14",
+  "scope": "ActualtrustedlocalC+JSbroker onfreshownedtemporaryFS; original19narrowunchanged; notLinux/powerloss/hostilewriterproof",
+  "cases": [
+    {
+      "id": "BRP001",
+      "fixture": "existingregular target",
+      "expected": "EEXIST+exactsource/targetbyte/type/mode/inodepreserved"
+    },
+    {
+      "id": "BRP002",
+      "fixture": "existingnonemptydir target",
+      "expected": "EEXIST+exactsource/targetbyte/type/mode/inodepreserved"
+    },
+    {
+      "id": "BRP003",
+      "fixture": "existingemptydir target",
+      "expected": "EEXIST+exactsource/targetbyte/type/mode/inodepreserved"
+    },
+    {
+      "id": "BRP004",
+      "fixture": "existingsymlink target",
+      "expected": "EEXIST+exactsource/targetbyte/type/link/inodepreserved"
+    },
+    {
+      "id": "BRP005",
+      "fixture": "JSwrappedregularrename",
+      "expected": "OK+sameinode/bytes+sourceabsent"
+    },
+    {
+      "id": "BRP006",
+      "fixture": "JSwrappeddirectoryrename",
+      "expected": "OK+sameinode/fullbytes+sourceabsent"
+    },
+    {
+      "id": "BRP007",
+      "fixture": "JSwrappedexistingtarget",
+      "expected": "error.codeEEXIST+preservation"
+    },
+    {
+      "id": "BRP008",
+      "fixture": "JSwrappedmissingsource",
+      "expected": "error.codeENOENT+destinationabsent"
+    }
+  ],
+  "noBrokerRuntimeChangesRequired": true
+}
