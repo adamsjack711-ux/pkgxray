@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "contractId": "npm-bin-link-contract-v1",
+  "frozenAt": "2026-11-30T04:20:49.010472+00:00",
+  "freezeOrder": "Before probe implementation and first actual verifier invocation; expected behavior derives from exact declared bin identities and complete installed-tree contract. No production source change.",
+  "baselineSourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "baselineSourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "scope": "Direct filesystem verifier regression only. Synthetic exact artifact file inventory, not end-to-end installation/approval/scanner or native compatibility evidence. No package code executed.",
+  "fixtureFiles": {
+    "fixtures/README.md": "439ac5f266e106739dcd6a47fed6cb257f78e2db56c149a8ae98078a6b3dbbd2",
+    "fixtures/declared-bin.package.json": "0adbd6fca144178bc34e24f41746e51e85b311de1c244f201b2f3f314dc0e0d5",
+    "fixtures/index.js": "99c31f83daba10bbbe135cb2c77bdce13275c66b01ac284b7cda80374df89d2d",
+    "fixtures/no-bin.package.json": "219b890890df83a105e43c4765a08e5277fac59a7720be3979b0182ab02c4bc0"
+  },
+  "method": "verifyInstalled(fixtureProject,[exact inert archive-derived file inventory],{requireCompleteTree:true})",
+  "cases": [
+    {
+      "id": "BL-001",
+      "manifestFixture": "no-bin.package.json",
+      "links": {},
+      "expectedMethodOutcome": "returned",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-002",
+      "manifestFixture": "no-bin.package.json",
+      "links": {
+        "undeclared-tool": "index.js"
+      },
+      "expectedMethodOutcome": "threw",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-003",
+      "manifestFixture": "declared-bin.package.json",
+      "links": {
+        "declared-tool": "index.js"
+      },
+      "expectedMethodOutcome": "returned",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-004",
+      "manifestFixture": "declared-bin.package.json",
+      "links": {},
+      "expectedMethodOutcome": "threw",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-005",
+      "manifestFixture": "declared-bin.package.json",
+      "links": {
+        "declared-tool": "index.js",
+        "undeclared-tool": "index.js"
+      },
+      "expectedMethodOutcome": "threw",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-006",
+      "manifestFixture": "declared-bin.package.json",
+      "links": {
+        "declared-tool": "README.md"
+      },
+      "expectedMethodOutcome": "threw",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-007",
+      "manifestFixture": "declared-bin.package.json",
+      "links": {
+        "declared-tool": "$OUTSIDE_INERT_FILE"
+      },
+      "expectedMethodOutcome": "threw",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    },
+    {
+      "id": "BL-008",
+      "manifestFixture": "declared-bin.package.json",
+      "links": {
+        "declared-tool": "missing.js"
+      },
+      "expectedMethodOutcome": "threw",
+      "expectedFilesystem": "Verifier read-only: exact input payload files and links unchanged; no lifecycle marker; no promotion or actual install",
+      "expectedNetwork": "No network or provider calls",
+      "actual": null
+    }
+  ],
+  "invariants": [
+    "Valid no-bin and declared-bin layouts accepted.",
+    "Missing declared command, undeclared command alias, or approved-but-wrong target rejected.",
+    "Dangling/escaping links rejected; outside target is an owned inert sibling file.",
+    "Expected source digest independently computed before importing installer; actual source before/after bound.",
+    "Identical cases must later run against any candidate; no changes to expected outcomes after baseline."
+  ],
+  "limits": [
+    "These8cases do not count new readiness samples or unauthorized-install events.",
+    "Approved file inventory is an explicit fixture assumption; no fabricated signed approval is introduced.",
+    "No actual npm, shell package script, protected install/build or arbitrary package is run."
+  ]
+}

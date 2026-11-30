@@ -1,0 +1,1 @@
+Inert fixture metadata only.
