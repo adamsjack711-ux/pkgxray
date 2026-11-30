@@ -128,6 +128,7 @@ function summarize(result) {
   const cargoBuildReferences=require("../src/cargo-source-references").publicCargoBuildReferences(coverage.cargoBuildReferences);
   const shellStages=require("../src/shell-stage-signals").publicShellStageCoverage(coverage.shellStages);
   const gitObjectIntegrity=coverage.gitObjectIntegrity===undefined?undefined:require("../src/git-object-proof").publicGitObjectIntegrity(coverage.gitObjectIntegrity);
+  const pinnedActionArtifact=coverage.pinnedActionArtifact===undefined?undefined:require("../src/actions-artifact").publicPinnedActionArtifact(coverage.pinnedActionArtifact);
   const originalArtifacts=result.comparison?.artifacts;
   const omissionCategories=["adapter-source-budget","native-inventory-only","opaque-executable-inventory-only","unsupported-executable-language","content-hash-only","static-source-budget","invalid-text","scanner-unavailable"];
   const omissionCounts=Object.fromEntries(omissionCategories.filter(key=>Number.isSafeInteger(coverage.omissionCounts?.[key])&&coverage.omissionCounts[key]>=0).map(key=>[key,coverage.omissionCounts[key]]));
@@ -140,6 +141,7 @@ function summarize(result) {
       ...(actionsContext||{}),
       ...(shellStages?{shellStages}:{}),
       ...(gitObjectIntegrity?{gitObjectIntegrity}:{}),
+      ...(pinnedActionArtifact?{pinnedActionArtifact}:{}),
       limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{}),
       ...(Number.isSafeInteger(coverage.scriptTextFiles)&&coverage.scriptTextFiles>=0?{scriptTextFiles:coverage.scriptTextFiles}:{}),...(largeEntrypoints?{largeEntrypoints}:{}),...(goSourceSignals?{goSourceSignals}:{}),
       ...(rustSourceSignals?{rustSourceSignals}:{}),

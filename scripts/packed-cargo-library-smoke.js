@@ -9,7 +9,10 @@ function allowFixtureArchiveCommand(command, args, options, config, state) {
     const env = options?.env || {};
     if (Object.keys(env).sort().join(',') !== 'LANG,LC_ALL,PATH' || env.PATH !== '/usr/bin:/bin' || env.LANG !== 'C' || env.LC_ALL !== 'C') return false;
     const archive = command === '/bin/chmod' ? state.listed : args[1], workspace = typeof archive === 'string' ? path.dirname(archive) : '';
-    if (!path.isAbsolute(workspace) || path.dirname(workspace) !== config.tempRoot || !/^pkgxray-cargo-artifact-[A-Za-z0-9]+$/.test(path.basename(workspace)) || path.basename(archive) !== 'artifact.crate') return false;
+    if (config.profile !== undefined && config.profile !== 'actions') return false;
+    const actions = config.profile === 'actions';
+    const workspacePattern = actions ? /^pkgxray-action-artifact-[A-Za-z0-9]+$/ : /^pkgxray-cargo-artifact-[A-Za-z0-9]+$/;
+    if (!path.isAbsolute(workspace) || path.dirname(workspace) !== config.tempRoot || !workspacePattern.test(path.basename(workspace)) || path.basename(archive) !== (actions ? 'archive.tar.gz' : 'artifact.crate')) return false;
     const directory = fs.lstatSync(workspace), file = fs.lstatSync(archive);
     if (!directory.isDirectory() || (directory.mode & 0o777) !== 0o700 || fs.realpathSync(workspace) !== workspace || !file.isFile() || file.nlink !== 1 || file.size !== config.archiveBytes || fs.realpathSync(archive) !== archive) return false;
     if (crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex') !== config.archiveSha256) return false;
