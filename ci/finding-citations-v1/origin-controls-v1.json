@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "contractId": "citation-origin-controls-v1",
+  "frozenBeforeSourceImplementation": true,
+  "scope": "Onlymetadata/projection correctness controls on inert existing343fixturelineages or benigncopiedvariants. No new detection labels or riskpolicy changes.",
+  "frozenPopulationSha256": "ad28ef286cb39c9dec333b86e9a0189f6222f9d93277f4fca607741b33bd5073",
+  "frozenResolutionRulesSha256": "9b507e2c788dbe5050869927a6c3eca3bb00e033aed373b1af0d18230414a05f",
+  "allowedOperations": [
+    "literal-string",
+    "literal-array",
+    "literal-array-index",
+    "string-concat",
+    "array-join",
+    "from-char-code",
+    "from-code-point",
+    "base64-utf8",
+    "percent-decode",
+    "unicode-tag-block"
+  ],
+  "metadataMustNotContain": [
+    "literalValue",
+    "decodedText",
+    "decodedPayload",
+    "charCodes",
+    "rawSource",
+    "sourceText",
+    "snippet"
+  ],
+  "coordinateSystem": "Original UTF16 offsets, endexclusive,1-based LF lines; no nearestline/wholefilefallback",
+  "cases": [
+    {
+      "id": "ORIGIN-VALID",
+      "mutation": "Every17existing gap fixture gains only a valid original-expression or encoded-run projection",
+      "expected": "resolved"
+    },
+    {
+      "id": "ORIGIN-SHIFTED-SPAN",
+      "mutation": "Move original start byone UTF16unit, preserve copiedlines",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-OUTSIDE-SOURCE",
+      "mutation": "End exceeds original length",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-WRONG-LINE",
+      "mutation": "Change original startLine independently ofoffset",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-WRONG-FILE",
+      "mutation": "Copy origin to another existing sourcefile",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-UNKNOWN-STEP",
+      "mutation": "Insert unwhitelisted dynamic-evaluation operation",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-FORGED-STEP",
+      "mutation": "Change realdecode/concat operation to a different allowed operation",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-REMOVED-LEAF",
+      "mutation": "Remove original literal/decode input operation",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-PAYLOAD-LEAK",
+      "mutation": "Add literalValue/decodedText/charCodes/rawSource metadata field",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-WRONG-SOURCE-LENGTH",
+      "mutation": "Alter original sourceLengthUtf16",
+      "expected": "unresolved"
+    },
+    {
+      "id": "ORIGIN-AMBIGUOUS",
+      "mutation": "Duplicate a valid assembledmarker expression; no original mapping can selectuniquely",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-BUDGET",
+      "mutation": "Expand source beyondbounded ASTparse budget",
+      "expected": "unsupported"
+    }
+  ],
+  "classificationInvariant": "All343 original verdicts, findings count/HIGH count and originalseverity/category/file/snippet/rationale remainidentical to ac673; origins/rendered location labels only maychange",
+  "sourceReferences": {
+    "stable": "73241f89d1ad289234dac6042a7afd4802035036",
+    "baseline": "f256f5fc80714faee9da03bbd05b679ae76520bd"
+  },
+  "registration": false
+}
