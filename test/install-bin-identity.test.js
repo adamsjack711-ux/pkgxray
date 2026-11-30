@@ -40,7 +40,7 @@ async function snapshot(root) {
   await walk(); return result;
 }
 for (const c of contract.cases) test(c.id + ' exact declared executable identity', { skip: process.platform === 'win32' }, async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-bin-identity-unit-'));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-bin-identity-unit-')));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   await fs.mkdir(path.join(root, 'node_modules'));
   const packages = [];
