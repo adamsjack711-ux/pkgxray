@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED-NO-EXEC-ROOT-REVIEW-REQUIRED",
+  "executionApproved": false,
+  "controllerOrHarnessImplemented": false,
+  "sourceCommit": "118e9c7200dd78cc2865652067a6c2c74d515eb5",
+  "sourceBuildId": "1d389f4a0530ad749e1cdfb0b28add29bd1301bf77bee9efe9381a5a9d49f1d7",
+  "scope": "Firstactualproductprivate-stageLinuxpilotonly; notfull142+464support/promotion/recovery/build/releasegate orSocketproof. Actual results ALLnull. No authority tocreatekeys/grants, startcontainers/npm orchangeVMprofiles fromthisplan.",
+  "profile": {
+    "nodeVersion": "v22.23.3",
+    "npmVersion": "10.9.9",
+    "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+  },
+  "target": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc"
+  },
+  "fixtures": {
+    "definition": "ci/npm-composition-stage-v1/fixtures-v1.json",
+    "sha256": "268c8cb8a3017e143d2a0828884fea12418fb60d6eb09fa1d6fcecb66139295e",
+    "archives": {
+      "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8.tgz": {
+        "sha256": "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8",
+        "integrity": "sha512-LHQKki0c7Oi2drxDPWZCS6wnzssQfhzl2sQhlvD8fSyy0V4jFFuZzU/etkF81ITUAF74LHOV4rmTL7GY4ajeXw==",
+        "location": "node_modules/leaf",
+        "url": "https://registry.fixture/leaf-2.0.0.tgz"
+      },
+      "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4.tgz": {
+        "sha256": "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4",
+        "integrity": "sha512-5CdvgEvayJ2b/J7Uxb4schH6y3lEKhVONUjrRhvqF2hrn0O7Sk5UagQIQUi9hItBF7WPzR+gQJnDPN26Dtll7A==",
+        "location": "packages/app/node_modules/leaf",
+        "url": "https://registry.fixture/leaf-1.0.0.tgz"
+      },
+      "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e.tgz": {
+        "sha256": "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e",
+        "integrity": "sha512-suY/p5j2C/4VfWzifHMzU1sfo7fqZ9C3ZWpIrL8Xef2zPtj0P/MR9I/oWbvcu24+ZpoixTOiyPrTQnhuHllSVQ==",
+        "location": "node_modules/off",
+        "url": "https://registry.fixture/off-1.0.0.tgz"
+      },
+      "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0.tgz": {
+        "sha256": "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0",
+        "integrity": "sha512-5RRfKDM0zlc6fOKbebiMZHnPxW2/GEYjxp+J4e1six4fI6jZ3s7pYD4PyWtn5Ij1+u3zep3i62Mz2Ub5EFbymA==",
+        "location": "node_modules/child",
+        "url": "https://registry.fixture/child-1.0.0.tgz"
+      }
+    },
+    "expectedSelected": [
+      "node_modules/leaf",
+      "packages/app/node_modules/leaf"
+    ],
+    "expectedExcluded": [
+      "node_modules/child",
+      "node_modules/off"
+    ],
+    "firstPartyBinBytesBound": true,
+    "lifecycleMarker": "/tmp/COMPOSITION_SCRIPT_RAN",
+    "previousActive": "readonlyprojectroot/memberdependencytreeswithonlyfrozenPREVIOUSsentinels, exactinventory/hash; NOTa multigenerationrollbackproof"
+  },
+  "networkProofPrerequisite": {
+    "commit": "00699e10",
+    "filesSha256": {
+      "profile-v1.json": "e1f71fe0c3d0dc05df0a71658cd8905c2fa24565a1bc0dd1828d00de2fc53938",
+      "network.py": "bfbe8c65416b2b4e7a472c66fa6feb04c81f4670486e42eac8bb4d430b1140d9",
+      "framing.py": "18a4cf6767283917f2f0ca4cb01701de647a4b96c5e5a31f80143ab7a049b95b",
+      "implementation-v1.json": "9f4997a86aea4bd6ffa423c49b08abb19c8b650eed6c41f1bbf682ea7ca18023"
+    },
+    "require": "rootreviewframer/parser+actualpinnedstraceidentityandALLsyscallavailability; fullFDlifetimeprofile admittedbeforelaunch; missingevents/toolunknown=>unqualified",
+    "legacyV1_2TraceMayNotQualify": true
+  },
+  "hostController": {
+    "dockerExecutable": "/opt/homebrew/Cellar/docker/29.8.0/bin/docker",
+    "dockerExecutableSha256": "ae1656bfbab5a3aec8f985314fccfa5d3adaf752c998ecad5058785504656685",
+    "endpoint": "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+    "noOtherContextOrProfile": true,
+    "client": "freshowned0700emptyDockerconfig, fixedsocketonlyoutsidecontainers",
+    "cleanup": "exactownedID/name/labels; removedfalse=>stoplatercases; no broadcleanup",
+    "perCaseIsolation": "freshnativevolumes/privatework/home/cache/proof/container; no sharedwritablealiases"
+  },
+  "offlineCreateArgvTemplate": [
+    "/opt/homebrew/Cellar/docker/29.8.0/bin/docker",
+    "--config",
+    "OWNED-EMPTY-CLIENT",
+    "--host",
+    "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+    "create",
+    "--rm",
+    "--pull=never",
+    "--name",
+    "UNIQUE-OWNED-CASE-PHASE",
+    "--network",
+    "none",
+    "--cpus",
+    "2",
+    "--memory",
+    "512m",
+    "--memory-swap",
+    "512m",
+    "--pids-limit",
+    "128",
+    "--user",
+    "10001:10001",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--tmpfs",
+    "/work:rw,nosuid,nodev,size=256m,uid=10001,gid=10001,mode=0700",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,size=128m,uid=10001,gid=10001,mode=0700",
+    "--mount",
+    "type=bind,src=PINNED-SOURCE,dst=/scanner,readonly",
+    "--mount",
+    "type=bind,src=FROZEN-HARNESS,dst=/harness,readonly",
+    "--mount",
+    "type=volume,src=SEALED-PUBLIC-INPUTS,dst=/inputs,readonly",
+    "--mount",
+    "type=volume,src=SEALED-OPERATOR,dst=/operator,readonly",
+    "--mount",
+    "type=bind,src=OWNED-PROOF-LEAF,dst=/proof",
+    "--entrypoint",
+    "/usr/local/bin/node",
+    "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "/harness/supervisor.cjs"
+  ],
+  "offlineCommand": {
+    "entrypoint": "trustedpinnedharness supervisor waitsstraceEOFandchildren",
+    "trustedJob": "require(/scanner/src/bundle).stage({project:/inputs/project,bundle:/inputs/bundle,trust:/operator/trust.json,policy:/operator/policy.json,stage:/work/stage})",
+    "environment": {
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "HOME": "/work/home",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "noSigningKeyNoRegistryProcessNoSecrets": true,
+    "moduleMustRecheckActualProcessAndCLI": true,
+    "wholeImageAttestation": "independentcontrollerinspect+launchrecord; libraryonlybindsexpectedimage"
+  },
+  "preparationPhase": {
+    "executionApproved": false,
+    "network": "networknonecontainer, ownloopbackTLSfixture-registryonly registry.fixture\u2192127.0.0.1 port443, exact4 GETartifactroutes; localvulnfeed no externalservice",
+    "port443Prerequisite": "explicitreviewednamespaced sysctl net.ipv4.ip_unprivileged_port_start=0 requiredforactor10001CAP0; ifunavailable STOPinfraissue notpass/unsupported",
+    "extraCreateArgs": [
+      "--add-host",
+      "registry.fixture:127.0.0.1",
+      "--sysctl",
+      "net.ipv4.ip_unprivileged_port_start=0"
+    ],
+    "certificate": "localinertCA/servercert/testTLSkeyprep-only; no realcredentials",
+    "signing": "ephemeralLOCALtestEd25519key ONLYafterseparateexplicitrootGO; privateprep-onlynativevolume owner10001mode0400, neverpublichash/retention/offline mount",
+    "approvals": "exactnewsourceguard receipts; source/vulnerabilitycheckscomplete; anyBLOCKremainsBLOCK; ifREVIEW_REQUIRED freezeeligibleexactartifactreviewIDs+explicitrootgrantdecision BEFOREpositivepreparation. No automaticreviewgrant/no oldsourceapprovaltransfer.",
+    "outputs": "publicbundle/signature+publictrust/policy/feed+exactproject/bininputs only, atomiccompletekit; keyvolume exactownedcleanup"
+  },
+  "trustedFaultHook": {
+    "notImplemented": true,
+    "rule": "trustedpinnedharness MAYwrap existingquarantine.extractTarball tocall realextract, thenafterexactfourthsuccessfulreturn signalcontroller, waitboundedack, andresume. It MUSTNOTmockverification/approval/toolresults oroverrideclosedverifyBeforeNpm. Allphasecode/hashandexpectedfilemutationsfrozenbeforeactualrun.",
+    "operatorUpdates": "separatetrustedcontroller changesonlycase-specific nativeoperatorvolume; workerRO/rootowned0444mustremainW_OKfalse/chmoddenied, no workerRWalias. Changesactualbytes/existence, notreportedflags.",
+    "postNpmMutation": "trustedharness wrapsactualboundedrun, awaitsREALnpmci0, thenbenignselected-file deletionbeforeactualunionverifier; no productfaultflag"
+  },
+  "supervisionAndRetention": {
+    "proof": "ownedreal0700parent+fresh0777publicproofleafonlyRWbind; nohostHOME/socket/key/sourceRWmount",
+    "supervisor": "trustedparentoutsidecompleteFD-awarestrace; boundedtimeout+wholeactortreereap; waitEOF; manifestLAST before--rm",
+    "retained": "everyfailed/setup/timeout/partial outcome, rawstdout/stderr/tails/fulltrace/mountinfo/status/cgroup/UIDcapsNNP/operatoraccess+beforeafterhashes, allactualUTC/sourceBIDbeforeafter, commandargv/envsafe, exactallarchivebytes+indices/signatures, stagebeforeafter/activepreviousinventories+regularCAS",
+    "links": "literaltypedlinkdata+boundedlogicalresolution; nohostsymlinkmaterialization/traversal",
+    "privacy": "no privatekeybytes/hash, no realcredentials, sourcepayloadsonlyseparateexplicitinertfixturearchive retained; metadata/logs no rawsubmittedsource"
+  },
+  "cases": [
+    {
+      "id": "LS001",
+      "setup": "healthyfullfixture",
+      "expectedReason": "STAGE_TREE_VERIFIED",
+      "expectedOutcome": "actualci0;2selectedpackagesinclmemberlocal;2inactiveabsent;4archivesretained;exactbins+typedworkspace;stageapprovalfalse",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS002",
+      "setup": "trustedoperatorrevokesoneapprovedartifactafterfourthextract",
+      "expectedReason": "APPROVAL_REVOKED",
+      "expectedOutcome": "no npmci; privateinput/archive/quarantinebytesretainedasinventory; no stagednode_modules",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS003",
+      "setup": "trustedoperatorremovesrequiredtrustafterfourthextract",
+      "expectedReason": "TRUST_MISSING",
+      "expectedOutcome": "no npmci; previousactiveexact",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS004",
+      "setup": "requiredpolicyexpireswhiletrustedphasepauseafterextraction",
+      "expectedReason": "POLICY_STALE",
+      "expectedOutcome": "no npmci; actualtimewitness; do NOTfakefreshness timestamp",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS005",
+      "setup": "missinginactivepublicarchivebeforeinitialverify",
+      "expectedReason": "ARCHIVE_MISSING",
+      "expectedOutcome": "no extraction/ci/stage; validmanifestmathsignaturealonecannotgrantcompleteproof",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS006",
+      "setup": "trustedharnessaltersonlyprivatecopiedinactivearchiveafterextraction",
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "expectedOutcome": "real4safeextractscompletedthen no npmci; originalsignedpublicbundleunchanged",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS007",
+      "setup": "afterrealnpmci0 trustedharnessremovesselectedmemberlocalpackagefile",
+      "expectedReason": "INSTALL_TREE_INCOMPLETE",
+      "expectedOutcome": "actualnpm0retained; stageinvalidandapprovalfalse; no promotion; activepreviousexact",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    },
+    {
+      "id": "LS008",
+      "setup": "hostileinertprojectnpmrcandunverifiedexternalwarmcacheavailable",
+      "expectedReason": "STAGE_TREE_VERIFIED",
+      "expectedOutcome": "projectnpmrcnotcopied; freshprivatecache/configused; no sharedfallback/no lifecycle/noINET; notwarmcacheperformanceclaim",
+      "expectedNetwork": "offline0INETconnect/attempt; AF_NETLINKinterfacemetadata notoutboundtraffic; parsercoverageunknown failsqualification",
+      "expectedLifecycle": "no marker/no package-script exec",
+      "expectedActiveFilesystem": "exactpreviousroot/memberstate; no promotion/selection atall",
+      "actual": null
+    }
+  ],
+  "acceptanceForThisStagePilot": {
+    "positive": 2,
+    "negative": 6,
+    "skipsAllowed": 0,
+    "unexpectedOfflineInetAllowed": 0,
+    "lifecycleAllowed": 0,
+    "activeChangesAllowed": 0,
+    "allDecisionsReasonAndKnownArtifactOrBundleDigestRequired": true,
+    "cleanRepeats": "3afterinitial+independentbytecheckerapproval; baselineunsupportedreportednotpass when APIabsent",
+    "noPerformanceClaim": true
+  },
+  "remainingBeforeAnyGO": [
+    "rootreviewcode118e9c72+authorityclosureandnewsource",
+    "rootreviewthisplan+exactfutureharness/selectionmanifest/controlmatrix",
+    "admitpinnedstraceFDprofile/toolavailability withoutweakeningnetworkevidence",
+    "freezeexactpolicy/trust/feed/reviewhandling/phasehooks/markerstatebeforemeasurement",
+    "grantseparateauthorityforephemeraltestkey+deterministicfixturepreparation+explicitreviews(ifeligible)+8cases only",
+    "freezeindependentretained-byte/source/audit/FS/networkchecker+copiedcontrols beforeactualcampaign"
+  ]
+}
