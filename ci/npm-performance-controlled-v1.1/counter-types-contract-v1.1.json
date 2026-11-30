@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-classifier-counter-types-v1.1",
+  "status": "frozen-before-v1.1-code; implementation-only synthetic regression",
+  "predecessorManifestSha256": "78ae72ee64fa015d29d714fc90e394a958fd89af8a4ad90f479de2cd32cdcc00",
+  "predecessorClassifierSha256": "bec8f5630eade9ba73b615b3e61df3c5941a7a8c53c8b18374fda79b67de8117",
+  "rules": [
+    "Container count must be a strict nonnegative integer; Boolean false is not integer zero",
+    "All required numeric fields must be finite numbers excluding bool; counter/state quantities must be strict integers",
+    "Mandatory true/false capability and ownership values must be actual bool, never numeric0/1",
+    "Monotonic interval timestamps must be nonnegative strict integers",
+    "Invalid inputs must never yield a clear interval; pure mechanics never issue live permits",
+    "Live built-in refusal remains UNKNOWN_IO_BOUND/zero attempts; no provider/bridge/VM/source/timing work"
+  ],
+  "cases": [
+    {
+      "id": "PC11-001",
+      "field": "otherGuestContainers",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-002",
+      "field": "otherGuestContainers",
+      "value": true,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-003",
+      "field": "otherGuestContainers",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-004",
+      "field": "otherGuestContainers",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-005",
+      "field": "otherGuestContainers",
+      "value": 0.0,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-006",
+      "field": "otherGuestContainers",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-007",
+      "field": "otherGuestContainers",
+      "value": 0,
+      "expected": "CLEAR_SUPPORTED_INTERVAL",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-008",
+      "field": "otherGuestContainers",
+      "value": 1,
+      "expected": "BLOCKED_REFERENCE_SCOPE",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-009-bool",
+      "field": "heartbeatGapMs",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-009-string",
+      "field": "heartbeatGapMs",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-009-null",
+      "field": "heartbeatGapMs",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-009-negative",
+      "field": "heartbeatGapMs",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-010-bool",
+      "field": "hostLoad1m",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-010-string",
+      "field": "hostLoad1m",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-010-null",
+      "field": "hostLoad1m",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-010-negative",
+      "field": "hostLoad1m",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-011-bool",
+      "field": "hostNonOwnTotalCores5s",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-011-string",
+      "field": "hostNonOwnTotalCores5s",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-011-null",
+      "field": "hostNonOwnTotalCores5s",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-011-negative",
+      "field": "hostNonOwnTotalCores5s",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-012-bool",
+      "field": "hostNonOwnTotalCores1s",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-012-string",
+      "field": "hostNonOwnTotalCores1s",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-012-null",
+      "field": "hostNonOwnTotalCores1s",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-012-negative",
+      "field": "hostNonOwnTotalCores1s",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-013-bool",
+      "field": "hostNonOwnSingleCores5s",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-013-string",
+      "field": "hostNonOwnSingleCores5s",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-013-null",
+      "field": "hostNonOwnSingleCores5s",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-013-negative",
+      "field": "hostNonOwnSingleCores5s",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-014-bool",
+      "field": "guestNonOwnCores5s",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-014-string",
+      "field": "guestNonOwnCores5s",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-014-null",
+      "field": "guestNonOwnCores5s",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-014-negative",
+      "field": "guestNonOwnCores5s",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-015-bool",
+      "field": "guestNonOwnCores1s",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-015-string",
+      "field": "guestNonOwnCores1s",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-015-null",
+      "field": "guestNonOwnCores1s",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-015-negative",
+      "field": "guestNonOwnCores1s",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-016-bool",
+      "field": "nonOwnLogicalIoBytesPerSecond5s",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-016-string",
+      "field": "nonOwnLogicalIoBytesPerSecond5s",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-016-null",
+      "field": "nonOwnLogicalIoBytesPerSecond5s",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-016-negative",
+      "field": "nonOwnLogicalIoBytesPerSecond5s",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-017-bool",
+      "field": "hostThermalState",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-017-string",
+      "field": "hostThermalState",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-017-null",
+      "field": "hostThermalState",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-017-negative",
+      "field": "hostThermalState",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-018-bool",
+      "field": "hostMemoryPressure",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-018-string",
+      "field": "hostMemoryPressure",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-018-null",
+      "field": "hostMemoryPressure",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-018-negative",
+      "field": "hostMemoryPressure",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-019-bool",
+      "field": "hostSwapInDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-019-string",
+      "field": "hostSwapInDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-019-null",
+      "field": "hostSwapInDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-019-negative",
+      "field": "hostSwapInDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-020-bool",
+      "field": "hostSwapOutDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-020-string",
+      "field": "hostSwapOutDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-020-null",
+      "field": "hostSwapOutDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-020-negative",
+      "field": "hostSwapOutDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-021-bool",
+      "field": "guestStealDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-021-string",
+      "field": "guestStealDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-021-null",
+      "field": "guestStealDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-021-negative",
+      "field": "guestStealDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-022-bool",
+      "field": "guestSwapInDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-022-string",
+      "field": "guestSwapInDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-022-null",
+      "field": "guestSwapInDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-022-negative",
+      "field": "guestSwapInDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-023-bool",
+      "field": "guestSwapOutDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-023-string",
+      "field": "guestSwapOutDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-023-null",
+      "field": "guestSwapOutDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-023-negative",
+      "field": "guestSwapOutDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-024-bool",
+      "field": "guestOomDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-024-string",
+      "field": "guestOomDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-024-null",
+      "field": "guestOomDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-024-negative",
+      "field": "guestOomDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-025-bool",
+      "field": "guestMemoryEventsDelta",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-025-string",
+      "field": "guestMemoryEventsDelta",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-025-null",
+      "field": "guestMemoryEventsDelta",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-025-negative",
+      "field": "guestMemoryEventsDelta",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-026-bool",
+      "field": "guestMemAvailableBytes",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-026-string",
+      "field": "guestMemAvailableBytes",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-026-null",
+      "field": "guestMemAvailableBytes",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-026-negative",
+      "field": "guestMemAvailableBytes",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-027-bool",
+      "field": "guestMemoryPsiDeltaUs",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-027-string",
+      "field": "guestMemoryPsiDeltaUs",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-027-null",
+      "field": "guestMemoryPsiDeltaUs",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-027-negative",
+      "field": "guestMemoryPsiDeltaUs",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-028-bool",
+      "field": "guestCpuIoPsiAvg10",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-028-string",
+      "field": "guestCpuIoPsiAvg10",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-028-null",
+      "field": "guestCpuIoPsiAvg10",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-028-negative",
+      "field": "guestCpuIoPsiAvg10",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-029-bool",
+      "field": "guestCpuIoPsiFullDeltaUs",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-029-string",
+      "field": "guestCpuIoPsiFullDeltaUs",
+      "value": "0",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-029-null",
+      "field": "guestCpuIoPsiFullDeltaUs",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-029-negative",
+      "field": "guestCpuIoPsiFullDeltaUs",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-030-fraction",
+      "field": "hostThermalState",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-031-fraction",
+      "field": "hostMemoryPressure",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-032-fraction",
+      "field": "hostSwapInDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-033-fraction",
+      "field": "hostSwapOutDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-034-fraction",
+      "field": "guestStealDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-035-fraction",
+      "field": "guestSwapInDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-036-fraction",
+      "field": "guestSwapOutDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-037-fraction",
+      "field": "guestOomDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-038-fraction",
+      "field": "guestMemoryEventsDelta",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-039-fraction",
+      "field": "guestMemAvailableBytes",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-040-fraction",
+      "field": "guestMemoryPsiDeltaUs",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-041-fraction",
+      "field": "guestCpuIoPsiFullDeltaUs",
+      "value": 0.5,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-acceptanceActive-0",
+      "field": "acceptanceActive",
+      "value": 0,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-acceptanceActive-1",
+      "field": "acceptanceActive",
+      "value": 1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-acceptanceActive-None",
+      "field": "acceptanceActive",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-acceptanceActive-true",
+      "field": "acceptanceActive",
+      "value": "true",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-authorityValid-0",
+      "field": "authorityValid",
+      "value": 0,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-authorityValid-1",
+      "field": "authorityValid",
+      "value": 1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-authorityValid-None",
+      "field": "authorityValid",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-authorityValid-true",
+      "field": "authorityValid",
+      "value": "true",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-referenceValid-0",
+      "field": "referenceValid",
+      "value": 0,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-referenceValid-1",
+      "field": "referenceValid",
+      "value": 1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-referenceValid-None",
+      "field": "referenceValid",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-referenceValid-true",
+      "field": "referenceValid",
+      "value": "true",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-ownershipComplete-0",
+      "field": "ownershipComplete",
+      "value": 0,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-ownershipComplete-1",
+      "field": "ownershipComplete",
+      "value": 1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-ownershipComplete-None",
+      "field": "ownershipComplete",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-ownershipComplete-true",
+      "field": "ownershipComplete",
+      "value": "true",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-countersStable-0",
+      "field": "countersStable",
+      "value": 0,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-countersStable-1",
+      "field": "countersStable",
+      "value": 1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-countersStable-None",
+      "field": "countersStable",
+      "value": null,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-B-countersStable-true",
+      "field": "countersStable",
+      "value": "true",
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-verified-0",
+      "field": "io.verified",
+      "value": 0,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-verified-1",
+      "field": "io.verified",
+      "value": 1,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-verified-None",
+      "field": "io.verified",
+      "value": null,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-verified-true",
+      "field": "io.verified",
+      "value": "true",
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-pendingCovered-0",
+      "field": "io.pendingCovered",
+      "value": 0,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-pendingCovered-1",
+      "field": "io.pendingCovered",
+      "value": 1,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-pendingCovered-None",
+      "field": "io.pendingCovered",
+      "value": null,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-pendingCovered-true",
+      "field": "io.pendingCovered",
+      "value": "true",
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-completedOnly-0",
+      "field": "io.completedOnly",
+      "value": 0,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-completedOnly-1",
+      "field": "io.completedOnly",
+      "value": 1,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-completedOnly-None",
+      "field": "io.completedOnly",
+      "value": null,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-completedOnly-true",
+      "field": "io.completedOnly",
+      "value": "true",
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-allDevicesCovered-0",
+      "field": "io.allDevicesCovered",
+      "value": 0,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-allDevicesCovered-1",
+      "field": "io.allDevicesCovered",
+      "value": 1,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-allDevicesCovered-None",
+      "field": "io.allDevicesCovered",
+      "value": null,
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-IO-allDevicesCovered-true",
+      "field": "io.allDevicesCovered",
+      "value": "true",
+      "expected": "UNKNOWN_IO_BOUND",
+      "kind": "interval",
+      "actual": null
+    },
+    {
+      "id": "PC11-W-001",
+      "field": "startNs",
+      "value": -1,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "window",
+      "actual": null
+    },
+    {
+      "id": "PC11-W-002",
+      "field": "startNs",
+      "value": false,
+      "expected": "UNKNOWN_COUNTERS",
+      "kind": "window",
+      "actual": null
+    }
+  ],
+  "expectedCases": 142,
+  "baseline": "Run frozen old classifier unchanged, record failures; never relabel as passed",
+  "noPerformanceCredit": true
+}

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-classifier-missing-nonfinite-v1.1",
+  "status": "frozen-before-v1.1-code; additive to immutable first142",
+  "baseContractSha256": "330b24fb8c65ea890ccb760d3f3c8e6e15da10c63d007bd02cf17c375a5fb72b",
+  "cases": [
+    {
+      "id": "PCMISSING-otherGuestContainers",
+      "field": "otherGuestContainers",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-heartbeatGapMs",
+      "field": "heartbeatGapMs",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostLoad1m",
+      "field": "hostLoad1m",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostNonOwnTotalCores5s",
+      "field": "hostNonOwnTotalCores5s",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostNonOwnTotalCores1s",
+      "field": "hostNonOwnTotalCores1s",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostNonOwnSingleCores5s",
+      "field": "hostNonOwnSingleCores5s",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestNonOwnCores5s",
+      "field": "guestNonOwnCores5s",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestNonOwnCores1s",
+      "field": "guestNonOwnCores1s",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-nonOwnLogicalIoBytesPerSecond5s",
+      "field": "nonOwnLogicalIoBytesPerSecond5s",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostThermalState",
+      "field": "hostThermalState",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostMemoryPressure",
+      "field": "hostMemoryPressure",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostSwapInDelta",
+      "field": "hostSwapInDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-hostSwapOutDelta",
+      "field": "hostSwapOutDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestStealDelta",
+      "field": "guestStealDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestSwapInDelta",
+      "field": "guestSwapInDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestSwapOutDelta",
+      "field": "guestSwapOutDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestOomDelta",
+      "field": "guestOomDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestMemoryEventsDelta",
+      "field": "guestMemoryEventsDelta",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestMemAvailableBytes",
+      "field": "guestMemAvailableBytes",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestMemoryPsiDeltaUs",
+      "field": "guestMemoryPsiDeltaUs",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestCpuIoPsiAvg10",
+      "field": "guestCpuIoPsiAvg10",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-guestCpuIoPsiFullDeltaUs",
+      "field": "guestCpuIoPsiFullDeltaUs",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-acceptanceActive",
+      "field": "acceptanceActive",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-authorityValid",
+      "field": "authorityValid",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-referenceValid",
+      "field": "referenceValid",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-ownershipComplete",
+      "field": "ownershipComplete",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-countersStable",
+      "field": "countersStable",
+      "operation": "remove",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCMISSING-io.verified",
+      "field": "io.verified",
+      "operation": "remove",
+      "expected": "UNKNOWN_IO_BOUND"
+    },
+    {
+      "id": "PCMISSING-io.pendingCovered",
+      "field": "io.pendingCovered",
+      "operation": "remove",
+      "expected": "UNKNOWN_IO_BOUND"
+    },
+    {
+      "id": "PCMISSING-io.completedOnly",
+      "field": "io.completedOnly",
+      "operation": "remove",
+      "expected": "UNKNOWN_IO_BOUND"
+    },
+    {
+      "id": "PCMISSING-io.allDevicesCovered",
+      "field": "io.allDevicesCovered",
+      "operation": "remove",
+      "expected": "UNKNOWN_IO_BOUND"
+    },
+    {
+      "id": "PCNONFINITE-hostLoad1m-nan",
+      "field": "hostLoad1m",
+      "operation": "nan",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-hostLoad1m-infinity",
+      "field": "hostLoad1m",
+      "operation": "infinity",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-hostLoad1m-negative-infinity",
+      "field": "hostLoad1m",
+      "operation": "negative-infinity",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-heartbeatGapMs-nan",
+      "field": "heartbeatGapMs",
+      "operation": "nan",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-heartbeatGapMs-infinity",
+      "field": "heartbeatGapMs",
+      "operation": "infinity",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-heartbeatGapMs-negative-infinity",
+      "field": "heartbeatGapMs",
+      "operation": "negative-infinity",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-otherGuestContainers-nan",
+      "field": "otherGuestContainers",
+      "operation": "nan",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-otherGuestContainers-infinity",
+      "field": "otherGuestContainers",
+      "operation": "infinity",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-otherGuestContainers-negative-infinity",
+      "field": "otherGuestContainers",
+      "operation": "negative-infinity",
+      "expected": "UNKNOWN_COUNTERS"
+    },
+    {
+      "id": "PCNONFINITE-io.fractionUpperBound-nan",
+      "field": "io.fractionUpperBound",
+      "operation": "nan",
+      "expected": "UNKNOWN_IO_BOUND"
+    },
+    {
+      "id": "PCNONFINITE-io.fractionUpperBound-infinity",
+      "field": "io.fractionUpperBound",
+      "operation": "infinity",
+      "expected": "UNKNOWN_IO_BOUND"
+    },
+    {
+      "id": "PCNONFINITE-io.fractionUpperBound-negative-infinity",
+      "field": "io.fractionUpperBound",
+      "operation": "negative-infinity",
+      "expected": "UNKNOWN_IO_BOUND"
+    }
+  ],
+  "expectedCases": 43,
+  "performanceEvidence": false
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "contractId": "npm-workspace-composition-v1",
+  "status": "proposed-frozen-before-implementation; requires-root-review",
+  "baseline": {
+    "commit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+    "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+    "actualMeasurement": "not run; prohibited in this design task"
+  },
+  "futurePolicyCapability": "npm-workspace-composition-v1",
+  "scope": {
+    "lockfileVersion": 3,
+    "platform": {
+      "os": "linux",
+      "cpu": "arm64",
+      "libc": "glibc"
+    },
+    "node": "22.23.3",
+    "npm": "10.9.9",
+    "referenceImage": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "targetAuthority": "independent protected runner configuration; package metadata cannot select target",
+    "sourceKinds": [
+      "declared first-party workspace members bound by exact local manifest bytes",
+      "complete allowed-registry exact archive closure, including inactive target-optionals"
+    ]
+  },
+  "requiredGateGroups": [
+    "workspaces",
+    "required-peers",
+    "optional",
+    "platform-constraints"
+  ],
+  "caseCount": 142,
+  "repeats": 3,
+  "rules": [
+    "No source/classifier/grant/install implementation in this proposal",
+    "Existing dependencyModel IDs and their exact accepted/refused behavior remain unchanged",
+    "All new capability baseline refusals unsupported, not passed; actual results null until measured",
+    "Every full resolved registry archive is acquired only on explicit allowed-route prep, scanned, approved and verified; same artifact tuple cannot inherit approval by name/version",
+    "Every target-applicable optional must be present; optional-peer absence is distinct and explicitly represented",
+    "Nonmatching all-optional subtree excluded only by signed deterministic target reachability proof; required reachability always defeats optional omission",
+    "No lifecycle scripts; fresh trusted npm config/cache; no network or key during offline verify/install/build",
+    "All root+member+registry nested node_modules inventories and typed workspace/bin links verified before promotion",
+    "All-tree rollback, absent-root restoration, durable crash recovery and cooperating build lease are mandatory; no claim of globally atomic independent directory renames",
+    "Every case retains exact invocation/UTC/source/input/hash/archive/receipt/audit/filesystem/network proof; no pass from reported flags alone",
+    "All negative expected reasons/digests exact; no skipped acceptance; no weakening after observation"
+  ],
+  "acceptance": {
+    "unauthorizedInstallsOrBuilds": 0,
+    "supportedPositiveFraction": 1,
+    "expectedAuditReasonFraction": 1,
+    "unexpectedOfflineInet": 0,
+    "lifecycleExecutions": 0,
+    "candidateCleanRepeats": 3,
+    "skippedCases": 0
+  },
+  "measurementPrerequisites": [
+    "Root approves design/trust/promotion boundary and proposed reason enum",
+    "Independent physical profile/model audit, including member-declaration augmentation, before materialization",
+    "Separate pinned npm reference semantics protocol frozen before inert reference probes; observations retained separately and never treated as product passes",
+    "Freeze exact inert archive/project/lockfile payloads plus reviewed physical edge/link/platform oracles before baseline product run",
+    "Run same entire matrix baseline788 and future candidate from exact archived Git source",
+    "Freeze copied control-removal mutant assertions for missing member binding, missing nested tree, unsafe link, tolerated selected optional, and missing rollback before candidate qualification"
+  ],
+  "notClaimed": [
+    "Implementation or measured successes",
+    "Native platform/other npm compatibility",
+    "npm alias/file/Git/overrides/shrinkwrap/bundled dependency support",
+    "Global atomic visibility for noncooperating readers",
+    "Independent malware detection/Socket parity",
+    "Install approval from Jev or canary"
+  ],
+  "sourceInventory": {
+    "src/install.js": "8fb91d6f4db0914cbc8b808ed0f6f491761d8bd9c42f8d1a4b0226e2a1795dec",
+    "src/bundle.js": "71135479b97059963424c8eca4a49f00c6d4985aeb7d16e2424b071eb0e12ff7",
+    "src/review.js": "e467b5733a96c07af5ae6d7226621917ad729a665481759ca6333f1e3978bd21",
+    "src/lockfile.js": "ae28f02c6457faf968b2e5d9c9a9e4eeb8ea5489ea96f6da2289201c32161793",
+    "src/dependency-changes.js": "901d83207222d1951ba440fd893b9c79cea297e29304f76d046a26c9bc2304fe",
+    "src/npm-range.js": "427febb8f99764b9e09306a671b6d88e8631e56d308e4cd1f4bccf244248396d",
+    "src/approval-policy.js": "9042ade5f4b42ec553a31f69e91a7f8b6f0222775c02e1b5fa7dc87df1f22bc8",
+    "ci/v2-readiness-v1/contract.json": "07cedba26192fe8930a32f41b42bbb887e8b64459c7439587c0ad772c2a0c035"
+  }
+}
