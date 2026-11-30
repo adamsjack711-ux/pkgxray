@@ -119,15 +119,22 @@ async function unpack(archive, destination, dep, limits, deadline, signal) {
 }
 async function readText(file, cap, deadline, signal) {
   remaining(deadline,signal);
+  const initial=await fs.lstat(file);
+  if(!initial.isFile()||initial.nlink!==1||await fs.realpath(file)!==file)throw new Error("Source is not a canonical single-link file");
   const handle = await fs.open(file,constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NONBLOCK || 0));
   try {
     const before = await handle.stat();
-    if (!before.isFile() || before.size > cap) throw new Error("Source file exceeds the read budget");
+    const visible=await fs.lstat(file);
+    if (!before.isFile() || before.nlink!==1 || !visible.isFile() || visible.nlink!==1 ||
+      initial.dev!==before.dev||initial.ino!==before.ino||visible.dev!==before.dev||visible.ino!==before.ino||
+      initial.size!==before.size||initial.mtimeMs!==before.mtimeMs||initial.ctimeMs!==before.ctimeMs||await fs.realpath(file)!==file) throw new Error("Source changed before inspection");
+    if(before.size>cap){const error=new Error("Source file exceeds the read budget");error.sourceByteBudget=true;throw error;}
     const buffer = Buffer.alloc(before.size+1);
     let count = 0;
     while (count < buffer.length) { remaining(deadline,signal); const read = await handle.read(buffer,count,buffer.length-count,count); if (!read.bytesRead) break; count += read.bytesRead; }
     const after = await handle.stat(), current = await fs.lstat(file);
-    if (count !== before.size || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs || current.dev !== before.dev || current.ino !== before.ino || await fs.realpath(file) !== file) throw new Error("Source changed during inspection");
+    if (count !== before.size || after.nlink!==1 || !current.isFile() || current.nlink!==1 || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs || current.dev !== before.dev || current.ino !== before.ino ||
+      current.size!==after.size||current.mtimeMs!==after.mtimeMs||current.ctimeMs!==after.ctimeMs||await fs.realpath(file) !== file) throw new Error("Source changed during inspection");
     const bytes = buffer.subarray(0,count);
     if (bytes.includes(0)) throw new Error("Binary source is not inspected as text");
     return { content:utf8.decode(bytes),bytes:count,sha256:crypto.createHash("sha256").update(bytes).digest("hex") };
@@ -135,7 +142,7 @@ async function readText(file, cap, deadline, signal) {
 }
 async function collect(root,dep,limits,budget,deadline,signal,manifest) {
   const paths = [], directories = [root], reasons = new Set();
-  const inventoryFiles=new Set(),reads=new Map();
+  const inventoryFiles=new Set(),reads=new Map(),opaque=new Set();
   let entries = 0;
   for (let index = 0; index < directories.length; index++) {
     remaining(deadline,signal);
@@ -147,14 +154,20 @@ async function collect(root,dep,limits,budget,deadline,signal,manifest) {
       else if (entry.isFile()) {
         inventoryFiles.add(relative);
         if (TEXT.test(relative) || /(?:^|\/)(?:README|LICENSE|Makefile)$/.test(relative)) paths.push({file,relative});
-        else if (NATIVE.test(relative) || (await fs.lstat(file)).mode & 0o111) reasons.add(`Unsupported binary/executable artifact: ${relative}`);
+        else if (NATIVE.test(relative) || (await fs.lstat(file)).mode & 0o111) opaque.add(relative);
       } else throw new Error("Crate extraction contains a link or special file");
     }
   }
-  const priority = file => file === "Cargo.toml" ? 0 : file === "build.rs" ? 1 : /^(?:src\/(?:lib|main)\.rs|README)/.test(file) ? 2 : 3;
+  // Only the already fully read, identity-verified root manifest authorizes
+  // admission. A later budget-limited copy never supplies configuration.
+  const cargoBuildReferences=cargoSources.createBuildReferences(manifest,{files:inventoryFiles,scope:"artifact"});
+  const targets=new Set(cargoBuildReferences.references.filter(ref=>ref.status==="pending").map(ref=>ref.target));
+  const queued=new Set(paths.map(item=>item.relative));
+  for(const target of targets)if(!queued.has(target)){paths.push({file:path.join(root,target),relative:target});queued.add(target);}
+  for(const relative of opaque)if(!targets.has(relative))reasons.add(`Unsupported binary/executable artifact: ${relative}`);
+  const priority = file => file === "Cargo.toml" ? 0 : targets.has(file) ? 1 : file === "build.rs" ? 2 : /^(?:src\/(?:lib|main)\.rs|README)/.test(file) ? 3 : 4;
   paths.sort((a,b)=>priority(a.relative)-priority(b.relative)||a.relative.localeCompare(b.relative));
   const sourceFiles = Object.create(null);
-  const cargoBuildReferences=cargoSources.createBuildReferences(manifest,{files:inventoryFiles,scope:"artifact"});
   let scannedFiles = 0, scannedBytes = 0, skippedFiles = 0;
   for (const item of paths) {
     remaining(deadline,signal);
@@ -167,7 +180,7 @@ async function collect(root,dep,limits,budget,deadline,signal,manifest) {
     } catch (error) {
       signal?.throwIfAborted();
       if (Date.now() >= deadline) throw error;
-      skippedFiles++;reads.set(item.relative,{status:"unreadable"});reasons.add(`Source could not be fully inspected: ${item.relative}`);
+      skippedFiles++;reads.set(item.relative,{status:error.sourceByteBudget?"budget":"unreadable"});reasons.add(`Source could not be fully inspected: ${item.relative}`);
     }
   }
   cargoSources.finishBuildReferences(cargoBuildReferences,reads,{artifact:true});

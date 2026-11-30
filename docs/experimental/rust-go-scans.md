@@ -176,10 +176,24 @@ normalized/case-folded declaration hashes may conservatively suppress a wrong
 language proof for already captured files. They never authorize a read, change
 reference admission or certify platform-specific path resolution.
 
-Verified Cargo artifacts retain their existing source-admission subset. Their
-manifest build references now receive a separate ledger: a custom target outside
-that subset is `artifact-not-admitted`, makes source coverage partial and cannot
-be silently reported complete. No custom artifact source admission is added.
+Verified Cargo artifacts admit supported literal custom build-source targets
+from their fully read, checksum-bound, identity-verified root manifest. Targets
+must already appear as regular files in the bounded extracted inventory and
+meet the same conservative path and sensitive-file policy as local references.
+They receive priority after `Cargo.toml`, are deduplicated against ordinary text
+files and consume the same shared source-file, total-byte and per-file ceilings.
+No budget is raised. Oversized targets are withheld rather than represented by
+prefixes; binary, malformed UTF-8, missing, linked or unsupported targets remain
+explicit partial coverage. Canonical path, inode and single-link descriptor
+checks run before and after reads; these checks do not provide an atomic
+sandbox against concurrent same-user filesystem mutation.
+
+Custom suffixes identify source bytes, not an interpreter. Native Python-, Go-
+or executable-looking target names retain the trusted native text context and
+mandatory behavior/graph holds. Collection does not compile, execute or approve
+the source, authenticate a publisher, expand workspace/alias configuration or
+establish detection accuracy. Remote reference coverage remains fixed counters
+without raw target declarations or captured source.
 
 Default local and artifact inventory also excludes credential paths such as
 `.env*`, `.npmrc`, `.pypirc`, `.cargo/credentials{,.toml}`, private-key files and

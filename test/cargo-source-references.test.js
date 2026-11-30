@@ -102,9 +102,9 @@ test("Cargo public reference counters omit source-valued paths and diagnostics l
  const safe=publicSurfaceResult({sourceFiles:{"main.rs":marker},sourceCoverage:{cargoBuildReferences:input},artifacts:[{sourceCoverage:{cargoBuildReferences:input}}],report:{findings:[]}});
  assert.ok(!JSON.stringify(safe).includes(marker));const cohort=summarize({sourceCoverage:{cargoBuildReferences:input},report:{verdict:"review"}});assert.ok(!JSON.stringify(cohort).includes(marker));
 });
-test("Cargo artifacts retain explicit holds for custom targets outside their current admission subset",async t=>{
- const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/bootstrap.payload"'),"tools/bootstrap.payload":"fn main() {}\n"}}),result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
- assert.equal(result.artifacts[0].sourceStatus,"partial");assert.equal(result.artifacts[0].sourceCoverage.cargoBuildReferences.references[0].status,"artifact-not-admitted");
+test("Cargo artifacts retain explicit holds for unsupported custom target spellings",async t=>{
+ const f=await crate(t,{files:{"Cargo.toml":manifest('build="./tools/bootstrap.payload"'),"tools/bootstrap.payload":"fn main() {}\n"}}),result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+ assert.equal(result.artifacts[0].sourceStatus,"partial");assert.equal(result.artifacts[0].sourceCoverage.cargoBuildReferences.references[0].status,"unsupported-path");
  assert.equal(result.coverage.complete,false);assert.equal(result.sourceFiles["cargo/sample@1.2.3/tools/bootstrap.payload"],undefined);
 });
 test("admitted Cargo artifact native build sources never gain Go proofs from a Go-looking suffix",async t=>{
