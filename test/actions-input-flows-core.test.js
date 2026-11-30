@@ -184,6 +184,27 @@ test("CJS and ESM relative module functions use only exact captured edges and fo
  const throwImport=run(cp+"require('./helper.js');cp.exec("+input+");",{sources:{"helper.js":"throw 'inert';"},formats:{"helper.js":"cjs"},references:[{from:"main.js",request:"./helper.js",target:"helper.js",kind:"cjs",status:"collected"}]});noFacts(throwImport);
 });
 
+test("CJS loaders preserve module-specific identity and relative ownership across aliases/exports",()=>{
+ const owner="sub/helper.cjs",base={sources:{[owner]:"module.exports=require;"},formats:{[owner]:"cjs"},references:[{from:"main.js",request:"./sub/helper.cjs",target:owner,kind:"cjs",status:"collected"}]};
+ const different=run(cp+`const other=require('./sub/helper.cjs');if(other===require)cp.exec(${input});`,base);noFacts(different);
+ assert.deepEqual(roles(run(cp+`const other=require('./sub/helper.cjs');if(other!==require)cp.exec(${input});`,base)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`const other=require;if(other===require)cp.exec(${input});`)),["shell-command"]);
+ const source=cp+"const other=require('./sub/helper.cjs');const data=other('./data.cjs');cp.exec(data.command);";
+ const options=ownedInput=>({sources:{...base.sources,"sub/data.cjs":ownedInput?`module.exports={command:${input}};`:"module.exports={command:'public'};","data.cjs":ownedInput?"module.exports={command:'public'};":`module.exports={command:${input}};`},formats:{...base.formats,"sub/data.cjs":"cjs","data.cjs":"cjs"},references:[...base.references,{from:owner,request:"./data.cjs",target:"sub/data.cjs",kind:"cjs",status:"collected"},{from:"main.js",request:"./data.cjs",target:"data.cjs",kind:"cjs",status:"collected"}]});
+ const genuine=run(source,options(true));assert.deepEqual(roles(genuine),["shell-command"]);assert.equal(genuine.facts[0].sourceFile,"sub/data.cjs");noFacts(run(source,options(false)));
+ const absent=options(false);absent.references=absent.references.filter(ref=>ref.from!==owner);const missing=run(source,absent);noFacts(missing);gap(missing,"module-edge");
+});
+
+test("builtin ESM namespace/default objects stay distinct while genuine named/default API aliases agree",()=>{
+ for(const module of ["node:child_process","node:http","node:https"]){const source=`import defaultValue,* as namespace from '${module}';`;const cpImport=module==="node:child_process"?"":"import cp from 'node:child_process';";const launch=module==="node:child_process"?"defaultValue.exec":"cp.exec";
+  noFacts(run(source+cpImport+`if(defaultValue===namespace)${launch}(${input});`,{format:"esm"}));
+  assert.deepEqual(roles(run(source+cpImport+`if(defaultValue!==namespace)${launch}(${input});`,{format:"esm"})),["shell-command"]);
+  assert.deepEqual(roles(run(source+cpImport+`if(defaultValue===namespace.default)${launch}(${input});`,{format:"esm"})),["shell-command"]);
+ }
+ const genuine=run(`import cp,* as namespace from 'node:child_process';import {exec,default as sameDefault} from 'node:child_process';if(cp.exec===namespace.exec&&exec===cp.exec&&cp===sameDefault)exec(${input});`,{format:"esm"});assert.deepEqual(roles(genuine),["shell-command"]);
+ const readonly=run(`import * as namespace from 'node:child_process';namespace.exec=()=>{};namespace.exec(${input});`,{format:"esm"});noFacts(readonly);gap(readonly,"api-rebinding");
+});
+
 test("ESM dependencies are evaluated before textually earlier sinks and exports do not cross snapshots",()=>{
  const source=`import {exec} from 'node:child_process';exec(${input});import './missing.mjs';`;
  const missing=run(source,{format:"esm"});noFacts(missing);gap(missing,"module-edge");
