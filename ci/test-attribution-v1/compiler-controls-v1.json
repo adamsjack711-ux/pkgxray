@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "contractId": "test-attribution-compiler-controls-v1",
+  "scope": "Benign copied-input compiler controls only. Not product specimens, users, actual source-provider authentication or readiness qualification. Originals never changed.",
+  "population": {
+    "primaryPerRepeat": 26,
+    "collectorPerRepeat": 12,
+    "supportPerRepeat": 14,
+    "repeats": 3
+  },
+  "invariants": [
+    "Exact frozen case memberships and expected objects; strict typed numeric and boolean outcomes, no skips",
+    "All three cohorts bind exactly the reviewed 13-file component and immutable core build",
+    "All real command phases bind exact args, UTC chronology, exit, raw stdout/stderr and reports",
+    "No inferred external users; no dataset registration or promotion",
+    "All artifacts retained with SHA256 attachments and re-read before final write"
+  ],
+  "cases": [
+    {
+      "id": "ATTR-CC001",
+      "fixture": "valid",
+      "mutation": "Exact reviewed current component with three complete primary/collector/support cohorts",
+      "expected": "accept"
+    },
+    {
+      "id": "ATTR-CC002",
+      "fixture": "missing-case",
+      "mutation": "Remove one primary case",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC003",
+      "fixture": "duplicate-case",
+      "mutation": "Replace a primary ID with duplicate",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC004",
+      "fixture": "extra-case",
+      "mutation": "Append an unexpected primary case",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC005",
+      "fixture": "forged-actual",
+      "mutation": "Set an actual count contrary to expected and leave passed true",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC006",
+      "fixture": "invalid-adapter",
+      "mutation": "Substitute retained invalid mock baseline report",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC007",
+      "fixture": "mixed-component",
+      "mutation": "Alter one cohort component fingerprint",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC008",
+      "fixture": "wrong-build",
+      "mutation": "Alter one source build identity",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC009",
+      "fixture": "changed-contract",
+      "mutation": "Alter a frozen contract digest binding",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC010",
+      "fixture": "external-io",
+      "mutation": "Set a reported forbidden IO count positive",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC011",
+      "fixture": "support-exit",
+      "mutation": "Change actual support phase exit to failure",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC012",
+      "fixture": "support-output",
+      "mutation": "Alter support raw output bytes",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC013",
+      "fixture": "missing-attachment",
+      "mutation": "Delete a bound phase/report input",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC014",
+      "fixture": "fake-completeness",
+      "mutation": "Set incomplete collector actual.complete true",
+      "expected": "reject"
+    },
+    {
+      "id": "ATTR-CC015",
+      "fixture": "stale-phase-time",
+      "mutation": "Set phase completion before its start",
+      "expected": "reject"
+    }
+  ]
+}
