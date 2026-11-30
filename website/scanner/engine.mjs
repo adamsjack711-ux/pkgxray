@@ -10000,7 +10000,7 @@ function auditFiles(files, findings, evidence,textOnlySourceFiles=new Set()) {
   const pythonModules = behaviorFiles.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
   if(behaviorFiles.length!==files.length)findings.push({severity:"medium",category:"unsupported-behavior",file:"SOURCE_CONTEXT",
     snippet:`${files.length-behaviorFiles.length} captured source file(s) receive language-neutral text checks only`,
-    rationale:"Trusted collector context identifies native build-source candidates. Their suffixes do not establish Python, JavaScript or package lifecycle execution; native behavior remains unmodeled."});
+    rationale:"Trusted collector context limits these captured source candidates to language-neutral text checks. Their names or contents do not independently establish Python, JavaScript, package lifecycle or other runtime authority; behavior outside the separately modeled collector scope remains unverified."});
   if (pythonModules.length || evidence?.ecosystem === "PyPI") {
     findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0]?.path || "PYTHON_ARTIFACT",
       snippet: pythonModules.length ? `${pythonModules.length} Python source file(s) require behavioral review` : "Python artifact behavior requires review even without collected .py modules",
