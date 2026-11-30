@@ -413,6 +413,23 @@ are supported within the same bounds; unawaited async interleaving, unknown
 callbacks, recursion/cycles and unmodeled calls retain gaps. Literal replacement
 removes input provenance. No absence of a fact means a value is safe.
 
+Raw-input truth, strict equality and type constraints intersect on immutable
+value identities, including aliases and stored predicates. Symbolic transformed
+outputs may flow directly to supported sinks, but predicates over them retain
+an `unknown-transform` hold unless an exact literal/type/truth invariant is
+known. The evaluator does not infer backward or pure-term relations for repeated
+trim, case conversion, concatenation or JSON expressions. Symbolic nullish and
+default-value splits also retain a hold; exact primitive and known non-nullish
+cases remain supported. These limitations were declared before any original
+case evaluation of this slice.
+
+Known NUL/control/wide-character constraints survive string transformations.
+Trim conservatively retains these constraints; symbolic JSON/case-transformed
+headers remain unresolved when the supported ByteString validation cannot be
+established. Unary BigInt coercion is held rather than treated as Number
+conversion. These gaps qualify conditional request facts and do not establish
+general JavaScript path feasibility or native request success.
+
 All retained facts are conditional `may` relationships and medium review signals:
 
 | Argument role | Supported request family | Negative distinction |
