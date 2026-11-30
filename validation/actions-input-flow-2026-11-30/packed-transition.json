@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "packed-scanner-update-rollback",
+  "previousBuildId": "5421cdb0091ed81c4ff56fd36a759a62cccf8e1f404f07fcc24e9cea1fb6abc3",
+  "candidateBuildId": "7f0b6cad67578e34431f81e0584b50469e0acc8c9ca1dd79a9a8770c1068b2bf",
+  "cases": [
+    {
+      "id": "actions-root",
+      "previousVerdict": "review",
+      "candidateVerdict": "review",
+      "staticReportChanged": false,
+      "rollbackFullReportAndAuthorizationMatched": true,
+      "installationAuthorized": false
+    },
+    {
+      "id": "actions-interpolation",
+      "previousVerdict": "block",
+      "candidateVerdict": "block",
+      "staticReportChanged": false,
+      "rollbackFullReportAndAuthorizationMatched": true,
+      "installationAuthorized": false
+    },
+    {
+      "id": "cargo-stdout",
+      "previousVerdict": "review",
+      "candidateVerdict": "review",
+      "staticReportChanged": true,
+      "rollbackFullReportAndAuthorizationMatched": true,
+      "installationAuthorized": false
+    },
+    {
+      "id": "cargo-write",
+      "previousVerdict": "review",
+      "candidateVerdict": "review",
+      "staticReportChanged": true,
+      "rollbackFullReportAndAuthorizationMatched": true,
+      "installationAuthorized": false
+    },
+    {
+      "id": "cargo-command",
+      "previousVerdict": "review",
+      "candidateVerdict": "review",
+      "staticReportChanged": true,
+      "rollbackFullReportAndAuthorizationMatched": true,
+      "installationAuthorized": false
+    }
+  ],
+  "originalFixtureFilesUnchanged": 9,
+  "liveJev": false,
+  "targetCodeExecuted": false,
+  "published": false,
+  "limitations": [
+    "Five inert SDK compatibility cases on this host only; no ecosystem accuracy or other-platform claim.",
+    "Caller must separately verify both trusted scanner archives and enforce the deny-all child boundary.",
+    "This exercises runtime replacement and restoration; no production service or published version was changed."
+  ],
+  "previousSourceRevision": "ad1351f61db1643c6c893beafd6fdf7429473e3a",
+  "candidateSourceRevision": "6179fa532d368943ef2918cacec541db0bbe86c2",
+  "previousArchiveSha256": "828b935d8f2fe5ad99b1de73603c54b8b9486008482b74df24a35d815ec94584",
+  "candidateArchiveSha256": "576248e9d4d972f02d335e785bab3e453968d2d96b02403747bcef65bdc47364",
+  "bothRuntimeRootsFromVerifiedPackedArchives": true,
+  "deniedAttempts": 0,
+  "trustedScannerArchiveExtractions": 2,
+  "host": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v26.8.2"
+  },
+  "recordedAt": "2026-11-30T19:03:26.915Z"
+}
