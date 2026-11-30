@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "status": "additive-controls-frozen-before-v1.1-closure-fixes",
+  "originalMatricesUnchanged": true,
+  "inputs": {
+    "cases-v1.json": "323b02c5da3d2c1a970ab25076ab8c73ced97f3fe2c3d1124000a04f239f267e",
+    "refusals-v1.json": "89492def62110351c761e733a8d6ce2a16c8bd4a4c3ca312209e5d0f7abb014e",
+    "contract-v1.json": "017bf2682f036ec40d7ce84b4406eca78d4b55801d2594a07ce10d1e13a1bfef",
+    "compare-controls-v1.1.json": "3e443374ee10f89a7cadaa2e5eb62b170ff9654a6a03a76d82e74a261786eb85"
+  },
+  "expected": {
+    "positivePerRun": 206,
+    "refusalPerRun": 17,
+    "totalPerRun": 223,
+    "baselineRuns": 1,
+    "candidateRuns": 3,
+    "candidatePositiveObservations": 618,
+    "candidateRefusalObservations": 51
+  },
+  "checks": [
+    "Selected source CID/BID and independently hashed complete retained source",
+    "Full real child stdout/stderr/args/exit and original UTC bindings; raw source/marker/mount/network/exec evidence",
+    "Actual Ed25519 signature with independent public trust; full source/input/policy/feed/archived bytes bindings",
+    "Archive tar manifest against independent frozen-model fields, never a generator-returned hash as sole oracle",
+    "Complete physical graph sets and graph/change/edge-delta oracles, not production-derived expected data",
+    "All16source refusals plus actual authenticated missing-rule partial-review control mandatory",
+    "No private keys persisted; no install approval; no provider calls"
+  ],
+  "controls": [
+    {
+      "id": "valid",
+      "expected": "accept",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "altered-archive",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "missing-archive",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "altered-snapshot-signature",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "wrong-signed-source",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "altered-project-bytes",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "wrong-edge-target",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "wrong-edge-version",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "missing-graph-node",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "wrong-change",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "wrong-process-reason",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "missing-process-utc",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "future-process-utc",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "cleared-policy-hold",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "missing-required-refusal",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "missing-protected-source",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "extra-package-exec",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "missing-attachment",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "altered-attachment",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "matrix-cases-and-sidecar",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "matrix-refusals-and-sidecar",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "matrix-contract-and-sidecar",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "matrix-compare-and-sidecar",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "compare-before-both-producers",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "compare-before-after-producer",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "child-outside-outer-window",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-stdout-altered",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-stdout-missing",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-stderr-altered",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-launcher-args",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-image",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-network-flag",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-mount-plan",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "control-row-skipped",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "control-counter-bool",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-exit-bool",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    },
+    {
+      "id": "outer-combined-no-logs",
+      "expected": "refuse",
+      "storedPassedFlagsRemainTrue": true
+    }
+  ],
+  "trustLimits": [
+    "Trusted local measurement host/operator, not hardware attestation against malicious measurement operator",
+    "One Linux pinned fixture pipeline; no arbitrary malware, hosted PR rollout, npm install compatibility or Socket parity claim",
+    "Historical run/signature times do not renew current trust or authorize installs"
+  ],
+  "originalContractSha256": "ca9661b449e0617ea33199df51522a02081d91bcc60c159fa4f98000b497a353",
+  "original19ControlsUnchanged": true,
+  "peerPreFixRepros": [
+    "GRAPH021 compare-start=end2000 withmatchingrow andvalidsig/source/archive acceptedbyv1",
+    "OuterargsINERT-WRONG-LAUNCHER/imageINERT-WRONG-IMAGE/networkNonefalse/hashzeros/noouterlogs acceptedbyv1"
+  ],
+  "newRequirements": [
+    "Matrixbytes must match immutable originalcontract values aswell as adjacent sidecars",
+    "Each child inside actual outer execution window; beforeproducer finishes before afterproducer; comparison starts after both finish",
+    "Outer stdout/stderr actual bytes and hashes, exact recorded launch/mount/image/network contract",
+    "Every copiedcontrol row explicitly skippedfalse; exacttyped counters/outerexit"
+  ]
+}
