@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "scope": "Benign copied input/byte-consistency controls, no packageexecution or originalrawmutation. Same146ledger/8metrics only; source/roots are explicit.",
+  "executedAt": "2026-11-30T03:07:49.718863+00:00",
+  "publisherSha256": "3e8be4f4d9f3cfbb869f908670e23b0b8d1b53385622623da93b2663d74358ef",
+  "testSha256": "ce43302added9d39796e8f77de4de56c7b5e9a94e0b8b4c480d732a952b60608",
+  "contractSha256": "bb4d1820b671c5e62926979f50215a4f5e2318954f638a19b80398e8862ab958",
+  "passed": 19,
+  "total": 19,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "BASE8-CC001",
+      "variant": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "skipped": false,
+      "reason": null
+    },
+    {
+      "id": "BASE8-CC002",
+      "variant": "storage-as-runtime",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Explicit source topology"
+    },
+    {
+      "id": "BASE8-CC003",
+      "variant": "wrong-source-evaluation",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Source or approval claim"
+    },
+    {
+      "id": "BASE8-CC004",
+      "variant": "missing-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Metric population"
+    },
+    {
+      "id": "BASE8-CC005",
+      "variant": "duplicate-snapshot",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Source snapshot set"
+    },
+    {
+      "id": "BASE8-CC006",
+      "variant": "wrong-report-sha",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Original source binding"
+    },
+    {
+      "id": "BASE8-CC007",
+      "variant": "provisional-boundary",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual public readset bytes changed"
+    },
+    {
+      "id": "BASE8-CC008",
+      "variant": "missing-required-check",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual public readset bytes changed"
+    },
+    {
+      "id": "BASE8-CC009",
+      "variant": "optional-reason",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual public readset bytes changed"
+    },
+    {
+      "id": "BASE8-CC010",
+      "variant": "hidden-skip",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual public readset bytes changed"
+    },
+    {
+      "id": "BASE8-CC011",
+      "variant": "signature-failure",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Signature coverage"
+    },
+    {
+      "id": "BASE8-CC012",
+      "variant": "installed-bytes",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual public readset bytes changed"
+    },
+    {
+      "id": "BASE8-CC013",
+      "variant": "missing-public-input",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Missing/nonregular public input"
+    },
+    {
+      "id": "BASE8-CC014",
+      "variant": "private-key-material",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Private key material"
+    },
+    {
+      "id": "BASE8-CC015",
+      "variant": "end-reread",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual public readset bytes changed"
+    },
+    {
+      "id": "BASE8-CC016",
+      "variant": "changed-stdout",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual command log bytes changed"
+    },
+    {
+      "id": "BASE8-CC017",
+      "variant": "wrong-command",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual command labels/argv/cwd differ"
+    },
+    {
+      "id": "BASE8-CC018",
+      "variant": "wrong-cwd",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Actual command labels/argv/cwd differ"
+    },
+    {
+      "id": "BASE8-CC019",
+      "variant": "wrong-wrapper-sha",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Consumed wrapper/program source changed"
+    }
+  ]
+}

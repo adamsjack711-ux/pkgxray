@@ -1,0 +1,41 @@
+{
+  "suiteVersion": "npm-bundle-regressions-v1.1.0",
+  "frozenBeforeFix": true,
+  "extendsWithoutChanging": "matrix-v1.json",
+  "cases": [
+    {
+      "id": "verify-bundle-revoked",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "revoke canonical signed payload identity in independently supplied trust",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    },
+    {
+      "id": "verify-bundle-revoked-reformatted",
+      "stage": "verify",
+      "fixture": "transitive",
+      "setup": "revoke canonical signed payload identity, then reformat JSON whitespace without changing signed claims",
+      "command": "verify",
+      "jevMode": "off",
+      "expected": {
+        "exitCode": 3,
+        "reason": "BUNDLE_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "baselineStrategy": "bundle-unsupported"
+    }
+  ]
+}

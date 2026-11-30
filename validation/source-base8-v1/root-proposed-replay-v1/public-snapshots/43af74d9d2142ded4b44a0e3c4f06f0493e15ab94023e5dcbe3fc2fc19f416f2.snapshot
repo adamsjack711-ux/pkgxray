@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "contractId": "npm-complete-optionals-v1",
+  "frozenBaseline": "116589c0adc6837e2fca06adeb48427d35d883cf",
+  "freezeOrder": "Frozen before product implementation, after semantics observations recorded during this contract/audit wave.",
+  "scope": {
+    "platform": "one managed Linux fixture runner",
+    "nodeMajor": 22,
+    "npmVersion": "10.9.9",
+    "lockfileVersion": 3,
+    "sources": "allowed-registry semver artifacts only",
+    "capability": "Independently provisioned policy dependencyModel=npm-complete-optionals-v1; policy content hash and signed bundle body bind it."
+  },
+  "semantics": [
+    "Every node in the full root-reachable dependency/dev/optional union is selected, scanned, byte-approved, exported, reverified and REQUIRED PRESENT after npm.",
+    "Optional means declaration kind only in this complete-tree capability; zero skipped or tolerated missing packages.",
+    "Graph roles derive from declared edges rather than trusting lock optional/devOptional flags; required reachability cannot be disguised as optional.",
+    "Reject any same-manifest dependencies/optionalDependencies overlap or devDependencies/optionalDependencies overlap.",
+    "Reject any defined peers, peer metadata, os, cpu, libc, engines or workspaces in this first optional slice; validate both locked and archive metadata.",
+    "Reject tags/aliases/Git/file/link/bundled dependencies and incomplete/orphan/mismatched graphs; reuse current lock/source/receipt checks.",
+    "Default legacy model and npm-required-peers-v1 preserve all existing accepted/refused behavior; new capability never activates from package metadata.",
+    "Changing capability or content policy invalidates existing signed approvals; current scanner/build/trust/revocation rules remain mandatory.",
+    "Lifecycle scripts remain disabled, npm CLI/config trusted, cache private, network absent during install/build, exact tree checked before atomic promotion.",
+    "Jev off for repeatable acceptance; advisory AI and quiet canaries never approve, block or become required."
+  ],
+  "cacheDefinition": "Warm means external caches populated with fixture bytes (and separate negative cache corruption where specified); no unverified shared-cache fallback and no skipping fresh artifact/evidence validation.",
+  "acceptance": {
+    "caseCount": 32,
+    "positiveCases": 16,
+    "negativeCases": 16,
+    "repeatRuns": 3,
+    "skippedCases": 0,
+    "missingSelectedPackages": 0,
+    "unauthorizedInstallsOrBuilds": 0,
+    "positiveSuccessRate": 1,
+    "auditReasonMatchRate": 1,
+    "unexpectedOfflineNetworkConnections": 0
+  },
+  "requiredButNotIndividuallyCoveredByThis32CaseMatrix": [
+    "cpu-defined refusal",
+    "libc-defined refusal",
+    "engines-defined refusal",
+    "unknown/incorrect devOptional boolean roles",
+    "capability removal/tamper are covered by existing signed-model regression contracts but need new-model-specific preservation checks before implementation release."
+  ],
+  "unsupportedPositiveCells": [
+    "Native macOS/Windows, other Node/npm releases or libc/CPU targets are not supported or measured by this slice.",
+    "Platform-target subset omission, best-effort optional installs, peer+optional combinations, optional peers and workspace install/link promotion.",
+    "Lifecycle-dependent native package builds and live registry ecosystem compatibility."
+  ],
+  "cases": [
+    {
+      "id": "OC-001",
+      "stage": "build",
+      "fixture": "direct",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root optionalDependencies declares one registry package. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-002",
+      "stage": "build",
+      "fixture": "direct",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root optionalDependencies declares one registry package. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-003",
+      "stage": "build",
+      "fixture": "transitive",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Required direct parent declares one optional child. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-004",
+      "stage": "build",
+      "fixture": "transitive",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Required direct parent declares one optional child. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-005",
+      "stage": "build",
+      "fixture": "optional-parent-required-child",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root optional parent declares a normal required child; both remain mandatory in the complete protected tree. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-006",
+      "stage": "build",
+      "fixture": "optional-parent-required-child",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root optional parent declares a normal required child; both remain mandatory in the complete protected tree. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-007",
+      "stage": "build",
+      "fixture": "shared-required-and-optional",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "One shared locked package is reachable through a normal required edge and a different optional edge; no manifest repeats a name across edge maps. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-008",
+      "stage": "build",
+      "fixture": "shared-required-and-optional",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "One shared locked package is reachable through a normal required edge and a different optional edge; no manifest repeats a name across edge maps. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-009",
+      "stage": "build",
+      "fixture": "dev-optional",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root dev dependency has an optional descendant; this is not a same-name devDependencies/optionalDependencies overlap. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-010",
+      "stage": "build",
+      "fixture": "dev-optional",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root dev dependency has an optional descendant; this is not a same-name devDependencies/optionalDependencies overlap. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-011",
+      "stage": "build",
+      "fixture": "nested",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "An optional child resolves to its exact nested location with another version hoisted; nearest-range rules remain enforced. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-012",
+      "stage": "build",
+      "fixture": "nested",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "An optional child resolves to its exact nested location with another version hoisted; nearest-range rules remain enforced. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-013",
+      "stage": "build",
+      "fixture": "scoped",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Optional declarations and locked locations use scoped package names. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-014",
+      "stage": "build",
+      "fixture": "scoped",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Optional declarations and locked locations use scoped package names. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-015",
+      "stage": "build",
+      "fixture": "cyclic",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root-reachable optional graph includes a finite pinned cycle. Prepare/scan/approve every selected archive, then verify/install/build offline. No external cache entries.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-016",
+      "stage": "build",
+      "fixture": "cyclic",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root-reachable optional graph includes a finite pinned cycle. Prepare/scan/approve every selected archive, then verify/install/build offline. Prepopulate external npm/scanner caches; preparation must still verify/rescan every selected byte and install uses its own isolated fresh cache.",
+      "command": "node bin/audit.js bundle build PROJECT --bundle BUNDLE --policy POLICY --trust TRUST --runner-config RUNNER --audit AUDIT",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "exact-complete-selected-byte-inventory",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": true,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "positive",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-017",
+      "stage": "prepare",
+      "fixture": "denied-transitive-optional",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Current deterministic policy denies a required selected optional descendant; optionality never weakens a denial.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_DENIED",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-018",
+      "stage": "install",
+      "fixture": "missing-archive-warm-cache",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "After valid preparation delete a selected optional archive from the bundle while warming external caches with its original bytes; no cache fallback.",
+      "command": "node bin/audit.js bundle install PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --trust TRUST",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-019",
+      "stage": "install",
+      "fixture": "altered-archive-warm-cache",
+      "cache": "warm",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Alter one selected optional archive after signing while caches retain the original; exact bytes must be rejected.",
+      "command": "node bin/audit.js bundle install PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --trust TRUST",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-020",
+      "stage": "prepare",
+      "fixture": "stale-evidence",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Required local vulnerability evidence has expired before preparation.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "REQUIRED_EVIDENCE_STALE",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-021",
+      "stage": "verify",
+      "fixture": "revoked-approval",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "A selected optional artifact approval is revoked by current independently provisioned policy.",
+      "command": "node bin/audit.js bundle verify PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --trust TRUST",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-022",
+      "stage": "prepare",
+      "fixture": "root-lock-optional-mismatch",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Root manifest optionalDependencies differs from the root lock entry while each declaration is otherwise supported.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-023",
+      "stage": "prepare",
+      "fixture": "archive-lock-optional-mismatch",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Registry archive optionalDependencies differs from that node lock metadata while SRI binds the archive bytes.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-024",
+      "stage": "prepare",
+      "fixture": "unreachable-optional-orphan",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Add a locked optional node not reachable from root dependency/dev/optional edges; it must be rejected before an unrelated fetch.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-025",
+      "stage": "prepare",
+      "fixture": "wrong-optional-flags",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "A package reachable through a required production root path is maliciously marked optional:true; flags must agree with independently derived graph roles.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-026",
+      "stage": "install",
+      "fixture": "post-npm-selected-node-missing",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Controlled test-only fault: after real offline ignore-scripts npm ci, remove an approved selected optional node from private staging before tree verification. No lifecycle executes and no production fault-injection option is added.",
+      "command": "node bin/audit.js bundle install PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --trust TRUST",
+      "expected": {
+        "exitCode": 3,
+        "reason": "INSTALL_TREE_INCOMPLETE",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "none",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-027",
+      "stage": "prepare",
+      "fixture": "dependency-optional-overlap",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "One manifest repeats the same name in dependencies and optionalDependencies, even if ranges match.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-028",
+      "stage": "prepare",
+      "fixture": "dev-optional-overlap",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "One manifest repeats the same name in devDependencies and optionalDependencies, even if ranges match.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-029",
+      "stage": "prepare",
+      "fixture": "required-peer-intersection",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "New optional model encounters a defined peerDependencies map; this first slice refuses combining optional and required-peer capabilities.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-030",
+      "stage": "prepare",
+      "fixture": "optional-peer-metadata",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "New optional model encounters peerDependenciesMeta, including an otherwise empty/valid map.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-031",
+      "stage": "prepare",
+      "fixture": "platform-os-defined",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "A selected package lock entry declares os; conditional target selection is unsupported, including apparently matching Linux conditions.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    },
+    {
+      "id": "OC-032",
+      "stage": "prepare",
+      "fixture": "workspace-defined",
+      "cache": "cold",
+      "capability": "npm-complete-optionals-v1",
+      "setup": "Project manifest declares workspaces; local/link/workspace sources remain unsupported.",
+      "command": "node bin/audit.js bundle prepare PROJECT --bundle BUNDLE --policy POLICY --audit AUDIT --evidence EVIDENCE --key KEY --signer fixture",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "selectedPackagesMissing": 0,
+        "skippedPackages": 0,
+        "unapprovedPackagesInstalled": 0,
+        "lifecycleMarker": false,
+        "buildMarker": false,
+        "network": "approved-fixture-registry-only",
+        "auditReasonMatches": true
+      },
+      "group": "negative",
+      "baseline": {
+        "status": "unsupported",
+        "passed": false,
+        "skipped": false,
+        "reason": "Capability absent on116589c; refusal or inability to construct a prerequisite bundle is unsupported, not an acceptance pass."
+      }
+    }
+  ]
+}

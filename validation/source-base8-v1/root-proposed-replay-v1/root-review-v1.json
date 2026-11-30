@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-30T03:13:11.908211+00:00",
+  "decision": "Approve bounded source788 base8 evidence semantics; registration and release approval not yet performed",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "storageRootRemainsHistoricalBuild": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "rootReplayCommand": [
+    "python3",
+    "ci/source-base8-v1/publish.py",
+    "validation/source-base8-v1/qualified-run-v1",
+    "validation/source-base8-v1/compiler-controls-final-v1.json",
+    "validation/source-base8-v1/root-proposed-replay-v1"
+  ],
+  "rootReplayExit": 0,
+  "sameOriginalPublicInputs": 16364,
+  "sameAllMetricFieldsExceptOutputSnapshotPaths": true,
+  "metrics": [
+    {
+      "metricId": "unauthorized-installs",
+      "rows": 183,
+      "valueSum": 0,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "26eaf3b5a40c9805b8a5834c8704839a12f9e83a6c626fae4dba415e720bb0bc",
+      "attachments": 6942
+    },
+    {
+      "metricId": "approved-installs",
+      "rows": 138,
+      "valueSum": 138,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "dfa93d40c171c0b3b3d79f7c34e264fc271aef51c8ab950bd99e9e4b623e5732",
+      "attachments": 6942
+    },
+    {
+      "metricId": "audit-reasons",
+      "rows": 321,
+      "valueSum": 321,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "8c79f686294eb48aef5281f90ae9822fe5812426863a8879f2d57e0c4c75c47c",
+      "attachments": 6942
+    },
+    {
+      "metricId": "offline-network-attempts",
+      "rows": 183,
+      "valueSum": 0,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "56a10276b6a05e942f17d43d2e6bf6f0466d79f1efae68b32583eac7591d7942",
+      "attachments": 6942
+    },
+    {
+      "metricId": "protected-lifecycle-executions",
+      "rows": 321,
+      "valueSum": 0,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "651df352647675781b0410c65fdb3079d9926b9cbb7e27ff3939e6be5da5b6c7",
+      "attachments": 6942
+    },
+    {
+      "metricId": "required-hosted-calls-offline",
+      "rows": 183,
+      "valueSum": 0,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "cd815cd402283ddb8fcdc83af2b273ad42d07bf72cfbee18f6b6c102ce6fd36d",
+      "attachments": 6942
+    },
+    {
+      "metricId": "inventory-coverage",
+      "rows": 186,
+      "valueSum": 186,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "ee39e0ce49191dfb3cd31ced136811911039e7b59879001f149e74eb2aee8b7f",
+      "attachments": 6942
+    },
+    {
+      "metricId": "trust-tampering-rejection",
+      "rows": 120,
+      "valueSum": 120,
+      "semanticRecordEqual": true,
+      "rootRecordSha256": "b3424d527246b7bd777f6251326f1c685b4fdfdfa1312c638f95f27e7418d52a",
+      "attachments": 6942
+    }
+  ],
+  "compilerControls": {
+    "passed": 19,
+    "total": 19,
+    "skipped": 0
+  },
+  "rawCasesRequired": 438,
+  "byteChecks": {
+    "inventory": "186/186",
+    "trust": "120/120",
+    "signatures": {
+      "valid": 282,
+      "expectedInvalid": 9,
+      "total": 291
+    }
+  },
+  "reviewRoles": {
+    "root": "Reviewed explicit storage/runtime split, unchanged populations, byte/source/crypto/tree checks, raw-boundary closure, actual-command/log fix and independent publisher replay. Agent-team review, not external validation.",
+    "detection_quality": "Authored versioned verifier/compiler/publisher and controls; no runtime source change."
+  },
+  "limits": [
+    "Raw438 observations and146-case ledger retain original expectations/exclusions; selected current runtime hashed independently, no BUILD_ID override or old source relabel.",
+    "Original historical launcher/storage paths retained as provenance; snapshot copies are not new captures.",
+    "Three actual readonly checker/compiler captures retained with actual UTC/exits; required consumed programs/wrapper/argv/cwd and six stdout/stderr logs bound. Unconsumed publisher/control source dictionary entries not claimed executed by historical capture.",
+    "Original changed-stdout false pass retained; additive frozen controls close proof-publication gap, not product install behavior.",
+    "One configured Linuxarm64 Node22 inert fixture runner; no external detection labels, package harmlessness, native portability or Socket parity.",
+    "No private keys, paid/live calls, install authorizations, publication or deployment are granted by this review."
+  ]
+}
