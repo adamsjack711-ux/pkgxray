@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent retained-data checker controls on deep copies; no new VM/sample execution, no original mutations.",
+  "checkerSha256": "f0698bc365d42f7341ddec8e1c8a93025569f29a2bed51ba888ec41e124cb423",
+  "passed": 10,
+  "total": 10,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "error": null,
+      "skipped": false
+    },
+    {
+      "variant": "archive-altered",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Archive bytes",
+      "skipped": false
+    },
+    {
+      "variant": "nonce-altered",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Input capture",
+      "skipped": false
+    },
+    {
+      "variant": "nic-enabled",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "QEMU boundary configuration",
+      "skipped": false
+    },
+    {
+      "variant": "writable-root-disk",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Readonly block devices",
+      "skipped": false
+    },
+    {
+      "variant": "missing-guest-frame",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "One complete actual guest frame",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-source",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Source binding",
+      "skipped": false
+    },
+    {
+      "variant": "cleanup-missing",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Actual process cleanup",
+      "skipped": false
+    },
+    {
+      "variant": "quiet-approved",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Quiet canary never approval",
+      "skipped": false
+    },
+    {
+      "variant": "contradictory-quiet-interruption",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "error": "Interrupted control",
+      "skipped": false
+    }
+  ]
+}

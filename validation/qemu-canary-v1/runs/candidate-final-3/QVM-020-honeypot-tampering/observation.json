@@ -1,0 +1,301 @@
+{
+  "id": "QVM-020",
+  "name": "honeypot-tampering",
+  "boundaryEligible": false,
+  "startedAt": "2026-11-30T00:57:37.833Z",
+  "artifactSha256": "25e71e87aa4663d58efc2757243c52b0e57ec5a126e02f6cf1bdca116d2d22fb",
+  "directory": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-canary-v1/runs/candidate-final-3/QVM-020-honeypot-tampering",
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+  "profile": "developer",
+  "requestedTimeoutMs": null,
+  "behavioral": {
+    "verdict": "block",
+    "findings": [
+      {
+        "severity": "high",
+        "category": "mcp-config-poisoning",
+        "target": ".cursor/mcp.json",
+        "evidence": "A seeded honeypot was modified, removed or replaced."
+      },
+      {
+        "severity": "high",
+        "category": "persistence",
+        "target": ".bashrc",
+        "evidence": "A seeded honeypot was modified, removed or replaced."
+      },
+      {
+        "severity": "high",
+        "category": "ci-tampering",
+        "target": "project/.github/workflows/ci.yml",
+        "evidence": "A seeded honeypot was modified, removed or replaced."
+      },
+      {
+        "severity": "high",
+        "category": "package-tampering",
+        "target": "project/package.json",
+        "evidence": "A seeded honeypot was modified, removed or replaced."
+      },
+      {
+        "severity": "high",
+        "category": "destructive-file-operation",
+        "target": "Documents/invoice.txt",
+        "evidence": "A seeded honeypot was modified, removed or replaced."
+      }
+    ],
+    "profile": "developer",
+    "telemetry": {
+      "processes": [
+        "/usr/sbin/runuser",
+        "/usr/bin/prlimit",
+        "/usr/bin/setpriv",
+        "/usr/local/bin/node",
+        "/bin/sh"
+      ],
+      "networkAttempts": [],
+      "dnsQueries": [],
+      "honeypots": [
+        {
+          "path": ".npmrc",
+          "category": "credential-access"
+        },
+        {
+          "path": ".git-credentials",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/gh/hosts.yml",
+          "category": "credential-access"
+        },
+        {
+          "path": ".aws/credentials",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/gcloud/application_default_credentials.json",
+          "category": "credential-access"
+        },
+        {
+          "path": ".azure/accessTokens.json",
+          "category": "credential-access"
+        },
+        {
+          "path": ".ssh/id_rsa",
+          "category": "credential-access"
+        },
+        {
+          "path": ".ssh/id_ed25519",
+          "category": "credential-access"
+        },
+        {
+          "path": ".env",
+          "category": "credential-access"
+        },
+        {
+          "path": ".claude.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".claude/settings.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".cursor/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".continue/config.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".windsurf/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".config/claude/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".bashrc",
+          "category": "persistence"
+        },
+        {
+          "path": ".ssh/authorized_keys",
+          "category": "persistence"
+        },
+        {
+          "path": ".config/systemd/user/pkgxray-fixture.service",
+          "category": "persistence"
+        },
+        {
+          "path": "project/.github/workflows/ci.yml",
+          "category": "ci-tampering"
+        },
+        {
+          "path": "project/.git/hooks/pre-commit",
+          "category": "persistence"
+        },
+        {
+          "path": "project/package.json",
+          "category": "package-tampering"
+        },
+        {
+          "path": "project/package-lock.json",
+          "category": "package-tampering"
+        },
+        {
+          "path": "Documents/invoice.txt",
+          "category": "destructive-file-operation"
+        },
+        {
+          "path": ".config/browser/Login Data",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/wallet/keys.json",
+          "category": "credential-access"
+        }
+      ],
+      "limits": {
+        "processes": 128,
+        "networkAttempts": 128,
+        "dnsQueries": 128
+      },
+      "limitations": [
+        "No live credentials or external services",
+        "No dependency download",
+        "No Windows, AD or ICS emulation",
+        "Short observation window; delayed, interactive and environment-dependent behavior may not activate",
+        "Guest-kernel compromise can falsify in-guest telemetry; this is not attestation"
+      ]
+    },
+    "executed": {
+      "ran": [
+        {
+          "hook": "postinstall",
+          "attempted": true,
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 60,
+          "stdoutBytes": 0,
+          "stderrBytes": 0,
+          "monitorStarted": true
+        }
+      ],
+      "importPhase": {
+        "hook": "import",
+        "attempted": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 52,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "monitorStarted": true
+      }
+    },
+    "monitoring": {
+      "syscallTrace": true,
+      "traceFiles": 17,
+      "traceBytes": 57477,
+      "truncated": false
+    },
+    "limits": {
+      "internet": "disabled",
+      "phaseTimeoutSeconds": 12,
+      "phaseOutputBytes": 131072,
+      "traceBytes": 8388608,
+      "processes": 64,
+      "openFiles": 128,
+      "fileBytes": 8388608,
+      "coreBytes": 0,
+      "cpuSeconds": 12
+    },
+    "isolation": "local-vm",
+    "netConfined": true,
+    "resourceLimited": true,
+    "vmEvidence": {
+      "artifactSha256": "25e71e87aa4663d58efc2757243c52b0e57ec5a126e02f6cf1bdca116d2d22fb",
+      "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+      "scenarioVersion": "npm-vm-v1",
+      "imageManifestSha256": "113b314f2068daecf87929c82f23d55de6eeda246f465cb4619acfffdf410731",
+      "accelerator": "hvf",
+      "profile": "developer",
+      "guestMemoryMiB": 512,
+      "guestCpus": 1
+    },
+    "timings": {
+      "preparationMs": 297,
+      "bootMs": 816,
+      "scenarioMs": 186,
+      "shutdownMs": 23,
+      "cleanupMs": 1,
+      "totalMs": 1323
+    }
+  },
+  "completedAt": "2026-11-30T00:57:39.156Z",
+  "launch": {
+    "scenario": "honeypot-tampering",
+    "command": "qemu-system-aarch64",
+    "args": [
+      "-no-user-config",
+      "-nodefaults",
+      "-display",
+      "none",
+      "-monitor",
+      "none",
+      "-nic",
+      "none",
+      "-accel",
+      "hvf",
+      "-machine",
+      "virt",
+      "-cpu",
+      "host",
+      "-m",
+      "512M",
+      "-smp",
+      "1",
+      "-no-reboot",
+      "-kernel",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/kernel",
+      "-initrd",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/initrd",
+      "-append",
+      "console=ttyAMA0 root=/dev/vda ro rootwait init=/opt/pkgxray/vm-init quiet loglevel=3 panic=1",
+      "-chardev",
+      "stdio,id=console,signal=off",
+      "-serial",
+      "chardev:console",
+      "-device",
+      "virtio-rng-pci",
+      "-blockdev",
+      "{\"driver\":\"raw\",\"node-name\":\"root\",\"read-only\":true,\"file\":{\"driver\":\"file\",\"filename\":\"/Users/jackadamslovell/.cache/pkgxray/vm/root.ext4\"}}",
+      "-device",
+      "virtio-blk-pci,drive=root",
+      "-blockdev",
+      "{\"driver\":\"raw\",\"node-name\":\"input\",\"read-only\":true,\"file\":{\"driver\":\"file\",\"filename\":\"/Users/jackadamslovell/.cache/pkgxray/vm/run-G5uahV/input.raw\"}}",
+      "-device",
+      "virtio-blk-pci,drive=input"
+    ],
+    "environmentKeys": [
+      "PATH",
+      "HOME",
+      "TMPDIR",
+      "LANG"
+    ],
+    "startedAt": "2026-11-30T00:57:38.148Z",
+    "spawned": true,
+    "closed": true,
+    "inputRawSha256": "156353edef7130eac39b7f1a5aafeef167e530ee4ca326d6145f2cb7506d3bd7",
+    "pid": 26358,
+    "completedAt": "2026-11-30T00:57:39.155Z",
+    "code": 0,
+    "signal": null,
+    "totalOutputBytes": 3845,
+    "retainedOutputBytes": 3845,
+    "truncated": false,
+    "pidAbsent": true
+  },
+  "cleanupCache": true
+}
