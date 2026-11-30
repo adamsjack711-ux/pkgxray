@@ -9,7 +9,7 @@ p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required
 for case in contract['cases']:
  variant=case['variant']
  with tempfile.TemporaryDirectory(prefix='qemu-newsource-compiler-control-')as temp:
-  t=pathlib.Path(temp);source=t/'candidate-source';baseline=t/'baseline-source';shutil.copytree(profiles['candidate']['originalRoot'],source,symlinks=True);shutil.copytree(profiles['baseline']['originalRoot'],baseline,symlinks=True);shutil.copytree(ROOT/'validation/qemu-source-refresh-v1/runs',t/'runs',symlinks=True)
+  t=pathlib.Path(temp).resolve();source=t/'candidate-source';baseline=t/'baseline-source';shutil.copytree(profiles['candidate']['originalRoot'],source,symlinks=True);shutil.copytree(profiles['baseline']['originalRoot'],baseline,symlinks=True);shutil.copytree(ROOT/'validation/qemu-source-refresh-v1/runs',t/'runs',symlinks=True)
   paths=[]
   for path in [t/'runs'/n/'results.json'for n in ['baseline-diagnostic','candidate-diagnostic','candidate-final-1','candidate-final-2','candidate-final-3']]:
    report=load(path);report['sourceRoot']=str(baseline if report['label'].startswith('baseline')else source)
