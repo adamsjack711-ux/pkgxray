@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-scope-component-correction",
+  "peerFinding": "Substring node_modules/ can appear inside a valid scope component; only structural full components designate container",
+  "cases": [
+    {
+      "id": "BS-001",
+      "packages": [
+        {
+          "location": "node_modules/@fixture-node_modules/tool",
+          "manifest": {
+            "name": "@fixture-node_modules/tool",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n"
+          },
+          "entry": {},
+          "absent": false
+        }
+      ],
+      "links": {
+        "node_modules/.bin/tool": "node_modules/@fixture-node_modules/tool/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BS-002",
+      "packages": [
+        {
+          "location": "node_modules/@fixture-node_modules/tool",
+          "manifest": {
+            "name": "@fixture-node_modules/tool",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n"
+          },
+          "entry": {},
+          "absent": false
+        }
+      ],
+      "links": {
+        "node_modules/@fixture-node_modules/.bin/tool": "node_modules/@fixture-node_modules/tool/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BS-003",
+      "packages": [
+        {
+          "location": "node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 0;\n"
+          },
+          "entry": {},
+          "absent": false
+        },
+        {
+          "location": "node_modules/parent/node_modules/@fixture-node_modules/tool",
+          "manifest": {
+            "name": "@fixture-node_modules/tool",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n"
+          },
+          "entry": {},
+          "absent": false
+        }
+      ],
+      "links": {
+        "node_modules/parent/node_modules/.bin/tool": "node_modules/parent/node_modules/@fixture-node_modules/tool/cli.js"
+      },
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    },
+    {
+      "id": "BS-004",
+      "packages": [
+        {
+          "location": "node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0"
+          },
+          "files": {
+            "cli.js": "module.exports = 0;\n"
+          },
+          "entry": {},
+          "absent": false
+        },
+        {
+          "location": "node_modules/parent/node_modules/@fixture-node_modules/tool",
+          "manifest": {
+            "name": "@fixture-node_modules/tool",
+            "version": "1.0.0",
+            "bin": {
+              "tool": "cli.js"
+            }
+          },
+          "files": {
+            "cli.js": "module.exports = 42;\n"
+          },
+          "entry": {},
+          "absent": false
+        }
+      ],
+      "links": {
+        "node_modules/parent/node_modules/@fixture-node_modules/.bin/tool": "node_modules/parent/node_modules/@fixture-node_modules/tool/cli.js"
+      },
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "unchangedFilesystem": true,
+        "scriptsExecuted": 0
+      }
+    }
+  ]
+}
