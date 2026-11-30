@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-unregistered",
+  "frozenBeforeSourceRefresh": true,
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "risk": {
+    "originalCases": 12,
+    "repeats": 3,
+    "total": 36
+  },
+  "support": {
+    "originalCases": 156,
+    "repeats": 3,
+    "total": 468
+  },
+  "unchangedExpectations": [
+    {
+      "path": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "sha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1"
+    },
+    {
+      "path": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "sha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34"
+    },
+    {
+      "path": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/summary.json",
+      "sha256": "8185d066697c3c29c1687429921560a69200a19feca0beb28adc26c11715c3fb"
+    }
+  ],
+  "permittedSubstitutions": [
+    "exact source snapshot/root",
+    "new unique output paths/labels",
+    "expected runtime BID",
+    "honest host launcher source reference"
+  ],
+  "restrictions": [
+    "No runtime edits",
+    "No original expectation/outcome/command options weakened",
+    "No old approval or registration transferred",
+    "No paid/live provider requests"
+  ]
+}
