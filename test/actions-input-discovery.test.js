@@ -8,6 +8,9 @@ test("AST import candidates preserve literal ownership and never infer runtime e
   assert.ok(result.imports.every(ref => ["cjs", "esm"].includes(ref.kind) && Number.isInteger(ref.line)));
   assert.equal(result.formats.find(row => row.file === "main.cjs").cjsCompatible, true); assert.equal(result.formats.find(row => row.file === "other.mjs").esmSyntax, true);
   const shadowed = discoverInputImports({ "main.js": "function fake(require){ return require('./not-real.js'); }" }); assert.deepEqual(shadowed.imports, []); assert.ok(shadowed.gaps.some(gap => gap.kind === "shadowed-loader"));
+  for (const text of ["const f=function require(){require('./helper.cjs')};f();", "const C=class require{method(){require('./helper.cjs')}};"]) {
+    const privateName=discoverInputImports({"main.cjs":text});assert.deepEqual(privateName.imports,[]);assert.ok(privateName.gaps.some(gap=>gap.kind==="shadowed-loader"));
+  }
   const external = discoverInputImports({ "main.js": "require('@actions/core'); require(variable); import('./dynamic.mjs');" }); assert.deepEqual(external.imports, []); assert.ok(external.gaps.some(gap => gap.kind === "external-module")); assert.ok(external.gaps.some(gap => gap.kind === "dynamic-loader"));
 });
 test("literal request/AST limits and ambiguous wrapper syntax never claim a complete parser prefix", () => {
