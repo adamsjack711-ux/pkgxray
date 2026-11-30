@@ -6,13 +6,13 @@ semantic verifier rejects contradictions even beyond raw-SHA protection.
 import importlib.util,pathlib,json,tempfile,shutil,sys,copy,datetime
 ROOT=pathlib.Path(__file__).resolve().parents[2];PREFIX='ci/test-attribution-v1/'
 spec=importlib.util.spec_from_file_location('compiler',ROOT/PREFIX/'compile.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-doc=json.loads((ROOT/PREFIX/'compiler-inputs-v1.json').read_text());contract=json.loads((ROOT/PREFIX/'compiler-controls-v1.json').read_text());rows=[]
+doc=json.loads((ROOT/PREFIX/'compiler-inputs-v2.json').read_text());contract=json.loads((ROOT/PREFIX/'compiler-controls-v1.json').read_text());rows=[]
 for case in contract['cases']:
  with tempfile.TemporaryDirectory(prefix='pkgxray-attribution-control-') as folder:
   root=pathlib.Path(folder);d=copy.deepcopy(doc)
   for name in set(doc['files'])|{PREFIX+'expected-v1.json',PREFIX+'expected-v1.sha256'}:
-   p=root/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/('validation/test-attribution-v1/candidate-collector-qualified-1/component/'+pathlib.Path(name).name if name.startswith('tools/usage-dashboard/') else name),p)
-  base='validation/test-attribution-v1/candidate-collector-qualified-1';primary=base+'-classifier/results.json';collector=base+'-collector/results.json';phase=base+'/phases.json'
+   p=root/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/('validation/test-attribution-v1/candidate-final-attribution-1/component/'+pathlib.Path(name).name if name.startswith('tools/usage-dashboard/') else name),p)
+  base='validation/test-attribution-v1/candidate-final-attribution-1';primary=base+'-classifier/results.json';collector=base+'-collector/results.json';phase=base+'/phases.json'
   def change(name,fn):
    p=root/name;o=json.loads(p.read_text());fn(o);p.write_text(json.dumps(o));d['files'][name]=m.H(p.read_bytes())
   fixture=case['fixture']
