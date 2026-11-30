@@ -55,6 +55,8 @@ function printUsage() {
       "  pkgxray --format json < evidence.json",
       "  pkgxray --file evidence.json --format markdown",
       "  Add --jev-review to guard or evidence scans for optional hosted advisory text classification.",
+      "  --jev-gate opts into live Jev review before approval: high scores or failures require REVIEW.",
+      "  Lockfile audits require --deep-all with Jev flags.",
       "  --jev-review-dry-run previews the upload without sending it; live requests use TYPESAFE_API_KEY.",
       "",
       "Advanced:",
@@ -268,6 +270,9 @@ function parseArgs(argv) {
       options.format = argv[++i];
     } else if (arg === "--file") {
       options.file = argv[++i];
+    } else if (arg === "--jev-gate") {
+      options.jevGate = true;
+      options.jevReview = true;
     } else if (arg === "--jev-review" || arg === "--jev-review-dry-run") {
       options.jevReview = true;
       if (arg === "--jev-review-dry-run") options.jevReviewDryRun = true;
@@ -358,9 +363,11 @@ function parseArgs(argv) {
       throw new Error("vm-scan uses a fixed disposable scenario and cannot promote packages or accept policy overrides");
     }
   }
-  if (options.jevReview && !["audit", "guard"].includes(options.command)) {
-    throw new Error("--jev-review is supported only for guard and evidence scans");
+  if (options.jevReview && !["audit", "guard", "auditLockfile"].includes(options.command)) {
+    throw new Error("--jev-review is supported only for guard and evidence scans, or deep lockfile audits");
   }
+  require("../src/jev-integration").reviewOptions(options);
+  if (options.command === "auditLockfile" && options.jevReview && !options.deepAll) throw new Error("Jev lockfile review requires --deep-all to inspect every dependency");
   return options;
 }
 
@@ -426,6 +433,8 @@ async function main() {
     return;
   }
 
+  if (require("../src/jev-integration").reviewOptions(options).mode === "live") process.stderr.write("pkgxray: Jev sends sampled source excerpts and file names to TypeSafe.\n");
+
   // Load the shared policy once, at startup, for every surface. A CLI
   // `--policy` flag is the highest-precedence override (it wins over the file
   // and env). Every warning is printed LOUD to stderr — a loosening or a
@@ -473,6 +482,7 @@ async function main() {
       result = await guardExtension(options.reference, {
         ...options,
         config,
+        jevIncludeSource: true,
         scanErrorPolicy: config.scanErrorPolicy,
         keepStaging: !options.artifact,
         reviewScope: 'local-user',
@@ -508,9 +518,6 @@ async function main() {
 
     const adjusted = result.report;
     const finalVerdict = result.allowed ? 'allow' : result.outcome === 'UNSAFE' ? 'block' : result.decision;
-    // Run only after the static guard and its authorization have finished.
-    // Advisory results cannot reach receipt, promotion, or review decisions.
-    if (options.jevReview) result.jevReview = await runJevReview({ sourceFiles: result.sourceFiles || {}, sourceCoverage: result.sourceCoverage }, adjusted, options);
 
     if (options.format === "json") {
       process.stdout.write(`${JSON.stringify(options.receiptOnly ? { ...result, sourceFiles: undefined } : result, null, 2)}\n`);
@@ -717,12 +724,11 @@ async function main() {
     sha256: evidence.sha256 || (evidence.dist && evidence.dist.sha256) || null,
     evidence
   });
+  await require("../src/jev-integration").integrateJev(evidence, adjusted, { ...options, jevIncludeSource: true });
   const finalVerdict = cfg.guardDecision(adjusted, {
     policy: config.policy, config, sourceCoverage: evidence.sourceCoverage,
     dependencyAudit: evidence.dependencyAudit, vulnerabilityScanError: evidence.vulnerabilityScanError
   });
-
-  if (options.jevReview) adjusted.jevReview = await runJevReview(evidence, adjusted, options);
 
   if (options.format === "json") {
     process.stdout.write(`${JSON.stringify(adjusted, null, 2)}\n`);
@@ -733,11 +739,6 @@ async function main() {
   }
 
   process.exitCode = cfg.exitCodeForVerdict(finalVerdict, config);
-}
-
-async function runJevReview(evidence, report, options) {
-  if (!options.jevReviewDryRun) process.stderr.write("pkgxray: Jev review sends sampled source excerpts and file names to TypeSafe; advisory only.\n");
-  return require("../src/jev-review").reviewWithJev(evidence, report, { dryRun: options.jevReviewDryRun });
 }
 
 // Every string in the manifest is attacker-controlled (a hostile server names

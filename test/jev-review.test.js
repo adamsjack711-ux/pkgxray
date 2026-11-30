@@ -21,9 +21,12 @@ test("Jev is explicit, scoped to guard/evidence, and dry-run implies opt-in", ()
   assert.equal(parseArgs([]).jevReview, undefined);
   assert.equal(parseArgs(["--jev-review"]).jevReview, true);
   assert.equal(parseArgs(["guard", "npm:example@1.0.0", "--jev-review-dry-run"]).jevReviewDryRun, true);
-  for (const args of [["audit", "package-lock.json"], ["recheck", "package-lock.json"], ["canary", "example"], ["triage", "package-lock.json"]]) {
+  for (const args of [["recheck", "package-lock.json"], ["canary", "example"], ["triage", "package-lock.json"]]) {
     assert.throws(() => parseArgs([...args, "--jev-review"]), /only for guard and evidence/);
   }
+  assert.throws(() => parseArgs(["audit", "package-lock.json", "--jev-review"]), /requires --deep-all/);
+  assert.equal(parseArgs(["audit", "package-lock.json", "--deep-all", "--jev-gate"]).jevGate, true);
+  assert.throws(() => parseArgs(["--jev-gate", "--jev-review-dry-run"]), /requires live/);
   assert.throws(() => parseArgs(["install", "--jev-review"]), /Unsupported install option/);
   assert.throws(() => parseArgs(["mcp", "--jev-review"]), /Unknown mcp argument/);
 });
