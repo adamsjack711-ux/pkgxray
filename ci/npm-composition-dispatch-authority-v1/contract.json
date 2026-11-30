@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-mandatory-predispatch-authority-fix",
+  "baselineCommit": "74dfb93c",
+  "scope": "Trustedpopulate sourcecontrol-flow underfullymocked runtime/tool/hash/extraction/dispatch; realownedtemporaryfilesystemmarkers only. No npm/tar/provider/keygen/container/scanner/cryptoapproval execution; positivecase NOTactualLinux/signatureproof.",
+  "cases": [
+    {
+      "id": "DA001",
+      "fixture": "policydeniedafterextract",
+      "expectedReason": "DEPENDENCY_DENIED",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA002",
+      "fixture": "policystaleafterextract",
+      "expectedReason": "POLICY_STALE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA003",
+      "fixture": "policymissingafterextract",
+      "expectedReason": "POLICY_MISSING",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA004",
+      "fixture": "truststaleafterextract",
+      "expectedReason": "TRUST_STALE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA005",
+      "fixture": "trustmissingafterextract",
+      "expectedReason": "TRUST_MISSING",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA006",
+      "fixture": "bundlerevokedafterextract",
+      "expectedReason": "BUNDLE_REVOKED",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA007",
+      "fixture": "verifierthrowsuntypederrorafterextract",
+      "expectedReason": "AUTHORITY_CHECK_UNAVAILABLE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA008",
+      "fixture": "callbackmissing",
+      "expectedReason": "AUTHORITY_CHECK_UNAVAILABLE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA009",
+      "fixture": "callbackreturnsundefined",
+      "expectedReason": "AUTHORITY_CHECK_UNAVAILABLE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA010",
+      "fixture": "validclosedverifierafterextract",
+      "expectedReason": "STAGE_TREE_VERIFIED",
+      "expectedDispatches": 1,
+      "expectedPrivateInstalledMarker": true,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA011",
+      "fixture": "callbacktokenwrongbundle",
+      "expectedReason": "AUTHORITY_CHECK_UNAVAILABLE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    },
+    {
+      "id": "DA012",
+      "fixture": "callbacktokenexpired",
+      "expectedReason": "AUTHORITY_CHECK_UNAVAILABLE",
+      "expectedDispatches": 0,
+      "expectedPrivateInstalledMarker": false,
+      "expectedPrevious": "EXACT_PREVIOUS unchanged",
+      "expectedOrder": "extractthenindependentverifierthenimmediatedispatch; missingcallbackfailsbeforeanydispatch"
+    }
+  ],
+  "rules": [
+    "Mandatoryclosed verifyBeforeNpm callback frombundle.stage, nooptions-suppliedreplacement",
+    "reverify currentexactbundle/allarchives/trust/policy/evidence+capturedprojectafterALLextractionandbeforefirstci",
+    "missing/unavailable/invalid/expired/mismatchedcallbacktoken failsclosed",
+    "finalverifyremains",
+    "decision-time validity only; no pre-syscalltimecheck publicationdeadline/ABA guarantee",
+    "all200+registrydev3 expectationsunchanged"
+  ]
+}
