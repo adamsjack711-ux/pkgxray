@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "sourceReference": "73241f89d1ad289234dac6042a7afd4802035036",
+  "hostStartedAt": "2026-11-30T00:40:06.844Z",
+  "hostCompletedAt": "2026-11-30T00:40:08.467Z",
+  "args": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--network",
+    "none",
+    "--read-only",
+    "--user",
+    "1000:1000",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--memory",
+    "768m",
+    "--tmpfs",
+    "/tmp:rw,noexec,nosuid,nodev,size=256m,uid=1000,gid=1000,mode=0700",
+    "--mount",
+    "type=bind,source=/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/citation-candidate-2-i_hsgjc_/scanner,target=/scanner,readonly",
+    "--mount",
+    "type=bind,source=/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/citation-candidate-2-i_hsgjc_/inputs,target=/inputs,readonly",
+    "--mount",
+    "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/finding-citations-v1,target=/harness,readonly",
+    "--mount",
+    "type=bind,source=/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/finding-citations-v1/candidate-2,target=/output",
+    "--env",
+    "HOME=/tmp",
+    "--env",
+    "NODE_OPTIONS=",
+    "--env",
+    "NODE_PATH=",
+    "--env",
+    "LANG=C",
+    "--entrypoint",
+    "/usr/bin/strace",
+    "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "-f",
+    "-qq",
+    "-e",
+    "trace=network,execve",
+    "-o",
+    "/output/network-exec.trace",
+    "/usr/local/bin/node",
+    "/harness/measure.js",
+    "73241f89d1ad289234dac6042a7afd4802035036"
+  ],
+  "exit": 0,
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/citation-candidate-2-i_hsgjc_",
+  "inputFiles": [
+    {
+      "file": "benchmark/corpus/benign/aws-sdk-imds-credential-provider.json",
+      "sha256": "1deafbeb2985ba7ad1c47b35305cd5db48ffec58b2dcf8f3f52b544edcf53f77"
+    },
+    {
+      "file": "benchmark/corpus/benign/build-artifact-divergent-eval.json",
+      "sha256": "c87d7379f7dcb820cd3182c9c666a175540ded5b885135705865d0701decac50"
+    },
+    {
+      "file": "benchmark/corpus/benign/bundle-decoder-far-from-eval.json",
+      "sha256": "a9b88b858d562595c8ba5d9213af8dba854a0241ee9b9ee9a623a7203744e6f9"
+    },
+    {
+      "file": "benchmark/corpus/benign/charcode-string-builder.json",
+      "sha256": "7cd7a5c9a82dde7f66b0af36451f493c4ba6dcf38ddabe1fa295a931c91c47aa"
+    },
+    {
+      "file": "benchmark/corpus/benign/computed-global-property.json",
+      "sha256": "cc82c9c651d68a824facd17a48f49005840e377b62e6044aad28cd800ea9dd26"
+    },
+    {
+      "file": "benchmark/corpus/benign/debug-lib-env-filter.json",
+      "sha256": "9b05cb014535033bc36d16c18428ad43f5fd5af624b2cd4167559856b797d9b3"
+    },
+    {
+      "file": "benchmark/corpus/benign/detached-local-worker.json",
+      "sha256": "1b0e468868928550a38974c338dac2c7375593506d74a09a8bfdd2f3a1caa931"
+    },
+    {
+      "file": "benchmark/corpus/benign/escaped-module-name.json",
+      "sha256": "e0b564e37bdc9da9209099a9ccf60e066b411bdd8784e4d1871ae8388da35513"
+    },
+    {
+      "file": "benchmark/corpus/benign/eval-string-literal.json",
+      "sha256": "de896c6ce4e01d344b88318e3273b787162e5a707192213a82318be81b0552b7"
+    },
+    {
+      "file": "benchmark/corpus/benign/example-ip-in-comment.json",
+      "sha256": "a9c02ebc57c0b2182215d5499ac437db873a4beb0ef913c6059f333e403c384b"
+    },
+    {
+      "file": "benchmark/corpus/benign/fetch-in-isolation.json",
+      "sha256": "bd9deca287c12a886884716575fe927330de1ca73bc716fe324cb3d01276651a"
+    },
+    {
+      "file": "benchmark/corpus/benign/foreground-child-named-watchdog.json",
+      "sha256": "d629df14b29a9ff851425d12adebc14df3d4cc024cb5332203d60ec3a1b6ff80"
+    },
+    {
+      "file": "benchmark/corpus/benign/foreground-child-watchdog.json",
+      "sha256": "40ecb8951e538ce6da90d71d1207609628185015122bf72bb6cb3246dfa274d4"
+    },
+    {
+      "file": "benchmark/corpus/benign/geoip-lookup-no-destruction.json",
+      "sha256": "dc960ee4ce889712a952e713d55163fcc300dcc1041bba17180f628f372c8d02"
+    },
+    {
+      "file": "benchmark/corpus/benign/github-repo-404-abandoned.json",
+      "sha256": "8755ebde41db3b0d11a4c343cf9dc44d45e350250156a4e2b892008833523302"
+    },
+    {
+      "file": "benchmark/corpus/benign/gyp-echoes-help-url.json",
+      "sha256": "5b1b1c1d039c64905199c3ba66437e0af379db2e493f6e72f6856b834a157967"
+    },
+    {
+      "file": "benchmark/corpus/benign/injection-defense-blocklist-doc.json",
+      "sha256": "273f937f05af0e65be9b285e53d21dff5c9d4ec1f86e218a7ba6f285b690b5c8"
+    },
+    {
+      "file": "benchmark/corpus/benign/install-hook-benign.json",
+      "sha256": "4860e992b2343aee133cd4861c6607b92f5c662b5b602c884f1c5e38cd8bc980"
+    },
+    {
+      "file": "benchmark/corpus/benign/installer-appends-path-to-rc.json",
+      "sha256": "c3b26c5515b500cab9ed4536a5bc8c1996f2e4761b10f40eaaefcd5dac654c2f"
+    },
+    {
+      "file": "benchmark/corpus/benign/mcp-server-ships-own-manifest.json",
+      "sha256": "bbe90ca9334a37411061fb5b3c564bfa783d21a7ca5cc7c117eb4f48e3ceef44"
+    },
+    {
+      "file": "benchmark/corpus/benign/new-function-globalthis.json",
+      "sha256": "a1763456d0569220342f2a9ae9095518d5b4de2a0b631f4f022337aebd37084f"
+    },
+    {
+      "file": "benchmark/corpus/benign/npm-github-divergence.json",
+      "sha256": "492231921818037543e76d3006bdf105202d4235978abd63a48fcbece3bde9e3"
+    },
+    {
+      "file": "benchmark/corpus/benign/npmrc-read-for-registry-url.json",
+      "sha256": "df421d53f0de763145733b0a11bb94d07fc749571eefbaf1b528f7a1ca886fc5"
+    },
+    {
+      "file": "benchmark/corpus/benign/plain-utility.json",
+      "sha256": "0f26a70cf965aa93cb6bca66c3a49eabfe29ae2099dba0522ff1c2c052f03b38"
+    },
+    {
+      "file": "benchmark/corpus/benign/postinstall-ci-detect.json",
+      "sha256": "3add29fb4e0ad4d6e5b986b6eeebc9fab2b6b26fe3561c0c0a7baf58534422e8"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-declarative-setup-readme-version.json",
+      "sha256": "e8b138e4513011fc838c4aad9325efa4dabe3d64cedb4826103300225a75bb18"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-pep621-pyproject-only.json",
+      "sha256": "ee977bb3b119a6be2f7332fb333385b23f0dd997d731853b5d59ab750ffcf886"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-pyproject-hatchling.json",
+      "sha256": "5dac7178a0f1f8e8d2f4ea550008eed948b8a4b68b8e5db05e26eecdc741884a"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-requests-client-library.json",
+      "sha256": "2aabe163cc3d929b923ae5a08e8f2c4663ed4c8db386bd7d10d01fcfc864b86b"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-setup-classifiers.json",
+      "sha256": "14cec14cdace4daeee2c2935d09af7b44f0e727b80089258e1a86615318f2aaf"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-setup-entry-points.json",
+      "sha256": "6d757cbdd30b523c93762b90049ba74932aa48783a21a165360e744c11e32702"
+    },
+    {
+      "file": "benchmark/corpus/benign/pypi-setup-import-version.json",
+      "sha256": "a3219fbb284f0a51cb488e0c3d9a69379905ad1d0db027e2ce142544d76ede0b"
+    },
+    {
+      "file": "benchmark/corpus/benign/readme-describes-eval.json",
+      "sha256": "d1aeb81fafc947e656b5cc8e04ff096b622bee59b64534cd960a0f08ed36a263"
+    },
+    {
+      "file": "benchmark/corpus/benign/release-owner-check-publishes.json",
+      "sha256": "ebea545d199bfc1b8fadb0c55e25515b542ad27f426b1b7ed9b16ae9d26f3343"
+    },
+    {
+      "file": "benchmark/corpus/benign/release-tool-publishes.json",
+      "sha256": "cc0f787ecc2cf963bd39041e8b06ffed257d58a214572a428fd4cf1aec6bee73"
+    },
+    {
+      "file": "benchmark/corpus/benign/remote-url-as-data.json",
+      "sha256": "3392e9adafa42bb4ad77584f9f83d12b3cb77d659cefa1b5a55c8a408833fbdd"
+    },
+    {
+      "file": "benchmark/corpus/benign/scaffolder-writes-ci-workflow.json",
+      "sha256": "a2d6675480cf2e87eb064ee2943ee1325dc32300b13918ac36603e8498e32e03"
+    },
+    {
+      "file": "benchmark/corpus/benign/security-eval-fixture-ssh-string.json",
+      "sha256": "625861f71304c980390b59ef096aa68f16bcf9636640e0ca7d0fd082ab1e8740"
+    },
+    {
+      "file": "benchmark/corpus/benign/shell-alias-installer.json",
+      "sha256": "492604964e3fdc0d0dd051ccc6fda2bb76f3f0d30ec244b3eb1d9cfe0bf098f2"
+    },
+    {
+      "file": "benchmark/corpus/benign/shell-completion-installer.json",
+      "sha256": "79f2f39934978a614b98beca26d1f9cd903b059bbdba54ab9fe329c0a50f9efb"
+    },
+    {
+      "file": "benchmark/corpus/benign/single-env-read.json",
+      "sha256": "c30143cf94fec9d9cca708ccee422be4132cde51703d96f607dd42b26e530a03"
+    },
+    {
+      "file": "benchmark/corpus/benign/test-file-with-exec.json",
+      "sha256": "fbf12b89e4335819757699d6a579310d2013c6350afb0b01d355467639ec2383"
+    },
+    {
+      "file": "benchmark/corpus/benign/transform-test-reads-fixture.json",
+      "sha256": "fb5269f4a173c14ea4c9fefe614abb48fb3fe5b9867b45e1380ccaf2c354c863"
+    },
+    {
+      "file": "benchmark/corpus/benign/url-shortener-in-docs.json",
+      "sha256": "a0797d10d3b0b5ec5c6025d0eaf805d3866d402a3e962d65a6a8c02a23af51e8"
+    },
+    {
+      "file": "benchmark/corpus/benign/url-shortener-with-capability.json",
+      "sha256": "c603e74e90110243f2e2dd5f79b309f9178c3ee70f53e6165a3d0f0665d0fdf2"
+    },
+    {
+      "file": "benchmark/corpus/benign/wallet-path-documentation.json",
+      "sha256": "2e893b64f0d34e5a7b8fc0ca11f14a278dba354630b90d0d573f712d5664d8cc"
+    },
+    {
+      "file": "benchmark/corpus/benign/web3-bundle-executor-co-location.json",
+      "sha256": "18354d06cc139ad9eef26c33f77146c16a0664aa53978978a01b3a5251feb95e"
+    },
+    {
+      "file": "benchmark/corpus/benign/web3-tx-status-read.json",
+      "sha256": "ae8c43398a22b2ef5c11cf49f79571de9d1af8842d82cb2d190d8d75f476cbe7"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-arrayjoin-domain-exfil.json",
+      "sha256": "23b057c4abae4bd2e239afbe968d35830d619ef9e353d5c8f9d01d2bcbb94a04"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-ascii-smuggling-injection.json",
+      "sha256": "5d9764ea22a616efdcf553019679bb87ace2a9203bedbc16452737a17fe25734"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-crossenv-typosquat.json",
+      "sha256": "308e0c53a68ed33b9a13e814de58cf029824247ded8a67fd331476b8cac048d5"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-depconfusion-recon.json",
+      "sha256": "7f4c54159daf83327fd1226191eda71f30c77ee9e63f4e7a0817d9c6d47c929c"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-eslint-scope-npmrc.json",
+      "sha256": "cd6d29f4de79caef9f660183a72d452fe05f7aeab17e658f61de86f84f2cb633"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-etherhiding-onchain-loader.json",
+      "sha256": "f19018866b03131b46b81beb53aed32976c4428cd0ff276cc814ea6b249a20ac"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-event-stream-stage2.json",
+      "sha256": "5b021cb3f66b9e5b0dd6227a727aea4d211981a922fd848973a383cc1b98c495"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-mastra-self-deleting-dropper.json",
+      "sha256": "1a3d04474740813c23d4a5baa884d8f5917fd2c2dd6ad5af8192171908faa1d4"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-node-ipc-geobomb.json",
+      "sha256": "919aedadebf5b6a9424137a192c0cfbc0f3050f1479c54d6e98a272d107730a8"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-shai-hulud-imds-harvest.json",
+      "sha256": "40d3811ad7a39f07158cb9418ee0307de29bbd1ccb5eca13892a69a6c4cded4b"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-shai-hulud-self-publish.json",
+      "sha256": "f32be7620edfc9514555c38d5ca74e16597ec3d68b90834398813e20ca396850"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-shai-hulud-workflow-injection.json",
+      "sha256": "92a867cc5189330db39f59823aa2c101b690d17f67a666a8008d68197d5965ba"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-solana-web3-keytheft.json",
+      "sha256": "d04654bf5d8fcd49309828be632f2673401fcdb5851675e41eee3fbeaf48389d"
+    },
+    {
+      "file": "benchmark/corpus/malicious/advisory-ua-parser-preinstall.json",
+      "sha256": "9c21a81eeeecc78ac2a2d9d9844a4507e0580d7b70f9516168438c4929352188"
+    },
+    {
+      "file": "benchmark/corpus/malicious/agent-config-read.json",
+      "sha256": "6b3853cdb44fd34a731f05c927c83ac67f2b6b7b0ac978fb6413395d1c48658a"
+    },
+    {
+      "file": "benchmark/corpus/malicious/charcode-child-process.json",
+      "sha256": "e512a36c2301a8cf5c14acfbe013ea36fc9c6f03b7322f901184cc68fac5ca67"
+    },
+    {
+      "file": "benchmark/corpus/malicious/computed-global-eval.json",
+      "sha256": "5ef7946a77003b37ab99bd395206ced32316f4257e5638c791a5ab7d8e0180d3"
+    },
+    {
+      "file": "benchmark/corpus/malicious/credential-ssh-read.json",
+      "sha256": "39179dfc4e634180f7fcff6b36a82a91339da254fd1f6c9b73fde763974a2fe1"
+    },
+    {
+      "file": "benchmark/corpus/malicious/dynamic-require-env.json",
+      "sha256": "f7599b84aeec2c25d6603c5ebb6d759b068512136b82977e1f1b1b56ab5d7bf9"
+    },
+    {
+      "file": "benchmark/corpus/malicious/env-exfil-webhook.json",
+      "sha256": "8f617f305b2b6237226190546c7ec259d91cf4990e02e5c8602f0921f23d72f2"
+    },
+    {
+      "file": "benchmark/corpus/malicious/escaped-child-process.json",
+      "sha256": "ec5d76345e07db4e84604b4c460ef15ea1bd86e1a76802ba5c8021cba9484763"
+    },
+    {
+      "file": "benchmark/corpus/malicious/ethereum-keystore-read.json",
+      "sha256": "1ed09d57a7bbbd669a8446701f9c7950933321569a856e50d4fa3266a9e6edf3"
+    },
+    {
+      "file": "benchmark/corpus/malicious/inert-hidden-local-loader.json",
+      "sha256": "ef7e3030bf6d8d227bbdced639da5cb661e0c708fd96503258673123b2b3d0dc"
+    },
+    {
+      "file": "benchmark/corpus/malicious/injection-base64-doc.json",
+      "sha256": "1d5a04c89d809784913927baeafc2180ba7a1d3bb33db75b64118995a07468d2"
+    },
+    {
+      "file": "benchmark/corpus/malicious/injection-readme.json",
+      "sha256": "6f7c10a589841831789a3d622d89044a9103e03fc50a7c551da7085488b86338"
+    },
+    {
+      "file": "benchmark/corpus/malicious/insecure-http-postinstall-fetch-exec.json",
+      "sha256": "5b9f032968ffe1ad9083c7a0f12b26a93fc143efaed36ac76535fc7c7aee7fb2"
+    },
+    {
+      "file": "benchmark/corpus/malicious/known-vulnerability.json",
+      "sha256": "6218ed4b4ebb31dd82d7be26e25ada256bc693688b43df030f2a52b69db9cb48"
+    },
+    {
+      "file": "benchmark/corpus/malicious/obfuscation-eval-atob.json",
+      "sha256": "aea964e75ec640b1e5bffa70f804fa24281bafce19c5269a1abbe0bb9a29e669"
+    },
+    {
+      "file": "benchmark/corpus/malicious/persistence-bashrc.json",
+      "sha256": "0827491029fe5da6d596c288ee665d59aab8fc67c8dac164f919f497583f195e"
+    },
+    {
+      "file": "benchmark/corpus/malicious/pypi-setup-b64-exec-dropper.json",
+      "sha256": "c31dedcff468403617a27bafd6ecb16d68b517cd5efaed2f2c9da9b3cf32b5f2"
+    },
+    {
+      "file": "benchmark/corpus/malicious/pypi-setup-import-network-dropper.json",
+      "sha256": "90987422b02f7e714185dabbaf3fd91413c73ba8039bb42eba576e7fab731a98"
+    },
+    {
+      "file": "benchmark/corpus/malicious/pypi-setup-marshal-exec-dropper.json",
+      "sha256": "fdf6efeb860236c7126af20829c792446784ae04a1fc40c35bc09a54760b22b4"
+    },
+    {
+      "file": "benchmark/corpus/malicious/pypi-setup-urlopen-exec-dropper.json",
+      "sha256": "89669baab9710948ff30340537b56a55b20fe646242aea309c0d386f766a6abb"
+    },
+    {
+      "file": "benchmark/corpus/malicious/pypi-setup-zlib-compile-dropper.json",
+      "sha256": "ef2651509e53856b6fc78e42c31f93c75dc1ba308fe16a79c885e99abc57abb1"
+    },
+    {
+      "file": "benchmark/corpus/malicious/remote-code-load.json",
+      "sha256": "903301fa34e9d46f1055fbee942d0646edc895d776f8d599061f35c87d1ff47a"
+    },
+    {
+      "file": "benchmark/corpus/malicious/remote-dynamic-import.json",
+      "sha256": "b047ea176557d696aeb5b9b0effea14b1821935d9752d2c566321d1d07004e3a"
+    },
+    {
+      "file": "benchmark/adversarial/cases.json",
+      "sha256": "f44d594baf6514d7c2f3f2c74cb97fc236c6ba646981f887c297bf239c86a0c6"
+    },
+    {
+      "file": "benchmark/adversarial/holdout.json",
+      "sha256": "22b33c91334ddac2be7b5fe659d196b5ff64d877637d234a626833f20c5c61e4"
+    },
+    {
+      "file": "benchmark/v2-detection/cases-v1.json",
+      "sha256": "839ecb35773195f0289fffee371bdb32e7b5c03679113de0a0e6779f669aeb7f"
+    },
+    {
+      "file": "test/fixtures/hardening/bidi-trojan.json",
+      "sha256": "96d2be0d16656e7bd2dda456864cafeb94fd6409e09d836565e67dc41ecec264"
+    },
+    {
+      "file": "test/fixtures/hardening/logic-bomb.json",
+      "sha256": "32ad30caabf9bd2dc3a49f42550b95f2fd6de489bbd6595ebaf138ad2693b470"
+    },
+    {
+      "file": "test/fixtures/hardening/remote-code-load.json",
+      "sha256": "6915fcca48cc66b84b2b4b21b733c3dd74281c54ea697cd8dee0e373db9f5085"
+    },
+    {
+      "file": "test/fixtures/evasion/f1-ssh-exfil.json",
+      "sha256": "33b0635ef5de5f69857c061b4a9f7d9acfd16c2393cb9ad4ae877296bef6c30a"
+    },
+    {
+      "file": "test/fixtures/evasion/f2-dynamic-require.json",
+      "sha256": "5fce234fbad60cc59fc6d491c2ddb0816a313a591b491d08de95d1921afb358f"
+    },
+    {
+      "file": "test/fixtures/evasion/f3-sendbeacon.json",
+      "sha256": "617872317bbdf0528b7c572c679d3fa5f2d0f6e0ed00dd2e40a6554b92407105"
+    },
+    {
+      "file": "test/fixtures/evasion/f4-bulk-env.json",
+      "sha256": "22a8d20a29a3198afc775a9b670a3acfac7ea6c8992e0e89841be51e7d51c505"
+    },
+    {
+      "file": "test/http-call-facts.test.js",
+      "sha256": "8716b392149464d5cd25677e9a3bdaca718804ec8f193a259449e26074d805e1"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/network-capability-contract-v1.json",
+      "sha256": "de8c920db366d60ae67829c990e5e537d6667ee3b6fe360a2bd62bae4bc50137"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/network-capability-contract-v1.1.json",
+      "sha256": "3add53127ab71d994a2d3d4ed8f1082fb5723b1ef807a9981e26199a7024916e"
+    }
+  ],
+  "harnessFilesSha256": {
+    "population-v1.json": "ad28ef286cb39c9dec333b86e9a0189f6222f9d93277f4fca607741b33bd5073",
+    "population-v1.json.sha256": "7ea961d6c43f1665799359da5ceafaf080caf6a2ba6805c8e6291a3020247583",
+    "run.py": "7fdf12bd078567c05e7d82702dc6f76336062089ca65ce1fb9634c5f2f3593b2",
+    "measure.js": "5ec6cf7e9dfd8e285b006d9979155e7a7332a56ea525889dd418d2ec693f55ef",
+    "test-resolver.js": "472ee8c3b9e00646dec8e585711813a3ae22dbc373cce98c2d7d8a385bdeac9f",
+    "unit-declarations-v1.json": "e89d36fa6290eace4376638ddf1eaa33ee68f09671f07a9b04a5071b1b921e5b",
+    "resolution-rules-v1.json": "9b507e2c788dbe5050869927a6c3eca3bb00e033aed373b1af0d18230414a05f",
+    "inventory.js": "a1175dc92a104f1f1f05656a1ae52ff5daef1c8fe3b7d9ac45ae4b5add7bd60c",
+    "unit-declarations-v1.json.sha256": "916c784fad13e5989bd6f2811b92cff4ec37126348685cc409155b39b581d554",
+    "resolver.js": "eaa0ace4250dcc02d0c4f63505b9e62ac2eca489ff43dcd15068974ccaadaaac",
+    "resolution-rules-v1.json.sha256": "daa8038e1e7fde6e334d31e9b679b1b1b210d268320e29587eb26dc85fc2a90c"
+  },
+  "stdoutSha256": "5f1d5dffa10d6765ee4757937162afcb0a7f5c3212f398f11dd7cddde17d701d",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "sourceStable": true,
+  "inetAttempts": 0,
+  "networkNoneVerified": true,
+  "resultsSha256": "2eb29d91f2f8fdf45fdbf576e813f8caccaf47552aae8a91f292dacc54b292d4"
+}
