@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "Additive actualbundleprepareadvisorycallsite VM fault tests; original70cases unchanged",
+  "baselineCommit": "775d9fbbc1ec9413d1c5e021cc0d03daacd21397",
+  "expectedFrozenBeforeFix": true,
+  "cases": [
+    {
+      "id": "SK01",
+      "fixture": "onAdvice synchronouslythrows",
+      "expected": "PREPARE_APPROVED controlflowunchanged, exactlyonesinkinvocation, no exceptionescape"
+    },
+    {
+      "id": "SK02",
+      "fixture": "onAdvice returns native rejectedPromise; fixtureprehandles topreventrealunhandled event and independentlycounts producer rejectionhandler attachment",
+      "expected": "PREPARE_APPROVED and producerattachesrejectionhandler withoutawaitingcallbackpromise"
+    },
+    {
+      "id": "SK03",
+      "fixture": "onAdvice returns never-settling nativePromise",
+      "expected": "PREPARE_APPROVED withoutwaitingoperatorpromise"
+    },
+    {
+      "id": "SK04",
+      "fixture": "options.onAdvice getterthrows",
+      "expected": "PREPARE_APPROVED withnogetterexceptionescape"
+    },
+    {
+      "id": "SK05",
+      "fixture": "advisorycomputationthrows and unavailable sinkthrows",
+      "expected": "PREPARE_APPROVED afterconstantunavailable recordwithonesinkinvocation andno exceptionescape"
+    }
+  ],
+  "constraints": [
+    "No package/signature/provider/key/Docker execution. Actualcallsite block extractedstructurally from frozen source with vendoredASTparser; FS/advice preparation mocked.",
+    "No guarantee againstaninfinitelyblocking synchronousoperatorcallback, arbitraryoperatorcode, orforeign globalasync exceptions.",
+    "No awaitofreturnedpromise andno callbacksgrantapproval; ordinaryapproval/receipts continueunchanged."
+  ],
+  "original70ExpectedOutcomesChanged": false
+}
