@@ -4,83 +4,88 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const sourcePath = path.join(root, "src", "auditor.js");
-const attestationPath = path.join(root, "src", "attestation.js");
+const srcRoot = path.join(root, "src");
+const attestationPath = path.join(srcRoot, "attestation.js");
 const targetPath = path.join(root, "browser-extension", "auditor.browser.js");
-
-const source = fs.readFileSync(sourcePath, "utf8");
-const attestation = fs.readFileSync(attestationPath, "utf8");
 
 // The auditor imports one pure comparison from the attestation module; the
 // rest of that module (registry fetch, fs cache) is Node-only and must not
-// reach the bundle. Inline just the pure dependency chain.
+// reach the bundle. Inline just the pure dependency chain as a shim module.
 const INLINED = ["parseGithubUrl", "canonicalGithubKey", "compareProvenanceToRepository"];
-const extracted = INLINED.map((name) => {
-  const match = attestation.match(
-    new RegExp(`^function ${name}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`, "m")
-  );
-  if (!match) {
-    throw new Error(`build-browser-extension: could not extract ${name} from src/attestation.js`);
-  }
+const attestation = fs.readFileSync(attestationPath, "utf8");
+const attestationShim = INLINED.map((name) => {
+  const match = attestation.match(new RegExp(`^function ${name}\\([^)]*\\) \\{[\\s\\S]*?\\n\\}`, "m"));
+  if (!match) throw new Error(`build-browser-extension: could not extract ${name} from src/attestation.js`);
   return match[0];
-});
+}).join("\n\n") + "\nmodule.exports = { compareProvenanceToRepository };";
 
-// Inline pure CommonJS modules in isolated scopes; the vendored parser keeps
-// its original MIT notice and exposes only its exports to the flow engine.
-const pureModules = ['vendor/acorn/acorn', 'shell-flows', 'flow-analysis', 'sensitive-flows', 'execution-graph', 'credential-targets', 'runtime-loaders', 'ip-policy-data'];
-const vendorLicense = fs.readFileSync(path.join(root, 'src/vendor/acorn/LICENSE'), 'utf8');
-const pureBundle = '/* Bundled Acorn 8.18.0 — MIT license\n' + vendorLicense + '\n*/\n' + pureModules.map(name => {
-  const text = fs.readFileSync(path.join(root, 'src', name + '.js'), 'utf8');
-  return `pure[${JSON.stringify('./' + name)}] = (() => { const module = {exports:{}}; const exports = module.exports; const require = key => pure[key];\n${text}\nreturn module.exports; })();`;
-}).join('\n');
-const supportedImports = new Set(['./sensitive-flows', './flow-analysis', './execution-graph', './credential-targets', './runtime-loaders', './ip-policy-data', './attestation']);
-for (const match of source.matchAll(/^const .* = require\("([^"\n]+)"\);$/gm)) {
-  if (!supportedImports.has(match[1])) throw new Error(`Unbundled auditor dependency: ${match[1]}`);
+// Every other module reachable from src/auditor.js must be pure CommonJS whose
+// only imports are relative `const … = require("./x")` lines. Anything else
+// would throw in the browser and silently kill the extension, so fail here.
+const REQUIRE_LINE = /^const .* = require\((?:"([^"\n]+)"|'([^'\n]+)')\);$/gm;
+const ANY_REQUIRE = /\brequire\s*\(\s*["'`]([^"'`\n]+)["'`]\s*\)/g;
+const modules = new Map(); // id (path relative to src, no extension) -> source text
+function collect(id) {
+  if (modules.has(id)) return;
+  if (id === "attestation") { modules.set(id, attestationShim); return; }
+  const file = path.join(srcRoot, id + ".js");
+  const text = fs.readFileSync(file, "utf8");
+  modules.set(id, text);
+  const lineSpecs = new Set([...text.matchAll(REQUIRE_LINE)].map((m) => m[1] || m[2]));
+  for (const m of text.matchAll(ANY_REQUIRE)) {
+    if (!lineSpecs.has(m[1]) && !id.startsWith("vendor/")) continue; // detection strings mention require("…")
+    if (!m[1].startsWith(".")) throw new Error(`Unbundled dependency in src/${id}.js: ${m[1]}`);
+  }
+  for (const spec of lineSpecs) {
+    if (!spec.startsWith(".")) throw new Error(`Unbundled dependency in src/${id}.js: ${spec}`);
+    collect(resolveId(id, spec));
+  }
 }
-const withoutExports = source
-  .replace(/^"use strict";\n\n/, "")
-  .replace(/^const \{ sensitiveFlowHints \} = require\("\.\/sensitive-flows"\);\n/m,
-    () => `const pure = {};\n${pureBundle}\nconst { sensitiveFlowHints } = pure['./sensitive-flows'];\n`)
-  .replace(/^const \{ createFlowAnalysis \} = require\("\.\/flow-analysis"\);\n/gm,
-    () => "const { createFlowAnalysis } = pure['./flow-analysis'];\n")
-  .replace(/^const \{ createExecutionGraph \} = require\("\.\/execution-graph"\);\n/gm,
-    () => "const { createExecutionGraph } = pure['./execution-graph'];\n")
-  .replace(/^const \{ SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS \} = require\("\.\/credential-targets"\);\n/gm,
-    () => "const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = pure['./credential-targets'];\n")
-  .replace(/^const \{ inspectRuntimeLoaders \} = require\("\.\/runtime-loaders"\);\n/gm,
-    () => "const { inspectRuntimeLoaders } = pure['./runtime-loaders'];\n")
-  .replace(/^const \{ withoutBlockListData \} = require\("\.\/ip-policy-data"\);\n/gm,
-    () => "const { withoutBlockListData } = pure['./ip-policy-data'];\n")
-  .replace(
-    /^const \{ compareProvenanceToRepository \} = require\("\.\/attestation"\);\n/m,
-    () => `// Inlined from src/attestation.js (pure, browser-safe):\n${extracted.join("\n\n")}\n`
-  )
-  .replace(
-    /\nmodule\.exports = \{\n  auditEvidence,[\s\S]*?\n\};\n?$/,
-    [
-      "",
-      "window.SupplyChainAuditor = {",
-      "  auditEvidence,",
-      "  renderMarkdown,",
-      "  normalizeEvidence,",
-      "  gradeEvidence,",
-      "  letterGrade",
-      "};",
-      ""
-    ].join("\n")
-  );
-
-const bundle = `"use strict";\n\n${withoutExports}`;
-
-// A module import that survives to the bundle throws in the browser and
-// silently kills the whole extension (window.SupplyChainAuditor never gets
-// set). Fail the build instead. Detection-heuristic strings that merely
-// mention require( don't match this import shape.
-if (/^const .* = require\("\.\/attestation"\)/m.test(bundle)) {
-  throw new Error(
-    "build-browser-extension: bundle still contains a module import — inline it or add it to INLINED"
-  );
+function resolveId(fromId, spec) {
+  return path.posix.normalize(path.posix.join(path.posix.dirname(fromId), spec)).replace(/\.js$/, "");
 }
+collect("auditor");
+
+const vendorLicense = fs.readFileSync(path.join(srcRoot, "vendor/acorn/LICENSE"), "utf8");
+// Dependencies first so each factory runs after the modules it imports.
+const ordered = [];
+const seen = new Set();
+(function visit(id) {
+  if (seen.has(id)) return;
+  seen.add(id);
+  for (const m of modules.get(id).matchAll(REQUIRE_LINE)) visit(resolveId(id, m[1] || m[2]));
+  ordered.push(id);
+})("auditor");
+
+const body = ordered.map((id) => {
+  const text = modules.get(id).replace(/^"use strict";\n\n?/, "");
+  const dir = JSON.stringify(path.posix.dirname(id));
+  const banner = id === "vendor/acorn/acorn" ? `/* Bundled Acorn — MIT license\n${vendorLicense}\n*/\n` : "";
+  return `${banner}pure[${JSON.stringify(id)}] = (() => { const module = { exports: {} }; const exports = module.exports; const require = (spec) => load(${dir}, spec);\n${text}\nreturn module.exports; })();`;
+}).join("\n");
+
+const bundle = [
+  '"use strict";',
+  "",
+  "// Generated by scripts/build-browser-extension.js from src/auditor.js and its pure dependencies.",
+  "const pure = {};",
+  "function resolveId(dir, spec) {",
+  "  const parts = dir === \".\" ? [] : dir.split(\"/\");",
+  "  for (const part of spec.replace(/\\.js$/, \"\").split(\"/\")) {",
+  "    if (part === \"..\") parts.pop(); else if (part !== \".\") parts.push(part);",
+  "  }",
+  "  return parts.join(\"/\");",
+  "}",
+  "function load(dir, spec) {",
+  "  const id = resolveId(dir, spec);",
+  "  if (!(id in pure)) throw new Error(`Module not bundled: ${spec}`);",
+  "  return pure[id];",
+  "}",
+  body,
+  "const { auditEvidence, renderMarkdown, normalizeEvidence, gradeEvidence, letterGrade } = pure.auditor;",
+  "window.SupplyChainAuditor = { auditEvidence, renderMarkdown, normalizeEvidence, gradeEvidence, letterGrade };",
+  ""
+].join("\n");
 
 if (process.argv.includes("--check")) {
   const current = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, "utf8") : "";

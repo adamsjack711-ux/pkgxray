@@ -1,6 +1,6 @@
 "use strict";
 
-const acorn = require("./vendor/acorn/acorn");
+const { parseModule } = require("./js-parse");
 
 // Bounded abstract interpretation. These values describe source; they never
 // execute it. REVIEW means a modeled sensitive value reaches an outbound sink.
@@ -20,23 +20,31 @@ function copyState(value, context = stateContext(), depth = 0) {
   const previous = context.copies.get(value);
   if (previous !== undefined) return previous;
   stateTick(context, depth);
+  if (value instanceof Map) {
+    const out = new Map();
+    context.copies.set(value, out);
+    for (const [key, item] of value) out.set(key, copyState(item, context, depth + 1));
+    return out;
+  }
+  // One key list per node: this function runs for every node of every
+  // snapshot, so repeated Object.keys calls dominated its cost.
+  const keys = Object.keys(value);
   // Most nodes in a captured scope are unbound closures or scalar flow
   // values. Copy those records directly, retaining the shared memo for cycles.
-  if (value.kind === 'function' && value.node && value.scope && Object.keys(value).length === 4) {
+  if (value.kind === 'function' && value.node && value.scope && keys.length === 4) {
     const out = { bits: value.bits, kind: 'function', node: value.node, scope: null };
     context.copies.set(value, out);
     out.scope = copyState(value.scope, context, depth + 1);
     return out;
   }
-  if (value.bits !== undefined && Object.keys(value).length === 1) {
+  if (value.bits !== undefined && keys.length === 1) {
     const out = { bits: value.bits };
     context.copies.set(value, out);
     return out;
   }
-  const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? [] : value instanceof Map ? new Map() : {};
+  const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? [] : {};
   context.copies.set(value, out);
-  if (value instanceof Map) for (const [key, item] of value) out.set(key, copyState(item, context, depth + 1));
-  else for (const key of Object.keys(value)) out[key] = key === 'node' ? value[key] : copyState(value[key], context, depth + 1);
+  for (const key of keys) out[key] = key === 'node' ? value[key] : copyState(value[key], context, depth + 1);
   return out;
 }
 function joinMemo(values, context, create) {
@@ -176,7 +184,7 @@ function normalizeFile(file) {
   }
   return out.join('/');
 }
-function createFlowAnalysis(files) {
+function createFlowAnalysis(files, { parse = parseModule } = {}) {
   const sources = new Map(files.map(f => [normalizeFile(f.path), f.content || '']));
   const cache = new Map(), active = new Set();
   let totalBytes = 0, work = 0;
@@ -194,7 +202,7 @@ function createFlowAnalysis(files) {
     let ast;
     try {
       // Acorn parses syntax only. No dynamic imports or source callbacks run.
-      ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, allowHashBang: true });
+      ast = parse(source);
     } catch { result.status = 'unsupported'; return result; }
     // Keep default and named ESM exports in one namespace. A default value
     // must not replace named exports (or inherit their properties).
