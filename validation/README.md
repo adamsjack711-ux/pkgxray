@@ -11,6 +11,11 @@ The [current maturity pointer](current-maturity.json) remains Actions **7/10**
 and Cargo/Rust **7/10**, tied to its assessed source snapshots and unchanged
 rubric. A newer build or synthetic test does not inherit an original-case result.
 
+- [Workflow source identity fix](actions-workflow-source-links-fix-2026-11-30/README.md)
+  records the later **82464ff** runtime, scoped independent code review and
+  merged host suite (1954 passes, zero failures, five skips). It rejects linked
+  or replaced workflows before capture/Jev handoff; earlier ae7 artifact and
+  platform results do not transfer to this changed runtime.
 - [Three frozen original workflow evaluations](actions-three-frozen-workflow-evaluation-2026-11-30/README.md)
   retain exact capture, independent source-only labels and the observed workflow
   coverage gap, without detection-accuracy claims.
