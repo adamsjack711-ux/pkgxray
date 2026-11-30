@@ -1,0 +1,24 @@
+✔ optional parent and its normal child are both selected and retain their original optional flags (9.439375ms)
+✔ optional descendants of a dev dependency carry both dev and optional without a redundant devOptional (3.321ms)
+✔ a shared dev and optional node has devOptional; a production path clears all three markers (3.232459ms)
+✔ same-name dependency and dev declarations preserve existing npm dev-edge precedence (2.846167ms)
+✔ nested scoped optional cycle resolves nearest locations without consuming a different hoisted version (2.509167ms)
+✔ only optional overlaps are refused; flags must be booleans and match graph roles (3.527417ms)
+✔ complete optionals are explicit and policy-content bound without changing legacy refusals (3.37775ms)
+✔ required peers need an explicit independent policy capability; legacy default remains refused (9.001875ms)
+✔ a peer resolves in its parent context, never to a private dependency child (2.8525ms)
+✔ nearest parent-context peer cannot fall through to a compatible root peer (2.854875ms)
+✔ nested sibling peer and cycles are finite pinned graph edges, without resolution (2.29875ms)
+✔ root peer declarations bind to the root lock entry (2.52575ms)
+✔ optional-peer metadata and platform-conditional trees stay unsupported (3.01325ms)
+✔ policy capability is content-bound and unknown dependency models fail closed (3.244958ms)
+✔ unreachable locked packages are refused before acquiring unrelated artifacts (1.523125ms)
+✔ graph traversal has an explicit edge budget in addition to the package-count bound (58.901542ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.678459
