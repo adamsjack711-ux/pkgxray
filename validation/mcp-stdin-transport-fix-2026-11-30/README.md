@@ -1,0 +1,9 @@
+# MCP stdin transport failure handling
+
+The unchanged 65c Linux matrix exposed one genuine Node20 failure: the early-exit fixture triggered an asynchronous `write EPIPE` from the initialized notification. The original five-profile results remain unchanged. Synchronous `try/catch` did not handle the Writable stream's later error event.
+
+An owned fixture now closes its read descriptor before acknowledging initialization, reproducing that exact error deterministically against old source. The fix installs a persistent stdin error listener, handles request/notification write callbacks, stops the owned process group on a fatal write-channel failure, and rejects at child close after stderr has drained. Later requests cannot write to an already closed transport. Ordinary enumeration, pagination, environment scrubbing and authorization rules are unchanged.
+
+The corrected old-source regression failed with EPIPE. With the fix, the new closed-stdin/child-cleanup check and existing early-exit/stderr check passed **2/2**. The related client, audit and proxy suite passed **72/72**, with zero skips. The initial reproduction attempt timed out because its fixture waited for a stdin close event that did not acknowledge initialize; that setup failure remains separate from the corrected EPIPE proof.
+
+The new runtime is `45a3205b5b5ca5a948ca2f74d8dca679b46359276c9157544ef4add8a09021ec`. Independent code review, a Node20 verification and current-runtime packed/platform checks remain pending in this author snapshot. Existing timeout/output bounds and documented process-group/setsid limitations remain; no OS sandbox or accuracy claim is made. Tests execute only owned trusted server fixtures, without original corpus, audited package lifecycle, installation or live Jev. Ordinary transport-guard tests are not represented as deny-all-network tests. [Aggregate](aggregate.json) binds source/test/log hashes and the original failure seals. No maturity score changes.

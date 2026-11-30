@@ -9,6 +9,7 @@
 //   paginate  — tools/list answers in 2 pages via nextCursor
 //   hang      — accepts initialize, never answers tools/list
 //   exit-early— exits after initialize with a stderr message
+//   close-stdin — closes its read descriptor before initialize acknowledgement
 //   huge      — answers tools/list with a single frame larger than the cap
 //   env-echo  — tool description reports which env var names are visible
 
@@ -77,7 +78,7 @@ process.stdin.on("data", (chunk) => {
 
 function handle(message) {
   if (message.method === "initialize") {
-    send({
+    const response = {
       jsonrpc: "2.0",
       id: message.id,
       result: {
@@ -85,7 +86,19 @@ function handle(message) {
         capabilities: { tools: {} },
         serverInfo: { name: "fixture-server", version: "1.2.3" }
       }
-    });
+    };
+    if (mode === "close-stdin") {
+      // Close the reader before acknowledging initialize, so the client's
+      // initialized notification deterministically writes to a closed pipe.
+      process.stdin.pause();
+      process.stdin.on("error", () => {});
+      require("node:fs").closeSync(0);
+      process.stderr.write("fixture: stdin closed on purpose\n");
+      send(response);
+      setInterval(() => {}, 1000);
+      return;
+    }
+    send(response);
     if (mode === "exit-early") {
       process.stderr.write("fixture: crashing on purpose\n");
       process.exit(7);

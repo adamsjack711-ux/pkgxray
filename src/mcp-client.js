@@ -320,6 +320,8 @@ async function enumerateStdio(command, args, options = {}) {
   const pending = new Map(); // id -> {resolve, reject}
   let nextId = 1;
   let escalateTimer = null;
+  let stdinFailure = null;
+  let transportClosed = false;
   let exited = child.exitCode !== null || child.signalCode !== null;
   child.once("exit", () => {
     exited = true;
@@ -408,8 +410,23 @@ async function enumerateStdio(command, args, options = {}) {
     killChild();
   };
 
+  const closedTransportError = () => rpcError(
+    `server exited before enumeration completed${stdinFailure ? ` — stdin: ${stdinFailure.message}` : ""}${stderrTail ? ` — stderr: ${stderrTail.trim().slice(0, 300)}` : ""}`,
+    "transport"
+  );
+  const failStdin = (error) => {
+    if (settled || stdinFailure) return;
+    stdinFailure = error;
+    // A broken write channel cannot finish the handshake. Stop the owned
+    // group, then let close drain stderr before rejecting pending requests.
+    signalGroup("SIGKILL");
+  };
+
   child.stdout.setEncoding("utf8");
   child.stderr.setEncoding("utf8");
+  // Write callbacks alone do not consume a Writable's asynchronous error event.
+  // Keep this listener through teardown, including late errors after settle.
+  child.stdin.on("error", failStdin);
 
   child.stdout.on("data", (chunk) => {
     stdoutBytes += Buffer.byteLength(chunk);
@@ -462,34 +479,28 @@ async function enumerateStdio(command, args, options = {}) {
         : "";
     failAll(rpcError(`failed to spawn server: ${error.message}${hint}`, "spawn"));
   });
-  child.on("exit", () => {
+  child.on("close", () => {
+    transportClosed = true;
     if (!settled) {
-      failAll(
-        rpcError(
-          `server exited before enumeration completed${stderrTail ? ` — stderr: ${stderrTail.trim().slice(0, 300)}` : ""}`,
-          "transport"
-        )
-      );
+      failAll(closedTransportError());
     }
   });
 
   const request = (message) =>
     new Promise((resolve, reject) => {
+      if (transportClosed) { reject(closedTransportError()); return; }
       pending.set(message.id, { resolve, reject });
-      child.stdin.write(`${JSON.stringify(message)}\n`, (error) => {
-        if (error && pending.has(message.id)) {
-          pending.delete(message.id);
-          reject(rpcError(`failed to write to server stdin: ${error.message}`, "transport"));
-        }
-      });
+      if (stdinFailure) return; // The close handler will reject with stderr.
+      try {
+        child.stdin.write(`${JSON.stringify(message)}\n`, (error) => { if (error) failStdin(error); });
+      } catch (error) { failStdin(error); }
     });
 
   const notify = (message) => {
+    if (transportClosed || stdinFailure) return;
     try {
-      child.stdin.write(`${JSON.stringify(message)}\n`);
-    } catch {
-      /* exit handler reports the real failure */
-    }
+      child.stdin.write(`${JSON.stringify(message)}\n`, (error) => { if (error) failStdin(error); });
+    } catch (error) { failStdin(error); }
   };
 
   const enumeration = (async () => {

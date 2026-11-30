@@ -119,6 +119,23 @@ test("stdio: early exit rejects with the stderr excerpt", async () => {
   );
 });
 
+test("stdio: closed stdin after initialize rejects with stderr and reaps the child", async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-closed-stdin-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const pidFile = path.join(directory, "child.pid");
+  await assert.rejects(
+    enumerateMcpServer({ command: process.execPath, args: [FIXTURE, "close-stdin", pidFile] }, { timeoutMs: 2000 }),
+    error => {
+      assert.equal(error.phase, "transport");
+      assert.match(error.message, /exited before enumeration.*fixture: stdin closed on purpose/s);
+      return true;
+    }
+  );
+  const pid = Number(fs.readFileSync(pidFile, "utf8"));
+  assert.ok(Number.isSafeInteger(pid) && pid > 0);
+  assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+});
+
 test("stdio: output past the cap fails enumeration instead of OOMing", async () => {
   await assert.rejects(
     enumerateMcpServer(stdioTarget("huge"), { timeoutMs: 10_000 }),
