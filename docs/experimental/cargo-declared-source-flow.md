@@ -115,3 +115,9 @@ and [the typed Rust model](rust-go-scans.md#bounded-typed-rust-source-to-stdout-
 ```sh
 node --test test/cargo-source-roles.test.js test/cargo-source-references.test.js test/rust-typed-flow.test.js
 ```
+
+The later [bounded control/call reader](rust-cfg-flow.md) extends typed bodies
+with guarded mutation, same-file helpers and three request/output sink families.
+It reuses the same private original-capture role authority and preserves the
+legacy reader's successful fact shapes. It does not change declaration,
+compilation, selected-build or invocation guarantees.

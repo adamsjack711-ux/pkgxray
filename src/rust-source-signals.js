@@ -4,7 +4,9 @@
 // invokes Rust, reads the environment, or evaluates a formatting macro.
 const crypto=require("node:crypto");
 const LIMITS=Object.freeze({maxFiles:128,maxTotalBytes:4*1024*1024,maxFileBytes:128*1024,maxTokens:12000,maxCommentDepth:32,maxStatements:32,maxExpressionDepth:16});
-const SCOPE="rust-typed-immutable-stdlib-stdout-subset";
+const TYPED_SCOPE="rust-typed-immutable-stdlib-stdout-subset";
+const SCOPE="rust-typed-cfg-stdlib-flow-subset";
+const CFG=require("./rust-flow-analysis"),IR_LIMITS=require("./rust-flow-ir").LIMITS;
 const LEGACY_SCOPE="rust-whole-environment-stdlib-debug-stdout-literal-subset";
 function stop(code){const error=new Error(code);error.sourceCode=code;throw error;}
 function excluded(file,custom=false){return typeof file!=="string"||file.length>4096||(!custom&&!file.endsWith(".rs"))||/(?:^|\/)(?:[._][^/]*|tests?|testdata|examples?|docs?|vendor|node_modules)(?:\/|$)/i.test(file);}
@@ -120,7 +122,7 @@ function read(tokens,profile){
   if(entrypointRole)Object.assign(match,{declaredSourceRole:entrypointRole,sourceSHA256:profile.sourceSHA256,manifestSHA256:profile.manifestSHA256});
   return {matches:[match],entrypointRole};
 }
-function inspectRustSource(file,content,profile){
+function inspectRustSource(file,content,profile,work,legacyOnly=false){
   const candidate=profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role);
   if(excluded(file,candidate))return{status:"excluded",matches:[]};
   if(typeof content!=="string")return{status:"abstained",reason:"unsupported-source",matches:[]};
@@ -128,10 +130,22 @@ function inspectRustSource(file,content,profile){
   const verified=candidate&&/^[a-f0-9]{64}$/.test(profile.manifestSHA256||"")&&crypto.createHash("sha256").update(content).digest("hex")===profile.sourceSHA256;
   if(!verified&&!file.endsWith(".rs"))return{status:"excluded",matches:[]};
   try{const {matches,entrypointRole}=read(lex(content),verified?profile:null);return{status:matches.length?"matched":"analyzed",matches,...(entrypointRole?{entrypointRole}:{})};}
-  catch(error){if(!error.sourceCode)throw error;return{status:error.sourceCode.endsWith("budget")?"budget":"abstained",reason:error.sourceCode,matches:[]};}
+  catch(error){
+    if(!error.sourceCode)throw error;
+    if(legacyOnly)return{status:error.sourceCode.endsWith("budget")?"budget":"abstained",reason:error.sourceCode,matches:[]};
+    if(error.sourceCode.endsWith("budget")&&error.sourceCode!=="statement-budget")return{status:"budget",reason:error.sourceCode,matches:[]};
+    try{
+      if(work&&work.steps>=CFG.LIMITS.maxTotalSteps)require("./rust-flow-ir").fail("aggregate-transfer-budget");
+      const result=CFG.analyzeRustFlow(content,{allowProcMacro:verified&&profile.role==="cargo-proc-macro-function",...(work?{work}:{})});
+      const entrypointRole=result.entrypointRole||(verified&&profile.role==="cargo-build-main"?"cargo-build-main":undefined);
+      const matches=result.matches.map(match=>({...match,...(entrypointRole?{declaredSourceRole:entrypointRole,sourceSHA256:profile.sourceSHA256,manifestSHA256:profile.manifestSHA256}:{})}));
+      const status=matches.length?"matched":"analyzed";
+      return{status,matches,controlFlowStatus:status,...(entrypointRole?{entrypointRole}:{})};
+    }catch(next){if(!next.rustFlowCode)throw next;const status=next.rustFlowCode.endsWith("budget")?"budget":"abstained";return{status,matches:[],reason:next.rustFlowCode,controlFlowStatus:status};}
+  }
 }
 function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set(),profiles=new Map()){
-  const matches=[],counts={matched:0,analyzed:0,abstained:0,excluded:0,budget:0};let files=0,bytes=0,truncatedFilesExcluded=0;
+  const matches=[],counts={matched:0,analyzed:0,abstained:0,excluded:0,budget:0},cfgCounts={matched:0,analyzed:0,abstained:0,budget:0},work={steps:0,facts:0},selected=[];let files=0,bytes=0,truncatedFilesExcluded=0;
   // Source map enumeration is bounded by the existing collector. These ceilings
   // bound selected signal reads, independently of collection coverage.
   for(const[file,content]of Object.entries(sourceFiles).sort(([a],[b])=>a.localeCompare(b))){
@@ -143,15 +157,24 @@ function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set(),profiles=
     if(content.length>LIMITS.maxFileBytes){counts.budget++;flow("budget");continue;}
     const size=Buffer.byteLength(content);
     if(size>LIMITS.maxFileBytes||files>=LIMITS.maxFiles||bytes+size>LIMITS.maxTotalBytes){counts.budget++;flow("budget");continue;}
-    files++;bytes+=size;const result=inspectRustSource(file,content,profile);counts[result.status]++;
+    files++;bytes+=size;
+    const legacy=inspectRustSource(file,content,profile,undefined,true);
+    if(["matched","analyzed"].includes(legacy.status))work.facts+=legacy.matches.length;
+    selected.push({file,content,profile,legacy,flow});
+  }
+  // Reserve all legacy facts first: the new engine cannot crowd out a previous
+  // supported result merely by producing many earlier CFG facts.
+  for(const {file,content,profile,legacy,flow} of selected){
+    const result=["matched","analyzed"].includes(legacy.status)?legacy:inspectRustSource(file,content,profile,work);
+    counts[result.status]++;if(result.controlFlowStatus)cfgCounts[result.controlFlowStatus]++;
     flow(["matched","analyzed"].includes(result.status)?result.entrypointRole?(result.status==="matched"?"linked":"no-link"):"unmodeled-entrypoint":result.status);
     for(const match of result.matches)matches.push({...match,file});
   }
-  return{matches,coverage:{complete:false,scope:SCOPE,filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,statusCounts:counts,limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
+  return{matches,coverage:{complete:false,scope:SCOPE,filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,statusCounts:counts,controlFlow:{scope:SCOPE,statusCounts:cfgCounts,transferSteps:work.steps,limits:{...IR_LIMITS,...CFG.LIMITS}},limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
 }
 function publicRustSourceCoverage(value){
   if(!value||typeof value!=="object"||Array.isArray(value))return undefined;
   const count=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max?n:null;
-  return{complete:false,scope:value.scope===LEGACY_SCOPE?LEGACY_SCOPE:SCOPE,filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),truncatedFilesExcluded:count(value.truncatedFilesExcluded),statusCounts:Object.fromEntries(["matched","analyzed","abstained","excluded","budget"].map(k=>[k,count(value.statusCounts?.[k],["matched","analyzed"].includes(k)?LIMITS.maxFiles:Number.MAX_SAFE_INTEGER)])),limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
+  return{complete:false,scope:[LEGACY_SCOPE,TYPED_SCOPE,SCOPE].includes(value.scope)?value.scope:SCOPE,filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),truncatedFilesExcluded:count(value.truncatedFilesExcluded),statusCounts:Object.fromEntries(["matched","analyzed","abstained","excluded","budget"].map(k=>[k,count(value.statusCounts?.[k],["matched","analyzed"].includes(k)?LIMITS.maxFiles:Number.MAX_SAFE_INTEGER)])),controlFlow:{scope:SCOPE,statusCounts:Object.fromEntries(["matched","analyzed","abstained","budget"].map(k=>[k,count(value.controlFlow?.statusCounts?.[k],LIMITS.maxFiles)])),transferSteps:count(value.controlFlow?.transferSteps,CFG.LIMITS.maxTotalSteps+1),limits:{...IR_LIMITS,...CFG.LIMITS}},limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
 }
 module.exports={inspectRustSource,inspectRustSources,publicRustSourceCoverage,LIMITS};

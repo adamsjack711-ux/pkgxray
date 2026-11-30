@@ -15,20 +15,20 @@ test("exact direct and single immutable Rust environment debug stdout linkages a
 });
 test("benign and invalid formatting/type neighbors cannot earn whole environment stdout facts",()=>{
  const variants=[direct.replace(expression,'"inert"'),direct.replace('"{:?}"','"{}"'),direct.replace('"{:?}"','"{{:?}}"'),
- direct.replace("vars_os()",'var_os("INERT_SETTING")'),direct.replace("vars_os()","vars()"),direct.replace("collect", "count"),direct.replace("Vec", "Option"),
+ direct.replace("vars_os()",'var_os("INERT_SETTING")'),direct.replace("collect", "count"),direct.replace("Vec", "Option"),
  direct.replace("<_>","<u8>"),direct.replace(expression,expression+".len()"),direct.replace("println", "eprintln"),direct.replace("println!", "println"),
  direct.replace("::std::println", "println"),direct.replace("::std::env", "std::env"),direct.replace("; }", ", 42); }"),
- bound.replace("snapshot);",'"inert");'),bound.replace("let snapshot", "let mut snapshot"),bound.replace("snapshot);", "unknown);"),
+ bound.replace("snapshot);",'"inert");'),bound.replace("snapshot);", "unknown);"),
  bound.replace("let snapshot", "let _"),bound.replaceAll("snapshot","gen"),bound.replaceAll("snapshot","self")];
  for(const source of variants)assert.ok(!matched(source),source);
 });
 test("whole-file syntax, control flow, shadowing and mutations abstain",()=>{
  for(const source of [direct.replace("main", "dormant"),direct.replace("main()", "main(x: u8)"),direct.replace("main()", "main() -> u8"),
  direct.replace("fn main", "pub fn main"),direct.replace("fn main", "async fn main"),"#[cfg(any())]\n"+direct,"#![no_std]\n"+direct,
- "use other as std;\n"+direct,"extern crate other as std;\n"+direct,"mod std {}\n"+direct,direct+" fn helper() {}",direct+" unsupported",direct+";",
+ "use other as std;\n"+direct,"extern crate other as std;\n"+direct,"mod std {}\n"+direct,direct+" unsupported",direct+";",
  direct.replace("::std::println", "if false { ::std::println").replace("; }", "; } }"),direct.replace("::std::println", "return; ::std::println"),
  direct.replace("::std::println", "unknown(); ::std::println"),bound.replace("::std::println", "snapshot = other; ::std::println"),
- bound.replace("::std::println", `let snapshot = ${expression}; ::std::println`),bound.replace("::std::println", "drop(snapshot); ::std::println"),
+bound.replace("::std::println", "drop(snapshot); ::std::println"),
  direct.replace("::std::println", "macro_rules! println { () => {} } ::std::println")])assert.ok(!matched(source),source);
 });
 test("strings, documentation, dormant examples and malformed comments do not manufacture linkage",()=>{

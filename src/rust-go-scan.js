@@ -550,6 +550,20 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const report = auditEvidence(evidence,{textOnlySourceFiles:cargoTargets});
   for (const match of rustSourceSignals.matches) {
     const fileText=match.sourceKind==="stdlib-file-text";
+    if(match.sinkKind){
+      const sink=match.sinkKind;
+      const category=sink==="stdout"?(fileText?"rust-file-stdout":"rust-environment-stdout"):sink==="file-write-request"?"rust-source-file-write-request":"rust-source-command-argument-launch-request";
+      const description=sink==="stdout"?"standard-library stdout formatting":sink==="file-write-request"?"a standard-library file-write request":"an explicit Command argument carried to a launch request";
+      report.findings.push({severity:"medium",category,file:match.file,line:match.line,index:match.index,
+        sourceOriginKind:match.sourceKind,sinkKind:sink,
+        ...(fileText?{pathnameSha256:match.pathnameSha256}:{}),
+        ...(match.destinationPathnameSha256?{destinationPathnameSha256:match.destinationPathnameSha256}:{}),
+        ...(match.programSha256?{programSha256:match.programSha256,launchKind:match.launchKind}:{}),
+        ...(match.declaredSourceRole?{declaredSourceRole:match.declaredSourceRole,sourceSHA256:match.sourceSHA256,manifestSHA256:match.manifestSHA256}:{}),
+        snippet:(fileText?"Standard-library file text":"Whole environment snapshot")+" linked through supported typed control/call flow to "+description,
+        rationale:"The supported bounded whole-file Rust subset conditionally links a source value to "+description+" under ordinary standard-library bindings. All supported syntactic arms and local bodies are type/ownership checked; only feasible abstract entrypoint paths emit facts. This does not establish valid compilation, build/feature selection, actual invocation, physical file identity, IO success, executable resolution, shell interpretation, network delivery, sensitivity or malicious intent. String clear/overwrite kills the output relationship without certifying memory erasure. Native behavior and the full dependency graph remain unmodeled."+(match.declaredSourceRole?" Exact original manifest/source hashes bind the declared source-role candidate; declaration does not certify selection or execution.":"")});
+      continue;
+    }
     const entrypoint=match.declaredSourceRole==="cargo-proc-macro-function"?"the declared function-like procedural macro":"main";
     const roleRationale=match.declaredSourceRole==="cargo-build-main"?" The exact captured source and fully read Cargo manifest bind this flow to a declared build-script main candidate. Cargo captures build-script stdout; terminal delivery, selected builds, compilation and execution remain unverified.":match.declaredSourceRole==="cargo-proc-macro-function"?" The exact captured source and fully read Cargo manifest bind this flow to a declared function-like procedural macro candidate. Consumer macro invocation, selected builds, compilation and execution remain unverified.":"";
     report.findings.push({severity:"medium",category:fileText?"rust-file-stdout":"rust-environment-stdout",file:match.file,
