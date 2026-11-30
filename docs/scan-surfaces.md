@@ -175,7 +175,7 @@ The original VSIX offline UI remains separate; its core is reused by the new ada
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The expanded integration checkout passed 1,527 tests with five existing
+The expanded integration checkout passed 1,539 tests with five existing
 optional/platform skips, repository lint, and the 88-case static benchmark gate.
 The suite includes VSIX pair/root/redaction tests, Cargo checksum/archive/identity
 checks, and offline validation-runner tests. The
@@ -188,7 +188,10 @@ seventeen-module, eleven-case package smoke.
 The [known-advisory integration check](../validation/cargo-known-advisory-2026-11-29/README.md)
 tests live Cargo identity lookup separately from payload detection. The
 [malicious-case metadata feasibility check](../validation/cargo-malicious-feasibility-2026-11-29/README.md)
-retains three unresolved candidates as not run, with no source acquired.
+retains three unresolved candidates as not run, with no source acquired. The
+[retained five-control checkpoint](../validation/cargo-retained-five-2026-11-29/README.md)
+recaptures the original five archive hashes and replays them with network access
+forbidden, preserving identical projected results and REVIEW holds.
 
 The [npm-style testing ladder](../validation/testing-ladder-2026-11-29/README.md)
 also records 30 surface fixtures, the existing adversarial/former-holdout gates,
