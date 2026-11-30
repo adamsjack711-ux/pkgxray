@@ -36,7 +36,21 @@
       "sha256": "1f6740a753f608da55595e021bae3a33df1c55f33e2baddb252bdd545d997ebd",
       "kind": "internal-frozen-fixtures",
       "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "inventory-coverage": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-inventory-coverage-v1.json",
+      "sha256": "140dccd9edf3cbfdf2271cdd780a500cec765a960ccfd8003f2a6818ecdf9260",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 fixture runner. Complete inventory credit only supported positives. Trust negative population only offline verify/install/build. Full146 ledger retains all77 excluded refusals and7 advice cases; this is not all preparation/trust/layout/OS coverage.",
+      "review": "ci/v2-readiness-v1/engineering-inventory-trust-review-v1.json"
+    },
+    "trust-tampering-rejection": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-trust-tampering-rejection-v1.json",
+      "sha256": "b32668fc7bbd835e661208056160583c7acf28ae3710c8790c70a3c140822bff",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 fixture runner. Complete inventory credit only supported positives. Trust negative population only offline verify/install/build. Full146 ledger retains all77 excluded refusals and7 advice cases; this is not all preparation/trust/layout/OS coverage.",
+      "review": "ci/v2-readiness-v1/engineering-inventory-trust-review-v1.json"
     }
   },
-  "note": "Only six frozen internal Linux bundle measurements registered. Independent labels, humans, Socket comparisons, broader compatibility and portability remain unapproved."
+  "note": "Eight bounded internal measurements registered: six Linux bundle safety measurements plus supported inventory and offline trust-refusal populations. Independent labels/users/Socket comparisons, wider compatibility/portability and remaining gates are unapproved."
 }

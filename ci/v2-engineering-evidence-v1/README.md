@@ -71,3 +71,16 @@ Trust group numerator/denominator: archive24/24; expired approval3/3; manifest3/
 Actual invalid-condition checks are deliberately fixture-specific: signature mathematics for altered signed body/signature; missing/archive SHA mismatch or archive symlink; declared signer absent/revoked; revoked archive/payload identities in original locally supplied policy/trust; original approval age and document validity windows; missing public documents proved by the exact exported file set; graph/input/policy/source/approval-schema mismatches; and selected-node omission via the separately corroborated actual-npm fault. This is not an independent general-purpose replacement verifier, exhaustive malformed-input proof, second semver solver or an assertion of current remote revocation knowledge. The trusted host/operator can fabricate fixtures or attestations; source/snapshot/hash bindings establish consistency, not honesty. Existing raw syscall and native-volume checks remain required by compilation.
 
 The compiled `proposed-metrics-final/` records remain `datasetApproved:false` and `readinessGateClaim:false`. Proposed expected manifests and their exact digests require root and peer review before any separately authorized `approved-datasets.json` registration. Registering these bounded internal populations must retain the full146 exclusion ledger and Linux/Node/capability limits.
+
+## Reviewed registration checkpoint
+
+Root scope/source/compiler review and peer review registered **two bounded internal populations**, recorded in `ci/v2-readiness-v1/engineering-inventory-trust-review-v1.json`. Derived approved case manifests preserve every original expected row and reference the unchanged proposed-manifest digests. Original proposed records remain unapproved historical inputs; the reviewed combination records explicitly reference their bytes and registered populations. This is internal engineering review, with no external reviewer or independent-labelled detection claim.
+
+```sh
+node scripts/combine-v2-reviewed-evidence.mjs validation/REVIEWED-NEW \
+  validation/v2-engineering-base-release/evidence.json \
+  validation/v2-engineering-evidence/proposed-metrics-final/evidence.json
+node scripts/v2-readiness.mjs validation/REVIEWED-NEW/evidence.json
+```
+
+Current `validation/v2-engineering-reviewed-release-v1/evidence.json` yields **8/34**, `ready:false`, exit3. The original six source-current safety records remain intact. The two additional metrics are supported complete inventory186/186 and offline trust refusal120/120, with the exclusions and limitations above. No new product-behavior improvement is inferred from registering previously measured coverage. Combination controls7/7 and the earlier unregistered-input refusal are retained; missing approval, changed inputs/attachments, stale/source-mismatched data and changed expectations cannot become current evidence. Remaining gates still block2.0.

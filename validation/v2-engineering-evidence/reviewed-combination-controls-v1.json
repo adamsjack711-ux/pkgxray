@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "Review combination controls on explicit current registered fixture records; not new product/acceptance cases",
+  "total": 7,
+  "passed": 7,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "exit": 0,
+      "outputCreated": true,
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "variant": "duplicate",
+      "exit": 1,
+      "outputCreated": false,
+      "passed": true,
+      "stderr": "Reviewed evidence combination refused: Duplicate metric across indices"
+    },
+    {
+      "variant": "altered-attachment",
+      "exit": 1,
+      "outputCreated": false,
+      "passed": true,
+      "stderr": "Reviewed evidence combination refused: Proof attachment changed"
+    },
+    {
+      "variant": "source-mismatch",
+      "exit": 1,
+      "outputCreated": false,
+      "passed": true,
+      "stderr": "Reviewed evidence combination refused: Unapproved/incomplete measurement: inventory-coverage SOURCE_MISMATCH"
+    },
+    {
+      "variant": "expired",
+      "exit": 1,
+      "outputCreated": false,
+      "passed": true,
+      "stderr": "Reviewed evidence combination refused: Unapproved/incomplete measurement: inventory-coverage STALE_EVIDENCE"
+    },
+    {
+      "variant": "changed-expectation",
+      "exit": 1,
+      "outputCreated": false,
+      "passed": true,
+      "stderr": "Reviewed evidence combination refused: Unapproved/incomplete measurement: inventory-coverage INCOMPLETE_COVERAGE"
+    },
+    {
+      "variant": "changed-measurement",
+      "exit": 1,
+      "outputCreated": false,
+      "passed": true,
+      "stderr": "Reviewed evidence combination refused: Unapproved/incomplete measurement: inventory-coverage TARGET_NOT_MET"
+    }
+  ]
+}

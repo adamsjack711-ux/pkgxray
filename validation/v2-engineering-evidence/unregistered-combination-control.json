@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "scripts/combine-v2-reviewed-evidence.mjs",
+    "validation/v2-engineering-evidence/unregistered-combination-control-output",
+    "validation/v2-engineering-base-release/evidence.json",
+    "validation/v2-engineering-evidence/proposed-metrics-final/evidence.json"
+  ],
+  "exit": 1,
+  "outputCreated": false,
+  "stderr": "Reviewed evidence combination refused: Unapproved/incomplete measurement: inventory-coverage DATASET_NOT_APPROVED\n",
+  "passed": true,
+  "scope": "Before catalogue registration; a proposed passing record cannot self-approve."
+}
