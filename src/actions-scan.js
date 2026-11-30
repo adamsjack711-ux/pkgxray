@@ -9,6 +9,13 @@ const { TextDecoder } = require("node:util");
 const { auditEvidence, decideVerdict, normalizeEvidence, computeRiskBands } = require("./auditor");
 const { authorizationFor } = require("./approval-policy");
 const DEFAULT_LIMITS = Object.freeze({ maxFiles: 100, maxFileBytes: 256 * 1024, maxTotalBytes: 4 * 1024 * 1024, maxLocalReferences: 200, maxDepth: 8 });
+function publicActionsContextCoverage(value) {
+  if(!value||typeof value!=="object"||Array.isArray(value)||!["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(value,key)))return undefined;
+  const count=(number,max)=>Number.isSafeInteger(number)&&number>=0&&number<=max?number:null;
+  return {sourceContext:["workspace","action-repository"].includes(value.sourceContext)?value.sourceContext:null,
+    workspaceRelativeReferencesUnresolved:count(value.workspaceRelativeReferencesUnresolved,DEFAULT_LIMITS.maxLocalReferences),
+    sourceLimits:Object.fromEntries(Object.entries(DEFAULT_LIMITS).map(([key,max])=>[key,value.sourceLimits?.[key]===0?null:count(value.sourceLimits?.[key],max)]))};
+}
 
 function finding(file, line, category, rationale, snippet, severity = "medium") {
   return { file, line, category, severity, rationale, snippet: snippet.slice(0, 512) };
@@ -326,6 +333,9 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
     } catch (error) {
       signal?.throwIfAborted(); edge.reason="Root action metadata could not be inspected within source bounds"; reasons.add(edge.reason); state.skippedFiles++;
     }
+  } else if(state.sourceContext==="action-repository") {
+    const reason="Root action metadata is required in action-repository context";
+    references.push({file:"ACTION_ROOT",line:1,kind:"action-root",status:"omitted",reason});work++;reasons.add(reason);state.skippedFiles++;
   }
   queue.push(...Object.keys(sourceFiles).filter(isYaml).map(file => ({file,role:state.metadataRoles.get(file),depth:0,ancestors:[]})));
   for (let cursor = 0; cursor < queue.length; cursor++) {
@@ -343,6 +353,13 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
       const job=item.role==="workflow"&&isJob(ref.ancestors);
       if (ref.key !== "uses" || ref.multiline || !(job||executableStep(ref.ancestors,runtime,item.role)) || !ref.value.startsWith("./")) continue;
       if (work >= limits.maxLocalReferences) { reasons.add("local reference limit reached"); break; }
+      if(state.sourceContext==="action-repository") {
+        work++;state.workspaceRelativeReferencesUnresolved++;state.skippedFiles++;
+        const reason="Composite local uses references are caller-workspace-relative and unresolved in action-repository context";
+        references.push({file:item.file,line:ref.line,kind:"workspace-relative-action",status:"unresolved",reason,
+          referenceSha256:require("node:crypto").createHash("sha256").update(ref.value).digest("hex")});
+        reasons.add(reason);continue;
+      }
       let target;
       try {
         const relative = resolveLiteral("", ref.value);
@@ -452,6 +469,8 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
 }
 
 async function scanGithubActions(projectPath, options = {}) {
+  const sourceContext=options.sourceContext===undefined?"workspace":options.sourceContext;
+  if(!["workspace","action-repository"].includes(sourceContext))throw new Error("Actions sourceContext must be workspace or action-repository");
   if (![undefined, "preview", "live"].includes(options.jevReview)) throw new Error("jevReview must be preview or live");
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
   if ((options.expectedGitRevision === undefined) !== (options.gitObjectProof === undefined)) throw new Error("Actions Git verification requires both expectedGitRevision and gitObjectProof");
@@ -471,7 +490,7 @@ async function scanGithubActions(projectPath, options = {}) {
   const sourceFiles = Object.create(null), reasons = [];
   let totalBytes = 0, skippedFiles = 0;
   const workflows = path.join(root, ".github", "workflows");
-  try {
+  if(sourceContext==="workspace")try {
     for (const directory of [path.join(root, ".github"), workflows]) {
       if (!(await fs.lstat(directory)).isDirectory()) throw new Error("Workflow directory must not be a symlink or special file");
     }
@@ -510,8 +529,8 @@ async function scanGithubActions(projectPath, options = {}) {
     // Missing workflows and filesystem failures are explicit scan limitations.
     reasons.push(error.code === "ENOENT" ? "No .github/workflows directory found" : "Workflow directory or file could not be read safely");
   }
-  if (!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
-  const state = { totalBytes, skippedFiles, reasons, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [] };
+  if (sourceContext==="workspace"&&!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
+  const state = { totalBytes, skippedFiles, reasons, sourceContext, workspaceRelativeReferencesUnresolved:0, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [] };
   const localReferences = await collectLocalActions(root, sourceFiles, limits, state, options.signal);
   // Trusted in-process proof inputs, never discovered in an audited project.
   // Check the exact captured text before classification, workers or Jev. This
@@ -539,6 +558,7 @@ async function scanGithubActions(projectPath, options = {}) {
     if (!completed && state.largeEntries.length) state.reasons.push("Large JavaScript entrypoint inspection did not complete within resource bounds");
   }
   const result = inspectGithubActions(sourceFiles, { complete: false, scannedFiles: Object.keys(sourceFiles).length, skippedFiles: state.skippedFiles, scannedBytes: state.totalBytes, reasons: state.reasons, runtimeFiles:[...state.runtimeFiles],
+    sourceContext,workspaceRelativeReferencesUnresolved:state.workspaceRelativeReferencesUnresolved,sourceLimits:{...limits},
     actionFiles:[...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file),workflowFiles:[...state.metadataRoles].filter(([,role])=>role==="workflow").map(([file])=>file),localReferences,
     ...(gitObjectIntegrity ? { gitObjectIntegrity } : {}) });
   if (largeLimits) {
@@ -572,4 +592,4 @@ async function scanGithubActions(projectPath, options = {}) {
   return result;
 }
 
-module.exports = { scanGithubActions, inspectGithubActions, DEFAULT_LIMITS };
+module.exports = { scanGithubActions, inspectGithubActions, DEFAULT_LIMITS, publicActionsContextCoverage };

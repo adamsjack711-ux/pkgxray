@@ -122,6 +122,7 @@ function summarize(result) {
   const counts={};
   for(const finding of result.report.findings||[]){const category=/^[a-z0-9-]{1,100}$/.test(finding.category||"")?finding.category:"unknown";const severity=["critical","high","medium","low","info"].includes(finding.severity)?finding.severity:"unknown";const key=`${severity}:${category}`;counts[key]=(counts[key]||0)+1;}
   const coverage=result.sourceCoverage||{},count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
+  const actionsContext=["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(coverage,key))?require("../src/actions-scan").publicActionsContextCoverage(coverage):undefined;
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
   const rustSourceSignals=require("../src/rust-source-signals").publicRustSourceCoverage(coverage.rustSourceSignals);
   const cargoBuildReferences=require("../src/cargo-source-references").publicCargoBuildReferences(coverage.cargoBuildReferences);
@@ -136,6 +137,7 @@ function summarize(result) {
   const artifactIdentities=originalArtifacts?Object.fromEntries(["before","after"].map(side=>[side,{sha256:/^[a-f0-9]{64}$/.test(originalArtifacts[side]?.sha256||"")?originalArtifacts[side].sha256:null,size:Number.isSafeInteger(originalArtifacts[side]?.size)?originalArtifacts[side].size:null}])):null;
   return {verdict:result.report.verdict,decision:["review","block","allow"].includes(result.decision)?result.decision:"unknown",findingCounts:counts,
     coverage:{complete:coverage.complete===true,scannedFiles:count(coverage.scannedFiles),skippedFiles:count(coverage.skippedFiles),truncatedFiles:count(coverage.truncatedFiles),
+      ...(actionsContext||{}),
       ...(shellStages?{shellStages}:{}),
       ...(gitObjectIntegrity?{gitObjectIntegrity}:{}),
       limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{}),
