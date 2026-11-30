@@ -1,0 +1,82 @@
+✔ optional parent and its normal child are both selected and retain their original optional flags (9.655292ms)
+✔ optional descendants of a dev dependency carry both dev and optional without a redundant devOptional (2.487208ms)
+✔ a shared dev and optional node has devOptional; a production path clears all three markers (3.167875ms)
+✔ same-name dependency and dev declarations preserve existing npm dev-edge precedence (2.625ms)
+✔ nested scoped optional cycle resolves nearest locations without consuming a different hoisted version (1.969416ms)
+✔ only optional overlaps are refused; flags must be booleans and match graph roles (2.819041ms)
+✔ complete optionals are explicit and policy-content bound without changing legacy refusals (2.438542ms)
+✔ required peers need an explicit independent policy capability; legacy default remains refused (9.083666ms)
+✔ a peer resolves in its parent context, never to a private dependency child (2.241167ms)
+✔ nearest parent-context peer cannot fall through to a compatible root peer (2.5255ms)
+✔ nested sibling peer and cycles are finite pinned graph edges, without resolution (2.362416ms)
+✔ root peer declarations bind to the root lock entry (1.911292ms)
+✔ optional-peer metadata and platform-conditional trees stay unsupported (2.193833ms)
+✔ policy capability is content-bound and unknown dependency models fail closed (2.140708ms)
+✔ unreachable locked packages are refused before acquiring unrelated artifacts (1.522917ms)
+✔ graph traversal has an explicit edge budget in addition to the package-count bound (56.8775ms)
+node:fs:779
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-model-check-8nxr_zxv/export/ci/npm-bin-link-contract-v1/supplement-v1.1.json'
+    at Object.openSync (node:fs:779:18)
+    at Object.readFileSync (node:fs:625:35)
+    at Object.<anonymous> (/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-model-check-8nxr_zxv/export/test/install-bin-identity.test.js:29:24)
+    at Module._compile (node:internal/modules/cjs/loader:1934:14)
+    at Object..js (node:internal/modules/cjs/loader:2074:10)
+    at Module.load (node:internal/modules/cjs/loader:1656:32)
+    at Module._load (node:internal/modules/cjs/loader:1448:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-model-check-8nxr_zxv/export/ci/npm-bin-link-contract-v1/supplement-v1.1.json'
+}
+
+Node.js v26.8.2
+✖ test/install-bin-identity.test.js (91.371125ms)
+node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '../ci/v2-engineering-evidence-v1/audit-attribution-contract-v1.json'
+Require stack:
+- /private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-model-check-8nxr_zxv/export/test/install-file-attribution.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1679:12)
+    at require (node:internal/modules/helpers:196:16)
+    at Object.<anonymous> (/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-model-check-8nxr_zxv/export/test/install-file-attribution.test.js:4:15)
+    at Module._compile (node:internal/modules/cjs/loader:1934:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-model-check-8nxr_zxv/export/test/install-file-attribution.test.js'
+  ]
+}
+
+Node.js v26.8.2
+✖ test/install-file-attribution.test.js (85.3235ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.425875
+
+✖ failing tests:
+
+test at test/install-bin-identity.test.js:1:1
+✖ test/install-bin-identity.test.js (91.371125ms)
+  'test failed'
+
+test at test/install-file-attribution.test.js:1:1
+✖ test/install-file-attribution.test.js (85.3235ms)
+  'test failed'
