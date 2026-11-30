@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual oldv1 falsepass benign copies; originals unchanged,tempremoved; no package/provider/source execution except trusted checker+crypto",
+  "checkedAt": "2026-11-30T03:32:48.824511+00:00",
+  "oldCheckerSha256": "486cdc3ff08de9602c57f14059cdfcff8e7d189cfb73016c6065a23611b603fc",
+  "oldRuntimeSha256": "28c9c51d2c5f6625e9b8cc78fc4f863ac5b4d078b2b9d9aa00da793517a4863e",
+  "rows": [
+    {
+      "id": "compare-before-both-producers",
+      "oldOutcome": "accepted",
+      "newExpected": "refuse",
+      "producerSignaturesArchivesUnchanged": true,
+      "compareStartEnd": "2000-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "outer-combined-no-logs",
+      "oldOutcome": "accepted",
+      "oldExit": 0,
+      "newExpected": "refuse",
+      "actualLogsPresent": false,
+      "forgedFields": [
+        "args",
+        "imageId",
+        "networkNone",
+        "stdoutSha256",
+        "stderrSha256"
+      ]
+    }
+  ]
+}
