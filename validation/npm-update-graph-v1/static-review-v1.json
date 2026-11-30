@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "role": "Static review before archive generation/adapter implementation/measurement; no product result claimed",
+  "modelCases": 206,
+  "modelSides": 412,
+  "explicitEdges": 5927,
+  "physicalNodeObservations": 4599,
+  "declaredRanges": [
+    "^1.0.0"
+  ],
+  "checks": {
+    "targetsExist": true,
+    "targetNamesMatch": true,
+    "nearestPhysicalTargetsAgree": true,
+    "allNodesReachableIncludingCycles": true,
+    "expectedEdgesMatchDeclaredBindings": true,
+    "nodeCountsMatch": true,
+    "materializerNoProductionResolverImports": true,
+    "tarPathsFixedAndBytesDeterministic": true,
+    "privateKeyOutputExcluded": true
+  },
+  "limitations": [
+    "dev variants test declared root dev edges/sharing, not npm-generated dev flags or install semantics",
+    "One pinned Linux local fixture pipeline, no external labels/accounts/hosted proof",
+    "Producer policy monitors12 listed known categories; no post-result policy expansion",
+    "All206positive+16refusal mandatory for full acceptance; diagnostic selectors explicitly not gate-eligible"
+  ]
+}
