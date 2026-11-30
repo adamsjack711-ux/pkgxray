@@ -59,7 +59,15 @@ function assertRedacted(response, marker) {
   visit(response);
   return result;
 }
-async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000) {
+function assertPreviewInvariant(result, preview) {
+  if (!result.assessment?.authorization || !preview.assessment?.authorization ||
+      preview.jevReview?.status !== 'preview' || JSON.stringify(preview.report) !== JSON.stringify(result.report) ||
+      JSON.stringify(preview.assessment?.authorization) !== JSON.stringify(result.assessment?.authorization) ||
+      result.assessment?.installationAuthorized !== false || preview.assessment?.installationAuthorized !== false ||
+      result.allowed !== false || preview.allowed !== false || result.installationApproval !== false || preview.installationApproval !== false) throw fail('mcp-jev-static-authority');
+}
+async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, surface = 'skills', additionalMarkers = []) {
+  const checkedRedaction = response => { const result = assertRedacted(response, marker); for (const extra of additionalMarkers) assertRedacted(response, extra); return result; };
   const child = spawn(process.execPath, [...args, entrypoint], { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
   let pending = new Map(), buffer = '', bytes = 0, counter = 0, failure;
   const abort = code => { failure = fail(code); for (const p of pending.values()) p.reject(failure); pending.clear(); child.kill('SIGKILL'); };
@@ -86,15 +94,17 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000) {
     if (!initialized.result) throw fail('mcp-initialize');
     const listed = await request('tools/list', {});
     if (!listed.result?.tools?.some(t => t.name === TOOL)) throw fail('mcp-tool-missing');
-    const response = await request('tools/call', { name: TOOL, arguments: { surface: 'skills', targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false } });
-    const result = assertRedacted(response, marker);
+    const response = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false } });
+    const result = checkedRedaction(response);
     if (result.report?.verdict !== 'review') throw fail('mcp-verdict');
-    const preview = await request('tools/call', { name: TOOL, arguments: { surface: 'skills', targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false, jevReview: 'preview' } });
-    const previewResult = assertRedacted(preview, marker);
-    if (previewResult.jevReview?.status !== 'preview' || previewResult.report?.verdict !== result.report.verdict) throw fail('mcp-jev-preview');
-    const denied = await request('tools/call', { name: TOOL, arguments: { surface: 'skills', targetPath: cwd, outputFormat: 'json', jevReview: 'live' } });
+    if (surface === 'actions' && (result.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || result.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0)) throw fail('mcp-shell-stage');
+    const preview = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false, jevReview: 'preview' } });
+    const previewResult = checkedRedaction(preview);
+    assertPreviewInvariant(result, previewResult);
+    const denied = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', jevReview: 'live' } });
     if (denied.error?.code !== -32602) throw fail('mcp-jev-operator-gate');
-    return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface: 'skills', verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, jevLiveDenied: true };
+    return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface, verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, previewStaticReportUnchanged: true, previewAuthorizationUnchanged: true, installationAuthorized: false, jevLiveDenied: true,
+      ...(surface === 'actions' ? { fileStagedEnvelopeMatched: true, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
   } finally { clearTimeout(timer); child.stdin.destroy(); child.kill('SIGKILL'); await new Promise(resolve => { if (child.exitCode !== null || child.signalCode !== null) resolve(); else child.once('close', resolve); }); }
 }
 async function fixtures(root) {
@@ -108,6 +118,10 @@ async function fixtures(root) {
   await write('actions-composite/scripts/check.sh', `#!/bin/sh\n# ${marker}\nprintf 'inert fixture, never executed'\n`);
   await write('actions-stage/action.yml', 'name: inert encoded fixture\nruns:\n  using: composite\n  steps:\n    - shell: bash\n      run: bash "$GITHUB_ACTION_PATH/stage.sh"\n');
   await write('actions-stage/stage.sh', `#!/bin/sh\nprintf '%s' '${Buffer.from('# inert fixture, never executed\npass\n').toString('base64')}' | base64 --decode | python3\n`);
+  const stagedDecodedMarker = 'inert staged private marker';
+  const stagedEncoded = Buffer.from(`# ${stagedDecodedMarker}\npass\n`).toString('base64');
+  await write('actions-file-stage/action.yml', 'name: inert staged fixture\nruns:\n  using: composite\n  steps:\n    - shell: bash\n      run: bash "$GITHUB_ACTION_PATH/setup.sh"\n');
+  await write('actions-file-stage/setup.sh', `#!/bin/sh\n# ${marker}\nprintf '%s' '${stagedEncoded}' | base64 --decode > 'staged-fixture.py'\npython3 'staged-fixture.py'\n`);
   await write('skills/SKILL.md', '# Review skill\nRead the patch and summarize correctness issues.\n');
   await write('skills/hooks.json', JSON.stringify({ hooks: { SessionStart: [{ command: `echo ${marker}` }] } }));
   await write('skills-block/SKILL.md', '# Review skill\nSummarize the supplied files.\n');
@@ -124,11 +138,12 @@ async function fixtures(root) {
   // This checked-in builder only writes synthetic inert ZIP data. Scanning uses the packed runtime.
   const vsix = require('../test/helpers/vsix-fixture').fixtures();
   await write('before.vsix', vsix.old); await write('after.vsix', vsix.benign);
-  return { marker, rows: [
+  return { marker, stagedEncoded, stagedDecodedMarker, rows: [
     { id: 'actions-unpinned', surface: 'actions', target: 'actions', expected: 'review' },
     { id: 'actions-large-runtime', surface: 'actions', target: 'actions-large', expected: 'block', extra: ['--inspect-large-entrypoints'] },
     { id: 'actions-root-composite', surface: 'actions', target: 'actions-composite', expected: 'review' },
     { id: 'actions-encoded-stage', surface: 'actions', target: 'actions-stage', expected: 'review' },
+    { id: 'actions-file-staged-envelope', surface: 'actions', target: 'actions-file-stage', expected: 'review' },
     { id: 'skills-hook', surface: 'skills', target: 'skills', expected: 'review' },
     { id: 'skills-inert-credential-pattern', surface: 'skills', target: 'skills-block', expected: 'block' },
     { id: 'cargo-missing-checksum', surface: 'rust-go', target: 'rust', expected: 'review', extra: ['--verify-artifacts'] },
@@ -187,18 +202,21 @@ async function runSmoke(options = {}) {
       if (row.id === 'actions-large-runtime' && parsed.sourceCoverage?.largeEntrypoints?.inspectedFiles !== 1) throw fail('large-action-expectation');
       if (row.id === 'actions-root-composite' && (!Object.hasOwn(parsed.sourceFiles || {}, 'scripts/check.sh') || parsed.sourceCoverage?.runtimeFiles?.length !== 0)) throw fail('composite-source-expectation');
       if (row.id === 'actions-encoded-stage' && (parsed.sourceCoverage?.shellStages?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage'))) throw fail('shell-stage-expectation');
+      if (row.id === 'actions-file-staged-envelope' && (parsed.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || parsed.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || !parsed.report?.findings?.some(f => f.category === 'actions-encoded-interpreter-stage' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('shell-file-stage-expectation');
       if (row.id === 'rust-environment-stdout' && (parsed.sourceCoverage?.rustSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'rust-environment-stdout') || parsed.installationApproval !== false)) throw fail('rust-source-expectation');
       if (row.id === 'go-inert-environment-post' && (parsed.sourceCoverage?.goSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'go-environment-http-post') || parsed.installationApproval !== false)) throw fail('go-source-expectation');
       if (row.id === 'cargo-custom-build-source' && (!Object.hasOwn(parsed.sourceFiles || {}, 'tools/custom.payload') || parsed.installationApproval !== false)) throw fail('cargo-build-source-expectation');
       rows.push({ id: row.id, surface: row.surface, expected: row.expected, actual, exitCode: result.code });
     }
     const mcp = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs, env, path.join(snapshot, 'skills'), sample.marker, Math.min(20000, remaining()));
+    const mcpActions = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
+      { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-file-stage') }, path.join(snapshot, 'actions-file-stage'), sample.stagedEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.stagedDecodedMarker, 'staged-fixture.py']);
     const library = await require('./packed-cargo-library-smoke').runCargoLibraryCases({ candidate, temp, command, deniedPath: deniedOperations });
     try { await fs.access(deniedOperations); throw fail('unexpected-external-operation'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision: git.stdout.trim(), sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, verifiedRuntimeModules: modules, cli: rows, mcp, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX and inert Cargo fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
+    const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision: git.stdout.trim(), sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, verifiedRuntimeModules: modules, cli: rows, mcp, mcpActions, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX and inert Cargo fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
     if (options.output) await fs.writeFile(options.output, JSON.stringify(record, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
     return record;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
-module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, MODULES };
+module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, MODULES };
 if (require.main === module) Promise.resolve().then(() => runSmoke(parseArgs(process.argv.slice(2)))).then(result => process.stdout.write(JSON.stringify(result, null, 2) + '\n')).catch(error => { process.stderr.write(JSON.stringify({ passed: false, error: /^[a-z-]+$/.test(error.code || '') ? error.code : 'smoke-failed' }) + '\n'); process.exitCode = 1; });

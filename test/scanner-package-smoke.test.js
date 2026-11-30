@@ -6,7 +6,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { EventEmitter } = require('node:events');
 const { PassThrough } = require('node:stream');
-const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, MODULES } = require('../scripts/validate-scanner-package');
+const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, MODULES } = require('../scripts/validate-scanner-package');
 test('dry plan requires explicit run and argument parser rejects ambiguous input', async () => {
   assert.deepEqual(parseArgs([]), { run: false });
   assert.equal((await runSmoke()).mode, 'plan');
@@ -58,4 +58,17 @@ test('redaction assertion checks raw MCP envelope, nested fields and coverage cl
     for (const value of ['raw source', '<redacted> plus raw source', ' <redacted>']) assert.throws(() => assertRedacted({ ...good, extra: { [key]: value } }, 'private-marker'));
   }
   for (const bad of [ {}, { result: { structuredContent: { sourceEvidence: { contentReturned: true } } } }, { ...good, extra: 'private-marker' }, { ...good, extra: { nested: { snippet: 'hidden' } } } ]) assert.throws(() => assertRedacted(bad, 'private-marker'));
+});
+test('packed preview checks reject static changes and installation authority even at an unchanged verdict', () => {
+  const base = { report: { verdict: 'review', findings: [{ category: 'inert', severity: 'medium' }] },
+    assessment: { authorization: { mandatoryHoldReasons: ['incomplete-source-scan'], explicitOverride: false }, installationAuthorized: false },
+    allowed: false, installationApproval: false };
+  const preview = { ...structuredClone(base), jevReview: { status: 'preview' } };
+  assert.doesNotThrow(() => assertPreviewInvariant(base, preview));
+  for (const mutate of [
+    row => row.report.findings.pop(), row => row.assessment.authorization.explicitOverride = true,
+    row => row.assessment.installationAuthorized = true, row => row.allowed = true,
+    row => row.installationApproval = true, row => delete row.assessment.authorization,
+    row => row.jevReview.status = 'completed'
+  ]) { const changed = structuredClone(preview); mutate(changed); assert.throws(() => assertPreviewInvariant(base, changed), { code: 'mcp-jev-static-authority' }); }
 });
