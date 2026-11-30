@@ -1,0 +1,382 @@
+TAP version 13
+# Subtest: optional parent and its normal child are both selected and retain their original optional flags
+ok 1 - optional parent and its normal child are both selected and retain their original optional flags
+  ---
+  duration_ms: 9.824584
+  type: 'test'
+  ...
+# Subtest: optional descendants of a dev dependency carry both dev and optional without a redundant devOptional
+ok 2 - optional descendants of a dev dependency carry both dev and optional without a redundant devOptional
+  ---
+  duration_ms: 3.523833
+  type: 'test'
+  ...
+# Subtest: a shared dev and optional node has devOptional; a production path clears all three markers
+ok 3 - a shared dev and optional node has devOptional; a production path clears all three markers
+  ---
+  duration_ms: 3.309708
+  type: 'test'
+  ...
+# Subtest: same-name dependency and dev declarations preserve existing npm dev-edge precedence
+ok 4 - same-name dependency and dev declarations preserve existing npm dev-edge precedence
+  ---
+  duration_ms: 3.32525
+  type: 'test'
+  ...
+# Subtest: nested scoped optional cycle resolves nearest locations without consuming a different hoisted version
+ok 5 - nested scoped optional cycle resolves nearest locations without consuming a different hoisted version
+  ---
+  duration_ms: 2.705834
+  type: 'test'
+  ...
+# Subtest: only optional overlaps are refused; flags must be booleans and match graph roles
+ok 6 - only optional overlaps are refused; flags must be booleans and match graph roles
+  ---
+  duration_ms: 4.179833
+  type: 'test'
+  ...
+# Subtest: complete optionals are explicit and policy-content bound without changing legacy refusals
+ok 7 - complete optionals are explicit and policy-content bound without changing legacy refusals
+  ---
+  duration_ms: 3.531667
+  type: 'test'
+  ...
+# Subtest: required peers need an explicit independent policy capability; legacy default remains refused
+ok 8 - required peers need an explicit independent policy capability; legacy default remains refused
+  ---
+  duration_ms: 9.578292
+  type: 'test'
+  ...
+# Subtest: a peer resolves in its parent context, never to a private dependency child
+ok 9 - a peer resolves in its parent context, never to a private dependency child
+  ---
+  duration_ms: 3.288583
+  type: 'test'
+  ...
+# Subtest: nearest parent-context peer cannot fall through to a compatible root peer
+ok 10 - nearest parent-context peer cannot fall through to a compatible root peer
+  ---
+  duration_ms: 2.769875
+  type: 'test'
+  ...
+# Subtest: nested sibling peer and cycles are finite pinned graph edges, without resolution
+ok 11 - nested sibling peer and cycles are finite pinned graph edges, without resolution
+  ---
+  duration_ms: 2.570083
+  type: 'test'
+  ...
+# Subtest: root peer declarations bind to the root lock entry
+ok 12 - root peer declarations bind to the root lock entry
+  ---
+  duration_ms: 2.570584
+  type: 'test'
+  ...
+# Subtest: optional-peer metadata and platform-conditional trees stay unsupported
+ok 13 - optional-peer metadata and platform-conditional trees stay unsupported
+  ---
+  duration_ms: 3.351334
+  type: 'test'
+  ...
+# Subtest: policy capability is content-bound and unknown dependency models fail closed
+ok 14 - policy capability is content-bound and unknown dependency models fail closed
+  ---
+  duration_ms: 3.138334
+  type: 'test'
+  ...
+# Subtest: unreachable locked packages are refused before acquiring unrelated artifacts
+ok 15 - unreachable locked packages are refused before acquiring unrelated artifacts
+  ---
+  duration_ms: 2.1625
+  type: 'test'
+  ...
+# Subtest: graph traversal has an explicit edge budget in addition to the package-count bound
+ok 16 - graph traversal has an explicit edge budget in addition to the package-count bound
+  ---
+  duration_ms: 62.016666
+  type: 'test'
+  ...
+# Subtest: BX-001 exact declared executable identity
+ok 17 - BX-001 exact declared executable identity
+  ---
+  duration_ms: 20.277625
+  type: 'test'
+  ...
+# Subtest: BX-002 exact declared executable identity
+ok 18 - BX-002 exact declared executable identity
+  ---
+  duration_ms: 15.613708
+  type: 'test'
+  ...
+# Subtest: BX-003 exact declared executable identity
+ok 19 - BX-003 exact declared executable identity
+  ---
+  duration_ms: 14.385667
+  type: 'test'
+  ...
+# Subtest: BX-004 exact declared executable identity
+ok 20 - BX-004 exact declared executable identity
+  ---
+  duration_ms: 13.494916
+  type: 'test'
+  ...
+# Subtest: BX-005 exact declared executable identity
+ok 21 - BX-005 exact declared executable identity
+  ---
+  duration_ms: 13.13875
+  type: 'test'
+  ...
+# Subtest: BX-006 exact declared executable identity
+ok 22 - BX-006 exact declared executable identity
+  ---
+  duration_ms: 12.16275
+  type: 'test'
+  ...
+# Subtest: BX-007 exact declared executable identity
+ok 23 - BX-007 exact declared executable identity
+  ---
+  duration_ms: 12.352375
+  type: 'test'
+  ...
+# Subtest: BX-008 exact declared executable identity
+ok 24 - BX-008 exact declared executable identity
+  ---
+  duration_ms: 10.828458
+  type: 'test'
+  ...
+# Subtest: BX-009 exact declared executable identity
+ok 25 - BX-009 exact declared executable identity
+  ---
+  duration_ms: 12.891
+  type: 'test'
+  ...
+# Subtest: BX-010 exact declared executable identity
+ok 26 - BX-010 exact declared executable identity
+  ---
+  duration_ms: 12.233917
+  type: 'test'
+  ...
+# Subtest: BX-011 exact declared executable identity
+ok 27 - BX-011 exact declared executable identity
+  ---
+  duration_ms: 10.823084
+  type: 'test'
+  ...
+# Subtest: BX-012 exact declared executable identity
+ok 28 - BX-012 exact declared executable identity
+  ---
+  duration_ms: 9.711125
+  type: 'test'
+  ...
+# Subtest: BX-013 exact declared executable identity
+ok 29 - BX-013 exact declared executable identity
+  ---
+  duration_ms: 10.078458
+  type: 'test'
+  ...
+# Subtest: BX-014 exact declared executable identity
+ok 30 - BX-014 exact declared executable identity
+  ---
+  duration_ms: 10.180417
+  type: 'test'
+  ...
+# Subtest: BX-015 exact declared executable identity
+ok 31 - BX-015 exact declared executable identity
+  ---
+  duration_ms: 7.304125
+  type: 'test'
+  ...
+# Subtest: BX-016 exact declared executable identity
+ok 32 - BX-016 exact declared executable identity
+  ---
+  duration_ms: 7.697833
+  type: 'test'
+  ...
+# Subtest: BX-017 exact declared executable identity
+ok 33 - BX-017 exact declared executable identity
+  ---
+  duration_ms: 9.525334
+  type: 'test'
+  ...
+# Subtest: BX-018 exact declared executable identity
+ok 34 - BX-018 exact declared executable identity
+  ---
+  duration_ms: 10.50025
+  type: 'test'
+  ...
+# Subtest: BX-019 exact declared executable identity
+ok 35 - BX-019 exact declared executable identity
+  ---
+  duration_ms: 9.732166
+  type: 'test'
+  ...
+# Subtest: BX-020 exact declared executable identity
+ok 36 - BX-020 exact declared executable identity
+  ---
+  duration_ms: 8.927208
+  type: 'test'
+  ...
+# Subtest: BX-021 exact declared executable identity
+ok 37 - BX-021 exact declared executable identity
+  ---
+  duration_ms: 11.050042
+  type: 'test'
+  ...
+# Subtest: BX-022 exact declared executable identity
+ok 38 - BX-022 exact declared executable identity
+  ---
+  duration_ms: 9.682667
+  type: 'test'
+  ...
+# Subtest: BX-023 exact declared executable identity
+ok 39 - BX-023 exact declared executable identity
+  ---
+  duration_ms: 9.530375
+  type: 'test'
+  ...
+# Subtest: BX-024 exact declared executable identity
+ok 40 - BX-024 exact declared executable identity
+  ---
+  duration_ms: 9.907084
+  type: 'test'
+  ...
+# Subtest: BX-025 exact declared executable identity
+ok 41 - BX-025 exact declared executable identity
+  ---
+  duration_ms: 9.563458
+  type: 'test'
+  ...
+# Subtest: BX-026 exact declared executable identity
+ok 42 - BX-026 exact declared executable identity
+  ---
+  duration_ms: 9.44425
+  type: 'test'
+  ...
+# Subtest: BS-001 exact declared executable identity
+ok 43 - BS-001 exact declared executable identity
+  ---
+  duration_ms: 10.395958
+  type: 'test'
+  ...
+# Subtest: BS-002 exact declared executable identity
+ok 44 - BS-002 exact declared executable identity
+  ---
+  duration_ms: 9.71175
+  type: 'test'
+  ...
+# Subtest: BS-003 exact declared executable identity
+ok 45 - BS-003 exact declared executable identity
+  ---
+  duration_ms: 10.395084
+  type: 'test'
+  ...
+# Subtest: BS-004 exact declared executable identity
+ok 46 - BS-004 exact declared executable identity
+  ---
+  duration_ms: 10.919041
+  type: 'test'
+  ...
+# Subtest: EA-FILE-001 missing selected file
+ok 47 - EA-FILE-001 missing selected file
+  ---
+  duration_ms: 5.412542
+  type: 'test'
+  ...
+# Subtest: EA-FILE-002 missing nested selected file
+ok 48 - EA-FILE-002 missing nested selected file
+  ---
+  duration_ms: 4.247542
+  type: 'test'
+  ...
+# Subtest: SP001 exact nearest physical dependency edges
+ok 49 - SP001 exact nearest physical dependency edges
+  ---
+  duration_ms: 21.477125
+  type: 'test'
+  ...
+# Subtest: SP002 root/member shared and dev-only roles
+ok 50 - SP002 root/member shared and dev-only roles
+  ---
+  duration_ms: 7.878708
+  type: 'test'
+  ...
+# Subtest: SP003 complete archive closure distinct from applicable subtree
+ok 51 - SP003 complete archive closure distinct from applicable subtree
+  ---
+  duration_ms: 3.772125
+  type: 'test'
+  ...
+# Subtest: SP004 required peer points to actual bound firstparty host
+ok 52 - SP004 required peer points to actual bound firstparty host
+  ---
+  duration_ms: 3.115416
+  type: 'test'
+  ...
+# Subtest: SP005 raw member change invalidates captured proof
+ok 53 - SP005 raw member change invalidates captured proof
+  ---
+  duration_ms: 6.816125
+  type: 'test'
+  ...
+# Subtest: SP006 firstparty bin digest is exact and change refused
+ok 54 - SP006 firstparty bin digest is exact and change refused
+  ---
+  duration_ms: 5.450208
+  type: 'test'
+  ...
+# Subtest: SP007 unknown proof version rejected
+ok 55 - SP007 unknown proof version rejected
+  ---
+  duration_ms: 3.249542
+  type: 'test'
+  ...
+# Subtest: SP008 signed target cannot select local policy authority
+ok 56 - SP008 signed target cannot select local policy authority
+  ---
+  duration_ms: 4.032458
+  type: 'test'
+  ...
+# Subtest: SP009 dropping inactive archive from all-artifact set rejected
+ok 57 - SP009 dropping inactive archive from all-artifact set rejected
+  ---
+  duration_ms: 3.258875
+  type: 'test'
+  ...
+# Subtest: SP010 selected/excluded proof cannot be changed
+ok 58 - SP010 selected/excluded proof cannot be changed
+  ---
+  duration_ms: 3.45975
+  type: 'test'
+  ...
+# Subtest: SP011 exact archive graph/platform evidence checked
+ok 59 - SP011 exact archive graph/platform evidence checked
+  ---
+  duration_ms: 2.696208
+  type: 'test'
+  ...
+# Subtest: SP012 legitimate firstparty aliases share one exact input file
+ok 60 - SP012 legitimate firstparty aliases share one exact input file
+  ---
+  duration_ms: 4.5055
+  type: 'test'
+  ...
+# Subtest: SP013 installer refuses before mutation while multitree publication pending
+ok 61 - SP013 installer refuses before mutation while multitree publication pending
+  ---
+  duration_ms: 3.772666
+  type: 'test'
+  ...
+# Subtest: SP014 wildcard catalog additions invalidate captured input
+ok 62 - SP014 wildcard catalog additions invalidate captured input
+  ---
+  duration_ms: 4.229834
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 438.792167
