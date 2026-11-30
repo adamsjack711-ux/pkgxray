@@ -81,3 +81,31 @@ test("Jev bounds concurrent hosted calls and skips pre-cancelled work", async ()
   releases.forEach(resolve => resolve(response));
   assert.ok((await Promise.all([first, second])).every(r => r.status === "completed"));
 });
+
+test("MCP decision gating requires operator permission and remains outside shared static cache", async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-jev-gate-mcp-"));
+  t.after(() => fs.rmSync(root, {recursive:true,force:true}));
+  const preload = path.join(root,"mock.cjs");
+  fs.writeFileSync(preload, `require(${JSON.stringify(path.resolve(__dirname,"../src/http-client"))}).requestJson = async (_, opts) => {
+    const b=JSON.parse(opts.body); return {model:b.model,answers:Object.fromEntries(Object.keys(b.questions).map(id=>[id,{type:'noul',noul:0.99}])),usage:{input_tokens:20,output_tokens:1}};
+  };`);
+  for (const gateEnabled of [false,true]) {
+    const client = start("static", {cwd:root,execArgv:["--require",preload],env:{...process.env,PKGXRAY_JEV_REVIEW:"1",PKGXRAY_JEV_GATE:gateEnabled?"1":"0",TYPESAFE_API_KEY:"test-only"}});
+    try {
+      await client.init();
+      const args={packageName:"fixture",sourceFiles:{"README.md":"A benign synthetic test fixture."},outputFormat:"json"};
+      const call = args => client.request("tools/call",{name:"audit_agent_extension_supply_chain",arguments:args});
+      const baseline=(await call(args)).result.structuredContent;
+      const result=await call({...args,jevGate:true});
+      if (!gateEnabled) assert.match(result.error.message,/operator enablement/);
+      else {
+        assert.equal(result.result.structuredContent.jevGate.status,"held");
+        assert.equal(result.result.structuredContent.verdict,"review");
+        assert.ok(result.result.structuredContent.findings.some(f=>f.category==="jev-prompt-injection"));
+        assert.equal((await call(args)).result.structuredContent.jevGate,undefined);
+        assert.deepEqual((await call(args)).result.structuredContent.findings,baseline.findings);
+      }
+      assert.equal((await call({...args,jevGate:true,jevReview:"preview"})).error.code,-32602);
+    } finally { await client.close(); }
+  }
+});

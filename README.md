@@ -51,7 +51,10 @@ registries and OSV. Static analysis cannot see runtime-fetched payloads.
 MCP discovery and the runtime proxy can start the target server.
 
 Optional [Jev review](docs/integrations/jev.md) is experimental, off by default,
-requires a TypeSafe key, uploads selected source excerpts, and changes no verdicts.
+uploads selected source excerpts to TypeSafe, and is advisory by default.
+Opt into `--jev-gate` to require REVIEW for high scores or unavailable reviews
+before approval/promotion. The public MCP offers maintainer-funded Jev testing
+with `jevReview: "live"` or `jevGate: true`; no caller API key is needed.
 The maintainer has no commercial relationship with TypeSafe.
 
 [Docs](docs/README.md) · [Reference](docs/reference.md) · [Glama connector](https://glama.ai/mcp/connectors/io.github.adamsjack711-ux/pkgxray) ·

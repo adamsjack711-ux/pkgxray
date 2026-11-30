@@ -28,8 +28,10 @@ const VM_TOOL_NAME = "scan_npm_package_in_vm";
 const VM_ENABLED = process.env.PKGXRAY_VM_TESTS === "1";
 // Only the operator may enable source uploads; tool arguments alone cannot.
 const JEV_LIVE_ENABLED = process.env.PKGXRAY_JEV_REVIEW === "1";
+const JEV_GATE_ENABLED = process.env.PKGXRAY_JEV_GATE === "1";
+const JEV_GATE_SCHEMA = { type: "boolean", description: "Explicit opt-in Jev decision gate: high scores or unavailable reviews require REVIEW. Requires operator PKGXRAY_JEV_GATE=1 and PKGXRAY_JEV_REVIEW=1. Implies live review." };
 const JEV_SCHEMA = { type: "string", enum: ["preview", "live"], description:
-  "Optional experimental Jev shadow review. Preview returns excerpt references without upload or source text. Live sends sampled source to TypeSafe only when the operator enabled PKGXRAY_JEV_REVIEW=1. Never affects verdicts or authorization." };
+  "Optional experimental Jev shadow review. Preview returns excerpt references without upload or source text. Live sends sampled source to TypeSafe only when the operator enabled PKGXRAY_JEV_REVIEW=1. Advisory unless jevGate is also requested." };
 let vmBusy = false;
 
 // Always the published package version — a hardcoded string here drifted to
@@ -139,7 +141,7 @@ function auditToolDefinition() {
     name: AUDIT_TOOL_NAME,
     title: "Audit supplied package evidence",
     description:
-      "Statically analyze caller-supplied package source and metadata. Returns a structured SAFE, REVIEW, or BLOCK report with cited findings; it does not read local files, install packages, or execute code. A SAFE result is defense in depth, not proof of harmlessness. For a live npm package, use guard_agent_extension_install. Optional jevReview=live sends sampled source to TypeSafe when the operator enables it; advisory only.",
+      "Statically analyze caller-supplied package source and metadata. Returns a structured SAFE, REVIEW, or BLOCK report with cited findings; it does not read local files, install packages, or execute code. A SAFE result is defense in depth, not proof of harmlessness. For a live npm package, use guard_agent_extension_install. Optional jevReview=live sends sampled source to TypeSafe when the operator enables it; jevGate=true explicitly requires REVIEW for high scores or failures.",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -152,6 +154,7 @@ function auditToolDefinition() {
       properties: {
         packageName: { type: "string" },
         jevReview: JEV_SCHEMA,
+        jevGate: JEV_GATE_SCHEMA,
         npmMetadata: {},
         githubMetadata: {},
         webPresence: {},
@@ -221,6 +224,7 @@ function guardToolDefinition() {
             "Exact package reference, preferably npm:name@version. Local file:path or directory references must resolve under an operator-approved root."
         },
         jevReview: JEV_SCHEMA,
+        jevGate: JEV_GATE_SCHEMA,
         quarantineRoot: {
           type: "string",
           description: "Optional staging root under an operator-approved filesystem root. Omit to use an internally selected OS temporary directory."
@@ -277,13 +281,15 @@ function lockfileAuditToolDefinition() {
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
-      idempotentHint: true,
+      idempotentHint: !JEV_LIVE_ENABLED,
       openWorldHint: true
     },
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
+        jevReview: JEV_SCHEMA,
+        jevGate: JEV_GATE_SCHEMA,
         lockfilePath: {
           type: "string",
           description:
@@ -493,6 +499,9 @@ function validateToolCall(toolName, args) {
   }
   const schema = TOOL_SCHEMAS.get(toolName);
   if (!schema) return "unknown tool";
+  if (args.jevGate && (!JEV_GATE_ENABLED || !JEV_LIVE_ENABLED)) return "Jev gating requires operator enablement with PKGXRAY_JEV_GATE=1 and PKGXRAY_JEV_REVIEW=1";
+  if (args.jevGate && args.jevReview === "preview") return "Jev gating requires live review";
+  if (toolName === LOCKFILE_AUDIT_TOOL_NAME && (args.jevGate || args.jevReview) && !args.deepAll) return "Jev lockfile review requires deepAll";
   if (args.jevReview === "live" && !JEV_LIVE_ENABLED) return "live Jev review requires operator enablement with PKGXRAY_JEV_REVIEW=1";
   // Preserve the helpful diagnostics for formerly accepted authority knobs.
   if (args.artifact !== undefined) return "artifact is reserved for trusted acquisition callers";
@@ -720,9 +729,7 @@ async function handleRequest(request, signal) {
         // resolved a real sha256 — a pinned allowlist that can force `safe`.
         // applyConfig never changes a verdict silently; renderConfigEffects
         // surfaces every suppression in the response text below.
-        const adjusted = publicGuardResult(guardResult);
-        if (args.jevReview) adjusted.jevReview = await mcpJevReview({ sourceFiles: guardResult.sourceFiles, sourceCoverage: guardResult.sourceCoverage }, guardResult.report, args.jevReview, signal);
-        const text =
+        const adjusted = publicGuardResult(guardResult);        const text =
           args.outputFormat === "json"
             ? JSON.stringify(adjusted, null, 2)
             : renderGuardMarkdown(adjusted) + (adjusted.jevReview ? require("../src/jev-review").renderJevReview(adjusted.jevReview) : "");
@@ -807,12 +814,12 @@ async function handleRequest(request, signal) {
     }
 
     // audit_agent_extension_supply_chain
-    const { outputFormat, jevReview, ...evidence } = args;
+    const { outputFormat, jevReview, jevGate, ...evidence } = args;
     const shared = await require('../src/shared-scans').analyzeShared(evidence, { typosquat: currentConfig.typosquat }, { signal });
     signal?.throwIfAborted();
     const report = { ...cfg.applyConfig(shared.evidence, { config: currentConfig, packageName: evidence.packageName,
       evidence: { sourceFiles: Object.keys(evidence.sourceFiles || {}) } }), scanSource: shared.source };
-    if (jevReview) report.jevReview = await mcpJevReview(evidence, report, jevReview, signal);
+    await require("../src/jev-integration").integrateJev(evidence, report, { jevReview, jevGate, signal });
     const text =
       args.outputFormat === "json"
         ? JSON.stringify(report, null, 2)
@@ -845,12 +852,7 @@ async function handleRequest(request, signal) {
 // Filesystem existence check — runs AFTER validateToolCall has checked the
 // shape. We don't include the path in the error message so the caller can't
 // use error replies as a fs-probe oracle.
-async function mcpJevReview(evidence, report, mode, signal) {
-  const { reviewWithJev, publicJevReview } = require("../src/jev-review");
-  const review = await reviewWithJev(evidence, report, { dryRun: mode === "preview", signal });
-  signal?.throwIfAborted();
-  return publicJevReview(review);
-}
+
 
 function validateLockfileExists(lockfilePath) {
   try {
