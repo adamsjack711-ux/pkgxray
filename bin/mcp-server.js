@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const { auditEvidence, renderMarkdown } = require("../src/auditor");
+const { renderMarkdown } = require("../src/auditor");
 const { guardExtension, parseReference } = require("../src/quarantine");
 const { auditLockfile, renderLockfileMarkdown, sanitizeForTerminal } = require("../src/lockfile");
 const { triageLockfile } = require("../src/triage");
@@ -67,7 +67,6 @@ const { config: CONFIG, warnings: CONFIG_WARNINGS } = cfg.loadConfig({ cwd: proc
 for (const w of CONFIG_WARNINGS) {
   process.stderr.write(`pkgxray: ${w}\n`);
 }
-const MCP_CONFIG = cfg.mcpConfig(CONFIG);
 
 // Whether an MCP tool is exposed under the effective config.
 function toolExposed(mcpToolName) {

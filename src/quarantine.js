@@ -6,7 +6,6 @@ const fsp = require("node:fs/promises");
 const https = require("node:https");
 const os = require("node:os");
 const path = require("node:path");
-const { spawn } = require("node:child_process");
 const { auditEvidence } = require("./auditor");
 const {
   fetchRepoMetadata,
@@ -1281,7 +1280,7 @@ function postJson(url, payload) {
 // Node's WHATWG URL parser normalizes hex/octal/decimal IPv4 to dotted-quad, so
 // the numeric-host evasions (`http://0x08080808/`) are caught by these checks.
 
-const { isPrivateOrLocalHost, createUpstreamPolicy } = require("./cache-upstream-policy");
+const { isPrivateOrLocalHost, createUpstreamPolicy } = require("./network-policy");
 
 // Build the allowlist of hosts a tarball may be served from. `PKGXRAY_TARBALL_HOSTS`
 // (comma-separated) extends it for registries that serve tarballs off-origin.
