@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.2 (unreleased) — detection engine refactor
+
+- Split the static auditor into focused modules while preserving its public API, reports and verdicts.
+- Reuse per-file detection views and syntax trees, and reduce repeated normalization, domain matching and flow-state copying work.
+- Regenerate the browser and hosted MCP engines with the modular auditor.
+- Keep the GitHub Action threshold policy independent of workspace CLI exit policy.
+
 ## 1.5.1 (2026-11-29) — clearer first-run results
 
 - Explain incomplete source coverage using its actual reasons rather than implying
