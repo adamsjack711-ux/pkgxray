@@ -22,4 +22,4 @@ for case in contract['cases']:
   actual='accept'
  except m.Refused:actual='reject'
  rows.append({'id':id,'expected':case['expected'],'actual':actual,'passed':actual==case['expected'],'skipped':False})
-out={'schemaVersion':1,'passed':sum(x['passed']for x in rows),'total':len(rows),'skipped':0,'contractSha256':hashlib.sha256((CI/'risk-policy-compiler-controls-v1.json').read_bytes()).hexdigest(),'rows':rows};pathlib.Path(sys.argv[1]).write_text(json.dumps(out,indent=2)+'\n');print(out['passed'],out['total']);sys.exit(0 if out['passed']==out['total']else 1)
+out={'schemaVersion':1,'compilerSha256':hashlib.sha256(p.read_bytes()).hexdigest(),'testSha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'passed':sum(x['passed']for x in rows),'total':len(rows),'skipped':0,'contractSha256':hashlib.sha256((CI/'risk-policy-compiler-controls-v1.json').read_bytes()).hexdigest(),'rows':rows};pathlib.Path(sys.argv[1]).write_text(json.dumps(out,indent=2)+'\n');print(out['passed'],out['total']);sys.exit(0 if out['passed']==out['total']else 1)

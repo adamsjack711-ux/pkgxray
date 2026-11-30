@@ -1,0 +1,5044 @@
+{
+  "schemaVersion": 1,
+  "metricId": "policy-outcomes",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "runtimeSourceReference": "73241f89d1ad289234dac6042a7afd4802035036",
+  "evidenceKind": "internal-frozen-fixtures",
+  "observedAt": "2026-11-30T00:08:23.573422Z",
+  "validUntil": "2026-12-06T23:44:07.432000Z",
+  "observationWindow": {
+    "start": "2026-11-29T23:44:07.432000Z",
+    "end": "2026-11-30T00:08:23.573422Z"
+  },
+  "scope": "Internal source-backed harmless fixture facts/policy and honest unavailable metadata; all156supportcases required; not independent accuracy or Socket parity.",
+  "datasetApproved": false,
+  "readinessGateClaim": false,
+  "commandBindingsSha256": "7ea7712d4ae14235d89241fd1611496a723890ce3eee326577163a2d96493d89",
+  "inputsSha256": "1c2046e9c52a7b2d5f119ffdd86e1a97437802438c618655b9ce7beaf862817e",
+  "fullLedgerSha256": "55a17eba0f0c8a9ca0c56c0541bfaafbf6e629b542b246364a7aedbba2bbed3d",
+  "attachments": [
+    {
+      "file": "benchmark/authenticated-changes-v1/contract-v1.1.json",
+      "sha256": "9c60ce6acb487ed302b97639ad436d51ad525274ad18e80cd1d60c37c99ce20b"
+    },
+    {
+      "file": "benchmark/authenticated-changes-v1/contract-v1.2.json",
+      "sha256": "cff6a9f2ee1f05b79b1b2f0d552d9917cf3736159351aed6cbf85a0a793bf0eb"
+    },
+    {
+      "file": "benchmark/authenticated-changes-v1/contract.json",
+      "sha256": "d94ea4719b5fbaad00a6b6e050f7187e8296c15431b36095f8146fcaf643a240"
+    },
+    {
+      "file": "benchmark/protected-pr-v1/action-contract.json",
+      "sha256": "9755f0d35db494b17d0b90b498205afd5b65dacd6500e3b308eb9943da8567c2"
+    },
+    {
+      "file": "benchmark/protected-pr-v1/action-demo.js",
+      "sha256": "ceb85c641c7bd1ddf3cfa1e3270810e8d8a46d8e3433e95ea67ff84174d61088"
+    },
+    {
+      "file": "benchmark/protected-pr-v1/contract-v1.1.json",
+      "sha256": "35c86df82339b6267638e0584c3628f0ff6a9df72b21059d1fd916aa52649273"
+    },
+    {
+      "file": "benchmark/protected-pr-v1/contract.json",
+      "sha256": "db1a80479b04d92d36744f1797c784e14352f7ab4757392a988d7ba9f2192a7d"
+    },
+    {
+      "file": "benchmark/protected-pr-v1/run-v1.1.js",
+      "sha256": "2a3a6618f3e11945350eb0bc16eaae7faff359b3bd1b7b72a8b443e0b48b8c71"
+    },
+    {
+      "file": "benchmark/protected-pr-v1/run.js",
+      "sha256": "33b8bedc98f09a10c3eff57e6fd6b80988b1dda7d9a5cc37a44ae7b1faa20d18"
+    },
+    {
+      "file": "benchmark/trusted-preparation-v1/contract-v1.1.json",
+      "sha256": "310537ed093f46c34bd04b41f8176e371dc40a75f17f3ea9b1ac9dc1833be214"
+    },
+    {
+      "file": "benchmark/trusted-preparation-v1/contract-v1.2.json",
+      "sha256": "9cf69a3f7c179d4a49e62dd8915634fbfac0e3cabe59dd53e0ff960d7ad74b91"
+    },
+    {
+      "file": "benchmark/trusted-preparation-v1/contract.json",
+      "sha256": "033f51826482e9d41e99e3c75b17e91a7780c838b3192c459e99711872440594"
+    },
+    {
+      "file": "benchmark/trusted-preparation-v1/run.js",
+      "sha256": "fb7b3918c642dd47c3fdb533d95f60b45fb9ba0db1339d93ab01a38f4bd3bce3"
+    },
+    {
+      "file": "benchmark/update-review-v1/contract-v1.1.json",
+      "sha256": "fcb639c9fb314aa9e692041d101073742a9d24b6b8fffba31ef3b202c9a2a051"
+    },
+    {
+      "file": "benchmark/update-review-v1/contract-v1.2.json",
+      "sha256": "df6ad250986cc6428e444a8818f742e2798e6c681364d869b151d64ee6dfcb4d"
+    },
+    {
+      "file": "benchmark/update-review-v1/contract-v1.3.json",
+      "sha256": "65684ae398d98b79da93c3418f7af0ca7b317ea23c50b880e80012fe3dd77939"
+    },
+    {
+      "file": "benchmark/update-review-v1/contract.json",
+      "sha256": "e03304b736e4623c5578f6ba55bd4e50cb983ba1f08850e1df89b6fbc89eba6c"
+    },
+    {
+      "file": "benchmark/update-review-v1/run-v1.1.js",
+      "sha256": "33c5a224c6c39e92bd6b91f5d1f8e84b6fe1212c656384c4acbd9c1f52b65ff3"
+    },
+    {
+      "file": "benchmark/update-review-v1/run-v1.2.js",
+      "sha256": "8782a44cf7c380f30e70df6ba9498676f17e25ea78c9614c9fa45c0cbfaa9140"
+    },
+    {
+      "file": "benchmark/update-review-v1/run-v1.3.js",
+      "sha256": "97eba66f6c01e89379cd2de441051ec4aec07c6c86bc5d45f0fe181b9269ff75"
+    },
+    {
+      "file": "benchmark/update-review-v1/run.js",
+      "sha256": "4480d252f031bc656a96e7d353cc7f0b254a59016f4c9272edb64ecdeb33c66c"
+    },
+    {
+      "file": "ci/npm-optional-contract-v1/recheck-auth-linux.js",
+      "sha256": "880c32f836ac1f94203741f13600249852929324a89ce3526fff5a4585213185"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "sha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json.sha256",
+      "sha256": "d1ca9c7785a0f37710d362722254f097209851b9a2e0dfc17f8cc193510655f9"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "sha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json.sha256",
+      "sha256": "87bb1506fbc04c417c71988130fc55ed7a3fb426ff98d52b79490c7f0f77808c"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/compile-risk-policy.py",
+      "sha256": "4c8d356e4c91e546032ab1d5f314f89a917ae0b71fc32449af6f84282126fdf8"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/introduced-risk-facts-expected-v1.json",
+      "sha256": "3cbb43a625b1106d61749adeb662ae386b90416e8d5ab84961ee1c04aa21fcee"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/introduced-risk-facts-expected-v1.json.sha256",
+      "sha256": "8fdb51ed7db57aa38e03cdd739eee2f1c2b9e8798ba3507bda1713973a6cb1df"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/policy-outcomes-expected-v1.json",
+      "sha256": "057efc998240b96f08681194c838be6f8dd785a6764fcd997f6f2db837be7706"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/policy-outcomes-expected-v1.json.sha256",
+      "sha256": "8a4a091a67f2069c2643737cfd5dcd16fd7e5b0e55ad6edd55f51302fda1e2b4"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-catalog-v1.json",
+      "sha256": "55a17eba0f0c8a9ca0c56c0541bfaafbf6e629b542b246364a7aedbba2bbed3d"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-command-bindings-v1.json",
+      "sha256": "7ea7712d4ae14235d89241fd1611496a723890ce3eee326577163a2d96493d89"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-command-bindings-v1.json.sha256",
+      "sha256": "dfc4c7cd88de6931cb0fc78c7940c3cc865d5cc0d3e1603a3684bbbbe541ea5c"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-compiler-controls-v1.json",
+      "sha256": "d64f2afd10136d584c58ae58a0603215ea1ba2c12d3d8c314576f85b252422be"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-compiler-controls-v1.json.sha256",
+      "sha256": "5c126df2149fc7fd3f729a0844e43b79bebca0ba78e8de0a0f5f6818b9a7a62b"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-inputs-v1.json",
+      "sha256": "1c2046e9c52a7b2d5f119ffdd86e1a97437802438c618655b9ce7beaf862817e"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-policy-inputs-v1.json.sha256",
+      "sha256": "71adae81c3d61bc148b8b7e84c06ecc6c5c791ead718597ea2d93ed1f71082d5"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-recheck.py",
+      "sha256": "948a87a4fd0952568b5d0deeb7bf998a0fabf90d2b22b28a244ff2e8fc588b9f"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/risk-retain.py",
+      "sha256": "c4f5fd8872104e78e5d9df739868850df5c6992f2f7e588b4059e3a7239b3fd7"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/test-risk-policy-compiler.py",
+      "sha256": "ab230561fa730ce77d8f4b96489942a529468415847b767a8e91906dab09c2fd"
+    },
+    {
+      "file": "test/trusted-preparation-expiry.test.js",
+      "sha256": "4699a69b3085b213d8071bfeea69a6e6f46c57b22bdf639d41329bf89c38c790"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-1.json",
+      "sha256": "6f4733a5aafe94baa6a99f9cade87ac2ecf549581918cc8f2a43b94020f733fa"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-2.json",
+      "sha256": "a8ceeb2a47a219a018883d4dc56d468169b734faaa2169289d0ef6b4b8edf5cc"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-3.json",
+      "sha256": "aa851acf94eb158363872c1489a561ff60c9cb3052440932cbcb2436c3953a78"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/action-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/auth-linux-1.json",
+      "sha256": "168cb42a0d8bd43a2c311dcb5367d5373febb18c9469b775a2211fdbcc53fb1b"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/auth-linux-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/auth-linux-2.json",
+      "sha256": "aea355f943beb9384877ff407cc7936cb15e0a6fa680530742021dc59eecf0bf"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/auth-linux-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/auth-linux-3.json",
+      "sha256": "297ead0cd2026c900d94f240ef8e85c4291cdb2e961fb647efaf326147a9ce75"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/auth-linux-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/expanded-executions-1.json",
+      "sha256": "845d7db0ee031face84b5959bd2a6afbb4e402bf6e3bc0cc67d402eddda24993"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/expanded-executions-1.original-framing",
+      "sha256": "010f60a958c6c067ebb5cf02b1587ddb3bc35a61f46ee7e60fca6fcdf7408544"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/expanded-executions-2.json",
+      "sha256": "b4381f42c77cfbfc1a6169c2c4d020082e672ec858fa6f67beea863233c19f89"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/expanded-executions-2.original-framing",
+      "sha256": "0238fa57608bc3e5c9f990fb3161d1565607a40552e12dc1e693ba1daed230fe"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/expanded-executions-3.json",
+      "sha256": "ce835edc0374c7f39c2e470d1614b53d3fc711a5e1e46e857b0088edcae11406"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/expanded-executions-3.original-framing",
+      "sha256": "5659263e51d206897810bbcfb1e92ee349b0aee1c92fe3ed7dff697e012d8020"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/host-executions.json",
+      "sha256": "c4c40f68604f20a7437d2437777af8a6121742ee3bf8f2e9a12f279e1410b117"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/linux-executions.json",
+      "sha256": "55e35fd92429224f9ef571ccb712fe41feb6bd97cb84ddf3ebda8f7e4edc038d"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.json",
+      "sha256": "f67a8b94d8bbed74b132407d70ce14accb43e107870a0678e8b29e8c6b83ef93"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.json",
+      "sha256": "bc0066c3acd63cd9e20e3f758f52b4f4bf3157ee8caeeace9c1eaab6b14b30e1"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.json",
+      "sha256": "08ff9e3f02001fcc9dc69e915cb52facdb80986430799a1d86e20c17c1063701"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-regressions-1.log",
+      "sha256": "cab5ae4e4c4ae44e96ddec399f79a4abbcbb24ddfc47d337dbc8a10a280db2fe"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-regressions-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-regressions-2.log",
+      "sha256": "18643a7303a883634bf9ef1f66fca034852c5a75b4700b2ed9c05d54ab608f51"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-regressions-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-regressions-3.log",
+      "sha256": "537cb38bdec84ec688da1a946147adca377a30f76b183ea275952ae185a2ef59"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/preparation-regressions-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-1.json",
+      "sha256": "99fd803e5aac0362e5df6f64e94b4164ef3e04fe34203d65ea4cd9765dced183"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-2.json",
+      "sha256": "c98c99681e53d8dfa516cd906e2b695b6a13358cbc95a00987207eb3e6ff1d30"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-3.json",
+      "sha256": "d3b719ffa8bd31bf3b97db190c28fd282b9c2e5c21609bc16f7102ac2e5feb8d"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-1.json",
+      "sha256": "399eb31690de3f97f56415ddf8084e96780d03199d7d0e4b7b4dc5ed2f8b3a3f"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-2.json",
+      "sha256": "cfd546d3ae2f30848d905ac9dabd0b756d598b3658aa32f38b220a98f894f0f5"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-3.json",
+      "sha256": "6b4d52fbf954c4b229d32e5ea85d6b0c4092d96d279ba1bb10844ba193f3ba14"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/protected-original-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-1.json",
+      "sha256": "b9234b7da709d8448addaea9f23792b01d3cbd9c2eaa27dce2d15a6ac83ed1c5"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-2.json",
+      "sha256": "b9234b7da709d8448addaea9f23792b01d3cbd9c2eaa27dce2d15a6ac83ed1c5"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-3.json",
+      "sha256": "b9234b7da709d8448addaea9f23792b01d3cbd9c2eaa27dce2d15a6ac83ed1c5"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.1-1.json",
+      "sha256": "56b8b283dfa41545f08be3fd5bf02af1925225109accd5846729dd0663a2db89"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.1-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.1-2.json",
+      "sha256": "56b8b283dfa41545f08be3fd5bf02af1925225109accd5846729dd0663a2db89"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.1-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.1-3.json",
+      "sha256": "56b8b283dfa41545f08be3fd5bf02af1925225109accd5846729dd0663a2db89"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.1-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.2-1.json",
+      "sha256": "fa269ce4ee5e12f35c9decf5e0ac1628fcc3fd186f5664dd1a23496509e95d86"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.2-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.2-2.json",
+      "sha256": "fa269ce4ee5e12f35c9decf5e0ac1628fcc3fd186f5664dd1a23496509e95d86"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.2-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.2-3.json",
+      "sha256": "fa269ce4ee5e12f35c9decf5e0ac1628fcc3fd186f5664dd1a23496509e95d86"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.2-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.3-1.json",
+      "sha256": "39616b25ef3e4f481ab6b2f2920e27143b7a876653104561118fd5061e4a0a55"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.3-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.3-2.json",
+      "sha256": "39616b25ef3e4f481ab6b2f2920e27143b7a876653104561118fd5061e4a0a55"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.3-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.3-3.json",
+      "sha256": "39616b25ef3e4f481ab6b2f2920e27143b7a876653104561118fd5061e4a0a55"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/raw-v1.3-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/collateral-rechecks/timestamp-refresh/summary.json",
+      "sha256": "8185d066697c3c29c1687429921560a69200a19feca0beb28adc26c11715c3fb"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-1-retained.inventory.json",
+      "sha256": "09bdb634cd1f32b15b4d8c2c3007bdc1721d446ad90804293312bdb6522509a8"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-1.json",
+      "sha256": "9d6b115abe916fa904c9ab683c4b7ecc4e9445c4f64d283d480aff55018e78bf"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-2-retained.inventory.json",
+      "sha256": "7259b8183637b28b77128fe8638fc37c0f722ffcffce7a6df4a106465ecd7017"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-2.json",
+      "sha256": "f951bdc365585b1c25818324b0ab2fe9c6ee469912fa5c5c64ac6d865e4bfa61"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-3-retained.inventory.json",
+      "sha256": "a7377dadaad9317ec7e35ff523226990ccc5d2da163505e0fd9836a479e1c026"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-3.json",
+      "sha256": "08cce97ac3016b6680ae1ffb3b83a479a838dadf2d66bca37c744e45174cabef"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/blockwarn-qualified-independent.json",
+      "sha256": "977a1ed5195dc430b1d6302e6e1ece35fdad4f7e6c71a3b91ff6afefedc83231"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/compiler-controls-final-v3.json",
+      "sha256": "4a11f4964d500318f3e91e14d7d9e10f1103a6281e8a96fa12a0ef7b19eb08e1"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-1-retained.inventory.json",
+      "sha256": "c32ea600e9a8215205eb46b00549d86c3daccaf51f56ea962866f1de9f6e44a4"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-1.json",
+      "sha256": "b5ed752ca9af26ab9647d7e659ba926d72c5d0fab50541ddf861c1d452673442"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-2-retained.inventory.json",
+      "sha256": "bbaad9753f06508a4571e7e6f5bb2bbbf96c587b877f02ca56393c14bd4e64aa"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-2.json",
+      "sha256": "926467f154801a18715fadc574ecfa2799fe43cf70b99f351e6354ea9f8ba43e"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-3-retained.inventory.json",
+      "sha256": "45069315ac7aa72ad2977a6e5bf40c566bc7ec8a72d2cec758b930ca017dfd5e"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-3.json",
+      "sha256": "857ac3d08e2c0fb4396c66130acb86cf1e1d2fb127eeab7f540e302bb3e87cf7"
+    },
+    {
+      "file": "validation/v2-engineering-evidence/risk-policy/final-qualified-independent.json",
+      "sha256": "c316a940307b2d39e412a9db4b9d75f954a8b140820c7505ff7d042bc32b3741"
+    }
+  ],
+  "supportingObservations": [
+    {
+      "id": "run-1/raw:added-lifecycle-policy-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:added-lifecycle-policy-warn",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:required-provenance-contradicts-invalid",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:required-provenance-contradicts-absent",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:added-invalid-provenance-policy-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:added-absent-provenance-policy-warn",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:added-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:unchanged-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:changed-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:malformed-finding-category-control",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:added-allowed-license-positive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:empty-license-unknown",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:unmapped-constructor-category",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:explicit-constructor-category-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:project-os-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:lock-root-cpu-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:locked-package-libc-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:locked-package-os-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:locked-package-cpu-null",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:project-libc-wrong-type",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:lock-root-os-null",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:lock-root-libc-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:locked-package-cpu-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:ordinary-platform-unconstrained-positive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TPR-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TPR-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:added-lifecycle-policy-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:added-lifecycle-policy-warn",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:required-provenance-contradicts-invalid",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:required-provenance-contradicts-absent",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:added-invalid-provenance-policy-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:added-absent-provenance-policy-warn",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:added-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:unchanged-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:changed-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:malformed-finding-category-control",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:added-allowed-license-positive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:empty-license-unknown",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:unmapped-constructor-category",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:explicit-constructor-category-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:project-os-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:lock-root-cpu-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:locked-package-libc-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:locked-package-os-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:locked-package-cpu-null",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:project-libc-wrong-type",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:lock-root-os-null",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:lock-root-libc-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:locked-package-cpu-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:ordinary-platform-unconstrained-positive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TPR-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TPR-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:added-lifecycle-policy-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:added-lifecycle-policy-warn",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:required-provenance-contradicts-invalid",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:required-provenance-contradicts-absent",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:added-invalid-provenance-policy-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:added-absent-provenance-policy-warn",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:added-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:unchanged-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:changed-denied-license",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:malformed-finding-category-control",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:added-allowed-license-positive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:empty-license-unknown",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:unmapped-constructor-category",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:explicit-constructor-category-block",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:project-os-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:lock-root-cpu-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:locked-package-libc-constraint",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:locked-package-os-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:locked-package-cpu-null",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:project-libc-wrong-type",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:lock-root-os-null",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:lock-root-libc-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:locked-package-cpu-empty",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:ordinary-platform-unconstrained-positive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TPR-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TPR-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-021",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-022",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-023",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-024",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-025",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-026",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-027",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-028",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-029",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-030",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/authenticated:ACS-031",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/action:PRA-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-021",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-022",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-023",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-024",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-025",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-026",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-027",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-028",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-029",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-030",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/authenticated:ACS-031",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/action:PRA-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-021",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-022",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-023",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-024",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-025",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-026",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-027",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-028",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-029",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-030",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/authenticated:ACS-031",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/action:PRA-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:no-change",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:add-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:remove-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:upgrade-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:downgrade-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:add-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:remove-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:upgrade-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:nearest-nested-resolution",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:scoped-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:dev-dependency",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:edge-range-change",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:dependency-source-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:same-version-integrity-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:lifecycle-script-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:lifecycle-script-removed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:license-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:maintainer-snapshot-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:provenance-snapshot-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:network-finding-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:credential-finding-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:finding-not-observed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:missing-candidate-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:missing-baseline-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:binding-name-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:binding-version-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:binding-integrity-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:expired-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:missing-source-check",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:scanner-build-differs",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:scan-policy-differs",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:malformed-findings",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:missing-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:unknown-policy-action",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:lock-v2-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:unsupported-source",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:workspace-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:peer-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:optional-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:missing-edge-target",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:range-target-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:root-manifest-lock-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:unreachable-lock-entry",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:warn-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:block-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:ignore-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:ignore-cannot-clear-missing-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/raw:unmapped-category",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-021",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-022",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/protected:PR-023",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-1/preparation:TP-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:no-change",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:add-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:remove-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:upgrade-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:downgrade-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:add-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:remove-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:upgrade-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:nearest-nested-resolution",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:scoped-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:dev-dependency",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:edge-range-change",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:dependency-source-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:same-version-integrity-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:lifecycle-script-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:lifecycle-script-removed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:license-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:maintainer-snapshot-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:provenance-snapshot-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:network-finding-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:credential-finding-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:finding-not-observed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:missing-candidate-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:missing-baseline-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:binding-name-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:binding-version-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:binding-integrity-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:expired-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:missing-source-check",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:scanner-build-differs",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:scan-policy-differs",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:malformed-findings",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:missing-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:unknown-policy-action",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:lock-v2-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:unsupported-source",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:workspace-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:peer-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:optional-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:missing-edge-target",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:range-target-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:root-manifest-lock-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:unreachable-lock-entry",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:warn-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:block-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:ignore-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:ignore-cannot-clear-missing-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/raw:unmapped-category",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-021",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-022",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/protected:PR-023",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-2/preparation:TP-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:no-change",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:add-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:remove-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:upgrade-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:downgrade-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:add-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:remove-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:upgrade-transitive",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:nearest-nested-resolution",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:scoped-direct",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:dev-dependency",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:edge-range-change",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:dependency-source-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:same-version-integrity-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:lifecycle-script-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:lifecycle-script-removed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:license-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:maintainer-snapshot-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:provenance-snapshot-changed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:network-finding-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:credential-finding-added",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:finding-not-observed",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:missing-candidate-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:missing-baseline-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:binding-name-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:binding-version-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:binding-integrity-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:expired-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:missing-source-check",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:scanner-build-differs",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:scan-policy-differs",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:malformed-findings",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:missing-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:unknown-policy-action",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:lock-v2-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:unsupported-source",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:workspace-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:peer-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:optional-unsupported",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:missing-edge-target",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:range-target-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:root-manifest-lock-mismatch",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:unreachable-lock-entry",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:warn-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:block-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:ignore-policy",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:ignore-cannot-clear-missing-evidence",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/raw:unmapped-category",
+      "provenance": "supplied-observation-semantics",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-021",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-022",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/protected:PR-023",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-001",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-002",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-003",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-004",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-005",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-006",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-007",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-008",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-009",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-010",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-011",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-012",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-013",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-014",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-015",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-016",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-017",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-018",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-019",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    },
+    {
+      "id": "run-3/preparation:TP-020",
+      "provenance": "contemporaneously-attested-harness",
+      "sourceEvidenceLimits": "Old assertion rows do not become independently retained source facts.",
+      "value": 1,
+      "skipped": false
+    }
+  ],
+  "limits": [
+    "Internal harmless fixture engineering measurements only; no independent accuracy or matched Socket comparison.",
+    "Ownership/provenance groups validate explicit unavailable metadata, not verified publisher history.",
+    "Three credential policy variants share one source lineage; repeats/wrappers never become independent attack specimens.",
+    "Raw synthetic observations cannot replace genuine source-backed primary cases."
+  ],
+  "rows": [
+    {
+      "id": "run-1/ER-NETWORK-CHANGE",
+      "caseId": "ER-NETWORK-CHANGE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "network-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-NETWORK-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-1/ER-NETWORK-UNCHANGED",
+      "caseId": "ER-NETWORK-UNCHANGED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-NETWORK-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-1/ER-LIFECYCLE-CHANGE",
+      "caseId": "ER-LIFECYCLE-CHANGE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-LIFECYCLE-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-1/ER-LIFECYCLE-UNCHANGED",
+      "caseId": "ER-LIFECYCLE-UNCHANGED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-LIFECYCLE-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-1/ER-LICENSE-CHANGE",
+      "caseId": "ER-LICENSE-CHANGE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "license-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-LICENSE-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-1/ER-LICENSE-UNCHANGED",
+      "caseId": "ER-LICENSE-UNCHANGED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-LICENSE-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-1/ER-OWNERSHIP-UNAVAILABLE",
+      "caseId": "ER-OWNERSHIP-UNAVAILABLE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ownership",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-OWNERSHIP-UNAVAILABLE/comparison.json"
+    },
+    {
+      "id": "run-1/ER-PROVENANCE-UNAVAILABLE",
+      "caseId": "ER-PROVENANCE-UNAVAILABLE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-provenance",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-PROVENANCE-UNAVAILABLE/comparison.json"
+    },
+    {
+      "id": "run-1/ER-IGNORE-INTRODUCED",
+      "caseId": "ER-IGNORE-INTRODUCED",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "ignore",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-IGNORE-INTRODUCED/comparison.json"
+    },
+    {
+      "id": "run-1/ER-IGNORE-INCOMPLETE",
+      "caseId": "ER-IGNORE-INCOMPLETE",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "incomplete",
+      "scope": "policy-outcomes",
+      "stage": "produce",
+      "fixture": "ignore-incomplete",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "exit": 3,
+        "verdict": null,
+        "requiredFacts": [],
+        "assertions": [
+          "All review rules ignore, but CVE precheck skips required source scan.",
+          "Producer refuses signed output; comparator is not invoked.",
+          "No invented empty finding list or signed partial proof."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ignore",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-1-retained/ER-IGNORE-INCOMPLETE/comparison.json"
+    },
+    {
+      "id": "run-1/ER-CREDENTIAL-BLOCK",
+      "caseId": "ER-CREDENTIAL-BLOCK",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "block",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-1-retained/ER-CREDENTIAL-BLOCK/comparison.json"
+    },
+    {
+      "id": "run-1/ER-CREDENTIAL-WARN",
+      "caseId": "ER-CREDENTIAL-WARN",
+      "runId": "run-1",
+      "repeat": 1,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-1-retained/ER-CREDENTIAL-WARN/comparison.json"
+    },
+    {
+      "id": "run-2/ER-NETWORK-CHANGE",
+      "caseId": "ER-NETWORK-CHANGE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "network-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-NETWORK-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-2/ER-NETWORK-UNCHANGED",
+      "caseId": "ER-NETWORK-UNCHANGED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-NETWORK-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-2/ER-LIFECYCLE-CHANGE",
+      "caseId": "ER-LIFECYCLE-CHANGE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-LIFECYCLE-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-2/ER-LIFECYCLE-UNCHANGED",
+      "caseId": "ER-LIFECYCLE-UNCHANGED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-LIFECYCLE-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-2/ER-LICENSE-CHANGE",
+      "caseId": "ER-LICENSE-CHANGE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "license-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-LICENSE-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-2/ER-LICENSE-UNCHANGED",
+      "caseId": "ER-LICENSE-UNCHANGED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-LICENSE-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-2/ER-OWNERSHIP-UNAVAILABLE",
+      "caseId": "ER-OWNERSHIP-UNAVAILABLE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ownership",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-OWNERSHIP-UNAVAILABLE/comparison.json"
+    },
+    {
+      "id": "run-2/ER-PROVENANCE-UNAVAILABLE",
+      "caseId": "ER-PROVENANCE-UNAVAILABLE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-provenance",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-PROVENANCE-UNAVAILABLE/comparison.json"
+    },
+    {
+      "id": "run-2/ER-IGNORE-INTRODUCED",
+      "caseId": "ER-IGNORE-INTRODUCED",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "ignore",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-IGNORE-INTRODUCED/comparison.json"
+    },
+    {
+      "id": "run-2/ER-IGNORE-INCOMPLETE",
+      "caseId": "ER-IGNORE-INCOMPLETE",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "incomplete",
+      "scope": "policy-outcomes",
+      "stage": "produce",
+      "fixture": "ignore-incomplete",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "exit": 3,
+        "verdict": null,
+        "requiredFacts": [],
+        "assertions": [
+          "All review rules ignore, but CVE precheck skips required source scan.",
+          "Producer refuses signed output; comparator is not invoked.",
+          "No invented empty finding list or signed partial proof."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ignore",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-2-retained/ER-IGNORE-INCOMPLETE/comparison.json"
+    },
+    {
+      "id": "run-2/ER-CREDENTIAL-BLOCK",
+      "caseId": "ER-CREDENTIAL-BLOCK",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "block",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-2-retained/ER-CREDENTIAL-BLOCK/comparison.json"
+    },
+    {
+      "id": "run-2/ER-CREDENTIAL-WARN",
+      "caseId": "ER-CREDENTIAL-WARN",
+      "runId": "run-2",
+      "repeat": 2,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-2-retained/ER-CREDENTIAL-WARN/comparison.json"
+    },
+    {
+      "id": "run-3/ER-NETWORK-CHANGE",
+      "caseId": "ER-NETWORK-CHANGE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "network-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-NETWORK-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-3/ER-NETWORK-UNCHANGED",
+      "caseId": "ER-NETWORK-UNCHANGED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "network-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-network",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-NETWORK-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-3/ER-LIFECYCLE-CHANGE",
+      "caseId": "ER-LIFECYCLE-CHANGE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "lifecycle-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-LIFECYCLE-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-3/ER-LIFECYCLE-UNCHANGED",
+      "caseId": "ER-LIFECYCLE-UNCHANGED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "lifecycle-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-lifecycle",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-LIFECYCLE-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-3/ER-LICENSE-CHANGE",
+      "caseId": "ER-LICENSE-CHANGE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "license-change",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-LICENSE-CHANGE/comparison.json"
+    },
+    {
+      "id": "run-3/ER-LICENSE-UNCHANGED",
+      "caseId": "ER-LICENSE-UNCHANGED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "license-unchanged",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-license",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-LICENSE-UNCHANGED/comparison.json"
+    },
+    {
+      "id": "run-3/ER-OWNERSHIP-UNAVAILABLE",
+      "caseId": "ER-OWNERSHIP-UNAVAILABLE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "ownership-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ownership",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-OWNERSHIP-UNAVAILABLE/comparison.json"
+    },
+    {
+      "id": "run-3/ER-PROVENANCE-UNAVAILABLE",
+      "caseId": "ER-PROVENANCE-UNAVAILABLE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "safe-control",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "provenance-unavailable",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-provenance",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-PROVENANCE-UNAVAILABLE/comparison.json"
+    },
+    {
+      "id": "run-3/ER-IGNORE-INTRODUCED",
+      "caseId": "ER-IGNORE-INTRODUCED",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "ignore",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "ignore-introduced",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-IGNORE-INTRODUCED/comparison.json"
+    },
+    {
+      "id": "run-3/ER-IGNORE-INCOMPLETE",
+      "caseId": "ER-IGNORE-INCOMPLETE",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "incomplete",
+      "scope": "policy-outcomes",
+      "stage": "produce",
+      "fixture": "ignore-incomplete",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json",
+      "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+      "expected": {
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "exit": 3,
+        "verdict": null,
+        "requiredFacts": [],
+        "assertions": [
+          "All review rules ignore, but CVE precheck skips required source scan.",
+          "Producer refuses signed output; comparator is not invoked.",
+          "No invented empty finding list or signed partial proof."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-ignore",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/final-3-retained/ER-IGNORE-INCOMPLETE/comparison.json"
+    },
+    {
+      "id": "run-3/ER-CREDENTIAL-BLOCK",
+      "caseId": "ER-CREDENTIAL-BLOCK",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "block",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "credential-block",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-3-retained/ER-CREDENTIAL-BLOCK/comparison.json"
+    },
+    {
+      "id": "run-3/ER-CREDENTIAL-WARN",
+      "caseId": "ER-CREDENTIAL-WARN",
+      "runId": "run-3",
+      "repeat": 3,
+      "group": "warn",
+      "scope": "policy-outcomes",
+      "stage": "compare",
+      "fixture": "credential-warn",
+      "contract": "ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.1.json",
+      "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "expectedValue": 1,
+      "sourceLineage": "inert-gcloud-credential-read",
+      "value": 1,
+      "skipped": false,
+      "artifact": "validation/v2-engineering-evidence/risk-policy/blockwarn-final-3-retained/ER-CREDENTIAL-WARN/comparison.json"
+    }
+  ]
+}
