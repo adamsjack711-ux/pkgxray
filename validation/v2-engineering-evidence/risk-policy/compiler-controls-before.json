@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "passed": 2,
+  "total": 7,
+  "skipped": 0,
+  "contractSha256": "d64f2afd10136d584c58ae58a0603215ea1ba2c12d3d8c314576f85b252422be",
+  "rows": [
+    {
+      "id": "valid-control",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "raw-install-approval",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "raw-bool-exit",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "auth-install-approval",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "protected-install-approval",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "action-unexpected-child",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "skipped": false
+    },
+    {
+      "id": "required-verifier-trace-missing",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}
