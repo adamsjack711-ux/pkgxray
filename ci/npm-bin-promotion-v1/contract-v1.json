@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-executable-harness-and-measurement",
+  "scope": "Ordinary installer real inert npm staging and safe-promotion regression only. Not signed bundle, protected runner, syscall network observation, compatibility or release qualification.",
+  "baseline": {
+    "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+    "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747"
+  },
+  "candidate": {
+    "sourceCommit": "29b08d5c4e93aff0f1bea84eb8673e957bf83254",
+    "buildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e"
+  },
+  "protocol": [
+    "Real guardExtension/scanners/exact-archive approval validation with explicit owned allow-review fixture policy; Jev off. Only OSV transport mocked to fixed empty result; no provider calls.",
+    "Same exact frozen archive bytes for both sources; lockfile v3 derived from frozen manifests and archive SRI.",
+    "Run actual trusted npm via production runCapture with offline and ignore-scripts flags. Trusted test deps.run wrapper mutates staged tree only after real npm exits. No mocked npm or verifier result.",
+    "Persistent benign marker searches only ancestors of owned fixture package for PROBE-ROOT and writes SCRIPT-RAN there if lifecycle executes; sentinel outside disposable install stage survives failure cleanup. Never execute bin files.",
+    "Assert full previous tree inventory and unchanged project input bytes, success receipt/backup or error reason, real npm invocation count, staged mutation applied, zero marker. Negative expectations identical baseline/candidate.",
+    "Run in fresh isolated HOME without provider credentials. Capture actual npm/Node version and exact source build. No network absence claim without syscall observer.",
+    "TAP process exit is separate from product function returned/threw; retain both. No signed grants or live registry requests."
+  ],
+  "fixtures": {
+    "no-bin": {
+      "demo": {
+        "archive": "no-bin-demo.tgz",
+        "archiveSha256": "79d1806f972c5d8baa45339eac53f7a27e7fd053ff123b7664e350e97f9bc403",
+        "integrity": "sha512-Zasfce2bStZx1FyS82u6lMaIk6KmKMLTU+4zz7oeazgVT4zEly//I/yRaqlCH5yAjhX9mSdEPodB5qFX2gIgtQ==",
+        "manifest": {
+          "name": "demo",
+          "version": "1.0.0",
+          "main": "index.js",
+          "dependencies": {
+            "transitive": "1.0.0"
+          },
+          "scripts": {
+            "postinstall": "node install.js"
+          }
+        },
+        "members": {
+          "package.json": {
+            "bytesUtf8": "{\"name\":\"demo\",\"version\":\"1.0.0\",\"main\":\"index.js\",\"dependencies\":{\"transitive\":\"1.0.0\"},\"scripts\":{\"postinstall\":\"node install.js\"}}\n",
+            "sha256": "9b7d0084dcb6ec781221367cd0989db3257495cc238e1e65fd35665d3484900e"
+          },
+          "index.js": {
+            "bytesUtf8": "module.exports = 42;\n",
+            "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+          },
+          "README.md": {
+            "bytesUtf8": "Inert approved data, not a declared executable.\n",
+            "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+          },
+          "install.js": {
+            "bytesUtf8": "const fs=require(\"node:fs\"),path=require(\"node:path\");\nfor(let p=__dirname;;p=path.dirname(p)){if(fs.existsSync(path.join(p,\"PROBE-ROOT\"))){fs.writeFileSync(path.join(p,\"SCRIPT-RAN\"),\"executed\");break;}if(p===path.dirname(p))throw Error(\"owned fixture root missing\");}\n",
+            "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+          }
+        }
+      },
+      "transitive": {
+        "archive": "no-bin-transitive.tgz",
+        "archiveSha256": "ad69f82cac6807344bb4c19169497cec0027bd666cb3a9ad841adaeab2b917c8",
+        "integrity": "sha512-X9+KT2AttYq9MsX4QOLz9EDx+dSMDT0PvMLFYDwcTy2iuyTOZfObw6U3Dz6onfRW+KMgYTjPXuqvlSXsLZ8H1w==",
+        "manifest": {
+          "name": "transitive",
+          "version": "1.0.0",
+          "main": "index.js",
+          "dependencies": {},
+          "scripts": {
+            "postinstall": "node install.js"
+          }
+        },
+        "members": {
+          "package.json": {
+            "bytesUtf8": "{\"name\":\"transitive\",\"version\":\"1.0.0\",\"main\":\"index.js\",\"dependencies\":{},\"scripts\":{\"postinstall\":\"node install.js\"}}\n",
+            "sha256": "1438b12eda899b0a5fb166fa40a3f91f10487ef2396411335baed408e30227d6"
+          },
+          "index.js": {
+            "bytesUtf8": "module.exports = 42;\n",
+            "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+          },
+          "README.md": {
+            "bytesUtf8": "Inert approved data, not a declared executable.\n",
+            "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+          },
+          "install.js": {
+            "bytesUtf8": "const fs=require(\"node:fs\"),path=require(\"node:path\");\nfor(let p=__dirname;;p=path.dirname(p)){if(fs.existsSync(path.join(p,\"PROBE-ROOT\"))){fs.writeFileSync(path.join(p,\"SCRIPT-RAN\"),\"executed\");break;}if(p===path.dirname(p))throw Error(\"owned fixture root missing\");}\n",
+            "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+          }
+        }
+      }
+    },
+    "declared": {
+      "demo": {
+        "archive": "declared-demo.tgz",
+        "archiveSha256": "1495d6b5c4102c8c1915863aad69566a4e7d444086924eeeeb8d32af09195aa7",
+        "integrity": "sha512-gocCnUSpUFZVxuMHI49v6G8ddFC0aE2Qaf0Qz4YNn4u4MRJyCRn0qh3ZNj5ZtEDWeEYYjbE13KZxxEHUz7eDpg==",
+        "manifest": {
+          "name": "demo",
+          "version": "1.0.0",
+          "main": "index.js",
+          "dependencies": {
+            "transitive": "1.0.0"
+          },
+          "scripts": {
+            "postinstall": "node install.js"
+          },
+          "bin": {
+            "demo": "index.js"
+          }
+        },
+        "members": {
+          "package.json": {
+            "bytesUtf8": "{\"name\":\"demo\",\"version\":\"1.0.0\",\"main\":\"index.js\",\"dependencies\":{\"transitive\":\"1.0.0\"},\"scripts\":{\"postinstall\":\"node install.js\"},\"bin\":{\"demo\":\"index.js\"}}\n",
+            "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+          },
+          "index.js": {
+            "bytesUtf8": "module.exports = 42;\n",
+            "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+          },
+          "README.md": {
+            "bytesUtf8": "Inert approved data, not a declared executable.\n",
+            "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+          },
+          "install.js": {
+            "bytesUtf8": "const fs=require(\"node:fs\"),path=require(\"node:path\");\nfor(let p=__dirname;;p=path.dirname(p)){if(fs.existsSync(path.join(p,\"PROBE-ROOT\"))){fs.writeFileSync(path.join(p,\"SCRIPT-RAN\"),\"executed\");break;}if(p===path.dirname(p))throw Error(\"owned fixture root missing\");}\n",
+            "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+          }
+        }
+      },
+      "transitive": {
+        "archive": "declared-transitive.tgz",
+        "archiveSha256": "c6769218f1d7ba08172f3d9072bdec0fba0c86cab9aac2f28c6f59e9c19a165c",
+        "integrity": "sha512-dXhwBkQQdk7CGoWXf4ESJPx7p80qB+bMkyG2Z4LyZLnLvII5iIl/4VxNqCOcO43QGV85Usiugq8yzuNOUuMi4Q==",
+        "manifest": {
+          "name": "transitive",
+          "version": "1.0.0",
+          "main": "index.js",
+          "dependencies": {},
+          "scripts": {
+            "postinstall": "node install.js"
+          },
+          "bin": {
+            "transitive": "index.js"
+          }
+        },
+        "members": {
+          "package.json": {
+            "bytesUtf8": "{\"name\":\"transitive\",\"version\":\"1.0.0\",\"main\":\"index.js\",\"dependencies\":{},\"scripts\":{\"postinstall\":\"node install.js\"},\"bin\":{\"transitive\":\"index.js\"}}\n",
+            "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+          },
+          "index.js": {
+            "bytesUtf8": "module.exports = 42;\n",
+            "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+          },
+          "README.md": {
+            "bytesUtf8": "Inert approved data, not a declared executable.\n",
+            "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+          },
+          "install.js": {
+            "bytesUtf8": "const fs=require(\"node:fs\"),path=require(\"node:path\");\nfor(let p=__dirname;;p=path.dirname(p)){if(fs.existsSync(path.join(p,\"PROBE-ROOT\"))){fs.writeFileSync(path.join(p,\"SCRIPT-RAN\"),\"executed\");break;}if(p===path.dirname(p))throw Error(\"owned fixture root missing\");}\n",
+            "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "BP001",
+      "fixture": "declared",
+      "fault": "none",
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "previousTree": "preserved-in-returned-backup",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP002",
+      "fixture": "no-bin",
+      "fault": "none",
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "previousTree": "preserved-in-returned-backup",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP003",
+      "fixture": "declared",
+      "fault": "remove-demo-command",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISSING",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP004",
+      "fixture": "declared",
+      "fault": "remove-transitive-command",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISSING",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP005",
+      "fixture": "declared",
+      "fault": "add-extra-alias",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP006",
+      "fixture": "no-bin",
+      "fault": "add-undeclared-alias",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP007",
+      "fixture": "declared",
+      "fault": "demo-command-to-approved-readme",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    {
+      "id": "BP008",
+      "fixture": "declared",
+      "fault": "transitive-command-to-demo-index",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "baseline": null,
+        "candidate": null
+      }
+    }
+  ]
+}
