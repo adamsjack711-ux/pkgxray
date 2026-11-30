@@ -34,3 +34,5 @@ python3 ci/v2-engineering-evidence-v1/jev-e2e-recheck.py \
   validation/jev-e2e-v1/candidate-final-3/results.json \
   --output validation/jev-e2e-v1/candidate-final-independent-NEW.json
 ```
+
+The final audit closure independently compares every persisted nonterminal JSONL line with the exact terminal `decisions` sequence, then verifies expected preparation approval prefixes, full verification order, both install verification passes and the bundle/lock-bound installation authorization event. The final-v2 report checks378 terminal reasons and420 individual decision reasons/digests (including42 bundle installation authorization events). The baseline-v3 check remains42/42 with126 terminal and140 individual events. Earlier reports checked only terminal reasons and digest shape; those are retained without claiming the broader closure. A mutation changes an event reason consistently in process, report, terminal and persisted prefix and is still rejected against the exact expected artifact sequence. Final copied-artifact controls pass10/10.

@@ -4,7 +4,7 @@ import argparse,json,pathlib,shutil,tempfile,subprocess,hashlib
 ROOT=pathlib.Path(__file__).resolve().parents[2];SCRIPT=ROOT/'ci/v2-engineering-evidence-v1/jev-e2e-recheck.py'
 def main():
  p=argparse.ArgumentParser();p.add_argument('--source-report',type=pathlib.Path,required=True);p.add_argument('--output-report',type=pathlib.Path,required=True);a=p.parse_args();original=json.loads(a.source_report.read_text());results=[]
- for variant in ['valid','missing-chmod-trace','root-uid','volume-not-removed','source-in-stderr','secret-on-wire','invalid-signature','host-wrong-BID','host-wrong-time']:
+ for variant in ['valid','missing-chmod-trace','root-uid','volume-not-removed','source-in-stderr','secret-on-wire','invalid-signature','host-wrong-BID','host-wrong-time','consistent-wrong-decision-reason']:
   with tempfile.TemporaryDirectory(prefix='jev-artifact-control-')as name:
    temp=pathlib.Path(name);wr=temp/'work';wr.mkdir();old=pathlib.Path(original['workRoot']);case='JE2E-002'if variant=='secret-on-wire'else'JE2E-001'
    for x in old.iterdir():
@@ -20,6 +20,8 @@ def main():
     p=work/'prepare-process.json';d=json.loads(p.read_text());d['stderr']+='\nmodule.exports = 42;\n';p.write_text(json.dumps(d));row['stages']['prepare']['stderr']=d['stderr']
    elif variant=='secret-on-wire':
     p=work/'jev-requests.jsonl';xs=[json.loads(l)for l in p.read_text().splitlines()];e=xs[0]['body']['state']['excerpts'][0];e['text']+=' sk-proj-INERTONLY0123456789ABCDEF';e['sha256']=hashlib.sha256(e['text'].encode()).hexdigest();p.write_text('\n'.join(json.dumps(x)for x in xs)+'\n');row['requests']=xs
+   elif variant=='consistent-wrong-decision-reason':
+    pp=work/'prepare-process.json';d=json.loads(pp.read_text());receipt=json.loads(d['stdout']);receipt['decisions'][0]['reason']='ADVERSARY_APPROVED';d['stdout']=json.dumps(receipt)+'\n';pp.write_text(json.dumps(d));row['stages']['prepare']['stdout']=d['stdout'];row['stages']['prepare']['receipt']=receipt;ap=work/'prepare-audit.jsonl';xs=[json.loads(l)for l in ap.read_text().splitlines()];xs[0]['reason']='ADVERSARY_APPROVED';xs[-1]=receipt;ap.write_text('\n'.join(json.dumps(x)for x in xs)+'\n')
    elif variant=='host-wrong-BID':row['stages']['prepare']['hostExecution']['sourceBuildIdBefore']='0'*64
    elif variant=='host-wrong-time':row['stages']['prepare']['hostExecution']['completedAt']='2000-01-01T00:00:00Z'
    elif variant=='invalid-signature':
