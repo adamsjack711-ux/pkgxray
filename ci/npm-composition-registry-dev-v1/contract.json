@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-registry-dev-semantic-fix",
+  "baselineCommit": "74dfb93c",
+  "scope": "Pure model/archive metadata controls for existing original proposal rule: registry package devDependencies are not installed graph edges. No package/npm/provider/keygen/network execution.",
+  "cases": [
+    {"id":"RD001","fixture":"inert registry archive manifest devDependencies tool=workspace:*; all installed metadata unchanged","expectedReason":"ALLOW"},
+    {"id":"RD002","fixture":"CM001 registry lock leaf devDependencies unused=git+https URL; no installed dependency edge","expectedReason":"ALLOW"},
+    {"id":"RD003","fixture":"CM001 registry lock leaf installed dependencies unused=workspace:*","expectedReason":"UNSUPPORTED_INPUT"}
+  ],
+  "rule": "Ignore noninstalled registry dev spec resolution while preserving valid manifest-map/name/string shape; installed dependency semver and source closure stay strict. Root and member dev dependencies remain installed edges and fully checked.",
+  "originalExpectationsUnchanged": true,
+  "productOrReadinessCredit": false
+}
