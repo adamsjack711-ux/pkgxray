@@ -117,6 +117,36 @@ test("throws in templates, arrays, object properties, arguments and defaults sto
  ])noFacts(run(source));
 });
 
+test("all value-consumption paths resolve immutable refinements without rereading mutated bindings",()=>{
+ noFacts(run(cp+`let value=${input};if(value===undefined){value+='fixed';cp.exec(value);}`));
+ noFacts(run(cp+`let value=${input};if(value==='literal'){value+='fixed';cp.exec(value);}`));
+ assert.deepEqual(roles(run(cp+`let value=${input};value+=(value='fixed');cp.exec(value);`)),["shell-command"]);
+ noFacts(run(cp+`const value=${input};const args=['-c',value];if(value===undefined)cp.spawn('sh',args);`));
+ assert.deepEqual(roles(run(cp+`const value=${input};const args=['-c',value];if(typeof value==='string')cp.spawn('sh',args);`)),["interpreter-code"]);
+ noFacts(run(`const value=${secret};const opts={method:'POST',body:value};if(value===undefined)fetch('https://example.invalid/inert',opts);`,{origin:"secret-context"}));
+ assert.deepEqual(roles(run(`const value=${secret};const opts={method:'POST',body:value};if(typeof value==='string')fetch('https://example.invalid/inert',opts);`,{origin:"secret-context"})),["request-body"]);
+ noFacts(run(cp+`const value=${input};const array=[value];if(value===undefined){const [item='fixed']=array;cp.exec(item);}`));
+ noFacts(run(cp+`const value=${input};const object={value};if(value===undefined){let alias=object.value;alias+='fixed';cp.exec(alias);}`));
+ const sparse=run(cp+`const value=${input};const args=['-c',value];args.length=3;cp.spawn('sh',args);`);noFacts(sparse);gap(sparse,"invalid-options");
+ const options={sources:{"helper.cjs":`module.exports=${input};`},formats:{"helper.cjs":"cjs"},references:[{from:"main.js",request:"./helper.cjs",target:"helper.cjs",kind:"cjs",status:"collected"}]};
+ noFacts(run(cp+`const value=require('./helper.cjs');if(value===undefined)cp.exec(require('./helper.cjs'));`,options));
+ assert.deepEqual(roles(run(cp+`const value=require('./helper.cjs');if(typeof value==='string')cp.exec(require('./helper.cjs'));`,options)),["shell-command"]);
+ const local=run(cp+`module.exports=${input};if(module.exports===undefined){let value=module.exports;value+='fixed';cp.exec(value);}`);noFacts(local);
+ noFacts(run(cp+`const value=${input};value.concat((function(){if(value===undefined)cp.exec(${secret});return 'fixed';})());`));
+});
+
+test("unsupported lexical classes and resource-declaration kinds cannot manufacture prefix authority",()=>{
+ for(const source of [cp+`cp.exec(${input});class process{}`,cp+`function run(){cp.exec(${input});class process{}}run();`]){const r=run(source);noFacts(r);gap(r,"unsupported-syntax");}
+ const exported=run(`import {exec} from 'node:child_process';exec(${input});export class process{}`,{format:"esm"});noFacts(exported);gap(exported,"unsupported-syntax");
+ for(const source of [
+  `import cp from 'node:child_process' with {type:'json'};cp.exec(${input});`,
+  `import {exec} from 'node:child_process';exec(${input});export {default} from './helper.mjs' with {type:'json'};`
+ ]){const r=run(source,{format:"esm",sources:{"helper.mjs":"export default 'inert';"},formats:{"helper.mjs":"esm"},references:[{from:"main.js",request:"./helper.mjs",target:"helper.mjs",kind:"esm",status:"collected"}]});noFacts(r);gap(r,"unsupported-syntax");}
+ const expression=run(cp+`cp.exec(${input});const unrelated=class process{};`);assert.deepEqual(roles(expression),["shell-command"]);gap(expression,"unsupported-syntax");
+ for(const source of [cp+`function run(){using value=1;cp.exec(${input});}run();`,cp+`cp.exec(${input});function dormant(){using value=1;}`]){const r=run(source);noFacts(r);gap(r,"unsupported-syntax");}
+ for(const declaration of ["using value=1;","await using value=1;"]){const r=run(`import {exec} from 'node:child_process';exec(${input});${declaration}`,{format:"esm"});noFacts(r);gap(r,"unsupported-syntax");}
+});
+
 test("shell command, executable selection, ordinary argv and explicit interpreter-code roles stay separate",()=>{
  assert.deepEqual(roles(run(cp+`cp.execSync(${input});`)),["shell-command"]);
  assert.deepEqual(roles(run(cp+`cp.execFile(${input},[]);`)),["executable-path"]);
