@@ -11,9 +11,8 @@
 //        [--cohort <name>] [--emit-stats <file> --run-id <id>]
 //
 // --ecosystem picks the guard scheme (npm:/pypi:) and the default corpus list
-// (the dated, version-pinned utility cohort vs validation/top-pypi-1000.txt). PyPI runs prove the
-// same "0 heuristic false blocks" claim against the top PyPI packages; pair with
-// `--cohort pypi` so the results directory never mixes with the npm numbers.
+// (the dated, version-pinned utility cohort vs validation/top-pypi-1000.txt).
+// Pair PyPI runs with --cohort pypi to keep their results separate.
 //
 // Outputs (default --out-dir validation/results/):
 //   results.jsonl      one JSON object per package (decision, grade, findings)
