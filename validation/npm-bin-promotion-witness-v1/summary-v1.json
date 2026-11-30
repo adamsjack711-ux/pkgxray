@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "status": "local-source-witnessed-promotion-regressions-root-review-required",
+  "recordedAt": "2026-11-30T05:08:05.046526+00:00",
+  "scope": "macOS ordinary local installer real inert npm staging only; Node26.8.2/npm12.0.2, no Linux/signedbundle/networkabsence/compatibility/releasegate credit",
+  "registrationApproved": false,
+  "readinessGateClaim": false,
+  "runtimeChanged": false,
+  "runtimeCandidateCommit": "29b08d5c4e93aff0f1bea84eb8673e957bf83254",
+  "runtimeCandidateBuildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+  "wrapperCommit": "0fbbccf45d07fc1cad07d20b4de00450fb18afa5",
+  "wrapperSha256": "c338fab032df69c1f43368486eb80e854370472aad7e27686c8f89e44ec5f47f",
+  "controlContractSha256": "b4dd5dc2a19905f293300cae22d3d8acac56e6436927235f1e868f79ba4172c5",
+  "controls": {
+    "passed": 5,
+    "total": 5,
+    "subcasesPassed": 7,
+    "subcasesTotal": 7,
+    "skipped": 0,
+    "scope": "Trustedcopiedreport stub only, no npmNodepackageproviderexecution"
+  },
+  "groups": {
+    "baseline": {
+      "passed": 6,
+      "total": 24,
+      "positivePassed": 6,
+      "positiveTotal": 6,
+      "negativePassed": 0,
+      "negativeTotal": 18,
+      "malformedLayoutsPromoted": 18,
+      "lifecycleMarkersPresent": 0,
+      "lifecycleMarkerChecks": 24,
+      "skipped": 0,
+      "witnessesPassed": 3,
+      "witnessesTotal": 3
+    },
+    "candidate": {
+      "passed": 24,
+      "total": 24,
+      "positivePassed": 6,
+      "positiveTotal": 6,
+      "negativePassed": 18,
+      "negativeTotal": 18,
+      "malformedLayoutsPromoted": 0,
+      "lifecycleMarkersPresent": 0,
+      "lifecycleMarkerChecks": 24,
+      "skipped": 0,
+      "witnessesPassed": 3,
+      "witnessesTotal": 3
+    }
+  },
+  "sourceCoreGitBindings": [
+    {
+      "mode": "baseline",
+      "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+      "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "actualPreImportFilesMatchGitBlobBytes": true,
+      "files": 136
+    },
+    {
+      "mode": "candidate",
+      "sourceCommit": "29b08d5c4e93aff0f1bea84eb8673e957bf83254",
+      "buildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+      "actualPreImportFilesMatchGitBlobBytes": true,
+      "files": 136
+    }
+  ],
+  "runs": [
+    {
+      "mode": "baseline",
+      "round": 1,
+      "witness": "validation/npm-bin-promotion-witness-v1/baseline-1/witness.json",
+      "witnessSha256": "d9b74756ebd66d546e3bdc59111c311620403a17cf7a00408fdfb4e2151540e3",
+      "resultSha256": "6dc1029ca9e5b6db1780224358b9435704ea4ba6f876149ea8df8185f89c268e",
+      "stdoutSha256": "d6666ccf6412b191bdb36b739cc60e5fc611a98cc3beecf3a889ae2c156a286e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBeforeAfterBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "witnessPassed": true,
+      "productPassed": 2,
+      "productTotal": 8,
+      "skipped": 0
+    },
+    {
+      "mode": "baseline",
+      "round": 2,
+      "witness": "validation/npm-bin-promotion-witness-v1/baseline-2/witness.json",
+      "witnessSha256": "2118fa75c8fa8eb18055c2cf77da4bc3241d45c0652d7edf2dc3c8caefc9e380",
+      "resultSha256": "dfb98f0590775429f841e3d62e5df00f2e473ee992b9d5eccd9f278248acb684",
+      "stdoutSha256": "6d95ee85ee02d25704ddc3ea0f96f4bb3979c80f79dd7750e233ecea325b593c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBeforeAfterBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "witnessPassed": true,
+      "productPassed": 2,
+      "productTotal": 8,
+      "skipped": 0
+    },
+    {
+      "mode": "baseline",
+      "round": 3,
+      "witness": "validation/npm-bin-promotion-witness-v1/baseline-3/witness.json",
+      "witnessSha256": "c7b01efa85afab4a8cb91cd36ae6836211d905ef80c0db1023d569d26ff68f5f",
+      "resultSha256": "104074167b8348348b327a491fa668271fa9c512cdc43dc9f8509e46aecb99de",
+      "stdoutSha256": "3d1eaa74e77e432e3ea574dc5af261875ec9a78f1f1eb30d25c214421352758c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBeforeAfterBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "witnessPassed": true,
+      "productPassed": 2,
+      "productTotal": 8,
+      "skipped": 0
+    },
+    {
+      "mode": "candidate",
+      "round": 1,
+      "witness": "validation/npm-bin-promotion-witness-v1/candidate-1/witness.json",
+      "witnessSha256": "bb3ee3035dde36a7ae77d3f2477c1f65d07fa1e8db6ba908282d23b4bc67f999",
+      "resultSha256": "c1b0105f63185d2657cd58c6ce06fccc9b1afdb5fc34c89d96cd1b86bb94e997",
+      "stdoutSha256": "14de79973afcb2ecbc3f90170466f777aa13513449e219d8a7b3b8a2154c5710",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBeforeAfterBuildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+      "witnessPassed": true,
+      "productPassed": 8,
+      "productTotal": 8,
+      "skipped": 0
+    },
+    {
+      "mode": "candidate",
+      "round": 2,
+      "witness": "validation/npm-bin-promotion-witness-v1/candidate-2/witness.json",
+      "witnessSha256": "90ea182bd782ac32c0554b256bbad9a62dd52d311b5d4adc415baf2c3328d69b",
+      "resultSha256": "319c6a6bcf8543d835a91d66bd7008d1eb647247f222ef5ff33d9bacfa5a6fbb",
+      "stdoutSha256": "e817fa4fa3dfbd8822f9d9c1191ea0f0572f1b0cdce0c9db06a11791f1772b04",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBeforeAfterBuildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+      "witnessPassed": true,
+      "productPassed": 8,
+      "productTotal": 8,
+      "skipped": 0
+    },
+    {
+      "mode": "candidate",
+      "round": 3,
+      "witness": "validation/npm-bin-promotion-witness-v1/candidate-3/witness.json",
+      "witnessSha256": "9161b83130ab5ea987f8930891f46f391678e82b9bf44f50b3f76710aa3ed27f",
+      "resultSha256": "e13f7c79610a1ded14344b2f8023b393c777ed700ca783702a1cba44073f00e0",
+      "stdoutSha256": "5468f224df898b1a07425eb042be3f6112d15d62d070b2fddf45b07f7396b150",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBeforeAfterBuildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+      "witnessPassed": true,
+      "productPassed": 8,
+      "productTotal": 8,
+      "skipped": 0
+    }
+  ],
+  "historicalRuns": "Alloriginal6retainedunchanged; no retroactivepre-importwitness added",
+  "limits": [
+    "MeasurementwitnessPassed isnot productcasepassed or installationauthorization",
+    "Independentpre-import+postprocesssnapshots assume trustedstablehost; not maliciousoperator/concurrentABAattestation",
+    "Originalprobe stillonlyretainsactiveinventory and trustedbackup/inputequalityassertions; rawoldbackups/projectfiles cleanedaftercheck",
+    "Childnpmstdoutstderr/typedexit notseparatelyretained byunchangedprobe; actualnpm0 inferredfromproductionrunCapture returningbeforemutation",
+    "No syscallnetwork/execobserver; cleanenv+offline/scriptsdisabled+markercheck/code review only",
+    "No bin/lifecyclepackage execution or paid/provider calls enabled; explicit OSVtransportmock; no keys/grants/deploy/VMchanges",
+    "Previous15/source04a5proofs remain sourcebound and arenottransferred to6db"
+  ],
+  "reproduction": [
+    "python3 ci/npm-bin-promotion-witness-v1/test-controls.py --output validation/UNIQUE-controls.json",
+    "python3 ci/npm-bin-promotion-witness-v1/run.py --mode baseline --source /ABS/SOURCE788 --output validation/UNIQUE-baseline",
+    "python3 ci/npm-bin-promotion-witness-v1/run.py --mode candidate --source /ABS/CANDIDATE6DB --output validation/UNIQUE-candidate"
+  ]
+}
