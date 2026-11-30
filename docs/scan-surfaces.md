@@ -153,7 +153,7 @@ The original VSIX offline UI remains separate; its core is reused by the new ada
 node --test test/wheel.test.js test/wheel-record.test.js test/pypi-wheel.test.js test/actions-scan.test.js test/skills-scan.test.js test/rust-go-scan.test.js test/surface-scans.test.js
 ```
 
-The expanded integration checkout passed 1,419 tests with five existing
+The expanded integration checkout passed 1,429 tests with five existing
 optional/platform skips, repository lint, and the 88-case static benchmark gate.
 The suite includes VSIX pair/root/redaction tests, Cargo checksum/archive/identity
 checks, and offline validation-runner tests.
@@ -172,6 +172,13 @@ exact-version Cargo controls. All selected scans retained REVIEW holds. Coverage
 gaps remain, including one conservative Cargo manifest rejection. Python wheel
 metadata reporting was corrected and checked against the same eight previously
 recorded artifact hashes; the behavioral holds remain unchanged.
+
+The subsequent [same-input coverage follow-up](../validation/coverage-followup-2026-11-29/README.md)
+recovered 83 XML/XSD files in the public Skills captures and resolved the Cargo
+multiline-description restriction for the same five archive hashes. All controls
+retained REVIEW holds. VSIX omission categories now distinguish hash-only assets
+from unsupported scripts and resource/format failures. The original baseline
+records remain intact, including their earlier limitations.
 
 Real-world checks are recorded separately from automated tests:
 
