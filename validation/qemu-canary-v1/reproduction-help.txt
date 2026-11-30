@@ -1,0 +1,11 @@
+usage: reproduce.py [-h] --destination DESTINATION --run-benign-fixtures
+
+Fresh local replay of the frozen pilot without deleting retained observations.
+Requires this pilot's retained boot bytes and the same trusted QEMU binary;
+does not rebuild mutable APT dependencies, download samples or register
+evidence.
+
+options:
+  -h, --help            show this help message and exit
+  --destination DESTINATION
+  --run-benign-fixtures

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-internal-authenticated-risk-policy-v1.1",
+  "contractSha256": "9e48fdcfdb190caee594321781be210785dca5dc15ad79d5e1c0e8afd5400e34",
+  "baselineCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "baselineBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "expectedBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "launcherCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "runtimeStable": true,
+  "scope": "Internal inert fixture genuine producer/comparator; Node network APIs mocked denied; no kernel network isolation claim.",
+  "workRoot": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-rechecks-v1/citation-source-risk/citation-source-risk-supplement-1-private-work",
+  "evaluatedAt": "2026-11-30T01:37:20.451Z",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ER-CREDENTIAL-BLOCK",
+      "expected": {
+        "reason": "UPDATE_POLICY_BLOCK",
+        "exit": 2,
+        "verdict": "block",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "block"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects block for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 2,
+        "reason": "UPDATE_POLICY_BLOCK",
+        "verdict": "block"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-CREDENTIAL-BLOCK/before/snapshot.json",
+        "afterSnapshot": "ER-CREDENTIAL-BLOCK/after/snapshot.json",
+        "comparison": "ER-CREDENTIAL-BLOCK/comparison.json"
+      }
+    },
+    {
+      "id": "ER-CREDENTIAL-WARN",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local harmless archives.",
+          "After source contains only statically inspected gcloud credential-file read; never executed.",
+          "Explicit review policy selects warn for credential-access; specific fact required, generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "UPDATE_POLICY_WARN",
+        "verdict": "review"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-CREDENTIAL-WARN/before/snapshot.json",
+        "afterSnapshot": "ER-CREDENTIAL-WARN/after/snapshot.json",
+        "comparison": "ER-CREDENTIAL-WARN/comparison.json"
+      }
+    }
+  ]
+}

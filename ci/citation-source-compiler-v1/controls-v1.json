@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-new-compiler-implementation-and-first-replay",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "scope": "Copied-public-payload and semantic controls; all stored pass flags remain true; original expected populations unchanged",
+  "cases": [
+    {
+      "id": "VALID",
+      "expected": "accept"
+    },
+    {
+      "id": "MISSING-SOURCE",
+      "expected": "refuse"
+    },
+    {
+      "id": "ALTERED-SOURCE",
+      "expected": "refuse"
+    },
+    {
+      "id": "MISSING-EVIDENCE",
+      "expected": "refuse"
+    },
+    {
+      "id": "ALTERED-EVIDENCE",
+      "expected": "refuse"
+    },
+    {
+      "id": "MISSING-ARCHIVE",
+      "expected": "refuse"
+    },
+    {
+      "id": "ALTERED-ARCHIVE",
+      "expected": "refuse"
+    },
+    {
+      "id": "MISSING-UTC",
+      "expected": "refuse"
+    },
+    {
+      "id": "ALTERED-UTC",
+      "expected": "refuse"
+    },
+    {
+      "id": "WRONG-REASON",
+      "expected": "refuse"
+    },
+    {
+      "id": "MISSING-ATTACHMENT",
+      "expected": "refuse"
+    },
+    {
+      "id": "ALTERED-ATTACHMENT",
+      "expected": "refuse"
+    },
+    {
+      "id": "OMITTED-CASE",
+      "expected": "refuse"
+    },
+    {
+      "id": "PASSED-TRUE-CONTRADICTION",
+      "expected": "refuse"
+    },
+    {
+      "id": "SOURCE-IDENTITY-MISMATCH",
+      "expected": "refuse"
+    },
+    {
+      "id": "OLD-SOURCE-EVALUATION",
+      "expected": "refuse"
+    }
+  ]
+}

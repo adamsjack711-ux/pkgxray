@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-test-attribution-v1",
+  "metricId": "test-attribution",
+  "status": "frozen-before-new-measurement-or-component-edit; unapproved dataset",
+  "componentBaselineCommit": "72e17f9dca585fe9f2d789d7d816b4f36e46807a",
+  "scope": "Private optional local usage-dashboard monitor classifier only. Supplied inert workflow metadata plus mandatory existing private-tool support tests, not real user/usage observations or coverage of uninstrumented CLI tests. CLI/offline product has no telemetry.",
+  "sourceBaseline": {
+    "tools/usage-dashboard/README.md": "fc092b39e74aa0988b4af9d8cb4f940187dbc24c9e49e210e8eee744ba4060c6",
+    "tools/usage-dashboard/app.js": "bebfbb617ddaa509d923e8af835c6945fe3af838183a2562b38a2c32fbec7caa",
+    "tools/usage-dashboard/app.test.mjs": "4e2fb4746adbd2eef98657f9c74b9682e23ff349c7be79796366148b043b0111",
+    "tools/usage-dashboard/index.html": "458b36c7fe18ccf98345b19bf2882d4cc515070a140bc184fde41fbec45dd26e",
+    "tools/usage-dashboard/metrics.mjs": "889863132f303670d7e3646abf32813fc9530cf4f1d59bdd9274b2b9ecdd83a6",
+    "tools/usage-dashboard/metrics.test.mjs": "612c134f60c64a19c68e38a2f7cd2db3871fc340bacf81c643c8730a385992b2",
+    "tools/usage-dashboard/monitoring.mjs": "6d92aac2c223da896a364084e7493da259d7c7315baa1c23378436acb34a9ba1",
+    "tools/usage-dashboard/monitoring.test.mjs": "f3117d1ade00994d8171574d286fa6df941bb059f8e6ed0ef319e8b138c0cb3f",
+    "tools/usage-dashboard/server.mjs": "5303559453747d46a157114af52c827bf84d9ffb07e9afe2d9bc69f82e1c5cb0",
+    "tools/usage-dashboard/server.test.mjs": "6e9e2af608bfd7f6b9a14fc5ef6e42f1d5f13a06bf7708cf250c9550610ba424",
+    "tools/usage-dashboard/style.css": "ffe9d2825aef0c5c2f9fdb93114b4ca16ef45478b086dcd105dea5507302d2bd",
+    "tools/usage-dashboard/testing.mjs": "a0e43a962ffd1d012e53cc8dc7e7327ff01e7f03d9ef738709d744aaca6802f1",
+    "tools/usage-dashboard/testing.test.mjs": "7848ec6920c2e0e5ee891c1f519dcddfcdbe0078a9f6155ac998188ed471fee9"
+  },
+  "expectedCases": 20,
+  "invariants": [
+    "14-request fixed count is permitted only for verified exact script/workflow/command, first-attempt successful COMPLETED runs within one UTC day.",
+    "All malformed/contradictory identity/status/time/completeness records unavailable, never assigned14 or exposed as a synthetic zero.",
+    "Unverified/failed/rerun/cross-midnight/ongoing valid records remain unquantified; unmarked activity is unknown, not users.",
+    "Identical stable IDs deduplicate; conflicting stable IDs make source unavailable.",
+    "Incomplete fetched history remains explicitly incomplete, never extrapolated to all activity.",
+    "Actual reviewed monitor14MCP+1website exchange support test remains mandatory, no live requests.",
+    "Baseline/candidate use exactsame20cases; original privateworktree and existing privateledger are untouched.",
+    "No accounts, telemetry in normalCLI, live providers, paid calls, pushes or deployment."
+  ],
+  "cases": [
+    {
+      "id": "ATTR-001",
+      "stage": "pure-monitor-classification",
+      "fixture": "verified-success",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-002",
+      "stage": "pure-monitor-classification",
+      "fixture": "two-distinct-successes",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          },
+          {
+            "id": 2,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 28,
+        "confirmedRuns": 2,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-003",
+      "stage": "pure-monitor-classification",
+      "fixture": "identical-duplicate-not-double-counted",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          },
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-004",
+      "stage": "pure-monitor-classification",
+      "fixture": "unverified-revision",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-005",
+      "stage": "pure-monitor-classification",
+      "fixture": "failed-monitor-count-unknown",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-006",
+      "stage": "pure-monitor-classification",
+      "fixture": "rerun-not-given-fixed-request-count",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-007",
+      "stage": "pure-monitor-classification",
+      "fixture": "cross-midnight-not-fixed-count",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-24T00:00:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-008",
+      "stage": "pure-monitor-classification",
+      "fixture": "incomplete-history-stays-labelled",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": false
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": false,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-009",
+      "stage": "pure-monitor-classification",
+      "fixture": "outside-window-ignored",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-29T12:00:00Z",
+            "updated_at": "2026-11-29T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-010",
+      "stage": "pure-monitor-classification",
+      "fixture": "ongoing-monitor-unquantified",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "in_progress",
+            "conclusion": null,
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-011",
+      "stage": "pure-monitor-classification",
+      "fixture": "cancelled-monitor-unquantified",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-012",
+      "stage": "pure-monitor-classification",
+      "fixture": "conflicting-duplicate-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          },
+          {
+            "id": 1,
+            "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-013",
+      "stage": "pure-monitor-classification",
+      "fixture": "missing-stable-id-refused",
+      "input": {
+        "runs": [
+          {
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-014",
+      "stage": "pure-monitor-classification",
+      "fixture": "in-progress-success-contradiction-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "in_progress",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-015",
+      "stage": "pure-monitor-classification",
+      "fixture": "malformed-start-time-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23Tnot-a-time",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-016",
+      "stage": "pure-monitor-classification",
+      "fixture": "malformed-completion-time-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23Tnot-a-time"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-017",
+      "stage": "pure-monitor-classification",
+      "fixture": "noninteger-attempt-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": "1",
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-018",
+      "stage": "pure-monitor-classification",
+      "fixture": "invalid-source-revision-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "not-a-git-commit",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-019",
+      "stage": "pure-monitor-classification",
+      "fixture": "exact-window-start",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-22T00:00:00Z",
+            "updated_at": "2026-11-22T00:00:01Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    },
+    {
+      "id": "ATTR-020",
+      "stage": "pure-monitor-classification",
+      "fixture": "nonboolean-completeness-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": "false"
+      },
+      "command": "node ci/test-attribution-v1/run.mjs --component COMPONENT --label NEW_LABEL",
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product install/source/ledger change; only new owned result directory",
+      "network": "No sockets, fetches, GitHub/Cloudflare/npm calls or credential-store access; pure supplied metadata only",
+      "users": "Unknown/unclassified never called external people; exact user count remains unavailable"
+    }
+  ]
+}

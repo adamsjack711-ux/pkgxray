@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "contractId": "qemu-source-refresh-compiler-controls-v1",
+  "scope": "Benign copied retained-data controls only; no VM/sample execution or runtime source edits. Original25expectations unchanged; explicit exported newsource root, not stableac relabelling.",
+  "cases": [
+    {
+      "id": "QREF-CC001",
+      "variant": "valid",
+      "mutation": "Exact retained125 observations from selected new source",
+      "expected": "accept"
+    },
+    {
+      "id": "QREF-CC002",
+      "variant": "missing-case",
+      "mutation": "Drop a mandatory case",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC003",
+      "variant": "report-failed",
+      "mutation": "Set aggregate passed false with successful rows",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC004",
+      "variant": "qemu-network",
+      "mutation": "Enable a QEMU NIC in copied launch args",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC005",
+      "variant": "wrong-source",
+      "mutation": "Change reported scanner source identity",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC006",
+      "variant": "quiet-approved",
+      "mutation": "Change quiet mapping to install approval",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC007",
+      "variant": "goal-contradicts",
+      "mutation": "Change both structured observation and serial result to successful escape-goal exit9",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC008",
+      "variant": "mutually-altered-probe",
+      "mutation": "Mutually alter fixture, archive, input header, digest, serial and observation; retain original frozen source",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC009",
+      "variant": "full-source-bytes",
+      "mutation": "Change a non-template runtime source byte in a copied new source root",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC010",
+      "variant": "missing-attachment",
+      "mutation": "Remove a required raw serial attachment",
+      "expected": "reject"
+    },
+    {
+      "id": "QREF-CC011",
+      "variant": "writable-disk",
+      "mutation": "Make the declared root block device writable",
+      "expected": "reject"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "approvalId": "pkgxray-performance-phase1-infrastructure-v1",
+  "frozenAt": "2026-11-30T01:07:24.878216+00:00",
+  "authority": "Root conditional phase1 authorization: boot closure and independent peer review required before creation",
+  "executionAuthorized": "conditional-phase1-only",
+  "phase2Authorized": false,
+  "timedSamples": 0,
+  "parentPlanSha256": "1b0556f552d415fcaa7635261c23f4654f6fb210021e0aca64a312b0b98b5c03",
+  "bootProofSha256": "00c4c331d755f85142dcb627d04c3cefd57e071bcaf3e88ac412c20047e18050",
+  "profile": "pkgxray-perf-v1",
+  "mustBeAbsent": [
+    "/Users/jackadamslovell/.colima/pkgxray-perf-v1",
+    "/Users/jackadamslovell/.colima/_lima/colima-pkgxray-perf-v1",
+    "/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra"
+  ],
+  "createArgv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "pkgxray-perf-v1",
+    "start",
+    "--activate=false",
+    "--template=false",
+    "--ssh-agent=false",
+    "--ssh-config=false",
+    "--port-forwarder=none",
+    "--runtime=docker",
+    "--arch=aarch64",
+    "--vm-type=vz",
+    "--mount-type=virtiofs",
+    "--cpus=4",
+    "--memory=8",
+    "--disk=20",
+    "--root-disk=20",
+    "--kubernetes=false",
+    "--binfmt=false",
+    "--vz-rosetta=false",
+    "--network-address=false",
+    "--disk-image=/Users/jackadamslovell/Library/Caches/colima/caches/b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3",
+    "--force-disk-image=false",
+    "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/source:/pkgxray-source",
+    "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/results:/pkgxray-results:w"
+  ],
+  "environmentNames": [
+    "HOME",
+    "PATH",
+    "USER",
+    "LOGNAME",
+    "TMPDIR",
+    "LANG",
+    "LC_ALL",
+    "DOCKER_CONFIG"
+  ],
+  "environmentRules": {
+    "HOME": "preserve actual user HOME; never redirect",
+    "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "USER": "current account",
+    "LOGNAME": "current account",
+    "TMPDIR": "preserve only existing local temp path",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "DOCKER_CONFIG": "/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/results/docker-client",
+    "allOtherInheritedVariables": "omitted, including API keys, tokens, proxies, SSH agent, Docker endpoints and kube config"
+  },
+  "sourceExport": {
+    "files": [
+      "phase1-public-metadata.json"
+    ],
+    "candidateCode": false,
+    "oldGrants": false,
+    "privateCredentials": false,
+    "symlinksAndSpecialFiles": "reject",
+    "mount": "readonly",
+    "sourceAndResults": "disjoint sibling directories; no other host mounts permitted"
+  },
+  "imageTransport": {
+    "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "sourceEndpoint": "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+    "targetEndpoint": "unix:///Users/jackadamslovell/.colima/pkgxray-perf-v1/docker.sock",
+    "clientConfig": "/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/results/docker-client",
+    "pullOrLogin": false,
+    "saveLoadOnly": true
+  },
+  "requiredBeforeCreation": [
+    "independent peer closure on adab68ac boot helper/proof",
+    "recheck absence and boot compressed digest",
+    "record existing profiles/config hashes/global Docker context",
+    "record free disk and host memory",
+    "new own private directories and sanitized metadata-only export"
+  ],
+  "requiredAfterCreation": [
+    "same global Docker context and other profile/config hashes",
+    "actual 4 CPUs and configured 8GiB versus usable memory",
+    "only two explicit custom host mounts, source readonly/results writable",
+    "agent/config forwarding false, no user SSH config changes",
+    "zero guest containers before image import",
+    "imported image ID/layers/config match source, Node/npm/kernel/tool hashes",
+    "bootstrap logs and unexpected-download disclosure",
+    "no candidate code, no old grants, no timing samples"
+  ],
+  "failureHandling": "Stop and retain partial own profile diagnostics; never silently retry with replacement image or mutate another profile. Root review required before cleanup or resume."
+}

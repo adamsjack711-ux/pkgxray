@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "label": "candidate-final-attribution-3",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "node": "v26.8.2",
+  "executorSha256": "6bd11fae0c3a425e86ec8249d48d0fc831d7f3d0f4a3d8c3c4a364e62efc8ff3",
+  "startedAt": "2026-11-30T01:34:46.881Z",
+  "completedAt": "2026-11-30T01:34:47.338Z",
+  "componentFilesSha256": {
+    "README.md": "6a41e6b63395e3a16a3bcdaa1f804aafa18b1cef806275489becc07352fea0c4",
+    "app.js": "b7e61b90330ee0b8072495b4718bb892e124f80c8236f6231a1621ba6f8548b5",
+    "app.test.mjs": "4e2fb4746adbd2eef98657f9c74b9682e23ff349c7be79796366148b043b0111",
+    "index.html": "458b36c7fe18ccf98345b19bf2882d4cc515070a140bc184fde41fbec45dd26e",
+    "metrics.mjs": "889863132f303670d7e3646abf32813fc9530cf4f1d59bdd9274b2b9ecdd83a6",
+    "metrics.test.mjs": "612c134f60c64a19c68e38a2f7cd2db3871fc340bacf81c643c8730a385992b2",
+    "monitoring.mjs": "5f1791466a3d62fdd587a18d27c90b1c0bc0f0de6739496fb0be9a5f7f45decb",
+    "monitoring.test.mjs": "51d85e333212b9271e316cf54d31d4b986b6272a3975249dfe27fd7e73091563",
+    "server.mjs": "5303559453747d46a157114af52c827bf84d9ffb07e9afe2d9bc69f82e1c5cb0",
+    "server.test.mjs": "6e9e2af608bfd7f6b9a14fc5ef6e42f1d5f13a06bf7708cf250c9550610ba424",
+    "style.css": "ffe9d2825aef0c5c2f9fdb93114b4ca16ef45478b086dcd105dea5507302d2bd",
+    "testing.mjs": "a0e43a962ffd1d012e53cc8dc7e7327ff01e7f03d9ef738709d744aaca6802f1",
+    "testing.test.mjs": "7848ec6920c2e0e5ee891c1f519dcddfcdbe0078a9f6155ac998188ed471fee9"
+  },
+  "componentBuildSha256": "2dc626ba6488599e31238b70effe18a862bd5503370deea374e719c4bf17f58e",
+  "componentStable": true,
+  "environmentKeys": [
+    "HOME",
+    "LANG",
+    "PATH",
+    "TMPDIR"
+  ],
+  "realCredentialsProvided": false,
+  "phases": [
+    {
+      "id": "classifier",
+      "command": [
+        "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "ci/test-attribution-v1/run.mjs",
+        "--component",
+        "tools/usage-dashboard",
+        "--label",
+        "candidate-final-attribution-3-classifier"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/",
+      "expectedTotal": 26,
+      "startedAt": "2026-11-30T01:34:46.882Z",
+      "completedAt": "2026-11-30T01:34:47.031Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "e726f194fb792ac731380ca4d8a84ac05d7afcdd1b267008d338362513849aed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "sourceAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+    },
+    {
+      "id": "collector",
+      "command": [
+        "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "ci/test-attribution-v1/run-collector-support.mjs",
+        "--component",
+        "tools/usage-dashboard",
+        "--label",
+        "candidate-final-attribution-3-collector"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/",
+      "expectedTotal": 12,
+      "startedAt": "2026-11-30T01:34:47.036Z",
+      "completedAt": "2026-11-30T01:34:47.122Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "2af3c8a0ef9f67280cb937630c36b6328732ff854a7c78c1743954445d44f4f9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "sourceAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+    },
+    {
+      "id": "support",
+      "command": [
+        "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "--test",
+        "tools/usage-dashboard/app.test.mjs",
+        "tools/usage-dashboard/metrics.test.mjs",
+        "tools/usage-dashboard/monitoring.test.mjs",
+        "tools/usage-dashboard/server.test.mjs",
+        "tools/usage-dashboard/testing.test.mjs"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/",
+      "expectedTotal": 14,
+      "startedAt": "2026-11-30T01:34:47.126Z",
+      "completedAt": "2026-11-30T01:34:47.332Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "a67f186283b6dd0067fb3671beeab37340e3c350835338da7c9dd4302606ee87",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceBefore": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "sourceAfter": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb"
+    }
+  ],
+  "passed": true
+}

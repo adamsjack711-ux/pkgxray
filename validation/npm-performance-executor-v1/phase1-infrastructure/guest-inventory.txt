@@ -1,0 +1,98 @@
+Linux colima-pkgxray-perf-v1 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+4
+MemTotal:        8113564 kB
+MemFree:         7134184 kB
+MemAvailable:    7764716 kB
+Buffers:           25392 kB
+Cached:           732716 kB
+SwapCached:            0 kB
+Active:           404952 kB
+Inactive:         443548 kB
+Active(anon):      91116 kB
+Inactive(anon):        0 kB
+Active(file):     313836 kB
+Inactive(file):   443548 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:            267100 kB
+Writeback:             0 kB
+AnonPages:         90300 kB
+Mapped:           120100 kB
+Shmem:               724 kB
+KReclaimable:      39684 kB
+Slab:              87992 kB
+SReclaimable:      39684 kB
+SUnreclaim:        48308 kB
+KernelStack:        2440 kB
+ShadowCallStack:     608 kB
+PageTables:         2104 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     4056780 kB
+Committed_AS:     524012 kB
+VmallocTotal:   133141626880 kB
+VmallocUsed:        7804 kB
+VmallocChunk:          0 kB
+Percpu:             1552 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:          32768 kB
+CmaFree:           29696 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+Filesystem       1B-blocks      Used   Available Use% Mounted on
+/dev/root      19682557952 905396224 18760384512   5% /
+/dev/vdb1      20955348992 362622976 19502313472   2% /var/lib/docker
+/dev/root / ext4 rw,relatime,discard,errors=remount-ro,commit=30 0 0
+devtmpfs /dev devtmpfs rw,nosuid,noexec,relatime,size=4034252k,nr_inodes=1008563,mode=755,inode64 0 0
+proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
+securityfs /sys/kernel/security securityfs rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev,inode64 0 0
+devpts /dev/pts devpts rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,size=1622716k,nr_inodes=819200,mode=755,inode64 0 0
+tmpfs /run/lock tmpfs rw,nosuid,nodev,noexec,relatime,size=5120k,inode64 0 0
+cgroup2 /sys/fs/cgroup cgroup2 rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot 0 0
+pstore /sys/fs/pstore pstore rw,nosuid,nodev,noexec,relatime 0 0
+efivarfs /sys/firmware/efi/efivars efivarfs rw,nosuid,nodev,noexec,relatime 0 0
+bpf /sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime,mode=700 0 0
+systemd-1 /proc/sys/fs/binfmt_misc autofs rw,relatime,fd=33,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2117 0 0
+mqueue /dev/mqueue mqueue rw,nosuid,nodev,noexec,relatime 0 0
+debugfs /sys/kernel/debug debugfs rw,nosuid,nodev,noexec,relatime 0 0
+hugetlbfs /dev/hugepages hugetlbfs rw,nosuid,nodev,relatime,pagesize=2M 0 0
+tracefs /sys/kernel/tracing tracefs rw,nosuid,nodev,noexec,relatime 0 0
+fusectl /sys/fs/fuse/connections fusectl rw,nosuid,nodev,noexec,relatime 0 0
+configfs /sys/kernel/config configfs rw,nosuid,nodev,noexec,relatime 0 0
+/dev/vda16 /boot ext4 rw,relatime 0 0
+/dev/vda15 /boot/efi vfat rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+binfmt_misc /proc/sys/fs/binfmt_misc binfmt_misc rw,nosuid,nodev,noexec,relatime 0 0
+lima-7491d9fd713701ac /pkgxray-source virtiofs ro,relatime 0 0
+lima-108f3c19e3ab1ea2 /pkgxray-results virtiofs rw,relatime 0 0
+/dev/vdc /mnt/lima-cidata iso9660 ro,relatime,nojoliet,overriderockperm,check=s,map=n,blocksize=2048,uid=0,dmode=700,fmode=700,iocharset=utf8 0 0
+/dev/vdb1 /mnt/lima-colima-pkgxray-perf-v1 ext4 rw,relatime 0 0
+tmpfs /run/user/501 tmpfs rw,nosuid,nodev,relatime,size=811356k,nr_inodes=202839,mode=700,uid=501,gid=1000,inode64 0 0
+/dev/vdb1 /var/lib/docker ext4 rw,relatime 0 0
+/dev/vdb1 /var/lib/containerd ext4 rw,relatime 0 0
+/dev/vdb1 /var/lib/rancher ext4 rw,relatime 0 0
+/dev/vdb1 /var/lib/cni ext4 rw,relatime 0 0
+/dev/vdb1 /var/lib/ramalama ext4 rw,relatime 0 0
+9d8163c26d97f7a12c1fcd091204aa9528f82aab395a9a49ba6f533e8380218e  /usr/bin/docker
+drwx------ 14 jackadamslovell jackadamslovell 448 Nov 29 17:13 /pkgxray-results
+dr-xr-xr-x  3 jackadamslovell jackadamslovell  96 Nov 29 17:13 /pkgxray-source
+.
+phase1-public-metadata.json
+0.17 0.06 0.02 1/146 1855

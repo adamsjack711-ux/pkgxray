@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-internal-authenticated-risk-policy-v1",
+  "contractSha256": "ec9b1d3f5111fcad7733de274b101fa2d74dd2c98df225255ab607c87f654ed1",
+  "baselineCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "baselineBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "expectedBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "launcherCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "runtimeStable": true,
+  "scope": "Internal inert fixture genuine producer/comparator; Node network APIs mocked denied; no kernel network isolation claim.",
+  "workRoot": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-rechecks-v1/citation-source-risk/citation-source-risk-primary-1-private-work",
+  "evaluatedAt": "2026-11-30T01:37:19.231Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ER-NETWORK-CHANGE",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "network-access",
+            "change": "introduced",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "UPDATE_POLICY_WARN",
+        "verdict": "review"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-NETWORK-CHANGE/before/snapshot.json",
+        "afterSnapshot": "ER-NETWORK-CHANGE/after/snapshot.json",
+        "comparison": "ER-NETWORK-CHANGE/comparison.json"
+      }
+    },
+    {
+      "id": "ER-NETWORK-UNCHANGED",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No network-access fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "verdict": "safe"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-NETWORK-UNCHANGED/before/snapshot.json",
+        "afterSnapshot": "ER-NETWORK-UNCHANGED/after/snapshot.json",
+        "comparison": "ER-NETWORK-UNCHANGED/comparison.json"
+      }
+    },
+    {
+      "id": "ER-LIFECYCLE-CHANGE",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "lifecycle-script-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "UPDATE_POLICY_WARN",
+        "verdict": "review"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-LIFECYCLE-CHANGE/before/snapshot.json",
+        "afterSnapshot": "ER-LIFECYCLE-CHANGE/after/snapshot.json",
+        "comparison": "ER-LIFECYCLE-CHANGE/comparison.json"
+      }
+    },
+    {
+      "id": "ER-LIFECYCLE-UNCHANGED",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No lifecycle-script-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "verdict": "safe"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-LIFECYCLE-UNCHANGED/before/snapshot.json",
+        "afterSnapshot": "ER-LIFECYCLE-UNCHANGED/after/snapshot.json",
+        "comparison": "ER-LIFECYCLE-UNCHANGED/comparison.json"
+      }
+    },
+    {
+      "id": "ER-LICENSE-CHANGE",
+      "expected": {
+        "reason": "UPDATE_POLICY_WARN",
+        "exit": 3,
+        "verdict": "review",
+        "requiredFacts": [
+          {
+            "category": "license-change",
+            "change": "changed",
+            "action": "warn"
+          }
+        ],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "Category-specific fact required; generic review does not count."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "UPDATE_POLICY_WARN",
+        "verdict": "review"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-LICENSE-CHANGE/before/snapshot.json",
+        "afterSnapshot": "ER-LICENSE-CHANGE/after/snapshot.json",
+        "comparison": "ER-LICENSE-CHANGE/comparison.json"
+      }
+    },
+    {
+      "id": "ER-LICENSE-UNCHANGED",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both snapshots genuinely produced from exact local inert archives.",
+          "No license-change fact when unchanged."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "verdict": "safe"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-LICENSE-UNCHANGED/before/snapshot.json",
+        "afterSnapshot": "ER-LICENSE-UNCHANGED/after/snapshot.json",
+        "comparison": "ER-LICENSE-UNCHANGED/comparison.json"
+      }
+    },
+    {
+      "id": "ER-OWNERSHIP-UNAVAILABLE",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.ownership=unavailable and manifest.maintainers=[].",
+          "No ownership-change fact; no inferred publisher history."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "verdict": "safe"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-OWNERSHIP-UNAVAILABLE/before/snapshot.json",
+        "afterSnapshot": "ER-OWNERSHIP-UNAVAILABLE/after/snapshot.json",
+        "comparison": "ER-OWNERSHIP-UNAVAILABLE/comparison.json"
+      }
+    },
+    {
+      "id": "ER-PROVENANCE-UNAVAILABLE",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [],
+        "assertions": [
+          "Both signed sides metadataCoverage.provenance=unavailable and manifest.provenance.status=unavailable.",
+          "No verified provenance assertion or provenance-change fact."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "verdict": "safe"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-PROVENANCE-UNAVAILABLE/before/snapshot.json",
+        "afterSnapshot": "ER-PROVENANCE-UNAVAILABLE/after/snapshot.json",
+        "comparison": "ER-PROVENANCE-UNAVAILABLE/comparison.json"
+      }
+    },
+    {
+      "id": "ER-IGNORE-INTRODUCED",
+      "expected": {
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "exit": 0,
+        "verdict": "safe",
+        "requiredFacts": [
+          {
+            "category": "credential-access",
+            "change": "introduced",
+            "action": "ignore"
+          }
+        ],
+        "assertions": [
+          "Actual source credential finding exists in signed after snapshot.",
+          "Explicit ignore affects comparison only and never installation authorization."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 0,
+        "reason": "UPDATE_REVIEW_COMPLETE",
+        "verdict": "safe"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": "ER-IGNORE-INTRODUCED/before/snapshot.json",
+        "afterSnapshot": "ER-IGNORE-INTRODUCED/after/snapshot.json",
+        "comparison": "ER-IGNORE-INTRODUCED/comparison.json"
+      }
+    },
+    {
+      "id": "ER-IGNORE-INCOMPLETE",
+      "expected": {
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "exit": 3,
+        "verdict": null,
+        "requiredFacts": [],
+        "assertions": [
+          "All review rules ignore, but CVE precheck skips required source scan.",
+          "Producer refuses signed output; comparator is not invoked.",
+          "No invented empty finding list or signed partial proof."
+        ],
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "inputMutation": false,
+        "installationApproved": false
+      },
+      "actual": {
+        "exit": 3,
+        "reason": "UPDATE_SNAPSHOT_SCAN_INCOMPLETE",
+        "verdict": "review"
+      },
+      "checks": {
+        "setup": true,
+        "reason": true,
+        "exit": true,
+        "verdict": true,
+        "requiredFacts": true,
+        "unchangedFacts": true,
+        "noNetwork": true,
+        "noLifecycle": true,
+        "projectUnchanged": true,
+        "advisoryOnly": true,
+        "honestUnavailable": true,
+        "scriptHashes": true,
+        "credentialFinding": true,
+        "absentInferredFacts": true
+      },
+      "passed": true,
+      "skipped": false,
+      "artifacts": {
+        "beforeSnapshot": null,
+        "afterSnapshot": null,
+        "comparison": "ER-IGNORE-INCOMPLETE/comparison.json"
+      }
+    }
+  ]
+}

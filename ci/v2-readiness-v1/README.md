@@ -20,11 +20,11 @@ any release. A green synthetic unit fixture is never real project readiness.
 Run from a trusted checkout:
 
 ```sh
-node scripts/v2-readiness.mjs validation/v2-engineering-reviewed-release-v3/evidence.json
+node scripts/v2-readiness.mjs validation/v2-engineering-reviewed-release-v4/evidence.json
 ```
 
-Eleven reviewed internal measurements are submitted for the current candidate in
-`validation/v2-engineering-reviewed-release-v3/evidence.json` (11/34 gates, not release ready).
+Twelve reviewed internal measurements are submitted for the current candidate in
+`validation/v2-engineering-reviewed-release-v4/evidence.json` (12/34 gates, not release ready).
 They cover six Linux bundle safety measurements, complete supported inventory186/186, offline trust refusal120/120, seeded risk33/33, policy36/36 and mock-provider Jev parity126/126. Risk/policy additionally require the full468timestamped supporting observations. The latter populations retain the full146-case exclusion ledger and do not establish all preparation/trust/layout coverage. Missing records
 remain `MISSING_EVIDENCE`, not zero or success. Exit0 means every submitted metric
 meets the frozen numerical/format gates; exit3 means readiness is unmet or input
@@ -69,7 +69,7 @@ metadata. Every reported rate includes numerator, denominator and Wilson95%
 interval. Confidence does not repair biased or correlated labels.
 
 Production evidence also needs a maintainer-reviewed entry in
-`approved-datasets.json`. The catalogue registers eleven scoped internal fixture inventories;
+`approved-datasets.json`. The catalogue registers twelve scoped internal fixture inventories;
 independent labels, people and matched comparisons remain unapproved. A proof
 cannot approve its own dataset. Each entry binds its case manifest by path/SHA256 and, for independent
 measurements, the reviewed population digest. Every expected case and its scope,

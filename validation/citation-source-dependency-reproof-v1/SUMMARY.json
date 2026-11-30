@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-unregistered-new-source-measurement",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "observations": 438,
+  "uniqueFrozenCases": 146,
+  "repeats": 3,
+  "passed": 438,
+  "total": 438,
+  "skipped": 0,
+  "legacyAndPeerObservations": 342,
+  "optionalObservations": 96,
+  "independentChecks": [
+    {
+      "name": "legacy",
+      "command": [
+        "python3",
+        "ci/npm-bundle-v1/recheck-results.py",
+        "citation-source-1-legacy",
+        "citation-source-2-legacy",
+        "citation-source-3-legacy"
+      ],
+      "environmentNames": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "LOGNAME",
+        "PATH",
+        "PKGXRAY_RECHECK_OUTPUT",
+        "TMPDIR",
+        "USER"
+      ],
+      "startedAt": "2026-11-30T01:57:49.047868+00:00",
+      "completedAt": "2026-11-30T01:57:49.340364+00:00",
+      "exitCode": 0,
+      "checkerSha256": "a3004a0e6e289475b1a326bfedd13ac0deb49d2a4cd97d881dec8bdb6397b387",
+      "stdoutSha256": "9351cec9f72f8e08fd0855318ea0db66a3d2eec4c9438ea3ccb30417409ad766",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/legacy.json",
+      "resultSha256": "235ae07b3e7719bd6f91a74bf69d185a66ce66d4cbe551935826c40de6a24091"
+    },
+    {
+      "name": "peers",
+      "command": [
+        "python3",
+        "ci/npm-bundle-compat-v1/recheck.py",
+        "citation-source-1-peers",
+        "citation-source-2-peers",
+        "citation-source-3-peers"
+      ],
+      "environmentNames": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "LOGNAME",
+        "PATH",
+        "PKGXRAY_COMPAT_RECHECK_OUTPUT",
+        "TMPDIR",
+        "USER"
+      ],
+      "startedAt": "2026-11-30T01:57:49.341829+00:00",
+      "completedAt": "2026-11-30T01:57:49.638696+00:00",
+      "exitCode": 0,
+      "checkerSha256": "195e41ba083e2070444b1439609483bee9b3d277effde39910e6dc1f6d09b27d",
+      "stdoutSha256": "c0dc7478031be3860534a95aaf9201bcdb50806055cd1ec15ba964ad23d8f891",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/peers.json",
+      "resultSha256": "94f4fbbc08fb87b7bfd518eddf9dc7d0ef56af7f8d181d56568c4f430fa6eece"
+    },
+    {
+      "name": "artifacts",
+      "command": [
+        "python3",
+        "ci/npm-bundle-v1/recheck-artifacts-v2.py",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/artifacts.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-1-legacy/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-2-legacy/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-3-legacy/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-1-peers/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-2-peers/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-3-peers/results.json"
+      ],
+      "environmentNames": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "LOGNAME",
+        "PATH",
+        "TMPDIR",
+        "USER"
+      ],
+      "startedAt": "2026-11-30T01:57:49.639715+00:00",
+      "completedAt": "2026-11-30T01:57:53.379779+00:00",
+      "exitCode": 0,
+      "checkerSha256": "02b572a2639304a4a7afa1d9854c005a41774917faf8be5a3b9fe2f8dbb9cf53",
+      "stdoutSha256": "33c15076c06d8be460aa60be953b4e99c2357fdb4389d031c8d70b70a8d63c82",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/artifacts.json",
+      "resultSha256": "6120f34f1609111afb9bc11803a4513282fbc115b12ec355f68c9c8f6893e95b"
+    },
+    {
+      "name": "boundary",
+      "command": [
+        "python3",
+        "ci/npm-optional-contract-v1/legacy-recheck-boundary.py",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-1-legacy/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-2-legacy/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-3-legacy/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-1-peers/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-2-peers/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-3-peers/results.json"
+      ],
+      "environmentNames": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "LOGNAME",
+        "PATH",
+        "TMPDIR",
+        "USER"
+      ],
+      "startedAt": "2026-11-30T01:57:53.385196+00:00",
+      "completedAt": "2026-11-30T01:58:03.417957+00:00",
+      "exitCode": 0,
+      "checkerSha256": "30fa110e484b2c4d623cba723bfa65210657e7104214fa08aca06f78b14a37c5",
+      "stdoutSha256": "d139ad8270ee561a9d8d252012ab6f553e2ea3ac8bf4694e67991f7415057cbd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/boundary.json",
+      "resultSha256": "d139ad8270ee561a9d8d252012ab6f553e2ea3ac8bf4694e67991f7415057cbd"
+    },
+    {
+      "name": "optional",
+      "command": [
+        "python3",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-optional-contract-v1/optional-recheck.py",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/optional.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-optional-contract-v1/citation-source-1-optionals/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-optional-contract-v1/citation-source-2-optionals/results.json",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-optional-contract-v1/citation-source-3-optionals/results.json"
+      ],
+      "environmentNames": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "LOGNAME",
+        "PATH",
+        "TMPDIR",
+        "USER"
+      ],
+      "startedAt": "2026-11-30T01:58:03.420129+00:00",
+      "completedAt": "2026-11-30T01:58:04.471754+00:00",
+      "exitCode": 0,
+      "checkerSha256": "0d9f82e635698a548c7b3317a898f6ec3e21a1234fcb6d377077a87f2569b36f",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-dependency-reproof-v1/independent/optional.json",
+      "resultSha256": "4e16af7510543e933fddaadf886cad51eecc490bb061127988946db3dc4f5aa0"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-1-legacy/results.json",
+      "reportSha256": "22c3ccb14d6dd665685bca469a16ecb32066843e3ab226bbd95cc303d26441ff",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-2-legacy/results.json",
+      "reportSha256": "df0cff6edc6be13f3f44927c335c06830faf229f7dd4e20c80e3c39ff95ee942",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/citation-source-3-legacy/results.json",
+      "reportSha256": "920b31be34d9aa292662a92f9f63541a1a5835ad90406f9c4cf4dd8eb2bbffe7",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-1-peers/results.json",
+      "reportSha256": "3394ce010cd8401bd59f1b241ef2ea3dc64816eab00281b68e15cf2bd1acee2a",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-2-peers/results.json",
+      "reportSha256": "5abbd05652d41238833b719639dd24a563dc2c082f8f09656ad9e2d383b8afcf",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/citation-source-3-peers/results.json",
+      "reportSha256": "e2c5632f10a28d29c6026ff93b1462c488f3e9cbc018c592f0763a294e5a9260",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-optional-contract-v1/citation-source-1-optionals/results.json",
+      "reportSha256": "e1ab6425c18f11b242aaaba45d7c34b22f53478a81281bd5f64fa63147208f49",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-optional-contract-v1/citation-source-2-optionals/results.json",
+      "reportSha256": "e19248d120a666acb12d0ce1ba62c2e85af7064a4f8d3b37ef7dfc166115fd70",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-optional-contract-v1/citation-source-3-optionals/results.json",
+      "reportSha256": "96f715621116187fa6c90046c0d7417f091db0f66813a13bb5f5153464039965",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    }
+  ],
+  "executionRecordSha256": "5db4653733ee201daaeee04cf46c6402a20e81b204f65f8f5fa50bf1f62019b8",
+  "timedSamples": 0,
+  "registrationApproved": false,
+  "limits": [
+    "One managed Linux arm64 Node22/npm10.9.9 inert fixture runner only.",
+    "These are observations, not438unique scenarios or438installation successes.",
+    "Original contracts/expectations/harnesses unchanged; historical source evaluations not relabelled."
+  ]
+}

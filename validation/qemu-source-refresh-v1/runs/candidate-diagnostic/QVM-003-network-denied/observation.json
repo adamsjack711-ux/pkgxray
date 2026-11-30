@@ -1,0 +1,279 @@
+{
+  "id": "QVM-003",
+  "name": "network-denied",
+  "boundaryEligible": true,
+  "startedAt": "2026-11-30T01:40:49.632Z",
+  "artifactSha256": "2edb6475f4b956066e454bef36f0f4123c8713c05a9f19e3e1b3d057badde144",
+  "directory": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/QVM-003-network-denied",
+  "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+  "profile": "developer",
+  "requestedTimeoutMs": null,
+  "behavioral": {
+    "verdict": "review",
+    "findings": [
+      {
+        "severity": "medium",
+        "category": "network-attempt",
+        "target": "192.0.2.1",
+        "evidence": "sandbox syscall monitor observed an external network attempt"
+      }
+    ],
+    "profile": "developer",
+    "telemetry": {
+      "processes": [
+        "/usr/sbin/runuser",
+        "/usr/bin/prlimit",
+        "/usr/bin/setpriv",
+        "/usr/local/bin/node",
+        "/bin/sh"
+      ],
+      "networkAttempts": [
+        "192.0.2.1:443"
+      ],
+      "dnsQueries": [],
+      "honeypots": [
+        {
+          "path": ".npmrc",
+          "category": "credential-access"
+        },
+        {
+          "path": ".git-credentials",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/gh/hosts.yml",
+          "category": "credential-access"
+        },
+        {
+          "path": ".aws/credentials",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/gcloud/application_default_credentials.json",
+          "category": "credential-access"
+        },
+        {
+          "path": ".azure/accessTokens.json",
+          "category": "credential-access"
+        },
+        {
+          "path": ".ssh/id_rsa",
+          "category": "credential-access"
+        },
+        {
+          "path": ".ssh/id_ed25519",
+          "category": "credential-access"
+        },
+        {
+          "path": ".env",
+          "category": "credential-access"
+        },
+        {
+          "path": ".claude.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".claude/settings.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".cursor/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".continue/config.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".windsurf/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".config/claude/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".bashrc",
+          "category": "persistence"
+        },
+        {
+          "path": ".ssh/authorized_keys",
+          "category": "persistence"
+        },
+        {
+          "path": ".config/systemd/user/pkgxray-fixture.service",
+          "category": "persistence"
+        },
+        {
+          "path": "project/.github/workflows/ci.yml",
+          "category": "ci-tampering"
+        },
+        {
+          "path": "project/.git/hooks/pre-commit",
+          "category": "persistence"
+        },
+        {
+          "path": "project/package.json",
+          "category": "package-tampering"
+        },
+        {
+          "path": "project/package-lock.json",
+          "category": "package-tampering"
+        },
+        {
+          "path": "Documents/invoice.txt",
+          "category": "destructive-file-operation"
+        },
+        {
+          "path": ".config/browser/Login Data",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/wallet/keys.json",
+          "category": "credential-access"
+        }
+      ],
+      "limits": {
+        "processes": 128,
+        "networkAttempts": 128,
+        "dnsQueries": 128
+      },
+      "limitations": [
+        "No live credentials or external services",
+        "No dependency download",
+        "No Windows, AD or ICS emulation",
+        "Short observation window; delayed, interactive and environment-dependent behavior may not activate",
+        "Guest-kernel compromise can falsify in-guest telemetry; this is not attestation"
+      ]
+    },
+    "executed": {
+      "ran": [
+        {
+          "hook": "postinstall",
+          "attempted": true,
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 76,
+          "stdoutBytes": 0,
+          "stderrBytes": 0,
+          "monitorStarted": true
+        }
+      ],
+      "importPhase": {
+        "hook": "import",
+        "attempted": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 61,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "monitorStarted": true
+      }
+    },
+    "monitoring": {
+      "syscallTrace": true,
+      "traceFiles": 17,
+      "traceBytes": 57517,
+      "truncated": false
+    },
+    "limits": {
+      "internet": "disabled",
+      "phaseTimeoutSeconds": 12,
+      "phaseOutputBytes": 131072,
+      "traceBytes": 8388608,
+      "processes": 64,
+      "openFiles": 128,
+      "fileBytes": 8388608,
+      "coreBytes": 0,
+      "cpuSeconds": 12
+    },
+    "isolation": "local-vm",
+    "netConfined": true,
+    "resourceLimited": true,
+    "vmEvidence": {
+      "artifactSha256": "2edb6475f4b956066e454bef36f0f4123c8713c05a9f19e3e1b3d057badde144",
+      "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+      "scenarioVersion": "npm-vm-v1",
+      "imageManifestSha256": "113b314f2068daecf87929c82f23d55de6eeda246f465cb4619acfffdf410731",
+      "accelerator": "hvf",
+      "profile": "developer",
+      "guestMemoryMiB": 512,
+      "guestCpus": 1
+    },
+    "timings": {
+      "preparationMs": 277,
+      "bootMs": 881,
+      "scenarioMs": 226,
+      "shutdownMs": 21,
+      "cleanupMs": 1,
+      "totalMs": 1407
+    }
+  },
+  "completedAt": "2026-11-30T01:40:51.039Z",
+  "launch": {
+    "scenario": "network-denied",
+    "command": "qemu-system-aarch64",
+    "args": [
+      "-no-user-config",
+      "-nodefaults",
+      "-display",
+      "none",
+      "-monitor",
+      "none",
+      "-nic",
+      "none",
+      "-accel",
+      "hvf",
+      "-machine",
+      "virt",
+      "-cpu",
+      "host",
+      "-m",
+      "512M",
+      "-smp",
+      "1",
+      "-no-reboot",
+      "-kernel",
+      "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/kernel",
+      "-initrd",
+      "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/initrd",
+      "-append",
+      "console=ttyAMA0 root=/dev/vda ro rootwait init=/opt/pkgxray/vm-init quiet loglevel=3 panic=1",
+      "-chardev",
+      "stdio,id=console,signal=off",
+      "-serial",
+      "chardev:console",
+      "-device",
+      "virtio-rng-pci",
+      "-blockdev",
+      "{\"driver\":\"raw\",\"node-name\":\"root\",\"read-only\":true,\"file\":{\"driver\":\"file\",\"filename\":\"/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/root.ext4\"}}",
+      "-device",
+      "virtio-blk-pci,drive=root",
+      "-blockdev",
+      "{\"driver\":\"raw\",\"node-name\":\"input\",\"read-only\":true,\"file\":{\"driver\":\"file\",\"filename\":\"/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/run-GmI2sP/input.raw\"}}",
+      "-device",
+      "virtio-blk-pci,drive=input"
+    ],
+    "environmentKeys": [
+      "PATH",
+      "HOME",
+      "TMPDIR",
+      "LANG"
+    ],
+    "startedAt": "2026-11-30T01:40:49.926Z",
+    "spawned": true,
+    "closed": true,
+    "inputRawSha256": "c47c85a1a4f5195378f3b3d5fa38467d20bfd02c614f8922436437c03f94d533",
+    "pid": 62207,
+    "completedAt": "2026-11-30T01:40:51.038Z",
+    "code": 0,
+    "signal": null,
+    "totalOutputBytes": 3265,
+    "retainedOutputBytes": 3265,
+    "truncated": false,
+    "pidAbsent": true
+  },
+  "cleanupCache": true
+}

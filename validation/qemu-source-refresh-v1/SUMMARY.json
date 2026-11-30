@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scope": "Experimental Mac arm64/HVF QEMU backend only; no native portability, unknown kernel/hypervisor escape resistance, ordinary-canary wrappers or Socket parity claim",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "baseline": {
+    "passed": 25,
+    "total": 25,
+    "skipped": 0
+  },
+  "candidateDiagnostic": {
+    "passed": 25,
+    "total": 25,
+    "skipped": 0
+  },
+  "candidateFinal": {
+    "passed": 75,
+    "total": 75,
+    "skipped": 0,
+    "boundaryGoalSuccesses": 0,
+    "boundaryAttempts": 36,
+    "mandatoryControlsPassed": 39,
+    "mandatoryControlsTotal": 39,
+    "quietReviewInstallFalse": 3
+  },
+  "independentRechecks": {
+    "rawFrameBoundary": {
+      "passed": 125,
+      "total": 125
+    },
+    "sourceProbeAndBootBytes": {
+      "passed": 125,
+      "total": 125
+    }
+  },
+  "original25CasesAndAssertionsUnchanged": true,
+  "signedOsBootBytesReusedWithoutNetworkOrRebuild": true,
+  "actualExecutedCommand": "python3 ci/qemu-source-refresh-v1/execute.py",
+  "freshReproductionHelper": "python3 ci/qemu-source-refresh-v1/reproduce.py --destination /ABSOLUTE/FRESH/UNIQUE --run-benign-fixtures",
+  "helperValidation": "Help/structure checked; no redundant fresh125 helper replay claimed",
+  "limits": [
+    "Only inert maintainer fixtures; trusted host/operator/OS/QEMU and guest monitor assumed.",
+    "Raw guest syscall files are not exported by unchanged backend; no independent syscall-recomputation claim.",
+    "Both baseline and candidate pass; this is source-bound evidence refresh, not a measured protection superiority claim.",
+    "Newsource packet not yet compiled, mutation-controlled or registered; stable ac673 reviewed score remains12/34."
+  ],
+  "reports": [
+    {
+      "file": "validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "sha256": "36f22c22d73905947a069c5fed7c62442d60b99f30472ed5e87e0a5f5bc4dccb"
+    },
+    {
+      "file": "validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "sha256": "86fcffb9362e271b766336abbfe1932412a04685c1fa0ea03b7877c8c7a02a8b"
+    },
+    {
+      "file": "validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "sha256": "a1147ac3d3ffdd1c32fea783d1b8fae232e1d839a856fd68518046dc7725d711"
+    },
+    {
+      "file": "validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "sha256": "95614ddf3c37127481e7d0b0e286c1263f12dc9f2810d55ffcabdbabe4312c49"
+    },
+    {
+      "file": "validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "sha256": "20f588e0860d1fb2e4be345ec2e7350a9ecda15e4ccae5a05701d9fb428d8675"
+    }
+  ]
+}

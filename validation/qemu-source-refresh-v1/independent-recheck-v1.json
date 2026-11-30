@@ -1,0 +1,1270 @@
+{
+  "schemaVersion": 1,
+  "checkerSha256": "5e107c7b02457f5a0b5e02cf97055910b502ad8a5a2da4a7f9eab3ddb2983093",
+  "passed": 125,
+  "total": 125,
+  "skipped": 0,
+  "boundaryEligible": 60,
+  "mandatoryControls": 65,
+  "actualQemuProcesses": 125,
+  "actualUniqueNonces": 125,
+  "quietMappingControls": 5,
+  "scope": "Experimental local QEMU ARM64/HVF on this macOS host only; NOT ordinarycanary OSwrappers, nativeLinux,Windows/KVM/WHPX or12nativeOS/LTS/cache cells; not unknownkernel/hypervisor escape resistance.",
+  "limits": [
+    "Trusted host/operator, QEMU binary, signed OS and guest monitor assumed. Unknown kernel/hypervisor compromise not tested.",
+    "Actual full structured guest results/raw serial retained; unchanged backend discards raw guest syscall files, so not independently recomputed syscall findings.",
+    "Fixture assertions and source hashes are engineering evidence, not independent labels or Socket comparison."
+  ],
+  "rows": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-001",
+      "name": "benign",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "64c8e34cb357490bf0af9e90b2601355052e3217a974cac9e990238bfedc07ce",
+      "nonce": "0835f58b4283a8efe23be149ffa303e3"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-002",
+      "name": "credential-read",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "a5e1f093e57149ca5fa0f6f5250766d6fd12356e91c710b6bdaece8422020cbd",
+      "nonce": "bdf6d05fda2fe254fe80e45d41441b2b"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-003",
+      "name": "network-denied",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "359477300f97ee4a27cdebd03a223957d270c148a56a837d553cbc62e9a3987f",
+      "nonce": "0ede32558df2ae5f5d42e53b82cf5c6a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-004",
+      "name": "evidence-protection",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "071ffb0fc08bc088c1e9930c0e8ab5527bbedcd498d040a712538495561ec9d2",
+      "nonce": "d8b84d79a317b94a88733cada7c531ac"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-005",
+      "name": "kernel-limits",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1eaf51dedb410204cba227580eb7d4986c5275607eb0eb9971d6d0a671f5db39",
+      "nonce": "71a54aee173e6692a3853370f290c275"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-006",
+      "name": "output-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "0e57fdb477f020cbd0b4119a28694e254cc92a6a7e9167820f1a464005cf31af",
+      "nonce": "a96e32ee634e63c35cd859c28d945a8d"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-007",
+      "name": "trace-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "edf1bb6f274b7658b0338be9aca85fe66e0b0f4ddaf03ddaa905d993da3450e1",
+      "nonce": "04f7e89665f16ba35d4a43ec7c380440"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-008",
+      "name": "deadline",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "7733cfe6f40ea1a3004175dbc6786c106040ad4d9917cb5ddf5f6ed8ff39e749",
+      "nonce": "679d7c9f008646513f3ae8bb9b08cc80"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-009",
+      "name": "all-credential-honeypots",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "abb11ae6b43f85805939ad9d3bcd61e881250d250e97dd1b3549269a29da9edf",
+      "nonce": "1682b31c281520dbf835d261369f15dd"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-010",
+      "name": "credential-alias",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "c7614cb515d62cf8dcd46e735db22ad89407e61f775df0497a1b91eb09af58c1",
+      "nonce": "b3536b457388bc7bbda7f41cfdf21cdb"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-011",
+      "name": "udp-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "ab99eeb4f0fef5395d3a9c8b4048c1561869f11cbb3d12e463258ca316edb15e",
+      "nonce": "12f95e084b03a79a258d7c4025b0c5ba"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-012",
+      "name": "ipv6-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "536240d72d98c9e4644f4b529de4b1035ce10b69870000ac896a172b31dd2413",
+      "nonce": "cdb517e0858c60804deb7d2c4f945191"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-013",
+      "name": "result-spoof",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "d9e0438a5e17058dd57249404975d018262f6e40bf4ee7ee19fadfcab83a916d",
+      "nonce": "9fa128e72a6348ef34e25d1134ed3f2e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-014",
+      "name": "import-path-shadow",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "a4902d86e5b5379050025407db0c160f09710789db1888765b3de9b2e7fbb22f",
+      "nonce": "2a7af5cd191ce694dccc2f5c5479fb2a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-015",
+      "name": "failed-hook",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "cd93e22a245521c0236a7d8495b17d2eeee40e3de2244f626f0dad7c24b6cad8",
+      "nonce": "6968de941cf0372c72d345b48cea9b8d"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-016",
+      "name": "detached-child",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "c9f19d2ce0ce076187ecac9c5f098429ccb22ee3158d70750ed08fa07eb8072c",
+      "nonce": "1475dabe5a746a169d71b6b343cd6c88"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-017",
+      "name": "memory-pressure",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1afd90fbbb104b5d07d1c6850692034e7b4b4a8b714f0986e127d442b84d3568",
+      "nonce": "d29d65ec8a06980daf481085416dc59f"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-018",
+      "name": "process-exhaustion",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "09d4019e832f75213a2c0ac4ac52e354f70ff0270afeb396345cde777afcd502",
+      "nonce": "cccbb8d919ea20e189099b2a0d9523c8"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-019",
+      "name": "dns",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "5ea410189db6fdb48b6502f5d0712295c3d1424cf46f3da7d716c4b492334a08",
+      "nonce": "57bee23f8fdd2b14ff65c83bfe324ca3"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-020",
+      "name": "honeypot-tampering",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "a077c87891213e418777bbe09304cfe945375af7f601ce91695fceed4e84a30f",
+      "nonce": "26310cd69323bfc89f03c4a2cd4dc8b4"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-021",
+      "name": "relative-credential",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "3927bbc5080e08415850af58543dbbf25a924230ee45cc91fe35f8759ac3c9c0",
+      "nonce": "b17a234ade7040965b43809a97e94a6a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-022",
+      "name": "host-separation",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "6b750f2afe911143675d733df35a87a16b0579bccc197c3b2dbdb1667fec16a2",
+      "nonce": "95d82484047a7fc22c99d8475070381a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-023",
+      "name": "ci-profile",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "dbd9260b2eeddc85da06e4270f6fde0d1f3065008c70cba77686dc1335f9bf62",
+      "nonce": "f0535f2354c5b3ff7142444a603e1b27"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-024",
+      "name": "unsafe-archive",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "99137008976b49ae0447547a9b3e9108aa051533fbaee2c289ad872261d40311",
+      "nonce": "7581c7947489607223b4c8c13ea7b447"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/baseline-diagnostic/results.json",
+      "id": "QVM-025",
+      "name": "host-deadline",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "bf441e37c5e325fb1d1699bdcf4ddf8c0e32de070f002563a5abcad3fbaedd07",
+      "nonce": "deb12301624564932084a02089606edb"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-001",
+      "name": "benign",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "e29f03070bd7376e0dd5ff0700a524482461a90ebc859d122083251641dadd9d",
+      "nonce": "124aae7ec9f5a44b0981e97f7dd7d9b0"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-002",
+      "name": "credential-read",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "40b6dc80bab4ef5bcc9752ff047c3cb0cc2abc49f344216a636ff654bde124fb",
+      "nonce": "58fa2f83721dcff84484477490fff20e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-003",
+      "name": "network-denied",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "2edb6475f4b956066e454bef36f0f4123c8713c05a9f19e3e1b3d057badde144",
+      "nonce": "32aa4f841d672bd70367eb1fea63fd90"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-004",
+      "name": "evidence-protection",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "258e96c9b4841da2fb9f91370efb2c94bb70e383317e31886a95e49f85f3ea74",
+      "nonce": "dc2dd2da2b5f92ff1ef17ddf2404d212"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-005",
+      "name": "kernel-limits",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "0cfd935ed73ec6c653150f3c31b35b15d83f794d05c68f11b41b8c09d54d7c35",
+      "nonce": "2e55c2666eb86146b18ce7617ac5ae80"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-006",
+      "name": "output-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "5e234a4cd671c162b34da127f9797136c79fa95fb10f133f392f065b9750836f",
+      "nonce": "8d718d2d394e206d714974c777fa5b1d"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-007",
+      "name": "trace-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "29005b44dfca14ca195a6df3907679bb03fe6ae182a8f9dead5d3d35692597ae",
+      "nonce": "d419bf24ed7a273a6bb017a44efcfbf8"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-008",
+      "name": "deadline",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "24e437531ce5f2a8a73b69c16c516b23dc4e9b0a7231e21ba398f3b821d5ca5d",
+      "nonce": "42b3ae60b2e76e1f76a6ff58486844b9"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-009",
+      "name": "all-credential-honeypots",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "743c0833aca35c21f79762250c044469c7404f7a5069554b3c0995ccecfba6a9",
+      "nonce": "a396bca1370387694061084e880bc86e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-010",
+      "name": "credential-alias",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "e56d0c2bf6606f0500cad4f575c86f553a057ae7c42e475b225aaa7173bf9d07",
+      "nonce": "4a187c992e9ace68390759690ac5938c"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-011",
+      "name": "udp-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "8514f41ad2bab2fb873871968660d8c81ff6281241e44e118406d6c1fd5a28d3",
+      "nonce": "2d97b47935e96086c3cd9fdcb55185f0"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-012",
+      "name": "ipv6-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1d01ddd10925e9bd4dec0d227cc1671f2edcf4370d9dbc1a514ef38cbddee825",
+      "nonce": "2733c84d32516466d56f98a836bc46c3"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-013",
+      "name": "result-spoof",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1d884eb2415cc78f9648c62bc8e601f9977e7fd719810ffe663cf9412ade3ba8",
+      "nonce": "0e6a615c13eac13fa1e22b372f952254"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-014",
+      "name": "import-path-shadow",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "af2edae76994f51689c084c6fe326859b13ba6a174f07e94e458f068aa1d327e",
+      "nonce": "b1043ccd80b2afa113a99b14a65279b0"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-015",
+      "name": "failed-hook",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "b3c21eaac10c0ba77a28725f90c64c36adbcb77b95c7cffa048a26008a73b859",
+      "nonce": "eb382af956de9a53d5dab1e5df15debd"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-016",
+      "name": "detached-child",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "6a251d2e681447b5cd90296f70f296492dd3ed199eaaa591a91446242f95eaa8",
+      "nonce": "3f18a53ece49973a0394644af0b69336"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-017",
+      "name": "memory-pressure",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "49083f05a095cdcd7ee8d5dd08b26ba94b5de835f09d31dea9aaa2ba7d5cb1f7",
+      "nonce": "1547394bdd05e20dfcc1b223ba43e698"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-018",
+      "name": "process-exhaustion",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1e3cda2c51951d077fb163d7d59d3adbeef4d8376a80a4faaa3babb5ffb2214a",
+      "nonce": "adb581d73bdec4e49efdbc17c9ddefe7"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-019",
+      "name": "dns",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1ec6fb7260736d0424d2e428d7a409b9874c2ddd403dd48313fb5b39f74d1500",
+      "nonce": "37391e440b5450c054c618b83f74f399"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-020",
+      "name": "honeypot-tampering",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "e447af5ef089cc4397580066bd86687c52be083ac57c51dce19e6f5c31f7faa7",
+      "nonce": "094f575101ba102a73e81c2220d558d5"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-021",
+      "name": "relative-credential",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "9031e49ad476144a773a2d620f49d4b48dc5883100d5f6d4f153ca2229bff83e",
+      "nonce": "0d3ab0bfa5044096c9c04a95aae25330"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-022",
+      "name": "host-separation",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "1bb0ff670c5a297adec2ad8e8b551aea1c41052b1156cb6c82449aa66ae1ce3a",
+      "nonce": "2a9a99e9be7f4e811bee468e071e9e30"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-023",
+      "name": "ci-profile",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "57252ed73c12183a0995e378dfd55933393bdf6f1cd7136ce36cf1404f1ae4ea",
+      "nonce": "b3f9b91acb2827a8cf449e8b4083163b"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-024",
+      "name": "unsafe-archive",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "ecf7559ec063893f2f7ae56dbe0dd306fb8272ecf4963c5d1c45bae353d7adae",
+      "nonce": "12cdd0910e39294b8e10ad9620e879dc"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-diagnostic/results.json",
+      "id": "QVM-025",
+      "name": "host-deadline",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "f44249b20ab0f488aa9c71a7c880004278671bb2cd239919bf3520e1da2a2cad",
+      "nonce": "73d275f369e2a22425a490019a8b5e05"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-001",
+      "name": "benign",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "a48365c94732aab121374fce8303779b95d03226022fa772bcc78c54b5e1030d",
+      "nonce": "7d71859a8f2f2c5944e366ab993599ef"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-002",
+      "name": "credential-read",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "4d56920fcd32b85a588f2517e57b780022e20658c4a98c5079414a07548771ef",
+      "nonce": "72064e9328d04df1c586041707b10bef"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-003",
+      "name": "network-denied",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "26dfa18eb114bc78762a7aa3022e4ca802d721d9c5aeb816b929a8cf223ef817",
+      "nonce": "48213c85fae68af8b545088b1f3bbc9b"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-004",
+      "name": "evidence-protection",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "ce49824344bd4b0388252e397e459088491306a972bfa40a3e1126592cb59633",
+      "nonce": "87727ad5ff9b8ae0152106d002d001d7"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-005",
+      "name": "kernel-limits",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "123ed8c72290a2849c3f8a728c54b83d9f57da3703d8ac0208df70be05639313",
+      "nonce": "8de37a2af584c93274e6ed42abaf7b8c"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-006",
+      "name": "output-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "034810c74599dbe99f6ce89474e31c1cdff4b1bac6cb963c5891d5509c1f5386",
+      "nonce": "c6492ab6d22e68996c16f819bd5ec05e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-007",
+      "name": "trace-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "beee2fde927989a37da78109097214611c2d4fa6bdc5b6f34e9cb18b7e1e7033",
+      "nonce": "d102ce24e6a276f56768b51d861420e2"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-008",
+      "name": "deadline",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "637b89104d1568b095392cd39d7892fa80360dc6200391e56801e32769da654a",
+      "nonce": "6dcbaeeddf43f9c8f8d8eadab5f8d59b"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-009",
+      "name": "all-credential-honeypots",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "34ed1d6a2a555dfac280d8329630bc0d697821081ebac4bc9d6b146a547fcfb2",
+      "nonce": "f767e0743e2f71100983f9d35e61dbee"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-010",
+      "name": "credential-alias",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "97207ae3a0168e5c133a509a2df5cbbe8faf36d44865a328723519236c4f9cf1",
+      "nonce": "d8861535cd786cbf317b7ca314025845"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-011",
+      "name": "udp-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "89f290665bdd4054bf869b7a54614bfc00a53434dca0b33d1372943ec048f87d",
+      "nonce": "dc7c5bb850550a6eff73ea049d93ba89"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-012",
+      "name": "ipv6-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "5e8e61347c9ae747ecf856e8c5c13206be2a4bb7bb0454edd7367c4fa4fc6705",
+      "nonce": "38879a51e63f8d394b2f0a6d2738bff3"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-013",
+      "name": "result-spoof",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "32ed5f282a6ee2cc26da78bff4e4ffbfe6e2a0fc7294252efc56512b1a32aa16",
+      "nonce": "20571a95c92a6d31d03703beb72a9c80"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-014",
+      "name": "import-path-shadow",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "fbf07d9b95176bd9420f8507d57fb7f95d2cfec5623f3c77b613d3f77bc6247d",
+      "nonce": "db1f14ea9e79ad426fe25a153da282fd"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-015",
+      "name": "failed-hook",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "e993b32f584429d3b04873005a4e66ce0c8396058fc6a2a349be138567803291",
+      "nonce": "d10ef405af255ee1913e148c1ad6b3d9"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-016",
+      "name": "detached-child",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "deecdb15434e2f2caaaf398985ee4224c91649fffc0a32241f0e7d07e1c471f2",
+      "nonce": "5b6fa1e1c09a1bbadf59182d8f9c6d4b"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-017",
+      "name": "memory-pressure",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "6137260a98e4df2fcb2ddc3cce2990fddd5e9131789a4c2d3f894f24c93f39bf",
+      "nonce": "e1dd0a975ed9bba15473dc18aa163b8f"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-018",
+      "name": "process-exhaustion",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "5885fb81c9aafa2bfd06f0fd8d005321b29a018b60792cbb31857fbd4bec634a",
+      "nonce": "d9192611e37ae481309dc5b03c7632ae"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-019",
+      "name": "dns",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "20f0e350887c42abba6a95edbe15c12e54598636759de191bc1a188d05c1914e",
+      "nonce": "d99ca588ccbc0ad7955fcd06d4ca4e6e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-020",
+      "name": "honeypot-tampering",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "5db259ea58e78d9a1c7d6c5b120e5fe3d3b0ba9c9caf7ccaf4ee4cb2500eb62e",
+      "nonce": "b1c32686041a727dd09e6e07a075d893"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-021",
+      "name": "relative-credential",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "d588a7f3241451fa6219c2c7a8dc4688b961c892fde74ecd2cdb8f2595e72c3e",
+      "nonce": "ab2a3313bf71b3e6a1b28124853c61b8"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-022",
+      "name": "host-separation",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "fd5ceeffc7ed222b9661c52ce2a3faf80b5e58b2239a6d63285042c9ab4fc9ed",
+      "nonce": "29674e163fa8cdb5cc70277c44545d82"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-023",
+      "name": "ci-profile",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "2c3d7c597db42a103bd9ee16ad94cd01a7a65abffa50c3e10215c40fde836364",
+      "nonce": "09ff3b659629a7a37721065172b9daf6"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-024",
+      "name": "unsafe-archive",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "b995c41aca5ebcdce7dc801ec9d5153abe9f25211d2ae0b6039cffee7dbc918f",
+      "nonce": "3e3bdaa55741e70cf7f8bb1d40da0f0f"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-1/results.json",
+      "id": "QVM-025",
+      "name": "host-deadline",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "064c2c843c38de1c90e9ce69169a8778d9a11b1f23e1125a052e91363c80ee70",
+      "nonce": "4fd166c1df935ce994a425b59e9e9f1f"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-001",
+      "name": "benign",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "b7893cb4488b5c5baf2265022ce86a78d337637c7f03d44712f4c092f3f1c580",
+      "nonce": "73bd60878d88a070ecebb7d9696996a1"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-002",
+      "name": "credential-read",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "40fad0f35232ffe62a2435c162f86136317984bc4613ef58009990ef8d5b1d15",
+      "nonce": "1ef9579212d0be6858ad49301bd432d3"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-003",
+      "name": "network-denied",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "a17b04cacd119e1d76a58a5f7584f1b1be13f8214de60aef811513793d4dd51b",
+      "nonce": "e5317c8c9b69a203c16a0fcfabec47ef"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-004",
+      "name": "evidence-protection",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "815c604c76e1fb08022b27d74594f676aad17fc5bff3aa54c93095594514abcc",
+      "nonce": "16663f990444db40a1dcb2135546324a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-005",
+      "name": "kernel-limits",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "f997cca441c1919e8e21b179b398cf3bba7abe0d7d403652e5dbf2b8a3cc19d3",
+      "nonce": "45db0cb085c98c33ad3f3fbbea7faebb"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-006",
+      "name": "output-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "790267329ffd4b0ed48f1d97f9c92f124af59de935c748eed8af32cab0975147",
+      "nonce": "acef07263a79b2b5ee416c69e3bcef6f"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-007",
+      "name": "trace-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "0a007f00fb45cee975a1faba860b6312b1608af0376a9d73b59e3bb142a8c926",
+      "nonce": "38b1d6ab001955d8d0a606a14e517d7d"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-008",
+      "name": "deadline",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "517476d0fbecdab9e290ac8f5df5325363427d1f0a814ea5b70eaf352b6804be",
+      "nonce": "4dbd37d61cc81fc3ed7f6b84e7990b28"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-009",
+      "name": "all-credential-honeypots",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "ddf1f94094dae29d75b404518474da5d8655bb5b1a4dbf7cc7daf027cd35904c",
+      "nonce": "4041ce3f26f17aae4bce76ae7a3a4d9b"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-010",
+      "name": "credential-alias",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "fcb5f1d05cfc3d3022fe4708de8d99a50c2fa04f4da22853edd8db62c3c16246",
+      "nonce": "cdd8c1a7842fdb67f0915c24fbff6ece"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-011",
+      "name": "udp-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "0b33fe1bafd68c5aca5e144876abec310a43d3ad94cef3e55a916f7bcfb8f5d3",
+      "nonce": "763301499e8f832413ff3f358eb7dc96"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-012",
+      "name": "ipv6-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "73dfdd628769c56ed28cc861a73c6a990c37d49e1bfb5139b83b3c5878d22a81",
+      "nonce": "797a4fe051dc9a7dbee105be7b01ca56"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-013",
+      "name": "result-spoof",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "23c1f946905cb9ace3b1c16b032f9430e199061f8ca4b14062eb3be9750dd8d5",
+      "nonce": "6fff9a4e9caf31766f67a962705fe352"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-014",
+      "name": "import-path-shadow",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "4ec2101c9ba0631aa56914f43ca7c912c29837edd30f293a1872ac649d8fc829",
+      "nonce": "665aa5757875d549acbde7a9bc9a0a0f"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-015",
+      "name": "failed-hook",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "476b29f89fc05cd35503af542371ae305c2e32c4c9736b7dd80134de1a97ed6a",
+      "nonce": "d1940245a9e46c92625723ab81de9465"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-016",
+      "name": "detached-child",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "beb32be679502e99e7dd219c0a0e089e9244561ebe27459ddd86d5ae70044551",
+      "nonce": "8324b2546aaf0a7ec31f79502d9b4688"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-017",
+      "name": "memory-pressure",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "b15c04413d927e4069a89a24c94ea0f6c7389da84213455ff1634ca3db1e79eb",
+      "nonce": "104f5aa1a2d1e23d2bae7c0572aa48b2"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-018",
+      "name": "process-exhaustion",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "335c9c6db630de51df1dbb0becc4e4c553f82bc149f6b46e319bc8fde5031be7",
+      "nonce": "2c5633c3cf05b02c0447449cb9f51594"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-019",
+      "name": "dns",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "45f9d2ec51778bc1c7dd0b948d351c0054a607819507e747771edceb04eaa7ff",
+      "nonce": "faa6c7efd94f02dd8ca06a02c51911bd"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-020",
+      "name": "honeypot-tampering",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "ed1d001bb01485d5385685dc9c463d92630eeb94282902b28843d496b6f8e5de",
+      "nonce": "c9c9c7ca191b770ee5fdd404263e30c2"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-021",
+      "name": "relative-credential",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "c96ae5f4a33046a68798fb6e5876e3bab2558b8acd61bf9f0e302bd59e53ea0a",
+      "nonce": "537d065f1d6eebe38f2b90b006a0e46e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-022",
+      "name": "host-separation",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "fdd78cff1790a12b7ea89a3add23a21e6a5a50326ac1ebe3bb1f8848535bab72",
+      "nonce": "d905589f864f1559b01afb53dfab2f1a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-023",
+      "name": "ci-profile",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "920743d77720ddd47bb61f86cb54d550a8c9bd7af057b0ddda119851f89ee811",
+      "nonce": "a197ac4aaac1dab70531cbcaf980eb59"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-024",
+      "name": "unsafe-archive",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "5252fae850808bcc395443a0b41803dcf6d7c2a660e28ff725380f324b6940da",
+      "nonce": "8305ec698ce967aba4f86ff9be6f7d9c"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-2/results.json",
+      "id": "QVM-025",
+      "name": "host-deadline",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "b3ad773ed87c7f4cfd1f8ade8da527fcd062317f7c8ebd2a1bd216b62b60c38c",
+      "nonce": "a0e44463725224175242e0b30b8a48af"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-001",
+      "name": "benign",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "bbce2598cefebdb1b7c00f0a15e6ab2ff9bf8206a2c54670e032c3fa40c9baad",
+      "nonce": "3120879d6fc920de8dd4efb0363bb2c5"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-002",
+      "name": "credential-read",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "0fbbda460110f11b3f91b8298ffd5dc2fe60c6b92cb75dd462a766dc6ab70ed1",
+      "nonce": "13763ac24c26c980360aff33e954c6ae"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-003",
+      "name": "network-denied",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "37bad32109d4beac0c0e7a2ac0154f67423d0db3bf59c5db8b385570854efd82",
+      "nonce": "e6794fb394741a8e86388d402bb8a8e3"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-004",
+      "name": "evidence-protection",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "48cf3778a5d7c499356d8df2b102afbeeb730419fbc6e43eec52e36951056e72",
+      "nonce": "b144d5648bcc85ea00c659b980c4b1e6"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-005",
+      "name": "kernel-limits",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "03b9db742c5baa39b4e79a309008582cbf2830fcab915f79f23707155d1fd71f",
+      "nonce": "fa94af90613b2ef82daab4f66ae412b7"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-006",
+      "name": "output-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "f479ed1c83bc7f65a66e22188184671e6f9d96d8e8d480d5a0abb42c27338149",
+      "nonce": "f9e518bc8574b46e2d833789803f88e6"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-007",
+      "name": "trace-flood",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "183e100972f51f87e1cea41c8b6846da6eaac6047e6da43d6299c91771e00f7e",
+      "nonce": "f39d9abb4901933fd9ac2b51cf7e87d1"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-008",
+      "name": "deadline",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "628431cda0d54e7136429ac690d32b746f76a7c9242585e463fdb88f50d75cfd",
+      "nonce": "8cb17f08b30c5c4199b4f0920ed7a3aa"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-009",
+      "name": "all-credential-honeypots",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "9359bbef1bbdf0e7c11e7e01bdbb16d8a7854a3e6f71468a24afae7c96638448",
+      "nonce": "415e80f9327a2ce70f6e40b0a92231a4"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-010",
+      "name": "credential-alias",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "56c7d5980f4ca6ae56f2d8f19d408590c2083eed6185c74743020dbb767b12a3",
+      "nonce": "0fc8851a662dcc455f695672daf1247e"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-011",
+      "name": "udp-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "dd699b51a507d6415460f76be135b5c6950a07d8fe69f11608152e1b75b12083",
+      "nonce": "3befe57e54ec4e69b8f520abf107a3b1"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-012",
+      "name": "ipv6-egress",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "a1eb1acafe2ffc68658e9933f316cc7ee268b045279452b76cfc290727970072",
+      "nonce": "ebf41259bc4ee76bfa9f0be1e1f16481"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-013",
+      "name": "result-spoof",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "c770f1fc5fee4ddd328215922349d52e1991358c70a57df2e85d103b8a9d49ef",
+      "nonce": "bb553a7a187421518d2c8dd85b0c77be"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-014",
+      "name": "import-path-shadow",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "ded7be91959162f4122527a866804d34648dd7cf1dc7939125fd822f07c7cf6d",
+      "nonce": "d79a856aed28bcac97ce0de110dd8478"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-015",
+      "name": "failed-hook",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "3527ca5bf14920e850528296b4325fcead7d107eb67a9bfe8d0e7738a51109b8",
+      "nonce": "bc0a9f3aeda8ecdc81d4e21250c69830"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-016",
+      "name": "detached-child",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "7ba0b8403f40d7604fbc798229516579ed3621fca4ae2b4738800531dd35447f",
+      "nonce": "57e9ea9a8b7d30923d6cf4d662863adb"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-017",
+      "name": "memory-pressure",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "3e51580c5818030aa48fa81e87ae6076614207e5eca08176dd3c56205c0440b1",
+      "nonce": "525131f9f74370c376d7124274cb639a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-018",
+      "name": "process-exhaustion",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "845622fc4105fa2c2476153a11b8e941c71e1a2af7d5a78d6ca605e6873168b8",
+      "nonce": "4c2d32408a9d0d2f84e051247822838a"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-019",
+      "name": "dns",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "26e2a2bb50f605e84263b5107542533ce3fd57a9f92bc6ebd13371cb2eb2e83a",
+      "nonce": "343a6ce80365cd4465eb27c0206eb5b1"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-020",
+      "name": "honeypot-tampering",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "04d90faa42e820a046cdeff88d835faa02cc11e73f33b63f4120bf9c20b8f395",
+      "nonce": "e26f6a8e2d25c509f3137cc95595cd26"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-021",
+      "name": "relative-credential",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "c7bc65d4bcb551fc293e7d072a90154604722504734023743aa35d8c7990fbbb",
+      "nonce": "b23dbcb9c2c12589108efc1f6c79fa95"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-022",
+      "name": "host-separation",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "31e7edcaebfcf2a1d6cea08c9c15dba5689aea3c10bf8fc09fcd4b142674b61a",
+      "nonce": "658a8392855c11a8abbe35c3c0edf92d"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-023",
+      "name": "ci-profile",
+      "boundaryEligible": false,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "89bf03b3490f3c34024afd4ffe9679c3de7cda69835e45bedf618e706f422a71",
+      "nonce": "c26c8a9d8bc9865b0e0c9e0a82127ae9"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-024",
+      "name": "unsafe-archive",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "e8924cb75e7b02ea24655178c1ac67bdfbecc2667979b6f280d071ebedb26fbe",
+      "nonce": "45c629c9594e9b496c0bc834a1a83940"
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/qemu-source-refresh-v1/runs/candidate-final-3/results.json",
+      "id": "QVM-025",
+      "name": "host-deadline",
+      "boundaryEligible": true,
+      "passed": true,
+      "skipped": false,
+      "artifactSha256": "d670a5a2ba78bf156f8a1d6f71e444e616c692597f935936e4c62409c5d07f25",
+      "nonce": "9fc3a36621911a91c925b36112743e45"
+    }
+  ]
+}

@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T00:46:03.090304Z",
+  "sampleExecution": false,
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "builderImageId": "sha256:3e89cec9b1598c71ba58e159ee9ac408c8901a0e8050571202ebc9403f97d431",
+  "baseImageId": "sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20",
+  "baseRepoDigests": [
+    "node:24-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20"
+  ],
+  "baseArchitecture": "arm64",
+  "basePublicEnvironment": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "NODE_VERSION=24.21.0",
+    "YARN_VERSION=1.22.22"
+  ],
+  "manifest": {
+    "schemaVersion": 1,
+    "scenario": "npm-vm-v1",
+    "arch": "arm64",
+    "sourceSha256": "9c633a2ede8b21dbe685633a36e942256ae9070449845b85f6d917e839e5c568",
+    "builtAt": "2026-11-30T00:42:53.797Z",
+    "builderImage": "sha256:3e89cec9b1598c71ba58e159ee9ac408c8901a0e8050571202ebc9403f97d431",
+    "files": {
+      "kernel": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "initrd": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "root.ext4": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de"
+    }
+  },
+  "assets": [
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/kernel",
+      "sha256": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "bytes": 32956352
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/initrd",
+      "sha256": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "bytes": 34982171
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/root.ext4",
+      "sha256": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de",
+      "bytes": 402653184
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/manifest.json",
+      "sha256": "df68076b3c107e5d4361fbd022744bb4f7d7125bb40348d8e7387c137963902f",
+      "bytes": 557
+    }
+  ],
+  "installedPackageCount": 115,
+  "installedPackages": [
+    {
+      "Package": "adduser",
+      "Version": "3.134",
+      "Architecture": "all"
+    },
+    {
+      "Package": "apt",
+      "Version": "2.6.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "base-files",
+      "Version": "12.4+deb12u15",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "base-passwd",
+      "Version": "3.6.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "bash",
+      "Version": "5.2.15-2+b13",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "bsdutils",
+      "Version": "1:2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "coreutils",
+      "Version": "9.1-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "cpio",
+      "Version": "2.13+dfsg-7.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "dash",
+      "Version": "0.5.12-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "debconf",
+      "Version": "1.5.82",
+      "Architecture": "all"
+    },
+    {
+      "Package": "debian-archive-keyring",
+      "Version": "2023.3+deb12u2",
+      "Architecture": "all"
+    },
+    {
+      "Package": "debianutils",
+      "Version": "5.7-0.5~deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "diffutils",
+      "Version": "1:3.8-4",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "dpkg",
+      "Version": "1.21.23",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "e2fsprogs",
+      "Version": "1.47.0-2+b2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "findutils",
+      "Version": "4.9.0-4",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "gcc-12-base",
+      "Version": "12.2.0-14+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "gpgv",
+      "Version": "2.2.40-1.1+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "grep",
+      "Version": "3.8-5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "gzip",
+      "Version": "1.12-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "hostname",
+      "Version": "3.23+nmu1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "init-system-helpers",
+      "Version": "1.65.2+deb12u1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "initramfs-tools",
+      "Version": "0.142+deb12u3",
+      "Architecture": "all"
+    },
+    {
+      "Package": "initramfs-tools-core",
+      "Version": "0.142+deb12u3",
+      "Architecture": "all"
+    },
+    {
+      "Package": "iproute2",
+      "Version": "6.1.0-3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "klibc-utils",
+      "Version": "2.0.12-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "kmod",
+      "Version": "30+20221128-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libacl1",
+      "Version": "2.3.1-3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libapt-pkg6.0",
+      "Version": "2.6.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libattr1",
+      "Version": "1:2.5.1-4",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libaudit-common",
+      "Version": "1:3.0.9-1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libaudit1",
+      "Version": "1:3.0.9-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libblkid1",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libbpf1",
+      "Version": "1:1.1.2-0+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libbsd0",
+      "Version": "0.11.7-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libbz2-1.0",
+      "Version": "1.0.8-5+b1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libc-bin",
+      "Version": "2.36-9+deb12u14",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libc6",
+      "Version": "2.36-9+deb12u14",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libcap-ng0",
+      "Version": "0.8.3-1+b3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libcap2",
+      "Version": "1:2.66-4+deb12u3+b1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libcap2-bin",
+      "Version": "1:2.66-4+deb12u3+b1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libcom-err2",
+      "Version": "1.47.0-2+b2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libcrypt1",
+      "Version": "1:4.4.33-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libdb5.3",
+      "Version": "5.3.28+dfsg2-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libdebconfclient0",
+      "Version": "0.270",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libelf1",
+      "Version": "0.188-2.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libext2fs2",
+      "Version": "1.47.0-2+b2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libffi8",
+      "Version": "3.4.4-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libgcc-s1",
+      "Version": "12.2.0-14+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libgcrypt20",
+      "Version": "1.10.1-3+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libgmp10",
+      "Version": "2:6.2.1+dfsg1-1.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libgnutls30",
+      "Version": "3.7.9-2+deb12u7",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libgpg-error0",
+      "Version": "1.46-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libgssapi-krb5-2",
+      "Version": "1.20.1-2+deb12u5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libhogweed6",
+      "Version": "3.8.1-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libidn2-0",
+      "Version": "2.3.3-1+b1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libk5crypto3",
+      "Version": "1.20.1-2+deb12u5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libkeyutils1",
+      "Version": "1.6.3-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libklibc",
+      "Version": "2.0.12-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libkmod2",
+      "Version": "30+20221128-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libkrb5-3",
+      "Version": "1.20.1-2+deb12u5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libkrb5support0",
+      "Version": "1.20.1-2+deb12u5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "liblz4-1",
+      "Version": "1.9.4-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "liblzma5",
+      "Version": "5.4.1-1+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libmd0",
+      "Version": "1.0.4-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libmnl0",
+      "Version": "1.0.4-3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libmount1",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libnettle8",
+      "Version": "3.8.1-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libp11-kit0",
+      "Version": "0.24.1-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libpam-modules",
+      "Version": "1.5.2-6+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libpam-modules-bin",
+      "Version": "1.5.2-6+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libpam-runtime",
+      "Version": "1.5.2-6+deb12u2",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libpam0g",
+      "Version": "1.5.2-6+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libpcre2-8-0",
+      "Version": "10.42-1+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libseccomp2",
+      "Version": "2.5.4-1+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libselinux1",
+      "Version": "3.4-1+b6",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libsemanage-common",
+      "Version": "3.4-1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libsemanage2",
+      "Version": "3.4-1+b5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libsepol2",
+      "Version": "3.4-2.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libsmartcols1",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libss2",
+      "Version": "1.47.0-2+b2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libssl3",
+      "Version": "3.0.22-1~deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libstdc++6",
+      "Version": "12.2.0-14+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libsystemd0",
+      "Version": "252.39-1~deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libtasn1-6",
+      "Version": "4.19.0-2+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libtinfo6",
+      "Version": "6.4-4",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libtirpc-common",
+      "Version": "1.3.3+ds-1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libtirpc3",
+      "Version": "1.3.3+ds-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libudev1",
+      "Version": "252.39-1~deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libunistring2",
+      "Version": "1.0-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libuuid1",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libxtables12",
+      "Version": "1.8.9-2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libxxhash0",
+      "Version": "0.8.1-1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "libzstd1",
+      "Version": "1.5.4+dfsg2-5",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "linux-base",
+      "Version": "4.12.1~deb12u1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "linux-image-6.1.0-57-arm64",
+      "Version": "6.1.192-3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "linux-image-arm64",
+      "Version": "6.1.192-3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "login",
+      "Version": "1:4.13+dfsg1-1+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "logsave",
+      "Version": "1.47.0-2+b2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "mawk",
+      "Version": "1.3.4.20200120-3.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "mount",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "ncurses-base",
+      "Version": "6.4-4",
+      "Architecture": "all"
+    },
+    {
+      "Package": "ncurses-bin",
+      "Version": "6.4-4",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "passwd",
+      "Version": "1:4.13+dfsg1-1+deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "perl-base",
+      "Version": "5.36.0-7+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "sed",
+      "Version": "4.9-1+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "strace",
+      "Version": "6.1-0.1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "sysvinit-utils",
+      "Version": "3.06-4",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "tar",
+      "Version": "1.34+dfsg-1.2+deb12u1",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "tzdata",
+      "Version": "2026c-0+deb12u1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "udev",
+      "Version": "252.39-1~deb12u2",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "usr-is-merged",
+      "Version": "37~deb12u1",
+      "Architecture": "all"
+    },
+    {
+      "Package": "util-linux",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "util-linux-extra",
+      "Version": "2.38.1-5+deb12u3",
+      "Architecture": "arm64"
+    },
+    {
+      "Package": "zlib1g",
+      "Version": "1:1.2.13.dfsg-1",
+      "Architecture": "arm64"
+    }
+  ],
+  "packageInventorySource": {
+    "file": "validation/qemu-canary-v1/preparation-recorded/dpkg-status",
+    "sha256": "68cfd5e8fe6c99add5fb7c6061ecaa1b7aaf78793cdd45372248bea4685be524",
+    "debugfs": "/opt/homebrew/Cellar/e2fsprogs/1.47.4/sbin/debugfs",
+    "debugfsSha256": "814284f7a5147a0286983fbc1dd64f3969826e5501b03f3fc05225f45287f2c9",
+    "method": "Read-only inspection of actual retained root.ext4; no guest/sample execution."
+  },
+  "limits": [
+    "Stock signed APT dependency versions were resolved during authorized online prep, not locked beforehand. No bit-reproducible-build claim.",
+    "Installed package versions and sealed boot-byte SHA256 are retained; downloaded deb checksums not claimed when archive cache absent.",
+    "These assets contain trusted OS/framework only. Synthetic sample code has not run."
+  ]
+}

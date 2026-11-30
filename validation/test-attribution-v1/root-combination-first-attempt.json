@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T01:42:26.431656+00:00",
+  "scope": "Diagnostic of actual refused combination; not a measurement or new observation window",
+  "command": [
+    "node",
+    "scripts/combine-v2-reviewed-evidence.mjs",
+    "validation/v2-engineering-reviewed-release-v4",
+    "validation/v2-engineering-reviewed-release-v3/evidence.json",
+    "validation/test-attribution-v1/root-proposed-final-replay-v1/evidence.json"
+  ],
+  "exitCode": 1,
+  "stderr": "Reviewed evidence combination refused: Proof attachment changed",
+  "changedAttachment": "ci/v2-engineering-evidence-v1/jev-e2e-recheck.py",
+  "historicalSha256": "e80546ea27ca4cca8c99e2a02a2c9645c3b46746a88527b3f4808d12a368c539",
+  "extendedSha256": "da903ff00a9f9cbcc5509f7c1c5fead2e3b5fd28cea0f9eef8d0133f98cd4345",
+  "resolutionRequired": "Preserve historical file bytes and put evaluation-aware extension at a new versioned path; do not rehash historical proof."
+}

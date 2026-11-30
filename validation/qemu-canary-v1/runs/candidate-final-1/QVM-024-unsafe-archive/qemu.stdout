@@ -1,0 +1,15 @@
+
+PKGXRAY_VM_READY eafbeae510f5ad9eaaa45f6bfbf7ee08
+file:///opt/pkgxray/guest.mjs:32
+if (result.status !== 0 || result.error) throw new Error('Guest scenario failed');
+                                               ^
+
+Error: Guest scenario failed
+    at file:[90m//[39m/opt/pkgxray/guest.mjs:32:48
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)[39m
+    at async node:internal[90m/m[39modules/esm/loader:647:26
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)[39m
+
+Node.js v24.21.0
+[    0.678740] sysrq: Power Off
+[    0.679140] reboot: Power down

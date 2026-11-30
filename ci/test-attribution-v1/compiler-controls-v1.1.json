@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "test-attribution-compiler-controls-v1.1",
+  "scope": "Additive parent/child contradiction control; original15 unchanged.",
+  "cases": [
+    {
+      "id": "ATTR-CC016",
+      "fixture": "parent-failed",
+      "mutation": "Set phases.json passed false while all children remain successful",
+      "expected": "reject"
+    }
+  ]
+}

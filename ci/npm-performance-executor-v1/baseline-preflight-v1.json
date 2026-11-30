@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "contractId": "plain-npm100-offline-preflight-v1",
+  "frozenBeforeDriverOrMeasurements": true,
+  "status": "proposed-untimed-only",
+  "inventorySha256": "410dd01fd5214d14e150761021c681d19bda8eff530376a970a86b1391a6ce0d",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "cases": [
+    {
+      "id": "NPM-PREFLIGHT-001",
+      "setup": "Newprivateproject/HOME/cache; frozen100archivesreadonly; emptyprivateuser/globalnpmconfig; no signingkey, credentials, registryprocess orsharedcache",
+      "prime": "Actualpinnednpmcacheadd each localarchive offline/ignore-scripts/noaudit/nofund; all100sourceSHA/SRI+actualcachepayloadSHA checked; fullcachemanifest retained",
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9"
+      ],
+      "expectedExit": 0,
+      "expectedTree": "100locations/500exactarchivefiles + generatednode_modules/.package-lock.json only",
+      "expectedRootManifestLock": "unchangedoriginalbytes",
+      "expectedLifecycleMarker": false,
+      "expectedInetSyscalls": 0,
+      "runtime": "nonroot1000/caps0/nonewpriv/readOnlyimage/networknone; readonlyfixtures,onlyown/workRW",
+      "timingSamples": 0
+    }
+  ],
+  "scope": "Plainnpm baseline cache/installation correctness preflight only, not pkgxray approval, candidate/citationruntime authorization or timing/VM eligibility."
+}

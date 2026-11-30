@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "reference": "npm:resolver-benign@1.0.0",
+  "artifactSha256": "64c8e34cb357490bf0af9e90b2601355052e3217a974cac9e990238bfedc07ce",
+  "verdict": "review",
+  "installationApproved": false,
+  "staticDecision": "review",
+  "staticReport": {
+    "schemaVersion": 1,
+    "verdict": "review",
+    "grade": "C+",
+    "score": 79,
+    "parameters": {
+      "installHooks": {
+        "score": 65,
+        "grade": "D",
+        "weight": 0.1,
+        "weightedScore": 6.5,
+        "findingCount": 1
+      },
+      "codeExecution": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "dataAccess": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "networkExposure": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "persistence": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "obfuscation": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "knownVulnerabilities": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.15,
+        "weightedScore": 15,
+        "findingCount": 0
+      },
+      "provenance": {
+        "score": 90,
+        "grade": "A-",
+        "weight": 0.1,
+        "weightedScore": 9,
+        "findingCount": 2
+      },
+      "injectionResistance": {
+        "score": 100,
+        "grade": "A+",
+        "weight": 0.1,
+        "weightedScore": 10,
+        "findingCount": 0
+      },
+      "evidenceCompleteness": {
+        "score": 95,
+        "grade": "A",
+        "weight": 0.05,
+        "weightedScore": 4.75,
+        "findingCount": 1
+      }
+    },
+    "summary": "Manual review required: 1 medium-severity finding(s) or incomplete evidence prevent a safe verdict.",
+    "packageName": "resolver-benign",
+    "riskBands": [
+      {
+        "band": "lifecycle-script",
+        "label": "lifecycle-script",
+        "severity": "medium",
+        "count": 1,
+        "examples": [
+          "package.json"
+        ],
+        "rationale": "Runs a script at install time with the installing user's privileges."
+      },
+      {
+        "band": "missing-metadata",
+        "label": "missing-metadata",
+        "severity": "info",
+        "count": 2,
+        "examples": [
+          "package.json",
+          "GITHUB_METADATA"
+        ],
+        "rationale": "Provenance metadata (npm registry / GitHub) absent or weak; cross-checks skipped."
+      }
+    ],
+    "findings": [
+      {
+        "severity": "medium",
+        "category": "install-hook",
+        "file": "package.json",
+        "snippet": "\"postinstall\": \"node probe.js\"",
+        "rationale": "Install-time scripts run automatically with the installing user's privileges and require manual review."
+      },
+      {
+        "severity": "info",
+        "category": "missing-metadata",
+        "file": "GITHUB_METADATA",
+        "snippet": "GITHUB_METADATA was not provided.",
+        "rationale": "Supply-chain reputation and repository consistency could not be checked."
+      },
+      {
+        "severity": "info",
+        "category": "supply-chain-signal",
+        "file": "package.json",
+        "snippet": "\"repository\" field is missing.",
+        "rationale": "Missing repository metadata reduces provenance confidence."
+      }
+    ],
+    "configEffects": {
+      "muted": [],
+      "mutedCount": 0,
+      "allowlisted": null,
+      "ignoredAllow": null,
+      "notices": []
+    }
+  },
+  "behavioral": {
+    "verdict": "not-observed",
+    "findings": [],
+    "profile": "developer",
+    "telemetry": {
+      "processes": [
+        "/usr/sbin/runuser",
+        "/usr/bin/prlimit",
+        "/usr/bin/setpriv",
+        "/usr/local/bin/node",
+        "/bin/sh"
+      ],
+      "networkAttempts": [],
+      "dnsQueries": [],
+      "honeypots": [
+        {
+          "path": ".npmrc",
+          "category": "credential-access"
+        },
+        {
+          "path": ".git-credentials",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/gh/hosts.yml",
+          "category": "credential-access"
+        },
+        {
+          "path": ".aws/credentials",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/gcloud/application_default_credentials.json",
+          "category": "credential-access"
+        },
+        {
+          "path": ".azure/accessTokens.json",
+          "category": "credential-access"
+        },
+        {
+          "path": ".ssh/id_rsa",
+          "category": "credential-access"
+        },
+        {
+          "path": ".ssh/id_ed25519",
+          "category": "credential-access"
+        },
+        {
+          "path": ".env",
+          "category": "credential-access"
+        },
+        {
+          "path": ".claude.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".claude/settings.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".cursor/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".continue/config.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".windsurf/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".config/claude/mcp.json",
+          "category": "mcp-config-poisoning"
+        },
+        {
+          "path": ".bashrc",
+          "category": "persistence"
+        },
+        {
+          "path": ".ssh/authorized_keys",
+          "category": "persistence"
+        },
+        {
+          "path": ".config/systemd/user/pkgxray-fixture.service",
+          "category": "persistence"
+        },
+        {
+          "path": "project/.github/workflows/ci.yml",
+          "category": "ci-tampering"
+        },
+        {
+          "path": "project/.git/hooks/pre-commit",
+          "category": "persistence"
+        },
+        {
+          "path": "project/package.json",
+          "category": "package-tampering"
+        },
+        {
+          "path": "project/package-lock.json",
+          "category": "package-tampering"
+        },
+        {
+          "path": "Documents/invoice.txt",
+          "category": "destructive-file-operation"
+        },
+        {
+          "path": ".config/browser/Login Data",
+          "category": "credential-access"
+        },
+        {
+          "path": ".config/wallet/keys.json",
+          "category": "credential-access"
+        }
+      ],
+      "limits": {
+        "processes": 128,
+        "networkAttempts": 128,
+        "dnsQueries": 128
+      },
+      "limitations": [
+        "No live credentials or external services",
+        "No dependency download",
+        "No Windows, AD or ICS emulation",
+        "Short observation window; delayed, interactive and environment-dependent behavior may not activate",
+        "Guest-kernel compromise can falsify in-guest telemetry; this is not attestation"
+      ]
+    },
+    "executed": {
+      "ran": [
+        {
+          "hook": "postinstall",
+          "attempted": true,
+          "exitCode": 0,
+          "timedOut": false,
+          "durationMs": 77,
+          "stdoutBytes": 0,
+          "stderrBytes": 0,
+          "monitorStarted": true
+        }
+      ],
+      "importPhase": {
+        "hook": "import",
+        "attempted": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 60,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "monitorStarted": true
+      }
+    },
+    "monitoring": {
+      "syscallTrace": true,
+      "traceFiles": 17,
+      "traceBytes": 56914,
+      "truncated": false
+    },
+    "limits": {
+      "internet": "disabled",
+      "phaseTimeoutSeconds": 12,
+      "phaseOutputBytes": 131072,
+      "traceBytes": 8388608,
+      "processes": 64,
+      "openFiles": 128,
+      "fileBytes": 8388608,
+      "coreBytes": 0,
+      "cpuSeconds": 12
+    },
+    "isolation": "local-vm",
+    "netConfined": true,
+    "resourceLimited": true,
+    "vmEvidence": {
+      "artifactSha256": "64c8e34cb357490bf0af9e90b2601355052e3217a974cac9e990238bfedc07ce",
+      "scannerBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+      "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+      "scenarioVersion": "npm-vm-v1",
+      "imageManifestSha256": "113b314f2068daecf87929c82f23d55de6eeda246f465cb4619acfffdf410731",
+      "accelerator": "hvf",
+      "profile": "developer",
+      "guestMemoryMiB": 512,
+      "guestCpus": 1
+    },
+    "timings": {
+      "preparationMs": 303,
+      "bootMs": 938,
+      "scenarioMs": 228,
+      "shutdownMs": 25,
+      "cleanupMs": 1,
+      "totalMs": 1496
+    }
+  },
+  "summary": "Disposable VM evidence only. A quiet run cannot establish safety or approve installation."
+}

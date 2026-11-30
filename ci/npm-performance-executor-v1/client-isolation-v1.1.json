@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "supplementId": "pkgxray-perf-client-isolation-v1.1",
+  "parentPlanSha256": "1b0556f552d415fcaa7635261c23f4654f6fb210021e0aca64a312b0b98b5c03",
+  "status": "proposed-unapproved-notexecuted",
+  "changes": [
+    "Dockerclientconfiguration must be a fresh empty ownresults/docker-client directory, not forwarded real HOME/.docker credentials.",
+    "Every command supplies --config OWN_DOCKER_CONFIG and an explicit localdaemon endpoint or scopedcontext.",
+    "Sourceimage export uses --host unix:///Users/jackadamslovell/.colima/default/docker.sock, ownemptyconfig and exactimageID.",
+    "Afterapprovedprofile creation, create targetcontext onlywithinOWN_DOCKER_CONFIG pointing atunix:///Users/jackadamslovell/.colima/pkgxray-perf-v1/docker.sock. Never Dockercontextuse/globalDOCKER_HOST changes.",
+    "Clear SSH_AUTH_SOCK, DOCKER_HOST, DOCKER_CONTEXT, DOCKER_TLS_VERIFY and DOCKER_CERT_PATH for executor subprocesses; colima flags still explicitlydisableagent/configforwarding.",
+    "Profilecleanup maystop/delete only exactowncreatedprofile aftermatching recordedrunID/config; neverprune Docker globally orstopotherprofiles."
+  ],
+  "sourceExportArgv": [
+    "docker",
+    "--config",
+    "OWN_DOCKER_CONFIG",
+    "--host",
+    "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+    "image",
+    "save",
+    "--output",
+    "OWN_RESULTS/pilot-image.tar",
+    "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+  ],
+  "targetContextArgv": [
+    "docker",
+    "--config",
+    "OWN_DOCKER_CONFIG",
+    "context",
+    "create",
+    "pkgxray-perf-v1",
+    "--docker",
+    "host=unix:///Users/jackadamslovell/.colima/pkgxray-perf-v1/docker.sock"
+  ],
+  "targetLoadArgv": [
+    "docker",
+    "--config",
+    "OWN_DOCKER_CONFIG",
+    "--context",
+    "pkgxray-perf-v1",
+    "image",
+    "load",
+    "--input",
+    "OWN_RESULTS/pilot-image.tar"
+  ],
+  "timedSamples": 0,
+  "newVMCreated": false
+}

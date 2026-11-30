@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "scope": "Benign copied-input compiler controls only. Not product specimens, users, actual source-provider authentication or readiness qualification. Originals never changed.",
+  "executedAt": "2026-11-30T01:37:12.938224+00:00",
+  "controlContractSha256": "7867d755ab9ad3a4b51b08daa7154f0191ff90c291791c29421ce58bf401ab7d",
+  "compilerSha256": "bbb5f2887a397b426effb2c4a058bc6a4e867262883da4dd90e23f144227807f",
+  "testSha256": "249dd6889b8577326438b20518fe081c38407392014884ec53d9b3262eba7040",
+  "copiedInputsRehashedToExerciseSemantics": true,
+  "total": 15,
+  "passed": 15,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ATTR-CC001",
+      "fixture": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "reason": null,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC002",
+      "fixture": "missing-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case membership",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC003",
+      "fixture": "duplicate-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case membership",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC004",
+      "fixture": "extra-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case membership",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC005",
+      "fixture": "forged-actual",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case outcome",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC006",
+      "fixture": "invalid-adapter",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Report source/runner",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC007",
+      "fixture": "mixed-component",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Mixed component",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC008",
+      "fixture": "wrong-build",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Report source/runner",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC009",
+      "fixture": "changed-contract",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Classifier contracts",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC010",
+      "fixture": "external-io",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Report scalar externalIoAttempts",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC011",
+      "fixture": "support-exit",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Phase failure/count",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC012",
+      "fixture": "support-output",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Raw output binding",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC013",
+      "fixture": "missing-attachment",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Missing/symlink input validation/test-attribution-v1/candidate-final-attribution-1-classifier/results.json",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC014",
+      "fixture": "fake-completeness",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case outcome",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC015",
+      "fixture": "stale-phase-time",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Phase chronology",
+      "skipped": false
+    }
+  ]
+}

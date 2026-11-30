@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-test-attribution-v1.1",
+  "status": "frozen-before-component-edit-or-supplement-measurement",
+  "purpose": "Keep legitimate queued metadata and UTC-offset timestamps supported while refusing contradiction; original20expectedcases unchanged.",
+  "cases": [
+    {
+      "id": "ATTR-S001",
+      "stage": "pure-monitor-classification",
+      "fixture": "queued-not-yet-started-is-unquantified",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "queued",
+            "conclusion": null,
+            "run_attempt": 1,
+            "run_started_at": null,
+            "updated_at": "2026-11-23T12:01:00Z",
+            "created_at": "2026-11-23T11:59:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product/source/private-ledger mutation",
+      "network": "No sockets or credential/provider processes"
+    },
+    {
+      "id": "ATTR-S002",
+      "stage": "pure-monitor-classification",
+      "fixture": "UTC-offset-normalized-before-day-comparison",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T23:30:00-01:00",
+            "updated_at": "2026-11-24T00:31:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product/source/private-ledger mutation",
+      "network": "No sockets or credential/provider processes"
+    },
+    {
+      "id": "ATTR-S003",
+      "stage": "pure-monitor-classification",
+      "fixture": "UTC-offset-window-boundary",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-21T23:30:00-01:00",
+            "updated_at": "2026-11-22T00:31:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product/source/private-ledger mutation",
+      "network": "No sockets or credential/provider processes"
+    },
+    {
+      "id": "ATTR-S004",
+      "stage": "pure-monitor-classification",
+      "fixture": "backwards-completion-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T11:59:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product/source/private-ledger mutation",
+      "network": "No sockets or credential/provider processes"
+    },
+    {
+      "id": "ATTR-S005",
+      "stage": "pure-monitor-classification",
+      "fixture": "missing-completed-status-refused",
+      "input": {
+        "runs": [
+          {
+            "id": 1,
+            "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "run_started_at": "2026-11-23T12:00:00Z",
+            "updated_at": "2026-11-23T12:01:00Z"
+          }
+        ],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "expected": {
+        "status": "unavailable"
+      },
+      "filesystem": "No product/source/private-ledger mutation",
+      "network": "No sockets or credential/provider processes"
+    },
+    {
+      "id": "ATTR-S006",
+      "stage": "pure-monitor-classification",
+      "fixture": "empty-history-is-genuine-zero",
+      "input": {
+        "runs": [],
+        "verified": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "window": {
+          "start": "2026-11-22",
+          "end": "2026-11-28"
+        },
+        "complete": true
+      },
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "filesystem": "No product/source/private-ledger mutation",
+      "network": "No sockets or credential/provider processes"
+    }
+  ]
+}

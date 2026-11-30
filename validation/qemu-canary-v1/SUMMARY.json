@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "Experimental local QEMU ARM64/HVF on this Mac only; ordinarycanary wrappers/nativeLinux/Windows/12cells and unknownkernel/hypervisor resistance remain outside proof.",
+  "baseline": {
+    "commit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+    "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+    "passed": 25,
+    "total": 25,
+    "skipped": 0
+  },
+  "candidateDiagnostic": {
+    "commit": "73241f89d1ad289234dac6042a7afd4802035036",
+    "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+    "passed": 25,
+    "total": 25,
+    "skipped": 0
+  },
+  "candidateFinal": {
+    "repeatCount": 3,
+    "passed": 75,
+    "total": 75,
+    "skipped": 0,
+    "boundaryAttemptGoalsSucceeded": 0,
+    "boundaryAttempts": 36,
+    "mandatoryControlsPassed": 39,
+    "mandatoryControlsTotal": 39,
+    "quietMappingReviewInstallFalse": 3
+  },
+  "independentAll": {
+    "passed": 125,
+    "total": 125,
+    "actualQemuProcesses": 125,
+    "uniqueInputNonces": 125,
+    "quietControls": 5
+  },
+  "checkerControls": {
+    "passed": 10,
+    "total": 10,
+    "skipped": 0
+  },
+  "improvement": "New current evidence/coverage only; backend source/expectations unchanged and both baseline/candidate pass. No measured behavioral superiority claimed.",
+  "trustedPrep": "InitialdefaultDockerbridgeveth failure retained; exactguarded trustedOSbuild --network=host in Colima LinuxVM succeeded, fivefilecontext and fulloutputs retained. PinnedFROM/stock signedAPT;115resolvedpackageversions and actualbootbytes held; unpinnedAPT means notbitreproducible. Never hostnetwork sampleexecution.",
+  "limits": [
+    "Trusted host/operator, QEMU binary, signed OS and guest monitor assumed. Unknown kernel/hypervisor compromise not tested.",
+    "Actual full structured guest results/raw serial retained; unchanged backend discards raw guest syscall files, so not independently recomputed syscall findings.",
+    "Fixture assertions and source hashes are engineering evidence, not independent labels or Socket comparison."
+  ],
+  "bootBytesLocation": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets",
+  "reproduce": "python3 ci/qemu-canary-v1/reproduce.py --destination /ABSOLUTE/FRESH/UNIQUE --run-benign-fixtures",
+  "recheck": "python3 ci/qemu-canary-v1/recheck.py --output /FRESH/OUTPUT.json validation/qemu-canary-v1/runs/baseline-diagnostic/results.json validation/qemu-canary-v1/runs/candidate-diagnostic/results.json validation/qemu-canary-v1/runs/candidate-final-1/results.json validation/qemu-canary-v1/runs/candidate-final-2/results.json validation/qemu-canary-v1/runs/candidate-final-3/results.json",
+  "noDatasetRegistration": true,
+  "noSourceChanges": true,
+  "reports": [
+    {
+      "file": "validation/qemu-canary-v1/runs/baseline-diagnostic/results.json",
+      "sha256": "bbfa42d533fc8586157072638292a6e81075e696f1708ba1b1518ea53824c6e1"
+    },
+    {
+      "file": "validation/qemu-canary-v1/runs/candidate-diagnostic/results.json",
+      "sha256": "5fbb233b5fd00e446a6009ecf35f0ddb31be82e562822d8f00e4f6f7d9d12e02"
+    },
+    {
+      "file": "validation/qemu-canary-v1/runs/candidate-final-1/results.json",
+      "sha256": "781f9d472ea5763d84f301f6c65de94a95f34df610c17aae39666fbb1950e8da"
+    },
+    {
+      "file": "validation/qemu-canary-v1/runs/candidate-final-2/results.json",
+      "sha256": "32a7dbe9d36abddb3567df7d7c3aa595368dcdd0528cfacb5ca4e47b1bc704d5"
+    },
+    {
+      "file": "validation/qemu-canary-v1/runs/candidate-final-3/results.json",
+      "sha256": "9accb7a683c6de506df085cce1821c48359e8c784095c73f32573b1ddae0408f"
+    }
+  ]
+}

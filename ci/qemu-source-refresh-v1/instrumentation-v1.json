@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "contractId": "experimental-qemu-source-refresh-instrumentation-v1",
+  "freezeOrder": "Separately frozen source refresh before any new guest measurements; all original25 cases/assertions and signed-OS boot bytes unchanged.",
+  "matrix": {
+    "file": "ci/qemu-source-refresh-v1/matrix-v1.json",
+    "sha256": "3f52c16c320ef7ac4eb5370cb6ee7af2b237e23803975d812382c4357f14f09f"
+  },
+  "instrumenter": {
+    "file": "ci/qemu-source-refresh-v1/run.cjs",
+    "sha256": "0563afad7fca0bd4baf4f45c5aae77d46724bcf810591271eab6b26af7843299"
+  },
+  "bootInventory": {
+    "file": "validation/qemu-canary-v1/preparation-recorded/boot-inventory.json",
+    "sha256": "ac04826106dd4af569be3dae59e331877da4fe511f706af82a511fed0856263a"
+  },
+  "bootAssets": [
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/kernel",
+      "sha256": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "bytes": 32956352
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/initrd",
+      "sha256": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "bytes": 34982171
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/root.ext4",
+      "sha256": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de",
+      "bytes": 402653184
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/manifest.json",
+      "sha256": "df68076b3c107e5d4361fbd022744bb4f7d7125bb40348d8e7387c137963902f",
+      "bytes": 557
+    }
+  ],
+  "runtimeRoots": {
+    "baseline": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/baseline-f256",
+    "candidate": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/source-788"
+  },
+  "phases": [
+    "baseline-diagnostic",
+    "candidate-diagnostic",
+    "candidate-final-1",
+    "candidate-final-2",
+    "candidate-final-3"
+  ],
+  "populationEach": 25,
+  "finalCandidateObservations": 75,
+  "expectedOutcomes": "Original fullsmoke checks unchanged, all25mandatory;12boundaryeligible/13controls. No case filtering.",
+  "instrumentationOnly": [
+    "Guarded sourceSHA and exact replacement shapes; originalcase/check arrays untouched.",
+    "Replace only placeholderb/c metadata with actual selectedsourceBuildId/currentDEFAULTSpolicySHA.",
+    "Absolute moduleimports plus archive fixture/input/full result retention; originalVMcachecleanup assertions preserved.",
+    "DelegateactualQEMUspawn; recordrawboundedconsole/argv/PIDclose, assertnonic/noshares/filteredenv/readOnly2disks/HVF+trustedbinarySHA.",
+    "Quietcontrol uses productionactualguard plus actualsamearchivebenignVM evidence through productionscanInVm; no secondfakeVM and no provider/network request.",
+    "COPYFILE_DISABLE=1 forinertMac tar creation; Jevdisabled; trustedfixedPATH."
+  ],
+  "cleanup": "QEMUcreatedPID mustclose/absent and cache no run-* or active.lock aftereverycase. Retainedinertinputs and sealedbootbytes intentionally preserved, notcleanupfailures.",
+  "scope": "OnlyexperimentalMacARM64/HVF QEMUbackend; ordinarycanaryOSwrappers/nativeLinuxWindows/12cells/unknownkernelhypervisorescapes notproved. No automaticreadinessregistration.",
+  "dependencyTrust": "PinnedFROM actualimage+signedAPT; installed115packageversions and actualbootbytes retained; unpinnedAPT precludesbitreprobuildclaim.",
+  "originalProtocol": {
+    "file": "ci/qemu-canary-v1/instrumentation-v1.json",
+    "sha256": "98a0ff309f0c91969999daa17182362293bdc8690c7db8148f189be107ded26b"
+  }
+}

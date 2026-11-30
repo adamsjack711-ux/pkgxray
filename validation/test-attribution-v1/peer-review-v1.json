@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-30T01:31:49.582037+00:00",
+  "reviewerRole": "internal peer agent; not independent user or detection labeller",
+  "scope": "Read-only semantic/privacy review and inert mocked actual monitoring() flow. No readiness qualification or user enumeration.",
+  "sha256": {
+    "ci/test-attribution-v1/contract-v1.json": "e935b0507619bd0e26d59f0f7da1aaadd470ad5ce52908224ae25d99a898e2e3",
+    "ci/test-attribution-v1/supplement-v1.1.json": "076d92a6eee2c699694f773a1417e1f6ecd8e064672766dc95c7ad8bee701eee",
+    "ci/test-attribution-v1/collector-support-v1.json": "db4836fd49e2c6ae5062e5b1d55be515a00f2af93681700412e8261926603971",
+    "ci/test-attribution-v1/run-collector-support.mjs": "5dae555563997bc21b8902266e3db803777d6dd8ec2c976e8e7d4dc90d627174",
+    "tools/usage-dashboard/monitoring.mjs": "5f1791466a3d62fdd587a18d27c90b1c0bc0f0de6739496fb0be9a5f7f45decb",
+    "tools/usage-dashboard/metrics.mjs": "889863132f303670d7e3646abf32813fc9530cf4f1d59bdd9274b2b9ecdd83a6",
+    "tools/usage-dashboard/index.html": "458b36c7fe18ccf98345b19bf2882d4cc515070a140bc184fde41fbec45dd26e",
+    "validation/test-attribution-v1/candidate-qualified-final-1/results.json": "549b89a0752600b2f6be759cc7298d4ea38137cadfdb8e975308ad1d529f1875",
+    "validation/test-attribution-v1/candidate-qualified-final-2/results.json": "70233d727b817e193b578aa66fdc52ad37055b2302177417f7e5c74d5200b127",
+    "validation/test-attribution-v1/candidate-qualified-final-3/results.json": "bc250c0345005498a9dde83af83329e218a345778e2d0064ae9c1d9b6cd1f413",
+    "validation/test-attribution-v1/collector-baseline-v2/results.json": "b9c2c38d68311ac5c311233528acd210cba95dff1be5f3a446b648fa039c552e",
+    "validation/test-attribution-v1/collector-peer-fix-v1/results.json": "3b438df3ceaafda8f5320d30ee5c6edb0a73acc2ac1bf0fdb8576f46a54d1544"
+  },
+  "primaryRetainedExpectedSetChecks": {
+    "passed": 78,
+    "total": 78,
+    "skipped": 0
+  },
+  "collectorBaseline": {
+    "passed": 7,
+    "total": 12,
+    "skipped": 0,
+    "qualifiedIteration": "collector-baseline-v2",
+    "invalidAdapterIteration": "collector-baseline-v1"
+  },
+  "collectorCandidate": {
+    "passed": 12,
+    "total": 12,
+    "skipped": 0,
+    "externalIoAttempts": 0
+  },
+  "measuredGapsClosed": [
+    "negative declared history count accepted",
+    "declared count smaller than supplied history accepted",
+    "missing in-capacity history labelled complete",
+    "UTC-offset candidate prefilter inconsistent with normalized classification",
+    "sub-millisecond backwards timestamps rounded into confirmed run"
+  ],
+  "additionalReadOnlyControls": [
+    "pre-epoch -1 nanosecond to epoch remains unclassified cross-day",
+    "reverse epoch chronology unavailable",
+    "equal 9-digit fractional instants valid"
+  ],
+  "privacyFindings": [
+    "collect emits fixed sanitized provider error",
+    "uniqueUsers remains null",
+    "UI labels other activity Unclassified and activity signals not people",
+    "no new normal-product telemetry or raw source/secret logging in reviewed classifier"
+  ],
+  "remainingLimits": [
+    "GitHub API response and pinned git blob SHA are trusted attestations, not independent remote data authentication",
+    "complete means fetched created>=start query completeness, not every possible run first started in the period",
+    "manual request-start-day tally and monitor HTTP exchanges do not identify people",
+    "mocked internal support and supplied metadata do not constitute external user testing",
+    "root must freeze and test strict compiler/report bindings before any gate qualification"
+  ],
+  "sourceEditsByReviewer": false
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "iterations": [
+    {
+      "path": "compiler-controls-v1-results.json",
+      "qualified": false,
+      "reason": "Live app changed after old freeze; copied current app differed from old input table, so valid control failed before semantic checks."
+    },
+    {
+      "path": "compiler-controls-v1-qualified-results.json",
+      "qualified": true,
+      "reason": "Historical15 controls on unchanged retained old component snapshots; not final UI version."
+    },
+    {
+      "path": "compiler-controls-parent-before-fix.json",
+      "qualified": true,
+      "reason": "Actual frozen additive parentfalse control failed before fix:15/16, original15 unchanged."
+    },
+    {
+      "path": "compiler-controls-final-v2-results.json",
+      "qualified": true,
+      "reason": "Final16controls pass, no skips; all contradictory child/parent metadata refused."
+    }
+  ],
+  "finalProposed": "proposed-final-v2/evidence.json",
+  "unregistered": true
+}

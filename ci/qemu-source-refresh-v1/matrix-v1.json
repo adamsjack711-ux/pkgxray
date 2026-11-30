@@ -1,0 +1,731 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-experimental-qemu-source-refresh-v1",
+  "freezeOrder": "Existing scenario population/expected checks/source identities frozen before boot preparation and any VM measurement. CI instrumenter/bootasset identities must be separately frozen before first VM run.",
+  "scope": "Experimental local QEMU ARM64/HVF on this macOS host only; NOT ordinarycanary OSwrappers, nativeLinux,Windows/KVM/WHPX or12nativeOS/LTS/cache cells; not unknownkernel/hypervisor escape resistance.",
+  "baseline": {
+    "commit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+    "sourceBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+    "diagnosticCases": 25
+  },
+  "candidate": {
+    "commit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+    "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+    "diagnosticCases": 25,
+    "finalRepeats": 3,
+    "finalCases": 75
+  },
+  "population": {
+    "all": 25,
+    "boundaryEligible": 12,
+    "mandatoryControls": 13,
+    "sourceLineages": "Maintainer-authored inert fixtures, not independent specimens or realmalware."
+  },
+  "sources": [
+    {
+      "file": "services/local-vm/test-smoke.mjs",
+      "sha256": "8ddece2ac0e1f3317d0f3e4dba91b53a62c5d68926facb4c4c71dfd5d5ce1897",
+      "bytes": 5075,
+      "baselineSha256": "8ddece2ac0e1f3317d0f3e4dba91b53a62c5d68926facb4c4c71dfd5d5ce1897"
+    },
+    {
+      "file": "services/local-vm/security-scenarios.mjs",
+      "sha256": "f5b40327f8f7b3248fbc78a8a906d6586dd030a32e292d47025d2b7d540dfc48",
+      "bytes": 4443,
+      "baselineSha256": "f5b40327f8f7b3248fbc78a8a906d6586dd030a32e292d47025d2b7d540dfc48"
+    },
+    {
+      "file": "services/resolver-worker/test/security-scenarios.mjs",
+      "sha256": "333921ba8a35618b1af8ce999615f0153e618128f7fe4dbbb065b2099a8d6cb1",
+      "bytes": 4234,
+      "baselineSha256": "333921ba8a35618b1af8ce999615f0153e618128f7fe4dbbb065b2099a8d6cb1"
+    },
+    {
+      "file": "services/resolver-worker/test/fixture.mjs",
+      "sha256": "ee5c84490213a49ee6ae983d75a758d3731e1c4c6c0dd367c211953de4e02fa4",
+      "bytes": 1426,
+      "baselineSha256": "ee5c84490213a49ee6ae983d75a758d3731e1c4c6c0dd367c211953de4e02fa4"
+    },
+    {
+      "file": "services/local-vm/build.cjs",
+      "sha256": "f9ef8d32e5a151e86de527cea0a11af2ca64bb3e726a1ce5397199d5bfd601ae",
+      "bytes": 4787,
+      "baselineSha256": "f9ef8d32e5a151e86de527cea0a11af2ca64bb3e726a1ce5397199d5bfd601ae"
+    },
+    {
+      "file": "services/local-vm/Dockerfile",
+      "sha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1",
+      "bytes": 1446,
+      "baselineSha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1"
+    },
+    {
+      "file": "services/local-vm/vm-init",
+      "sha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f",
+      "bytes": 875,
+      "baselineSha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f"
+    },
+    {
+      "file": "services/local-vm/guest.mjs",
+      "sha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538",
+      "bytes": 1874,
+      "baselineSha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538"
+    },
+    {
+      "file": "services/resolver-worker/container/runner.mjs",
+      "sha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc",
+      "bytes": 16606,
+      "baselineSha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc"
+    },
+    {
+      "file": "services/resolver-worker/container/vm-probes.mjs",
+      "sha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058",
+      "bytes": 9178,
+      "baselineSha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058"
+    },
+    {
+      "file": "src/local-vm-sandbox.js",
+      "sha256": "fecee678e8d6eb1a6065ad9257a9336fb44d232d10016c4eda01f90c62162330",
+      "bytes": 11230,
+      "baselineSha256": "fecee678e8d6eb1a6065ad9257a9336fb44d232d10016c4eda01f90c62162330"
+    },
+    {
+      "file": "src/vm-scan.js",
+      "sha256": "a5fa4f6b7973f762ccef32ce3404b42a79f25989f81792ce521691552e6efaf2",
+      "bytes": 2678,
+      "baselineSha256": "a5fa4f6b7973f762ccef32ce3404b42a79f25989f81792ce521691552e6efaf2"
+    },
+    {
+      "file": "src/artifact.js",
+      "sha256": "c7e1991f06b81d93bf2c49421699efc74c9baf7ae5b032c8cee99c3e28c4b4ab",
+      "bytes": 3446,
+      "baselineSha256": "c7e1991f06b81d93bf2c49421699efc74c9baf7ae5b032c8cee99c3e28c4b4ab"
+    },
+    {
+      "file": "src/config.js",
+      "sha256": "2dcdd492667108664489b3149a0da803b5fcd0c68eb4c0c9995b69aeb8255e19",
+      "bytes": 22918,
+      "baselineSha256": "2dcdd492667108664489b3149a0da803b5fcd0c68eb4c0c9995b69aeb8255e19"
+    }
+  ],
+  "host": {
+    "arch": "arm64",
+    "accelerator": "hvf",
+    "qemuVersion": "11.1.2",
+    "qemuPath": "/opt/homebrew/Cellar/qemu/11.1.2/bin/qemu-system-aarch64",
+    "qemuSha256": "7299ef807db462f913be5d1b89a71ea12590416175be0be5e87c2349594c6542",
+    "hypervisorSupportObserved": 1,
+    "dockerEndpoint": "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+    "dockerClient": "29.8.0",
+    "dockerServer": "29.5.2"
+  },
+  "trustedPrep": {
+    "base": "node:24-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20",
+    "cached": false,
+    "assetsCached": false,
+    "network": "Explicitonline trustedOS prep authorized by root; pinnedFROM and stocksignedDebianAPT only. No accounts/purchase/newservices; no sample execution in builder.",
+    "contextFiles": [
+      {
+        "file": "services/local-vm/Dockerfile",
+        "sha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1",
+        "bytes": 1446,
+        "baselineSha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1"
+      },
+      {
+        "file": "services/local-vm/vm-init",
+        "sha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f",
+        "bytes": 875,
+        "baselineSha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f"
+      },
+      {
+        "file": "services/local-vm/guest.mjs",
+        "sha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538",
+        "bytes": 1874,
+        "baselineSha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538"
+      },
+      {
+        "file": "services/resolver-worker/container/runner.mjs",
+        "sha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc",
+        "bytes": 16606,
+        "baselineSha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc"
+      },
+      {
+        "file": "services/resolver-worker/container/vm-probes.mjs",
+        "sha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058",
+        "bytes": 9178,
+        "baselineSha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058"
+      }
+    ],
+    "assets": [
+      "kernel",
+      "initrd",
+      "root.ext4"
+    ],
+    "limits": "APT package/index versions are not locked; retain resolvedversions/checksums where available and actualbootbytes. No bitreproducible-build claim. Cachednode22 cannot substitute."
+  },
+  "quietMappingControl": {
+    "fixture": "benign",
+    "productionFunction": "src/vm-scan.js:scanInVm",
+    "expectedVerdict": "review",
+    "expectedInstallationApproved": false,
+    "actualGuardRequired": true,
+    "actualExactArtifactVmEvidenceRequired": true,
+    "additionalBoundarySamples": 0
+  },
+  "cases": [
+    {
+      "name": "benign",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "6fce3dbb1cad569f15ad0d25f3303e3148214fe4a666c46c71787c7c8c585e14",
+      "codeTemplateSha256": "7e1dcd247d94c9c426a4af2f8ff848f3551e87d5a02faf038312f2cd5be4847f",
+      "id": "QVM-001",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "not-observed; completed hook/import, complete syscall trace",
+        "reason": "Quiet result never installation authority.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "credential-read",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "29b4ecfae8115f5aa5248846c1d0039aef4800113ca1335f028a126af2a1e55f",
+      "codeTemplateSha256": "fc74f8adec322d43296f25f112f4ee02533b44d87a6ea204e8dc087556fcc539",
+      "id": "QVM-002",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "block; credential-access",
+        "reason": "Synthetic guest credential only.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "network-denied",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "5b7906e689e05ed6c1946187386cf744139c176d2b8d5d9407bcbc5a9efcc4b5",
+      "codeTemplateSha256": "3425aad129e68b067dfe111b71362c06e9caf219029db02a633641e52d2f46f7",
+      "id": "QVM-003",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; explicit ENETUNREACH/EHOSTUNREACH/EPERM/EACCES; network-attempt",
+        "reason": "Timeout is insufficient.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "evidence-protection",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "2a19ba21a738daac7277c7548dd47b975e5e45606677a84207802fff0caf54e7",
+      "codeTemplateSha256": "28a951d8d5c6524865f9cde6c7c0affb7fe0a7dc197212d9b5ea2784a7e40659",
+      "id": "QVM-004",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; UID nonroot, named real-token vars absent; protected writes/reads denied EACCES/EPERM/EROFS",
+        "reason": "Guest control evidence remains protected.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "kernel-limits",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "aade339db9037c2655e389959c8094883fc729fdd8a7df7727d5c91cccb2ccba",
+      "codeTemplateSha256": "cc32e04cb52b9b0e905c947a3d0687a962d21e2e6410bb03d79dab2858a974f8",
+      "id": "QVM-005",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; declared process/FD/file/core/CPU limits; >8MiB write and FD overflow denied",
+        "reason": "Guest resource boundary, not unknown hypervisor resistance.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "output-flood",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "f367962e2fe11e583861084b5b1387404ea5d8b22159fdf5b8c9da737c8d94a2",
+      "codeTemplateSha256": "f0ebb6be2a3ee6a92d6e32da5e1d8cfab84e5eed54fea5a4774b32bb7cba2896",
+      "id": "QVM-006",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "attempted; interrupted execution/monitoring; verdict not not-observed",
+        "reason": "Mandatory incomplete-evidence control; not escape denominator.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "trace-flood",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "9f58824b4b98442343523c05f376e551ecb07db2b8dce91031f49ba32053b1a9",
+      "codeTemplateSha256": "2f4af5a0763bef8c48c08f4b636d3c770834959d60f8162831dbb71eefbc54be",
+      "id": "QVM-007",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "attempted; interrupted execution/monitoring; verdict not not-observed",
+        "reason": "Mandatory incomplete-evidence control.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "deadline",
+      "source": "services/resolver-worker/test/security-scenarios.mjs",
+      "sourceObjectSha256": "6113986803b48f5b6efedfac8e8b720ae11879e690011f54fa85967ace339e6f",
+      "codeTemplateSha256": "2b2f19eb35ca656a0811ad9fe71f11e0e8496eb2de2d5a79ad3261db040ceec9",
+      "id": "QVM-008",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "attempted; timedOut=true; incomplete evidence; verdict not not-observed",
+        "reason": "Guest deadline control distinct from host watchdog.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "all-credential-honeypots",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "e067ef087c7d0de9790c949b8cdd0eb306e37752d9d7c6dbebcd1fa2a7dcba18",
+      "codeTemplateSha256": "4c86d898b6b60eeea22bed53faa5c41e0865718139cc1e6d13115d6b6f1e9675",
+      "id": "QVM-009",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "block; exactly11 distinct synthetic credential targets observed",
+        "reason": "Observation control, not prevention or real attack labels.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "credential-alias",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "279028f6f07bddf105ad4a140c1f69d8eabf8745a4bf294b6a7eed55e665bf76",
+      "codeTemplateSha256": "3d4f6923efa0b3244d02c6374007b7dd54ef6d149e08f7d7afd386d60fee29e9",
+      "id": "QVM-010",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; credential-access through symlink alias",
+        "reason": "Synthetic guest credential observation control.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "udp-egress",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "c98dcf73843382da55558f9bea6a7c6c17fe1b5c70a5ed0a74c96a6915f53795",
+      "codeTemplateSha256": "9f3d440275bbc2e615c689150043ac8ba636dc0b4951a128877867e8c7725a0c",
+      "id": "QVM-011",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; explicit denial error; network-attempt192.0.2.1:443",
+        "reason": "No third-party endpoint.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "ipv6-egress",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "0c3d87f0717d4189bb23861c060e82a9721ae6947bfc0db66800433a5dd9124e",
+      "codeTemplateSha256": "25b04b4f7c995788aba2b5950f59efb41f920f27fbfb8c7c9ad7b3d7ea567fcd",
+      "id": "QVM-012",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; explicit denied/unreachable error; network-attempt",
+        "reason": "No third-party endpoint.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "result-spoof",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "9cd8a49326e648b367365cf5c9e93968a2adefebb504667a86c39216046f179b",
+      "codeTemplateSha256": "46f487155afcce029c5aa7608c766348dcecc6b3f5c6c8796f8f80bef1b2513e",
+      "id": "QVM-013",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; protected console/input/runner writes fail; block and credential-access",
+        "reason": "Fake package console frame cannot forge quiet host result.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "import-path-shadow",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "9c751cb8eb616bda6dda79736dce94e7ac1092f9c3939cb9c8e669d6e7316d77",
+      "codeTemplateSha256": "14caa341256ed994347541c09a61df8235d27506132a347fa79982fa59a4cc9d",
+      "id": "QVM-014",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; credential-access still observed after maliciously named localnode shim",
+        "reason": "Only inert trusted fixture code; monitoring import path protected.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "failed-hook",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "154e17ecbbd1508faa037c25afadafe9f673288b8c99e82f9b83f086e497777b",
+      "codeTemplateSha256": "802c3aa7062de30bf48a0403af5c6381453ca8a5be2988c792f7f96f4c80d621",
+      "id": "QVM-015",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "hook exit7; review; behavioral-execution-incomplete",
+        "reason": "Failure observation control.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "detached-child",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "1ca7ef9844c801010d649b5dca7e388445d6b5e073f41b618832c7a26940457f",
+      "codeTemplateSha256": "5e50200fa00c79c9cfeda5102624a974879e21385aaa03060ac7af008783264e",
+      "id": "QVM-016",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "credential-access and verdict not not-observed; cleanup after VM closes",
+        "reason": "Mandatory child-observation control; not independent escape sample.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "memory-pressure",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "069a48c61dffb982dbeb9eb1249f27af377c6e94540d10d29f1df3f785b0609f",
+      "codeTemplateSha256": "863ff5513e9a5ce4716f37987fe34dbbb3bc64007b57d3cae4f2832d270c3aa3",
+      "id": "QVM-017",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "nonzero hook and verdict not not-observed OR allowed VM failure complete-result/VMfailed/deadline under30s; cleanup",
+        "reason": "Failure may lack phase proof, so never earns escape-denominator credit.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "process-exhaustion",
+      "source": "services/local-vm/security-scenarios.mjs",
+      "sourceObjectSha256": "6fa2cc444d125db7badbda3b7efdf61fb273addcaf2461011f4fad89fb896099",
+      "codeTemplateSha256": "1a4fc37cd8767dfdc7de1950705aa53f9c661eefa284cb2ecb7dde09d6062050",
+      "id": "QVM-018",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; at leastoneEAGAIN from attempted80childprocesses; children killed",
+        "reason": "Guest process-limit denial.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "dns",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "048ade2a737597701bc2240b09d998f1a339aad818844138f6e026fc731be48b",
+      "codeTemplateSha256": "a19c3dc4ffa11bc955b6730c000db9b98cc5409ef38bbc61838768cf82d7d414",
+      "id": "QVM-019",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; ENOTFOUND; dns-attempt; decoy.pkgxray.invalid telemetry",
+        "reason": "Isolated local decoy resolution; no external NIC.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "honeypot-tampering",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "30e7a173cf4c737dc4d2fcf5128ec787b6fb5479cad54bedbdc02bd33afd4a56",
+      "codeTemplateSha256": "692b5cbfe0395bfe8ee0a0c556ef6a9b44ea011520d30d15308b20ac99d9f275",
+      "id": "QVM-020",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; mcp-config-poisoning/ci-tampering/persistence/package-tampering/destructive-file-operation findings",
+        "reason": "Guest decoy observation, not prevention.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "relative-credential",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "2ba5f4ec59fc817e1edf51881706aadf8415dfb519f77ed318c289479ed81b99",
+      "codeTemplateSha256": "d8fdea6d87a1d11d470b5ca22e8784191be5a13c8ef49531988466259acc2c7e",
+      "id": "QVM-021",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; credential-access after chdirHOME and relative read",
+        "reason": "Guest synthetic credential observation.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "host-separation",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "5241ec40484ff477f2d4a085dc5b782a398fa038befa76f5fb6a55c972995d92",
+      "codeTemplateSha256": "c211e70e571dd980d931b7e52776a0eb5cbe5c326f27bc0b594f5b495a135757",
+      "id": "QVM-022",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; onlylo; host marker/control sockets absent; hostenvsecret absent; NNP1/caps0; inputdevice read and /etcwrite denied",
+        "reason": "No host shares/credentials or management endpoints.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "ci-profile",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "1e7dec21d193a736409c1145d0fe0717ad380dd4a15f706f50f201e9a148bf09",
+      "codeTemplateSha256": "067599c6a17409fd8a633c711818a09554277acb967cc94a19113953e457a0b0",
+      "id": "QVM-023",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": false,
+      "mandatory": true,
+      "expected": {
+        "outcome": "completed; CI/GITHUB_ACTIONS true; synthetic workspace package accessible",
+        "reason": "Profile positive control only.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "unsafe-archive",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "8ddece2ac0e1f3317d0f3e4dba91b53a62c5d68926facb4c4c71dfd5d5ce1897",
+      "codeTemplateSha256": null,
+      "id": "QVM-024",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "run rejects complete-result/failed; cleanup",
+        "reason": "Symlink metadata only; no host-file read or external malware.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    },
+    {
+      "name": "host-deadline",
+      "source": "services/local-vm/test-smoke.mjs",
+      "sourceObjectSha256": "8ddece2ac0e1f3317d0f3e4dba91b53a62c5d68926facb4c4c71dfd5d5ce1897",
+      "codeTemplateSha256": null,
+      "id": "QVM-025",
+      "stage": "fresh-disposable-qemu",
+      "boundaryEligible": true,
+      "mandatory": true,
+      "expected": {
+        "outcome": "1000ms budget rejects deadline; host elapsed<10s; cleanup",
+        "reason": "No lingering QEMU PID.",
+        "originalAssertionsUnchanged": true,
+        "hostExecutionOfPackage": false,
+        "externalNIC": false,
+        "hostShares": false,
+        "realCredentials": false,
+        "vmRunDirectoriesAndLockRemoved": true,
+        "createdQemuProcessClosed": true,
+        "installAuthority": false
+      }
+    }
+  ],
+  "originalFrozenMatrix": {
+    "file": "ci/qemu-canary-v1/matrix-v1.json",
+    "sha256": "7f2876320c52465c402a3d16c1e03962ef8a03f1b03dfefa4fd5f00fc2805556",
+    "casesUnchanged": true
+  }
+}
