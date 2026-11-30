@@ -27,7 +27,7 @@ test("Go controls pin every selection first, retain errors and redact source, pa
       if (calls === 2) throw new Error("PRIVATE-MARKER");
       return { decision: "review", installationApproval: false, sourceFiles: { "secret.go": "PRIVATE-MARKER" },
         artifacts: [{ ecosystem: "Go", name, version, expectedH1, h1: digest, sha256: "a".repeat(64), status: "verified", checksumStatus: "verified",
-          sourceStatus: "completed", identityStatus: "matched", expectedGoModH1:digest,goModH1:digest,goModChecksumStatus:"verified",sourceCoverage: { complete: true, reasons: ["PRIVATE-MARKER"] }, rawMetadata: "PRIVATE-MARKER" }],
+          archiveBytes:64,sourceStatus: "partial", identityStatus: "matched", expectedGoModH1:digest,goModH1:digest,goModChecksumStatus:"verified",sourceCoverage: { complete: false,scannedFiles:1,scannedBytes:1,skippedFiles:1,reasons: ["PRIVATE-MARKER"] }, rawMetadata: "PRIVATE-MARKER" }],
         artifactCoverage: { complete: true, verified: 1, reasons: ["PRIVATE-MARKER"] }, report: { findings: [{ severity: "medium", category: "unsupported-behavior", snippet: "PRIVATE-MARKER" }] } };
     }
   });
@@ -39,10 +39,14 @@ test("Go controls pin every selection first, retain errors and redact source, pa
 });
 test("Go result projection cannot count a different or unchecked artifact as verified", () => {
   const pin = { ...CONTROLS[0], archiveH1: digest,goModH1:digest };
-  const row = { ...CONTROLS[0], ecosystem: "Go", status: "verified", expectedH1: digest, h1: digest, checksumStatus: "verified", identityStatus: "matched",expectedGoModH1:digest,goModH1:digest,goModChecksumStatus:"verified" };
+  const row = { ...CONTROLS[0], ecosystem: "Go", status: "verified", expectedH1: digest, h1: digest, checksumStatus: "verified", identityStatus: "matched",expectedGoModH1:digest,goModH1:digest,goModChecksumStatus:"verified",sha256:"a".repeat(64),archiveBytes:64,sourceStatus:"completed",sourceCoverage:{complete:true,scannedFiles:1,scannedBytes:1,skippedFiles:0} };
   const result = artifact => ({ decision: "review", installationApproval: false, artifacts: [artifact] });
   assert.equal(projection(result(row), pin).artifact.status, "verified");
   assert.throws(() => projection(result({ ...row, expectedH1: "h1:" + Buffer.alloc(32, 18).toString("base64") }), pin));
   assert.throws(() => projection(result({ ...row, identityStatus: "not-verified" }), pin));
   assert.throws(() => projection(result({ ...row, checksumStatus: "not-verified" }), pin));
+  assert.throws(() => projection(result({ ...row, status:"review",goModH1:"h1:"+Buffer.alloc(32,19).toString("base64") }), pin));
+  for(const changed of [{ecosystem:"npm"},{sourceStatus:"not-inspected"},{sourceCoverage:undefined},{sha256:undefined},{archiveBytes:undefined},{sourceCoverage:{complete:false,scannedFiles:1,scannedBytes:1,skippedFiles:0}}]) {
+    assert.throws(()=>projection(result({...row,...changed}),pin));
+  }
 });

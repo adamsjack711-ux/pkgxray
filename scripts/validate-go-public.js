@@ -44,7 +44,9 @@ function projection(result, pin) {
   const artifacts = (result.artifacts || []).filter(row => row.ecosystem === "Go" || row.name === pin.name);
   if (artifacts.length !== 1 || artifacts[0].name !== pin.name || artifacts[0].version !== pin.version) throw new Error("Missing exact Go artifact result");
   const row = artifacts[0];
+  if (row.ecosystem !== "Go") throw new Error("Wrong artifact ecosystem");
   if (row.expectedH1 !== pin.archiveH1 || (row.checksumStatus === "verified" && row.h1 !== pin.archiveH1)) throw new Error("Exact archive checksum binding missing");
+  if (row.goModChecksumStatus === "verified" && (row.expectedGoModH1 !== pin.goModH1 || row.goModH1 !== pin.goModH1)) throw new Error("Exact metadata checksum binding missing");
   const fields = ["name", "version", "ecosystem", "status", "checksumStatus", "sourceStatus", "identityStatus", "archiveBytes", "expectedH1", "h1", "sha256", "expectedGoModH1", "goModH1", "goModChecksumStatus"];
   const artifact = Object.fromEntries(fields.filter(key => row[key] !== undefined).map(key => [key, row[key]]));
   for (const [key, allowed] of Object.entries({ status: ["verified", "review", "failed"], checksumStatus: ["verified", "not-verified", "mismatch"],
@@ -59,6 +61,11 @@ function projection(result, pin) {
   artifact.sourceCoverage = coverage(row.sourceCoverage); artifact.publisherAuthenticated = false;
   if (artifact.status === "verified" && (artifact.checksumStatus !== "verified" || artifact.identityStatus !== "matched")) throw new Error("Incomplete artifact cannot be counted verified");
   if (artifact.status === "verified" && (artifact.goModChecksumStatus !== "verified" || artifact.expectedGoModH1 !== pin.goModH1 || artifact.goModH1 !== pin.goModH1)) throw new Error("Selected metadata checksum was not verified");
+  if (artifact.status === "verified" && (!["completed","partial"].includes(artifact.sourceStatus) ||
+      !/^[a-f0-9]{64}$/.test(artifact.sha256 || "") || !Number.isSafeInteger(artifact.archiveBytes) || artifact.archiveBytes < 1 ||
+      typeof row.sourceCoverage?.complete !== "boolean" ||
+      ["scannedFiles","scannedBytes","skippedFiles"].some(key=>!Number.isSafeInteger(row.sourceCoverage[key])||row.sourceCoverage[key]<0) ||
+      (artifact.sourceStatus === "completed") !== row.sourceCoverage.complete)) throw new Error("Verified artifact observation is incomplete");
   const findingCounts = {};
   for (const finding of result.report?.findings || []) {
     const key = `${finding.severity}:${finding.category}`;
