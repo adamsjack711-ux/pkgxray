@@ -41,8 +41,11 @@ read parent workspaces, or model ambient `GOWORK`/toolchain effects.
 When a complete sibling `go.sum` is available, exact path/version matches add
 `checksumRecordPresent` and `archiveChecksumPresent` metadata to requirements.
 The `goInventory` ledger separates requirements, checksum candidates and unmatched
-checksum entries. Presence is an association only; neither hash values nor actual
-artifacts are verified. Unmatched/stale checksum records are not queried when
+checksum entries. Exact archive and `/go.mod` h1 assertions are retained separately;
+conflicting assertions for one artifact kind remove that module/version candidate.
+Presence is an association only; default scans do not verify hash values or actual
+artifacts. The opt-in Go artifact path below verifies a selected subset.
+Unmatched/stale checksum records are not queried when
 `go.mod` is the selected dependency source.
 
 Explicit `go.sum` scans, and project roots without a discovered `go.mod`, retain
@@ -183,8 +186,8 @@ A `verified` checksum establishes consistency with package-controlled lock data,
 not publisher authentication or harmless behavior. The overall dependency
 coverage retains `graphResolved: false`, `checksumsVerified: false` and
 `sourceArtifactsScanned: false`; selected crate outcomes do not establish those
-claims for the complete project. Go h1 checksums, replacement/workspace graphs,
-private sources, native behavior, dependency execution and publisher attestations
+claims for the complete project. Replacement/workspace graphs, private sources,
+native behavior, dependency execution and publisher attestations
 remain unverified. All semantic REVIEW holds remain mandatory and existing BLOCK
 findings cannot be cleared by Jev.
 
@@ -197,6 +200,78 @@ Offline validation:
 
 ```sh
 node --test test/cargo-artifacts.test.js test/rust-go-scan.test.js test/jev-review.test.js
+```
+
+## Opt-in Go module artifact verification
+
+The same `verifyArtifacts: true` option now inspects supported exact public Go
+module candidates. An explicit `go.sum` target retains **checksum-inventory**
+scope, not selected-graph scope. A `go.mod` target uses only exact matching
+checksum records for its supported minimum-requirement candidates; stale/unmatched
+records, replaced and excluded requirements are not downloaded. Malformed or
+conflicting checksum inventories, unsupported `go.mod` grammar and local
+`go.work` prevent the affected artifact acquisition. Metadata-only `/go.mod`
+records without an archive h1 are visible holds and never trigger a zip download.
+
+Only exact HTTPS `proxy.golang.org/<escaped module>/@v/<escaped version>.zip`
+paths are requested. Uppercase path/version characters use Go's `!lowercase`
+escaping. Credentials, queries, alternate proxies, ports, URL variants,
+private/reserved DNS addresses and redirects are rejected. Ambient GOPROXY,
+GOPRIVATE, Go caches, VCS credentials and toolchain settings are not consulted.
+A module using an unsupported redirect remains incomplete; there is no fallback
+to source control or a different proxy. No Go tool, compiler or target program runs.
+
+The existing strict ZIP32 decoder checks CRC, bounds, unsafe/nonportable paths,
+links/special modes, collisions, overlapping members and inconsistent headers.
+This adapter additionally requires the exact unescaped module/version archive
+prefix and a conservative ASCII member-path subset. Nested or case-aliased
+`go.mod` is rejected. Explicit directory entries are unsupported: the reused
+decoder omits them, while Go HashZip includes their names in its hash. They are
+therefore rejected before accepting a computed checksum instead of silently
+hashing a different representation. ZIP64, unsupported ZIP metadata and formats
+stay REVIEW.
+
+The h1 checksum follows the official
+[Go Hash1/HashZip algorithm](https://github.com/golang/mod/blob/master/sumdb/dirhash/hash.go):
+full archive paths are sorted by UTF-8 bytes, each file contributes its SHA-256
+hex digest, two spaces, full path and newline; SHA-256 of the concatenated summary
+is base64 encoded with the `h1:` prefix. This is a **content hash**, distinct from
+the separately recorded zip-byte SHA-256. Member order and compression do not
+affect h1. See the official [module zip restrictions](https://go.dev/ref/mod#zip-files).
+
+No source is accepted until the archive h1 matches. A supported root `go.mod`
+must then declare the exact module identity. Its conservative parser is not full
+Go configuration evaluation; absent manifests, legacy synthesized manifests,
+unsupported directives or ambiguous identity remain holds. If a separate
+`/go.mod` assertion is present, Hash1 of embedded `go.mod` is checked too;
+`expectedGoModH1`, `goModH1` and `goModChecksumStatus` distinguish that result from
+archive `expectedH1`, `h1` and `checksumStatus`. Either checksum mismatch adds a
+blocking integrity finding and withholds all that module's source. No checksum
+database signature or publisher identity is authenticated.
+
+Accepted bounded text uses `go/<module>@<version>/<relative path>` provenance
+keys, with a collision-free alternate namespace when needed. Credential paths,
+binary/non-UTF-8 files, unsupported members and source limits remain omissions.
+Native Go execution, cgo, build flags and the resolved dependency graph are not
+modeled. All installation holds persist; optional Jev sampling cannot clear
+static BLOCK or authorize installation.
+
+Go defaults/hard ceilings are five artifact candidates, 8 MiB compressed each,
+64 MiB expanded/2,000 members each, the reused decoder's 4-MiB member cap and
+200:1 expansion ratio, 256 KiB per collected source file, and 200 source files /
+8 MiB collected text. Cargo and Go share the five-candidate, collected-text and
+15-second phase budgets; Cargo candidates precede Go in a mixed project.
+Decoder CPU work is bounded by archive limits; this is not an OS-level CPU or
+RSS sandbox. Trusted callers may lower limits through `artifactOptions`.
+
+Per-module records expose archive/metadata checksum, identity and source statuses.
+`artifactCoverage.goChecksumsVerified` requires all eligible candidates' archive
+assertions and any supplied metadata assertions to verify; partial checks remain
+explicit. Full graph checks in `dependencyCoverage` remain false. Real public
+control testing and independent/adjudicated malicious labels are separate work.
+
+```sh
+node --test test/go-artifacts.test.js test/rust-go-scan.test.js test/cargo-artifacts.test.js
 ```
 
 Primary format reference: [Cargo registry index/download/checksum format](https://doc.rust-lang.org/cargo/reference/registry-index.html).
