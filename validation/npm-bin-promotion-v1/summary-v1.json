@@ -75,7 +75,11 @@
     "stderr": "",
     "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
     "nodeExecutable": "/opt/homebrew/bin/node",
-    "nodeExecutableSha256": "f023ca4cc73074018b8085e846c8f46fc175f923d6349708e9af2e3cef76af59"
+    "nodeExecutableSha256": "f023ca4cc73074018b8085e846c8f46fc175f923d6349708e9af2e3cef76af59",
+    "nodeVersions": [
+      "v26.8.2"
+    ],
+    "hostPlatform": "darwin local developer smoke, not managed Linux runner proof"
   },
   "baseline": {
     "passed": 6,
@@ -115,8 +119,8 @@
     "No p95 performance credit: acceptance workload differs from frozen100dependency performance workload"
   ],
   "reproduction": [
-    "HOME=\"$(mktemp -d)\" node ci/npm-bin-promotion-v1/probe.cjs /ABS/NEW/candidate.json",
-    "HOME=\"$(mktemp -d)\" PKGXRAY_PROBE_SOURCE=/ABS/TO/SOURCE788 node ci/npm-bin-promotion-v1/probe.cjs /ABS/NEW/baseline.json"
+    "env -i PATH=\"$PATH\" HOME=\"$(mktemp -d)\" node ci/npm-bin-promotion-v1/probe.cjs /ABS/NEW/candidate.json",
+    "env -i PATH=\"$PATH\" HOME=\"$(mktemp -d)\" PKGXRAY_PROBE_SOURCE=/ABS/TO/SOURCE788 node ci/npm-bin-promotion-v1/probe.cjs /ABS/NEW/baseline.json"
   ],
   "timingP95": null
 }
