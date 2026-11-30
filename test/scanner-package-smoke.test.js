@@ -6,7 +6,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { EventEmitter } = require('node:events');
 const { PassThrough } = require('node:stream');
-const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, mcpSmokeMode, offlineGuardSource, MODULES } = require('../scripts/validate-scanner-package');
+const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, assertWorkflowSecretMcpEnvironment, mcpSmokeMode, offlineGuardSource, MODULES } = require('../scripts/validate-scanner-package');
 test('inherited worker boundary still logs caught attempts after SDK offline initialization', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-guard-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
@@ -100,4 +100,9 @@ test('workflow secret MCP assertions require fresh policy, medium fact, exact co
   for (const mutate of [row=>row.sourceCoverage.workflowSecretFlows.matchedChains=0,row=>row.sourceCoverage.workflowSecretFlows.secretAvailabilityResolved=true,row=>row.sourceCoverage.workflowSecretFlows.runtimeBindingsVerified=true,row=>row.sourceCoverage.workflowSecretFlows.executionObserved=true,row=>row.report.findings[0].severity='high',row=>row.report.findings=[],row=>row.allowed=true,row=>row.installationApproval=true,row=>row.assessment.installationAuthorized=true,row=>row.assessment.authorization.explicitOverride=true]) {
     const changed=structuredClone(base);mutate(changed);assert.throws(()=>assertWorkflowSecretMcp(changed,authorizationFor),{code:'mcp-workflow-secret'});
   }
+});
+
+test('workflow secret MCP child requires absent key and key-file environment before spawning', () => {
+  assert.equal(assertWorkflowSecretMcpEnvironment({PKGXRAY_JEV_REVIEW:'0'}), true);
+  for (const env of [{}, {PKGXRAY_JEV_REVIEW:'1'}, {PKGXRAY_JEV_REVIEW:'0',TYPESAFE_API_KEY:'test-only'}, {PKGXRAY_JEV_REVIEW:'0',TYPESAFE_API_KEY:''}, {PKGXRAY_JEV_REVIEW:'0',PKGXRAY_JEV_KEY_FILE:'/inert/never-read'}, Object.assign(Object.create({TYPESAFE_API_KEY:'inherited-test-only'}),{PKGXRAY_JEV_REVIEW:'0'})]) assert.throws(() => assertWorkflowSecretMcpEnvironment(env), {code:'mcp-mode-env'});
 });

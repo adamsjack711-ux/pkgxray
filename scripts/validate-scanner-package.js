@@ -88,6 +88,10 @@ function mcpSmokeMode(surface, options = {}) {
   if (!['skills', 'shell-stage', 'workflow-secret'].includes(mode) || (surface === 'actions' ? mode === 'skills' : surface !== 'skills' || mode !== 'skills')) throw fail('mcp-mode');
   return mode;
 }
+function assertWorkflowSecretMcpEnvironment(env) {
+  if (!env || typeof env !== 'object' || Array.isArray(env) || env.PKGXRAY_JEV_REVIEW !== '0' || 'TYPESAFE_API_KEY' in env || 'PKGXRAY_JEV_KEY_FILE' in env) throw fail('mcp-mode-env');
+  return true;
+}
 function assertWorkflowSecretMcp(result, authorizationFor) {
   const coverage = result.sourceCoverage?.workflowSecretFlows;
   if (coverage?.matchedChains !== 1 || coverage.secretAvailabilityResolved !== false || coverage.runtimeBindingsVerified !== false || coverage.executionObserved !== false ||
@@ -97,7 +101,7 @@ function assertWorkflowSecretMcp(result, authorizationFor) {
 }
 async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, surface = 'skills', additionalMarkers = [], expectedQuotedVariableStages = 0, options = {}) {
   const mode = mcpSmokeMode(surface, options);
-  if (mode === 'workflow-secret' && env.PKGXRAY_JEV_REVIEW !== '0') throw fail('mcp-mode-env');
+  const credentialEnvironmentAbsent = mode === 'workflow-secret' ? assertWorkflowSecretMcpEnvironment(env) : false;
   const authorizationFor = mode === 'workflow-secret' ? require(path.resolve(path.dirname(entrypoint), '../src/approval-policy')).authorizationFor : null;
   const checkedRedaction = response => { const result = assertRedacted(response, marker); for (const extra of additionalMarkers) assertRedacted(response, extra); return result; };
   const child = spawn(process.execPath, [...args, entrypoint], { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -139,7 +143,7 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     const denied = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', jevReview: 'live' } });
     if (denied.error?.code !== -32602) throw fail('mcp-jev-operator-gate');
     return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface, verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, previewStaticReportUnchanged: true, previewAuthorizationUnchanged: true, installationAuthorized: false, jevLiveDenied: true,
-      ...(mode === 'workflow-secret' ? { mode, workflowSecretTemplateMatched: true, matchedChains: 1, secretAvailabilityResolved: false, runtimeBindingsVerified: false, executionObserved: false, freshAuthorizationVerified: true, secretNameAbsent: true, endpointAbsent: true, operatorReviewEnabled: false, jevLiveDeniedBeforeModel: true } : {}),
+      ...(mode === 'workflow-secret' ? { mode, workflowSecretTemplateMatched: true, matchedChains: 1, secretAvailabilityResolved: false, runtimeBindingsVerified: false, executionObserved: false, freshAuthorizationVerified: true, secretNameAbsent: true, endpointAbsent: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
       ...(mode === 'shell-stage' ? { fileStagedEnvelopeMatched: true, quotedVariableStages: expectedQuotedVariableStages, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
   } finally { clearTimeout(timer); child.stdin.destroy(); child.kill('SIGKILL'); await new Promise(resolve => { if (child.exitCode !== null || child.signalCode !== null) resolve(); else child.once('close', resolve); }); }
 }
@@ -441,8 +445,11 @@ async function runSmoke(options = {}) {
       { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-file-stage') }, path.join(snapshot, 'actions-file-stage'), sample.stagedEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.stagedDecodedMarker, 'staged-fixture.py']);
     const mcpActionsVariable = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
       { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-variable-stage') }, path.join(snapshot, 'actions-variable-stage'), sample.variableEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.variableDecodedMarker, 'variable-staged-fixture.py', 'stage_output'], 1);
+    const workflowSecretEnv = { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-workflow-secret') };
+    delete workflowSecretEnv.TYPESAFE_API_KEY;
+    delete workflowSecretEnv.PKGXRAY_JEV_KEY_FILE;
     const mcpWorkflowSecret = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
-      { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-workflow-secret') }, path.join(snapshot, 'actions-workflow-secret'),
+      workflowSecretEnv, path.join(snapshot, 'actions-workflow-secret'),
       'COPY=', Math.min(20000, remaining()), 'actions', ['INERT_REQUEST_TOKEN', 'https://receiver.invalid/request'], 0, { mode: 'workflow-secret' });
     const proofDriver = path.join(temp, 'actions-proof-driver.cjs');
     await fs.writeFile(proofDriver, `(${actionsProofCase.toString()})(${JSON.stringify({ candidate, root: path.join(snapshot, 'actions-proof'), ...sample.gitProofFixture, marker: sample.marker })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-actions-proof-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
@@ -477,5 +484,5 @@ async function runSmoke(options = {}) {
     return record;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
-module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, mcpSmokeMode, offlineGuardSource, MODULES };
+module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, assertWorkflowSecretMcpEnvironment, mcpSmokeMode, offlineGuardSource, MODULES };
 if (require.main === module) Promise.resolve().then(() => runSmoke(parseArgs(process.argv.slice(2)))).then(result => process.stdout.write(JSON.stringify(result, null, 2) + '\n')).catch(error => { process.stderr.write(JSON.stringify({ passed: false, error: /^[a-z-]+$/.test(error.code || '') ? error.code : 'smoke-failed' }) + '\n'); process.exitCode = 1; });
