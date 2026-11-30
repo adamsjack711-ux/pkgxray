@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "stage": "PREPARED_UNSELECTED local cooperative publication; no selected build authorization",
+  "cases": [
+    {
+      "id": "GP001",
+      "mutation": "trusted broker performs actual no-replace move then throws EIO",
+      "expected": "GENERATION_CONTEXT_INVALID; exact moved-root identity/mode/inventory restored, no receipt and no build authorization"
+    },
+    {
+      "id": "GP002",
+      "mutation": "trusted broker throws EIO before mutation",
+      "expected": "original error; exact original-root identity/mode/inventory preserved, no receipt and no build authorization"
+    },
+    {
+      "id": "GP003",
+      "mutation": "trusted broker moves actual root then places foreign original-path directory and throws EIO",
+      "expected": "GENERATION_CONTEXT_INVALID; restore only identity-proved moved root; foreign original-path inode/mode/bytes untouched; no receipt or build authorization"
+    },
+    {
+      "id": "GP004",
+      "mutation": "trusted broker removes actual source to separate owned quarantine and places foreign directories at both potential paths then throws EIO",
+      "expected": "GENERATION_CONTEXT_INVALID; neither foreign directory chmodded; no receipt/build authorization; owned quarantine retained for explicit recovery"
+    }
+  ]
+}
