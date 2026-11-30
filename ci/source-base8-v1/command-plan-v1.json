@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "freezeOrder": "Exact staticcapture.py command plan frozen AFTER existingreadonly3command capture, BEFORE strengthened publication/log controls; originalraw438 and original15expectedcases unchanged.",
+  "wrapperSha256": "2051c3f699c5c73632ee1efc2ab30fcd71dc96181d4677f5078d08e645163022",
+  "commands": [
+    {
+      "label": "byte",
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/source-base8-v1/verify.py",
+        "--storage-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+        "--runtime-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+        "--reports-index",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/source-base8-v1/reports-index-v1.json",
+        "--snapshot-directory",
+        "{bundle}/byte-readset-v1",
+        "--output",
+        "{bundle}/byte-recheck-v1.json"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "requiredSources": [
+        "capture.py",
+        "verify.py"
+      ]
+    },
+    {
+      "label": "six",
+      "argv": [
+        "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/source-base8-v1/collect-six.mjs",
+        "--storage-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+        "--runtime-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+        "--checks-directory",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/source-base8-v1/check-aliases",
+        "--output-directory",
+        "{bundle}/six-v1",
+        "--readset-directory",
+        "{bundle}/six-readset-v1"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "requiredSources": [
+        "capture.py",
+        "collect-six.mjs",
+        "read-tracker.mjs"
+      ]
+    },
+    {
+      "label": "two",
+      "argv": [
+        "/opt/homebrew/Cellar/node/26.8.2/bin/node",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/source-base8-v1/compile-engineering.mjs",
+        "--storage-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+        "--runtime-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+        "--reports-index",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/source-base8-v1/reports-index-v1.json",
+        "--byte-check",
+        "{bundle}/byte-recheck-v1.json",
+        "--checks-directory",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/source-base8-v1/check-aliases",
+        "--optional-check",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/source-base8-v1/check-aliases/optional.json",
+        "--output-directory",
+        "{bundle}/two-v1",
+        "--readset-directory",
+        "{bundle}/two-readset-v1"
+      ],
+      "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+      "requiredSources": [
+        "capture.py",
+        "compile-engineering.mjs",
+        "read-tracker.mjs"
+      ]
+    }
+  ]
+}
