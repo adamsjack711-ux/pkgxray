@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "contractId": "citation-origin-controls-v1.3",
+  "frozenBeforeCorrectiveSourceEdits": true,
+  "originalControlsUnchanged": true,
+  "scope": "Additive benign static metadata-origin controls, never execute inspected source; no new classification labels",
+  "cases": [
+    {
+      "id": "ORIGIN-MANY-LEGIT-FLAGS",
+      "fixture": "calibration/malicious/advisory-ascii-smuggling-injection",
+      "variant": "10000validEnglandemoji-flags+LF+originalfixtureREADME+LF+1000validflags",
+      "expected": "resolved",
+      "coordinateInvariant": "Only the original hidden payload positions plus exact UTF16 prefix shift; all legitimate flags excluded from every span/operation",
+      "complexityInvariant": "Sorted ignored intervals processed by monotonic cursor (linear scan); no per-codepoint all-interval search, no wallclock threshold claim"
+    }
+  ]
+}

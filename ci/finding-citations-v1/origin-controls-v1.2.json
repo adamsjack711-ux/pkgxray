@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "contractId": "citation-origin-controls-v1.2",
+  "frozenBeforeCorrectiveSourceEdits": true,
+  "originalControlsUnchanged": true,
+  "scope": "Additive benign static metadata-origin controls, never execute inspected source; no new classification labels",
+  "cases": [
+    {
+      "id": "ORIGIN-COMPUTED-GLOBAL-WRITE",
+      "source": "globalThis['at'+'ob']=()=> 'benign'; atob('Ly5zc2gvaWRfcnNh')",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-OBJECT-HELPER-ESCAPE",
+      "source": "const holder={decoder:Buffer}; holder.decoder.from=()=>({toString(){return 'benign'}}); Buffer.from('Ly5zc2gvaWRfcnNh','base64').toString()",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    }
+  ]
+}
