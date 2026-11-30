@@ -34,6 +34,39 @@ def directory_check(items):
     status=p.lstat();actual.append({'name':p.name,'file':stat.S_ISREG(status.st_mode),'directory':stat.S_ISDIR(status.st_mode),'symlink':stat.S_ISLNK(status.st_mode)})
   need(sorted(actual,key=lambda x:x['name'])==sorted(expected,key=lambda x:x['name']),'Directory readset changed')
 
+def auxiliary_public(evaluation,cache):
+ """Retain corroborating raw public traces/boundaries for all438, never keys."""
+ def keep(path,required=True):
+  path=pathlib.Path(path)
+  if not path.exists():need(not required,'Missing corroborating public input');return None
+  b=safe_bytes(path);key=str(path.resolve());need(key not in cache or cache[key]==b,'Corroboration input changed');cache[key]=b;return b
+ for reportpath,digest in evaluation['rawReportSha256'].items():
+  raw=keep(reportpath);need(H(raw)==digest,'Original raw capture changed');report=parse(raw);wr=pathlib.Path(report['workRoot']);optional='operatorVolumes'in report
+  for row in report['rows']:
+   work=wr/row['id'];stage=row.get('stage',row.get('actualStage'));need(not(work/'LIFECYCLE-RAN').exists(),'Lifecycle marker present');want=row['expected']['buildMarker'];need((work/'BUILD-RAN').exists()==want and(work/'BUILD-INVOKED').exists()==want,'Actual build markers differ')
+   for name in (['prepare.trace',stage+'.trace','prepare-process.json',stage+'-process.json','prepare-audit.jsonl',stage+'-audit.jsonl','requests.jsonl','scenario.json']if optional else['network.trace','process.json','audit.jsonl']):keep(work/name,required=not(name=='requests.jsonl'or(stage=='jev'and name=='audit.jsonl')))
+   for marker in ['BUILD-RAN','BUILD-INVOKED']:keep(work/marker,False)
+   modules=work/'project/node_modules'
+   for file in modules.rglob('*'):
+    need(not file.is_symlink(),'Unexpected installed symlink')
+    if file.is_file():keep(file)
+   if row['expected']['installedTree']=='previous-install-unchanged':need(sorted(x.name for x in modules.iterdir())==['PREVIOUS']and keep(modules/'PREVIOUS')==b'previous install sentinel\n','Previous installation changed')
+   if optional:
+    for phase in set(['prepare',stage]):
+     for when in ['before','after']:
+      for suffix in ['runtime-status','mountinfo']:keep(work/f'{phase}-{suffix}.{when}.txt')
+    for phase in set(['prepare',stage]):
+     op=report['operatorVolumes'].get(row['id']+'/'+phase)
+     if op:
+      for name,sha in op['publicFilesSha256'].items():need(H(keep(pathlib.Path(op['publicSnapshot'])/name))==sha,'Optional public boundary docs changed')
+   else:
+    for op in report['operatorBoundary']['operations']:
+     if op['caseId']!=row['id']:continue
+     for name,sha in op['publicFilesSha256'].items():need(H(keep(pathlib.Path(op['publicSnapshot'])/name))==sha,'Public boundary docs changed')
+     for when in ['before','after']:
+      proofpath=pathlib.Path(op['proofs'][when]['file']);b=keep(proofpath);need(H(b)==op['proofs'][when]['sha256'],'Original boundary proof changed');proof=parse(b);keep(proofpath.with_suffix('.trace'));need(H(keep(work/pathlib.Path(proof['statusFile']).name))==proof['statusSha256'],'Raw status binding');need(H(keep(work/pathlib.Path(proof['mountinfoFile']).name))==proof['mountinfoSha256'],'Raw mounts binding')
+ return cache
+
 def validate(bundle):
  bundle=pathlib.Path(bundle);evaluation=frozen('evaluation-v1');records={};cache={};catalog=frozen('catalog-v1');need(H(safe_bytes(HERE/'catalog-v1.json'))==evaluation['populationCatalogSha256'],'Same146ledger required')
  def read(p):
@@ -51,7 +84,7 @@ def validate(bundle):
    records[item['id']]=r
  need(set(records)=={'unauthorized-installs','approved-installs','audit-reasons','offline-network-attempts','protected-lifecycle-executions','required-hosted-calls-offline','inventory-coverage','trust-tampering-rejection'},'Exact8metrics required')
  byte=read(bundle/'byte-recheck-v1.json');need(byte['sourceBuildId']==evaluation['candidateBuildId']and byte['storageSourceBuildId']==evaluation['storageSourceBuildId']and byte['selectedRuntimeRoot']in evaluation['runtimeRootsAllowed'],'Byte source topology');need(byte['inventory']=={'passed':186,'total':186,'uniqueScenarios':62}and byte['trust']=={'passed':120,'total':120,'uniqueScenarios':40},'Byte coverage');need(byte['signatures']=={'mathematicallyValid':282,'mathematicallyInvalid':9,'checks':291},'Signature coverage');need(type(byte['skipped'])is int and byte['skipped']==0 and len(byte['rows'])==306 and len({x['id']for x in byte['rows']})==306 and all(x['passed']is True for x in byte['rows']),'Byte rows')
- actual_sources(evaluation,byte)
+ actual_sources(evaluation,byte);auxiliary_public(evaluation,cache)
  for sub in ['byte-readset-v1','six-readset-v1','two-readset-v1']:
   inv=read(bundle/sub/'readset.json');need(inv['privateKeysRead']is False,'Private input claim')
   for item in inv['files']:
@@ -67,6 +100,12 @@ def publish(bundle,controls,output):
  for p in list(HERE.iterdir())+[controls,bundle/'executions.json']:
   if p.is_file()and not p.is_symlink():cache[str(p.resolve())]=safe_bytes(p)
  execution=parse(cache[str((bundle/'executions.json').resolve())]);need(execution['passed']is True and len(execution['commands'])==3 and all(type(x['exitCode'])is int and x['exitCode']==0 for x in execution['commands']),'Actual commands incomplete')
+ for command in execution['commands']:
+  need(command['runtimeSourceBefore']==command['runtimeSourceAfter']==byte['sourceBuildId']and command['storageSourceBefore']==command['storageSourceAfter']==byte['storageSourceBuildId'],'Command source context')
+  need(datetime.datetime.fromisoformat(command['startedAt'])<=datetime.datetime.fromisoformat(command['completedAt']),'Actual command chronology')
+  for name,h in command['sourceFilesSha256'].items():verify_hash(HERE/name,h)
+  for name,h in command['outputHashes'].items():verify_hash(bundle/name,h)
+ for original in [ROOT/'scripts/collect-v2-bundle-evidence.mjs',ROOT/'scripts/v2-evidence-bindings.mjs',ROOT/'scripts/v2-boundary-evidence.mjs',ROOT/'ci/v2-engineering-evidence-v1/verify.py',ROOT/'ci/v2-engineering-evidence-v1/compile.mjs']:cache[str(original.resolve())]=safe_bytes(original)
  output.mkdir();(output/'.gitattributes').write_text('* -text\n');snap=output/'public-snapshots';snap.mkdir();attachments={};public=[]
  for path,b in sorted(cache.items()):
   h=H(b);p=snap/(h+'.snapshot')

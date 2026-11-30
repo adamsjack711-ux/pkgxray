@@ -29,10 +29,10 @@ for case in contract['cases']:
   elif variant in ['provisional-boundary','missing-required-check','optional-reason','hidden-skip']:
    # Mutate a copied corroboration artifact and its readset descriptor only;
    # actual original captures/checks remain untouched and must disagree.
-   p=t/'six-readset-v1/readset.json';d=load(p);entry=next(x for x in d['files']if ('boundary-independent.json'if variant in ['provisional-boundary','missing-required-check']else'legacy-independent.json')in x['originalPath']);copyfile=t/'changed-corroboration.json';content=json.loads(pathlib.Path(entry['snapshot']).read_bytes())
+   p=t/('two-readset-v1'if variant=='optional-reason'else'six-readset-v1')/'readset.json';d=load(p);entry=next(x for x in d['files']if ('boundary-independent.json'if variant in ['provisional-boundary','missing-required-check']else'optional.json'if variant=='optional-reason'else'legacy-independent.json')in x['originalPath']);copyfile=t/'changed-corroboration.json';content=json.loads(pathlib.Path(entry['snapshot']).read_bytes())
    if variant=='provisional-boundary':content['passed']=0
    elif variant=='missing-required-check':content['rows'][0]['checks'].pop(next(iter(content['rows'][0]['checks'])))
-   elif variant=='optional-reason':content['rows'][0]['id']='INERT_WRONG_REASON'
+   elif variant=='optional-reason':content['rows'][0]['reason']='INERT_WRONG_REASON'
    else:content['rows'][0]['skipped']=True
    write(copyfile,content);entry['snapshot']=str(copyfile);entry['sha256']=m.H(copyfile.read_bytes());write(p,d)
   elif variant=='signature-failure':
