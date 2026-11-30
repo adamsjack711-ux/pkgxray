@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-explicit-not-covered-not-passed",
+  "entries": [
+    {
+      "id": "UL-01",
+      "feature": "Arbitrary uncooperative external readers during mutable multi-tree transaction",
+      "status": "outside-atomic-visibility-boundary",
+      "requiredMitigation": "Protected runner lease or immutable project generation; product cannot detect all external readers"
+    },
+    {
+      "id": "UL-02",
+      "feature": "Native macOS/Windows; Linux x64/musl and other Node/npm releases",
+      "status": "unsupported-unmeasured",
+      "requiredMitigation": "Separate target-specific contract/real runner evidence"
+    },
+    {
+      "id": "UL-03",
+      "feature": "npm workspace wildcard grammar beyond reviewed bounded subset",
+      "status": "pending-pinned-npm-reference-and-root-scope-approval",
+      "requiredMitigation": "Freeze grammar/reference fixtures before product implementation; do not infer support from glob library"
+    },
+    {
+      "id": "UL-04",
+      "feature": "Same-manifest optional override collisions, npm aliases, overrides, bundled dependencies, shrinkwrap, Git/file/workspace: protocols",
+      "status": "explicitly-unsupported-in-initial-proposal",
+      "requiredMitigation": "Preserve current refusal; separate contracts before widening"
+    },
+    {
+      "id": "UL-05",
+      "feature": "Node engines/engineStrict, packageManager/devEngines semantic constraints",
+      "status": "explicitly-unsupported-until-separate-strict-policy-contract",
+      "requiredMitigation": "Defined constraints must not silently turn into warnings"
+    },
+    {
+      "id": "UL-06",
+      "feature": "Authenticated changes/PR graph projection for new workspace model",
+      "status": "not-claimed-by-installer-workspace-support",
+      "requiredMitigation": "Separate signed-observation graph/version contract"
+    },
+    {
+      "id": "UL-07",
+      "feature": "Power-loss/storage corruption/double I/O failure during rollback",
+      "status": "recovery-boundary-not-guaranteed-visible-restoration",
+      "requiredMitigation": "Retain exact backups/journal, block builds, validate recovery; no hardware durability claim"
+    },
+    {
+      "id": "UL-08",
+      "feature": "Dependency proof as first-party source/build trust or package harmlessness",
+      "status": "never-claimed",
+      "requiredMitigation": "Independent first-party source selection/authorization and sandboxed configured build"
+    },
+    {
+      "id": "UL-09",
+      "feature": "Any actual baseline/candidate outcome or performance",
+      "status": "not-measured",
+      "requiredMitigation": "Root-approved future harness, same frozen cases, source-bound three clean repeats"
+    }
+  ]
+}

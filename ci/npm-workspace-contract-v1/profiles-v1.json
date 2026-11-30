@@ -1,0 +1,1666 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-before-any-implementation-or-measurement",
+  "coordinateScheme": "Project-relative POSIX paths, exact case; manifest maps are declarations, physical registry/link maps are explicit independent oracles",
+  "profiles": [
+    {
+      "id": "WP01",
+      "description": "Single workspace, registry dependency hoisted",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP02",
+      "description": "Two workspaces share one exact registry artifact",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/lib"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/lib/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/lib/node_modules"
+      ]
+    },
+    {
+      "id": "WP03",
+      "description": "Conflicting registry versions create workspace-local node_modules",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^2.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "location": "packages/lib/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "2.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "packages/lib/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^2.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/lib"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/lib/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/lib/node_modules"
+      ]
+    },
+    {
+      "id": "WP04",
+      "description": "All workspace registry dependencies nested; root contains links only",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP05",
+      "description": "Root dependency plus three workspace-local versions",
+      "members": [
+        {
+          "path": "packages/a",
+          "manifest": {
+            "name": "fixture-a",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^2.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/b",
+          "manifest": {
+            "name": "fixture-b",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^3.0.0"
+            }
+          }
+        },
+        {
+          "path": "tools/c",
+          "manifest": {
+            "name": "fixture-c",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^4.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "location": "packages/a/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "2.0.0"
+          }
+        },
+        {
+          "location": "packages/b/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "3.0.0"
+          }
+        },
+        {
+          "location": "tools/c/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "4.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-a": "packages/a",
+        "node_modules/fixture-b": "packages/b",
+        "node_modules/fixture-c": "tools/c"
+      },
+      "edgeOracle": [
+        {
+          "from": "",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/a",
+          "to": "packages/a/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^2.0.0"
+        },
+        {
+          "from": "packages/b",
+          "to": "packages/b/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^3.0.0"
+        },
+        {
+          "from": "tools/c",
+          "to": "tools/c/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^4.0.0"
+        }
+      ],
+      "rootDependencies": {
+        "leaf": "^1.0.0"
+      },
+      "rootWorkspaces": [
+        "packages/a",
+        "packages/b",
+        "tools/c"
+      ],
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/a/package.json",
+        "packages/b/package.json",
+        "tools/c/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/a/node_modules",
+        "packages/b/node_modules",
+        "tools/c/node_modules"
+      ]
+    },
+    {
+      "id": "WP06",
+      "description": "Registry package nested below workspace-local registry parent",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "dependencies": {
+              "child": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "packages/app/node_modules/leaf/node_modules/child",
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/leaf",
+          "to": "packages/app/node_modules/leaf/node_modules/child",
+          "name": "child",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP07",
+      "description": "Scoped workspace and scoped workspace-local registry package",
+      "members": [
+        {
+          "path": "apps/web",
+          "manifest": {
+            "name": "@fixture/web",
+            "version": "1.0.0",
+            "dependencies": {
+              "@fixture/leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "apps/web/node_modules/@fixture/leaf",
+          "manifest": {
+            "name": "@fixture/leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/@fixture/web": "apps/web"
+      },
+      "edgeOracle": [
+        {
+          "from": "apps/web",
+          "to": "apps/web/node_modules/@fixture/leaf",
+          "name": "@fixture/leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "apps/web"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "apps/web/package.json"
+      ],
+      "managedRoots": [
+        "apps/web/node_modules",
+        "node_modules"
+      ]
+    },
+    {
+      "id": "WP08",
+      "description": "Workspace-to-workspace semver edge",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "fixture-lib": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/lib",
+          "name": "fixture-lib",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/lib"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/lib/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/lib/node_modules"
+      ]
+    },
+    {
+      "id": "WP09",
+      "description": "Finite workspace cycle plus registry leaf",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "fixture-lib": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "dependencies": {
+              "fixture-app": "^1.0.0",
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/lib",
+          "name": "fixture-lib",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "packages/app",
+          "name": "fixture-app",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/lib"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/lib/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/lib/node_modules"
+      ]
+    },
+    {
+      "id": "WP10",
+      "description": "Workspace development dependency installed, registry dev metadata excluded",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "devDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "devDependencies": {
+              "not-installed": "^9.0.0"
+            }
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "devDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP11",
+      "description": "Required peer resolves sibling in workspace parent context",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0",
+              "host": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "peerDependencies": {
+              "host": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "packages/app/node_modules/host",
+          "manifest": {
+            "name": "host",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/host",
+          "name": "host",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/leaf",
+          "to": "packages/app/node_modules/host",
+          "name": "host",
+          "kind": "peerDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP12",
+      "description": "Required peer uses root ancestor context",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "peerDependencies": {
+              "host": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "node_modules/host",
+          "manifest": {
+            "name": "host",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "",
+          "to": "node_modules/host",
+          "name": "host",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/leaf",
+          "to": "node_modules/host",
+          "name": "host",
+          "kind": "peerDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootDependencies": {
+        "host": "^1.0.0"
+      },
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP13",
+      "description": "Required peer is bound first-party workspace host",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/host",
+          "manifest": {
+            "name": "host",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "peerDependencies": {
+              "host": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/host": "packages/host"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/leaf",
+          "to": "packages/host",
+          "name": "host",
+          "kind": "peerDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/host"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/host/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/host/node_modules"
+      ]
+    },
+    {
+      "id": "WP14",
+      "description": "Optional peer absent is explicitly non-required",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "peerDependencies": {
+              "host": "^1.0.0"
+            },
+            "peerDependenciesMeta": {
+              "host": {
+                "optional": true
+              }
+            }
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "absentOptionalPeers": [
+        {
+          "from": "node_modules/leaf",
+          "name": "host"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP15",
+      "description": "Optional peer present must satisfy exact locked target",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0",
+              "host": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "peerDependencies": {
+              "host": "^1.0.0"
+            },
+            "peerDependenciesMeta": {
+              "host": {
+                "optional": true
+              }
+            }
+          }
+        },
+        {
+          "location": "packages/app/node_modules/host",
+          "manifest": {
+            "name": "host",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/host",
+          "name": "host",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/leaf",
+          "to": "packages/app/node_modules/host",
+          "name": "host",
+          "kind": "peerDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP16",
+      "description": "Complete optional subtree under workspace",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "dependencies": {
+              "child": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "packages/app/node_modules/child",
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/leaf",
+          "to": "packages/app/node_modules/child",
+          "name": "child",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP17",
+      "description": "Required and optional sharing across members",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/lib"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/lib/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/lib/node_modules"
+      ]
+    },
+    {
+      "id": "WP18",
+      "description": "Peers and optional packages combined",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "peerDependencies": {
+              "host": "^1.0.0"
+            },
+            "optionalDependencies": {
+              "child": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "node_modules/host",
+          "manifest": {
+            "name": "host",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "location": "node_modules/child",
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "",
+          "to": "node_modules/host",
+          "name": "host",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "node_modules/leaf",
+          "to": "node_modules/host",
+          "name": "host",
+          "kind": "peerDependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "node_modules/leaf",
+          "to": "node_modules/child",
+          "name": "child",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootDependencies": {
+        "host": "^1.0.0"
+      },
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP19",
+      "description": "Applicable platform optional is required present",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "os": [
+              "linux"
+            ],
+            "cpu": [
+              "arm64"
+            ],
+            "libc": [
+              "glibc"
+            ]
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP20",
+      "description": "Nonmatching platform optional has approved archive but no install",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "os": [
+              "darwin"
+            ],
+            "cpu": [
+              "arm64"
+            ]
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [
+        "packages/app/node_modules/leaf"
+      ],
+      "excludedReason": "TARGET_ARTIFACT_EXCLUDED",
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP21",
+      "description": "Platform-ineligible requiredness defeated by shared required edge",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "os": [
+              "linux",
+              "!darwin"
+            ],
+            "cpu": [
+              "arm64"
+            ],
+            "libc": [
+              "glibc"
+            ]
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/lib"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/lib/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/lib/node_modules"
+      ]
+    },
+    {
+      "id": "WP22",
+      "description": "Workspace declaration wildcard expanded to exact catalog",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/*"
+      ],
+      "expandedCatalog": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    },
+    {
+      "id": "WP23",
+      "description": "Multiple member paths and nested declared first-party directory",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/app/tools/helper",
+          "manifest": {
+            "name": "fixture-helper",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^2.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "location": "packages/app/tools/helper/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "2.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-helper": "packages/app/tools/helper"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/tools/helper",
+          "to": "packages/app/tools/helper/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^2.0.0"
+        }
+      ],
+      "rootWorkspaces": [
+        "packages/app",
+        "packages/app/tools/helper"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/app/tools/helper/package.json"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules",
+        "packages/app/tools/helper/node_modules"
+      ]
+    },
+    {
+      "id": "WP24",
+      "description": "First-party and registry bins with relative safe links",
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            },
+            "bin": {
+              "fixture-app": "cli.js"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0",
+            "bin": {
+              "fixture-leaf": "cli.js"
+            }
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "firstPartyBinInputs": [
+        "packages/app/cli.js"
+      ],
+      "expectedBinLinks": [
+        "node_modules/.bin/fixture-app",
+        "packages/app/node_modules/.bin/fixture-leaf"
+      ],
+      "rootWorkspaces": [
+        "packages/app"
+      ],
+      "rootDependencies": {},
+      "firstPartyInputBinding": [
+        "package.json",
+        "packages/app/package.json",
+        "packages/app/cli.js"
+      ],
+      "managedRoots": [
+        "node_modules",
+        "packages/app/node_modules"
+      ]
+    }
+  ]
+}
