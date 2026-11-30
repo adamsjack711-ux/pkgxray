@@ -103,6 +103,10 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   A bounded Go source reader recognizes a narrow whole-environment-to-HTTP POST
   chain under ordinary standard-library semantics. Its separate coverage ledger
   does not establish compilation, reachability or completed network activity.
+  Supported local root Cargo build-source references share collection limits;
+  unresolved or refused targets stay explicit gaps. Artifact admission remains
+  narrower, with omitted custom targets held for review. Native source context
+  cannot suppress independently selected Go evidence.
   No build tools or target code execute.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
 - **VSIX updates:** reuses the existing offline comparison core on a before/after
@@ -181,6 +185,10 @@ truncated Go proof exclusions. The subsequent
 [Cargo build-source checkpoint](../validation/cargo-build-sources-2026-11-29/README.md)
 records scoped native references, language-context isolation and the
 seventeen-module, eleven-case package smoke.
+The [known-advisory integration check](../validation/cargo-known-advisory-2026-11-29/README.md)
+tests live Cargo identity lookup separately from payload detection. The
+[malicious-case metadata feasibility check](../validation/cargo-malicious-feasibility-2026-11-29/README.md)
+retains three unresolved candidates as not run, with no source acquired.
 
 The [npm-style testing ladder](../validation/testing-ladder-2026-11-29/README.md)
 also records 30 surface fixtures, the existing adversarial/former-holdout gates,
