@@ -18,7 +18,7 @@ function clipAround(value, index, radius = 90) {
     .replace(/\s+/g, " ").trim().slice(0, 180);
 }
 
-function inspectRuntimeLoaders({ file, code, normalized, normChanged, isInstallTime }) {
+function inspectRuntimeLoaders({ file, code, normalized, normChanged, isInstallTime, originFor }) {
   const findings = [];
   if (normChanged) {
     let match = !GLOBAL_EVAL_CALL_RE.test(code) && GLOBAL_EVAL_CALL_RE.exec(normalized);
@@ -30,6 +30,9 @@ function inspectRuntimeLoaders({ file, code, normalized, normChanged, isInstallT
     if (match) findings.push({
       severity: "high", category: "concealed-runtime-execution", file: file.path,
       snippet: clipAround(normalized, match.index),
+      ...(originFor ? { origin: originFor(value => shape === "a computed global eval call"
+        ? value === "eval" || /(?:globalThis|global|window|self)\s*\[\s*['"]eval['"]/.test(value)
+        : value.includes("child_process"), "concealed-executor", shape === "a computed global eval call" ? "global-eval" : "child-process") } : {}),
       rationale: `Static de-obfuscation revealed ${shape}. Concealing the executor or privileged module name while immediately invoking it is a high-confidence loader shape.`
     });
   }

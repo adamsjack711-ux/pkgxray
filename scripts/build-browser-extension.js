@@ -27,7 +27,7 @@ const extracted = INLINED.map((name) => {
 
 // Inline pure CommonJS modules in isolated scopes; the vendored parser keeps
 // its original MIT notice and exposes only its exports to the flow engine.
-const pureModules = ['vendor/acorn/acorn', 'shell-flows', 'flow-analysis', 'sensitive-flows', 'execution-graph', 'credential-targets', 'runtime-loaders', 'ip-policy-data', 'http-call-facts'];
+const pureModules = ['vendor/acorn/acorn', 'shell-flows', 'flow-analysis', 'sensitive-flows', 'execution-graph', 'credential-targets', 'portable-sha256', 'citation-origins', 'runtime-loaders', 'ip-policy-data', 'http-call-facts'];
 const vendorLicense = fs.readFileSync(path.join(root, 'src/vendor/acorn/LICENSE'), 'utf8');
 const pureBundle = '/* Bundled Acorn 8.18.0 — MIT license\n' + vendorLicense + '\n*/\n' + pureModules.map(name => {
   const text = fs.readFileSync(path.join(root, 'src', name + '.js'), 'utf8');
@@ -37,7 +37,7 @@ const pureBundle = '/* Bundled Acorn 8.18.0 — MIT license\n' + vendorLicense +
     ? 'const Buffer = { byteLength: value => new TextEncoder().encode(value).byteLength };\n' : '';
   return `pure[${JSON.stringify('./' + name)}] = (() => { const module = {exports:{}}; const exports = module.exports; const require = key => pure[key];\n${adapter}${text}\nreturn module.exports; })();`;
 }).join('\n');
-const supportedImports = new Set(['./sensitive-flows', './flow-analysis', './execution-graph', './credential-targets', './runtime-loaders', './ip-policy-data', './http-call-facts', './attestation']);
+const supportedImports = new Set(['./sensitive-flows', './flow-analysis', './execution-graph', './credential-targets', './runtime-loaders', './ip-policy-data', './http-call-facts', './citation-origins', './attestation']);
 for (const match of source.matchAll(/^const .* = require\("([^"\n]+)"\);$/gm)) {
   if (!supportedImports.has(match[1])) throw new Error(`Unbundled auditor dependency: ${match[1]}`);
 }
@@ -57,6 +57,8 @@ const withoutExports = source
     () => "const { withoutBlockListData } = pure['./ip-policy-data'];\n")
   .replace(/^const \{ directHttpCalls \} = require\("\.\/http-call-facts"\);\n/gm,
     () => "const { directHttpCalls } = pure['./http-call-facts'];\n")
+  .replace(/^const \{ createCitationOrigins \} = require\("\.\/citation-origins"\);\n/gm,
+    () => "const { createCitationOrigins } = pure['./citation-origins'];\n")
   .replace(
     /^const \{ compareProvenanceToRepository \} = require\("\.\/attestation"\);\n/m,
     () => `// Inlined from src/attestation.js (pure, browser-safe):\n${extracted.join("\n\n")}\n`

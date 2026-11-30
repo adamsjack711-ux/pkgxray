@@ -8,7 +8,7 @@ def main():
  a=argparse.ArgumentParser();a.add_argument('--source',required=True);a.add_argument('--label',required=True);v=a.parse_args();source=call(['git','rev-parse',v.source+'^{commit}'],cwd=ROOT,text=True).stdout.strip();out=ROOT/'validation/finding-citations-v1'/v.label;out.mkdir(parents=True);os.chmod(out,0o777)
  for name in ['population-v1.json','resolution-rules-v1.json','unit-declarations-v1.json']:
   raw=(HERE/name).read_bytes();assert sha(raw)==(HERE/(name+'.sha256')).read_text().split()[0],'Frozen citation expectation changed'
- pop=json.loads((HERE/'population-v1.json').read_text());assert source in [pop['sourceRuntimeBaseline'],pop['sourceRuntimeCandidate']]
+ pop=json.loads((HERE/'population-v1.json').read_text());assert re.fullmatch('[a-f0-9]{40}',source),'Exact local source commit required' # Frozen source refs are historical comparisons, not a ban on explicitly selected future candidates.
  work=pathlib.Path(tempfile.mkdtemp(prefix='citation-'+v.label+'-',dir=pathlib.Path.home()/'.cache/pkgxray-optional-acceptance'));scanner=work/'scanner';inputs=work/'inputs';scanner.mkdir();inputs.mkdir()
  subprocess.run(['tar','-xf','-','-C',str(scanner)],input=call(['git','archive',source,'src','bin','package.json','components/compose'],cwd=ROOT).stdout,check=True)
  for item in pop['inputs']:

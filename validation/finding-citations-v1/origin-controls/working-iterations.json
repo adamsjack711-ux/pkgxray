@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pre-freeze development checks, not final committed Linux acceptance",
+  "baselineFalseProjectionReports": [
+    "decoder-baseline-v1.1.json",
+    "decoder-baseline-v1.2.json",
+    "decoder-baseline-v1.4.json",
+    "decoder-baseline-v1.5.json"
+  ],
+  "retainedDiagnostics": [
+    "../working-diagnostic-1.json",
+    "../working-diagnostic-2.json",
+    "../working-diagnostic-3.json"
+  ],
+  "developmentFailures": [
+    {
+      "stage": "CI helper escape guard syntax check",
+      "reason": "Uncommitted parenthesis error while mirroring guard; corrected before focused pass or runtime freeze"
+    },
+    {
+      "stage": "working diagnostic invocation",
+      "reason": "Candidate-3 payload files are in stable engineering worktree; relative new-worktree path ENOENT; rerun with original absolute retained root, no outcomes changed"
+    }
+  ],
+  "finalWorkingFocused": {
+    "passed": 44,
+    "total": 44,
+    "skipped": 0,
+    "log": "final-working-focused.log"
+  },
+  "general": {
+    "passed": 1527,
+    "total": 1532,
+    "failed": 0,
+    "skipped": 5,
+    "log": "working-general.log",
+    "skipScope": "Existing environment-dependent skips; not citation acceptance cases"
+  },
+  "lint": "passed syntax, dependency policy, version synchronization, browser parity",
+  "limitations": "Static standard-intrinsic projections, not runtime execution/value proof. Observed supported-helper writes/shadowing/escapes refused; unknown/budget/ambiguity remains unsupported. No external detection accuracy or quality claim."
+}

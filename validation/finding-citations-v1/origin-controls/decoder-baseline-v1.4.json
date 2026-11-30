@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "stage": "Before Buffer returned/prototype escape correction",
+  "passed": 0,
+  "total": 2,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ORIGIN-BUFFER-PROTOTYPE-ESCAPE",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 103,
+        "sourceSha256": "5831c6939462920b2b040ae8a5107fd3f8fe8ff6f3929641fd7276dee7e4af68",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 52,
+            "end": 103,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 52,
+            "end": 103,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "base64-utf8",
+              "start": 52,
+              "end": 103,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 64,
+              "end": 82,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-RETURNED-BUFFER-ESCAPE",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 134,
+        "sourceSha256": "12b4f1df37ff3175476c4d19aa776cccdf1577d8772ad973d1105be876f593d3",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 83,
+            "end": 134,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 83,
+            "end": 134,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "base64-utf8",
+              "start": 83,
+              "end": 134,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 95,
+              "end": 113,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

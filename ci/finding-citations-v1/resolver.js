@@ -1,5 +1,6 @@
 'use strict';
 // Citation resolution only. Never changes a finding, verdict or explanation.
+const {verify:verifyProjection}=require('./projection-proof');
 const crypto=require('node:crypto'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const NS={NPM_METADATA:'npmMetadata',GITHUB_METADATA:'githubMetadata',VULNERABILITY_INTELLIGENCE:'knownVulnerabilities',ATTESTATION:'provenanceAttestation',NPM_VS_GITHUB:'npmVsGithubDiff'};
 const esc=s=>s.replace(/~/g,'~0').replace(/\//g,'~1');
@@ -27,6 +28,7 @@ function executionAnchor(finding,evidence,parse){
 function resolve(finding,evidence,options={}){
  const fail=(reason,extra={})=>({resolved:false,reason,...extra});const snippet=finding.snippet;if(typeof snippet!=='string'||!snippet.trim())return fail('SNIPPET_MISSING');
  const execution=executionAnchor(finding,evidence,options.parse);if(execution){const startLine=line(execution.text,execution.start),endLine=line(execution.text,execution.end-1);if(finding.line!==undefined&&(!Number.isInteger(finding.line)||finding.line<startLine||finding.line>endLine))return fail('DECLARED_LINE_MISMATCH');return{resolved:true,reason:'RESOLVED_ORIGINAL_SOURCE',kind:'original-source',file:execution.file,originalTextSha256:sha(execution.text),startOffsetUtf16:execution.start,endOffsetUtf16:execution.end,startLine,endLine,projection:'original-acorn-call-at-explicit-execution-index',method:execution.method,target:execution.target,targetTextSha256:execution.targetTextSha256,matchedOriginalSha256:sha(execution.text.slice(execution.start,execution.end)),scannerSuppliedLine:finding.line??null};}
+ if(finding.origin?.status==='resolved'){const source=files(evidence).filter(f=>f.file===finding.file);return source.length===1?verifyProjection(finding,source[0].text,options):fail('SOURCE_FILE_MISSING');}
  const candidates=files(evidence).filter(f=>f.file===finding.file);if(candidates.length>1)return fail('AMBIGUOUS_ORIGINAL_RANGE');
  if(candidates.length){const{file,text}=candidates[0];let ranges=matches(text,snippet),kind='RESOLVED_ORIGINAL_SOURCE',projection='identity',start,end;
   if(ranges.length>1)return fail('AMBIGUOUS_ORIGINAL_RANGE');

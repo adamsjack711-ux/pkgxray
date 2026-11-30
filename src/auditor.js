@@ -7,6 +7,12 @@ const { compareProvenanceToRepository } = require("./attestation");
 const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("./credential-targets");
 const { inspectRuntimeLoaders } = require("./runtime-loaders");
 const { directHttpCalls } = require("./http-call-facts");
+const { createCitationOrigins } = require("./citation-origins");
+const citationTrackers = new WeakMap();
+function citationOrigins(file) {
+  if (!citationTrackers.has(file)) citationTrackers.set(file, createCitationOrigins(file, { decodeBase64: decodeBase64Literal }));
+  return citationTrackers.get(file);
+}
 const { withoutBlockListData } = require("./ip-policy-data");
 
 const VERDICT_ORDER = {
@@ -1713,7 +1719,8 @@ function auditFiles(files, findings, evidence) {
       code: stripComments(content, file.path),
       normalized: stripComments(normalized, file.path),
       normChanged: normChanged && !suppressObfuscationHeuristics,
-      isInstallTime: isInstallTimeReferenced
+      isInstallTime: isInstallTimeReferenced,
+      originFor: (matches, kind, rule) => citationOrigins(file).expression(matches, kind, rule)
     }));
     inspectStagedDropper(file, content, findings, normalized, normChanged);
     inspectAlternateRuntime(file, content, lower, findings, normalized, normChanged);
@@ -3033,6 +3040,7 @@ function inspectCredentialAccess(file, content, lower, findings, hasBulkEnv, nor
           category: "credential-access",
           file: file.path,
           snippet: clipAround(normalized, nmatch.index),
+          origin: citationOrigins(file).expression(value => new RegExp(target.re.source, target.re.flags.replace(/[gy]/g, '')).test(JSON.stringify(value)), 'credential-path', target.label),
           rationale:
             `Reads or references ${target.label} near a filesystem read primitive — the path was assembled from split string fragments to evade static detection.`
         });
@@ -3307,6 +3315,7 @@ function inspectExecNetworkCombinations(file, content, lower, findings, hasBulkE
       category: "network-exfil-or-loader",
       file: file.path,
       snippet: hardcodedIp ? clip(hardcodedIp) : clip(highConfidenceDomain),
+      ...(!(file.content || '').includes(hardcodedIp || highConfidenceDomain) ? { origin: citationOrigins(file).expression(value => value.includes(hardcodedIp || highConfidenceDomain), 'network-destination', hardcodedIp ? 'public-ip' : 'curated-domain') } : {}),
       rationale:
         "Code reaches a hardcoded public IP, paste, webhook, or callback destination from a file that also has execution or outbound-network capability."
     });
@@ -3589,6 +3598,7 @@ function inspectConcealedInjection(file, isDoc, findings) {
       category: "injection-attempt",
       file: file.path,
       snippet: clip(smuggled ? `hidden text: ${smuggled}` : "invisible Unicode tag-block characters"),
+      ...(smuggled ? { origin: citationOrigins(file).encodedTags(smuggled) } : {}),
       rationale: smuggled
         ? `Invisible Unicode tag-block characters smuggle hidden text into the file (decodes to: "${clip(smuggled)}")${inj ? ", which reads as an instruction aimed at an AI agent" : ""}. Concealed text has no legitimate place in package source.`
         : "Invisible Unicode tag-block characters are present — a text-smuggling channel hidden from human readers."
@@ -3608,6 +3618,7 @@ function inspectConcealedInjection(file, isDoc, findings) {
           category: "injection-attempt",
           file: file.path,
           snippet: clip(`decoded: ${decoded.text}`),
+          origin: isDoc ? citationOrigins(file).encodedBase64(decoded.text) : { schemaVersion: 1, status: "unsupported", unit: "utf16", reason: "comment-offset-map-unavailable" },
           rationale: `A base64 blob ${isDoc ? "in the docs" : "in a code comment"} decodes to text that reads as an injected instruction ("${clip(decoded.text)}"). Encoding the prompt hides it from a human reading the package while an agent can still decode and act on it.`
         });
         break;
@@ -4493,7 +4504,15 @@ function renderMarkdown(report) {
     lines.push(
       `- **${finding.severity.toUpperCase()} - ${safe(finding.category)}** in \`${safe(finding.file)}\`: ${safe(finding.rationale)}`
     );
-    lines.push(`  Evidence: \`${safe(finding.snippet)}\``);
+    const origin = finding.origin;
+    const located = origin?.status === "resolved" && origin.unit === "utf16" && Array.isArray(origin.spans) && origin.spans.length > 0;
+    lines.push(`  Evidence${located ? " (derived view)" : ""}: \`${safe(finding.snippet)}\``);
+    if (located) {
+      for (const span of origin.spans) if ([span.start, span.end, span.startLine, span.endLine].every(Number.isSafeInteger) && span.start >= 0 && span.end > span.start && span.startLine > 0 && span.endLine >= span.startLine) {
+        lines.push(`  Original source: \`${safe(finding.file)}\`, lines ${span.startLine}–${span.endLine}, UTF-16 offsets ${span.start}–${span.end} (end exclusive).`);
+      }
+      lines.push(`  Projection: \`${safe(origin.projection?.kind || "unsupported")}\`. The displayed derived text is not a literal original-source excerpt.`);
+    } else if (origin?.status === "unsupported") lines.push(`  Original-source projection unavailable: \`${safe(origin.reason)}\`. No source line is inferred.`);
   }
 
   return lines.join("\n");

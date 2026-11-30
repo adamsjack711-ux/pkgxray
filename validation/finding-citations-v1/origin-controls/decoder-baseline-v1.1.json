@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "stage": "Frozen v1.1 before corrective source edits; prototype only",
+  "factoryFileSha256": "0dee27ebe1727da78d8c02a6539fbd8bab71e783fae83355f9e3f54b77d05fe8",
+  "checkerFileSha256": "42f114c45d664f8359fbeb58974cee4fcc42a8ffb2a1cb2a855cedb5710df7e9",
+  "passed": 2,
+  "total": 8,
+  "failed": 6,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ORIGIN-URI-RESERVED",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 29,
+        "sourceSha256": "00d27ddba5a1e1ec67ccf31909c776aba4be35f665f4006c8676ae2097867919",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 0,
+            "end": 29,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 0,
+            "end": 29,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "percent-decode",
+              "start": 0,
+              "end": 29,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 10,
+              "end": 28,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-COMPONENT-MALFORMED",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 44,
+        "sourceSha256": "1a7b1529a6d95226ecb47171d51a4f90c5fa5a4f3c25de2d3114dea1f49124f7",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 0,
+            "end": 44,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 0,
+            "end": 44,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "percent-decode",
+              "start": 0,
+              "end": 44,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 19,
+              "end": 43,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-ATOB-REASSIGNED",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 47,
+        "sourceSha256": "06fb6d5f1c4541141907118bafd27074be4df719cee4c26fb399e15cea297502",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 23,
+            "end": 47,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 23,
+            "end": 47,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "base64-utf8",
+              "start": 23,
+              "end": 47,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 28,
+              "end": 46,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-BUFFER-METHOD-REASSIGNED",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 104,
+        "sourceSha256": "555c49c5a8337896cd54a1944b0c80803eefab62fc8330711a899769bb4a7a81",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 53,
+            "end": 104,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 53,
+            "end": 104,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "base64-utf8",
+              "start": 53,
+              "end": 104,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 65,
+              "end": 83,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-ATOB-NONASCII",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 28,
+        "sourceSha256": "dce7d05101c6283d6307d26dff15c94ba2170931fe959c3c0a85ef49320bc8af",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 0,
+            "end": 28,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "base64-utf8",
+              "start": 0,
+              "end": 28,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 5,
+              "end": 27,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-COMPONENT-VALID",
+      "expected": "resolved",
+      "actual": "resolved",
+      "passed": true,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 38,
+        "sourceSha256": "09415d15428cc9789ddc2506893773c9e998518d254e683a3640422e9272f7fa",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 0,
+            "end": 38,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 0,
+            "end": 38,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "percent-decode",
+              "start": 0,
+              "end": 38,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 19,
+              "end": 37,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-URI-VALID",
+      "expected": "resolved",
+      "actual": "resolved",
+      "passed": true,
+      "ciAccepted": false,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 16,
+        "sourceSha256": "bca21e6682d24397372342979f169dee5fbd9f5d0a7c9b73c8ece902a986f76a",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 0,
+            "end": 16,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 0,
+            "end": 16,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "percent-decode",
+              "start": 0,
+              "end": 16,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 10,
+              "end": 15,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ORIGIN-UNESCAPE-UPPER-U",
+      "expected": "unsupported",
+      "actual": "resolved",
+      "passed": false,
+      "ciAccepted": true,
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 34,
+        "sourceSha256": "48b49b87d70de41ead392554dda2715cdfafc25ef82b0d4319d4e528e32db3c3",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 0,
+            "end": 34,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "credential-path",
+          "partial": false,
+          "markerRule": "ssh-private-key",
+          "root": {
+            "start": 0,
+            "end": 34,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "percent-decode",
+              "start": 0,
+              "end": 34,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 9,
+              "end": 33,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
