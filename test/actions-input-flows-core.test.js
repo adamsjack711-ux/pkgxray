@@ -157,6 +157,49 @@ test("BigInt nested in modeled JSON cannot bypass stringify failure through an u
  for(const object of [`{token:${secret},n:1}`,`{token:${secret},nested:{n:'1'}}`,`[${secret},{nested:[1]}]`])assert.deepEqual(roles(run(`fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify(${object})});`,{origin:"secret-context"})),["request-body"]);
 });
 
+test("symbolic transformed predicates retain an explicit relation gap while known truth invariants stay exact",()=>{
+ for(const source of [
+  cp+`const value=${input};let launch=function(){};if(value.trim())launch=cp.exec;if(!value.trim())launch(value);`,
+  cp+`const text=${input}.trim();if(text)cp.exec(text);`,
+  `const value=${secret};const text=JSON.stringify(value);if(text===undefined)fetch('https://example.invalid/inert',{method:'POST',body:value});`,
+  `const value=${secret};const text=JSON.stringify(value);if(typeof text==='undefined')fetch('https://example.invalid/inert',{method:'POST',body:value});`
+ ]){const r=run(source,{origin:"secret-context"});noFacts(r);gap(r,"unknown-transform");}
+ for(const expression of [`'fixed'+${input}`,`JSON.stringify({value:${input}})`,`JSON.stringify([${input}])`]){const dead=run(cp+`if(!(${expression}))cp.exec(${input});`);noFacts(dead);assert.equal(dead.coverage.gapCounts['unknown-transform'],0);assert.deepEqual(roles(run(cp+`if(${expression})cp.exec(${input});`)),["shell-command"]);}
+ assert.deepEqual(roles(run(cp+`cp.exec(${input}.trim());`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`cp.exec(String(${input}));`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`if(!'   '.trim())cp.exec(${input});`)),["shell-command"]);
+});
+
+test("String and trim preserve command/header constraints, ByteString bounds and BigInt throws stay explicit",()=>{
+ const value=input,post=header=>`fetch('https://example.invalid/inert',{method:'POST',body:${secret},headers:{X:${header}}});`;
+ for(const expression of ["'\\u0100'","'\\ud800'",`('a\\nb'+${value}).trim()`,`String('a\\nb'+${value})`,`String('\\u0100'+${value})`,`('\\u00ff'+${value}).toUpperCase()`]){const r=run(post(expression),{origin:"secret-context"});noFacts(r);gap(r,"invalid-options");}
+ for(const expression of [`String('a\\0b'+${value})`,`('a\\0b'+${value}).trim()`,`String(('a\\0b'+${value}).trim())`]){const r=run(cp+`cp.exec(${expression});`);noFacts(r);gap(r,"invalid-overload");}
+ for(const source of [cp+`+1n;cp.exec(${input});`,cp+`-1n;cp.exec(${input});`,`fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify({n:-1n,token:${secret}})});`]){const r=run(source,{origin:"secret-context"});noFacts(r);gap(r,"unknown-transform");}
+ for(const header of ["'ascii'","'\\u00e9'","' ASCII '.trim()","'ABC'.toLowerCase()","JSON.stringify({value:'\\n'})"]){assert.deepEqual(roles(run(post(header),{origin:"secret-context"})),["request-body"],header);}
+ const jsonBody=run(`fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify({n:-1,token:'a\\0b'+${secret}})});`,{origin:"secret-context"});assert.deepEqual(roles(jsonBody),["request-body"]);
+ const heldJSONHeader=run(post(`JSON.stringify({value:${value}})`),{origin:"secret-context"});noFacts(heldJSONHeader);gap(heldJSONHeader,"invalid-options");
+});
+
+test("symbolic nullish/default splits hold and mixed truth/type guards cannot invent incompatible paths",()=>{
+ const value=`const value=${input};let launch=function(){};`;
+ for(const source of [cp+value+`value??(launch=cp.exec);if(value!==undefined)launch(value);`,cp+value+`function choose(x=(launch=cp.exec)){return x;}choose(value);if(value!==undefined)launch(value);`]){const r=run(source);noFacts(r);gap(r,"unknown-transform");}
+ for(const condition of ["undefined","null"]){assert.deepEqual(roles(run(cp+`let launch=function(){};${condition}??(launch=cp.exec);launch(${input});`)),["shell-command"]);}
+ noFacts(run(cp+`let launch=function(){};'present'??(launch=cp.exec);launch(${input});`));
+ assert.deepEqual(roles(run(cp+`let launch=function(){};function choose(x=(launch=cp.exec)){return x;}choose(undefined);launch(${input});`)),["shell-command"]);
+ noFacts(run(cp+`let launch=function(){};function choose(x=(launch=cp.exec)){return x;}choose('present');launch(${input});`));
+ for(const inner of ["value===undefined","typeof value==='undefined'","value===''"]){noFacts(run(cp+`const value=${input};if(value){if(${inner})cp.exec(${secret});}`));}
+ for(const inner of ["value!==undefined","typeof value==='string'"]){assert.deepEqual(roles(run(cp+`const value=${input};if(value){if(${inner})cp.exec(${secret});}`)),["shell-command"]);}
+ for(const source of [
+  cp+`const value=${input};if(typeof value==='string'&&value!==''){if(!value)cp.exec(${secret});}`,
+  cp+`const value=${input};if(!value){if(typeof value==='string'&&value!=='')cp.exec(${secret});}`,
+  cp+`const value=${input};const absent=value===undefined;if(value==='present'){if(absent)cp.exec(${secret});}`,
+  cp+`const value=${input};const isString=typeof value==='string';if(value===undefined){if(isString)cp.exec(${secret});}`
+ ])noFacts(run(source));
+ assert.deepEqual(roles(run(cp+`const value=${input};if(typeof value==='string'&&value!==''){if(value)cp.exec(${secret});}`)),["shell-command"]);
+ noFacts(run(cp+`const value=${input};if(!value){if(value==='nonempty')cp.exec(${secret});}`));
+ assert.deepEqual(roles(run(cp+`const value=${input};if(!value){if(value!==undefined)cp.exec(${secret});}`)),["shell-command"]);
+});
+
 test("captured Node request handles preserve body aliases, encoding and end-state without transport execution",()=>{
  for(const protocol of ["http","https"]){const source=`const net=require('node:${protocol}');const req=net.request('${protocol}://example.invalid/inert',{method:'POST'});const alias=req;alias.write(${secret},'utf8');req.end();`;assert.deepEqual(roles(run(source,{origin:"secret-context"})),["request-body"]);}
  noFacts(run(`const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST',headers:{Authorization:${secret}}});req.end('public');`,{origin:"secret-context"}));
