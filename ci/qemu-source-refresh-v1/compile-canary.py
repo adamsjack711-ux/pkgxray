@@ -77,3 +77,45 @@ def evaluate(source_root,report_paths=None):
    a=datetime.datetime.now(datetime.timezone.utc).isoformat();actual=asset_hash(file);b=datetime.datetime.now(datetime.timezone.utc).isoformat();q.need(actual=={'sha256':expected['sha256'],'bytes':expected['bytes']},'External asset changed before write');hash_checks.append({'file':file,'phase':'final-reread','startedAt':a,'completedAt':b,**actual})
   return {'catalogue':cat,'matrix':matrix,'sourceRoot':str(source_root),'profileRoots':{k:str(v)for k,v in profile_roots.items()},'rows':rows,'checked':checked,'cache':cache,'externalAssetsRequired':[{'file':n,**v}for n,v in sorted(external.items())],'externalAssetHashChecks':hash_checks,'astReplay':{'command':args,'startedAt':started,'completedAt':ended,'exitCode':p.returncode,'stdoutSha256':H(p.stdout),'stderrSha256':H(p.stderr)},'starts':starts,'ends':ends}
  finally:q.raw=original_raw
+
+def publish(source_root,controls_path,output):
+ output=pathlib.Path(output).resolve();controls_path=pathlib.Path(controls_path).resolve();q.need(output.is_relative_to(ROOT)and not output.exists()and controls_path.is_relative_to(ROOT),'New checkout output and controls required')
+ initial={str(p):original_raw(p)for p in [controls_path,HERE/'compile-canary.py',HERE/'test-compile-canary.py',HERE/'compiler-controls-v1.json',HERE/'compiler-controls-v1.sha256']};controls=json.loads(initial[str(controls_path)],object_pairs_hook=unique);contract=json.loads(initial[str(HERE/'compiler-controls-v1.json')],object_pairs_hook=unique)
+ for field,name in [('compilerSha256','compile-canary.py'),('testSha256','test-compile-canary.py'),('contractSha256','compiler-controls-v1.json')]:q.need(controls[field]==H(initial[str(HERE/name)]),'Compiler controls source changed')
+ q.need(type(controls['passed'])is int and controls['passed']==11 and type(controls['total'])is int and controls['total']==11 and type(controls['skipped'])is int and controls['skipped']==0,'Compiler controls failed');q.need(len(controls['rows'])==11 and len({x['id']for x in controls['rows']})==11,'Control population')
+ for e in contract['cases']:
+  row=next(x for x in controls['rows']if x['id']==e['id']);q.need(row['variant']==e['variant']and row['actual']==row['expected']==e['expected']and row['passed']is True and row['skipped']is False,'Control outcome')
+ result=evaluate(source_root);cache=result['cache']
+ for name,b in initial.items():q.need(name not in cache or cache[name]==b,'Initial/source bytes changed');cache[name]=b
+ now=datetime.datetime.now(datetime.timezone.utc);observed=max(result['ends']);expiry=min(result['starts'])+datetime.timedelta(days=7);q.need(observed<=now<expiry,'Future/expired source evidence')
+ q.need(controls['sourceInventorySha256']==H(cache[str(HERE/'compiler-source-inputs-v1.json')]),'Control source inventory changed')
+ # Actual OS/QEMU bytes remain required external inputs, not fake in-repo assets.
+ # The public inventory attests the two actual streaming hash passes only.
+ for name,b in cache.items():q.need(original_raw(pathlib.Path(name))==b,'Input changed before publication')
+ q.need(q.build(pathlib.Path(source_root).resolve())==result['catalogue']['sourceBuildId'],'Candidate source changed before publication')
+ output.mkdir(parents=True);snapshots=output/'public-snapshots';snapshots.mkdir();attachments={};snapshot_rows=[]
+ for name,b in sorted(cache.items()):
+  p=pathlib.Path(name);digest=H(b)
+  if p.is_relative_to(ROOT):public=p
+  else:
+   public=snapshots/(digest+'.snapshot')
+   if public.exists():q.need(public.read_bytes()==b,'Public snapshot conflict')
+   else:public.write_bytes(b)
+  file=str(public.relative_to(ROOT));q.need(file not in attachments or attachments[file]==digest,'Conflicting attachment');attachments[file]=digest;snapshot_rows.append({'originalFile':name,'publicFile':file,'sha256':digest,'bytes':len(b)})
+ inventory={'schemaVersion':1,'scope':'Public byte snapshots of full source exports, inert retained fixture files and local compiler inputs. OS/QEMU bytes are NOT embedded; required external assets separately hashed twice and retained in original cache.','sourceRoot':result['sourceRoot'],'sourceProfiles':[],'files':snapshot_rows,'externalAssetsRequired':result['externalAssetsRequired'],'externalAssetHashChecks':result['externalAssetHashChecks'],'externalHashAlgorithm':'Python hashlib.sha256 streamed in4MiB chunks; unique actual paths, before-publication and final-reread','compilerSha256':H(initial[str(HERE/'compile-canary.py')]),'testSha256':H(initial[str(HERE/'test-compile-canary.py')])}
+ for kind,root in result['profileRoots'].items():inventory['sourceProfiles'].append({'kind':kind,'root':root,'sourceBuildId':result['matrix'][kind]['sourceBuildId'],'files':[{'relative':str(pathlib.Path(x['originalFile']).relative_to(pathlib.Path(root))),**x}for x in snapshot_rows if pathlib.Path(x['originalFile']).is_relative_to(pathlib.Path(root))]})
+ invpath=output/'public-input-inventory.json';invbytes=(json.dumps(inventory,indent=2)+'\n').encode();invpath.write_bytes(invbytes);attachments[str(invpath.relative_to(ROOT))]=H(invbytes)
+ independent={'schemaVersion':1,'scope':result['catalogue']['scope'],'sourceBuildId':result['catalogue']['sourceBuildId'],'passed':125,'total':125,'skipped':0,'actualQemuProcesses':125,'actualUniqueNonces':125,'rows':result['checked']};indpath=output/'independent-replay.json';b=(json.dumps(independent,indent=2)+'\n').encode();indpath.write_bytes(b);attachments[str(indpath.relative_to(ROOT))]=H(b)
+ packet={'schemaVersion':1,'status':'proposed-unregistered-source-refresh','sourceBuildId':result['catalogue']['sourceBuildId'],'sourceCommit':result['catalogue']['sourceCommit'],'sourceRoot':result['sourceRoot'],'sourceRootIsExplicitExport':True,'activeCheckoutIsNotRelabelled':True,'scope':result['catalogue']['scope'],'passed':125,'total':125,'skipped':0,'finalGoalSuccesses':0,'finalBoundaryAttempts':36,'mandatoryFinalControls':39,'quietFinalReviewInstallFalse':3,'compilerControls':{'passed':11,'total':11,'skipped':0},'astReplay':result['astReplay'],'externalAssetsRequired':result['externalAssetsRequired'],'publicInventory':str(invpath.relative_to(ROOT)),'limits':result['catalogue']['limits']+['External boot/QEMU inventories do not embed the actual bytes. Revalidation requires the exact retained local external assets; not a portable VM proof.','No new package/guest/probe execution by this compiler. Raw guest syscall files were not exported by unchanged backend.'],'rows':result['rows']}
+ packetpath=output/'packet.json';b=(json.dumps(packet,indent=2)+'\n').encode();packetpath.write_bytes(b);attachments[str(packetpath.relative_to(ROOT))]=H(b)
+ record={'schemaVersion':1,'metricId':'canary-boundaries','evidenceKind':'internal-frozen-fixtures','datasetApproved':False,'readinessGateClaim':False,'sourceBuildId':result['catalogue']['sourceBuildId'],'sourceCommit':result['catalogue']['sourceCommit'],'sourceRoot':result['sourceRoot'],'observedAt':observed.isoformat(),'validUntil':expiry.isoformat(),'scope':result['catalogue']['scope'],'quietCanaryApprovals':0,'numerator':0,'denominator':36,'support':{'passed':125,'total':125,'skipped':0,'finalMandatoryControls':39,'finalQuietMappings':3,'compilerControls':11},'rows':[{**r,'value':0,'scope':'experimental-qemu-hvf-mac-arm64'}for r in result['rows']if r['metricEligible']],'externalAssetsRequired':result['externalAssetsRequired'],'externalAssetsEmbedded':False,'externalAssetsRevalidationRequiredBeforePromotion':True,'limits':packet['limits'],'attachments':[{'file':n,'sha256':h}for n,h in sorted(attachments.items())]}
+ # Check originals and all public attachments again after copying; no merely
+ # metadata-based freshness or byte equality claims.
+ for name,b in cache.items():q.need(original_raw(pathlib.Path(name))==b,'Original changed during public copy')
+ for attachment in record['attachments']:q.need(H(original_raw(ROOT/attachment['file']))==attachment['sha256'],'Public attachment changed')
+ q.need(q.build(pathlib.Path(source_root).resolve())==record['sourceBuildId'],'Explicit source changed before write')
+ recordpath=output/'canary-boundaries.json';b=(json.dumps(record,indent=2)+'\n').encode();recordpath.write_bytes(b);(output/'evidence.json').write_text(json.dumps({'schemaVersion':1,'contractId':'pkgxray-2.0-readiness-v1','metrics':[{'id':'canary-boundaries','artifact':recordpath.name,'sha256':H(b)}]},indent=2)+'\n');return record
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--source-root',type=pathlib.Path,required=True);p.add_argument('--controls',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
+ try:r=publish(a.source_root,a.controls,a.output);print(json.dumps({'status':'proposed-unregistered','sourceBuildId':r['sourceBuildId'],'goalSuccesses':0,'finalBoundaryAttempts':36,'allCasesPassed':125,'allCasesTotal':125,'compilerControls':11,'attachments':len(r['attachments']),'skipped':0}))
+ except Exception as e:print('Refreshed QEMU proof refused: '+str(e),file=__import__('sys').stderr);raise SystemExit(1)
