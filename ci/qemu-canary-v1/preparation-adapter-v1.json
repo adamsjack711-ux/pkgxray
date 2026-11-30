@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "contractId": "qemu-trusted-preparation-adapter-v1",
+  "freezeOrder": "Frozen before guarded network-host retry; no VM/sample measurement performed.",
+  "instrumenter": "ci/qemu-canary-v1/prepare-recorded.cjs",
+  "sha256": "01f9d575e4db94a151692527b24fc211e114de3a06e1cf0949f5fcf9ee151ef1",
+  "originalFailure": "Default legacy Docker build could not create bridge veth (Device does not exist), retained in validation/qemu-canary-v1/preparation/.",
+  "onlyInvocationChange": "Exact guarded trusted Docker build appends --network=host in Colima Linux VM. QEMU guest still noNIC/no shares/no realcredentials.",
+  "sourceAndAssertionsUnchanged": true,
+  "context": [
+    {
+      "file": "services/local-vm/Dockerfile",
+      "sha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1",
+      "bytes": 1446,
+      "baselineSha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1"
+    },
+    {
+      "file": "services/local-vm/vm-init",
+      "sha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f",
+      "bytes": 875,
+      "baselineSha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f"
+    },
+    {
+      "file": "services/local-vm/guest.mjs",
+      "sha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538",
+      "bytes": 1874,
+      "baselineSha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538"
+    },
+    {
+      "file": "services/resolver-worker/container/runner.mjs",
+      "sha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc",
+      "bytes": 16606,
+      "baselineSha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc"
+    },
+    {
+      "file": "services/resolver-worker/container/vm-probes.mjs",
+      "sha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058",
+      "bytes": 9178,
+      "baselineSha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058"
+    }
+  ],
+  "base": "node:24-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20",
+  "limitations": "Stock signed APT versions mutable; record resolved versions and actual boot bytes, no bitreproducibility claim."
+}
