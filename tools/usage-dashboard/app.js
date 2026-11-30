@@ -34,7 +34,7 @@ async function refresh() {
     put('known-tests-period', monitor ? `${monitor.start} – ${monitor.end} · ${monitor.confirmedRuns} verified successful runs` : 'Monitor history unavailable');
     put('manual-tests', manual ? (manual.since ? number(manual.today.responses) : 'Not recorded yet') : 'Unavailable');
     put('manual-tests-period', manual?.since ? `${manual.today.day} UTC request-start day · ${number(manual.today.attempts)} attempts, ${number(manual.today.responses)} hosted responses` : 'Use the local test connection to start recording');
-    put('test-coverage', monitor ? `${monitor.unclassifiedRuns} fetched workflow runs could not be attributed. ${monitor.complete ? 'Workflow history fits within the fetched window.' : 'History is incomplete: only the latest 100 runs were checked.'} Unmarked manual tests and other automation remain unclassified. Monitoring counts are not subtracted from Cloudflare estimates.` : 'Attribution is unavailable; this does not mean zero testing.');
+    put('test-coverage', monitor ? `${monitor.unclassifiedRuns} fetched workflow runs could not be attributed. ${monitor.complete ? 'Workflow history fits within the fetched window.' : 'History is incomplete: only the first page was checked.'} Unmarked manual tests and other automation remain unclassified. Monitoring counts are not subtracted from Cloudflare estimates.` : 'Attribution is unavailable; this does not mean zero testing.');
     put('test-url', location.origin + '/test/mcp');
     const days = npm?.downloads; const week = days?.slice(-7);
     put('npm-week', number(week?.reduce((s,d) => s + d.downloads, 0))); put('npm-month', number(days?.reduce((s,d) => s + d.downloads, 0)));
