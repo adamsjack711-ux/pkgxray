@@ -97,8 +97,8 @@ function renderJevReview(review) {
   // JSON quoting keeps source excerpts on one line; remove terminal control
   // and bidi characters as well. Escape Markdown delimiters from source data.
   const safe = value => JSON.stringify(String(value)).replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[<>&`*_\[\]]/g, c => `&#${c.charCodeAt(0)};`);
-  const lines = ["", "## Jev review (experimental, advisory only)",
-    "Static verdict, approval, promotion and exit code are unchanged.",
+  const lines = ["", review.gate ? "## Jev decision gate" : "## Jev review (experimental, advisory only)",
+    review.gate ? `Gate: ${review.gate.status}. Scores >= ${review.gate.threshold} or unavailable review require REVIEW; static BLOCK is preserved.` : "Static verdict, approval, promotion and exit code are unchanged.",
     `Status: ${review.status}. Model: ${review.requestedModel}.`,
     `Sampled ${review.selection.coveredBytes ?? review.selection.sampledBytes} unique bytes of ${review.selection.sourceBytes} supplied source bytes; ${review.selection.excerpts} excerpts. This is not complete package analysis.`,
     `Omitted: ${review.selection.omittedFiles} entire files and ${review.selection.omittedRanges ?? "unknown"} ranges. Sensitive files excluded: ${review.selection.excludedFiles ?? 0}. Secret detection is not complete.`];

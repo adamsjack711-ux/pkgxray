@@ -180,7 +180,6 @@ async function saveDecisions(lockPath, decisionsMap, { signal } = {}) {
 const ESC = "\x1b[";
 const RESET = `${ESC}0m`;
 const BOLD = `${ESC}1m`;
-const DIM = `${ESC}2m`;
 const RED = `${ESC}31m`;
 const YELLOW = `${ESC}33m`;
 const GREEN = `${ESC}32m`;
