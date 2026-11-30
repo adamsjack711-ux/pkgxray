@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "removed",
+      "location": "node_modules/@fixture/probe-8",
+      "before": {
+        "name": "@fixture/probe-8",
+        "version": "1.0.0",
+        "sourceSha256": "c71c3c42aea3da767d0e91bc9b14dc5ba45f3432984f92f5880eebf99755b5e4",
+        "integritySha256": "195ffab868e5f0fa7f6d09826d71c4e27aed8be7d37cd33bd9874be161394b8c"
+      },
+      "after": null
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/probe-8",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-8",
+        "version": "1.0.0",
+        "direct": true
+      },
+      "after": null
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-removed",
+      "change": "observed",
+      "location": "node_modules/@fixture/probe-8",
+      "beforeSha256": "fab36d787be719402458d47687086dcf32386c91e14715eb01a120e3201a4bfa",
+      "afterSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "reference": "before.lock.packages[\"node_modules/@fixture/probe-8\"]",
+      "count": 1,
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+  "inputSha256": {
+    "before": "212b37934e25e5077b74d3661fc9f8668f3c3505bfbcc1c8dd277561e5d183e8",
+    "after": "9234cd375a1c9e1dd6253d5ee96eb8d0f3710ee92c2317db3736a2e3f7b357dd"
+  },
+  "counts": {
+    "dependenciesBefore": 9,
+    "dependenciesAfter": 8,
+    "changes": 1,
+    "edgesBefore": 10,
+    "edgesAfter": 9,
+    "edgeChanges": 1,
+    "facts": 1
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "14ae5676e9f3defe43e4e8288061b57b86bcf0cf8f2c872e3a1b947ac9e1fb4d",
+    "after": "e650aa10cf62d042bf53d23db44d53d1cb1aa0ba745a5836ee9fc841dbe42a3d"
+  },
+  "scannerBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "GRAPH-N01",
+  "family": "lock-v2",
+  "expected": {
+    "exit": 3,
+    "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+    "snapshotWritten": false,
+    "installationApproved": false,
+    "networkAttempts": 0,
+    "lifecycleExecutions": 0,
+    "projectFilesChanged": false
+  },
+  "passed": true,
+  "skipped": false,
+  "producers": {
+    "before": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-N01/before-project",
+        "--archives",
+        "/output/GRAPH-N01/before-archives.json",
+        "--evidence",
+        "/output/GRAPH-N01/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-N01/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-N01/policy.json",
+        "--key",
+        "/tmp/graph-private-9NhkhV/GRAPH-N01/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-N01/before-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T02:48:17.609Z",
+      "completedAt": "2026-11-30T02:48:17.949Z",
+      "exit": 3,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "a4162adf464aa242fc43928fa250e61cb73379d699723091ca76e09f1ac166cc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "status": "unavailable",
+        "verdict": "review",
+        "reason": "UPDATE_SNAPSHOT_INPUT_INVALID",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "evidenceAuthenticated": false,
+        "changes": [],
+        "facts": [],
+        "limitations": [
+          {
+            "code": "UPDATE_SNAPSHOT_INPUT_INVALID"
+          }
+        ]
+      }
+    }
+  },
+  "snapshotWritten": false,
+  "projectBytesUnchanged": true,
+  "lifecycleAbsent": true
+}

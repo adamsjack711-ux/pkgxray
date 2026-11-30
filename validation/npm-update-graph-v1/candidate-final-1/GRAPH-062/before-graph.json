@@ -1,0 +1,66 @@
+{
+  "nodes": [
+    {
+      "location": "node_modules/@fixture/spine-2-0",
+      "name": "@fixture/spine-2-0",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-2-0/-/spine-2-0-1.0.0.tgz",
+        "integrity": "sha512-jnYBeEYx2qclrxABuHvnsZiG9TNlQZrPu+HqXzKfwUT58UcH1T4pKHKYwpJH0vSqZKsyNJjVwf4pRqNt35IvGA==",
+        "dependencies": {
+          "spine-2-1": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-2-1",
+      "name": "spine-2-1",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/spine-2-1/-/spine-2-1-1.0.0.tgz",
+        "integrity": "sha512-rmGIn/NKODtojVRq8fednAu7LwO2YzIQ47+2WlZd4U5vEzZAK+kdlz5IG8WXq5wsywMcPSqcx9g0vG7YcaO/Pg=="
+      }
+    },
+    {
+      "location": "node_modules/@fixture/probe-2",
+      "name": "@fixture/probe-2",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/probe-2/-/probe-2-1.0.0.tgz",
+        "integrity": "sha512-xawmgFJi9ZCNnzz+ffRBv+ETC17NIHmElo2qoXQKR34HRb+1RaUnUdAhMe//4hKr/xXF/DsSo2UMrt2CxBS1wA=="
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "node_modules/@fixture/spine-2-0",
+      "field": "dependencies",
+      "name": "spine-2-1",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-2-1",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "@fixture/probe-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/probe-2",
+      "version": "1.0.0",
+      "direct": true
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "@fixture/spine-2-0",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-2-0",
+      "version": "1.0.0",
+      "direct": true
+    }
+  ]
+}

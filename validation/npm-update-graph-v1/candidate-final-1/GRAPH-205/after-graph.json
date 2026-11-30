@@ -1,0 +1,110 @@
+{
+  "nodes": [
+    {
+      "location": "node_modules/spine-3-0",
+      "name": "spine-3-0",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/spine-3-0/-/spine-3-0-1.0.0.tgz",
+        "integrity": "sha512-im3Mrk0UL+sX6SsM7Q+6mF+77h/4Vxv3ydWyn6VzcDl+1aVaDrufsT1oegGBcwPLreipJZXC5JtvZ9E/Ps1q5A==",
+        "dependencies": {
+          "@fixture/spine-3-1": "^1.0.0",
+          "spine-3-2": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/@fixture/spine-3-1",
+      "name": "@fixture/spine-3-1",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-3-1/-/spine-3-1-1.0.0.tgz",
+        "integrity": "sha512-98p1yeAD9HaotXJpWOSDZ53/mohTIj2p83491MoqG/fv/rik47ZfW/TK1cC+fRLLVjT/ROIs74Z+IdtjXln07A==",
+        "dependencies": {
+          "spine-3-2": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-3-2",
+      "name": "spine-3-2",
+      "version": "1.0.1",
+      "entry": {
+        "version": "1.0.1",
+        "resolved": "https://registry.npmjs.org/spine-3-2/-/spine-3-2-1.0.1.tgz",
+        "integrity": "sha512-HgRZe0JJopraEb/0mLn/kOrxgA9xUsJCjcjjlL9d4GCcaOKpdy0vkJyGkUkEyB7rR9F2ZJU9f6Fl5NmTemQbKw==",
+        "dependencies": {
+          "probe-move": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/probe-move",
+      "name": "probe-move",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/probe-move/-/probe-move-1.0.0.tgz",
+        "integrity": "sha512-4fRi4pVI9BjSAABm3kkc3YQLWxSQBWxLtlqRD0EmWXoH4KwbjWvoC84EkZKRgPYARE0W1g05+TYRnz3gNPQnmg=="
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "node_modules/@fixture/spine-3-1",
+      "field": "dependencies",
+      "name": "spine-3-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-3-2",
+      "version": "1.0.1",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-3-0",
+      "field": "dependencies",
+      "name": "@fixture/spine-3-1",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-3-1",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-3-0",
+      "field": "dependencies",
+      "name": "spine-3-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-3-2",
+      "version": "1.0.1",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-3-2",
+      "field": "dependencies",
+      "name": "probe-move",
+      "spec": "^1.0.0",
+      "target": "node_modules/probe-move",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "spine-3-0",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-3-0",
+      "version": "1.0.0",
+      "direct": true
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "spine-3-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-3-2",
+      "version": "1.0.1",
+      "direct": true
+    }
+  ]
+}

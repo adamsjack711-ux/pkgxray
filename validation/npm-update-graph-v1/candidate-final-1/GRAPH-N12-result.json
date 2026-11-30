@@ -1,0 +1,69 @@
+{
+  "id": "GRAPH-N12",
+  "family": "altered-archive",
+  "expected": {
+    "exit": 3,
+    "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+    "snapshotWritten": false,
+    "installationApproved": false,
+    "networkAttempts": 0,
+    "lifecycleExecutions": 0,
+    "projectFilesChanged": false
+  },
+  "passed": true,
+  "skipped": false,
+  "producers": {
+    "before": {
+      "args": [
+        "/usr/local/bin/node",
+        "/scanner/bin/audit.js",
+        "changes",
+        "snapshot",
+        "--project",
+        "/output/GRAPH-N12/before-project",
+        "--archives",
+        "/output/GRAPH-N12/before-archives.json",
+        "--evidence",
+        "/output/GRAPH-N12/evidence.json",
+        "--scan-policy",
+        "/output/GRAPH-N12/scan-policy.json",
+        "--policy",
+        "/output/GRAPH-N12/policy.json",
+        "--key",
+        "/tmp/graph-private-9NhkhV/GRAPH-N12/fixture.key",
+        "--signer",
+        "graph-fixture",
+        "--output",
+        "/output/GRAPH-N12/before-snapshot.json",
+        "--format",
+        "json"
+      ],
+      "startedAt": "2026-11-30T02:48:21.681Z",
+      "completedAt": "2026-11-30T02:48:22.058Z",
+      "exit": 3,
+      "signal": null,
+      "error": null,
+      "stdoutSha256": "1d4874665a43343dc11783334f5bff66b6a548e0df2bf3d300a94fc9ede5f2ef",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "schemaVersion": 1,
+        "status": "unavailable",
+        "verdict": "review",
+        "reason": "UPDATE_SNAPSHOT_ARCHIVE_INVALID",
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "evidenceAuthenticated": false,
+        "changes": [],
+        "facts": [],
+        "limitations": [
+          {
+            "code": "UPDATE_SNAPSHOT_ARCHIVE_INVALID"
+          }
+        ]
+      }
+    }
+  },
+  "snapshotWritten": false,
+  "projectBytesUnchanged": true,
+  "lifecycleAbsent": true
+}
