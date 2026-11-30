@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "status": "local-candidate-tested-root-review-required",
+  "registrationApproved": false,
+  "readinessGateClaim": false,
+  "runtimeCommitTested": "29b08d5c4e93aff0f1bea84eb8673e957bf83254",
+  "sourceBuildIdBeforeAfter": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+  "baselineRuntimeCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "baselineRuntimeBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "isolatedBranch": "work/2.0-bin-link-verification",
+  "runtimeFilesChanged": [
+    "src/install.js"
+  ],
+  "originalFrozenContractSha256": "21c497986b6396e27bd66bc2f8b3febd6282bb8f448d771def65584598c9c9cf",
+  "frozenAdditionalContracts": {
+    "supplement-v1.1.json": "020b0f9ca27117b212bd4105eed4dd03689d32be1b62ad89d5aa75591afc20f5",
+    "scope-components-v1.json": "49d81dac2d139f45db4a77200154184111363058b43cdc87f840bc700b2fd804",
+    "npm-reference-v1.json": "104239c1000e749f0e4b0c67844da76f911783e021bd6cb029e4d95b5dc73c26"
+  },
+  "originalSame8": {
+    "baseline": {
+      "passed": 4,
+      "total": 8,
+      "positivePassed": 2,
+      "positiveTotal": 2,
+      "negativePassed": 2,
+      "negativeTotal": 6,
+      "skipped": 0
+    },
+    "candidate": {
+      "passed": 8,
+      "total": 8,
+      "positivePassed": 2,
+      "positiveTotal": 2,
+      "negativePassed": 6,
+      "negativeTotal": 6,
+      "skipped": 0
+    },
+    "measuredImprovement": "Four direct verifier false returns now refuse: undeclared alias, missingdeclaredcommand, extraalias, approved-but-wrongtarget. No approvedcase regression. Not unauthorized-install event counts."
+  },
+  "same30Supplement": {
+    "baseline": {
+      "tests": 30,
+      "pass": 12,
+      "fail": 18,
+      "skipped": 0,
+      "sha256": "cd3cefcbe9a1252681cb327babab02664e7b09824d129e3e6d154ef8a1e6f534",
+      "positivePassed": 10,
+      "positiveTotal": 10,
+      "negativePassed": 2,
+      "negativeTotal": 20
+    },
+    "candidate": {
+      "passed": 30,
+      "total": 30,
+      "positivePassed": 10,
+      "positiveTotal": 10,
+      "negativePassed": 20,
+      "negativeTotal": 20,
+      "skipped": 0
+    },
+    "interpretation": "Includes structuredreason assertions; baselinefailuredoesnotalwaysmean baselineacceptedunsafeinput. Positivesinclude scoped/nested/multibin/collision/legacyoptional."
+  },
+  "targetedExistingPlusSupplement": {
+    "tests": 124,
+    "pass": 123,
+    "fail": 0,
+    "skipped": 1,
+    "sha256": "5bfb60c03b429facef17267c61a447d88a36ee0019367d43aa7fc7def5e7b2f0"
+  },
+  "generalTests": {
+    "passed": 1557,
+    "total": 1562,
+    "failed": 0,
+    "skipped": 5,
+    "skippedNames": [
+      "proxies a real tarball from registry.npmjs.org",
+      "published README and reference commands work from a clean directory",
+      "enforced install explicitly rejects Windows instead of silently weakening checks",
+      "real Sigstore accepts signed historical bundle and rejects mutated signature and signer policy",
+      "held historical npm archive supplies signer policy from acquired package bytes"
+    ],
+    "skipScope": "Existing external/conditional tests; no paid/provider call enabled. Windowsnegative notapplicableonmacOS."
+  },
+  "lint": "passed",
+  "npmReference": {
+    "image": {
+      "Id": "sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+      "RepoDigests": [
+        "node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392"
+      ],
+      "Architecture": "arm64",
+      "Os": "linux"
+    },
+    "node": "v22.23.3",
+    "npm": "10.9.9",
+    "definedLayoutChecks": {
+      "passed": 6,
+      "total": 6
+    },
+    "separateObservation": {
+      "id": "BR-007",
+      "actualNpmExit": 0,
+      "links": {},
+      "interpretation": "npm accepts missingdeclaredtarget withoutlink; productstrictverifier intentionallyrefuses"
+    },
+    "scriptsMarkersAbsent": true,
+    "binOrPackagePayloadExecuted": false,
+    "networkMode": "none",
+    "networkSyscallsMeasured": false,
+    "scope": "Inert local file: archives for npm reference only; file: remains unsupported by product, no E2E acceptance credit"
+  },
+  "preservedIterations": [
+    "supplement-baseline-v1.tap:3/26 provisionalfixturefailure due noncanonicalmacOStmproot; exactrawlogretained",
+    "supplement-baseline-canonical-v1.tap:10/26 aftertest-onlycanonicalization;26expectationsunchanged",
+    "candidate-targeted-initial-v1.tap:99/99 beforeadditional scope-suffix controls",
+    "candidate-scope-prefixed-v1.tap:26/30 reproducibleinterimscopetext bug;4additionalcasesfrozenbeforetupleparserfix; interimsource notsealedasfinalproof",
+    "candidate-targeted-final-v1.tap:123/124,1existingWindows skip beforefinalread-orderpreservation; frozenfinalrerunretainedseparately"
+  ],
+  "limits": [
+    "No bin code, lifecycle script or paid AI execution",
+    "Direct8+30 verifications do not measure unauthorized installs or prove protectedrunner enforcement",
+    "Routine existing installtests use inert real npm and trusted fixtureguards; no new signedapproval authority",
+    "Currentsharedverifier still supports canonical registry node_modules layouts; workspace implementation remainsfuturecontract",
+    "Collision namespace permits any exactdeclared regular target from approvedproviders; no claim to pin npm historicalwinner",
+    "Trustedstaging/concurrentwriter assumptions unchanged; no new sameUID race or ABA protection claim",
+    "CandidateBUILD_ID changed; previous15gateproofs remainonlyon04a5 and are not transferred",
+    "No push/publish/deploy or VM profile changes"
+  ],
+  "reproductionCommands": [
+    "python3 ci/npm-bin-link-contract-v1/probe.py --expected-build 6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e --output validation/UNIQUE.json",
+    "PKGXRAY_BIN_EXPECTED_BUILD=6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e node --test --test-reporter=tap test/install-bin-identity.test.js test/install-file-attribution.test.js test/bundle-optionals-regressions.test.js test/install.test.js",
+    "node ci/npm-bin-link-contract-v1/npm-reference.js",
+    "npm test",
+    "npm run lint"
+  ],
+  "retainedFilesSha256": {
+    "validation/npm-bin-link-contract-v1/candidate-final-v1.json": "eb66e70501e39628757483cd27c040f67d47049b7fb38a6c8c5be71012255d29",
+    "validation/npm-bin-link-contract-v1/candidate-general-frozen-v1.log": "6fc586686efbef4526182222e7757a54e919df19831cbba53a03063feb1e42b3",
+    "validation/npm-bin-link-contract-v1/candidate-lint-frozen-v1.log": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "validation/npm-bin-link-contract-v1/candidate-scope-prefixed-v1.tap": "082dc063a9ae651d0ad425b3dbd602091b717f897ed403add8fa7ef57d646efc",
+    "validation/npm-bin-link-contract-v1/candidate-targeted-final-v1.tap": "1544779aa0359f5d1136f1d0f829a5bf4b0415c74e22478fe49d1f6b8f9f4c79",
+    "validation/npm-bin-link-contract-v1/candidate-targeted-frozen-v1.tap": "5bfb60c03b429facef17267c61a447d88a36ee0019367d43aa7fc7def5e7b2f0",
+    "validation/npm-bin-link-contract-v1/candidate-targeted-initial-v1.tap": "afe0307141f3deb296a7528a59399eb6ab3c4d226dad9ce4b66fc63881fad544",
+    "validation/npm-bin-link-contract-v1/npm-reference-image-v1.json": "95373461f08396bf119dcf79c5c5fd961bfa8a519725f7b3a54bb1c8b58712bb",
+    "validation/npm-bin-link-contract-v1/npm-reference-observed-v1.json": "57f975f248636c3f8d7d47901a720c3e398ab9781e180fe0a9ddff9a7a020d90",
+    "validation/npm-bin-link-contract-v1/npm-reference-observed-v1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validation/npm-bin-link-contract-v1/source788-baseline-local-v1.json": "d34417a12fcb4afdd9e2dbf8f895178efa8ed56cae953249ddd10e35b0252f80",
+    "validation/npm-bin-link-contract-v1/source788-baseline-v1.json": "a1dbe0949c95a8c6e4f280efd57d7341a8f6050d36ced089462a81e74ee357f5",
+    "validation/npm-bin-link-contract-v1/supplement-baseline-all30-v1.tap": "cd3cefcbe9a1252681cb327babab02664e7b09824d129e3e6d154ef8a1e6f534",
+    "validation/npm-bin-link-contract-v1/supplement-baseline-canonical-v1.tap": "53a31f75787b5b2812bb102b4c1dbc9cd4f8dceaedcdd29ca5c4272b91289884",
+    "validation/npm-bin-link-contract-v1/supplement-baseline-v1.tap": "428f2bad91196175aed81b2de5da9eae0f2cdf26eb75081a91ef4817c012e383"
+  }
+}
