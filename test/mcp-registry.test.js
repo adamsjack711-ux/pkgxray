@@ -9,6 +9,7 @@ const test = require("node:test");
 const ROOT = resolve(__dirname, "..");
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
 const server = JSON.parse(readFileSync(resolve(ROOT, "server.json"), "utf8"));
+const { publishedCliVersion } = JSON.parse(readFileSync(resolve(ROOT, "services", "public-mcp", "package.json"), "utf8"));
 
 test("MCP Registry and npm ownership metadata agree", () => {
   assert.equal(pkg.mcpName, server.name);
@@ -71,9 +72,10 @@ test("registry checklist states the launcher ships in the published release", ()
 test("public setup keeps the README scan and MCP launcher examples current", () => {
   const readme = readFileSync(resolve(ROOT, "README.md"), "utf8");
   assert.match(readme, /npx --yes pkgxray@\d+\.\d+\.\d+ guard /);
+  assert.ok(readme.includes(`npx --yes pkgxray@${publishedCliVersion} guard `));
 
   const mcpGuide = readFileSync(resolve(ROOT, "docs", "mcp.md"), "utf8");
-  assert.ok(mcpGuide.includes(`pkgxray@${pkg.version}`));
+  assert.ok(mcpGuide.includes(`pkgxray@${publishedCliVersion}`));
   assert.match(mcpGuide, /pkgxray-mcp/);
   assert.doesNotMatch(mcpGuide, /pkgxray@1\.0\.4[\s\S]{0,80}serve-mcp/);
 });
