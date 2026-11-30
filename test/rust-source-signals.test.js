@@ -51,7 +51,7 @@ test("per-file, aggregate, token and nested comment ceilings retain coverage unc
 });
 test("public Rust signal coverage projects fixed numeric fields without source-derived data",()=>{
  const marker="private-source-marker-173946";const value={scope:marker,complete:true,filesReadForSignals:129,bytesReadForSignals:LIMITS.maxTotalBytes+1,truncatedFilesExcluded:marker,statusCounts:{matched:1,abstained:-1,excluded:marker,budget:0,[marker]:1},limits:{source:marker},source:marker,nativeBehaviorModeled:true,graphResolved:true};
- const safe=publicRustSourceCoverage(value);assert.ok(!JSON.stringify(safe).includes(marker));assert.equal(safe.complete,false);assert.equal(safe.graphResolved,false);assert.equal(safe.nativeBehaviorModeled,false);assert.equal(safe.filesReadForSignals,null);assert.equal(safe.bytesReadForSignals,null);assert.deepEqual(safe.statusCounts,{matched:1,abstained:null,excluded:null,budget:0});
+ const safe=publicRustSourceCoverage(value);assert.ok(!JSON.stringify(safe).includes(marker));assert.equal(safe.complete,false);assert.equal(safe.graphResolved,false);assert.equal(safe.nativeBehaviorModeled,false);assert.equal(safe.filesReadForSignals,null);assert.equal(safe.bytesReadForSignals,null);assert.deepEqual(safe.statusCounts,{matched:1,analyzed:null,abstained:null,excluded:null,budget:0});
  const result=require("../src/surface-scans").publicSurfaceResult({sourceFiles:{"main.rs":marker},sourceCoverage:{rustSourceSignals:value},report:{findings:[]}});
  assert.deepEqual(result.sourceCoverage.rustSourceSignals,safe);assert.ok(!JSON.stringify(result).includes(marker));
  const cohort=require("../scripts/validate-surface-cohort").summarize({report:{verdict:"review",findings:[]},sourceCoverage:{rustSourceSignals:value}});

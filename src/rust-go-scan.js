@@ -534,9 +534,14 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   sourceCoverage.rustSourceSignals = rustSourceSignals.coverage;
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence,{textOnlySourceFiles:cargoTargets});
-  for (const match of rustSourceSignals.matches) report.findings.push({severity:"medium",category:"rust-environment-stdout",file:match.file,
-    line:match.line,index:match.index,snippet:"Whole environment snapshot collected into a standard-library Vec and linked to debug-formatted stdout in main",
-    rationale:"The supported whole-file Rust subset links all environment pairs to a standard-library println debug argument under ordinary std bindings. This conditional source fact may expose sensitive values if compiled and executed, but establishes neither compilation, build selection, execution, successful output nor malicious intent. Native behavior and the full dependency graph remain unmodeled."});
+  for (const match of rustSourceSignals.matches) {
+    const fileText=match.sourceKind==="stdlib-file-text";
+    report.findings.push({severity:"medium",category:fileText?"rust-file-stdout":"rust-environment-stdout",file:match.file,
+      line:match.line,index:match.index,
+      ...(fileText?{sourceOriginKind:"stdlib-file-text",pathnameSha256:match.pathnameSha256}:{}),
+      snippet:fileText?"Standard-library file text linked through supported immutable values to stdout in main; literal pathname SHA-256 "+match.pathnameSha256:"Whole environment snapshot collected into a standard-library Vec and linked to debug-formatted stdout in main",
+      rationale:fileText?"The supported whole-file Rust subset links a literal-path read_to_string success value, after unwrap/expect and optional immutable moves, to a standard-library println argument. This conditional source fact establishes neither file existence/content/sensitivity, physical path identity, successful reading, compilation, build selection, execution, successful output nor malicious intent. Public files and diagnostic tools can legitimately use this pattern. Native behavior and the full dependency graph remain unmodeled.":"The supported whole-file Rust subset links all environment pairs to a standard-library println debug argument under ordinary std bindings. This conditional source fact may expose sensitive values if compiled and executed, but establishes neither compilation, build selection, execution, successful output nor malicious intent. Native behavior and the full dependency graph remain unmodeled."});
+  }
   for (const match of goSourceSignals.matches) report.findings.push({ severity: "high", category: "go-environment-http-post", file: match.file,
     line: match.line, index: match.index, snippet: "Whole os.Environ result linked through strings.Join and strings.NewReader to a literal standard-library HTTP POST in " + match.entrypoint,
     rationale: "The supported bounded source subset links the whole environment to an HTTP POST body under ordinary Go standard-library bindings. This is a conditional source fact, not proof of valid compilation, build selection, execution, network delivery or malicious intent. Other files, native behavior and the full dependency graph remain unmodeled." });

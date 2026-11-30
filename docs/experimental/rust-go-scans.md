@@ -412,50 +412,85 @@ node --test test/go-artifacts.test.js test/rust-go-scan.test.js test/cargo-artif
 
 Primary format reference: [Cargo registry index/download/checksum format](https://doc.rust-lang.org/cargo/reference/registry-index.html).
 
-### Narrow Rust environment-to-stdout source linkage
+### Bounded typed Rust source-to-stdout linkage
 
-The Rust source reader adds a **medium-severity REVIEW finding**,
-`rust-environment-stdout`, for one exact whole-file subset: an argument-free
-`fn main()` collects `::std::env::vars_os()` through
-`.collect::<::std::vec::Vec<_>>()` and supplies that complete value to
-`::std::println!("{:?}", value)`. The collected expression may be supplied
-directly or through one immutable local binding used once. The scanner reads
-source as data; it never reads the actual environment, evaluates Rust macros,
-invokes a compiler or runs the target.
+The Rust source reader models a small typed, straight-line subset of one
+argument-free `fn main()`. It tracks up to 32 statements including a single
+terminal absolute `::std::println!` call. Immutable local bindings can carry
+literal `&str`, environment iterators/vectors, file-read results and file text.
+Owned values move between bindings; literal string references are copied.
+Reassignment, shadowing and use after a supported move abstain for the whole
+file. Formatting the final value borrows it. This is source inspection; no Rust
+compiler, macro evaluation, target program or real file/environment read occurs.
 
-This conditional source linkage can expose environment values through stdout if
-compiled and executed under ordinary standard-library bindings. It establishes
-neither valid compilation, selected build targets, runtime reachability,
-successful output, secret presence nor malicious intent. Diagnostic utilities
-can intentionally print the environment. No network, child-process or arbitrary
-Rust behavior claim is made. All native/full-graph holds and installation
-restrictions remain; this finding alone cannot produce BLOCK.
+Two source facts produce **medium-severity REVIEW findings**:
 
-The complete file must contain only that `main` and supported comments. Unknown
-syntax, attributes, imports/aliases, modules, additional functions, mutation,
-shadowing, conditions, unknown calls, other formatting macros, altered format
-strings and other types abstain for the whole file. Raw strings, Unicode/extended
-string escapes and documentation comments are outside this first subset.
-Only `.rs` source filenames are considered; documentation, examples, tests,
-hidden and dependency directories are excluded. A filename does not certify
-build selection. Other native custom Cargo suffixes remain unmodeled.
+- `rust-environment-stdout`: `::std::env::vars_os()` collected through the exact
+  `.collect::<::std::vec::Vec<_>>()` type flows into `println!("{:?}", value)`.
+  The iterator, collection and output may be linked through immutable moves.
+- `rust-file-stdout`: `::std::fs::read_to_string(literal_path)` produces the
+  supported `Result<String>` value; exact `.unwrap()` or `.expect(literal)`
+  yields a `String` that reaches `println!("{}", value)` or its `"{:?}"` form.
+  Literal path aliases, result aliases and string aliases are supported. Source
+  origin metadata retains only the fixed kind `stdlib-file-text` and the literal
+  pathname SHA-256, never the pathname value. Paths are not normalized or
+  resolved, and the referenced file is never opened by the analyzer.
+
+Types must agree: a vector is not accepted with Display formatting, an iterator
+is not treated as its collected data, and an unwrapped result is required for
+the file-text fact. Unknown methods such as cloning, filtering, replacement or
+arbitrary conversion abstain. Multiple independent source values do not become
+linked merely by co-location: only the origin of the actual output argument is
+reported. Replacing the output with a literal such as `[redacted]` yields a
+supported **no-link** result rather than an exposure finding. This does not
+certify arbitrary redaction functions or all possible outputs.
+
+File output is a generic dataflow fact. A public file diagnostic legitimately
+matches the same shape as a credential-shaped filename. No credential contents
+or malicious intent are inferred from a filename; neither source fact alone can
+produce BLOCK. The linkage is conditional on ordinary standard-library bindings
+and successful relevant operations. File existence, UTF-8 validity, permissions,
+physical path identity, read/panic outcomes, valid compilation, selected builds,
+reachability, execution, successful output and secret presence remain unverified.
+All native/full-graph holds and installation restrictions remain.
+
+The complete file must contain only the supported `main` and comments. Imports,
+attributes, modules, other functions, mutation, references/borrowing syntax,
+control flow, unknown calls/macros, other types and format strings abstain.
+Raw strings, Unicode/extended string escapes and documentation comments remain
+outside the subset. Only `.rs` filenames are considered; documentation, examples,
+tests, hidden and dependency directories are excluded. A filename does not
+certify build selection. Other native custom Cargo suffixes remain unmodeled.
 
 Separate `sourceCoverage.rustSourceSignals` counters distinguish source-fact
-inspection from collection. Limits are 128 selected files, 4 MiB selected text,
-128 KiB per file, 12,000 tokens per file and 32 nested block comments. Existing
-collector file/byte bounds still apply; retained prefixes of truncated local
-files are excluded. Artifact source files already obey complete-file bounds.
-Source-map enumeration relies on the bounded collector, while these additional
-ceilings bound selected signal reads. Public MCP/cohort projection retains only
-fixed scope, numeric status/read counters and fixed limits; it never returns
-source-valued diagnostics or claims complete native behavior. No real-source
-corpus or held-out outcome was used to design this subset.
+inspection from collection. Existing `matched`, `abstained`, `excluded` and
+`budget` counters retain their meanings. The additive `analyzed` counter means
+supported whole-file analysis produced no source-to-stdout link; missing
+historical values remain unknown (`null`), and the earlier fixed legacy scope
+can still be projected. A no-link result is not a complete/safe Rust analysis.
+Limits remain 128 selected files, 4 MiB selected text, 128 KiB per file, 12,000
+tokens and 32 nested block comments; typed parsing adds 32 statements and an
+expression depth of 16. Collector limits still apply and retained truncated
+local prefixes are excluded. Artifact files already obey complete-file bounds.
+Source-map enumeration relies on the bounded collector; these extra ceilings
+bound selected signal reads. Public MCP/cohort coverage returns only fixed
+scope, numeric counters and fixed limits, never source-valued diagnostics.
+
+Optional Jev review still selects ordinary original source only. Inert local
+and verified-archive fixtures confirm full static report and actual
+installation-authorization policy remain unchanged in preview; no live requests
+are made. No real-source corpus or held-out outcome was used to design this
+subset, and implementation/tests alone do not establish accuracy or a score
+increase.
 
 Primary references: Rust's [environment snapshot iterator](https://doc.rust-lang.org/std/env/fn.vars_os.html),
 [iterator collection](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.collect),
-[debug formatting](https://doc.rust-lang.org/std/fmt/) and
+[file text reader](https://doc.rust-lang.org/std/fs/fn.read_to_string.html),
+[Result unwrapping](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect),
+[ownership and moves](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html),
+[formatting](https://doc.rust-lang.org/std/fmt/) and
 [stdout macro](https://doc.rust-lang.org/std/macro.println.html).
 
 ```sh
-node --test test/rust-source-signals.test.js test/rust-go-scan.test.js
+node --test test/rust-source-signals.test.js test/rust-typed-flow.test.js test/rust-go-scan.test.js
 ```
