@@ -15,9 +15,11 @@ function element(tag, value, className) {
   return node;
 }
 function stop() {
+  const restoreFocus = document.activeElement === cancel;
   worker?.terminate(); worker = null; clearTimeout(timer);
   start.disabled = false; cancel.hidden = true; input.disabled = false; form.setAttribute('aria-busy', 'false');
   for (const button of examples) button.disabled = false;
+  if (restoreFocus) start.focus();
 }
 for (const button of examples) button.addEventListener('click', () => {
   if (worker) return;
@@ -66,6 +68,7 @@ form.addEventListener('submit', event => {
   start.disabled = true; input.disabled = true; cancel.hidden = false; form.setAttribute('aria-busy', 'true');
   for (const button of examples) button.disabled = true;
   status.textContent = 'Starting a fresh static scan…';
+  cancel.focus();
   try {
     worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
     timer = setTimeout(() => { stop(); status.textContent = 'Scan stopped after 60 seconds. No security verdict was issued. Try a smaller package or the local CLI.'; }, 60000);

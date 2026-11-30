@@ -394,3 +394,10 @@ silently fail open.
 Security assumption: the hook config and binary are outside agent write access,
 the host honors deny responses, and the fail-open
 `PKGXRAY_HOOK_DISABLE=1` switch is operator-controlled.
+
+### Cursor walkthrough awaiting a human test
+
+The [prepared first-run walkthrough](../testing/cursor-first-run.md) includes
+exact tool arguments, a REVIEW check and a client-version record. It has not yet
+been verified in a Cursor session; issue #121 remains open until that test is
+recorded. Connecting MCP does not automatically intercept installation commands.

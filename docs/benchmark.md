@@ -61,6 +61,8 @@ under-flags, see [`benchmark/README.md`](../benchmark/README.md).
 
 ## Real-world validation
 
+- **Default cohort, frozen 2026-11-30 UTC**: [250 exact utility-search versions](../validation/cohorts/npm-utility-popularity-2026-11-30/README.md), selected by npm Registry popularity-weighted search. This is a bounded utility cohort, not a global/download ranking. No scan batch or new accuracy measurement was produced when freezing it.
+
 - **Committed-name stress rerun (2026-10-13)**: resolved current versions for
   the fixed 2019 most-depended-upon 1,000-name list in `src/data/top1000.txt`.
   A bounded bulk pass plus serial recovery completed 998 scans: 160 ALLOW, 807
