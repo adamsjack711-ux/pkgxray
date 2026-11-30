@@ -6596,6 +6596,107 @@ function normalizeFile(file) {
   }
   return out.join('/');
 }
+
+// Stronger than a same-file credential/network co-occurrence: a conservative
+// straight-line top-level proof of whole process.env serialization in fetch's
+// body. Dormant functions, control-flow branches and unknown calls do not earn
+// this fact. It is deliberately narrower than the general taint interpreter.
+function directEnvironmentExports(ast) {
+  const globals = new Set(['process', 'JSON', 'fetch']);
+  const shadowed = new Set();
+  let work = 0;
+  const tick = depth => { if (++work > 50000 || depth > 128) throw Error('direct export budget'); };
+  function binding(pattern, depth = 0) {
+    if (!pattern) return;
+    tick(depth);
+    if (pattern.type === 'Identifier') { if (globals.has(pattern.name)) shadowed.add(pattern.name); }
+    else if (pattern.type === 'AssignmentPattern') binding(pattern.left, depth + 1);
+    else if (pattern.type === 'RestElement') binding(pattern.argument, depth + 1);
+    else if (pattern.type === 'ArrayPattern') for (const child of pattern.elements) binding(child, depth + 1);
+    else if (pattern.type === 'ObjectPattern') for (const property of pattern.properties) binding(property.type === 'RestElement' ? property.argument : property.value, depth + 1);
+  }
+  function root(node) {
+    while (node?.type === 'MemberExpression' || node?.type === 'ChainExpression') node = node.type === 'MemberExpression' ? node.object : node.expression;
+    return node?.type === 'Identifier' ? node.name : null;
+  }
+  try {
+    const stack = [[ast, 0]];
+    while (stack.length) {
+      const [node, depth] = stack.pop(); tick(depth);
+      // Static imports/re-exports run their dependencies before this module's
+      // body regardless of textual order; unknown side effects may replace globals.
+      if (node.type === 'ImportDeclaration' || (['ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type) && node.source)) return [];
+      if (node.type === 'VariableDeclarator') binding(node.id);
+      if (['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'].includes(node.type)) { binding(node.id); for (const parameter of node.params) binding(parameter); }
+      if (['ClassDeclaration', 'ClassExpression'].includes(node.type)) binding(node.id);
+      if (node.type === 'CatchClause') binding(node.param);
+      if (['AssignmentExpression', 'UpdateExpression'].includes(node.type) || (node.type === 'UnaryExpression' && node.operator === 'delete')) {
+        if (node.type === 'AssignmentExpression') binding(node.left);
+        const name = root(node.left || node.argument);
+        if (globals.has(name) || ['globalThis', 'global', 'window'].includes(name)) return [];
+      }
+      for (const value of Object.values(node)) {
+        if (Array.isArray(value)) { for (const child of value) if (child?.type) stack.push([child, depth + 1]); }
+        else if (value && typeof value === 'object' && value.type) stack.push([value, depth + 1]);
+      }
+    }
+    if (shadowed.size) return [];
+    const constants = new Map(), UNKNOWN = Symbol('unresolved'), ENVIRONMENT = Symbol('whole environment'), SERIALIZED = Symbol('serialized environment');
+    function literalHttpTarget(text) {
+      if (typeof text !== 'string' || /[\\\x00-\x20\x7f]/.test(text)) return false;
+      try { const target = new URL(text); return ['http:', 'https:'].includes(target.protocol) && Boolean(target.hostname) && !target.username && !target.password && !target.port; }
+      catch { return false; }
+    }
+    const key = node => node?.computed ? node.property?.type === 'Literal' ? node.property.value : null : node?.property?.name;
+    const member = (node, object, property) => node?.type === 'MemberExpression' && !node.optional && node.object?.type === 'Identifier' && node.object.name === object && key(node) === property;
+    function value(node, depth = 0) {
+      if (!node) return UNKNOWN;
+      tick(depth);
+      if (node.type === 'Literal') return node.value === null || ['string', 'number', 'boolean'].includes(typeof node.value) ? node.value : UNKNOWN;
+      if (node.type === 'Identifier') return constants.has(node.name) ? constants.get(node.name) : UNKNOWN;
+      if (member(node, 'process', 'env')) return ENVIRONMENT;
+      if (node.type === 'CallExpression' && !node.optional && member(node.callee, 'JSON', 'stringify') && node.arguments.length === 1) {
+        return value(node.arguments[0], depth + 1) === ENVIRONMENT ? SERIALIZED : UNKNOWN;
+      }
+      if (node.type === 'ObjectExpression') {
+        const props = new Map();
+        for (const p of node.properties) {
+          if (p.type !== 'Property' || p.kind !== 'init' || p.method || p.computed) return UNKNOWN;
+          const name = p.key.type === 'Identifier' ? p.key.name : p.key.value;
+          if (typeof name !== 'string' || name === '__proto__' || props.has(name)) return UNKNOWN;
+          const entry = value(p.value, depth + 1); if (entry === UNKNOWN) return UNKNOWN;
+          props.set(name, entry);
+        }
+        return props;
+      }
+      return UNKNOWN;
+    }
+    for (const statement of ast.body) {
+      tick(0);
+      if (statement.type === 'EmptyStatement' || statement.type === 'FunctionDeclaration') continue;
+      if (statement.type === 'ExpressionStatement' && statement.expression.type === 'Literal') continue;
+      if (statement.type === 'VariableDeclaration' && statement.kind === 'const') {
+        for (const declaration of statement.declarations) {
+          if (declaration.id.type !== 'Identifier' || constants.has(declaration.id.name)) return [];
+          const entry = value(declaration.init); if (entry === UNKNOWN) return [];
+          constants.set(declaration.id.name, entry);
+        }
+        continue;
+      }
+      if (statement.type !== 'ExpressionStatement') return [];
+      const call = statement.expression;
+      if (call.type !== 'CallExpression' || call.optional || call.callee.type !== 'Identifier' || call.callee.name !== 'fetch' || call.arguments.length !== 2) return [];
+      const destination = value(call.arguments[0]), options = value(call.arguments[1]);
+      if (!literalHttpTarget(destination) || !(options instanceof Map) || options.size !== 2 || options.get('body') !== SERIALIZED) return [];
+      // Only an actual body-bearing request earns the proof; GET/HEAD and
+      // implicit defaults do not describe the supported transfer shape.
+      const method = options.get('method');
+      if (typeof method !== 'string' || !/^[A-Za-z]+$/.test(method) || !['POST', 'PUT', 'PATCH', 'DELETE'].includes(method.toUpperCase())) return [];
+      return [{ index: call.start }];
+    }
+  } catch { /* Syntax/resource/semantic uncertainty preserves weaker review. */ }
+  return [];
+}
 function createFlowAnalysis(files) {
   const sources = new Map(files.map(f => [normalizeFile(f.path), f.content || '']));
   const cache = new Map(), active = new Set();
@@ -6605,7 +6706,7 @@ function createFlowAnalysis(files) {
     if (cache.has(file)) return cache.get(file);
     if (active.has(file)) return { hints: [], exports: clean(), status: 'cycle' };
     const source = sources.get(file);
-    const result = { hints: [], exports: clean(), status: 'parsed', gaps: [] };
+    const result = { hints: [], exports: clean(), status: 'parsed', gaps: [], directEnvironmentExports: [] };
     cache.set(file, result);
     if (source === undefined) { result.status = 'missing'; return result; }
     if (source.length > 1024 * 1024 || (totalBytes += source.length) > 8 * 1024 * 1024 || cache.size > 512) {
@@ -6616,6 +6717,7 @@ function createFlowAnalysis(files) {
       // Acorn parses syntax only. No dynamic imports or source callbacks run.
       ast = acorn.parse(source, { ecmaVersion: 'latest', sourceType: 'module', allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, allowHashBang: true });
     } catch { result.status = 'unsupported'; return result; }
+    result.directEnvironmentExports = directEnvironmentExports(ast);
     // Keep default and named ESM exports in one namespace. A default value
     // must not replace named exports (or inherit their properties).
     if (ast.body.some(n => n.type.startsWith('Export'))) {
@@ -10010,7 +10112,13 @@ function auditFiles(files, findings, evidence) {
     inspectHiddenNodeExec(file, content, findings, normalized, normChanged);
     inspectOnChainLoader(file, content, findings, normalized, normChanged);
     inspectCapabilities(file, content, findings);
-    for (const hint of sensitiveFlowHints(content, { analysis: flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: isRuntimeReferenced })) {
+    const flowResult = flowAnalysis.analyze(file.path);
+    if (isRuntimeReferenced && /\.(?:[cm]?js)$/i.test(file.path)) {
+      for (const direct of flowResult.directEnvironmentExports || []) findings.push({ severity: "high", category: "network-exfil-or-loader", file: file.path,
+        snippet: clipAround(content, direct.index), provenSourceToSink: true, keepHighInTests: true,
+        rationale: "A supported top-level runtime call links JSON serialization of the whole process environment to a fetch request body under ordinary global-builtin assumptions. This source-to-sink shape is stronger than unrelated code co-location; it does not establish that a request executed or completed." });
+    }
+    for (const hint of sensitiveFlowHints(content, { analysis: flowResult, filePath: file.path, runtimeReferenced: isRuntimeReferenced })) {
       findings.push({ severity: "medium", category: hint.kind, file: file.path,
         snippet: clipAround(content, hint.index),
         rationale: hint.kind === "credential-export"
@@ -10054,6 +10162,7 @@ function auditFiles(files, findings, evidence) {
     if (
       isBuildOutputFile(finding.file) &&
       DOWNGRADE_IN_BUILD_OUTPUT_CATEGORIES.has(finding.category) &&
+      !finding.provenSourceToSink &&
       !lifecyclePaths.has(rel)
     ) {
       finding.severity = "medium";
@@ -10078,7 +10187,7 @@ function auditFiles(files, findings, evidence) {
   }
 
   // keepHighInTests is an internal routing flag — don't leak it into the report.
-  for (const finding of findings) delete finding.keepHighInTests;
+  for (const finding of findings) { delete finding.keepHighInTests; delete finding.provenSourceToSink; }
 
   // This correlation is based on an actual resolved execution edge, not on
   // same-file proximity. Consequently the dist/test co-location downgrades do

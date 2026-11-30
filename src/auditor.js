@@ -1772,7 +1772,13 @@ function auditFiles(files, findings, evidence) {
     inspectHiddenNodeExec(file, content, findings, normalized, normChanged);
     inspectOnChainLoader(file, content, findings, normalized, normChanged);
     inspectCapabilities(file, content, findings);
-    for (const hint of sensitiveFlowHints(content, { analysis: flowAnalysis.analyze(file.path), filePath: file.path, runtimeReferenced: isRuntimeReferenced })) {
+    const flowResult = flowAnalysis.analyze(file.path);
+    if (isRuntimeReferenced && /\.(?:[cm]?js)$/i.test(file.path)) {
+      for (const direct of flowResult.directEnvironmentExports || []) findings.push({ severity: "high", category: "network-exfil-or-loader", file: file.path,
+        snippet: clipAround(content, direct.index), provenSourceToSink: true, keepHighInTests: true,
+        rationale: "A supported top-level runtime call links JSON serialization of the whole process environment to a fetch request body under ordinary global-builtin assumptions. This source-to-sink shape is stronger than unrelated code co-location; it does not establish that a request executed or completed." });
+    }
+    for (const hint of sensitiveFlowHints(content, { analysis: flowResult, filePath: file.path, runtimeReferenced: isRuntimeReferenced })) {
       findings.push({ severity: "medium", category: hint.kind, file: file.path,
         snippet: clipAround(content, hint.index),
         rationale: hint.kind === "credential-export"
@@ -1816,6 +1822,7 @@ function auditFiles(files, findings, evidence) {
     if (
       isBuildOutputFile(finding.file) &&
       DOWNGRADE_IN_BUILD_OUTPUT_CATEGORIES.has(finding.category) &&
+      !finding.provenSourceToSink &&
       !lifecyclePaths.has(rel)
     ) {
       finding.severity = "medium";
@@ -1840,7 +1847,7 @@ function auditFiles(files, findings, evidence) {
   }
 
   // keepHighInTests is an internal routing flag — don't leak it into the report.
-  for (const finding of findings) delete finding.keepHighInTests;
+  for (const finding of findings) { delete finding.keepHighInTests; delete finding.provenSourceToSink; }
 
   // This correlation is based on an actual resolved execution edge, not on
   // same-file proximity. Consequently the dist/test co-location downgrades do
