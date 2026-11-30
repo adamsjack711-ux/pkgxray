@@ -544,6 +544,7 @@ function validateToolCall(toolName, args) {
     const resolved = resolveOperatorPath(args.targetPath);
     if (!resolved) return "targetPath is unreadable or outside the operator-approved filesystem roots";
     const stat = fs.statSync(resolved);
+    if (args.surface === "rust-go" && stat.isFile() && resolveOperatorPath(path.dirname(resolved)) !== path.dirname(resolved)) return "Rust/Go manifest scans require an operator-approved containing directory for source collection";
     if (args.surface === "vsix") {
       if (!stat.isFile()) return "vsix targetPath must be a regular AFTER.vsix archive";
       if (typeof args.baselinePath !== "string" || !args.baselinePath || args.baselinePath.length > 4096 || args.baselinePath.includes("\0")) return "vsix requires a baselinePath";

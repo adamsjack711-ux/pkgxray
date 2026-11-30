@@ -347,3 +347,26 @@ test("Go h1 verification reaches CLI/MCP with checksum binding, source redaction
   assert.equal(fs.readFileSync(calls,"utf8").trim().split("\n").length,3);
   assert.equal(fs.existsSync(f.calls),false);
 });
+
+
+test("MCP manifest file approval cannot authorize collection of sibling Rust/Go sources", async t => {
+  const f = await fixture(t);
+  fs.writeFileSync(path.join(f.root, "go.mod"), "module example.invalid/inert\ngo 1.23\n");
+  fs.writeFileSync(path.join(f.root, "go.sum"), "");
+  const readMarker = path.join(f.root, "unexpected-collection");
+  const guard = path.join(f.root, "deny-collection.cjs");
+  fs.writeFileSync(guard, `require('node:fs/promises').opendir = async () => {require('node:fs').writeFileSync(${JSON.stringify(readMarker)}, 'attempt');throw new Error('unexpected source collection')};`);
+  for (const name of ["Cargo.lock", "go.mod", "go.sum"]) {
+    const target = path.join(f.root, name);
+    const client = start("static", {cwd:f.root, execArgv:["--require",guard], env:{...f.env,PKGXRAY_MCP_ALLOWED_ROOTS:target}});
+    try {
+      await client.init();
+      const response = await client.request("tools/call", {name:"audit_local_supply_chain_surface", arguments:{surface:"rust-go",targetPath:target,vulnerabilityCheck:false,jevReview:"preview",outputFormat:"json"}});
+      assert.equal(response.error?.code,-32602);
+      assert.match(response.error.message,/approved containing directory/);
+      assert.equal(response.result,undefined);
+      assert.equal(fs.existsSync(readMarker),false);
+      assert.equal(fs.existsSync(f.calls),false);
+    } finally {await client.close();}
+  }
+});

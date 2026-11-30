@@ -144,7 +144,9 @@ These filesystem-backed scans are available through the CLI and opt-in
 **local stdio MCP server**. Set trusted
 `PKGXRAY_SURFACE_SCANS=1` to enable `audit_local_supply_chain_surface`, with
 `surface: "actions" | "skills" | "rust-go" | "vsix"` and `targetPath` under the server's
-operator-approved roots. The tool follows the existing `audit` tool permission.
+operator-approved roots. Explicit Rust/Go manifest targets also require approval
+for their containing directory, because source collection includes sibling files.
+The tool follows the existing `audit` tool permission.
 Rust/Go can set `vulnerabilityCheck: false` and explicitly request
 `verifyArtifacts: true` for bounded Cargo/Go acquisition. VSIX uses `targetPath`
 for the after archive and requires `baselinePath` for the before archive; both
