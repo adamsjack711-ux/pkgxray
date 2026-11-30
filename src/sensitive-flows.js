@@ -6,13 +6,21 @@ const { shellUploadHints } = require("./shell-flows");
 // Strings/comments stay opaque except for literal property/module names. No
 // code is evaluated. Findings are REVIEW: legitimate API authentication can
 // legitimately put a secret in an outbound request.
+// Exactly the UTF-16 code units /\s/ matches (ECMAScript WhiteSpace and
+// LineTerminator), without a regex call per character.
+function isWhitespaceUnit(code) {
+  if (code <= 0x20) return code === 0x20 || (code >= 0x09 && code <= 0x0d);
+  if (code < 0xa0) return false;
+  return code === 0xa0 || code === 0x1680 || (code >= 0x2000 && code <= 0x200a) || code === 0x2028 ||
+    code === 0x2029 || code === 0x202f || code === 0x205f || code === 0x3000 || code === 0xfeff;
+}
 function lexicalFlowHints(source) {
   const tokens = [];
   const limit = Math.min(source.length, 1024 * 1024);
   let i = 0;
   while (i < limit && tokens.length < 60000) {
     const start = i, c = source[i];
-    if (/\s/.test(c)) { i++; continue; }
+    if (isWhitespaceUnit(source.charCodeAt(i))) { i++; continue; }
     if (source.startsWith('//', i)) { const end = source.indexOf('\n', i + 2); i = end < 0 ? limit : end; continue; }
     if (source.startsWith('/*', i)) { const end = source.indexOf('*/', i + 2); i = end < 0 ? limit : end + 2; continue; }
     if (c === '"' || c === "'" || c === '`') {
@@ -171,4 +179,4 @@ function sensitiveFlowHints(source, options = {}) {
   const shell = !options.filePath || /\.(?:sh|bash|zsh)$/.test(options.filePath) || /^\s*(?:#![^\n]*\n)?curl\s/.test(source);
   return [...hints, ...(shell ? shellUploadHints(source) : [])].slice(0, 8);
 }
-module.exports = { sensitiveFlowHints };
+module.exports = { sensitiveFlowHints, isWhitespaceUnit };

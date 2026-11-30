@@ -16,6 +16,9 @@ const { substringFinder, HIGH_CONFIDENCE_EXFIL_DOMAINS } = require("../src/audit
 const { stripComments } = require("../src/audit/text");
 const { BEHAVIOR_RULES } = require("../src/audit/file-audit");
 const { createParseCache, parseModule } = require("../src/js-parse");
+const { anyTargetMatcher } = require("../src/audit/rules/credentials");
+const { SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS } = require("../src/credential-targets");
+const { isWhitespaceUnit } = require("../src/sensitive-flows");
 const { createFlowAnalysis } = require("../src/flow-analysis");
 const { createExecutionGraph } = require("../src/execution-graph");
 
@@ -149,4 +152,25 @@ test("browser bundle fails loudly on an unbundled module", () => {
     () => context.window.SupplyChainAuditor.auditEvidence({ packageName: "react", typosquat: true, sourceFiles: {} }),
     /Module not bundled: \.\/typosquat/
   );
+});
+
+test("isWhitespaceUnit matches /\\s/ on every UTF-16 code unit", () => {
+  for (let unit = 0; unit < 0x10000; unit += 1) {
+    assert.equal(isWhitespaceUnit(unit), /\s/.test(String.fromCharCode(unit)), `U+${unit.toString(16)}`);
+  }
+});
+
+test("credential target gates match exactly when some target does", () => {
+  const random = generator(11);
+  const fragments = ["'.ssh/id_rsa'", "\"login.keychain-db\"", ".aws/credentials", "'Local State'", "metamask/", "exodus",
+    "~/.claude.json", ".cursor/mcp.json", "security find-generic-password", "'.npmrc'", "x", " ", "/", "'"];
+  const samples = [...corpusTexts()];
+  for (let i = 0; i < 3000; i += 1) samples.push(random(fragments.map((_, k) => String.fromCharCode(65 + k)).join(""), 5)
+    .split("").map((ch) => fragments[ch.charCodeAt(0) - 65]).join(random(" ab", 3)));
+  for (const targets of [SUSPICIOUS_READ_TARGETS, AGENT_CONFIG_READ_TARGETS]) {
+    const mayMatch = anyTargetMatcher(targets);
+    for (const text of samples) assert.equal(mayMatch(text), targets.some(({ re }) => re.test(text)), JSON.stringify(text.slice(0, 80)));
+  }
+  assert.throws(() => anyTargetMatcher([{ re: /a/g }]), /cannot be combined/);
+  assert.throws(() => anyTargetMatcher([{ re: /(a)\1/ }]), /cannot be combined/);
 });
