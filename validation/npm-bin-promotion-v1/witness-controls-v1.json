@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "scope": "Copied runtime data and copied consistent childreport; trusted Python stub only, zero npm/Node/package/provider execution",
+  "contractSha256": "b4dd5dc2a19905f293300cae22d3d8acac56e6436927235f1e868f79ba4172c5",
+  "wrapperSha256": "c338fab032df69c1f43368486eb80e854370472aad7e27686c8f89e44ec5f47f",
+  "testSha256": "eb49f2ed993b72ec72211e0d9981d2044e256fa30c6f0d113cfa9773220828b6",
+  "passed": 5,
+  "total": 5,
+  "subcasesPassed": 7,
+  "subcasesTotal": 7,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "BW001",
+      "passed": true,
+      "skipped": false,
+      "subcases": [
+        {
+          "variant": null,
+          "passed": true,
+          "expected": "accept",
+          "actual": "accept",
+          "reason": "SOURCE_WITNESS_VALID",
+          "childCalls": 1,
+          "sourceBeforeBuild": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+          "childIsTrustedStub": true
+        }
+      ]
+    },
+    {
+      "id": "BW002",
+      "passed": true,
+      "skipped": false,
+      "subcases": [
+        {
+          "variant": null,
+          "passed": true,
+          "expected": "refuse-before-child",
+          "actual": "refuse-before-child",
+          "reason": "SOURCE_BUILD_MISMATCH",
+          "childCalls": 0,
+          "sourceBeforeBuild": "a4533e162f43c8ee4d82440169b01721bd57a4ebcd56dadf2e89b5c1723e3c65",
+          "childIsTrustedStub": true
+        }
+      ]
+    },
+    {
+      "id": "BW003",
+      "passed": true,
+      "skipped": false,
+      "subcases": [
+        {
+          "variant": "symlink-file",
+          "passed": true,
+          "expected": "refuse-before-child",
+          "actual": "refuse-before-child",
+          "reason": "SOURCE_SYMLINK",
+          "childCalls": 0,
+          "sourceBeforeBuild": null,
+          "childIsTrustedStub": true
+        },
+        {
+          "variant": "symlink-dir",
+          "passed": true,
+          "expected": "refuse-before-child",
+          "actual": "refuse-before-child",
+          "reason": "SOURCE_SYMLINK",
+          "childCalls": 0,
+          "sourceBeforeBuild": null,
+          "childIsTrustedStub": true
+        },
+        {
+          "variant": "fifo",
+          "passed": true,
+          "expected": "refuse-before-child",
+          "actual": "refuse-before-child",
+          "reason": "SOURCE_NONREGULAR",
+          "childCalls": 0,
+          "sourceBeforeBuild": null,
+          "childIsTrustedStub": true
+        }
+      ]
+    },
+    {
+      "id": "BW004",
+      "passed": true,
+      "skipped": false,
+      "subcases": [
+        {
+          "variant": null,
+          "passed": true,
+          "expected": "refuse-after-child",
+          "actual": "refuse-after-child",
+          "reason": "SOURCE_CHANGED_DURING_OPERATION",
+          "childCalls": 1,
+          "sourceBeforeBuild": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+          "childIsTrustedStub": true
+        }
+      ]
+    },
+    {
+      "id": "BW005",
+      "passed": true,
+      "skipped": false,
+      "subcases": [
+        {
+          "variant": null,
+          "passed": true,
+          "expected": "refuse-after-child",
+          "actual": "refuse-after-child",
+          "reason": "CHILD_SOURCE_DISAGREEMENT",
+          "childCalls": 1,
+          "sourceBeforeBuild": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e",
+          "childIsTrustedStub": true
+        }
+      ]
+    }
+  ]
+}
