@@ -73,10 +73,57 @@ dependency counts, OSV response sizes, pagination and query elapsed time are
 bounded. Defaults may be lowered through the exported API, never increased
 past its hard ceilings.
 
-Rust and Go semantics, native code and the full third-party dependency graph are not modeled.
+General Rust and Go semantics, native code and the full third-party dependency graph are not modeled.
 The result always includes an `unsupported-behavior` finding and never grants
 installation approval. A clean inventory remains REVIEW. Published advisory
 findings and the existing engine's blocking text findings remain BLOCK.
+
+### Narrow Go environment-to-HTTP source linkage
+
+The bounded Go reader can add a high-severity `go-environment-http-post` source
+finding for an exact standard-library linkage: all of `os.Environ()` flows
+through `strings.Join` and `strings.NewReader` into the body of `net/http.Post`
+with a literal HTTP(S) destination and an ASCII header value. It reads source
+bytes; it does not read the environment or make an HTTP request. The fact is
+conditional on ordinary standard-library bindings, rather than proof of build
+selection, execution, network delivery, or malicious intent. Other files can
+affect a Go program, including the default HTTP client. All native and graph
+holds remain, and installation is never approved.
+
+The supported grammar is deliberately small: exactly those three standard
+imports, optional distinct ASCII aliases, and one argument-free/result-free
+`init` or `main` function (`main` requires `package main`). Statements must be
+straight-line single-name declarations followed by one terminal POST call or
+blank-pair assignment. Literal string constants and typed local dataflow are
+supported. All local bindings must be used. Other declarations, extra imports
+or calls, shadowing, mutation, control flow, directives and unsupported lexical
+forms abstain for the whole file. There is no cross-file inference. The reader
+does not constitute a Go parser or type checker; it supports only the declared
+subset and never invokes a compiler.
+
+Comments and string examples do not create calls. Test, documentation, example
+and vendored paths are excluded. Basenames beginning with a dot/underscore or
+containing any underscore are excluded conservatively, including platform and
+test suffixes, rather than interpreting filename build selection. Compiler and
+build directives abstain. Source coverage is separate from collection at
+`sourceCoverage.goSourceSignals`: per-file ceilings are 256 KiB, 20,000 tokens,
+32 nested expressions and 128 statements, with shared ceilings of 128 files and
+4 MiB across local and verified-artifact source. Coverage remains explicitly
+incomplete, with matched, abstained, excluded and budget counts. An unsupported
+or uninspected file cannot be treated as cleared. A match may produce BLOCK;
+absence of this narrow match cannot produce installation approval.
+The internal helper consumes the collector's already bounded source map;
+these signal ceilings bound selected text reads, rather than admission or
+enumeration of arbitrary caller-provided maps.
+
+The inert regressions exercise linkage and nearby abstentions. They do not
+establish detection accuracy or label whole-environment transmission malicious.
+Primary semantics: [os.Environ](https://pkg.go.dev/os#Environ),
+[strings.Join](https://pkg.go.dev/strings#Join),
+[strings.NewReader](https://pkg.go.dev/strings#NewReader),
+[http.Post](https://pkg.go.dev/net/http#Post), and the Go specification's
+[declarations and scope](https://go.dev/ref/spec#Declarations_and_scope) and
+[initialization and execution](https://go.dev/ref/spec#Program_initialization_and_execution).
 
 ## Jev review
 

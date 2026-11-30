@@ -496,8 +496,13 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
     if (!artifactInspection.coverage.complete || unresolved.length) { sourceCoverage.complete = false; artifactInspection.coverage.complete = false; }
     if (unresolved.length) artifactInspection.coverage.reasons.push("Unresolved dependency identities remain outside verified artifacts");
   }
+  const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles);
+  sourceCoverage.goSourceSignals = goSourceSignals.coverage;
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence);
+  for (const match of goSourceSignals.matches) report.findings.push({ severity: "high", category: "go-environment-http-post", file: match.file,
+    line: match.line, index: match.index, snippet: "Whole os.Environ result linked through strings.Join and strings.NewReader to a literal standard-library HTTP POST in " + match.entrypoint,
+    rationale: "The supported bounded source subset links the whole environment to an HTTP POST body under ordinary Go standard-library bindings. This is a conditional source fact, not proof of valid compilation, build selection, execution, network delivery or malicious intent. Other files, native behavior and the full dependency graph remain unmodeled." });
   if (artifactInspection) {
     report.findings.push(...artifactInspection.findings);
     if (!artifactInspection.coverage.complete) report.findings.push({severity:"medium",category:"incomplete-dependency-scan",file:manifests.join(", ") || "DEPENDENCY_INVENTORY",
