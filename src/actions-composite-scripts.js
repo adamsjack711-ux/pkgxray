@@ -58,6 +58,10 @@ function classifyCompositeScripts(script, shell, context = {}) {
   for (const line of lines) {
     const words = literalWords(line);
     if (!words?.length) return unresolved("Composite command syntax or expansion is outside the literal subset");
+    if(words[0]==="set") {
+      if(references.length||words.length!==2||!/^-(?:e|u|eu|ue)$/.test(words[1]))return unresolved("Composite shell-option prefix is outside the supported literal subset");
+      continue;
+    }
     let program = words[0], interpreter = INTERPRETERS.get(program), target;
     if (interpreter) {
       let index = words[1] === "--" ? 2 : 1;

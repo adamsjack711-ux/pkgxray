@@ -106,6 +106,9 @@ GitHub documents the composite-only action path in its
 The command must put the anchored path in executable position, or pass it as the
 script argument to a supported literal Bash/sh, Python or Node interpreter.
 Interpreter options/inline code remain unresolved except a literal `--` separator.
+An exact standalone `set -e`, `set -u`, `set -eu` or `set -ue` may precede the
+supported commands. Other flags, positional-parameter assignments, operators or
+unknown calls remain unresolved; no shell state is evaluated or executed.
 
 The initial grammar supports direct `.sh`/`.bash`/`.py`/`.rb` targets and matching
 explicit Shell, Python and Node suffixes; Node scripts use `.js`/`.cjs`/`.mjs`.
