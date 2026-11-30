@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-citation-old-grant-refusal-v1",
+  "frozenBeforeDriverAndMeasurement": true,
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "inputs": {
+    "inventory": "validation/v2-engineering-evidence/performance-inputs-v1/inventory.json",
+    "inventorySha256": "410dd01fd5214d14e150761021c681d19bda8eff530376a970a86b1391a6ce0d",
+    "grants": "validation/v2-engineering-evidence/performance-fixture-review-grants-v1.json",
+    "grantsSha256": "f7115d6d25795819fca7b4028c02b3e4296cdd5f8f951d1d8b9497306a1276e3"
+  },
+  "scope": "Single actual CLI old-grant refusal after100new-source real scans; no grant issuance/bundle signing/install/performance sample/VM changes.",
+  "scanPrerequisite": {
+    "reason": "PERF_REVIEW_IDENTITIES_DERIVED",
+    "total": 100,
+    "review": 100,
+    "oldGrantIdentityMatches": 0
+  },
+  "cases": [
+    {
+      "id": "CSP-OLD-GRANTS-001",
+      "mutation": "Pass exact unchanged oldac100fixedreviewIDs to new04a5 CLI with current compatible policy+fresh syntheticfeed; no new IDs granted",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact locked firstartifact GET via in-container127.0.0.1:8443",
+      "offlineNetwork": "no install/build phase",
+      "audit": "REVIEW_REQUIRED terminal plus exact artifact digest decision; persisted audit prefix matches terminal decisions"
+    }
+  ],
+  "helpers": [
+    {
+      "file": "ci/npm-performance-smoke-v1/run.py",
+      "sha256": "c0d61c1e86242e6da5868b075929566f94be1cee4c249763bb082fc9051cce09"
+    },
+    {
+      "file": "ci/npm-performance-smoke-v1/job.js",
+      "sha256": "41d45a7efac232501852367d2266c47e3fc587e6d1233202ba8617141038d4c9"
+    },
+    {
+      "file": "ci/npm-performance-smoke-v1/registry.js",
+      "sha256": "4ccac3e989e06b4bb161852bf91a44e955e368970cd7feaac06a4de174e7af3c"
+    },
+    {
+      "file": "ci/npm-performance-smoke-v1/entrypoint.sh",
+      "sha256": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+    }
+  ],
+  "adapterRules": [
+    "Copy helpers byte-for-byte into newfolder; preserve old measured files.",
+    "Guarded runner adaptation only: newcontractfilename, newfreshscanreportpath, newoutput/cacheprefixes.",
+    "Actual source from immutable788 Git archive with BUILD04a5 checked before/after actualworkercommand.",
+    "Sealed native root-owned publicconfig volumes readonly atbothaliases; prep-only disposableunusedfixturekey; fixed oldgrantfile separatelyreadonly.",
+    "Exactly one prepare operation; preserve allfailure evidence, no reason substitution or identity-only credit."
+  ],
+  "timedSamples": 0,
+  "newGrantsIssued": 0,
+  "registrationApproved": false
+}
