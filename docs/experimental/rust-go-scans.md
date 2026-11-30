@@ -187,6 +187,12 @@ prefixes; binary, malformed UTF-8, missing, linked or unsupported targets remain
 explicit partial coverage. Canonical path, inode and single-link descriptor
 checks run before and after reads; these checks do not provide an atomic
 sandbox against concurrent same-user filesystem mutation.
+Permission normalization keeps the existing owner `u+rX` behavior using the
+fixed POSIX `/bin/chmod` executable and a minimal trusted environment. It never
+resolves a project-provided tool from inherited `PATH`; unsupported platforms
+fail closed. Cargo's remaining artifact deadline and cancellation signal cover
+this stage. Cancellation hard-kills the trusted child and waits for close
+before settling, so rejected work does not leave a live normalization process.
 
 Custom suffixes identify source bytes, not an interpreter. Native Python-, Go-
 or executable-looking target names retain the trusted native text context and

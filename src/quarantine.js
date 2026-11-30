@@ -1466,8 +1466,8 @@ async function validateExtractedTree(root) {
 // makes a regular file executable — `chmod -R` applies +X to a directory before
 // it recurses, so a non-traversable dir gets fixed then descended into), so the
 // file-mode signals we derive from the tar listing are unaffected.
-async function normalizeTreePermissions(root) {
-  await run("chmod", ["-R", "u+rX", root]);
+async function normalizeTreePermissions(root,{timeoutMs=30000,signal}={}) {
+  await runCapture("chmod", ["-R", "u+rX", root],{timeoutMs,...(signal?{spawnOptions:{signal}}:{})});
 }
 
 // Validate a `tar -tvzf` listing (array of non-empty lines). Throws

@@ -114,7 +114,7 @@ async function unpack(archive, destination, dep, limits, deadline, signal) {
   await fs.mkdir(destination,{mode:0o700});
   await tarCapture(["-xzf",archive,"-C",destination,"--strip-components","1","--no-same-owner","--no-same-permissions"],
     {timeoutMs:remaining(deadline,signal),maxLines:limits.maxEntries,spawnOptions:{signal}});
-  await quarantine.normalizeTreePermissions(destination);
+  await quarantine.normalizeTreePermissions(destination,{timeoutMs:remaining(deadline,signal),signal});
   await quarantine.validateExtractedTree(destination);
 }
 async function readText(file, cap, deadline, signal) {
