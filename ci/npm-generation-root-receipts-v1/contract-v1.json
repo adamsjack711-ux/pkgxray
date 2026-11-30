@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "add1c4e9",
+  "scope": "Inert local prepared-store receipt/inventory files, read-only inspection API; no signing/C/npm/network/process calls by tested code, no install or build approval",
+  "cases": [
+    {
+      "id": "GR001",
+      "fixture": "Canonical generationId and valid digest bindings",
+      "expected": "GENERATION_PREPARED"
+    },
+    {
+      "id": "GR002",
+      "fixture": "GenerationId changed and receipt self-hash recomputed, matching store directory name",
+      "expected": "GENERATION_CONTEXT_INVALID"
+    },
+    {
+      "id": "GR003",
+      "fixture": "Nonhex bundle digest with matching independent selection and recomputed generation/receipt hash",
+      "expected": "GENERATION_CONTEXT_INVALID"
+    }
+  ]
+}
