@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "contractId": "finding-citations-resolution-v1",
+  "status": "frozen-before-new-citation-measurement",
+  "metricId": "finding-citations",
+  "title": "Resolvable evidence for blocking findings",
+  "population": "population-v1.json",
+  "allStructuredInputs": 343,
+  "unitDeclarationLedger": "unit-declarations-v1.json",
+  "sourceRuntimeBaseline": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "sourceRuntimeCandidate": "73241f89d1ad289234dac6042a7afd4802035036",
+  "denominator": "EVERY actual finding with severity exactly high in ALL343 reports, including unexpected HIGH on nominal benign/zero-HIGH controls; no one-per-verdict shortcut",
+  "zeroHigh": "Retain report, exactzero count, existing explanation and coverage outcome; contributes0 findings to fraction, never a citation pass",
+  "unresolvable": "Keep exactcase/finding index/category/file/snippet digest and reason, value0. Unsupported/dynamic projections never disappear from denominator.",
+  "sourceResolution": {
+    "file": "Must resolve exact original submitted file or explicitly declared unit-envelope source lineage and original textSHA",
+    "coordinates": "Use originalUTF16 offsets and original1-based newline boundaries; never infer a nearby/first line. If supplied finding.line exists it must match the proven anchor.",
+    "snippet": "Require nonempty scanner-provided snippet. Exact original substring or presentation-only C0-scrub+whitespace-collapse with complete original-coordinate mapping is allowed only when unique; duplicate matches are ambiguous value0.",
+    "truncation": "A terminal scanner ellipsis is explicit clipping only, not arbitrary wildcard. Require unique exact visible prefix with demonstrable fixture/source lineage; record clipped flag and original matched range, not full unseen text.",
+    "normalizedDecodedSynthesized": "If snippet originates in decoded/base64/escaped/Unicode-normalized/flow-synthesized view, require explicit provable transformation chain to original source coordinates. No independent transform guess solely to forcepass. Missing or ambiguous chain\u2192unsupported value0.",
+    "blankOrPlaceholder": "Empty, generic placeholder, filename-only or rationale-only text cannot prove a code location."
+  },
+  "metadataResolution": {
+    "kind": "Typed original fixture metadata pointer and snapshot digest, optionally unique advisory identifier/alias/value corroborated in that exact metadata field. Never assign codefile line numbers to registry/advisory/provenance/artifact fields.",
+    "namespaces": {
+      "NPM_METADATA": "npmMetadata",
+      "GITHUB_METADATA": "githubMetadata",
+      "VULNERABILITY_INTELLIGENCE": "knownVulnerabilities",
+      "ATTESTATION": "provenanceAttestation",
+      "NPM_VS_GITHUB": "npmVsGithubDiff",
+      "SOURCE_FILES": "sourceCoverage or explicitly submitted source text only as typed lineage; no codefile line invented",
+      "SELF_SCAN": "Only actual complete self-verification inputs; not ordinary filename alias"
+    },
+    "missingOrConflicting": "Missing namespace, identifier absent/ambiguous, or file points to wrong evidence kind\u2192value0 with explicit reason. Do not silently reinterpret package.json as vulnerability feed."
+  },
+  "explanationComparison": {
+    "baseline": "Existing auditEvidence JSON findings and renderMarkdown explanation on exactsame343inputs using baselinef256",
+    "candidate": "Same current JSON/Markdown surfaces using732/ac673; do not compare against empty text",
+    "retention": "Input/source hashes, all findings, original existing rationale/snippet, full baseline/candidate rendered explanation text as requested local harmless fixture artifacts; presentation references and metadata locators classified separately. No added model explanation.",
+    "scoringLimit": "Resolvablecitation is not independent reviewer usefulness, factual correctness of a risk claim, scanner precision/recall, provider quality or Socket parity."
+  },
+  "resultReasonCodes": [
+    "RESOLVED_ORIGINAL_SOURCE",
+    "RESOLVED_PRESENTATION_MAP",
+    "RESOLVED_CLIPPED_PREFIX",
+    "RESOLVED_TYPED_METADATA",
+    "NO_HIGH_CONTROL",
+    "SOURCE_FILE_MISSING",
+    "SNIPPET_MISSING",
+    "SNIPPET_NOT_IN_ORIGINAL",
+    "AMBIGUOUS_ORIGINAL_RANGE",
+    "DECLARED_LINE_MISMATCH",
+    "TRANSFORMATION_LINEAGE_UNAVAILABLE",
+    "METADATA_NAMESPACE_MISSING",
+    "METADATA_ID_NOT_FOUND",
+    "METADATA_REFERENCE_AMBIGUOUS",
+    "EVIDENCE_KIND_MISMATCH",
+    "UNSUPPORTED_UNIT_DECLARATION"
+  ],
+  "releaseStatus": "Proposedmeasurementonly. No source change, dataset registration, automatic gate approval, new independent labels or dropping failures authorized."
+}
