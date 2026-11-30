@@ -124,6 +124,7 @@ function summarize(result) {
   const coverage=result.sourceCoverage||{},count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
   const cargoBuildReferences=require("../src/cargo-source-references").publicCargoBuildReferences(coverage.cargoBuildReferences);
+  const shellStages=require("../src/shell-stage-signals").publicShellStageCoverage(coverage.shellStages);
   const originalArtifacts=result.comparison?.artifacts;
   const omissionCategories=["adapter-source-budget","native-inventory-only","opaque-executable-inventory-only","unsupported-executable-language","content-hash-only","static-source-budget","invalid-text","scanner-unavailable"];
   const omissionCounts=Object.fromEntries(omissionCategories.filter(key=>Number.isSafeInteger(coverage.omissionCounts?.[key])&&coverage.omissionCounts[key]>=0).map(key=>[key,coverage.omissionCounts[key]]));
@@ -133,6 +134,7 @@ function summarize(result) {
   const artifactIdentities=originalArtifacts?Object.fromEntries(["before","after"].map(side=>[side,{sha256:/^[a-f0-9]{64}$/.test(originalArtifacts[side]?.sha256||"")?originalArtifacts[side].sha256:null,size:Number.isSafeInteger(originalArtifacts[side]?.size)?originalArtifacts[side].size:null}])):null;
   return {verdict:result.report.verdict,decision:["review","block","allow"].includes(result.decision)?result.decision:"unknown",findingCounts:counts,
     coverage:{complete:coverage.complete===true,scannedFiles:count(coverage.scannedFiles),skippedFiles:count(coverage.skippedFiles),truncatedFiles:count(coverage.truncatedFiles),
+      ...(shellStages?{shellStages}:{}),
       limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{}),
       ...(Number.isSafeInteger(coverage.scriptTextFiles)&&coverage.scriptTextFiles>=0?{scriptTextFiles:coverage.scriptTextFiles}:{}),...(largeEntrypoints?{largeEntrypoints}:{}),...(goSourceSignals?{goSourceSignals}:{}),
       ...(cargoBuildReferences?{cargoBuildReferences}:{}),...(Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?{sensitivePathsExcluded:coverage.sensitivePathsExcluded}:{})},

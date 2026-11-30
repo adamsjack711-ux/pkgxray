@@ -70,6 +70,8 @@ test("public shell coverage contains fixed counters only", () => {
   assert.doesNotThrow(() => inspectGithubActions({ "stage.sh": script }, { localReferences: {} }));
   const publicResult = publicSurfaceResult({ sourceFiles: { "stage.sh": script }, sourceCoverage: { shellStages: input }, report: { findings: [] } });
   assert.ok(!JSON.stringify(publicResult).includes(marker)); assert.ok(!JSON.stringify(publicResult).includes(encoded));
+  const cohort = require("../scripts/validate-surface-cohort").summarize({ report: { verdict: "review", findings: [] }, sourceCoverage: { shellStages: input } });
+  assert.deepEqual(cohort.coverage.shellStages, r); assert.ok(!JSON.stringify(cohort).includes(marker));
 });
 test("collected action shell envelopes remain REVIEW and preview uploads only original synthetic source", async t => {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-shell-stage-")));
