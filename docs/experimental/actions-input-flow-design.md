@@ -67,6 +67,39 @@ value. Main, pre and post are separate lifecycle roots; unmodeled pre-if/post-if
 conditions do not establish unconditional reachability. A local source edge and
 a resolved invocation edge must be reported separately when only one is known.
 
+## Separate selected-action verification seam
+
+The stable captured workflow configuration need not belong to the same Git
+revision it requests. Requiring a workflow to contain its own commit SHA would
+make ordinary literal same-revision checkout binding self-referential. Keep
+configuration source identity separate from runtime selection identity.
+
+The proposed SDK-only paired options are `expectedActionGitRevision` (external
+lowercase full 40-hex revision) and `actionGitObjectProof` (the same bounded raw
+commit/tree proof schema). The collector, not a caller path list, derives the
+selection from actual action-role metadata, collected JavaScript runtime
+references and privately captured import candidates. Workflow files and
+ambiguous dual-role files are excluded. Snapshot/preflight the raw proof before
+any asynchronous collection, then verify every selected original byte before
+classification, workers or Jev. The actual verifier return object supplies the
+private identity handoff; public coverage does not.
+
+Existing `expectedGitRevision`/`gitObjectProof` all-source verification remains
+unchanged. The selected-action proof authenticates none of the workflow text;
+workflow configuration retains its separate stable-capture SHA-256. A configuration
+snapshot at revision B can request literal runtime revision A while selected
+metadata/runtime/import bytes verify at A. Supported default-path, current-
+repository checkout requests of A can then establish the conditional local
+invocation binding. Other/default/dynamic/PR revisions, unknown mutation or
+unsupported repository/path mapping kill the link. Without the real selected
+proof, callers stay unknown. Remote descriptor attachment remains separately
+deferred and no acquisition is added here.
+
+Other surfaces reject these options. CLI/MCP schemas gain no raw proof parameter.
+Public selected-action integrity metadata has a fixed separate scope and capped
+counts; workflow authentication, publisher authentication and whole-repository
+verification stay false. No raw proof enters source excerpts or model state.
+
 ## Input and origin semantics
 
 Validate exact declared input IDs, duplicate metadata, normalized environment-key
