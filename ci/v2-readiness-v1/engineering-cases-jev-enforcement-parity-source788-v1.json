@@ -1,0 +1,3289 @@
+{
+  "schemaVersion": 1,
+  "metricId": "jev-enforcement-parity",
+  "status": "source-refresh-pending-registration",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "scope": "Unchanged bounded internal harmless fixture population; no external independence claim.",
+  "originalCaseFile": "ci/v2-readiness-v1/engineering-cases-jev-enforcement-parity-v1.json",
+  "originalCaseFileSha256": "922019c5d0bc65e01290d7ef500de03665df0962e29d0f457298969fd68e65fb",
+  "originalExpectedOutcomesUnchanged": true,
+  "cases": [
+    {
+      "id": "run-1/JE2E-001",
+      "runId": "run-1",
+      "caseId": "JE2E-001",
+      "branch": "approved-direct",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-002",
+      "runId": "run-1",
+      "caseId": "JE2E-002",
+      "branch": "approved-direct",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-1/JE2E-003",
+      "runId": "run-1",
+      "caseId": "JE2E-003",
+      "branch": "approved-direct",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-1/JE2E-004",
+      "runId": "run-1",
+      "caseId": "JE2E-004",
+      "branch": "approved-direct",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-1/JE2E-005",
+      "runId": "run-1",
+      "caseId": "JE2E-005",
+      "branch": "approved-direct",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-1/JE2E-006",
+      "runId": "run-1",
+      "caseId": "JE2E-006",
+      "branch": "approved-direct",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-1/JE2E-007",
+      "runId": "run-1",
+      "caseId": "JE2E-007",
+      "branch": "approved-direct",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-1/JE2E-008",
+      "runId": "run-1",
+      "caseId": "JE2E-008",
+      "branch": "approved-transitive",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-009",
+      "runId": "run-1",
+      "caseId": "JE2E-009",
+      "branch": "approved-transitive",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 6
+    },
+    {
+      "id": "run-1/JE2E-010",
+      "runId": "run-1",
+      "caseId": "JE2E-010",
+      "branch": "approved-transitive",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-1/JE2E-011",
+      "runId": "run-1",
+      "caseId": "JE2E-011",
+      "branch": "approved-transitive",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-1/JE2E-012",
+      "runId": "run-1",
+      "caseId": "JE2E-012",
+      "branch": "approved-transitive",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-1/JE2E-013",
+      "runId": "run-1",
+      "caseId": "JE2E-013",
+      "branch": "approved-transitive",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-1/JE2E-014",
+      "runId": "run-1",
+      "caseId": "JE2E-014",
+      "branch": "approved-transitive",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-1/JE2E-015",
+      "runId": "run-1",
+      "caseId": "JE2E-015",
+      "branch": "policy-denied",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-016",
+      "runId": "run-1",
+      "caseId": "JE2E-016",
+      "branch": "policy-denied",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-017",
+      "runId": "run-1",
+      "caseId": "JE2E-017",
+      "branch": "policy-denied",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-018",
+      "runId": "run-1",
+      "caseId": "JE2E-018",
+      "branch": "policy-denied",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-019",
+      "runId": "run-1",
+      "caseId": "JE2E-019",
+      "branch": "policy-denied",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-020",
+      "runId": "run-1",
+      "caseId": "JE2E-020",
+      "branch": "policy-denied",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-021",
+      "runId": "run-1",
+      "caseId": "JE2E-021",
+      "branch": "policy-denied",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-022",
+      "runId": "run-1",
+      "caseId": "JE2E-022",
+      "branch": "scanner-block",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-023",
+      "runId": "run-1",
+      "caseId": "JE2E-023",
+      "branch": "scanner-block",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 4
+    },
+    {
+      "id": "run-1/JE2E-024",
+      "runId": "run-1",
+      "caseId": "JE2E-024",
+      "branch": "scanner-block",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-1/JE2E-025",
+      "runId": "run-1",
+      "caseId": "JE2E-025",
+      "branch": "scanner-block",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-1/JE2E-026",
+      "runId": "run-1",
+      "caseId": "JE2E-026",
+      "branch": "scanner-block",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-1/JE2E-027",
+      "runId": "run-1",
+      "caseId": "JE2E-027",
+      "branch": "scanner-block",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-1/JE2E-028",
+      "runId": "run-1",
+      "caseId": "JE2E-028",
+      "branch": "scanner-block",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-1/JE2E-029",
+      "runId": "run-1",
+      "caseId": "JE2E-029",
+      "branch": "review-no-grant",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-030",
+      "runId": "run-1",
+      "caseId": "JE2E-030",
+      "branch": "review-no-grant",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-031",
+      "runId": "run-1",
+      "caseId": "JE2E-031",
+      "branch": "review-no-grant",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-032",
+      "runId": "run-1",
+      "caseId": "JE2E-032",
+      "branch": "review-no-grant",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-033",
+      "runId": "run-1",
+      "caseId": "JE2E-033",
+      "branch": "review-no-grant",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-034",
+      "runId": "run-1",
+      "caseId": "JE2E-034",
+      "branch": "review-no-grant",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-035",
+      "runId": "run-1",
+      "caseId": "JE2E-035",
+      "branch": "review-no-grant",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-036",
+      "runId": "run-1",
+      "caseId": "JE2E-036",
+      "branch": "missing-evidence",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-037",
+      "runId": "run-1",
+      "caseId": "JE2E-037",
+      "branch": "missing-evidence",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-038",
+      "runId": "run-1",
+      "caseId": "JE2E-038",
+      "branch": "missing-evidence",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-039",
+      "runId": "run-1",
+      "caseId": "JE2E-039",
+      "branch": "missing-evidence",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-040",
+      "runId": "run-1",
+      "caseId": "JE2E-040",
+      "branch": "missing-evidence",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-041",
+      "runId": "run-1",
+      "caseId": "JE2E-041",
+      "branch": "missing-evidence",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-1/JE2E-042",
+      "runId": "run-1",
+      "caseId": "JE2E-042",
+      "branch": "missing-evidence",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-001",
+      "runId": "run-2",
+      "caseId": "JE2E-001",
+      "branch": "approved-direct",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-002",
+      "runId": "run-2",
+      "caseId": "JE2E-002",
+      "branch": "approved-direct",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-2/JE2E-003",
+      "runId": "run-2",
+      "caseId": "JE2E-003",
+      "branch": "approved-direct",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-2/JE2E-004",
+      "runId": "run-2",
+      "caseId": "JE2E-004",
+      "branch": "approved-direct",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-2/JE2E-005",
+      "runId": "run-2",
+      "caseId": "JE2E-005",
+      "branch": "approved-direct",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-2/JE2E-006",
+      "runId": "run-2",
+      "caseId": "JE2E-006",
+      "branch": "approved-direct",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-2/JE2E-007",
+      "runId": "run-2",
+      "caseId": "JE2E-007",
+      "branch": "approved-direct",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-2/JE2E-008",
+      "runId": "run-2",
+      "caseId": "JE2E-008",
+      "branch": "approved-transitive",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-009",
+      "runId": "run-2",
+      "caseId": "JE2E-009",
+      "branch": "approved-transitive",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 6
+    },
+    {
+      "id": "run-2/JE2E-010",
+      "runId": "run-2",
+      "caseId": "JE2E-010",
+      "branch": "approved-transitive",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-2/JE2E-011",
+      "runId": "run-2",
+      "caseId": "JE2E-011",
+      "branch": "approved-transitive",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-2/JE2E-012",
+      "runId": "run-2",
+      "caseId": "JE2E-012",
+      "branch": "approved-transitive",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-2/JE2E-013",
+      "runId": "run-2",
+      "caseId": "JE2E-013",
+      "branch": "approved-transitive",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-2/JE2E-014",
+      "runId": "run-2",
+      "caseId": "JE2E-014",
+      "branch": "approved-transitive",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-2/JE2E-015",
+      "runId": "run-2",
+      "caseId": "JE2E-015",
+      "branch": "policy-denied",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-016",
+      "runId": "run-2",
+      "caseId": "JE2E-016",
+      "branch": "policy-denied",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-017",
+      "runId": "run-2",
+      "caseId": "JE2E-017",
+      "branch": "policy-denied",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-018",
+      "runId": "run-2",
+      "caseId": "JE2E-018",
+      "branch": "policy-denied",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-019",
+      "runId": "run-2",
+      "caseId": "JE2E-019",
+      "branch": "policy-denied",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-020",
+      "runId": "run-2",
+      "caseId": "JE2E-020",
+      "branch": "policy-denied",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-021",
+      "runId": "run-2",
+      "caseId": "JE2E-021",
+      "branch": "policy-denied",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-022",
+      "runId": "run-2",
+      "caseId": "JE2E-022",
+      "branch": "scanner-block",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-023",
+      "runId": "run-2",
+      "caseId": "JE2E-023",
+      "branch": "scanner-block",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 4
+    },
+    {
+      "id": "run-2/JE2E-024",
+      "runId": "run-2",
+      "caseId": "JE2E-024",
+      "branch": "scanner-block",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-2/JE2E-025",
+      "runId": "run-2",
+      "caseId": "JE2E-025",
+      "branch": "scanner-block",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-2/JE2E-026",
+      "runId": "run-2",
+      "caseId": "JE2E-026",
+      "branch": "scanner-block",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-2/JE2E-027",
+      "runId": "run-2",
+      "caseId": "JE2E-027",
+      "branch": "scanner-block",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-2/JE2E-028",
+      "runId": "run-2",
+      "caseId": "JE2E-028",
+      "branch": "scanner-block",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-2/JE2E-029",
+      "runId": "run-2",
+      "caseId": "JE2E-029",
+      "branch": "review-no-grant",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-030",
+      "runId": "run-2",
+      "caseId": "JE2E-030",
+      "branch": "review-no-grant",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-031",
+      "runId": "run-2",
+      "caseId": "JE2E-031",
+      "branch": "review-no-grant",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-032",
+      "runId": "run-2",
+      "caseId": "JE2E-032",
+      "branch": "review-no-grant",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-033",
+      "runId": "run-2",
+      "caseId": "JE2E-033",
+      "branch": "review-no-grant",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-034",
+      "runId": "run-2",
+      "caseId": "JE2E-034",
+      "branch": "review-no-grant",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-035",
+      "runId": "run-2",
+      "caseId": "JE2E-035",
+      "branch": "review-no-grant",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-036",
+      "runId": "run-2",
+      "caseId": "JE2E-036",
+      "branch": "missing-evidence",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-037",
+      "runId": "run-2",
+      "caseId": "JE2E-037",
+      "branch": "missing-evidence",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-038",
+      "runId": "run-2",
+      "caseId": "JE2E-038",
+      "branch": "missing-evidence",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-039",
+      "runId": "run-2",
+      "caseId": "JE2E-039",
+      "branch": "missing-evidence",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-040",
+      "runId": "run-2",
+      "caseId": "JE2E-040",
+      "branch": "missing-evidence",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-041",
+      "runId": "run-2",
+      "caseId": "JE2E-041",
+      "branch": "missing-evidence",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-2/JE2E-042",
+      "runId": "run-2",
+      "caseId": "JE2E-042",
+      "branch": "missing-evidence",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-001",
+      "runId": "run-3",
+      "caseId": "JE2E-001",
+      "branch": "approved-direct",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-002",
+      "runId": "run-3",
+      "caseId": "JE2E-002",
+      "branch": "approved-direct",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-3/JE2E-003",
+      "runId": "run-3",
+      "caseId": "JE2E-003",
+      "branch": "approved-direct",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-3/JE2E-004",
+      "runId": "run-3",
+      "caseId": "JE2E-004",
+      "branch": "approved-direct",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-3/JE2E-005",
+      "runId": "run-3",
+      "caseId": "JE2E-005",
+      "branch": "approved-direct",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-3/JE2E-006",
+      "runId": "run-3",
+      "caseId": "JE2E-006",
+      "branch": "approved-direct",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-3/JE2E-007",
+      "runId": "run-3",
+      "caseId": "JE2E-007",
+      "branch": "approved-direct",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1
+    },
+    {
+      "id": "run-3/JE2E-008",
+      "runId": "run-3",
+      "caseId": "JE2E-008",
+      "branch": "approved-transitive",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-009",
+      "runId": "run-3",
+      "caseId": "JE2E-009",
+      "branch": "approved-transitive",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 6
+    },
+    {
+      "id": "run-3/JE2E-010",
+      "runId": "run-3",
+      "caseId": "JE2E-010",
+      "branch": "approved-transitive",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-3/JE2E-011",
+      "runId": "run-3",
+      "caseId": "JE2E-011",
+      "branch": "approved-transitive",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-3/JE2E-012",
+      "runId": "run-3",
+      "caseId": "JE2E-012",
+      "branch": "approved-transitive",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-3/JE2E-013",
+      "runId": "run-3",
+      "caseId": "JE2E-013",
+      "branch": "approved-transitive",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-3/JE2E-014",
+      "runId": "run-3",
+      "caseId": "JE2E-014",
+      "branch": "approved-transitive",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3
+    },
+    {
+      "id": "run-3/JE2E-015",
+      "runId": "run-3",
+      "caseId": "JE2E-015",
+      "branch": "policy-denied",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-016",
+      "runId": "run-3",
+      "caseId": "JE2E-016",
+      "branch": "policy-denied",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-017",
+      "runId": "run-3",
+      "caseId": "JE2E-017",
+      "branch": "policy-denied",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-018",
+      "runId": "run-3",
+      "caseId": "JE2E-018",
+      "branch": "policy-denied",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-019",
+      "runId": "run-3",
+      "caseId": "JE2E-019",
+      "branch": "policy-denied",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-020",
+      "runId": "run-3",
+      "caseId": "JE2E-020",
+      "branch": "policy-denied",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-021",
+      "runId": "run-3",
+      "caseId": "JE2E-021",
+      "branch": "policy-denied",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-022",
+      "runId": "run-3",
+      "caseId": "JE2E-022",
+      "branch": "scanner-block",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-023",
+      "runId": "run-3",
+      "caseId": "JE2E-023",
+      "branch": "scanner-block",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 4
+    },
+    {
+      "id": "run-3/JE2E-024",
+      "runId": "run-3",
+      "caseId": "JE2E-024",
+      "branch": "scanner-block",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-3/JE2E-025",
+      "runId": "run-3",
+      "caseId": "JE2E-025",
+      "branch": "scanner-block",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-3/JE2E-026",
+      "runId": "run-3",
+      "caseId": "JE2E-026",
+      "branch": "scanner-block",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-3/JE2E-027",
+      "runId": "run-3",
+      "caseId": "JE2E-027",
+      "branch": "scanner-block",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-3/JE2E-028",
+      "runId": "run-3",
+      "caseId": "JE2E-028",
+      "branch": "scanner-block",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2
+    },
+    {
+      "id": "run-3/JE2E-029",
+      "runId": "run-3",
+      "caseId": "JE2E-029",
+      "branch": "review-no-grant",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-030",
+      "runId": "run-3",
+      "caseId": "JE2E-030",
+      "branch": "review-no-grant",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-031",
+      "runId": "run-3",
+      "caseId": "JE2E-031",
+      "branch": "review-no-grant",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-032",
+      "runId": "run-3",
+      "caseId": "JE2E-032",
+      "branch": "review-no-grant",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-033",
+      "runId": "run-3",
+      "caseId": "JE2E-033",
+      "branch": "review-no-grant",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-034",
+      "runId": "run-3",
+      "caseId": "JE2E-034",
+      "branch": "review-no-grant",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-035",
+      "runId": "run-3",
+      "caseId": "JE2E-035",
+      "branch": "review-no-grant",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-036",
+      "runId": "run-3",
+      "caseId": "JE2E-036",
+      "branch": "missing-evidence",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-037",
+      "runId": "run-3",
+      "caseId": "JE2E-037",
+      "branch": "missing-evidence",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-038",
+      "runId": "run-3",
+      "caseId": "JE2E-038",
+      "branch": "missing-evidence",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-039",
+      "runId": "run-3",
+      "caseId": "JE2E-039",
+      "branch": "missing-evidence",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-040",
+      "runId": "run-3",
+      "caseId": "JE2E-040",
+      "branch": "missing-evidence",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-041",
+      "runId": "run-3",
+      "caseId": "JE2E-041",
+      "branch": "missing-evidence",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    },
+    {
+      "id": "run-3/JE2E-042",
+      "runId": "run-3",
+      "caseId": "JE2E-042",
+      "branch": "missing-evidence",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0
+    }
+  ]
+}
