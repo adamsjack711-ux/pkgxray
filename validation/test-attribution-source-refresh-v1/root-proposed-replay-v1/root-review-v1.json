@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-30T02:52:42.948850+00:00",
+  "decision": "Approve bounded new-source attribution refresh semantics; registration and release approval not performed",
+  "runtimeSourceReference": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "componentSourceReference": "74c89eb",
+  "componentBuildSha256": "2dc626ba6488599e31238b70effe18a862bd5503370deea374e719c4bf17f58e",
+  "rootReplayByteIdentical": true,
+  "rootReplaySha256": "c61adb8a72d859e7f3e2b0254e4e2d9cca9070cc066cd893b960743419d3acde",
+  "classifications": {
+    "passed": 114,
+    "total": 114
+  },
+  "mandatorySupport": {
+    "passed": 42,
+    "total": 42,
+    "skipped": 0
+  },
+  "compilerControls": {
+    "passed": 16,
+    "total": 16,
+    "skipped": 0
+  },
+  "attachments": 118,
+  "scope": "114 internal supplied-metadata/mocked collector classifications; mandatory42 private-tool support outcomes excluded from sample denominator. Not users or all tests.",
+  "review": "Root reviewed old/new compiler diff: separate namespace/current-source allowlist and adapters, same26+12 outcomes,13 component bytes unchanged, oldbaseline19/38 untouched. Source04a5 and all phase/attachment/command/time/IO/unknown-user constraints independently replayed. Agent-team peer review, not external users.",
+  "limits": [
+    "This refresh shows no regression of existing component behavior; earlier19/38 improvement belongs the historical component work.",
+    "Mocked collector and supplied metadata do not count independent people or all testing.",
+    "No telemetry, live provider, secret access, install approval, deployment or source behavior change."
+  ]
+}
