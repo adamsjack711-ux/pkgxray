@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "allowedRegistries": [
+    "https://registry.npmjs.org",
+    "https://mirror.example.invalid"
+  ],
+  "requiredEvidence": [
+    "source",
+    "vulnerabilities"
+  ],
+  "rules": {
+    "dependency-added": "monitor",
+    "dependency-removed": "monitor",
+    "dependency-updated": "monitor",
+    "dependency-source-change": "monitor",
+    "dependency-integrity-change": "monitor",
+    "lifecycle-script-change": "warn",
+    "license-change": "warn",
+    "ownership-change": "monitor",
+    "provenance-change": "monitor",
+    "network-access": "warn",
+    "credential-access": "warn",
+    "install-hook": "monitor"
+  }
+}
