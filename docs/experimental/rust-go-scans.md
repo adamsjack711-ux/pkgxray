@@ -112,6 +112,11 @@ build directives abstain. Source coverage is separate from collection at
 incomplete, with matched, abstained, excluded and budget counts. An unsupported
 or uninspected file cannot be treated as cleared. A match may produce BLOCK;
 absence of this narrow match cannot produce installation approval.
+Retained prefixes of locally truncated files are excluded from this whole-file
+reader, including when a caller lowers collection limits. They remain available
+to existing text review; the signal's budget count and numeric
+`truncatedFilesExcluded` counter record the exclusion without returning its
+internal filename ledger.
 The internal helper consumes the collector's already bounded source map;
 these signal ceilings bound selected text reads, rather than admission or
 enumeration of arbitrary caller-provided maps.

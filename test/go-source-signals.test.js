@@ -20,13 +20,14 @@ func main() {
 function matches(source,file="main.go"){return inspectGoSource(file,source).status==="matched";}
 test("public Go signal coverage has fixed source-free counters and cannot claim complete behavior",()=>{
  const marker="private-source-marker-402732";
- const input={complete:true,scope:marker,filesReadForSignals:1,bytesReadForSignals:100,
+ const input={complete:true,scope:marker,filesReadForSignals:1,bytesReadForSignals:100,truncatedFilesExcluded:marker,
   statusCounts:{matched:1,abstained:-1,excluded:marker,budget:0,[marker]:1},limits:{[marker]:marker},
   nativeBehaviorModeled:true,graphResolved:true,files:[{text:marker}],diagnostic:marker};
  const projected=publicGoSourceCoverage(input);
  assert.ok(!JSON.stringify(projected).includes(marker));assert.equal(projected.complete,false);
  assert.equal(projected.nativeBehaviorModeled,false);assert.equal(projected.graphResolved,false);
  assert.deepEqual(projected.statusCounts,{matched:1,abstained:null,excluded:null,budget:0});
+ assert.equal(projected.truncatedFilesExcluded,null);
  assert.deepEqual(projected.limits,LIMITS);assert.equal(input.complete,true);
  assert.equal(publicGoSourceCoverage({...input,filesReadForSignals:129}).filesReadForSignals,null);
  assert.equal(publicGoSourceCoverage({...input,bytesReadForSignals:LIMITS.maxTotalBytes+1}).bytesReadForSignals,null);
@@ -95,6 +96,9 @@ test("invalid Go declarations, signatures, imports and escapes earn no linkage",
  for(const source of invalid)assert.ok(!matches(source));
 });
 test("Go reader resource budgets bound per-file and combined local/artifact work",()=>{
+ const prefix=inspectGoSources({"main.go":positive},new Set(["main.go"]));
+ assert.equal(prefix.matches.length,0);assert.equal(prefix.coverage.truncatedFilesExcluded,1);
+ assert.equal(prefix.coverage.statusCounts.budget,1);assert.equal(prefix.coverage.filesReadForSignals,0);
  assert.equal(inspectGoSource("main.go"," ".repeat(LIMITS.maxFileBytes+1)).status,"budget");
  assert.equal(inspectGoSource("main.go",";".repeat(LIMITS.maxTokens+1)).status,"budget");
  const declarations=Array.from({length:LIMITS.maxStatements+1},(_,i)=>`const literal${i} = "inert"`).join("\n");
@@ -107,6 +111,30 @@ test("Go reader resource budgets bound per-file and combined local/artifact work
  const large=positive+" ".repeat(250000);
  const bytes=inspectGoSources(Object.fromEntries(Array.from({length:30},(_,i)=>[`p${i}/main.go`,large]))).coverage;
  assert.ok(bytes.bytesReadForSignals<=LIMITS.maxTotalBytes);assert.ok(bytes.statusCounts.budget>0);
+});
+test("retained local Go prefixes never establish whole-file linkage at lowered or hard byte boundaries",async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-go-truncated-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ for(const options of [{maxFileBytes:512},{maxFileBytes:256*1024},{maxTotalBytes:512}]) {
+  const cap=options.maxFileBytes||options.maxTotalBytes,padded=positive+" ".repeat(cap-Buffer.byteLength(positive));
+  await fs.writeFile(path.join(root,"main.go"),padded);
+  const complete=await scanRustGo(root,{...options,vulnerabilityCheck:false});
+  assert.ok(complete.report.findings.some(f=>f.category==="go-environment-http-post"));
+  assert.equal(complete.sourceCoverage.truncatedFiles,0);
+  await fs.writeFile(path.join(root,"main.go"),padded+"\nfunc unsupported() {}\n");
+  const truncated=await scanRustGo(root,{...options,vulnerabilityCheck:false});
+  assert.equal(Buffer.byteLength(truncated.sourceFiles["main.go"]),cap,"existing prefix text collection is preserved");
+  assert.equal(truncated.sourceCoverage.truncatedFiles,1);assert.equal(truncated.sourceCoverage.complete,false);
+  assert.ok(!truncated.report.findings.some(f=>f.category==="go-environment-http-post"));
+  assert.equal(truncated.sourceCoverage.goSourceSignals.statusCounts.matched,0);
+  assert.equal(truncated.sourceCoverage.goSourceSignals.statusCounts.budget,1);
+  assert.equal(truncated.sourceCoverage.goSourceSignals.truncatedFilesExcluded,1);
+  assert.equal(truncated.sourceCoverage.goSourceSignals.filesReadForSignals,0);
+  assert.equal(truncated.sourceCoverage.goSourceSignals.bytesReadForSignals,0);
+  assert.equal(truncated.truncatedSourcePaths,undefined,"internal filename ledger is not returned");
+  const safe=require("../src/surface-scans").publicSurfaceResult(truncated);
+  assert.equal(safe.sourceCoverage.goSourceSignals.truncatedFilesExcluded,1);
+  assert.equal(safe.sourceFiles,undefined);assert.equal(truncated.installationApproval,false);
+ }
 });
 test("Rust/Go integration adds source fact while preserving native and graph holds and Jev preview",async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-go-source-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));

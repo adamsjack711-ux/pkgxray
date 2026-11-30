@@ -157,14 +157,17 @@ function inspectGoSource(file,content) {
   try{return {status:"matched",matches:[read(lex(content))]};}
   catch(error){const reason=error.signalCode||"unsupported-syntax";return {status:reason.endsWith("budget")?"budget":"abstained",reason,matches:[]};}
 }
-function inspectGoSources(sourceFiles) {
+function inspectGoSources(sourceFiles,truncatedSourcePaths=new Set()) {
   // Internal input is the collector's already bounded local+artifact map.
   // These additional ceilings bound selected signal reads, not map admission.
-  const matches=[],counts={matched:0,abstained:0,excluded:0,budget:0};let files=0,bytes=0;
+  const matches=[],counts={matched:0,abstained:0,excluded:0,budget:0};let files=0,bytes=0,truncatedFilesExcluded=0;
   for(const file of Object.keys(sourceFiles).sort()) {
     const content=sourceFiles[file];
     if(!file.endsWith(".go"))continue;
     if(excludedPath(file)){counts.excluded++;continue;}
+    // A retained prefix cannot establish the whole-file supported grammar.
+    // Keep it available to existing text review, but never grant this fact.
+    if(truncatedSourcePaths.has(file)){counts.budget++;truncatedFilesExcluded++;continue;}
     if(typeof content!=="string"){counts.abstained++;continue;}
     if(content.length>LIMITS.maxFileBytes){counts.budget++;continue;}
     const size=Buffer.byteLength(content);
@@ -173,7 +176,7 @@ function inspectGoSources(sourceFiles) {
     const result=inspectGoSource(file,content);counts[result.status]++;
     for(const match of result.matches)matches.push({...match,file});
   }
-  return {matches,coverage:{complete:false,scope:"go-whole-environment-stdlib-post-literal-subset",filesReadForSignals:files,bytesReadForSignals:bytes,
+  return {matches,coverage:{complete:false,scope:"go-whole-environment-stdlib-post-literal-subset",filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,
     statusCounts:counts,limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
 }
 function publicGoSourceCoverage(value) {
@@ -181,6 +184,7 @@ function publicGoSourceCoverage(value) {
   const count=(number,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(number)&&number>=0&&number<=max?number:null;
   return {complete:false,scope:"go-whole-environment-stdlib-post-literal-subset",
     filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),
+    truncatedFilesExcluded:count(value.truncatedFilesExcluded),
     statusCounts:Object.fromEntries(["matched","abstained","excluded","budget"].map(key=>[key,count(value.statusCounts?.[key],key==="matched"?LIMITS.maxFiles:Number.MAX_SAFE_INTEGER)])),
     limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
 }

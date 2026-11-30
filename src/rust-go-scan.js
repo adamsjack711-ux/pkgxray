@@ -271,6 +271,7 @@ async function readBounded(root, relative, cap) {
 
 async function collectProject(root, explicit, limits, signal) {
   const sourceFiles = Object.create(null), reasons = [], paths = [], directories = [""];
+  const truncatedSourcePaths = new Set();
   let entries = 0, inventoryComplete = true;
   for (let cursor = 0; cursor < directories.length; cursor++) {
     signal?.throwIfAborted();
@@ -305,12 +306,12 @@ async function collectProject(root, explicit, limits, signal) {
     if (Object.keys(sourceFiles).length >= limits.maxFiles || bytes >= limits.maxTotalBytes) { skippedFiles++; continue; }
     try {
       const read = await readBounded(root, file, Math.min(limits.maxFileBytes, limits.maxTotalBytes - bytes));
-      if (read.truncated) { truncatedFiles++; reasons.push(`Source file exceeds read limit: ${file}`); }
+      if (read.truncated) { truncatedFiles++; truncatedSourcePaths.add(file); reasons.push(`Source file exceeds read limit: ${file}`); }
       sourceFiles[file] = read.text; bytes += read.bytes;
     } catch { skippedFiles++; reasons.push(`Source file could not be safely read as UTF-8 text: ${file}`); }
   }
   if (skippedFiles) reasons.push("Some source files were skipped or exceeded collection budgets");
-  return { sourceFiles, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries, manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
+  return { sourceFiles, truncatedSourcePaths, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries, manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
 }
 
 function buildFindings(sourceFiles) {
@@ -378,7 +379,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const root = await fs.realpath(stat.isDirectory() ? requested : path.dirname(requested));
   if (options.expectedRootPath !== undefined && root !== options.expectedRootPath) throw new Error("Canonical source root changed before collection");
   const explicit = stat.isFile() ? path.basename(requested) : null;
-  const { sourceFiles, sourceCoverage } = await collectProject(root, explicit, limits, options.signal);
+  const { sourceFiles, sourceCoverage, truncatedSourcePaths } = await collectProject(root, explicit, limits, options.signal);
   const present = new Set(sourceCoverage.manifestsPresent || Object.keys(sourceFiles));
   const manifests = explicit ? [explicit] : ["Cargo.lock", present.has("go.mod") ? "go.mod" : "go.sum"].filter(file => present.has(file));
   const dependencies = [], unresolved = [], parserReasons = [];
@@ -496,7 +497,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
     if (!artifactInspection.coverage.complete || unresolved.length) { sourceCoverage.complete = false; artifactInspection.coverage.complete = false; }
     if (unresolved.length) artifactInspection.coverage.reasons.push("Unresolved dependency identities remain outside verified artifacts");
   }
-  const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles);
+  const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles, truncatedSourcePaths);
   sourceCoverage.goSourceSignals = goSourceSignals.coverage;
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence);
