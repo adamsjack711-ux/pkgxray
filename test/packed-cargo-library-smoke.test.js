@@ -50,3 +50,45 @@ test('only an explicit fixed Actions fixture profile admits its own archive sequ
   assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, f.config, state), 'permissions');
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, f.config, state), false);
 });
+
+test('Cargo listing-only namespace fixture cannot authorize extraction or permission commands', async t => {
+  const f = await fixture(t), config = { ...f.config, listingOnly: true }, state = {};
+  assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, config, state), 'list');
+  assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', f.extraction, f.options, config, state), false);
+  assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, config, state), false);
+  assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, config, state), false);
+  assert.equal(state.extracted, undefined);
+  assert.equal(state.permissions, undefined);
+  for (const listingOnly of [false, 'true', 1]) {
+    assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, { ...f.config, listingOnly }, {}), false);
+  }
+  const action = await fixture(t, 'actions');
+  assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', action.archive], action.options, { ...action.config, listingOnly: true }, {}), false);
+});
+
+test('Cargo namespace SDK harness verifies checksum then stops after the single trusted listing', async t => {
+  if (process.platform === 'win32') return t.skip('Cargo archive SDK trusted utility scope is POSIX');
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-packed-namespace-')));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const deniedPath = path.join(root, 'denied.log');
+  const { capture } = require('../scripts/validate-retained-scanner-package');
+  const command = (file, args, options) => capture(file, args, { ...options, timeoutMs: 10000, maxBytes: 1024 * 1024,
+    env: { PATH: path.dirname(process.execPath) + ':/usr/bin:/bin', HOME: root, TMPDIR: root } });
+  const result = await require('../scripts/packed-cargo-library-smoke').runCargoNamespaceCase({
+    candidate: path.resolve(__dirname, '..'), temp: root, command, deniedPath
+  });
+  assert.equal(result.checksumVerified, true);
+  assert.equal(result.identityMatched, false);
+  assert.equal(result.namespaceRejectedBeforeExtraction, true);
+  assert.equal(result.returnedArtifactSourceFiles, 0);
+  assert.equal(result.trustedListingCommands, 1);
+  assert.equal(result.trustedExtractionCommands, 0);
+  assert.equal(result.trustedPermissionCommands, 0);
+  assert.equal(result.originalLocalLockOnly, true);
+  assert.equal(result.freshAuthorizationVerified, true);
+  assert.equal(result.keylessOriginalOnlyPreview, true);
+  assert.equal(result.jevCredentialEnvironmentAbsent, true);
+  assert.equal(result.installationAuthorized, false);
+  assert.equal(result.modelRequests, 0);
+  await assert.rejects(fs.access(deniedPath));
+});
