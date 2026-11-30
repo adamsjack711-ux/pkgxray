@@ -1,19 +1,26 @@
 'use strict';
 
 // Trusted test harness only; this file is not shipped as scanner runtime.
-function allowFixtureTar(command, args, options, config, state) {
+function failure(code) { const error = new Error(code); error.code = code; return error; }
+function allowFixtureArchiveCommand(command, args, options, config, state) {
   const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
   try {
-    if (command !== '/usr/bin/tar' || !Array.isArray(args) || options?.shell || options?.detached) return false;
+    if (!['/usr/bin/tar', '/bin/chmod'].includes(command) || !Array.isArray(args) || options?.shell || options?.detached) return false;
     const env = options?.env || {};
     if (Object.keys(env).sort().join(',') !== 'LANG,LC_ALL,PATH' || env.PATH !== '/usr/bin:/bin' || env.LANG !== 'C' || env.LC_ALL !== 'C') return false;
-    const archive = args[1], workspace = typeof archive === 'string' ? path.dirname(archive) : '';
+    const archive = command === '/bin/chmod' ? state.listed : args[1], workspace = typeof archive === 'string' ? path.dirname(archive) : '';
     if (!path.isAbsolute(workspace) || path.dirname(workspace) !== config.tempRoot || !/^pkgxray-cargo-artifact-[A-Za-z0-9]+$/.test(path.basename(workspace)) || path.basename(archive) !== 'artifact.crate') return false;
     const directory = fs.lstatSync(workspace), file = fs.lstatSync(archive);
     if (!directory.isDirectory() || (directory.mode & 0o777) !== 0o700 || fs.realpathSync(workspace) !== workspace || !file.isFile() || file.nlink !== 1 || file.size !== config.archiveBytes || fs.realpathSync(archive) !== archive) return false;
     if (crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex') !== config.archiveSha256) return false;
-    if (args.length === 2 && args[0] === '-tvzf' && !state.listed) { state.listed = archive; return 'list'; }
     const destination = path.join(workspace, 'source');
+    if (command === '/bin/chmod') {
+      if (!state.extracted || state.permissions || JSON.stringify(args) !== JSON.stringify(['-R', 'u+rX', destination])) return false;
+      const target = fs.lstatSync(destination);
+      if (!target.isDirectory() || fs.realpathSync(destination) !== destination) return false;
+      state.permissions = true; return 'permissions';
+    }
+    if (args.length === 2 && args[0] === '-tvzf' && !state.listed) { state.listed = archive; return 'list'; }
     if (state.listed !== archive || state.extracted || JSON.stringify(args) !== JSON.stringify(['-xzf', archive, '-C', destination, '--strip-components', '1', '--no-same-owner', '--no-same-permissions'])) return false;
     const target = fs.lstatSync(destination);
     if (!target.isDirectory() || fs.realpathSync(destination) !== destination || (target.mode & 0o777) !== 0o700) return false;
@@ -25,7 +32,7 @@ function guardSource(config) {
   return `const config=${JSON.stringify(config)};const fs=require('node:fs');const deny=()=>{fs.appendFileSync(config.deniedPath,'denied\\n');throw new Error('packed-cargo-operation-denied')};
 for(const [name,keys] of [['node:http',['request','get']],['node:https',['request','get']],['node:net',['connect','createConnection']],['node:tls',['connect']],['node:dns',['lookup','resolve','resolve4','resolve6']]])for(const key of keys)require(name)[key]=deny;
 globalThis.fetch=deny;require('node:net').Socket.prototype.connect=deny;for(const key of ['lookup','resolve','resolve4','resolve6'])require('node:dns').promises[key]=deny;
-const child=require('node:child_process'),spawn=child.spawn,state={},allow=${allowFixtureTar.toString()};for(const key of ['spawnSync','exec','execSync','execFile','execFileSync','fork'])child[key]=deny;
+const child=require('node:child_process'),spawn=child.spawn,state={},allow=${allowFixtureArchiveCommand.toString()};for(const key of ['spawnSync','exec','execSync','execFile','execFileSync','fork'])child[key]=deny;
 child.spawn=(file,args,options)=>{const kind=allow(file,args,options,config,state);if(!kind)return deny();fs.appendFileSync(config.tarLogPath,kind+'\\n');return spawn(file,args,options)};
 `;
 }
@@ -56,9 +63,13 @@ async function runCargoLibraryCases({ candidate, temp, command, deniedPath }) {
     await fs.writeFile(tarLogPath, '', { flag: 'wx', mode: 0o600 });
     await fs.writeFile(guard, guardSource({ tempRoot: temp, archiveBytes, archiveSha256: dependency.checksum, tarLogPath, deniedPath }), { flag: 'wx', mode: 0o600 });
     const result = await command(process.execPath, ['--require', guard, __filename, candidate, project, archive, dependencyFile, fixture.target], { cwd: temp });
-    let parsed; try { parsed = JSON.parse(result.stdout); } catch { throw new Error('packed-cargo-library-json'); }
-    if (result.code !== 0 || parsed.passed !== true || await fs.readFile(tarLogPath, 'utf8') !== 'list\nextract\n') throw new Error('packed-cargo-library-expectation');
-    rows.push({ id: fixture.id, ...parsed, trustedTarCommands: 2 });
+    if (result.code !== 0) {
+      let code; try { code = JSON.parse(result.stderr).error; } catch {}
+      throw failure(/^cargo-library-[a-z-]{1,60}$/.test(code || '') ? code : 'cargo-library-child');
+    }
+    let parsed; try { parsed = JSON.parse(result.stdout); } catch { throw failure('cargo-library-json'); }
+    if (parsed.passed !== true || await fs.readFile(tarLogPath, 'utf8') !== 'list\nextract\npermissions\n') throw failure('cargo-library-tool-log');
+    rows.push({ id: fixture.id, ...parsed, trustedTarCommands: 2, trustedPermissionCommands: 1 });
   }
   return rows;
 }
@@ -76,9 +87,16 @@ async function childMain() {
   });
   const artifact = result.artifacts?.[0], reference = artifact?.sourceCoverage?.cargoBuildReferences?.references?.[0];
   const sourcePath = `cargo/${dependency.name}@${dependency.version}/${target}`;
-  if (result.report.verdict !== 'review' || result.installationApproval !== false || artifact?.checksumStatus !== 'verified' || artifact?.sha256 !== dependency.checksum || artifact?.identityStatus !== 'matched' || reference?.status !== 'collected' || !Object.hasOwn(result.sourceFiles, sourcePath) || result.report.findings.some(f => f.category === 'code-execution' || f.category === 'go-environment-http-post') || result.jevReview?.status !== 'preview') throw new Error('packed Cargo library expectation');
+  if (artifact?.checksumStatus !== 'verified' || artifact?.sha256 !== dependency.checksum) throw failure('cargo-library-checksum');
+  if (artifact?.identityStatus !== 'matched') throw failure('cargo-library-identity');
+  if (reference?.status !== 'collected' || !Object.hasOwn(result.sourceFiles, sourcePath)) throw failure('cargo-library-reference');
+  if (result.report.findings.some(f => f.category === 'code-execution' || f.category === 'go-environment-http-post')) throw failure('cargo-library-native-context');
+  if (result.report.verdict !== 'review' || result.installationApproval !== false) throw failure('cargo-library-verdict');
+  if (result.jevReview?.status !== 'preview') throw failure('cargo-library-jev-preview');
   process.stdout.write(JSON.stringify({ passed: true, verdict: 'review', sourceCaptured: true, contentReturned: false, checksumVerified: true, identityMatched: true, buildReference: 'collected', installationApproval: false, jevPreview: true, targetCodeExecution: false }) + '\n');
 }
 
-module.exports = { allowFixtureTar, guardSource, runCargoLibraryCases };
-if (require.main === module) childMain().catch(() => { process.stderr.write('Packed Cargo library smoke failed.\n'); process.exitCode = 1; });
+module.exports = { allowFixtureArchiveCommand, guardSource, runCargoLibraryCases };
+if (require.main === module) childMain().catch(error => {
+  process.stderr.write(JSON.stringify({ passed: false, error: /^cargo-library-[a-z-]{1,60}$/.test(error.code || '') ? error.code : 'cargo-library-scan' }) + '\n'); process.exitCode = 1;
+});
