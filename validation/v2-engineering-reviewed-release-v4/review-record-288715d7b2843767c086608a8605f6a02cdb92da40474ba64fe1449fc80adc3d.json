@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "internal-risk-policy-v1",
+  "decision": "Approve only these bounded internal fixture populations for local readiness measurement",
+  "reviewedAt": "2026-11-30T00:34:12.223791+00:00",
+  "runtimeBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "runtimeSourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "externalIndependenceClaim": false,
+  "reviewRoles": {
+    "root": "Reviewed exact populations, current source, compiler/control results; independently reran compilers and retained-byte checks with exact output equality.",
+    "detection_quality": "Risk/policy author; not independent external reviewer.",
+    "update_review": "Jev parity author and risk retained-artifact peer reviewer; not external human labels.",
+    "bundle_portability": "Independent implementation/byte-check peer reviewer within this agent team; not external validation."
+  },
+  "scope": "Internal source-backed harmless fixture producer/comparator;33 risk and36 policy observations across12 scenarios/three repeats; all468 supporting observations mandatory. Ownership/provenance only honest unavailable metadata, not verified history. Supplied old observations are comparison semantics, not source detection labels. One local fixture scope, not independent accuracy/Socket parity.",
+  "measurements": {
+    "introduced-risk-facts": {
+      "passed": 33,
+      "total": 33,
+      "skipped": 0
+    },
+    "policy-outcomes": {
+      "passed": 36,
+      "total": 36,
+      "skipped": 0
+    }
+  },
+  "reviewedInputs": {
+    "ci/v2-engineering-evidence-v1/risk-policy-inputs-v1.json": "1c2046e9c52a7b2d5f119ffdd86e1a97437802438c618655b9ce7beaf862817e",
+    "ci/v2-engineering-evidence-v1/risk-policy-command-bindings-v1.json": "7ea7712d4ae14235d89241fd1611496a723890ce3eee326577163a2d96493d89",
+    "ci/v2-engineering-evidence-v1/compile-risk-policy.py": "8a4d6d32f4d6b6e82fb30263fa067d2377935307047d7180a5f02df4cacf42a8",
+    "ci/v2-engineering-evidence-v1/risk-recheck.py": "948a87a4fd0952568b5d0deeb7bf998a0fabf90d2b22b28a244ff2e8fc588b9f",
+    "validation/v2-engineering-risk-policy-proposed-v4/evidence.json": "6e9eecdd56e5c6e2f7d082cc367fa1b167faffdb17c482ba66f6895a3e2ca8c8",
+    "validation/v2-engineering-evidence/root-risk-jev-replay-v1.json": "229fe60d113b2ef8bf71b8bf9280557cb76d52fa6cff460eb2b1566b0c6cbf70",
+    "ci/v2-engineering-evidence-v1/introduced-risk-facts-expected-v1.json": "3cbb43a625b1106d61749adeb662ae386b90416e8d5ab84961ee1c04aa21fcee",
+    "ci/v2-engineering-evidence-v1/policy-outcomes-expected-v1.json": "057efc998240b96f08681194c838be6f8dd785a6764fcd997f6f2db837be7706"
+  },
+  "limits": [
+    "No install authorization, release or deployment follows from this catalogue registration.",
+    "Expected rows and original observation/expiry times unchanged.",
+    "All remaining frozen readiness requirements remain mandatory; no independent labels/users/time-window evidence fabricated."
+  ]
+}

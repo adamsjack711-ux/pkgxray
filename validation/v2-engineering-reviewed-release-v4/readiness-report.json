@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-2.0-readiness-v1",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "ready": false,
+  "passed": 12,
+  "total": 34,
+  "metrics": [
+    {
+      "id": "attack-recall",
+      "title": "Independently labelled attack detection",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "attack-category-recall",
+      "title": "Recall in each major attack category",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "block-precision",
+      "title": "Precision of BLOCK findings",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "benign-false-blocks",
+      "title": "False BLOCK rate on benign versions",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "avoidable-review",
+      "title": "Avoidable REVIEW rate on fully inspected supported benign cases",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "inventory-coverage",
+      "title": "Complete dependency inventory and explicit coverage gaps",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 186,
+      "denominator": 186,
+      "confidenceInterval95": [
+        0.9797649109706738,
+        0.9999999999999999
+      ]
+    },
+    {
+      "id": "finding-citations",
+      "title": "Resolvable evidence for blocking findings",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "explanation-usefulness",
+      "title": "Independent reviewer agrees on next action",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "update-graph-deltas",
+      "title": "Correct added/removed/updated direct/transitive graph",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "introduced-risk-facts",
+      "title": "Correct seeded risk facts or explicit missing evidence",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 33,
+      "denominator": 33,
+      "confidenceInterval95": [
+        0.8957300024575532,
+        1
+      ]
+    },
+    {
+      "id": "policy-outcomes",
+      "title": "Correct block/warn/ignore and incomplete outcomes",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 36,
+      "denominator": 36,
+      "confidenceInterval95": [
+        0.9035813714055411,
+        0.9999999999999999
+      ]
+    },
+    {
+      "id": "unauthorized-installs",
+      "title": "Unauthorized protected installs or builds",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 0,
+      "denominator": 183
+    },
+    {
+      "id": "approved-installs",
+      "title": "Approved supported cases complete",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 138,
+      "denominator": 138,
+      "confidenceInterval95": [
+        0.9729172355344284,
+        1
+      ]
+    },
+    {
+      "id": "audit-reasons",
+      "title": "Every decision has expected reason and digest",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 321,
+      "denominator": 321,
+      "confidenceInterval95": [
+        0.988174357932513,
+        1
+      ]
+    },
+    {
+      "id": "offline-network-attempts",
+      "title": "Network attempts during protected offline path",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 0,
+      "denominator": 183
+    },
+    {
+      "id": "protected-lifecycle-executions",
+      "title": "Lifecycle execution during protected bundle install",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 0,
+      "denominator": 321
+    },
+    {
+      "id": "trust-tampering-rejection",
+      "title": "Tampered/missing/stale trust or artifacts rejected",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 120,
+      "denominator": 120,
+      "confidenceInterval95": [
+        0.9689808335812982,
+        1
+      ]
+    },
+    {
+      "id": "portability-cells",
+      "title": "Supported Linux/macOS/Windows x2 maintained Node LTS x2cache cells",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "dependency-compatibility",
+      "title": "Declared supported workspace/peer/optional/platform cases",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "cold-preparation-p95",
+      "title": "Local cold preparation p95,100dependencies,4vCPU8GB",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "warm-preparation-p95",
+      "title": "Local warm preparation p95,100dependencies,4vCPU8GB",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "added-offline-install-p95",
+      "title": "Paired added offline install p95",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "canary-boundaries",
+      "title": "Benign sandbox boundary escape attempts that succeeded",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "jev-enforcement-parity",
+      "title": "Jev mode has identical enforcement outcomes",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 126,
+      "denominator": 126,
+      "confidenceInterval95": [
+        0.970414235517803,
+        0.9999999999999999
+      ]
+    },
+    {
+      "id": "jev-citations",
+      "title": "Valid scanner-grounded Jev citations",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "jev-unsupported-claims",
+      "title": "Unsupported Jev claims",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "sensitive-data-leaks",
+      "title": "Raw submitted source/secrets in logs or bundle metadata",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "required-hosted-calls-offline",
+      "title": "Mandatory hosted calls on offline path",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 0,
+      "denominator": 183
+    },
+    {
+      "id": "hosted-availability",
+      "title": "Measured optional hosted availability over30days",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "unassisted-onboarding",
+      "title": "Independent testers complete all3tasks unassisted within5min each",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "independent-active-users",
+      "title": "Consenting independent users",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "week4-retention",
+      "title": "Consenting independent users returning inweek4",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    },
+    {
+      "id": "test-attribution",
+      "title": "Instrumented maintainer tests correctly classified",
+      "passed": true,
+      "reason": "TARGET_MET",
+      "value": 1,
+      "numerator": 114,
+      "denominator": 114,
+      "confidenceInterval95": [
+        0.96740146584116,
+        1
+      ]
+    },
+    {
+      "id": "socket-matched-comparison",
+      "title": "No material protection/approved-case regression in matched comparison",
+      "passed": false,
+      "reason": "MISSING_EVIDENCE"
+    }
+  ],
+  "limitation": "Hashes and numerical gates validate submitted measurements. Dataset labels, external comparisons, observation completeness and reviewer independence require separate maintainer review; this tool does not prove those declarations."
+}

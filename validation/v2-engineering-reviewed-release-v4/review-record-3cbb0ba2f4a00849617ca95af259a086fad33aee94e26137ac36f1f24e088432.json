@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "internal-test-attribution-v1",
+  "reviewedAt": "2026-11-30T01:41:24.371759+00:00",
+  "decision": "Approve only the exact bounded internal classification fixture population",
+  "runtimeBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "componentCommit": "74c89eb",
+  "componentBuildSha256": "2dc626ba6488599e31238b70effe18a862bd5503370deea374e719c4bf17f58e",
+  "externalIndependenceClaim": false,
+  "reviewRoles": {
+    "root": "Implemented collector fixes, reviewed actual module/compiler, independently replayed final compiler with exact record-byte equality and all116 attachments. Not independent external validation.",
+    "detection_quality": "Independent code review within this agent team, authored frozen12 collector controls, compiler and16 copied-input controls. No external human labels."
+  },
+  "scope": "114 internal supplied-metadata/mocked collector classifications; mandatory42 private-tool support outcomes excluded from sample denominator. Not users or all tests.",
+  "measurements": {
+    "classified": 114,
+    "classificationTotal": 114,
+    "supportPassed": 42,
+    "supportTotal": 42,
+    "skipped": 0,
+    "baselinePassed": 19,
+    "baselineTotal": 38
+  },
+  "reviewedInputs": {
+    "ci/test-attribution-v1/contract-v1.json": "e935b0507619bd0e26d59f0f7da1aaadd470ad5ce52908224ae25d99a898e2e3",
+    "ci/test-attribution-v1/supplement-v1.1.json": "076d92a6eee2c699694f773a1417e1f6ecd8e064672766dc95c7ad8bee701eee",
+    "ci/test-attribution-v1/collector-support-v1.json": "db4836fd49e2c6ae5062e5b1d55be515a00f2af93681700412e8261926603971",
+    "ci/test-attribution-v1/expected-v1.json": "f97feaa5a90e79fa592cc1a9f934f6844db5a467dfda64e0bd2e4e1948bafb82",
+    "ci/test-attribution-v1/compiler-inputs-v2.json": "e957fccaaef2bb7a7ded2422c9be8fb72049a8f58d60504c84ff87fbb6f3759d",
+    "ci/test-attribution-v1/compile.py": "c7d6fdf2fdc1eeaa9feef148aa7355582589514dd5202b54e808fe2cafc9681d",
+    "ci/test-attribution-v1/test-compiler.py": "55be2232910456a1ffd44d64e9c716439d6fadce84077d4db8762a55dae5a316",
+    "validation/test-attribution-v1/compiler-controls-final-v2-results.json": "bc9b5c020d52744142602c438acaefc341316deee826c8353dfb3b0fef6a1f28",
+    "validation/test-attribution-v1/root-proposed-final-replay-v1/test-attribution.json": "2638440090ca4d133063b9eeabaef66e031952a4c55979c69e6ba4f0dd86e573"
+  },
+  "limits": [
+    "Mocked Git API and inert supplied metadata only; no live providers, private ledger or real credentials accessed.",
+    "Fetched history completeness covers creation-date query only. Unmarked testing, bots and other activity remain unknown, never people.",
+    "Manual responses are bucketed by attempt-start UTC date, not response-arrival date.",
+    "Original source and all intermediate failures/provisional UI iterations preserved; final38 expectations unchanged.",
+    "This registration authorizes no install, account, release, push or deployment."
+  ]
+}

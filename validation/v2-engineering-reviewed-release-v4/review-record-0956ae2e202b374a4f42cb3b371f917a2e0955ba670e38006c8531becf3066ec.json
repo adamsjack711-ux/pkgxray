@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "internal-inventory-trust-v1",
+  "decision": "Approve only the two bounded internal fixture populations for local readiness measurement",
+  "reviewedAt": "2026-11-30T00:08:46.206431+00:00",
+  "reviewRoles": {
+    "root": "Reviewed frozen146 ledger, populations, source-bound independent byte verifier and fail-closed compiler; approved measured scope",
+    "bundle_portability": "Authored retained-byte verifier/compiler and froze expectations; not an independent external reviewer",
+    "detection_quality": "Peer-reviewed compiler and scope; found optional reason/skip contradictions which were fixed and regression-tested"
+  },
+  "externalIndependenceClaim": false,
+  "runtimeSourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "runtimeBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "measurements": {
+    "inventory-coverage": {
+      "passed": 186,
+      "total": 186,
+      "uniqueScenarios": 62
+    },
+    "trust-tampering-rejection": {
+      "passed": 120,
+      "total": 120,
+      "uniqueScenarios": 40
+    }
+  },
+  "skipped": 0,
+  "scope": "One configured Linux arm64 Node22 fixture runner. Complete inventory credit only supported positives. Trust negative population only offline verify/install/build. Full146 ledger retains all77 excluded refusals and7 advice cases; this is not all preparation/trust/layout/OS coverage.",
+  "limits": [
+    "No independent scanner recall/precision, semver solver, package harmlessness, external human or Socket comparison claim.",
+    "Original audit timestamps bound freshness; no timestamp refresh by compilation.",
+    "Offline verifier knows only supplied current local trust/policy, not unseen revocation.",
+    "Repeats and shared fixture content are not new independent examples.",
+    "All other readiness gates remain mandatory; this approval does not authorize publication."
+  ],
+  "reviewedInputs": {
+    "ci/v2-engineering-evidence-v1/catalog-v1.json": "3ac16e28879f73f3bea112f76f4e314b4301ab64fe8cd962075fd4fb3a5b3b6f",
+    "ci/v2-engineering-evidence-v1/evaluation-v1.json": "79d1365480461c1b9bdc517d2892add90130c27599caff2ec4e5542169ae987d",
+    "ci/v2-engineering-evidence-v1/verify.py": "da471c1b477063857c0586199a2a299a70d0f13382541d3f3678f029e4c6a8fb",
+    "ci/v2-engineering-evidence-v1/compile.mjs": "43d8a350b6d9363b959409584ba357e37010992c1e46f425014260d718980ff3",
+    "validation/v2-engineering-evidence/candidate-final-byte-recheck.json": "53724128307ee2c7a95d64d3b11ff3873c678f023e6694b0a5a369a0800f4709",
+    "validation/v2-engineering-evidence/compiler-controls-final.json": "c87296769d1d18eb6e3603d36e4b1735802f9167efe4f267c9dc31047fe2dcfa",
+    "validation/v2-engineering-evidence/proposed-metrics-final/evidence.json": "19837a2c24454f124a2486606410eeaed444f76819a7dcc60076571fd4d48a23",
+    "ci/v2-engineering-evidence-v1/inventory-coverage-expected-v1.json": "85ef43d389925d9c6c4e7a47dedd83992fff80baa94e5838888e6e640b28f91c",
+    "ci/v2-engineering-evidence-v1/trust-tampering-rejection-expected-v1.json": "bbda9dde57efd4150381776bb4cc80b3fa9a8348c2fc14b94c37ea4f852e43c5"
+  }
+}
