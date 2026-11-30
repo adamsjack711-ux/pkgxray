@@ -584,7 +584,7 @@ function allowPrivateHosts() {
 // metadata IP), CGNAT, and their IPv6 equivalents (loopback ::1, ULA fc00::/7,
 // link-local fe80::/10, and IPv4-mapped forms).
 function isBlockedIp(ip) {
-  return !require("./cache-upstream-policy").isPublicAddress(ip);
+  return !require("./network-policy").isPublicAddress(ip);
 }
 
 function assertUrlAllowed(parsed, addresses) {
@@ -618,7 +618,7 @@ async function httpPostChecked(url, headers, body, timeoutMs, method = "POST") {
   }
   let checked;
   try {
-    checked = require("./cache-upstream-policy").createUpstreamPolicy(parsed.origin, {
+    checked = require("./network-policy").createUpstreamPolicy(parsed.origin, {
       allowPrivateUpstream: allowPrivateHosts()
     })(parsed);
   } catch (error) { throw rpcError(error.message, "ssrf"); }

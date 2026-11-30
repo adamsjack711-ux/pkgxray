@@ -169,7 +169,7 @@ change build identity and force re-evaluation of cached approvals.
 Evidence: [quarantine.js](../src/quarantine.js) `assertDownloadHostAllowed()` /
 `downloadFile()` and [github.js](../src/github.js) `assertSafeRedirectTarget()` /
 `downloadCodeload()`, compared with the DNS-aware socket lookup in
-[cache-upstream-policy.js](../src/cache-upstream-policy.js).
+[network-policy.js](../src/network-policy.js).
 
 The GitHub paths reject private-looking hostnames and IP literals but do not apply
 the same check to the DNS address used by the connection. Thus the stated
