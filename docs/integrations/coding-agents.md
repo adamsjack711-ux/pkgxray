@@ -395,9 +395,20 @@ Security assumption: the hook config and binary are outside agent write access,
 the host honors deny responses, and the fail-open
 `PKGXRAY_HOOK_DISABLE=1` switch is operator-controlled.
 
-### Cursor walkthrough awaiting a human test
+### Cursor walkthrough — ready for human verification
 
-The [prepared first-run walkthrough](../testing/cursor-first-run.md) includes
-exact tool arguments, a REVIEW check and a client-version record. It has not yet
-been verified in a Cursor session; issue #121 remains open until that test is
-recorded. Connecting MCP does not automatically intercept installation commands.
+The [Cursor first-run walkthrough](../testing/cursor-first-run.md) is a complete,
+step-by-step test plan covering:
+
+1. **MCP connection** — Streamable HTTP setup, version-specific config shape
+2. **Tool discovery** — Verifying `check_npm_package_metadata` and `audit_agent_extension_supply_chain` appear
+3. **Read-only metadata query** — Testing `ms@2.1.3` with exact tool arguments
+4. **REVIEW verdict inspection** — Confirming `installationApproved: false`, source coverage, and agent's explanation
+5. **Install interception check** — Verifying remote MCP does NOT intercept `npm install` (advisory only)
+6. **Troubleshooting guide** — Common issues and version-specific notes table
+
+**Status:** Prepared and detailed, awaiting human test in a real Cursor session. Issue #121 remains open until a completed record is linked.
+
+**To test:** Follow the walkthrough in `docs/testing/cursor-first-run.md`, fill in all record fields, and comment on #121 with your results. The document includes a version-specific notes table to update after testing.
+
+Connecting MCP does not automatically intercept installation commands. For enforcement, see [Hookshot enforcement](#hookshot-enforcement) below.
