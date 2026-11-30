@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "originalCheckerSha256": "fbc26e77a258d3ea629227320dbb988c1b701c8ee7be350d7f997fd79e6d40a8",
+  "adaptedCheckerSha256": "7564a604b6000357d11f1eedc341d806764c5922bafe5e0ba1fd759b06facd7e",
+  "guardedReplacements": [
+    "source=b.build_id(ROOT)",
+    "probe=load(ROOT/'validation/v2-engineering-evidence/performance-eligibility-discovery.json')"
+  ],
+  "extraMandatoryChecks": [
+    "Root grant authority exactSHA/source/grantfile/actualreviewedscan bindings",
+    "All29before/setup/afteroperation expiry checks present/timevalid",
+    "All policy/evidence/trust validityclamped to authorization expiry",
+    "All11rawcases clean, no hidden unexecuted tail",
+    "Actual full100 REVIEW identity math/bindings unchanged from original bytechecker",
+    "Signed manifest and signer validity also bounded by root review expiry"
+  ],
+  "caseOutcomesUnchanged": true
+}

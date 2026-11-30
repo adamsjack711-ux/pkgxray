@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "finalizerSha256": "ee108eef07016eb0c499418481a6a5c80f2893940fa40d22cf501d0f659efd8a",
+  "testSha256": "5f03c6b50b6cc56dce5175ef7a8e5476e8d5b93a3f2b95b6f43d7985d7cfade1",
+  "passed": 9,
+  "total": 9,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "expectedAccept": true,
+      "actualAccept": true,
+      "passed": true,
+      "skipped": false,
+      "error": null
+    },
+    {
+      "variant": "wrong-compiler",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control source identity"
+    },
+    {
+      "variant": "wrong-test",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control source identity"
+    },
+    {
+      "variant": "false-row",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control contradiction"
+    },
+    {
+      "variant": "skipped-row",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control contradiction"
+    },
+    {
+      "variant": "omitted-variant",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control variants"
+    },
+    {
+      "variant": "duplicate-variant",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control variants"
+    },
+    {
+      "variant": "contradictory-goal",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control contradiction"
+    },
+    {
+      "variant": "boolean-count",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "skipped": false,
+      "error": "Compiler control population"
+    }
+  ]
+}

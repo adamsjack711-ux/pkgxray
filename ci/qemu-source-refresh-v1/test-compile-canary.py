@@ -5,11 +5,11 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];HERE=ROOT/'ci/qemu-source-refre
 spec=importlib.util.spec_from_file_location('compiler',HERE/'compile-canary.py');c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
 load=lambda p:json.loads(p.read_bytes())
 def write(p,v):p.write_text(json.dumps(v,indent=2)+'\n')
-p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();assert not a.output.exists();contract=load(HERE/'compiler-controls-v1.json');profiles=load(HERE/'compiler-source-inputs-v1.json')['profiles'];rows=[]
+p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();assert not a.output.exists();contract=load(HERE/'compiler-controls-v1.json');supplement=load(HERE/'compiler-controls-v1.1.json');contract['cases']+=supplement['cases'];profiles=load(HERE/'compiler-source-inputs-v1.json')['profiles'];rows=[]
 for case in contract['cases']:
  variant=case['variant']
  with tempfile.TemporaryDirectory(prefix='qemu-newsource-compiler-control-')as temp:
-  t=pathlib.Path(temp);source=t/'candidate-source';baseline=t/'baseline-source';shutil.copytree(profiles['candidate']['originalRoot'],source,symlinks=True);shutil.copytree(profiles['baseline']['originalRoot'],baseline,symlinks=True);shutil.copytree(ROOT/'validation/qemu-source-refresh-v1/runs',t/'runs',symlinks=True)
+  t=pathlib.Path(temp).resolve();source=t/'candidate-source';baseline=t/'baseline-source';shutil.copytree(profiles['candidate']['originalRoot'],source,symlinks=True);shutil.copytree(profiles['baseline']['originalRoot'],baseline,symlinks=True);shutil.copytree(ROOT/'validation/qemu-source-refresh-v1/runs',t/'runs',symlinks=True)
   paths=[]
   for path in [t/'runs'/n/'results.json'for n in ['baseline-diagnostic','candidate-diagnostic','candidate-final-1','candidate-final-2','candidate-final-3']]:
    report=load(path);report['sourceRoot']=str(baseline if report['label'].startswith('baseline')else source)
@@ -38,6 +38,13 @@ for case in contract['cases']:
    for i,line in enumerate(lines):
     if line.startswith(prefix):frame=json.loads(line[len(prefix):]);frame['digest']=digest;lines[i]=prefix+json.dumps(frame)
    (d/'qemu.stdout').write_text('\n'.join(lines)+'\n')
+  elif variant=='consistent-wrong-policy':
+   report['policySha256']='f'*64
+   for victim in report['runs']:
+    victim['policySha256']='f'*64
+    if victim.get('behavioral')is not None:victim['behavioral']['vmEvidence']['policySha256']='f'*64
+    write(pathlib.Path(victim['directory'])/'observation.json',victim)
+   quietpath=path.parent/'quiet-mapping.json';quiet=load(quietpath);quiet['behavioral']=report['runs'][0]['behavioral'];write(quietpath,quiet)
   elif variant=='full-source-bytes':
    p=source/'src/auditor.js';p.write_bytes(p.read_bytes()+b'\n// inert source mutation\n')
   elif variant=='missing-attachment':(d/'qemu.stdout').unlink()
@@ -53,4 +60,4 @@ for case in contract['cases']:
   try:c.evaluate(source,paths);actual='accept';reason=None
   except Exception as error:actual='reject';reason=str(error)
   rows.append({'id':case['id'],'variant':variant,'expected':case['expected'],'actual':actual,'passed':actual==case['expected'],'skipped':False,'reason':reason})
-report={'schemaVersion':1,'scope':contract['scope'],'executedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'compilerSha256':c.H((HERE/'compile-canary.py').read_bytes()),'testSha256':c.H(pathlib.Path(__file__).read_bytes()),'contractSha256':c.H((HERE/'compiler-controls-v1.json').read_bytes()),'sourceInventorySha256':c.H((HERE/'compiler-source-inputs-v1.json').read_bytes()),'passed':sum(r['passed']for r in rows),'total':len(rows),'skipped':0,'rows':rows};write(a.output,report);print(json.dumps({k:report[k]for k in ['passed','total','skipped']}));raise SystemExit(0 if report['passed']==report['total']else 1)
+report={'schemaVersion':1,'scope':contract['scope'],'executedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'compilerSha256':c.H((HERE/'compile-canary.py').read_bytes()),'testSha256':c.H(pathlib.Path(__file__).read_bytes()),'contractSha256':c.H((HERE/'compiler-controls-v1.json').read_bytes()),'supplementSha256':c.H((HERE/'compiler-controls-v1.1.json').read_bytes()),'sourceInventorySha256':c.H((HERE/'compiler-source-inputs-v1.json').read_bytes()),'passed':sum(r['passed']for r in rows),'total':len(rows),'skipped':0,'rows':rows};write(a.output,report);print(json.dumps({k:report[k]for k in ['passed','total','skipped']}));raise SystemExit(0 if report['passed']==report['total']else 1)

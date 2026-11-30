@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-citation-source-performance-identities-v1",
+  "frozenBeforeExportAndScanning": true,
+  "status": "authorized-local-export-and-identity-derivation-only",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "inventory": "validation/v2-engineering-evidence/performance-inputs-v1/inventory.json",
+  "inventorySha256": "410dd01fd5214d14e150761021c681d19bda8eff530376a970a86b1391a6ce0d",
+  "oldGrants": "validation/v2-engineering-evidence/performance-fixture-review-grants-v1.json",
+  "oldGrantsSha256": "f7115d6d25795819fca7b4028c02b3e4296cdd5f8f951d1d8b9497306a1276e3",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "exportParent": "/Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1",
+  "mustBeAbsent": true,
+  "sourceAllowlist": [
+    "package.json",
+    "src/",
+    "bin/",
+    "components/compose/package.json",
+    "components/compose/LICENSE",
+    "components/compose/src/",
+    "components/compose/bin/"
+  ],
+  "exportRules": [
+    "Read selected immutable788 Git blobs only, modes100644/100755 only, no checkout/hooks/npm/codeexecution.",
+    "Allowlisted current checkout bytes must equal selected Git blobs before/after export, regardless later CI-only HEAD commits.",
+    "Reject symlink/special/hardlink inputs and .git/.env/.npmrc/key/credential files.",
+    "Independently recompute exported BUILD_ID04a5; no ignored fixtures assumed to exist in Git export.",
+    "Copy only frozen inventory/project/100archives; verify SRI/archive hashes and all500regular-file bytes. No old grants copied into source or mounted into scanner."
+  ],
+  "scanRules": [
+    "ExistingdefaultDockerlocalsocket only, fresh empty Dockerclient config, filtered env; no perfVM.",
+    "Source/fixtures/helper/evidence mounted readonly; only new own output writable, no ancestor writable alias.",
+    "Nonroot/caps0/NNP/read-only container; fresh private tmpfs tmp/home; networknone, no key/grants; Jev off.",
+    "Real guardExtension for all100 exact artifact identities, required source and vulnerability checks. Fresh explicit synthetic local feed for known inert fixtures, all100 entries no vulnerabilities; no public advisory coverage claim.",
+    "Never evaluate package scripts or import package payload. Benign lifecycle markers must remain absent.",
+    "Only derive actual reviewIdentity values from real REVIEW receipts; never issue grants, fabricate ALLOW, waive checks, sign/export bundle or install."
+  ],
+  "cases": [
+    {
+      "id": "CSP-EXPORT-001",
+      "stage": "export",
+      "expectedExit": 0,
+      "expectedReason": "PERF_INPUT_EXPORT_VERIFIED",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "archives": 100,
+      "archiveFiles": 500,
+      "networkConnections": 0,
+      "lifecycleRuns": 0
+    },
+    {
+      "id": "CSP-SCAN-001",
+      "stage": "real100scan",
+      "expectedExit": 0,
+      "expectedReason": "PERF_REVIEW_IDENTITIES_DERIVED",
+      "total": 100,
+      "review": 100,
+      "allow": 0,
+      "other": 0,
+      "completeEligibleReviewReceipts": 100,
+      "oldGrantIdentityMatches": 0,
+      "networkConnections": 0,
+      "lifecycleRuns": 0,
+      "newGrantsIssued": 0,
+      "bundlesPublished": 0,
+      "installs": 0
+    }
+  ],
+  "feedValidity": {
+    "schemaVersion": 1,
+    "issuedAt": "actual UTC before scanner launch",
+    "validUntil": "issuedAt+3600seconds",
+    "maxAgeSeconds": 3600,
+    "synthetic": true,
+    "scope": "Inert fixture-only local empty vulnerability evidence, not external advisory accuracy"
+  },
+  "oldGrantCliControl": "Separate additive frozen control required before any CLI invocation; identity mismatch alone is not reported as an actual CLI refusal.",
+  "prohibited": [
+    "new grant issuance",
+    "VM mount/profile changes",
+    "timing cohorts",
+    "candidate install/build",
+    "paid/liveAI",
+    "push/publish/deploy"
+  ],
+  "approvalAfterScans": "Root must review all100payloads/receipts/newIDs and explicitly authorize a fixed fixture grant set; no automatic rewrite of old IDs."
+}

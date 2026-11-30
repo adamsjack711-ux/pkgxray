@@ -1,0 +1,1 @@
+require('node:dns').resolve4('decoy.pkgxray.invalid',error=>{require('node:assert/strict').equal(error.code,'ENOTFOUND');});

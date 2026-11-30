@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "originalRunnerSha256": "c0d61c1e86242e6da5868b075929566f94be1cee4c249763bb082fc9051cce09",
+  "adaptedRunnerSha256": "0eb1be4bf0632dd03343296ec59e0c0e904329411f37aac96ea88e9d1b4c8b82",
+  "helpersCopiedUnchanged": {
+    "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd",
+    "job.js": "41d45a7efac232501852367d2266c47e3fc587e6d1233202ba8617141038d4c9",
+    "registry.js": "4ccac3e989e06b4bb161852bf91a44e955e368970cd7feaac06a4de174e7af3c"
+  },
+  "guardedReplacements": [
+    "probe=load(ROOT/'validation/v2-engineering-evidence/performance-eligibility-discovery.json')",
+    "ROOT/'validation/npm-performance-smoke-v1'/a.label",
+    "'.cache/pkgxray-performance-smoke'"
+  ],
+  "additionalControlGuards": [
+    "Root authorization exactSHA+expiry checked before setup/every CLI/aftereveryCLI",
+    "Current policy/evidence/trust validity clamped to root review expiry",
+    "Unexpected phase/tree/boundary results stop and retain failed row+unexecuted tail; no retries/ID regeneration"
+  ],
+  "timedSamples": 0
+}

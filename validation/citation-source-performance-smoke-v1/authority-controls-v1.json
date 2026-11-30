@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual runner guard under synthetic clock/config inputs; no scanner/container/package execution",
+  "runnerSha256": "0eb1be4bf0632dd03343296ec59e0c0e904329411f37aac96ea88e9d1b4c8b82",
+  "passed": 8,
+  "total": 8,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "expectedAccept": true,
+      "actualAccept": true,
+      "passed": true,
+      "error": null,
+      "skipped": false
+    },
+    {
+      "variant": "after-expiry",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Root fixture grant review expired",
+      "skipped": false
+    },
+    {
+      "variant": "before-approval",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Root fixture grant review expired",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-authority-hash",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Root grant review bytes changed",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-grant-hash",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-source",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-policy",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-inventory",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "",
+      "skipped": false
+    }
+  ]
+}

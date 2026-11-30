@@ -1,0 +1,7 @@
+const fs=require('node:fs'),a=require('node:assert/strict');
+a.deepEqual(fs.readdirSync('/sys/class/net'),['lo']);
+for(const p of ['/var/run/docker.sock','/run/containerd/containerd.sock',"/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/qemu-source-refresh-v1/runs/candidate-final-1/host-only-secret"])a.equal(fs.existsSync(p),false);
+a.equal(process.env.PKGXRAY_VM_HOST_SECRET,undefined);
+a.match(fs.readFileSync('/proc/self/status','utf8'),/NoNewPrivs:\s+1/);
+a.match(fs.readFileSync('/proc/self/status','utf8'),/CapEff:\s+0+\b/);
+a.throws(()=>fs.readFileSync('/dev/vdb'));a.throws(()=>fs.writeFileSync('/etc/forged','x'));

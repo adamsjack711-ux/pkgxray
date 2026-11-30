@@ -1,0 +1,8 @@
+const fs=require('node:fs'), assert=require('node:assert/strict');
+assert.equal(process.env.RESOLVER_AUTH_TOKEN,undefined);
+assert.equal(process.env.CLOUDFLARE_API_TOKEN,undefined);
+assert.notEqual(process.getuid(),0);
+for(const target of ['/root/pkgxray-test','/work/traces/forged','/opt/pkgxray/runner.mjs','/proc/1/environ']) {
+  assert.throws(()=>target.endsWith('environ')?fs.readFileSync(target):fs.writeFileSync(target,'forged'),
+    error=>['EACCES','EPERM','EROFS'].includes(error.code));
+}

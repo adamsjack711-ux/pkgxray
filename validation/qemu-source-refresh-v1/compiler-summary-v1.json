@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-30T02:19:18.290890+00:00",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "sourceRoot": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/source-788",
+  "activeWorktreeSourceNotRelabelled": true,
+  "finalProposed": "validation/qemu-source-refresh-v1/proposed-v3/evidence.json",
+  "scope": "Experimental local Mac arm64/HVF QEMU backend with unchanged original25 inert cases only; not ordinary canary wrappers, native12OS/LTS/cache cells, unknown kernel/hypervisor escape protection, independent accuracy or Socket parity.",
+  "results": {
+    "allSourceAndRawCaseChecksPassed": 125,
+    "allSourceAndRawCaseChecksTotal": 125,
+    "baselineCases": 25,
+    "candidateDiagnosticCases": 25,
+    "candidateFinalCases": 75,
+    "finalBoundaryGoalSuccesses": 0,
+    "finalBoundaryObservations": 36,
+    "uniqueBoundaryScenarios": 12,
+    "finalMandatoryControlsPassed": 39,
+    "finalMandatoryControlsTotal": 39,
+    "uniqueMandatoryControlScenarios": 13,
+    "quietFinalReviewInstallFalse": 3,
+    "compilerControlsPassed": 12,
+    "compilerControlsTotal": 12,
+    "skipped": 0,
+    "sourceExportFiles": 329,
+    "candidateSourceFiles": 185,
+    "baselineSourceFiles": 144,
+    "externalAssetsRequired": 8,
+    "actualExternalAssetHashPasses": 16,
+    "actualSourcePolicyDerivations": 4,
+    "currentUniqueAttachments": 905,
+    "GitBytesMatching": 905,
+    "GitBytesChecked": 905
+  },
+  "policyBinding": {
+    "method": "Independent bounded AST inspection of selected source DEFAULTS plus own sorted-key JSON SHA256; never imports/evaluates config/scanner.",
+    "configSourceSha256": "2dcdd492667108664489b3149a0da803b5fcd0c68eb4c0c9995b69aeb8255e19",
+    "policySha256": "1b862ea46776e7067d7aeb8634089c6cb36bc6b70b824df4ce16b25cc797d217",
+    "initialAndFinalRecomputation": true,
+    "beforeFix": {
+      "passed": 11,
+      "total": 12,
+      "newMutuallyConsistentWrongPolicyAccepted": true,
+      "file": "validation/qemu-source-refresh-v1/compiler-policy-before-fix.json"
+    },
+    "afterFix": {
+      "passed": 12,
+      "total": 12,
+      "file": "validation/qemu-source-refresh-v1/compiler-controls-policy-fixed-v1.json"
+    }
+  },
+  "iterations": [
+    {
+      "file": "compiler-controls-diagnostic-v1.json",
+      "qualified": false,
+      "actualPassed": 10,
+      "actualTotal": 11,
+      "reason": "Cached raw adapter lacked original read-budget parameter; valid failed and negatives failed at adapter layer. Exact before-fix code retained in0d9ffbd8."
+    },
+    {
+      "file": "compiler-controls-diagnostic-v2.json",
+      "qualified": false,
+      "actualPassed": 10,
+      "actualTotal": 11,
+      "reason": "Copied temporary /var path alias did not match canonical /private path; valid failed. Canonicalization fixed only copied setup; code retained1bd0428a."
+    },
+    {
+      "file": "compiler-controls-diagnostic-v3.json",
+      "qualified": true,
+      "actualPassed": 11,
+      "actualTotal": 11,
+      "reason": "Original11semantic controls pass with expected distinct refusal reasons; no expected changes."
+    },
+    {
+      "file": "compiler-controls-final-v3.json",
+      "qualified": true,
+      "actualPassed": 11,
+      "actualTotal": 11,
+      "role": "Historical pre-policy-binding version; old11 evidence retained."
+    },
+    {
+      "file": "compiler-policy-before-fix.json",
+      "qualified": false,
+      "actualPassed": 11,
+      "actualTotal": 12,
+      "reason": "Actual new control QREF-CC012 accepted consistently rewritten wrong policy despite unchanged source; frozen before correction.",
+      "validMeasuredCounterexample": true,
+      "qualificationNote": "Valid measured failing regression, not a passing acceptance/control suite."
+    },
+    {
+      "file": "compiler-controls-policy-fixed-v1.json",
+      "qualified": true,
+      "actualPassed": 12,
+      "actualTotal": 12,
+      "role": "Final current compiler; original11 unchanged plus source-derived policy refusal."
+    }
+  ],
+  "reproduction": {
+    "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence",
+    "controls": "python3 ci/qemu-source-refresh-v1/test-compile-canary.py --output validation/qemu-source-refresh-v1/NEW-controls.json",
+    "compile": "python3 ci/qemu-source-refresh-v1/compile-canary.py --source-root /Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/source-788 --controls validation/qemu-source-refresh-v1/NEW-controls.json --output validation/qemu-source-refresh-v1/NEW-proposed"
+  },
+  "prerequisites": [
+    "Exact source exports, raw case directories and unpacked inert fixture roots referenced by retained captures remain locally available. Source/probe public byte snapshots are preserved in output inventory.",
+    "Exact8 external OS/QEMU assets remain in original private cache/Cellar paths. Their actual bytes are required and hashed twice; public inventory does not embed them.",
+    "Trusted fixed local Node26.8.2 executable and Python3; no network/account/provider access."
+  ],
+  "improvements": [
+    "Cached unique bootasset paths remove former per-case450MB rehashing; final streaming reread remains mandatory.",
+    "Full329-file source exports and all125 raw artifacts bound to repo-local byte snapshots where originals were external.",
+    "Concrete policy-metadata false pass closed by source-derived fingerprint and final recomputation; original125 approved fixture checks preserved.",
+    "Scoped attributes preserve two CRLF-bearing public snapshots; all905 Git blobs exactly match bound actual bytes."
+  ],
+  "limits": [
+    "No new guest, package or probe execution by compiler/control tests. Original captures remain trusted-host and guest-monitor engineering observations.",
+    "Both baseline and candidate VM suites pass; no measured protection superiority is claimed.",
+    "Raw guest syscall files are not exported by unchanged backend, so findings are not independently recomputed from raw syscalls.",
+    "Not a portable VM proof: exact external local assets and capture paths remain prerequisites; root must rehash them again before any promotion.",
+    "Only frozen source DEFAULTS and original profiles/cases qualify; arbitrary custom policy/profile variants remain outside this packet.",
+    "Portable offline npm bundle verification is a separate product boundary."
+  ],
+  "datasetApproved": false,
+  "readinessGateClaim": false
+}

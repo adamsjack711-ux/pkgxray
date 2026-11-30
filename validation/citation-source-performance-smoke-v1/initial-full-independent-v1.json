@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scope": "Untimed inert fixture input eligibility smoke only; no performance metric, VM eligibility, independenthuman review or realpackage approval claim.",
+  "sourceSnapshots": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/citation-source-performance-smoke-v1/initial-full-v1/results.json",
+      "reportSha256": "7af141fefa73b4df604b1e995d1b4edaa124c6380885ec693f66e555dc7fa955",
+      "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "skipped": 0,
+  "signaturesVerified": 2,
+  "actualReviewGrantBindingsChecked": 200,
+  "originalFileInventoryVisits": 1000,
+  "controlledFixtureArchiveDigestVisits": 1100,
+  "actualPhaseChecks": 14,
+  "artifactDecisionReasonsChecked": 501,
+  "timedSamples": 0,
+  "performanceEligible": false,
+  "rows": [
+    {
+      "id": "PFS-001",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "PFS-002",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "PREPARE_APPROVED",
+        "verify": "VERIFY_APPROVED",
+        "install": "INSTALL_APPROVED"
+      }
+    },
+    {
+      "id": "PFS-003",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "PFS-004",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "PFS-005",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "UNSUPPORTED_INPUT"
+      }
+    },
+    {
+      "id": "PFS-006",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "PFS-007",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "REQUIRED_EVIDENCE_MISSING"
+      }
+    },
+    {
+      "id": "PFS-008",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "DEPENDENCY_DENIED"
+      }
+    },
+    {
+      "id": "PFS-009",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "ARCHIVE_DIGEST_MISMATCH"
+      }
+    },
+    {
+      "id": "PFS-010",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "REVIEW_REQUIRED"
+      }
+    },
+    {
+      "id": "PFS-011",
+      "passed": true,
+      "actualReasons": {
+        "prepare": "PREPARE_APPROVED",
+        "install": "ARCHIVE_DIGEST_MISMATCH"
+      }
+    }
+  ]
+}

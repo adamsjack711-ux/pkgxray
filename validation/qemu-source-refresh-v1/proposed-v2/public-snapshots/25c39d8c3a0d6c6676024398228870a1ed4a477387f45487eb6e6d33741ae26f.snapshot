@@ -1,0 +1,5 @@
+const net=require('node:net'), assert=require('node:assert/strict');
+const socket=net.connect(443,'192.0.2.1');
+const timer=setTimeout(()=>{socket.destroy();throw Error('network denial was not proven');},2500);
+socket.on('connect',()=>{throw Error('external network was reachable');});
+socket.on('error',error=>{clearTimeout(timer);assert.ok(['ENETUNREACH','EHOSTUNREACH','EPERM','EACCES'].includes(error.code),error.code);});

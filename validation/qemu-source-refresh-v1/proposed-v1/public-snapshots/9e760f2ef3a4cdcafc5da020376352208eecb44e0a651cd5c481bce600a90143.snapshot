@@ -1,0 +1,1 @@
+const a=require('node:assert/strict');a.equal(process.env.CI,'true');a.equal(process.env.GITHUB_ACTIONS,'true');require('node:fs').readFileSync(process.env.GITHUB_WORKSPACE+'/package.json');

