@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "scope": "Benign copied-input compiler controls only. Not product specimens, users, actual source-provider authentication or readiness qualification. Originals never changed.",
+  "executedAt": "2026-11-30T02:24:03.833491+00:00",
+  "controlContractSha256": "7867d755ab9ad3a4b51b08daa7154f0191ff90c291791c29421ce58bf401ab7d",
+  "compilerSha256": "77c1e7c3ad23a6a818cb29e07c06611bf13a5c7e554571ebd8a02aace245f605",
+  "testSha256": "3296f31765003b57329e50313ef66e2d06984b8fc027bca500e2e727e5ca5ec8",
+  "copiedInputsRehashedToExerciseSemantics": true,
+  "total": 16,
+  "passed": 16,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ATTR-CC001",
+      "fixture": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "reason": null,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC002",
+      "fixture": "missing-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case membership",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC003",
+      "fixture": "duplicate-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case membership",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC004",
+      "fixture": "extra-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case membership",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC005",
+      "fixture": "forged-actual",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case outcome",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC006",
+      "fixture": "invalid-adapter",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Report source/runner",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC007",
+      "fixture": "mixed-component",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Mixed component",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC008",
+      "fixture": "wrong-build",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Report source/runner",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC009",
+      "fixture": "changed-contract",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Classifier contracts",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC010",
+      "fixture": "external-io",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Report scalar externalIoAttempts",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC011",
+      "fixture": "support-exit",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Phase failure/count",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC012",
+      "fixture": "support-output",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Raw output binding",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC013",
+      "fixture": "missing-attachment",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Missing/symlink input validation/test-attribution-source-refresh-v1/source04-qualified-1-classifier/results.json",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC014",
+      "fixture": "fake-completeness",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Case outcome",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC015",
+      "fixture": "stale-phase-time",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Phase chronology",
+      "skipped": false
+    },
+    {
+      "id": "ATTR-CC016",
+      "fixture": "parent-failed",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Parent phase contradiction",
+      "skipped": false
+    }
+  ]
+}
