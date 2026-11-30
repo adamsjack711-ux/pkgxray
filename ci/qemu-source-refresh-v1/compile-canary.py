@@ -26,10 +26,10 @@ def asset_hash(path):
 
 def evaluate(source_root,report_paths=None):
  source_root=pathlib.Path(source_root).resolve();cache={};external={};hash_checks=[]
- def retain(p):
+ def retain(p,limit=1024*1024*1024):
   p=pathlib.Path(p).absolute()
-  if str(p)not in cache:cache[str(p)]=original_raw(p)
-  return cache[str(p)]
+  if str(p)not in cache:cache[str(p)]=original_raw(p,limit)
+  q.need(len(cache[str(p)])<=limit,'Cached file exceeds read budget');return cache[str(p)]
  q.raw=retain
  def frozen(name,suffix='.sha256'):
   p=HERE/name;b=retain(p);q.need(H(b)==retain(HERE/(name.removesuffix('.json')+suffix)).decode().split()[0],'Frozen input '+name);return document(p)
