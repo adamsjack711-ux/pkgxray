@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeTestImplementation": true,
+  "expected": "WORKSPACE_BIN_COLLISION",
+  "scope": "Independent installed-tree guard against ambiguous internal prepared graph, not fresh model compose. Same concrete namespace and two distinct declared targets; actual link points to either otherwise-valid target. Neither target winner permits acceptance.",
+  "cases": [
+    {
+      "id": "PTC001",
+      "actualTarget": "firstparty-member",
+      "expectedReason": "WORKSPACE_BIN_COLLISION"
+    },
+    {
+      "id": "PTC002",
+      "actualTarget": "firstparty-root",
+      "expectedReason": "WORKSPACE_BIN_COLLISION"
+    }
+  ],
+  "sensitivity": "Pure source-copy removal of verifier collision guard must fail both expectation assertions. No artifact/signature/installation authority inferred from supplied prepared data."
+}
