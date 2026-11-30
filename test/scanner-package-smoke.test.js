@@ -20,6 +20,8 @@ test('all expanded-surface runtime modules must be regular shipped files', async
   assert.ok(MODULES.includes('src/cargo-source-references.js'));
   assert.ok(MODULES.includes('src/go-artifacts.js'));
   assert.ok(MODULES.includes('src/go-source-signals.js'));
+  assert.ok(MODULES.includes('src/rust-source-signals.js'));
+  assert.ok(MODULES.includes('src/shell-stage-signals.js'));
   assert.ok(MODULES.includes('src/actions-large-entrypoints.js'));
   assert.ok(MODULES.includes('src/actions-composite-scripts.js'));
   await assert.rejects(verifyRuntimeModules(root), { code: 'missing-runtime-module' });
