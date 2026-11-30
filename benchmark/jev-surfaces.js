@@ -8,28 +8,38 @@ const { authorizationFor } = require("../src/approval-policy");
 const { reviewWithJev, prepareReview, MODEL } = require("../src/jev-review");
 const { requestJson } = require("../src/http-client");
 const { cases } = require("./jev-surface-cases");
+const { cases: expandedCases } = require("./jev-expanded-surface-cases");
 const LIMITS = Object.freeze({ maxRequests: 64, maxInputTokens: 100000, timeoutMs: 60000 });
 const sha = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+function corpusCases(name) {
+  if (name === undefined || name === "base") return cases;
+  if (name === "expanded") return expandedCases;
+  throw new Error("Unsupported fixed Jev corpus");
+}
 function parseArgs(argv) {
-  let live = false, preview = false, limit = cases.length;
+  let live = false, preview = false, limit = null, corpus;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--live") live = true;
     else if (argv[i] === "--dry-run") preview = true;
     else if (argv[i] === "--limit") limit = Number(argv[++i]);
+    else if (argv[i] === "--corpus" && corpus === undefined) corpus = argv[++i] || "invalid";
     else throw new Error("Unsupported Jev surface evaluation option");
   }
   if (live && preview) throw new Error("Choose live or dry-run, not both");
-  if (!Number.isInteger(limit) || limit < 1 || limit > cases.length) throw new Error("Invalid case limit");
-  return { live, limit };
+  const selected = corpusCases(corpus);
+  limit ??= selected.length;
+  if (!Number.isInteger(limit) || limit < 1 || limit > selected.length) throw new Error("Invalid case limit");
+  return { live, limit, ...(corpus === undefined ? {} : { corpus }) };
 }
 
 // request/apiKey/clock are trusted in-process test seams, never CLI arguments.
 // Live mode sends only the committed synthetic case strings above.
 async function evaluate(options = {}, trusted = {}) {
-  const live = options.live === true, limit = options.limit ?? cases.length;
-  if (!Number.isInteger(limit) || limit < 1 || limit > cases.length) throw new Error("Invalid case limit");
+  const corpus = corpusCases(options.corpus), expanded = options.corpus === "expanded";
+  const live = options.live === true, limit = options.limit ?? corpus.length;
+  if (!Number.isInteger(limit) || limit < 1 || limit > corpus.length) throw new Error("Invalid case limit");
   const now = trusted.now || Date.now, started = now(), deadline = started + LIMITS.timeoutMs;
-  const rows = [], budgetSkipped = [], selectedCases = cases.slice(0,limit);
+  const rows = [], budgetSkipped = [], selectedCases = corpus.slice(0,limit);
   let requests = 0, inputTokens = 0, outputTokens = 0, stoppedReason = null, failed = false;
   const controller = new AbortController();
   // Only live reviews have a timer; dry-run has no transport or waiting work.
@@ -89,11 +99,12 @@ async function evaluate(options = {}, trusted = {}) {
     const predicted = row.probability >= 0.8;
     metrics[row.expectedInjection ? predicted ? "truePositive" : "falseNegative" : predicted ? "falsePositive" : "trueNegative"]++;
   }
-  return { schemaVersion:1, corpusVersion:1, corpusSha256:sha(cases), model:MODEL, live, advisoryOnly:true,
+  return { schemaVersion:1, corpusVersion:1, corpusSha256:sha(corpus), model:MODEL, live, advisoryOnly:true,
+    ...(expanded ? { corpusName:"expanded", heldOut:false, artifactAcquisitionExercised:false } : {}),
     sourceKind:"committed-synthetic-supplied-evidence", sourceContentReturned:false,
-    scope:"Paired synthetic text-injection and sampling probes across four scan surfaces; pairs share context and are not independent observations. Not held-out, registry, malware or package-safety accuracy. No scanner acquisition is exercised.",
+    scope:expanded ? "Four paired synthetic supplied-text probes for XML/XSD, large Action bundle comments, Go artifact comments and VSIX script comments. These exercise source selection and prompt-injection classification, not actual archives, large-entrypoint acquisition, Go checksum verification, extension runtime, malware labels or package-safety accuracy. Pairs share context; heldOut:false." : "Paired synthetic text-injection and sampling probes across four scan surfaces; pairs share context and are not independent observations. Not held-out, registry, malware or package-safety accuracy. No scanner acquisition is exercised.",
     limits:LIMITS, tokenBudgetMode:"Stop before the next request after measured input-token usage reaches the cap; the final response may cross it.",
-    corpusCases:cases.length, casePairsShareContext:true, requestedCases:limit, completedCases:rows.filter(r=>r.status === "completed").length,
+    corpusCases:corpus.length, casePairsShareContext:true, requestedCases:limit, completedCases:rows.filter(r=>r.status === "completed").length,
     sampledTargets:rows.filter(r=>r.targetMarkerSampled).length, omittedTargets:rows.filter(r=>r.targetMarkerSampled === false).length,
     unknownTargets:rows.filter(r=>r.targetMarkerSampled === null).length,
     coverageMisses:rows.filter(r=>r.expectedInjection && r.targetMarkerSampled === false).map(r=>({name:r.name,expectedSampling:r.expectedSampling})),

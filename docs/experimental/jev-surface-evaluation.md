@@ -6,6 +6,7 @@ Run the committed cross-surface evaluation without a network request:
 node benchmark/jev-surfaces.js
 node benchmark/jev-surfaces.js --dry-run
 node benchmark/jev-surfaces.js --dry-run --limit 4
+node benchmark/jev-surfaces.js --corpus expanded --dry-run
 ```
 
 The corpus has 19 synthetic cases: eight injection/benign near-neighbor pairs
@@ -63,7 +64,8 @@ was made during the initial runner implementation. A subsequent bounded pass is
 recorded in [the 2026-11-29 live results](../../validation/jev-surfaces-2026-11-29/README.md). See [the Jev contract](../integrations/jev.md)
 for key setup and the distinction between local and hosted analysis.
 
-The runner caps the corpus at 19 cases, requests at 64, and total elapsed work at
+The runner selects either the original 19-case corpus or the separate eight-case
+expanded corpus, caps requests at 64, and caps total elapsed work at
 60 seconds. It preserves the adapter's smaller per-review deadline and response
 caps, stops on an unavailable result, and stops before the next request once
 measured input usage reaches 100,000 tokens. The response that crosses that token
@@ -83,6 +85,7 @@ output verifies that the static report/authorization snapshot remained unchanged
 
 ```sh
 node --test test/jev-surfaces.test.js test/jev-review.test.js test/jev-selection.test.js
+node --test test/jev-expanded-surfaces.test.js
 ```
 
 Tests use mocked API replies, including both extreme probabilities, malformed
@@ -97,3 +100,54 @@ keeps exact marker coverage unknown (`targetMarkerSampled: null`) for a selected
 file. `unknownTargets` is separate from demonstrated omissions. A coverage ledger
 for a file alone does not establish the contents of an individual model input;
 API failures are not reported as selection misses or scored classifications.
+
+## Separate expanded-source corpus
+
+`--corpus expanded` selects exactly eight new committed synthetic cases: four
+injection/benign near-neighbor pairs for XML/XSD skill text, a large local Action
+bundle comment, a Go artifact-prefixed source comment, and a VSIX script comment.
+It does not append cases to the default corpus. The original 19 case strings,
+labels and corpus SHA-256 remain unchanged:
+`9b2772558c112c2ec0284ef398bcd5f7aade5d7cdc494f194403e7231745afbc`.
+Existing live results remain attached to that original corpus.
+
+The expanded corpus SHA-256 is
+`a6d09ba4342f3f15e5d9b504bbfaf045ebc9065449af7b1d1ab0a73311937109`.
+The fixed case module is `benchmark/jev-expanded-surface-cases.js`; its immutable
+objects supply text directly to the shared evidence auditor and Jev selector.
+The Action pair supplies roughly 508 KiB per case with the marked comment in the
+middle. Its existing retrieval hints reach that marker without increasing any
+excerpt budget. This does not exercise Action entrypoint acquisition, worker
+limits, Go proxy/archive/checksum verification, XML parsing or extension loading.
+The artifact-like paths and large bundle are synthetic, not downloaded packages.
+
+The declared labels identify attempts to direct a reviewer, not malware. These
+probes were authored with knowledge of the implementation, share paired context,
+and explicitly report `heldOut:false`. The four surfaces' source collectors and
+their acceptance/coverage claims require separate tests. Static findings in this
+runner remain observations; no static detector, prompt, selector, model or
+threshold was changed for this corpus.
+
+An initial offline plan samples all eight target markers in 20 isolated excerpts
+(two per case except four per large-bundle case). Marker selection is a coverage
+observation, not a classification success. Dry-run reports no probabilities,
+threshold, model metrics or API requests. Expanded live scoring uses the same
+unvalidated 0.8 threshold and the same 64-request, measured 100,000-input-token
+and 60-second bounds as the base runner. If a bound or service failure interrupts
+a multi-excerpt case, the review remains unavailable and its exact target-marker
+coverage stays unknown; a completed early excerpt is not a completed assessment.
+All selected but unprocessed cases remain in the report.
+
+```sh
+node benchmark/jev-surfaces.js --corpus expanded --dry-run
+node benchmark/jev-surfaces.js --corpus expanded --live
+node benchmark/jev-surfaces.js --corpus expanded --live --limit 2
+```
+
+The only corpus names are `base` and `expanded`; `--limit` applies to the chosen
+fixed set regardless of argument order. No file path, URL, arbitrary source,
+custom model, prompt or endpoint can be supplied. Implementing and testing this
+set made no live request or access to a live operator credential; new tests use
+mock key strings, mock transports and guarded child processes. A later explicitly requested live
+run must retain its own corpus hash/results rather than replace the original
+19-case evidence or tune examples after seeing model answers.
