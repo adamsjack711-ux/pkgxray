@@ -12,6 +12,7 @@ function allowFixtureArchiveCommand(command, args, options, config, state) {
     if (config.profile !== undefined && config.profile !== 'actions') return false;
     const actions = config.profile === 'actions';
     if (config.listingOnly !== undefined && (config.listingOnly !== true || actions)) return false;
+    if (config.listingOnly === true && command !== '/usr/bin/tar') return false;
     const workspacePattern = actions ? /^pkgxray-action-artifact-[A-Za-z0-9]+$/ : /^pkgxray-cargo-artifact-[A-Za-z0-9]+$/;
     if (!path.isAbsolute(workspace) || path.dirname(workspace) !== config.tempRoot || !workspacePattern.test(path.basename(workspace)) || path.basename(archive) !== (actions ? 'archive.tar.gz' : 'artifact.crate')) return false;
     const directory = fs.lstatSync(workspace), file = fs.lstatSync(archive);

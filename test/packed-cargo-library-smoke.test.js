@@ -59,6 +59,9 @@ test('Cargo listing-only namespace fixture cannot authorize extraction or permis
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, config, state), false);
   assert.equal(state.extracted, undefined);
   assert.equal(state.permissions, undefined);
+  const forged = { listed: f.archive, extracted: true };
+  assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, config, forged), false);
+  assert.equal(forged.permissions, undefined);
   for (const listingOnly of [false, 'true', 1]) {
     assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, { ...f.config, listingOnly }, {}), false);
   }
