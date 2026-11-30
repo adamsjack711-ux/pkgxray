@@ -31,6 +31,13 @@ rubric. A newer build or synthetic test does not inherit an original-case result
   records one checksum-bound original archive, independently sealed source
   labels and a valid REVIEW result. All three Rust files abstained; it is not
   a successful behavior detection or an accuracy estimate.
+- [Known workflow development replay](actions-known-workflow-development-replay-ae7-2026-11-30/README.md)
+  records three conditional template chains in one matched file and two
+  abstentions. All three cases were previously exposed; no independent cases,
+  label comparison, accuracy estimate or maturity points were added.
+- [Exact archive release precheck](ae7-release-archive-precheck-2026-11-30/README.md)
+  records a completed clean OSV check on the retained candidate bytes, with the
+  scanner self-source check intentionally disabled. This is not publication.
 - [Release reconciliation](release-reconciliation-candidate-2026-11-30/README.md)
   and [local release gates](candidate-160-local-release-gates-2026-11-30/README.md)
   preserve the earlier candidate's upstream security fixes and artifact checks.
