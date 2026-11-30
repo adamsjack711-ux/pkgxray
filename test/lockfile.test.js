@@ -80,7 +80,10 @@ test("auditLockfile completes on a workspace lockfile (no fail-closed crash)", a
     }
   }));
   const result = await auditLockfile(lock, { vulnerabilityCheck: false, triageDecisions: false });
-  assert.equal(result.worstDecision, "safe");
+  // Nothing was checked, so nothing is cleared.
+  assert.equal(result.worstDecision, "review");
+  assert.equal(result.coverage.uncheckedDependencies, 1);
+  assert.equal(result.results[0].vulnerabilityChecked, false);
   assert.equal(result.totalDeps, 1, "only the registry dep is audited");
   assert.equal(result.results[0].name, "lodash");
 });

@@ -106,7 +106,7 @@ async function guard(options, config) {
   process.exitCode = cfg.exitCodeForVerdict(finalVerdict, config);
 }
 
-async function canary(options) {
+async function canary(options, config) {
   if (!options.reference) {
     throw new Error("canary requires a package reference");
   }
@@ -124,6 +124,8 @@ async function canary(options) {
   // skipping the vuln precheck that otherwise short-circuits the download.
   const staged = await guardExtension(options.reference, {
     ...options,
+    config,
+    scanErrorPolicy: config.scanErrorPolicy,
     keepStaging: true,
     vulnerabilityCheck: false
   });
@@ -153,7 +155,7 @@ async function canary(options) {
   process.exitCode = worst === "block" ? 2 : worst === "review" ? 3 : 0;
 }
 
-async function mcp(options) {
+async function mcp(options, config) {
   if (!options.mcpTarget) {
     throw new Error("mcp requires a target: an https:// URL or a stdio command");
   }
@@ -171,7 +173,7 @@ async function mcp(options) {
   if (options.pin && options.recheck) {
     throw new Error("--pin and --recheck are mutually exclusive (pin re-approves, recheck compares)");
   }
-  const result = await inspectMcpServer(options.mcpTarget, options);
+  const result = await inspectMcpServer(options.mcpTarget, { ...options, config });
 
   if (!result.halted && options.pin) {
     result.pin = await pinMcpManifest({ manifest: result.manifest, verdict: result.verdict, lockPath: options.lockPath });
@@ -221,11 +223,11 @@ async function triage(options) {
   }
 }
 
-async function recheck(options) {
+async function recheck(options, config) {
   if (!options.lockfilePath) {
     throw new Error("recheck requires a lockfile path (package-lock.json | yarn.lock | pnpm-lock.yaml | package.json)");
   }
-  const result = await recheckLockfile(options.lockfilePath, options);
+  const result = await recheckLockfile(options.lockfilePath, { ...options, config });
   if (options.format === "json") {
     writeJson(recheckJson(result));
   } else {
@@ -240,17 +242,16 @@ async function lockfileAudit(options, config) {
   if (!options.lockfilePath) {
     throw new Error("audit requires a lockfile path (package-lock.json | yarn.lock | pnpm-lock.yaml | package.json)");
   }
-  const result = await auditLockfile(options.lockfilePath, options);
+  const result = await auditLockfile(options.lockfilePath, { ...options, config });
   if (options.format === "json") {
     writeJson(result);
   } else {
     process.stdout.write(`${renderLockfileMarkdown(result)}\n`);
   }
-  // Config is applied here only for the exit-code threshold (failOn) and the
-  // startup warnings — per-dep identity + sha256 isn't readily available on
-  // this batch path, so per-dep allow/mute wiring is a deliberate follow-up.
+  // Deep scans apply the loaded policy per dependency (mutes, pinned allows,
+  // scan-error policy); the shallow OSV pass has no artifact bytes to bind.
   // worstDecision uses {block, review, allow/safe}; exitCodeForVerdict ranks
-  // allow/safe as 0, so the default config reproduces today's codes.
+  // allow/safe as 0.
   process.exitCode = cfg.exitCodeForVerdict(result.worstDecision, config);
 }
 

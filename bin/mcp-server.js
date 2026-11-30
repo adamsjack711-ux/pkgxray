@@ -753,7 +753,7 @@ async function handleRequest(request, signal) {
       if (fileError) return invalidParams(id, fileError);
       // Thread the config's typosquat setting into the deep-scan path (the
       // shallow pass is OSV-only; typosquat applies wherever auditEvidence runs).
-      return auditLockfile(args.lockfilePath, { ...toolOptions(name, args), typosquat: currentConfig.typosquat, signal }).then((result) => {
+      return auditLockfile(args.lockfilePath, { ...toolOptions(name, args), config: currentConfig, policy: currentMcpConfig.policy, typosquat: currentConfig.typosquat, signal }).then((result) => {
         const text =
           args.outputFormat === "json"
             ? JSON.stringify(result, null, 2)
@@ -789,6 +789,8 @@ async function handleRequest(request, signal) {
       };
       return triageLockfile(args.lockfilePath, {
         ...toolOptions(name, args),
+        config: currentConfig,
+        policy: currentMcpConfig.policy,
         signal,
         // Honor the config typosquat setting through triage's deep scan
         // (triageLockfile spreads options into auditLockfile → runDeep).

@@ -38,7 +38,10 @@ function run(env = process.env, execute = spawnSync) {
   let result;
   try {
     result = execute(process.execPath, [cli, ...args], {
-      cwd: workspace, env: { ...env, PKGXRAY_FAIL_ON: "review" }, shell: false, timeout: 240000,
+      // The scanned repository's own .pkgxray.json cannot loosen the gate: the
+      // exit threshold and scan-error handling are fixed by the action. (The
+      // environment layer overrides project and local files.)
+      cwd: workspace, env: { ...env, PKGXRAY_FAIL_ON: "review", PKGXRAY_SCAN_ERROR_POLICY: "fail-closed" }, shell: false, timeout: 240000,
       stdio: ["ignore", fd, "pipe"], maxBuffer: 1024 * 1024
     });
   } finally { fs.closeSync(fd); }

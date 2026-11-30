@@ -102,8 +102,8 @@ from the working directory, so it applies to a whole repo/monorepo.
 | Field | Values | Default | Meaning |
 |---|---|---|---|
 | `policy` | `safe-only` \| `allow-review` | `safe-only` | Whether review-grade packages may be promoted. `allow-review` is a loosening and warns. |
-| `failOn` | `block` \| `review` \| `never` | `review` | CI exit threshold. `review` fails the run (exit 3) on review, exit 2 on block. `block` only fails on block. |
-| `scanErrorPolicy` | `fail-closed` \| `fail-open` | `fail-closed` | What a scan that errors/times out maps to. Fail-closed → `review`, never silently safe. |
+| `failOn` | `block` \| `review` \| `never` | `review` | CI exit threshold. `review` fails the run (exit 3) on review, exit 2 on block. `block` only fails on block. `block` and `never` print a warning at startup. |
+| `scanErrorPolicy` | `fail-closed` \| `fail-open` | `fail-closed` | What a scan that errors/times out maps to. Fail-closed → `review`, never silently safe. `fail-open` prints a warning at startup. The GitHub Action always runs fail-closed. |
 | `allow[]` | see below | `[]` | Pinned per-artifact allowlist. |
 | `mute[]` | see below | `[]` | Suppress specific check categories in scope. |
 | `mcp` | see below | stricter defaults | The MCP-server view of the policy. |

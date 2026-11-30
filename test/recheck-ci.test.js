@@ -77,7 +77,7 @@ test("recheckJson is a stable machine-readable diff", async () => {
   assert.equal(json.exitCode, 2);
   assert.equal(json.worstRegression, "block");
   assert.deepEqual(json.counts, {
-    regressed: 1, improved: 0, unchanged: 1, noBaseline: 0, unknown: 0,
+    regressed: 1, improved: 0, unchanged: 1, noBaseline: 0, unknown: 0, noBaselineBlocked: 0,
     updateAvailableSafe: 0, updateAvailableFlagged: 0
   });
   // Per-dep detail present in the bucket, heavy `report` blob stripped.

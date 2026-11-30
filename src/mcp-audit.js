@@ -307,12 +307,18 @@ async function inspectMcpServer(target, options = {}) {
   if (options.packageRef && options.packageScan !== false) {
     const result = await guard(options.packageRef, {
       quarantineRoot: options.quarantineRoot,
-      policy: options.policy
+      policy: options.policy,
+      ...(options.config ? { config: options.config, scanErrorPolicy: options.config.scanErrorPolicy,
+        typosquat: options.config.typosquat } : {})
     });
+    // The guard decision carries mandatory holds and the policy outcome; the
+    // raw report verdict does not, so the combined verdict folds the decision.
+    const decisionVerdict = { allow: "safe", review: "review", block: "block" }[result.decision] || "review";
     packageScan = {
       reference: options.packageRef,
       decision: result.decision,
-      verdict: result.report ? result.report.verdict : null,
+      verdict: decisionVerdict,
+      reportVerdict: result.report ? result.report.verdict : null,
       report: result.report || null
     };
     if (result.decision === "block" && !options.force) {
@@ -335,7 +341,7 @@ async function inspectMcpServer(target, options = {}) {
   const verdict = worstVerdict(
     [
       manifestAudit ? manifestAudit.verdict : "safe",
-      packageScan && packageScan.verdict ? packageScan.verdict : "safe"
+      packageScan ? packageScan.verdict : "safe"
     ]
   );
 

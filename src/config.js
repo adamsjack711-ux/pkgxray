@@ -313,6 +313,16 @@ function validateConfig(raw, warnings) {
   if (config.policy === "allow-review") {
     warnings.push('policy "allow-review" permits ordinary review-grade findings; mandatory checks still apply. This loosens the default safe-only policy.');
   }
+  // Every loosening is said out loud, whichever layer (project file, local
+  // file, environment) supplied it.
+  if (config.failOn === "never") {
+    warnings.push('failOn "never" makes every run exit 0, including BLOCK verdicts. This disables the CI gate.');
+  } else if (config.failOn === "block") {
+    warnings.push('failOn "block" lets REVIEW verdicts pass the CI gate. This loosens the default.');
+  }
+  if (config.scanErrorPolicy === "fail-open") {
+    warnings.push('scanErrorPolicy "fail-open" reports a scan that crashed, timed out or could not reach its checks as SAFE.');
+  }
   if (config.typosquat) {
     warnings.push("typosquat heuristic enabled — an opt-in name-similarity check with a high false-positive rate on short/intentional names.");
   }

@@ -139,7 +139,8 @@ test("an errored recheck is reported unknown and never overwrites a good stored 
   });
   assert.equal(result.counts.unknown, 1);
   assert.equal(result.buckets.unknown[0].error, "network down");
-  assert.equal(result.exitCode, 0);
+  // An evaluation that could not run fails closed by default.
+  assert.equal(result.exitCode, 3);
 
   // The stored verdict must be untouched (still safe, original checkedAt).
   const reloaded = await loadDecisions(lockPathForLockfile(lockfilePath));
@@ -185,6 +186,33 @@ test("a dep with no stored baseline is reported no-baseline, not regressed", asy
   });
   assert.equal(result.counts.noBaseline, 1);
   assert.equal(result.counts.regressed, 0);
+  // Not a regression, but a live BLOCK with nothing to compare against fails.
+  assert.equal(result.counts.noBaselineBlocked, 1);
+  assert.equal(result.exitCode, 2);
+});
+
+test("a dep with no stored baseline that is review or safe stays informational", async () => {
+  const lockfilePath = await project([["fresh", "1.0.0"], ["plain", "1.0.0"]], []);
+  const result = await recheckLockfile(lockfilePath, {
+    versionDrift: false,
+    evaluate: evaluatorFrom({ fresh: "review", plain: "safe" })
+  });
+  assert.equal(result.counts.noBaseline, 2);
+  assert.equal(result.exitCode, 0);
+});
+
+test("scanErrorPolicy fail-open keeps an errored recheck from failing the run", async () => {
+  const lockfilePath = await project(
+    [["flaky", "1.0.0"]],
+    [{ name: "flaky", version: "1.0.0", verdict: "safe", checkedAt: "2026-01-01T00:00:00.000Z" }]
+  );
+  const result = await recheckLockfile(lockfilePath, {
+    versionDrift: false,
+    write: false,
+    config: { scanErrorPolicy: "fail-open" },
+    evaluate: evaluatorFrom({ flaky: "explode" })
+  });
+  assert.equal(result.counts.unknown, 1);
   assert.equal(result.exitCode, 0);
 });
 

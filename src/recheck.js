@@ -96,7 +96,8 @@ function makeDefaultEvaluator(options, scheme = "npm") {
       // leave it at guardExtension's default (enabled) unless the caller opts out.
       githubDiff: options.githubDiff === true ? true : options.githubDiff,
       quarantineRoot: options.quarantineRoot,
-      typosquat: options.typosquat
+      typosquat: options.typosquat,
+      ...(options.config ? { config: options.config, scanErrorPolicy: options.config.scanErrorPolicy } : {})
     });
     return { verdict: result.report.verdict, report: result.report, assessment: result.assessment };
   };
@@ -297,6 +298,16 @@ async function recheckLockfile(lockfilePath, options = {}) {
 
   // Version drift stays OUT of the exit code by default (an available flagged
   // update isn't an active exposure). Only fold it in when explicitly asked.
+  // Two states the regression rule alone would pass silently. A dependency
+  // with no usable baseline (never triaged, or a stale/forged record) that is
+  // BLOCK right now is a live exposure, not "no change". And a dependency that
+  // could not be evaluated is unknown, which fails closed under the default
+  // scanErrorPolicy: an outage must never read as a clean monitoring run.
+  const noBaselineBlocked = buckets.noBaseline.filter((d) => d.verdict === "block");
+  if (noBaselineBlocked.length > 0) exitCode = mergeExit(exitCode, 2);
+  const failClosed = require("./config").verdictForScanError(options.config) !== "safe";
+  if (failClosed && buckets.unknown.length > 0) exitCode = mergeExit(exitCode, 3);
+
   if (options.failOnAvailableUpdates && versionDrift.flagged.length > 0) {
     const worstFlagged = worstVerdict(versionDrift.flagged.map((f) => f.worst));
     const flaggedExit = worstFlagged === "block" ? 2 : worstFlagged === "review" ? 3 : 0;
@@ -322,6 +333,7 @@ async function recheckLockfile(lockfilePath, options = {}) {
       unchanged: buckets.unchanged.length,
       noBaseline: buckets.noBaseline.length,
       unknown: buckets.unknown.length,
+      noBaselineBlocked: noBaselineBlocked.length,
       updateAvailableSafe: versionDrift.available.length,
       updateAvailableFlagged: versionDrift.flagged.length
     },
@@ -368,6 +380,15 @@ function renderRecheckText(result, options = {}) {
     lines.push("");
   }
 
+  const blockedWithoutBaseline = result.buckets.noBaseline.filter((d) => d.verdict === "block");
+  if (blockedWithoutBaseline.length > 0) {
+    lines.push("BLOCK WITH NO BASELINE (never triaged or baseline untrusted — this is a live exposure):");
+    for (const d of blockedWithoutBaseline) {
+      lines.push(`- ${sanitizeForTerminal(d.name)}@${sanitizeForTerminal(d.version)}  (${sanitizeForTerminal(d.verdict)})`);
+    }
+    lines.push("");
+  }
+
   if (result.buckets.improved.length > 0) {
     lines.push("Improved:");
     for (const d of result.buckets.improved) {
@@ -377,7 +398,7 @@ function renderRecheckText(result, options = {}) {
   }
 
   if (result.buckets.unknown.length > 0) {
-    lines.push("Unknown (recheck could not evaluate — stored verdict left untouched):");
+    lines.push("Unknown (recheck could not evaluate — stored verdict left untouched; fails the run unless scanErrorPolicy is fail-open):");
     for (const d of result.buckets.unknown) {
       const why = d.error ? ` — ${sanitizeForTerminal(d.error)}` : "";
       lines.push(`- ${sanitizeForTerminal(d.name)}@${sanitizeForTerminal(d.version)}${why}`);
