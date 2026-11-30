@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-corrected-materializer-and-adapter-implementation",
+  "originalCaseModelsSha256": "323b02c5da3d2c1a970ab25076ab8c73ced97f3fe2c3d1124000a04f239f267e",
+  "originalRefusalsSha256": "89492def62110351c761e733a8d6ce2a16c8bd4a4c3ca312209e5d0f7abb014e",
+  "cases": [
+    {
+      "id": "GRAPH-C01",
+      "compareControl": true,
+      "fixture": "missing-known-info-policy-rule",
+      "modelCaseId": "GRAPH-021",
+      "removeRule": "missing-metadata",
+      "expected": {
+        "exit": 3,
+        "reason": "UPDATE_POLICY_UNAVAILABLE",
+        "verdict": "review",
+        "status": "partial",
+        "evidenceAuthenticated": true,
+        "advisoryOnly": true,
+        "installationApproved": false,
+        "producerExits": [
+          0,
+          0
+        ],
+        "sourceChecksComplete": true,
+        "snapshotWritten": true,
+        "networkAttempts": 0,
+        "lifecycleExecutions": 0,
+        "projectFilesChanged": false
+      }
+    }
+  ]
+}
