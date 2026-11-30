@@ -70,12 +70,17 @@ The **Separate your testing** section distinguishes:
   verified at that commit. The reviewed script makes 14 hosted requests and one
   website request; only the 14 hosted requests count. A mocked full execution
   regression verifies this count. Unknown revisions, failures, reruns and runs
-  crossing midnight remain unclassified. More than 100 fetched runs is explicitly
-  incomplete. This is a conservative known-testing bucket, not all testing.
-- **Your recorded manual MCP tests:** today’s received responses and attempts
-  sent through `http://127.0.0.1:8798/test/mcp`. Configure your own test client to
+  crossing midnight remain unclassified. A declared history above the 100-run page
+  capacity is explicitly incomplete; missing rows within that capacity make the
+  card unavailable. Completeness covers the fetched creation-date query; a run
+  created earlier but first started during the window can be absent. This is a
+  conservative known-testing bucket, not all testing.
+- **Your recorded manual MCP tests:** attempts started today in UTC and the
+  responses received for those attempts, grouped by request-start day, through
+  `http://127.0.0.1:8798/test/mcp`. Configure your own test client to
   use that URL while the dashboard is running. It forwards only to the existing
   public hosted MCP. It does not intercept tests sent directly to the public URL.
+  A response arriving after midnight stays in its attempt's original day.
 - **Other activity:** unclassified. It can include real users, bots, monitoring
   outside this workflow and unmarked manual tests. It is never labelled as people.
 

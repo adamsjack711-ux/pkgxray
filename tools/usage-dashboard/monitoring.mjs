@@ -30,8 +30,12 @@ export function summarize(runs, verified, window, complete = true) {
     if (+match[2] > 23 || +match[3] > 59 || +match[4] > 59 ||
         (match[5] !== 'Z' && (+match[5].slice(1,3) > 23 || +match[5].slice(4) > 59))) return invalid();
     const time = Date.parse(value); if (!Number.isFinite(time)) return invalid();
-    return time;
+    // Date.parse truncates sub-millisecond digits. Retain them for ordering so
+    // inconsistent history cannot become a confirmed run through rounding.
+    const fraction = (value.match(/\.(\d+)(?:Z|[+-]\d{2}:\d{2})$/)?.[1] || '').padEnd(9, '0');
+    return BigInt(time) * 1000000n + BigInt(fraction.slice(3) || '0');
   };
+  const utcDay = value => new Date(Number((value - (value < 0n ? 999999n : 0n)) / 1000000n)).toISOString().slice(0,10);
   const isSha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
   if (!Array.isArray(runs) || !(verified instanceof Set) || [...verified].some(value => !isSha(value)) ||
       !window || typeof complete !== 'boolean') return invalid();
@@ -49,16 +53,16 @@ export function summarize(runs, verified, window, complete = true) {
     if (began === null && run.conclusion === 'success') return invalid();
     const anchor = began ?? timestamp(run.created_at), updated = timestamp(run.updated_at);
     if (updated < anchor) return invalid();
-    const identity = JSON.stringify([run.head_sha, run.status, run.conclusion, run.run_attempt, began, anchor, updated]);
+    const identity = JSON.stringify([run.head_sha, run.status, run.conclusion, run.run_attempt, began?.toString() ?? null, anchor.toString(), updated.toString()]);
     if (seen.has(run.id)) { if (seen.get(run.id) !== identity) return invalid(); continue; }
     seen.set(run.id, identity); records.push({ run, began, anchor, updated });
   }
   let requests = 0, confirmedRuns = 0, unclassifiedRuns = 0;
   for (const { run, began, anchor, updated } of records) {
-    const day = new Date(anchor).toISOString().slice(0,10);
+    const day = utcDay(anchor);
     if (day < start || day > end) continue;
     if (began !== null && run.status === 'completed' && run.conclusion === 'success' && run.run_attempt === 1 &&
-        new Date(updated).toISOString().slice(0,10) === day && verified.has(run.head_sha)) {
+        utcDay(updated) === day && verified.has(run.head_sha)) {
       requests += 14; confirmedRuns++;
     } else unclassifiedRuns++;
   }
@@ -67,8 +71,15 @@ export function summarize(runs, verified, window, complete = true) {
 export async function monitoring() {
   const window = period();
   const result = await api(`actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D${window.start}`);
-  if (!Array.isArray(result.workflow_runs) || !Number.isInteger(result.total_count)) throw new Error('Invalid monitor history');
-  const candidates = result.workflow_runs.filter(r => r.conclusion === 'success' && r.run_started_at?.slice(0,10) <= window.end);
+  if (!Array.isArray(result?.workflow_runs) || !Number.isSafeInteger(result.total_count) ||
+      result.total_count < result.workflow_runs.length || result.workflow_runs.length > 100 ||
+      (result.total_count <= 100 && result.total_count !== result.workflow_runs.length)) throw new Error('Invalid monitor history');
+  // Validate the entire history before fetching version evidence. Compare UTC
+  // dates consistently with summarize(), including timestamps with offsets.
+  summarize(result.workflow_runs, new Set(), window, result.total_count <= 100);
+  const candidates = result.workflow_runs.filter(r => r.conclusion === 'success' &&
+    new Date(r.run_started_at).toISOString().slice(0,10) >= window.start &&
+    new Date(r.run_started_at).toISOString().slice(0,10) <= window.end);
   const verified = new Set();
   await Promise.all([...new Set(candidates.map(r => r.head_sha))].map(async sha => {
     if (!/^[a-f0-9]{40}$/.test(sha)) return;
