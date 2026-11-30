@@ -21,6 +21,27 @@ published artifact is safe. Use the local `guard_agent_extension_install` tool
 for a complete artifact scan. VM execution, filesystem operations, caller-chosen
 URLs, shell commands and user policy changes are not exposed here.
 
+## Free Jev testing — live now
+
+Jev is available on this public endpoint using maintainer-funded TypeSafe
+credits. No TypeSafe account, caller API key or payment setup is required.
+Call `audit_agent_extension_supply_chain` with these arguments:
+
+```json
+{
+  "sourceFiles": { "README.md": "Paste the text you want checked here." },
+  "jevReview": "live"
+}
+```
+
+Use `jevReview: "preview"` to inspect excerpt references without sending them
+to TypeSafe. Use `jevGate: true` instead for an explicit decision gate: scores
+>= 0.9 or an unavailable requested review require REVIEW. Low scores never
+clear static findings. The threshold is experimental; bounded sampling can miss
+attacks. Selected source text and file names are sent to TypeSafe on live/gate
+requests, so remove secrets and submit only material you are permitted to share.
+Hosted results never approve installation. Normal source and rate limits apply.
+
 ## Connect
 
 Claude Code:
