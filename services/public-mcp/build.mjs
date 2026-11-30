@@ -16,6 +16,6 @@ await fs.mkdir(new URL('dist/', import.meta.url), { recursive: true });
 await fs.writeFile(new URL('dist/build-info.mjs', import.meta.url),
   `export const SCANNER_VERSION = ${JSON.stringify(pkg.version)};\nexport const PUBLISHED_CLI_VERSION = ${JSON.stringify(service.publishedCliVersion)};\n`);
 // Reuse the verified pure browser engine, including its vendored-parser license.
-// No filesystem, shell, network client or package execution code enters the Worker.
+// The static engine is pure; optional Jev uses a separate bounded hosted adapter.
 await fs.writeFile(new URL('dist/auditor.mjs', import.meta.url),
   `const window = {};\nconst require = () => { throw new Error('Optional Node modules are unavailable in hosted analysis'); };\n${source}\nexport { auditEvidence };\n`);

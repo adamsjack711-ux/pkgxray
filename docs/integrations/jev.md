@@ -1,7 +1,7 @@
 # Optional Jev review
 
-**Experimental, off by default, and advisory only.** Jev never changes a verdict
-or authorizes an install. It requires a third-party TypeSafe API key and uploads
+**Experimental and off by default.** Jev is advisory unless you explicitly
+request the decision gate. Jev never authorizes an install. It requires a third-party TypeSafe API key and uploads
 selected source excerpts and file names to TypeSafe when explicitly enabled.
 Preview the upload with `--jev-review-dry-run` first.
 
@@ -12,7 +12,62 @@ The default CLI source analysis runs locally. This optional hosted integration
 has only been evaluated on small synthetic sets; those results do not establish
 real-world detection accuracy. [Evaluation details](#recorded-synthetic-evaluation).
 
-## Try the integration
+## Opt-in decision gate (repository build)
+
+The repository CLI, local MCP and public MCP share the same Jev adapter and
+sampling rules. The published 1.5.2 CLI still has advisory review only; use a
+checkout of this branch for the new gate until its next release.
+
+```bash
+node bin/audit.js guard ./package --jev-gate --format json
+node bin/audit.js --file evidence.json --jev-gate --format json
+node bin/audit.js audit package-lock.json --deep-all --jev-gate --format json
+```
+
+`--jev-gate` implies live source upload. A completed excerpt score **>= 0.9**
+adds a cited `jev-prompt-injection` finding and requires REVIEW. This fixed
+threshold is an experimental policy choice, not calibrated accuracy. Missing
+keys, failures, busy service, empty/excluded source or incomplete API responses
+require REVIEW as `jev-review-unavailable`. Static BLOCK remains BLOCK. Low
+scores never remove a static finding or establish full source coverage.
+
+The gate runs after local config and before decisions, receipts, remembered
+review choices or promotion. Its holds cannot be bypassed by `allow-review`,
+a pinned static allowlist or a remembered Proceed. Gate policy/model/threshold
+are bound into receipt policy and analysis hashes. Static grades and risk bands
+remain static measurements; `jevGate` identifies the separate decision floor.
+The normal CLI `failOn` exit threshold still applies; inspect the decision and
+`jevGate.status` when using a nondefault exit policy.
+
+For local MCP, set both operator settings `PKGXRAY_JEV_REVIEW=1` and
+`PKGXRAY_JEV_GATE=1`, keep the key in the trusted server environment, and restart
+the server. Calls explicitly pass `jevGate: true`. `jevReview: "live"` without
+the gate stays advisory. Preview cannot be combined with gating. Lockfile
+review requires `deepAll: true` so every dependency enters source analysis.
+Local library callers can use `guardExtension(ref, { jevGate: true })` or
+`integrateJev(evidence, report, options)` before their own decisions. Hosted
+results and references omit source text; CLI previews retain the exact payload.
+
+### Free public testing
+
+Connect to `https://mcp.pkgxray.ca/mcp` and call
+`audit_agent_extension_supply_chain` with supplied `sourceFiles` and either
+`jevReview: "preview"`, `jevReview: "live"`, or `jevGate: true`. Live review
+uses maintainer-funded TypeSafe credits. No caller key, account or paywall is
+required. The existing request/source/rate limits apply. Source is processed
+by Cloudflare and selected excerpts/file names are sent to TypeSafe only on
+explicit live/gate requests. No package download or installation approval occurs.
+`/health` reports whether the server secret is configured.
+
+The service stores daily totals for review attempts, completed/unavailable
+reviews, API requests and returned input/output token counts, grouped by model.
+It stores no source, file names, package names, IPs or API keys in this ledger.
+Preview requests are not counted. `usageRecorded` reports whether the ledger
+write succeeded. Failed API responses may not return usage, so recorded tokens
+are **observed usage**, not a billing ledger or remaining-credit balance.
+TypeSafe's console remains authoritative for credits and organization spend.
+
+## Try the advisory integration
 
 Use the published CLI without a global install:
 
@@ -67,7 +122,7 @@ characters and oversized API keys are rejected before any request.
 
 ## MCP integration
 
-Both audit-evidence and guard tools accept optional `jevReview: "preview"` or
+Audit-evidence, guard and deep-all lockfile tools accept optional `jevReview: "preview"` or
 `jevReview: "live"`. Preview is available without a key and returns excerpt
 references, selection counts and hashes; it does not return the raw request or
 source text. Use CLI dry-run when you need the exact text preview.
@@ -77,7 +132,7 @@ Live calls additionally require the trusted server environment to contain
 enable this operator setting, supply a key, or change the endpoint/model through
 tool arguments. Restart the MCP server after changing operator settings. With
 live reviews enabled, the audit tool advertises open-world, non-idempotent hints.
-Each call must still request `jevReview: "live"`; no automatic uploads occur.
+Each call must request `jevReview: "live"` or `jevGate: true`; no automatic uploads occur.
 
 MCP responses retain excerpt references and probabilities with
 `contentReturned: false`. Raw source text is omitted, including from guard
@@ -127,9 +182,9 @@ material. API errors are reported without echoing their bodies or messages.
 ## Output and failure behavior
 
 In evidence JSON the additive `jevReview` object is on the report; in guard JSON
-it is on the outer result. Markdown prints a separate advisory section.
+it is on the outer result. Markdown prints a separate Jev advisory or gate section.
 
-- `advisoryOnly: true` always identifies this as shadow analysis.
+- `advisoryOnly: true` identifies shadow analysis; gated reports set it to false and include the explicit `gate` policy/status.
 - `status` is `preview`, `completed`, `unavailable`, or `skipped`.
 - `requestedModel` is pinned to `jev-1.14.0`; completed responses must identify
   that same model. The endpoint and model cannot be configured by evidence.
@@ -167,8 +222,9 @@ cancellation aborts the request. Missing keys, authentication/billing
 errors, rate limits, timeouts and malformed/different-model responses produce
 `unavailable`. No supplied excerpts produces `skipped`; when all source was
 excluded, the reason is `sensitive-material-excluded`. These outcomes remain
-visible but do not change the static exit code: this feature is not a security
-gate or a substitute for the existing static checks.
+visible. In advisory mode they do not change decisions or exit codes. With
+explicit gating, unavailable/skipped reviews require REVIEW. Neither mode
+replaces the existing static checks.
 
 ## Validation and next evaluation
 
@@ -255,8 +311,8 @@ alarms on separately labeled prompt-injection examples and benign near-neighbors
 including security documentation, quoted attacks, misleading file names and
 adversarial instructions in other excerpts. Keep a held-out set, record the
 pinned model and questions, latency and token usage, and compare with pkgxray's
-static findings. This initial integration makes no claim of improved recall or
-reduced review burden.
+static findings. This integration makes no claim of improved recall or reduced review burden;
+the opt-in gate remains an experimental operator policy.
 
 ### Final formatting check before runner work
 
