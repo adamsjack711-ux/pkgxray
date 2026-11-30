@@ -120,6 +120,10 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   supported build and procedural-macro entrypoints to fully captured manifest
   and source hashes before adding typed Rust flow facts. These conditional
   REVIEW facts do not establish build selection, invocation or execution.
+  [Bounded Rust control/call flow](experimental/rust-cfg-flow.md) adds scoped
+  mutation, branches, same-file helpers and conditional stdout, file-write and
+  Command-argument launch relationships. Unknown syntax, type/move conflicts and
+  exhausted budgets abstain; native/external-library and graph holds remain.
   No build tools or target code execute.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
 - **VSIX updates:** reuses the existing offline comparison core on a before/after

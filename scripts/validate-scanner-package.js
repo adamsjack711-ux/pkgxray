@@ -9,6 +9,7 @@ const { spawn } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const MODULES = ['src/vsix-scan.js', 'src/cargo-artifacts.js', 'src/cargo-toml-identity.js', 'src/cargo-source-references.js', 'src/go-artifacts.js', 'src/go-source-signals.js', 'src/rust-source-signals.js', 'src/shell-stage-signals.js', 'src/git-object-proof.js', 'src/actions-artifact.js', 'src/actions-large-entrypoints.js', 'src/actions-composite-scripts.js', ...['archive', 'compare', 'worker', 'metadata', 'diff', 'surfaces', 'graph', 'offline', 'jobs'].map(n => `src/vsix/${n}.js`)];
 MODULES.push('src/actions-workflow-flows.js', 'src/cargo-source-roles.js');
+MODULES.push('src/rust-flow-ir.js', 'src/rust-flow-analysis.js');
 const TOOL = 'audit_local_supply_chain_surface';
 function fail(code) { const e = new Error(code); e.code = code; return e; }
 function parseArgs(args) {
@@ -166,11 +167,15 @@ async function declaredFlowCases({ candidate, root }) {
     ['cargo-declared-macro', 'rust-go', 'rust-environment-stdout', 'cargo-proc-macro-function']
   ]) {
     const target = require('node:path').join(root, id);
+    const files = id === 'actions-workflow-flow' ? ['.github/workflows/check.yml'] : ['Cargo.toml', id === 'cargo-declared-build' ? 'tools/build.payload' : 'src/lib.rs'];
+    const originals = Object.fromEntries(await Promise.all(files.map(async file => [file, await require('node:fs/promises').readFile(require('node:path').join(target, file), 'utf8')])));
     const plain = await scanLocalSurface(surface, target);
     const preview = await scanLocalSurface(surface, target, { jevReview: 'preview', jevOptions: { apiKey: '', request: () => assert.fail('unexpected transport') } });
     assert.deepEqual(preview.report, plain.report);
     assert.deepEqual(preview.assessment.authorization, plain.assessment.authorization);
     for (const result of [plain, preview]) {
+      assert.equal(Object.keys(result.sourceFiles).length, files.length);
+      for (const [file, source] of Object.entries(originals)) assert.equal(result.sourceFiles[file], source);
       assert.equal(result.allowed, false); assert.equal(result.installationApproval, false);
       assert.equal(result.assessment.installationAuthorized, false);
       assert.deepEqual(result.assessment.authorization, authorizationFor(result.report, { sourceCoverage: result.sourceCoverage }));
@@ -178,7 +183,7 @@ async function declaredFlowCases({ candidate, root }) {
     }
     assert.equal(preview.jevReview.status, 'preview');
     const excerpts = preview.jevReview.request.state.excerpts;
-    for (const excerpt of excerpts) assert.equal(excerpt.text, preview.sourceFiles[excerpt.file]);
+    for (const excerpt of excerpts) assert.equal(excerpt.text, originals[excerpt.file]);
     assert.ok(excerpts.length > 0);
     const projected = publicSurfaceResult(preview);
     assert.equal(Object.hasOwn(projected, 'sourceFiles'), false);
@@ -192,10 +197,57 @@ async function declaredFlowCases({ candidate, root }) {
       assert.deepEqual(Object.keys(preview.sourceFiles), ['.github/workflows/check.yml']);
     }
     assert.equal(decoyReadAttempts, 0);
-    rows.push({ id, staticReportUnchanged: true, authorizationUnchanged: true, originalSourcePreview: true, installationAuthorized: false, modelRequests: 0, ...(role ? {} : { baseSnapshotReadAttempts: 0 }) });
+    rows.push({ id, staticReportUnchanged: true, authorizationUnchanged: true, originalSourcePreview: true, originalFixtureBytesVerified: true, installationAuthorized: false, modelRequests: 0, ...(role ? {} : { baseSnapshotReadAttempts: 0 }) });
   }
   return rows;
   } finally { for (const restore of restores) restore(); }
+}
+async function rustControlFlowCases({ candidate, root }) {
+  const assert = require('node:assert/strict');
+  const { scanLocalSurface, publicSurfaceResult } = require(candidate + '/src/surface-scans');
+  const { authorizationFor } = require(candidate + '/src/approval-policy');
+  const rows = [];
+  const categories = ['rust-file-stdout', 'rust-source-file-write-request', 'rust-source-command-argument-launch-request'];
+  for (const [id, category] of [
+    ['cargo-cfg-stdout', categories[0]], ['cargo-cfg-write', categories[1]],
+    ['cargo-cfg-command', categories[2]], ['cargo-cfg-redacted', null]
+  ]) {
+    const target = require('node:path').join(root, id);
+    const originals = Object.fromEntries(await Promise.all(['Cargo.toml', 'build.rs'].map(async file => [file, await require('node:fs/promises').readFile(require('node:path').join(target, file), 'utf8')])));
+    const plain = await scanLocalSurface('rust-go', target);
+    const preview = await scanLocalSurface('rust-go', target, { jevReview: 'preview', jevOptions: { apiKey: '', request: () => assert.fail('unexpected transport') } });
+    assert.deepEqual(preview.report, plain.report);
+    assert.deepEqual(preview.assessment.authorization, plain.assessment.authorization);
+    for (const result of [plain, preview]) {
+      assert.equal(Object.keys(result.sourceFiles).length, Object.keys(originals).length);
+      for (const [file, source] of Object.entries(originals)) assert.equal(result.sourceFiles[file], source);
+      assert.deepEqual(result.assessment.authorization, authorizationFor(result.report, { sourceCoverage: result.sourceCoverage }));
+      assert.equal(result.allowed, false); assert.equal(result.installationApproval, false);
+      assert.equal(result.assessment.installationAuthorized, false);
+      const findings = result.report.findings.filter(f => categories.includes(f.category));
+      if (category) {
+        assert.equal(findings.length, 1); assert.equal(findings[0].category, category);
+        assert.equal(findings[0].severity, 'medium'); assert.equal(findings[0].declaredSourceRole, 'cargo-build-main');
+        assert.equal(result.sourceCoverage.rustSourceSignals.controlFlow.statusCounts.matched, 1);
+      } else {
+        assert.equal(findings.length, 0);
+        assert.equal(result.sourceCoverage.rustSourceSignals.controlFlow.statusCounts.analyzed, 1);
+      }
+    }
+    assert.equal(preview.jevReview.status, 'preview');
+    const excerpts = preview.jevReview.request.state.excerpts;
+    assert.ok(excerpts.some(e => e.file === 'build.rs' && e.text === originals['build.rs']));
+    for (const excerpt of excerpts) assert.equal(excerpt.text, originals[excerpt.file]);
+    const projected = publicSurfaceResult(preview);
+    assert.equal(Object.hasOwn(projected, 'sourceFiles'), false);
+    assert.equal(projected.sourceCoverage.rustSourceSignals.nativeBehaviorModeled, false);
+    assert.equal(projected.sourceCoverage.rustSourceSignals.graphResolved, false);
+    assert.equal(projected.sourceCoverage.cargoSourceRoles.flowCounts[category ? 'linked' : 'no-link'], 1);
+    const wire = JSON.stringify(projected);
+    for (const marker of ['inert-cfg-input.txt', 'inert-cfg-output.txt', 'inert-cfg-tool', 'INERT_CFG_BRANCH']) assert.equal(wire.includes(marker), false);
+    rows.push({ id, sourceRelationshipFound: Boolean(category), staticReportUnchanged: true, actualPolicyVerified: true, originalSourcePreview: true, originalFixtureBytesVerified: true, publicLiteralsAbsent: true, installationAuthorized: false, modelRequests: 0 });
+  }
+  return rows;
 }
 async function fixtures(root) {
   const marker = 'PACKED_SMOKE_PRIVATE_SOURCE_719362';
@@ -233,6 +285,17 @@ async function fixtures(root) {
   await write('cargo-declared-build/tools/build.payload', 'fn main() { ::std::println!("{:?}", ::std::env::vars_os().collect::<::std::vec::Vec<_>>()); }\n');
   await write('cargo-declared-macro/Cargo.toml', '[package]\nname="inert-declared-macro"\nversion="0.0.0"\n[lib]\nproc-macro=true\n');
   await write('cargo-declared-macro/src/lib.rs', 'extern crate proc_macro;\n#[proc_macro]\npub fn inert(input: ::proc_macro::TokenStream) -> ::proc_macro::TokenStream { ::std::println!("{:?}", ::std::env::vars_os().collect::<::std::vec::Vec<_>>()); input }\n');
+  const cfgRead = '::std::fs::read_to_string("inert-cfg-input.txt").unwrap()';
+  const cfgSources = {
+    'cargo-cfg-stdout': `fn choose(value: ::std::string::String) -> ::std::string::String { let mut output = value; if ::std::env::var_os("INERT_CFG_BRANCH").is_some() { output = ::std::string::String::from("redacted"); } output } fn main() { let data = ${cfgRead}; let output = choose(data); ::std::println!("{}", output); }`,
+    'cargo-cfg-write': `fn append(value: ::std::string::String) -> ::std::string::String { let mut output = value; output.push_str(" inert suffix"); output } fn main() { let data = ${cfgRead}; let output = append(data); ::std::fs::write("inert-cfg-output.txt", output).unwrap(); }`,
+    'cargo-cfg-command': `fn main() { let data = ${cfgRead}; let mut builder = ::std::process::Command::new("inert-cfg-tool"); builder.arg(data); builder.status().unwrap(); }`,
+    'cargo-cfg-redacted': `fn main() { let mut data = ${cfgRead}; if ::std::env::var_os("INERT_CFG_BRANCH").is_some() { data.clear(); } else { data = ::std::string::String::from("redacted"); } ::std::println!("{}", data); }`
+  };
+  for (const [id, source] of Object.entries(cfgSources)) {
+    await write(id + '/Cargo.toml', `[package]\nname="${id}"\nversion="0.0.0"\n`);
+    await write(id + '/build.rs', source + '\n');
+  }
   const proofFiles = { 'action.yml': 'name: inert pinned action\nruns:\n  using: node20\n  main: index.js\n', 'index.js': `// ${marker}\nmodule.exports = 1;\n` };
   for (const [file, content] of Object.entries(proofFiles)) await write('actions-proof/' + file, content);
   const gitProofFixture = require('../test/helpers/git-proof-fixture').gitProofFixture(proofFiles);
@@ -259,6 +322,7 @@ async function fixtures(root) {
     { id: 'actions-workflow-flow', surface: 'actions', target: 'actions-workflow-flow', expected: 'review' },
     { id: 'cargo-declared-build', surface: 'rust-go', target: 'cargo-declared-build', expected: 'review' },
     { id: 'cargo-declared-macro', surface: 'rust-go', target: 'cargo-declared-macro', expected: 'review' },
+    ...Object.keys(cfgSources).map(id => ({ id, surface: 'rust-go', target: id, expected: 'review' })),
     { id: 'go-missing-sum', surface: 'rust-go', target: 'go', expected: 'review', extra: ['--verify-artifacts'] },
     { id: 'go-inert-environment-post', surface: 'rust-go', target: 'go-source', expected: 'block' },
     { id: 'python-inert-decoding-pattern', surface: 'python-evidence', target: 'python.json', expected: 'block' },
@@ -266,7 +330,7 @@ async function fixtures(root) {
   ] };
 }
 async function runSmoke(options = {}) {
-  if (!options.run) return { schema: 'pkgxray-packed-smoke-v1', mode: 'plan', requires: '--run', actions: ['pack trusted checkout with --offline --ignore-scripts', 'verify runtime modules and build identity', 'run packed CLI and MCP with network/process boundary', 'run three declared workflow/build/macro SDK flow cases with static policy and original-only Jev parity', 'run two inert Cargo and one pinned-Action artifact library case with fixed trusted archive utilities'], requiredRuntimeModules: MODULES };
+  if (!options.run) return { schema: 'pkgxray-packed-smoke-v1', mode: 'plan', requires: '--run', actions: ['pack trusted checkout with --offline --ignore-scripts', 'verify runtime modules and build identity', 'run packed CLI and MCP with network/process boundary', 'run three declared workflow/build/macro SDK flow cases with static policy and original-only Jev parity', 'run four Rust control-flow SDK cases for three sinks and two-arm redaction', 'run two inert Cargo and one pinned-Action artifact library case with fixed trusted archive utilities'], requiredRuntimeModules: MODULES };
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-package-smoke-'));
   const temp = await fs.realpath(directory); await fs.chmod(temp, 0o700);
   try {
@@ -318,6 +382,13 @@ async function runSmoke(options = {}) {
       if (row.id === 'rust-file-stdout' && (parsed.sourceCoverage?.rustSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'rust-file-stdout' && f.severity === 'medium') || parsed.installationApproval !== false)) throw fail('rust-file-source-expectation');
       if (row.id === 'actions-workflow-flow' && (parsed.sourceCoverage?.workflowFlows?.matchedChains !== 1 || parsed.sourceCoverage.workflowFlows.requestedSourceBytesVerified !== false || !parsed.report.findings.some(f => f.category === 'actions-checkout-execution-request' && f.severity === 'medium'))) throw fail('workflow-flow-expectation');
       if (['cargo-declared-build', 'cargo-declared-macro'].includes(row.id) && (parsed.sourceCoverage?.cargoSourceRoles?.references?.filter(ref => ref.flowStatus === 'linked').length !== 1 || !parsed.report.findings.some(f => f.declaredSourceRole === (row.id === 'cargo-declared-build' ? 'cargo-build-main' : 'cargo-proc-macro-function') && f.severity === 'medium'))) throw fail('cargo-declared-flow-expectation');
+      if (row.id.startsWith('cargo-cfg-')) {
+        const expectedCategory = { 'cargo-cfg-stdout': 'rust-file-stdout', 'cargo-cfg-write': 'rust-source-file-write-request', 'cargo-cfg-command': 'rust-source-command-argument-launch-request' }[row.id];
+        const categories = ['rust-file-stdout', 'rust-source-file-write-request', 'rust-source-command-argument-launch-request'];
+        const found = parsed.report.findings.filter(f => categories.includes(f.category));
+        if (expectedCategory ? found.length !== 1 || found[0].category !== expectedCategory || found[0].severity !== 'medium' || found[0].declaredSourceRole !== 'cargo-build-main' : found.length !== 0) throw fail('cargo-cfg-source-expectation');
+        if (parsed.sourceCoverage?.rustSourceSignals?.controlFlow?.statusCounts?.[expectedCategory ? 'matched' : 'analyzed'] !== 1 || parsed.installationApproval !== false) throw fail('cargo-cfg-coverage-expectation');
+      }
       if (row.id === 'go-inert-environment-post' && (parsed.sourceCoverage?.goSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'go-environment-http-post') || parsed.installationApproval !== false)) throw fail('go-source-expectation');
       if (row.id === 'cargo-custom-build-source' && (!Object.hasOwn(parsed.sourceFiles || {}, 'tools/custom.payload') || parsed.installationApproval !== false)) throw fail('cargo-build-source-expectation');
       rows.push({ id: row.id, surface: row.surface, expected: row.expected, actual, exitCode: result.code });
@@ -339,11 +410,18 @@ async function runSmoke(options = {}) {
     if (flowRun.code !== 0) throw fail('packed-declared-flow');
     let declaredFlows; try { declaredFlows = JSON.parse(flowRun.stdout); } catch { throw fail('packed-declared-flow-json'); }
     if (!Array.isArray(declaredFlows) || declaredFlows.length !== 3) throw fail('packed-declared-flow-result');
+    const cfgDriver = path.join(temp, 'rust-control-flow-driver.cjs');
+    await fs.writeFile(cfgDriver, `(${rustControlFlowCases.toString()})(${JSON.stringify({ candidate, root: snapshot })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-rust-control-flow-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
+    const cfgRun = await command(process.execPath, [...nodeArgs, cfgDriver], { cwd: temp });
+    if (cfgRun.code !== 0) throw fail('packed-rust-control-flow');
+    let rustControlFlows; try { rustControlFlows = JSON.parse(cfgRun.stdout); } catch { throw fail('packed-rust-control-flow-json'); }
+    if (!Array.isArray(rustControlFlows) || rustControlFlows.length !== 4) throw fail('packed-rust-control-flow-result');
     const library = await require('./packed-cargo-library-smoke').runCargoLibraryCases({ candidate, temp, command, deniedPath: deniedOperations });
     const pinnedAction = await require('./packed-actions-artifact-smoke').runActionsArtifactCase({ candidate, temp, command, deniedPath: deniedOperations });
     try { await fs.access(deniedOperations); throw fail('unexpected-external-operation'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
     const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision: git.stdout.trim(), sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, verifiedRuntimeModules: modules, cli: rows, mcp, mcpActions, mcpActionsVariable, actionsProof, pinnedAction, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), trustedActionsTarCommands: pinnedAction.trustedTarCommands, trustedActionsPermissionCommands: pinnedAction.trustedPermissionCommands, jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX/Cargo/raw-Git/inert action fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo/pinned-Action library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
     record.declaredFlows = declaredFlows;
+    record.rustControlFlows = rustControlFlows;
     if (options.output) await fs.writeFile(options.output, JSON.stringify(record, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
     return record;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
