@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "contractId": "finding-citations-compiler-controls-v1",
+  "scope": "Internal benign copied-evidence validator controls only. Never execute supplied fixture code; no real-world accuracy or external-user claims. Frozen343 population/rules unchanged.",
+  "invariants": [
+    "All343cases eachof3runs mandatory, no skips; all HIGH findings independently reconstructed from retained reports",
+    "Resolve citations only against exact original frozen input bytes with independent CI projection replay",
+    "All retained reports/explanations/baseline/copy snapshots/source/harness/trace/proc bytes bound and reread beforewrite",
+    "Trusted local operator/container capture assumed; no claim to defeat dishonest host or independently authenticate runtime trace",
+    "No dataset registration or promotion"
+  ],
+  "cases": [
+    {
+      "id": "CITE-CC001",
+      "fixture": "valid",
+      "mutation": "Unmodified complete retained343\u00d73/77HIGH\u00d73 population",
+      "expected": "accept"
+    },
+    {
+      "id": "CITE-CC002",
+      "fixture": "missing-case",
+      "mutation": "Drop a mandatory fixture row",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC003",
+      "fixture": "duplicate-case",
+      "mutation": "Duplicate an existing case ID",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC004",
+      "fixture": "false-resolved",
+      "mutation": "Alter unresolved/resolved flag against independent replay",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC005",
+      "fixture": "origin-hash",
+      "mutation": "Alter finding origin original text SHA",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC006",
+      "fixture": "origin-span",
+      "mutation": "Alter declared original UTF16 span",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC007",
+      "fixture": "origin-operation",
+      "mutation": "Alter declared projection operation",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC008",
+      "fixture": "source-finding",
+      "mutation": "Change retained finding snippet or severity",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC009",
+      "fixture": "verdict",
+      "mutation": "Change original retained scanner verdict",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC010",
+      "fixture": "metadata-type",
+      "mutation": "Supply wrong-type fixture metadata citation",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC011",
+      "fixture": "hidden-skip",
+      "mutation": "Mark a case skipped despite successful aggregate",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC012",
+      "fixture": "inet",
+      "mutation": "Add benign AF_INET syscall trace line",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC013",
+      "fixture": "boundary",
+      "mutation": "Make scanner mount writable in proc observation",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC014",
+      "fixture": "snapshot",
+      "mutation": "Alter retained original input bytes",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC015",
+      "fixture": "harness-hash",
+      "mutation": "Alter consumed harness SHA binding",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC016",
+      "fixture": "missing-report",
+      "mutation": "Delete retained case report",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC017",
+      "fixture": "explanation",
+      "mutation": "Alter retained explanation bytes",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC018",
+      "fixture": "parent-exit",
+      "mutation": "Set actual execution exit false (not integer0)",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC019",
+      "fixture": "source-id",
+      "mutation": "Alter source build identity",
+      "expected": "reject"
+    },
+    {
+      "id": "CITE-CC020",
+      "fixture": "time",
+      "mutation": "Reverse actual execution start/end",
+      "expected": "reject"
+    }
+  ]
+}
