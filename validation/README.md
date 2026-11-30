@@ -5,6 +5,31 @@ is not a benign label: heuristic BLOCK results need manual review before they
 can be classified as false positives. Labelled-fixture evaluation lives in the
 [calibration benchmark](../benchmark/). Neither is a global accuracy estimate.
 
+## Actions/Cargo maturity and candidate evidence
+
+The [current maturity pointer](current-maturity.json) remains Actions **7/10**
+and Cargo/Rust **7/10**, tied to its assessed source snapshots and unchanged
+rubric. A newer build or synthetic test does not inherit an original-case result.
+
+- [Three frozen original workflow evaluations](actions-three-frozen-workflow-evaluation-2026-11-30/README.md)
+  retain exact capture, independent source-only labels and the observed workflow
+  coverage gap, without detection-accuracy claims.
+- [Conditional workflow secret templates](workflow-secret-request-templates-2026-11-30/README.md)
+  record the later implementation, independent code review, full-suite checks,
+  exact archive retention and actual keyless MCP/Jev parity. This is a different
+  runtime, with its platform and empirical requirements still pending.
+- [Release reconciliation](release-reconciliation-candidate-2026-11-30/README.md)
+  and [local release gates](candidate-160-local-release-gates-2026-11-30/README.md)
+  preserve the earlier candidate's upstream security fixes and artifact checks.
+- [Linux full packed matrix](linux-full-packed-candidate-2026-11-30/README.md)
+  records three earlier-runtime passes and its 211-file versus canonical
+  208-file archive difference. It is not a test of the later workflow reader.
+- [Cargo original-source metadata follow-up](cargo-original-git-metadata-followup-2026-11-30/README.md)
+  retains unavailable or unpinned leads without source substitutions.
+
+All are scoped snapshots. Private source, identities, labels and per-case
+outcomes remain outside Git; none establishes publication or installation approval.
+
 ## Current default: dated, version-pinned utility cohort
 
 The [2026-11-30 UTC snapshot](cohorts/npm-utility-popularity-2026-11-30/README.md)
