@@ -27,7 +27,7 @@ const MAX_JSON_BYTES = 8 * 1024 * 1024;
 //
 // Node's WHATWG URL parser normalizes hex/octal/decimal IPv4 to dotted-quad,
 // so numeric-host evasions (`http://0x08080808/`) are caught by these checks.
-const { isPrivateOrLocalHost, createUpstreamPolicy } = require("./cache-upstream-policy");
+const { isPrivateOrLocalHost, createUpstreamPolicy } = require("./network-policy");
 
 // Throw if `parsed` (a URL) is not a safe redirect/download target: reject any
 // non-https scheme (blocks http:// downgrade) and any private/loopback/

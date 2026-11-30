@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createUpstreamPolicy, isPublicAddress } = require("../src/cache-upstream-policy");
+const { createUpstreamPolicy, isPublicAddress } = require("../src/network-policy");
 
 test("cache accepts only approved HTTPS origins, including its GitHub CDN destinations", () => {
   const policy = createUpstreamPolicy("https://codeload.github.com", { codeload: true });

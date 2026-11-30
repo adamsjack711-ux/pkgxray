@@ -246,7 +246,7 @@ async function reserveExactCacheCapacity(cacheDir, maxCacheBytes, bytes) {
   };
 }
 
-const { createUpstreamPolicy } = require("../src/cache-upstream-policy");
+const { createUpstreamPolicy } = require("../src/network-policy");
 
 // --- Upstream fetch helpers ---
 
