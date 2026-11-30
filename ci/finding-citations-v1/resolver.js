@@ -26,6 +26,7 @@ function resolve(finding,evidence){
  const key=NS[finding.file];if(!key)return fail('SOURCE_FILE_MISSING');const metadata=evidence[key];if(metadata===undefined||metadata===null)return fail('METADATA_NAMESPACE_MISSING',{namespace:key});
  const leaves=[];function visit(v,p){if(v&&typeof v==='object'){for(const[k,x]of Object.entries(v))visit(x,p+'/'+esc(k));}else if(typeof v==='string'&&v.length>=3&&snippet.includes(v))leaves.push({pointer:p,value:v});}visit(metadata,'/'+key);
  const ids=leaves.filter(x=>/^(?:CVE-\d{4}-\d{4,}|GHSA-[a-z0-9-]+|OSV-[a-z0-9-]+)$/i.test(x.value));const selected=ids.length?ids:leaves;if(!selected.length)return fail('METADATA_ID_NOT_FOUND',{namespace:key});
+ if(ids.length>1&&key==='knownVulnerabilities'&&Array.isArray(metadata)){const records=[...new Set(ids.map(x=>x.pointer.match(/^\/knownVulnerabilities\/\d+(?=\/|$)/)?.[0]))];if(records.length===1&&records[0])return{resolved:true,reason:'RESOLVED_TYPED_METADATA',kind:'fixture-metadata',namespace:key,jsonPointer:records[0],referencedIdentifierPointers:ids.map(x=>x.pointer),metadataSha256:sha(JSON.stringify(metadata)),codeLine:null};}
  const unique=new Map(selected.map(x=>[x.pointer,x]));if(unique.size!==1)return fail('METADATA_REFERENCE_AMBIGUOUS',{namespace:key,matchingPointers:[...unique.keys()]});const entry=[...unique.values()][0];
  return{resolved:true,reason:'RESOLVED_TYPED_METADATA',kind:'fixture-metadata',namespace:key,jsonPointer:entry.pointer,valueSha256:sha(JSON.stringify(entry.value)),metadataSha256:sha(JSON.stringify(metadata)),codeLine:null};
 }
