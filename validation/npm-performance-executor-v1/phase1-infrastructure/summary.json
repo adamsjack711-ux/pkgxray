@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T01:14:56.699400+00:00",
+  "phase": "infrastructure-only",
+  "created": true,
+  "profile": "pkgxray-perf-v1",
+  "configuredCpuCount": 4,
+  "observedCpuCount": 4,
+  "configuredMemoryBytes": 8589934592,
+  "observedMemTotalKiB": 8113564,
+  "customHostMounts": [
+    "lima-7491d9fd713701ac /pkgxray-source virtiofs ro,relatime 0 0",
+    "lima-108f3c19e3ab1ea2 /pkgxray-results virtiofs rw,relatime 0 0"
+  ],
+  "globalDockerContextUnchanged": true,
+  "otherProfileStatusAndConfigsUnchanged": true,
+  "userSshConfigUnchanged": true,
+  "imageLocallySavedAndLoaded": true,
+  "guestContainerCountAfter": 0,
+  "candidateCodeMountedOrExecuted": false,
+  "oldReviewGrantsMounted": false,
+  "timedSamples": 0,
+  "phase2Eligible": false,
+  "phase2Remaining": [
+    "final citation source/BID and new fixed reviewed grants",
+    "new-source protected correctness/control smoke",
+    "executor timing contract and root eligibility review",
+    "quiet host window; no acceptance overlap"
+  ],
+  "bootstrapObservation": "Logs select explicit local compressed boot input; no replacement boot image or remote download appears. No complete bootstrap network trace, so whole-bootstrap airgap not claimed.",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra",
+  "proofs": {
+    "before.json": "561927d220722545b023120f490309723c09743a8a98e4b95470e2abd3401273",
+    "create.stderr": "242f64310f070930d67e76a3adbd1c395e647e6d858dc44ffa3ae0a1c1d8cffa",
+    "after-create.json": "263133486c80736533634f3997bfbe6dc530b624d3512d0b64b35ad55b14442a",
+    "image-tool-probe.json": "4605e43df6087ebef1f6ca76e5d37e22052e0c09cd8adc919d30b1ca63193ba1",
+    "guest-inventory.txt": "955cf6a57ead51ef20c190ca4286e6d8e05dcf279520769ae02481ccbd79c423",
+    "create-status.json": "54580b2edf0036a69a2e0e7d690077f20e875f053b666390586eaf68c4fdeed4",
+    "create.stdout": "8415c443879bd1b67f1ffdfc1d93eae6312d2eab9f41ab35d5d8ff512b673823",
+    "target-image.json": "77309ae76c67a56e778c67b352e43b4ea1d4246491f3a025e9f84cfafe9b4f0f",
+    "actual-command.json": "cb45504a88431b6fff0a58a94761b916d0d23abbf09c7532adb4ad7f42bf872b",
+    "image-tool-probe-initial-failure.json": "564e471ea878a3bbf414180a8757f8f36affc679574b42bac480e011ee552890",
+    "colima.yaml": "c1da2db0e6a07a56e1e74fd7e4529393fae326e97dbdfc49b9787f00cbbd18a2",
+    "source-image.json": "1b7b42a4e5b26de804cc8690c2190346030505e82f81e1e2cdba84a221e0c82a",
+    "image-transport.json": "d033fe4e6dd72fefa3451f029c526aca96bea4816047606ccdaba669be0d782b",
+    "lima.yaml": "1a717506ad621be58ea1d7151ed4048942b9ede315be953a335592a413ce7c3e"
+  }
+}
