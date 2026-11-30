@@ -82,6 +82,25 @@ Do not rebuild a historical version from an unpinned dependency environment or
 silently replace its recorded evaluation results. Record the observed rollback
 check separately from this plan.
 
+The maintainer helper `scripts/packed-scanner-transition.js` exports
+`runScannerTransition({ previousRoot, candidateRoot, previousBuildId,
+candidateBuildId, temp, command })`. Both canonical roots must be trusted scanner
+packages extracted from separately hash-verified archives, and `temp` must be a
+new private directory. This API is not exposed to inspected projects, CLI scan
+arguments or MCP. The caller supplies a trusted `command(driver)` that launches
+the fixed Node driver under the packed runner's deny-all network/subprocess
+preload, minimal environment, bounded output and deadline, then reconciles denied
+attempts and cleans up. The helper does not supply an OS sandbox or perform
+archive/provenance verification itself.
+
+Its five fixed inert SDK cases cover a root action, direct workflow injection
+and the three Rust sink roles. It runs previous, candidate and restored previous
+runtimes, requiring distinct update builds, original byte preservation, original
+Jev preview only, complete report/static policy parity within each stage, and
+identical full reports/authorization after restoration. Candidate findings may
+change. This is scoped compatibility evidence, not accuracy, a production
+deployment or a substitute for the packed/platform matrix.
+
 The release handoff must list completed and pending platform checks, independent
 evaluation limitations, full-diff review, archive/provenance verification,
 operator configuration and an observed update/rollback check. Publish the
