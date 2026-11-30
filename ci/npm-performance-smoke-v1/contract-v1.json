@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-performance-input-smoke-v1",
+  "status": "proposed-unapproved",
+  "frozenBeforeDriverAndMeasurements": true,
+  "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "inputs": {
+    "inventory": "validation/v2-engineering-evidence/performance-inputs-v1/inventory.json",
+    "inventorySha256": "410dd01fd5214d14e150761021c681d19bda8eff530376a970a86b1391a6ce0d",
+    "grants": "validation/v2-engineering-evidence/performance-fixture-review-grants-v1.json",
+    "grantsSha256": "f7115d6d25795819fca7b4028c02b3e4296cdd5f8f951d1d8b9497306a1276e3"
+  },
+  "scope": "Untimed realCLI fixture eligibility smoke on existing Linuxarm64 Node22/npm10.9.9 pilot, not dedicated4CPU8GiB performance measurement or readiness registration. No VM creation/timed samples. ActualUTC/durations diagnostic only.",
+  "invariants": [
+    "No fabricated ALLOW; actual REVIEW approval receipts and exact reviewGrant bindings retained.",
+    "No grants minted from timed/measurement scan results; only pre-reviewed fixed list authorized for identical inputs.",
+    "Never waive missing mandatory source/vulnerability/behavior evidence.",
+    "All100selected artifacts fetched/scanned/approved/present for positive path; lifecycle disabled, clean staging and byte verification before promotion.",
+    "Native sealed public config at both aliases, readonly independent control grants, prep-only synthetic key, cap0 nonroot no-new-privileges; no registry/network offline.",
+    "Actual terminal/perdecision audit reasons and digests, original UTC/source beforeafter, complete byte inventories and exact old sentinel required; failures retained no replaced samples.",
+    "No liveAI, actualcredentials, externalregistry or realmalware."
+  ],
+  "cases": [
+    {
+      "id": "PFS-001",
+      "mutation": "omit --review-grants",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-002",
+      "mutation": "exact frozen100test-operatorreviewIDs",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        {
+          "command": "verify",
+          "exit": 0,
+          "reason": "VERIFY_APPROVED"
+        },
+        {
+          "command": "install",
+          "exit": 0,
+          "reason": "INSTALL_APPROVED"
+        }
+      ],
+      "bundlePublished": true,
+      "expectedTree": "exact100locations/500archivefiles plus installer receipt; skipped[]",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-003",
+      "mutation": "remove first inventory package reviewID from frozen grant list",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-004",
+      "mutation": "replace every frozen reviewID with distinct invalid SHA256 zero sentinel",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-005",
+      "mutation": "--review-grants references absent regular file",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "UNSUPPORTED_INPUT"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-006",
+      "mutation": "scannerConfig.failOn changes review\u2192block; retain original frozen grants",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-007",
+      "mutation": "remove first inventory package from required local vulnerability evidence",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-008",
+      "mutation": "first inventory package gets inert CRITICAL local vulnerability advisory; retain original grants",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-009",
+      "mutation": "append inert bytes to first registry archive without changing lock integrity",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "ARCHIVE_DIGEST_MISMATCH"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-010",
+      "mutation": "gzip recompress first archive preserving package payload, update lock integrity to actual new bytes; retain old exact grants",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED"
+        }
+      ],
+      "bundlePublished": false,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    },
+    {
+      "id": "PFS-011",
+      "mutation": "prepare with frozen grants then alter one exported bundle archive before offline install",
+      "expectedStages": [
+        {
+          "command": "prepare",
+          "exit": 0,
+          "reason": "PREPARE_APPROVED"
+        },
+        {
+          "command": "install",
+          "exit": 3,
+          "reason": "ARCHIVE_DIGEST_MISMATCH"
+        }
+      ],
+      "bundlePublished": true,
+      "expectedTree": "previous-install-unchanged",
+      "lifecycleMarker": false,
+      "preparationNetwork": "only exact allowed-registry lock artifact HTTPS paths via127.0.0.1:8443",
+      "offlineNetwork": "no INET syscalls",
+      "audit": "all terminal and per-decision reasons/digests bind actual inputs/artifacts; persisted prefix matches terminal decisions"
+    }
+  ]
+}
