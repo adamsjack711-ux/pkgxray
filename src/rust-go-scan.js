@@ -7,6 +7,8 @@ const fs = require("node:fs/promises");
 const constants = require("node:fs").constants;
 const path = require("node:path");
 const { TextDecoder } = require("node:util");
+const crypto = require("node:crypto");
+const cargoSources = require("./cargo-source-references");
 const { auditEvidence, decideVerdict, gradeEvidence, computeRiskBands, normalizeEvidence } = require("./auditor");
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const LIMITS = Object.freeze({ maxFiles: 256, maxFileBytes: 256 * 1024, maxTotalBytes: 8 * 1024 * 1024, maxEntries: 5000, maxDependencies: 500, timeoutMs: 15000 });
@@ -252,27 +254,28 @@ async function readBounded(root, relative, cap) {
     // opened descriptor to the expected canonical path and its current inode
     // so a changed intermediate directory cannot supply outside-root content.
     const canonical = await fs.realpath(file), current = await fs.lstat(file);
-    if (!before.isFile() || !current.isFile() || canonical !== file || !within(root, canonical) ||
+    if (!before.isFile() || before.nlink!==1 || !current.isFile() || current.nlink!==1 || canonical !== file || !within(root, canonical) ||
         current.dev !== before.dev || current.ino !== before.ino) throw new Error("Source changed or traversed a filesystem link before read");
     const buffer = Buffer.alloc(Math.min(before.size, cap) + 1);
     let count = 0;
     while (count < buffer.length) { const read = await handle.read(buffer, count, buffer.length - count, count); if (!read.bytesRead) break; count += read.bytesRead; }
     const after = await handle.stat();
     const afterCanonical = await fs.realpath(file), afterPath = await fs.lstat(file);
-    if (before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs ||
+    if (after.nlink!==1 || afterPath.nlink!==1 || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs ||
         afterCanonical !== file || !afterPath.isFile() || afterPath.dev !== before.dev || afterPath.ino !== before.ino ||
         afterPath.size !== after.size || afterPath.mtimeMs !== after.mtimeMs || afterPath.ctimeMs !== after.ctimeMs) throw new Error("Source changed during collection");
     const truncated = count > cap || before.size > cap;
     const bytes = buffer.subarray(0, Math.min(count, cap));
     if (bytes.includes(0)) throw new Error("Binary content is not inspected as source text");
-    return { text: utf8.decode(bytes), bytes: bytes.length, truncated };
+    return { text: utf8.decode(bytes), bytes: bytes.length, truncated, nlink:after.nlink, sha256:crypto.createHash("sha256").update(bytes).digest("hex") };
   } finally { await handle.close(); }
 }
 
 async function collectProject(root, explicit, limits, signal) {
   const sourceFiles = Object.create(null), reasons = [], paths = [], directories = [""];
   const truncatedSourcePaths = new Set();
-  let entries = 0, inventoryComplete = true;
+  const inventoryFiles=new Set(),inventoryLinks=new Set(),inventorySpecial=new Set(),reads=new Map(),cargoTargets=new Set();
+  let entries = 0, inventoryComplete = true,sensitivePathsExcluded=0,cargoBuildReferences;
   for (let cursor = 0; cursor < directories.length; cursor++) {
     signal?.throwIfAborted();
     const relative = directories[cursor];
@@ -286,42 +289,66 @@ async function collectProject(root, explicit, limits, signal) {
     for await (const entry of await fs.opendir(directory)) {
       if (++entries > limits.maxEntries) { inventoryComplete = false; break; }
       const file = path.posix.join(relative.replace(/\\/g, "/"), entry.name);
-      if (entry.isSymbolicLink()) { reasons.push(`Link was not followed: ${file}`); continue; }
+      if(/[\\\x00-\x1f\x7f]/.test(entry.name)){reasons.push("Unsupported source path was not inventoried");continue;}
+      if(cargoSources.sensitivePath(file)){sensitivePathsExcluded++;reasons.push("Sensitive paths were excluded from source inventory");continue;}
+      if (entry.isSymbolicLink()) { inventoryLinks.add(file);reasons.push(`Link was not followed: ${file}`); continue; }
       if (entry.isDirectory()) {
         if ([".git", "target", "vendor", "node_modules", ".cache"].includes(entry.name)) continue;
         if (file.split("/").length > 32) { reasons.push("Source directory depth limit reached"); continue; }
         directories.push(file); continue;
       }
-      if (!entry.isFile()) { reasons.push(`Special file was not read: ${file}`); continue; }
+      if (!entry.isFile()) { inventorySpecial.add(file);reasons.push(`Special file was not read: ${file}`); continue; }
+      inventoryFiles.add(file);
       if (/\.(?:rs|go|md|rst|sh|toml)$/i.test(file) || /(?:^|\/)(?:Cargo\.lock|go\.(?:sum|mod|work)|AGENTS\.md|SKILL\.md|Makefile|config)$/.test(file) || file === explicit) paths.push(file);
     }
     if (!inventoryComplete) break;
   }
   if (!inventoryComplete) reasons.push("Source inventory entry limit reached");
+  const cargoReferenceAuthority=["Cargo.lock","Cargo.toml"].includes(explicit)||
+    inventoryComplete&&!["go.mod","go.sum"].includes(explicit)&&!inventoryFiles.has("go.mod")&&!inventoryLinks.has("go.mod")&&!inventorySpecial.has("go.mod");
   const priority = file => file === explicit ? -1 : ["Cargo.lock", "go.sum", "Cargo.toml", "go.mod", "build.rs"].includes(file) ? 0 : 1;
   paths.sort((a, b) => priority(a) - priority(b) || a.localeCompare(b));
   let bytes = 0, skippedFiles = 0, truncatedFiles = 0;
-  for (const file of paths) {
+  for (let cursor=0;cursor<paths.length;cursor++) {
+    const file=paths[cursor];
     signal?.throwIfAborted();
-    if (Object.keys(sourceFiles).length >= limits.maxFiles || bytes >= limits.maxTotalBytes) { skippedFiles++; continue; }
+    if (Object.keys(sourceFiles).length >= limits.maxFiles || bytes >= limits.maxTotalBytes) { skippedFiles++;reads.set(file,{status:"budget"});continue; }
     try {
       const read = await readBounded(root, file, Math.min(limits.maxFileBytes, limits.maxTotalBytes - bytes));
       if (read.truncated) { truncatedFiles++; truncatedSourcePaths.add(file); reasons.push(`Source file exceeds read limit: ${file}`); }
       sourceFiles[file] = read.text; bytes += read.bytes;
-    } catch { skippedFiles++; reasons.push(`Source file could not be safely read as UTF-8 text: ${file}`); }
+      reads.set(file,{status:read.nlink!==1?"link":read.truncated?"partial":"collected",sha256:read.sha256,bytes:read.bytes});
+      if(file==="Cargo.toml") {
+        cargoBuildReferences=cargoSources.createBuildReferences(read.text,{complete:!read.truncated,files:inventoryFiles,links:inventoryLinks,special:inventorySpecial});
+        for(const ref of cargoBuildReferences.references)if(ref.target) {
+          if(!cargoReferenceAuthority){ref.status="scope-ambiguous";continue;}
+          if(ref.status==="pending"&&!reads.has(ref.target)) {
+            const queued=paths.indexOf(ref.target,cursor+1);if(queued!==-1)paths.splice(queued,1);
+            paths.splice(cursor+1,0,ref.target);
+          }
+        }
+      }
+    } catch { skippedFiles++;reads.set(file,{status:"unreadable"});reasons.push(`Source file could not be safely read as UTF-8 text: ${file}`); }
+  }
+  if(inventoryFiles.has("Cargo.toml")) {
+    cargoBuildReferences ||= cargoSources.createBuildReferences(null,{complete:false});
+    cargoSources.finishBuildReferences(cargoBuildReferences,reads);
+    if(cargoReferenceAuthority)for(const file of cargoSources.nativeBuildSources(cargoBuildReferences,Object.keys(sourceFiles)))cargoTargets.add(file);
+    if(!cargoBuildReferences.complete)reasons.push("Cargo build source references were not completely collected");
   }
   if (skippedFiles) reasons.push("Some source files were skipped or exceeded collection budgets");
-  return { sourceFiles, truncatedSourcePaths, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries, manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
+  return { sourceFiles, truncatedSourcePaths, cargoTargets, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries,sensitivePathsExcluded,...(cargoBuildReferences?{cargoBuildReferences}:{}), manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
 }
 
-function buildFindings(sourceFiles) {
+function buildFindings(sourceFiles,truncatedSourcePaths=new Set()) {
   const findings = [];
   for (const [file, text] of Object.entries(sourceFiles)) {
     const add = (category, snippet, rationale) => findings.push({ severity: "medium", category, file, snippet: snippet.slice(0, 240), rationale });
     if (/(?:^|\/)build\.rs$/.test(file)) add("native-build-hook", "build.rs", "A build.rs file is present; Cargo can use it as a build script unless metadata disables or replaces it. This scan does not resolve that configuration or model build-script behavior.");
-    if (/(?:^|\/)Cargo\.toml$/.test(file)) {
-      const build = /^\s*build\s*=\s*("(?:[^"\\]|\\.)*"|true)\s*(?:#.*)?$/m.exec(text);
-      if (build) add("native-build-hook", build[0], "Cargo metadata declares a build script. This bounded text scan does not resolve or execute its behavior.");
+    if (/(?:^|\/)Cargo\.toml$/.test(file)&&!truncatedSourcePaths.has(file)) {
+      const build = require("./cargo-toml-identity").packageBuildReference(text);
+      if(build.kind==="path"||build.kind==="default")add("native-build-hook","Cargo package build-source declaration",
+        build.kind==="path"?"Cargo package metadata declares a literal build-source path. Collection coverage is reported separately; Rust compilation, build selection and native behavior remain unmodeled.":"Cargo package metadata requests the default build-source candidate. This is a conservative source reference, not a claim of documented execution semantics or selected/native behavior.");
     }
     if (/^\.cargo\/(?:config|config\.toml)$/.test(file)) {
       const command = /^\s*(?:rustc-wrapper|rustc-workspace-wrapper|runner|linker|rustdoc|rustc)\s*=/m.exec(text);
@@ -379,7 +406,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const root = await fs.realpath(stat.isDirectory() ? requested : path.dirname(requested));
   if (options.expectedRootPath !== undefined && root !== options.expectedRootPath) throw new Error("Canonical source root changed before collection");
   const explicit = stat.isFile() ? path.basename(requested) : null;
-  const { sourceFiles, sourceCoverage, truncatedSourcePaths } = await collectProject(root, explicit, limits, options.signal);
+  const { sourceFiles, sourceCoverage, truncatedSourcePaths, cargoTargets } = await collectProject(root, explicit, limits, options.signal);
   const present = new Set(sourceCoverage.manifestsPresent || Object.keys(sourceFiles));
   const manifests = explicit ? [explicit] : ["Cargo.lock", present.has("go.mod") ? "go.mod" : "go.sum"].filter(file => present.has(file));
   const dependencies = [], unresolved = [], parserReasons = [];
@@ -481,6 +508,10 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
       let namespace = kind, attempt = 0;
       while (artifactEntries.some(([file]) => Object.hasOwn(sourceFiles, namespace + "/" + file.slice(prefixLength)))) namespace = `${kind}-artifacts-${++attempt}`;
       for (const [file, content] of artifactEntries) sourceFiles[namespace + "/" + file.slice(prefixLength)] = content;
+      if(kind==="cargo")for(const artifact of inspection.artifacts) {
+        for(const file of cargoSources.nativeBuildSources(artifact.sourceCoverage?.cargoBuildReferences,artifactEntries.map(([file])=>file),`cargo/${artifact.name}@${artifact.version}/`))
+          cargoTargets.add(namespace+"/"+file.slice(prefixLength));
+      }
       namespaces[kind] = namespace;
     }
     sourceCoverage.artifactNamespace = inspections.length === 1 ? namespaces[inspections[0].kind] : null;
@@ -497,10 +528,10 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
     if (!artifactInspection.coverage.complete || unresolved.length) { sourceCoverage.complete = false; artifactInspection.coverage.complete = false; }
     if (unresolved.length) artifactInspection.coverage.reasons.push("Unresolved dependency identities remain outside verified artifacts");
   }
-  const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles, truncatedSourcePaths);
+  const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles, truncatedSourcePaths,cargoTargets);
   sourceCoverage.goSourceSignals = goSourceSignals.coverage;
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
-  const report = auditEvidence(evidence);
+  const report = auditEvidence(evidence,{textOnlySourceFiles:cargoTargets});
   for (const match of goSourceSignals.matches) report.findings.push({ severity: "high", category: "go-environment-http-post", file: match.file,
     line: match.line, index: match.index, snippet: "Whole os.Environ result linked through strings.Join and strings.NewReader to a literal standard-library HTTP POST in " + match.entrypoint,
     rationale: "The supported bounded source subset links the whole environment to an HTTP POST body under ordinary Go standard-library bindings. This is a conditional source fact, not proof of valid compilation, build selection, execution, network delivery or malicious intent. Other files, native behavior and the full dependency graph remain unmodeled." });
@@ -512,7 +543,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   // package.json is irrelevant to these explicitly parsed ecosystems. Preserve
   // other engine findings, including text-level injection and scan gaps.
   report.findings = report.findings.filter(f => f.category !== "missing-package-json");
-  report.findings.push(...buildFindings(sourceFiles), {
+  report.findings.push(...buildFindings(sourceFiles,truncatedSourcePaths), {
     severity: "medium", category: "unsupported-behavior", file: "RUST_GO_BEHAVIOR",
     snippet: options.verifyArtifacts ? "Rust/Go execution and full dependency graph remain unmodeled; selected dependency artifact text was requested" : "Rust/Go behavior and third-party source artifacts were not analyzed",
     rationale: "This experimental scan inspects bounded text and dependency inventory, with optional checks of selected Cargo/Go artifact bytes. It does not model Rust/Go execution, native code, dependency build-script behavior, publisher identity or the complete dependency graph and cannot authorize installation."

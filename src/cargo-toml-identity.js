@@ -3,10 +3,11 @@
 // A bounded identity reader, not Cargo configuration evaluation or a complete
 // TOML validator. Parse skipped values too: line-looking text inside strings,
 // arrays or inline tables must never become a package declaration.
-function manifestIdentity(content, dep) {
-  if (typeof content !== "string" || content.length > 256 * 1024 || Buffer.byteLength(content) > 256 * 1024) return false;
+function readPackageFields(content) {
+  if (typeof content !== "string" || content.length > 256 * 1024 || Buffer.byteLength(content) > 256 * 1024) return null;
   let at = 0, scope = [], keys = new Set(), packageSeen = false;
   const tables = new Set(), identity = new Map();
+  let build = {kind:"absent"}, buildAlias = false,buildContext;
   const fail = () => { throw new Error("Unsupported Cargo identity syntax"); };
   function space(lines = false) {
     while (at < content.length) {
@@ -119,7 +120,7 @@ function manifestIdentity(content, dep) {
     // Only conservative ordinary scalar spellings are skipped. Date/time
     // ranges and the semantics of unrelated values are not evaluated.
     if (!/^(?:true|false|[+-]?(?:inf|nan)|[+-]?(?:0|[1-9](?:_?\d)*)(?:\.(?:\d(?:_?\d)*))?(?:[eE][+-]?\d(?:_?\d)*)?|0x[\da-fA-F](?:_?[\da-fA-F])*|0o[0-7](?:_?[0-7])*|0b[01](?:_?[01])*|\d{4}-\d{2}-\d{2}(?:[Tt ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})?)?|\d{2}:\d{2}:\d{2}(?:\.\d+)?)$/.test(scalar)) fail();
-    return { kind: "scalar" };
+    return { kind: "scalar", decoded:scalar };
   }
   try {
     while (true) {
@@ -134,6 +135,7 @@ function manifestIdentity(content, dep) {
         endLine();
         scope = header.path; keys = new Set();
         if (scope[0] === "package") {
+          if(scope[1]==="build")buildAlias=true;
           if (array || header.quoted.some(Boolean) || ["name", "version"].includes(scope[1])) fail();
           if (scope.length === 1) { if (packageSeen) fail(); packageSeen = true; }
         }
@@ -156,9 +158,26 @@ function manifestIdentity(content, dep) {
         if (key.path.length !== 1 || key.quoted[0] || parsed.kind !== "basic" || identity.has(key.path[0])) fail();
         identity.set(key.path[0], parsed.decoded);
       }
+      if(scope.length===1&&scope[0]==="package"&&key.path[0]==="build") {
+        if(key.path.length===1&&["basic","literal"].includes(parsed.kind))buildContext=parsed.decoded;
+        if(key.path.length!==1||key.quoted[0])buildAlias=true;
+        else if(["basic","literal"].includes(parsed.kind))build={kind:"path",value:parsed.decoded};
+        else if(parsed.kind==="scalar"&&["true","false"].includes(parsed.decoded))build={kind:parsed.decoded==="true"?"default":"disabled"};
+        else build={kind:"unresolved"};
+      }
     }
-    return packageSeen && identity.get("name") === dep.name && identity.get("version") === dep.version;
-  } catch { return false; }
+    return {packageSeen,name:identity.get("name"),version:identity.get("version"),build:buildAlias?{kind:"unresolved"}:build,buildContext};
+  } catch { return null; }
 }
 
-module.exports = { manifestIdentity };
+function manifestIdentity(content,dep) {
+  if(!dep||typeof dep.name!=="string"||typeof dep.version!=="string")return false;
+  const fields=readPackageFields(content);
+  return !!fields&&fields.packageSeen&&fields.name===dep.name&&fields.version===dep.version;
+}
+function packageBuildReference(content,{context=false}={}) {
+  const fields=readPackageFields(content);
+  if(context&&fields?.packageSeen&&fields.build.kind==="unresolved"&&typeof fields.buildContext==="string")return {...fields.build,contextCandidate:fields.buildContext};
+  return fields?(fields.packageSeen?fields.build:{kind:"no-package"}):{kind:"unresolved"};
+}
+module.exports = { manifestIdentity,packageBuildReference };

@@ -41,6 +41,14 @@ async function scanLocalSurface(surface, targetPath, options = {}) {
 
 function publicSurfaceResult(result) {
   const { sourceFiles, jevReview, ...safe } = result;
+  const projectCargo=coverage=>{
+    if(!coverage||typeof coverage!=="object"||!Object.hasOwn(coverage,"cargoBuildReferences")&&!Object.hasOwn(coverage,"sensitivePathsExcluded"))return coverage;
+    const {cargoBuildReferences,...rest}=coverage;
+    const projected=require("./cargo-source-references").publicCargoBuildReferences(cargoBuildReferences);
+    return {...rest,...(Object.hasOwn(coverage,"sensitivePathsExcluded")?{sensitivePathsExcluded:Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?coverage.sensitivePathsExcluded:null}:{}),...(projected?{cargoBuildReferences:projected}:{})};
+  };
+  safe.sourceCoverage=projectCargo(safe.sourceCoverage);
+  if(Array.isArray(safe.artifacts))safe.artifacts=safe.artifacts.map(artifact=>({...artifact,sourceCoverage:projectCargo(artifact.sourceCoverage)}));
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"goSourceSignals")) {
     const {goSourceSignals,...coverage}=safe.sourceCoverage;
     const projected=require("./go-source-signals").publicGoSourceCoverage(goSourceSignals);

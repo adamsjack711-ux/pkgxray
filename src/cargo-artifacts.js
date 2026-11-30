@@ -13,6 +13,7 @@ const { TextDecoder } = require("node:util");
 const { createUpstreamPolicy } = require("./cache-upstream-policy");
 const { runCapture } = require("./bounded-process");
 const { manifestIdentity } = require("./cargo-toml-identity");
+const cargoSources = require("./cargo-source-references");
 const CRATES_SOURCES = new Set(["registry+https://github.com/rust-lang/crates.io-index", "sparse+https://index.crates.io/"]);
 const LIMITS = Object.freeze({ maxArtifacts: 5, maxArchiveBytes: 8 * 1024 * 1024, maxExpandedBytes: 32 * 1024 * 1024,
   maxEntries: 2000, maxSourceFiles: 200, maxSourceFileBytes: 256 * 1024, maxSourceBytes: 8 * 1024 * 1024, timeoutMs: 15000 });
@@ -129,19 +130,22 @@ async function readText(file, cap, deadline, signal) {
     if (count !== before.size || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs || current.dev !== before.dev || current.ino !== before.ino || await fs.realpath(file) !== file) throw new Error("Source changed during inspection");
     const bytes = buffer.subarray(0,count);
     if (bytes.includes(0)) throw new Error("Binary source is not inspected as text");
-    return { content:utf8.decode(bytes),bytes:count };
+    return { content:utf8.decode(bytes),bytes:count,sha256:crypto.createHash("sha256").update(bytes).digest("hex") };
   } finally { await handle.close(); }
 }
-async function collect(root,dep,limits,budget,deadline,signal) {
+async function collect(root,dep,limits,budget,deadline,signal,manifest) {
   const paths = [], directories = [root], reasons = new Set();
+  const inventoryFiles=new Set(),reads=new Map();
   let entries = 0;
   for (let index = 0; index < directories.length; index++) {
     remaining(deadline,signal);
     for await (const entry of await fs.opendir(directories[index])) {
       if (++entries > limits.maxEntries) throw new Error("Extracted crate inventory exceeds the entry limit");
       const file = path.join(directories[index],entry.name), relative = path.relative(root,file).split(path.sep).join("/");
+      if(cargoSources.sensitivePath(relative)){reasons.add("Sensitive artifact paths were excluded from source inventory");continue;}
       if (entry.isDirectory()) directories.push(file);
       else if (entry.isFile()) {
+        inventoryFiles.add(relative);
         if (TEXT.test(relative) || /(?:^|\/)(?:README|LICENSE|Makefile)$/.test(relative)) paths.push({file,relative});
         else if (NATIVE.test(relative) || (await fs.lstat(file)).mode & 0o111) reasons.add(`Unsupported binary/executable artifact: ${relative}`);
       } else throw new Error("Crate extraction contains a link or special file");
@@ -150,21 +154,25 @@ async function collect(root,dep,limits,budget,deadline,signal) {
   const priority = file => file === "Cargo.toml" ? 0 : file === "build.rs" ? 1 : /^(?:src\/(?:lib|main)\.rs|README)/.test(file) ? 2 : 3;
   paths.sort((a,b)=>priority(a.relative)-priority(b.relative)||a.relative.localeCompare(b.relative));
   const sourceFiles = Object.create(null);
+  const cargoBuildReferences=cargoSources.createBuildReferences(manifest,{files:inventoryFiles,scope:"artifact"});
   let scannedFiles = 0, scannedBytes = 0, skippedFiles = 0;
   for (const item of paths) {
     remaining(deadline,signal);
-    if (budget.files >= limits.maxSourceFiles || budget.bytes >= limits.maxSourceBytes) { skippedFiles++; reasons.add("Aggregate crate source budget exhausted"); continue; }
+    if (budget.files >= limits.maxSourceFiles || budget.bytes >= limits.maxSourceBytes) { skippedFiles++;reads.set(item.relative,{status:"budget"});reasons.add("Aggregate crate source budget exhausted");continue; }
     try {
       const source = await readText(item.file,Math.min(limits.maxSourceFileBytes,limits.maxSourceBytes-budget.bytes),deadline,signal);
       sourceFiles[`cargo/${dep.name}@${dep.version}/${item.relative}`] = source.content;
+      reads.set(item.relative,{status:"collected",bytes:source.bytes,sha256:source.sha256});
       budget.files++; budget.bytes += source.bytes; scannedFiles++; scannedBytes += source.bytes;
     } catch (error) {
       signal?.throwIfAborted();
       if (Date.now() >= deadline) throw error;
-      skippedFiles++; reasons.add(`Source could not be fully inspected: ${item.relative}`);
+      skippedFiles++;reads.set(item.relative,{status:"unreadable"});reasons.add(`Source could not be fully inspected: ${item.relative}`);
     }
   }
-  return { sourceFiles,sourceCoverage:{complete:reasons.size === 0,scannedFiles,scannedBytes,skippedFiles,inventoryEntries:entries,reasons:[...reasons],behavioralScope:"cargo-artifact-supported-text",nativeBehaviorModeled:false} };
+  cargoSources.finishBuildReferences(cargoBuildReferences,reads,{artifact:true});
+  if(!cargoBuildReferences.complete)reasons.add("Cargo artifact build source references were not completely collected");
+  return { sourceFiles,sourceCoverage:{complete:reasons.size === 0,scannedFiles,scannedBytes,skippedFiles,inventoryEntries:entries,reasons:[...reasons],cargoBuildReferences,behavioralScope:"cargo-artifact-supported-text",nativeBehaviorModeled:false} };
 }
 
 async function verifyCargoArtifacts(dependencies,options = {}) {
@@ -209,7 +217,7 @@ async function verifyCargoArtifacts(dependencies,options = {}) {
       row.identityStatus = "matched";
       const previousBudget = {...budget};
       let collected;
-      try { collected = await collect(destination,dep,limits,budget,deadline,signal); }
+      try { collected = await collect(destination,dep,limits,budget,deadline,signal,manifest.content); }
       catch (error) { Object.assign(budget,previousBudget); throw error; }
       Object.assign(sourceFiles,collected.sourceFiles);
       row.sourceCoverage = collected.sourceCoverage; row.sourceStatus = collected.sourceCoverage.complete ? "completed" : "partial";

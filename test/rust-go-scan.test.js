@@ -56,7 +56,7 @@ test("Go malformed records never become advisory queries", () => {
 });
 
 test("Rust scan queries correct ecosystem and exact pin, keeps build risks and behavioral review", async t => {
-  const root = await project(t, { "Cargo.lock": cargo(), "Cargo.toml": '[package]\nname="sample"\nbuild="tools/custom.rs"', "build.rs": "fn main() {}", ".cargo/config.toml": '[build]\nrustc-wrapper="wrapper"' });
+  const root = await project(t, { "Cargo.lock": cargo(), "Cargo.toml": '[package]\nname="sample"\nbuild="tools/custom.rs"', "tools/custom.rs":"fn main() {}", "build.rs": "fn main() {}", ".cargo/config.toml": '[build]\nrustc-wrapper="wrapper"' });
   const calls = [];
   const result = await scanRustGo(root, { osvRequest: async (url, options) => { calls.push(JSON.parse(options.body)); assert.equal(url, "https://api.osv.dev/v1/query"); return { vulns: [] }; } });
   assert.deepEqual(calls, [{ package: { name: "sample", ecosystem: "crates.io" }, version: "1.2.3" }]);

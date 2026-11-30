@@ -135,6 +135,62 @@ Primary semantics: [os.Environ](https://pkg.go.dev/os#Environ),
 [declarations and scope](https://go.dev/ref/spec#Declarations_and_scope) and
 [initialization and execution](https://go.dev/ref/spec#Program_initialization_and_execution).
 
+## Cargo build-source collection
+
+Local collection recognizes the bounded root `Cargo.toml` package build field,
+using the same lexical reader as exact artifact identity checks. A supported
+literal `[package].build` path can admit a regular UTF-8 source file even with a
+custom suffix. It consumes the existing inventory, file and byte ceilings and
+receives priority after its manifest. Only conservative ASCII root-relative
+paths without dot/parent components are supported. Generated/dependency paths,
+sensitive paths, symlinks, hardlinks, special files and paths outside the
+approved root are refused. No script, shell, compiler or Cargo command runs.
+
+`build = false` disables the reference; the string `"false"` denotes a filename.
+An absent field inventories an existing default `build.rs`. A literal `true`
+is treated conservatively as a default-source candidate, without certifying
+Cargo execution semantics. Quoted/dotted/inherited build aliases, conflicting
+tables, unsupported syntax and truncated manifests remain unresolved. Strings,
+comments and `package.metadata` cannot create build declarations or findings.
+Workspace/member target resolution is outside this root-package slice.
+Explicit Go manifest scans and roots containing `go.mod` do not grant incidental
+Cargo metadata local admission or native-context authority: those references
+remain `scope-ambiguous`. An explicit Cargo manifest retains Cargo scope.
+Local context binds only to already captured local paths before dependency
+sources are merged; a missing target cannot suppress a later virtual Go source.
+
+`sourceCoverage.cargoBuildReferences` separates declaration and collection:
+references record collected, partial, missing, linked, excluded, unsupported,
+unreadable or budget outcomes. Captured SHA-256 and byte counts bind retained
+bytes; a partial hash binds a prefix, not the complete source. Native targets
+do not become JavaScript runtimes or Go source proofs merely through their
+suffix. Existing native/build/graph holds remain, and a collected source is
+never installation approval. The scanner's local library/CLI result retains
+the detailed ledger; MCP and cohort reports expose only fixed source-free
+counters and scope flags.
+Known native targets use a trusted in-process text-only context, preserving
+neutral prompt-injection and Unicode checks while skipping Python/JavaScript
+and package lifecycle interpretations. This context is not read from raw
+evidence, source coverage, configuration or CLI/MCP arguments. Context-only
+normalized/case-folded declaration hashes may conservatively suppress a wrong
+language proof for already captured files. They never authorize a read, change
+reference admission or certify platform-specific path resolution.
+
+Verified Cargo artifacts retain their existing source-admission subset. Their
+manifest build references now receive a separate ledger: a custom target outside
+that subset is `artifact-not-admitted`, makes source coverage partial and cannot
+be silently reported complete. No custom artifact source admission is added.
+
+Default local and artifact inventory also excludes credential paths such as
+`.env*`, `.npmrc`, `.pypirc`, `.cargo/credentials{,.toml}`, private-key files and
+`.aws`, `.ssh`, `.kube`, `.docker`, `.gnupg` directories. Useful `.cargo/config`
+and `.cargo/config.toml` remain inspectable. Exclusions produce visible coverage
+limitations without reading the sensitive bytes.
+
+Primary semantics: [Cargo's build field](https://doc.rust-lang.org/cargo/reference/manifest.html#the-build-field)
+documents a custom build-source path and disabling default auto-detection with
+`false`. Collection does not establish that a native source compiles or runs.
+
 ## Jev review
 
 `jevReview: "preview"` uses the existing bounded excerpt selector without a

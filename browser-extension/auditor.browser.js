@@ -9068,9 +9068,12 @@ function applySelfScanDowngrade(findings) {
 function auditEvidence(input, options = {}) {
   const evidence = normalizeEvidence(input);
   const findings = [];
+  // Trusted collector context only: deliberately absent from normalizeEvidence
+  // and JSON/CLI/MCP schemas. Package-authored data cannot grant this mode.
+  const textOnlySourceFiles=options.textOnlySourceFiles instanceof Set?new Set(options.textOnlySourceFiles):new Set();
 
-  auditMetadata(evidence, findings);
-  auditFiles(evidence.sourceFiles, findings, evidence);
+  auditMetadata({...evidence,sourceFiles:evidence.sourceFiles.filter(file=>!textOnlySourceFiles.has(file.path))}, findings);
+  auditFiles(evidence.sourceFiles, findings, evidence,textOnlySourceFiles);
 
   // Opt-in typosquat heuristic. Enablement threads from config/CLI through
   // `options.typosquat` (true, or an object carrying maxDistance/minLen tuning —
@@ -9933,7 +9936,8 @@ function isBuildOutputFile(filePath) {
   return BUILD_OUTPUT_SEGMENT_RE.test(normalizeRelPath(filePath));
 }
 
-function auditFiles(files, findings, evidence) {
+function auditFiles(files, findings, evidence,textOnlySourceFiles=new Set()) {
+  const behaviorFiles=files.filter(file=>!textOnlySourceFiles.has(file.path));
   // Any file a lifecycle script actually runs is RUNTIME, not a test fixture —
   // even if it sits under test/ or examples/. An attacker could hide a payload
   // in `examples/x.js` and wire `postinstall: node examples/x.js`; that file
@@ -9942,15 +9946,16 @@ function auditFiles(files, findings, evidence) {
     all: runtimePaths,
     lifecycle: lifecyclePaths,
     installTime: installTimePaths
-  } = collectLifecycleReferencedPaths(files);
+  } = collectLifecycleReferencedPaths(behaviorFiles);
 
-  for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.runtimeFiles) || []) runtimePaths.add(normalizeRelPath(file));
+  for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.runtimeFiles) || [])if(!textOnlySourceFiles.has(file)) runtimePaths.add(normalizeRelPath(file));
   for (const file of (evidence.sourceCoverage && evidence.sourceCoverage.installTimeFiles) || []) {
+    if(textOnlySourceFiles.has(file))continue;
     lifecyclePaths.add(normalizeRelPath(file));
     installTimePaths.add(normalizeRelPath(file));
   }
 
-  const executionGraph = createExecutionGraph(files, runtimePaths, installTimePaths, lifecyclePaths);
+  const executionGraph = createExecutionGraph(behaviorFiles, runtimePaths, installTimePaths, lifecyclePaths);
   runtimePaths = executionGraph.runtime;
   lifecyclePaths = executionGraph.lifecycle;
   installTimePaths = executionGraph.installTime;
@@ -9969,7 +9974,7 @@ function auditFiles(files, findings, evidence) {
   // Install-time / auto-execution SURFACES (native build manifests, agent
   // hooks, IDE folderOpen tasks). These are config/build files, scanned once
   // over the whole set because the checks need package.json context.
-  inspectAutoExecSurfaces(files, findings);
+  inspectAutoExecSurfaces(behaviorFiles, findings);
 
   // The JS-primitive behavioral suite is calibrated for first-party npm
   // JavaScript. For a non-npm ecosystem (PyPI) the package's audited execution
@@ -9986,10 +9991,13 @@ function auditFiles(files, findings, evidence) {
   // Package-level signals for cross-file correlation (gap: a payload split so
   // env-harvest lives in one file and the exfil destination in another, dodging
   // the same-file co-location checks).
-  const flowAnalysis = createFlowAnalysis(files);
+  const flowAnalysis = createFlowAnalysis(behaviorFiles);
   const envHarvestFiles = [];
   const exfilDomainFiles = [];
-  const pythonModules = files.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
+  const pythonModules = behaviorFiles.filter(file => /\.(?:py|pyx|pxi)$/i.test(file.path));
+  if(behaviorFiles.length!==files.length)findings.push({severity:"medium",category:"unsupported-behavior",file:"SOURCE_CONTEXT",
+    snippet:`${files.length-behaviorFiles.length} captured source file(s) receive language-neutral text checks only`,
+    rationale:"Trusted collector context identifies native build-source candidates. Their suffixes do not establish Python, JavaScript or package lifecycle execution; native behavior remains unmodeled."});
   if (pythonModules.length || evidence?.ecosystem === "PyPI") {
     findings.push({ severity: "medium", category: "unsupported-behavior", file: pythonModules[0]?.path || "PYTHON_ARTIFACT",
       snippet: pythonModules.length ? `${pythonModules.length} Python source file(s) require behavioral review` : "Python artifact behavior requires review even without collected .py modules",
@@ -10008,7 +10016,7 @@ function auditFiles(files, findings, evidence) {
     // file of ANY extension is runtime too). Only genuinely inert data files
     // (.d.ts/.map/.min.css/.lock) that no lifecycle script runs are skipped.
     const isMinifiedCode = isMinifiedExecutable(file.path);
-    if (shouldSkipFile(file.path) && !isRuntimeReferenced) continue;
+    if (shouldSkipFile(file.path) && !isRuntimeReferenced&&!textOnlySourceFiles.has(file.path)) continue;
     // For non-runtime minified code, run the high-confidence behavioral sinks
     // but suppress the obfuscation heuristics — minification itself trips them
     // and would false-positive on legitimately-bundled vendor code.
@@ -10023,7 +10031,7 @@ function auditFiles(files, findings, evidence) {
     // only meaningful doc check is prompt-injection. A payload smuggled in a
     // doc would have to be eval'd by a *code* file, which is where it's caught.
     // Exception: if a lifecycle script runs this file, it is NOT inert — scan it.
-    if (isDocumentationFile(file.path) && !isRuntimeReferenced) {
+    if (isDocumentationFile(file.path) && !isRuntimeReferenced&&!textOnlySourceFiles.has(file.path)) {
       inspectInjectionAttempt(file, lower, findings);
       inspectConcealedInjection(file, true, findings);
       continue;
@@ -10036,6 +10044,7 @@ function auditFiles(files, findings, evidence) {
     inspectInjectionAttempt(file, lower, findings);
     inspectConcealedInjection(file, false, findings);
     inspectHiddenUnicode(file, content, findings);
+    if(textOnlySourceFiles.has(file.path))continue;
 
     // A narrow Python-specific source signal pass runs before the JavaScript
     // ecosystem gate. Keep the calibrated setup.py checks in auditMetadata;

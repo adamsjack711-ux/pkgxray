@@ -157,14 +157,14 @@ function inspectGoSource(file,content) {
   try{return {status:"matched",matches:[read(lex(content))]};}
   catch(error){const reason=error.signalCode||"unsupported-syntax";return {status:reason.endsWith("budget")?"budget":"abstained",reason,matches:[]};}
 }
-function inspectGoSources(sourceFiles,truncatedSourcePaths=new Set()) {
+function inspectGoSources(sourceFiles,truncatedSourcePaths=new Set(),nonGoSourcePaths=new Set()) {
   // Internal input is the collector's already bounded local+artifact map.
   // These additional ceilings bound selected signal reads, not map admission.
   const matches=[],counts={matched:0,abstained:0,excluded:0,budget:0};let files=0,bytes=0,truncatedFilesExcluded=0;
   for(const file of Object.keys(sourceFiles).sort()) {
     const content=sourceFiles[file];
     if(!file.endsWith(".go"))continue;
-    if(excludedPath(file)){counts.excluded++;continue;}
+    if(excludedPath(file)||nonGoSourcePaths.has(file)){counts.excluded++;continue;}
     // A retained prefix cannot establish the whole-file supported grammar.
     // Keep it available to existing text review, but never grant this fact.
     if(truncatedSourcePaths.has(file)){counts.budget++;truncatedFilesExcluded++;continue;}
