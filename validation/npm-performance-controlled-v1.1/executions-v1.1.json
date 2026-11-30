@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "scope": "Versioned synthetic counter correction only; no actual performance eligibility, provider, bridge, source or VM changes",
+  "sourceCommit": "73865371013a7a60b88987718bacae61a7fb6dc2",
+  "implementationManifestSha256": "646cac349d483abe0a1b141d586774f43d9ab295e0804e8b6d228feba2cde333",
+  "oldV1AllManifestFilesPreserved": true,
+  "baseline": {
+    "passed": 169,
+    "total": 185,
+    "failed": 16,
+    "skipped": 0
+  },
+  "candidate": {
+    "counterTypes": {
+      "passed": 185,
+      "total": 185
+    },
+    "sameMechanics": {
+      "passed": 61,
+      "total": 61
+    },
+    "sameManifestControls": {
+      "passed": 7,
+      "total": 7
+    },
+    "skipped": 0
+  },
+  "performanceEvidence": false,
+  "actualTimedAttempts": 0,
+  "reason": "UNKNOWN_IO_BOUND",
+  "rows": [
+    {
+      "name": "counter-types",
+      "command": [
+        "python3",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-performance-controlled-v1.1/test-counter-types.py",
+        "--implementation-root",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-performance-controlled-v1.1"
+      ],
+      "startedAt": "2026-11-30T03:16:18.713946+00:00",
+      "completedAt": "2026-11-30T03:16:18.768854+00:00",
+      "exit": 0,
+      "stdoutSha256": "2a0cde18cb0224e3e7d8d0bd756ac8901c15c4a221bcb4fb731eba69305b0d96",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "controls",
+      "command": [
+        "python3",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-performance-controlled-v1.1/test-controls.py"
+      ],
+      "startedAt": "2026-11-30T03:16:18.769527+00:00",
+      "completedAt": "2026-11-30T03:16:18.985725+00:00",
+      "exit": 0,
+      "stdoutSha256": "4a07c36d772d9373c875297f1e768100e5faab7105149838d8a3357708032b19",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "manifest-controls",
+      "command": [
+        "python3",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-performance-controlled-v1.1/test-manifest.py"
+      ],
+      "startedAt": "2026-11-30T03:16:18.986310+00:00",
+      "completedAt": "2026-11-30T03:16:19.446394+00:00",
+      "exit": 0,
+      "stdoutSha256": "b56bd09653953992a21f967f0600bf0b609f66fc3d5cbf1a1827a635ffc79a41",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "live-refusal",
+      "command": [
+        "python3",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-performance-controlled-v1.1/run.py"
+      ],
+      "startedAt": "2026-11-30T03:16:19.447389+00:00",
+      "completedAt": "2026-11-30T03:16:19.499058+00:00",
+      "exit": 3,
+      "stdoutSha256": "24d7656cc9d137f9b2a1f0481373f0f5e239362a1c37f463579b00b1310bff9c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-live-preserved",
+      "command": [
+        "python3",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/npm-performance-controlled-v1/run.py"
+      ],
+      "startedAt": "2026-11-30T03:16:19.499586+00:00",
+      "completedAt": "2026-11-30T03:16:19.548821+00:00",
+      "exit": 3,
+      "stdoutSha256": "cbd2f771c14654d81168b611eb2f2c637e8bdab9bc3af8b0defc1c20e767740f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-check-removal",
+      "method": "Benign copied implementation replaces classifier with exact immutable predecessor; no live entrypoint",
+      "exit": 1,
+      "stdoutSha256": "712c5fcc261d3780288e1cb0a9c300d2b4eb183facbb5a3c1ebd7d4c373d5266",
+      "expectedRejected": true,
+      "timedSamples": 0
+    }
+  ]
+}
