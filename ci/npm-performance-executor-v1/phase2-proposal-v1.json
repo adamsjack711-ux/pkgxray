@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-unapproved-no-execution",
+  "phase2Authorized": false,
+  "timedSamples": 0,
+  "candidate": {
+    "worktree": "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+    "commit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+    "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747"
+  },
+  "sourceExport": {
+    "newDirectory": "/Users/jackadamslovell/.cache/pkgxray-perf-v1-citation-source",
+    "mustBeAbsent": true,
+    "trackedAllowlist": [
+      "package.json",
+      "src/",
+      "bin/",
+      "components/compose/package.json",
+      "components/compose/LICENSE",
+      "components/compose/src/",
+      "components/compose/bin/"
+    ],
+    "reject": [
+      "symlinks",
+      "special files",
+      "untracked files",
+      ".git",
+      ".env*",
+      ".npmrc",
+      "private keys",
+      "credential configuration"
+    ],
+    "verify": "Require exact selected git HEAD and clean allowlisted paths; independently hash source export using same canonical BUILD algorithm and compare current/frozen CID/BID before and after. No git hooks, npm prepare or package script execution.",
+    "fixtures": "Copy only frozen100 inert archives/project/lock/inventory through explicit digest/SRI allowlist into separate fixture directory; no old grants.",
+    "workerMount": "readonly source; ownresults writable; no ancestor writable aliases"
+  },
+  "mountChange": "Requires root review before stop/reconfigure/start exact own profile; phase1 metadata source remains untouched until then. No other profile modified.",
+  "grantDerivation": {
+    "oldAcGrantSet": "Must refuse on changed BUILD_ID; never rewrite IDs automatically",
+    "newScan": "Untimed realCLI newsource scans all100 exact artifacts with required evidence and samepolicy. Retain realREVIEW status, complete scanner assessments and exact review identities. No scan injection, fabricatedALLOW, waiver or auto-grant.",
+    "approval": "Freeze separate versioned evaluation before measurements, independently verify100 archive/500filebytes and every identity, root reviews explicit fixed test-operator grants before signing/prepare. Grants bind newBUILD/policy/evidence/exactbytes, fixtureonly."
+  },
+  "mandatoryBeforeTiming": [
+    "new source evaluation frozen",
+    "old-grant/no-grant failclosed smoke",
+    "new reviewed fixed grants",
+    "newsource full protected100 smoke+all11 controls and independent retained-byte verification",
+    "actual dedicatedVM correctness/cachepriming smoke",
+    "frozen timing executor/negative controls",
+    "root eligibility approval and quiet host window"
+  ],
+  "limits": [
+    "No VM timing cohorts authorized by this proposal.",
+    "Old ac673 observations remain historical for changed source.",
+    "Configured4CPU8GiB VM is not a dedicated physical host.",
+    "No paid/liveAI/network services or real credentials."
+  ]
+}

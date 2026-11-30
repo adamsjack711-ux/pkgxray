@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Benign copied-evidence compiler controls; no guest/sample execution."""
-import datetime,hashlib,json,pathlib,shutil,subprocess,tempfile,tarfile,io
+import datetime,hashlib,json,pathlib,shutil,subprocess,tempfile,tarfile,io,argparse
 ROOT=pathlib.Path(__file__).resolve().parents[2]
+parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True);arguments=parser.parse_args();assert not arguments.output.exists()
 def load(p):return json.loads(p.read_text())
 def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
 rows=[]
@@ -47,4 +48,4 @@ for variant in ['valid','report-failed','missing-case','wrong-source','quiet-app
    (d/'qemu.stdout').write_text('\n'.join(lines)+'\n')
   write(p,report)
   result=subprocess.run(['python3',str(t/'ci/qemu-canary-v1/compile-canary.py'),'--output',str(t/'out')],capture_output=True,text=True);expected=variant=='valid';passed=(result.returncode==0)==expected;rows.append({'variant':variant,'expected':'accept'if expected else'reject','actual':'accept'if result.returncode==0 else'reject','passed':passed,'skipped':False,'error':result.stderr[-600:]if result.returncode else None})
-output=ROOT/'validation/qemu-canary-v1/proposed-compiler-controls-v3.json';assert not output.exists();write(output,{'schemaVersion':1,'scope':'Copied evidence only; no VM or sample execution','passed':sum(r['passed']for r in rows),'total':len(rows),'skipped':0,'rows':rows});print(json.dumps({'passed':sum(r['passed']for r in rows),'total':len(rows)}));raise SystemExit(0 if all(r['passed']for r in rows)else 1)
+output=arguments.output;assert not output.exists();write(output,{'schemaVersion':1,'scope':'Copied evidence only; no VM or sample execution','compilerSha256':hashlib.sha256((ROOT/'ci/qemu-canary-v1/compile-canary.py').read_bytes()).hexdigest(),'testSha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'passed':sum(r['passed']for r in rows),'total':len(rows),'skipped':0,'rows':rows});print(json.dumps({'passed':sum(r['passed']for r in rows),'total':len(rows)}));raise SystemExit(0 if all(r['passed']for r in rows)else 1)

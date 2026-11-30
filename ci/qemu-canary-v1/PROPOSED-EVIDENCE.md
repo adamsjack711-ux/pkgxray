@@ -11,6 +11,6 @@ Current proposed output records125/125 checks,36 final attempts with0 successful
 Reproduce from retained bytes, with fresh output directories:
 
     python3 ci/qemu-canary-v1/compile-canary.py --output validation/qemu-canary-v1/proposed-boundaries-NEW
-    python3 ci/qemu-canary-v1/test-compile-canary.py
+    python3 ci/qemu-canary-v1/test-compile-canary.py --output validation/qemu-canary-v1/proposed-compiler-controls-NEW.json
 
 The compiler snapshots exact report and attachment hashes and uses original execution start times for a seven-day validity limit. It refuses a changed current scanner BUILD_ID. No future runtime may inherit these observations merely by relabelling its source. The test script uses disposable copied evidence; it never alters originals. Retained compiler-control iterations include the first6/7 harness path-canonicalization failure and later corrections; only the final control report is eligible for review. All originally measured cases and expectations remain unchanged.

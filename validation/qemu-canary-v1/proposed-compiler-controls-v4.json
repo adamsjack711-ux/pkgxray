@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "Copied evidence only; no VM or sample execution",
+  "compilerSha256": "4aa9a2b4e0f30ce2dcc5b8075d6069a3200de4c178c179196ead46feb5ee636c",
+  "testSha256": "f5ae2f0c8dac14b6e1581bd97bc514d2badaff05e80deb75220c668f73f94ba8",
+  "passed": 8,
+  "total": 8,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "skipped": false,
+      "error": null
+    },
+    {
+      "variant": "report-failed",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "rix['candidate'])['sourceBuildId'],'Report source');start=q.instant(report['startedAt']);end=q.instant(report['completedAt']);q.need(start<=end,'Report time');observed.append(start)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-tvgx9rkr/ci/qemu-canary-v1/recheck.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: Report contradiction\n"
+    },
+    {
+      "variant": "missing-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "report['attempted']==report['total']==25 and report['skipped']==0,'Incomplete suite');need([r['id']for r in report['runs']]==[c['id']for c in matrix['cases']],'Case set/order')\n                                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-qvrpk8wl/ci/qemu-canary-v1/recheck.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: Case set/order\n\n"
+    },
+    {
+      "variant": "wrong-source",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "rceRoot']);need(build(source)==expected['sourceBuildId']==report['sourceBuildId'],'Source binding')\n                                                                                                                                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-3l5msor1/ci/qemu-canary-v1/recheck.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: Source binding\n\n"
+    },
+    {
+      "variant": "quiet-approved",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "']==report['runs'][0]['artifactSha256'],'Quiet canary never approval')\n                                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-g5xfso5i/ci/qemu-canary-v1/recheck.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: Quiet canary never approval\n\n"
+    },
+    {
+      "variant": "goal-contradicts",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "heck.py\", line 28, in complete\n    for p in[b['executed']['ran'][0],b['executed']['importPhase']]:need(type(p['exitCode'])is int and p['exitCode']==0 and p['attempted']is True,'Incomplete phase')\n                                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-30ly6vmy/ci/qemu-canary-v1/recheck.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: Incomplete phase\n\n"
+    },
+    {
+      "variant": "frozen-source-altered",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "n.cjs:22:205\n    at Array.map (<anonymous>)\n    at Object.<anonymous> (/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-u4u2skup/ci/qemu-canary-v1/fixture-origin.cjs:22:168)\n    at Module._compile (node:internal/modules/cjs/loader:1934:14)\n    at Object..js (node:internal/modules/cjs/loader:2074:10)\n    at Module.load (node:internal/modules/cjs/loader:1656:32)\n    at Module._load (node:internal/modules/cjs/loader:1448:12) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v26.8.2\n\n"
+    },
+    {
+      "variant": "mutually-altered-probe",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "error": "([(m.name,m.linkname)for m in links]==([(proof['symlink']['name'],proof['symlink']['target'])]if 'symlink'in proof else []),'Frozen symlink mismatch')\n                                                                                                                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-compile-control-8jft44nf/ci/qemu-canary-v1/recheck.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: Frozen source probe bytes differ\n"
+    }
+  ]
+}
