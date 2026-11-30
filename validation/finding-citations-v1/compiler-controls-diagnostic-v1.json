@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal benign copied-evidence validator controls only. Never execute supplied fixture code; no real-world accuracy or external-user claims. Frozen343 population/rules unchanged.",
+  "executedAt": "2026-11-30T01:46:52.106597+00:00",
+  "contractSha256": "0932a1bf222fc2a3f3b12fcb4c60fae33d28ae822f2ab27f63653331184d6fae",
+  "compilerSha256": "06ca19bcd003733c6bbd20e17a25c9887b3b2a66c558970eb80848397439f513",
+  "caseRecheckerSha256": "a7264ffc6564f349d24f1c629f7d327534b6abe191bfc0de53d8669a619bd7ee",
+  "caseControlSha256": "143f3ce4c409ed78f50052e9477d8e2f1c90dbd9e4e57011541aec9b82236c0b",
+  "testSha256": "0e52a3b19874e354bdad3b44d9208db4a5e721c8784a913d0e3434cd25855199",
+  "copiedInputsRehashed": true,
+  "total": 20,
+  "passed": 19,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "CITE-CC001",
+      "fixture": "valid",
+      "expected": "accept",
+      "actual": "reject",
+      "passed": false,
+      "reason": "Case replay failed node:fs:779\n  return binding.open(\n                 ^\n\nError: ENOENT: no such file or directory, open '/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-citation-controls-7cdcql_z/ci/finding-citations-v1/compiler-inputs-v1.json'\n    at Object.openSync (node:fs:779:18)\n    at Object.re",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC002",
+      "fixture": "missing-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Result cases",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC003",
+      "fixture": "duplicate-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Result cases",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC004",
+      "fixture": "false-resolved",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "In-memory independent case-proof replay: calibration/malicious/advisory-arrayjoin-domain-exfil",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC005",
+      "fixture": "origin-hash",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "In-memory independent case-proof replay: calibration/malicious/advisory-arrayjoin-domain-exfil",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC006",
+      "fixture": "origin-span",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "In-memory independent case-proof replay: calibration/malicious/advisory-arrayjoin-domain-exfil",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC007",
+      "fixture": "origin-operation",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "In-memory independent case-proof replay: calibration/malicious/advisory-arrayjoin-domain-exfil",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC008",
+      "fixture": "source-finding",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "In-memory independent case-proof replay: calibration/malicious/advisory-arrayjoin-domain-exfil",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC009",
+      "fixture": "verdict",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Comparison artifact binding",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC010",
+      "fixture": "metadata-type",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "In-memory independent case-proof replay: calibration/malicious/known-vulnerability",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC011",
+      "fixture": "hidden-skip",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Skipped fixture",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC012",
+      "fixture": "inet",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Unexpected INET",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC013",
+      "fixture": "boundary",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Writable/missing protected mount",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC014",
+      "fixture": "snapshot",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Snapshot fixture",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC015",
+      "fixture": "harness-hash",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Harness source drift",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC016",
+      "fixture": "missing-report",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Missing/symlink input validation/finding-citations-v1/grounded-final-1/cases/calibration/benign/aws-sdk-imds-credential-provider/report.json",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC017",
+      "fixture": "explanation",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Comparison artifact binding",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC018",
+      "fixture": "parent-exit",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Run execution failure",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC019",
+      "fixture": "source-id",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Run source",
+      "skipped": false
+    },
+    {
+      "id": "CITE-CC020",
+      "fixture": "time",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "reason": "Run chronology",
+      "skipped": false
+    }
+  ]
+}

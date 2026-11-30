@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "sourceReference": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "scope": "Internal retained-evidence citation validation only. Never executes fixture source or scanner. Trusted host/capture/container observations assumed. Conditional HIGH finding counts are not independent accuracy, real users, native platform compatibility or Socket parity.",
+  "finalProposed": "validation/finding-citations-v1/proposed-v2/evidence.json",
+  "results": {
+    "resolvedCitations": 231,
+    "totalHighFindings": 231,
+    "mandatoryCasesPassed": 1029,
+    "mandatoryCasesTotal": 1029,
+    "zeroHighControls": 810,
+    "hostFocusedControlsPassed": 44,
+    "hostFocusedControlsTotal": 44,
+    "compilerControlsPassed": 20,
+    "compilerControlsTotal": 20,
+    "skipped": 0,
+    "baselineResolvedPerRun": 60,
+    "baselineHighPerRun": 77,
+    "baselineIndependentlyRecomputedAcrossThreeComparisons": 180,
+    "originalReportsPreserved": 1029,
+    "originalExplanationsPreserved": 1029,
+    "uniqueCurrentProofAttachments": 3748,
+    "originalFrozenFilesGitBytesMatching": 3631,
+    "originalFrozenFilesGitBytesChecked": 3631
+  },
+  "iterations": [
+    {
+      "path": "compiler-controls-diagnostic-v1.json",
+      "qualified": false,
+      "actualPassed": 19,
+      "actualTotal": 20,
+      "reason": "Valid copied fixture omitted compiler-inputs-v1.json; semantic control negatives still refused. Harness setup fixed, no expectation change. Exact diagnostic code copies retained."
+    },
+    {
+      "path": "compiler-controls-qualified-v1.json",
+      "qualified": true,
+      "actualPassed": 20,
+      "actualTotal": 20,
+      "role": "Historical pre-final bookkeeping guard version; not current compiler source."
+    },
+    {
+      "path": "compiler-controls-qualified-v2.json",
+      "qualified": true,
+      "actualPassed": 20,
+      "actualTotal": 20,
+      "role": "Final current compiler source; exact frozen20 expectations unchanged."
+    }
+  ],
+  "reproduction": {
+    "cwd": "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+    "controls": "python3 ci/finding-citations-v1/test-compiler.py validation/finding-citations-v1/NEW-controls.json",
+    "compile": "python3 ci/finding-citations-v1/compile.py validation/finding-citations-v1/NEW-controls.json validation/finding-citations-v1/NEW-proposed",
+    "caseReplay": "node ci/finding-citations-v1/recheck-cases.js . > validation/finding-citations-v1/NEW-case-replay.json"
+  },
+  "prerequisites": [
+    "Local exact retained .cache workRoots referenced in frozen input manifest remain present; byte copies also retained in checkout.",
+    "Trusted local Node26.8.2 executable at frozen observed Homebrew path; Python3; no provider/credential/network access required."
+  ],
+  "datasetApproved": false,
+  "readinessGateClaim": false,
+  "limits": [
+    "Retained proc/strace and execution capture do not independently defeat a dishonest host/operator.",
+    "44 focused controls were actual host tests, not additional Linux confinement observations.",
+    "Inputs remain harmless predeclared fixtures; repeated cases are not new independent specimens.",
+    "Baseline metadata/source facts come from supplied fixtures, not independently authenticated external intelligence."
+  ]
+}
