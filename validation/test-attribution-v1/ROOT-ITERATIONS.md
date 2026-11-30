@@ -48,5 +48,21 @@ Reproduce a complete candidate cohort from this worktree with a fresh label:
 node ci/test-attribution-v1/qualify.mjs --label local-attribution-recheck-1
 ```
 
-No gate registration or release approval is implied. Independent compiler and
-copied-input control review remains required before counting this evidence.
+The cohorts described above retain the first fixed collector iteration. A final
+UI correction replaced an inaccurate claim of 100 fetched runs with "first
+page". That component is frozen at `74c89eb`, fingerprint
+`2dc626ba6488599e31238b70effe18a862bd5503370deea374e719c4bf17f58e`.
+The final identical 26+12+14 suites were repeated three times in
+`candidate-final-attribution-{1,2,3}` with all 156 outcomes passing and zero
+skips. The original 38 classification expectations stayed unchanged.
+
+The independent compiler replay is byte-identical to the reviewed final record:
+114/114 classifications plus 42/42 mandatory supporting outcomes, with 116
+attached input/proof files. All 16 copied-input compiler controls pass. One
+added parent-failure control initially failed and was fixed before qualification;
+that failure is retained.
+
+`71315e79` registers this bounded population, bringing the stable ac673 runtime
+checkpoint to 12/34 gates in `validation/v2-engineering-reviewed-release-v4`.
+No release approval follows. The isolated 04a5 citation runtime still requires
+its own source-bound evidence refresh; these records are not relabelled.
