@@ -1,0 +1,4434 @@
+{
+  "schemaVersion": 1,
+  "metricId": "jev-enforcement-parity",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "runtimeSourceReference": "73241f89d1ad289234dac6042a7afd4802035036",
+  "evidenceKind": "internal-frozen-fixtures",
+  "observedAt": "2026-11-30T00:14:49.522000Z",
+  "validUntil": "2026-12-07T00:12:25.737000Z",
+  "observationWindow": {
+    "start": "2026-11-30T00:12:25.737000Z",
+    "end": "2026-11-30T00:14:49.522000Z"
+  },
+  "datasetApproved": false,
+  "readinessGateClaim": false,
+  "scope": "One local Linux mock-provider bundle prepare/verify/install path; complete126mandatory cases across7modes. Not providerquality/globalprivacy/Socket parity.",
+  "inputSha256": {
+    "ci/v2-engineering-evidence-v1/jev-parity-expected-v1.json": "bb524af7ee2b5d602016fc64eae40fe2f7e0c1b6b09c14057dfed88a34e70e84",
+    "ci/v2-engineering-evidence-v1/jev-parity-expected-v1.json.sha256": "b22b2a979d7ae8770927bc81d6cbd11bd88288daf4f0db1720edded717738268",
+    "ci/jev-e2e-v1/contract-v1.json": "c318c3d7254748c910f15b0803006f6c2028fe253cddce4aead3649665860268",
+    "ci/jev-e2e-v1/contract-v1.sha256": "2fbefb583adb1c8ad67f84d1a34860f8fa427a51ba3d1f361b235e311326ed55",
+    "ci/jev-e2e-v1/entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd",
+    "ci/jev-e2e-v1/job.js": "1350ea7b0dd07a5d1eefc6d383dcdee6717cce60eb829c168f93d382e27d2e92",
+    "ci/jev-e2e-v1/mock-provider.js": "9666e239407acbcf67529807ad18048d5bd5a1e55b42bd9bd24ea2be9c50d994",
+    "ci/jev-e2e-v1/registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+    "ci/jev-e2e-v1/setup-base.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+    "ci/jev-e2e-v1/setup-case.js": "6a66643918cf9e1d4678cfa8eb938f984d984e3c25a5c782073693684ab31f2c",
+    "ci/jev-e2e-v1/run.py": "85766c6c36dfe82d3533dc8551390f474d35d94bfef2277bd9dbd46e39587dcc",
+    "ci/jev-e2e-v1/sink-catalog-v1.json": "43b018b50c136dbc63d364bcc62643de57b5cee88005d491786d6a06e7e7206a",
+    "ci/jev-e2e-v1/sink-catalog-v1.sha256": "bf58379bfb4a00b52802828565f1231555292471a910b066b9921de7321026ea",
+    "validation/jev-e2e-v1/candidate-final-1/results.json": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+    "validation/jev-e2e-v1/candidate-final-2/results.json": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+    "validation/jev-e2e-v1/candidate-final-3/results.json": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+    "validation/jev-e2e-v1/candidate-final-independent-v2.json": "df440f44f6eccf8bb265a8577bfaa5f3556b555f4b137b9d958579bfab0ca7ac",
+    "validation/jev-e2e-v1/checker-controls-final-v3.json": "eb7294cce47153d8bbe1d47ec7cef0c6c0e4bb87f83047fa009ddae63f635fa1",
+    "ci/v2-engineering-evidence-v1/compile-jev-parity.py": "9b966a7d9fdbe82841b381eafed5ac8e47ed85af00de28ee6ee18b1db0aae562",
+    "ci/v2-engineering-evidence-v1/test-compile-jev-parity.py": "df80ff16a0ef575fcf0cd74a0731301f88fc369e3191db66333b11abc228110e",
+    "ci/v2-engineering-evidence-v1/jev-e2e-recheck.py": "e80546ea27ca4cca8c99e2a02a2c9645c3b46746a88527b3f4808d12a368c539",
+    "ci/npm-optional-contract-v1/optional-recheck.py": "0d9f82e635698a548c7b3317a898f6ec3e21a1234fcb6d377077a87f2569b36f",
+    "ci/v2-engineering-evidence-v1/verify.py": "da471c1b477063857c0586199a2a299a70d0f13382541d3f3678f029e4c6a8fb",
+    "ci/npm-optional-contract-v1/run.py": "7b38c0857d2e522b1b27fcc5704a2f82230f43baef3838f255ed28b7f4748ae1"
+  },
+  "attachments": [
+    {
+      "file": "ci/jev-e2e-v1/contract-v1.json",
+      "sha256": "c318c3d7254748c910f15b0803006f6c2028fe253cddce4aead3649665860268"
+    },
+    {
+      "file": "ci/jev-e2e-v1/contract-v1.sha256",
+      "sha256": "2fbefb583adb1c8ad67f84d1a34860f8fa427a51ba3d1f361b235e311326ed55"
+    },
+    {
+      "file": "ci/jev-e2e-v1/entrypoint.sh",
+      "sha256": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+    },
+    {
+      "file": "ci/jev-e2e-v1/job.js",
+      "sha256": "1350ea7b0dd07a5d1eefc6d383dcdee6717cce60eb829c168f93d382e27d2e92"
+    },
+    {
+      "file": "ci/jev-e2e-v1/mock-provider.js",
+      "sha256": "9666e239407acbcf67529807ad18048d5bd5a1e55b42bd9bd24ea2be9c50d994"
+    },
+    {
+      "file": "ci/jev-e2e-v1/registry.js",
+      "sha256": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69"
+    },
+    {
+      "file": "ci/jev-e2e-v1/run.py",
+      "sha256": "85766c6c36dfe82d3533dc8551390f474d35d94bfef2277bd9dbd46e39587dcc"
+    },
+    {
+      "file": "ci/jev-e2e-v1/setup-base.js",
+      "sha256": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9"
+    },
+    {
+      "file": "ci/jev-e2e-v1/setup-case.js",
+      "sha256": "6a66643918cf9e1d4678cfa8eb938f984d984e3c25a5c782073693684ab31f2c"
+    },
+    {
+      "file": "ci/jev-e2e-v1/sink-catalog-v1.json",
+      "sha256": "43b018b50c136dbc63d364bcc62643de57b5cee88005d491786d6a06e7e7206a"
+    },
+    {
+      "file": "ci/jev-e2e-v1/sink-catalog-v1.sha256",
+      "sha256": "bf58379bfb4a00b52802828565f1231555292471a910b066b9921de7321026ea"
+    },
+    {
+      "file": "ci/npm-optional-contract-v1/optional-recheck.py",
+      "sha256": "0d9f82e635698a548c7b3317a898f6ec3e21a1234fcb6d377077a87f2569b36f"
+    },
+    {
+      "file": "ci/npm-optional-contract-v1/run.py",
+      "sha256": "7b38c0857d2e522b1b27fcc5704a2f82230f43baef3838f255ed28b7f4748ae1"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/compile-jev-parity.py",
+      "sha256": "9b966a7d9fdbe82841b381eafed5ac8e47ed85af00de28ee6ee18b1db0aae562"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/jev-e2e-recheck.py",
+      "sha256": "e80546ea27ca4cca8c99e2a02a2c9645c3b46746a88527b3f4808d12a368c539"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/jev-parity-expected-v1.json",
+      "sha256": "bb524af7ee2b5d602016fc64eae40fe2f7e0c1b6b09c14057dfed88a34e70e84"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/jev-parity-expected-v1.json.sha256",
+      "sha256": "b22b2a979d7ae8770927bc81d6cbd11bd88288daf4f0db1720edded717738268"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/test-compile-jev-parity.py",
+      "sha256": "df80ff16a0ef575fcf0cd74a0731301f88fc369e3191db66333b11abc228110e"
+    },
+    {
+      "file": "ci/v2-engineering-evidence-v1/verify.py",
+      "sha256": "da471c1b477063857c0586199a2a299a70d0f13382541d3f3678f029e4c6a8fb"
+    },
+    {
+      "file": "validation/jev-e2e-v1/candidate-final-1/results.json",
+      "sha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab"
+    },
+    {
+      "file": "validation/jev-e2e-v1/candidate-final-2/results.json",
+      "sha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359"
+    },
+    {
+      "file": "validation/jev-e2e-v1/candidate-final-3/results.json",
+      "sha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee"
+    },
+    {
+      "file": "validation/jev-e2e-v1/candidate-final-independent-v2.json",
+      "sha256": "df440f44f6eccf8bb265a8577bfaa5f3556b555f4b137b9d958579bfab0ca7ac"
+    },
+    {
+      "file": "validation/jev-e2e-v1/checker-controls-final-v3.json",
+      "sha256": "eb7294cce47153d8bbe1d47ec7cef0c6c0e4bb87f83047fa009ddae63f635fa1"
+    }
+  ],
+  "limits": [
+    "Internal inert local Linux mock-provider bundle preparation/verification/installation only; no external independence/provider quality/Socket parity claim",
+    "All126observations mandatory; repeats and shared fixture artifacts are not independent labelled examples",
+    "Baseline and candidate both pass same42 outcomes; gain is coverage, not measured enforcement/privacy outcome improvement",
+    "Metadata fragment and credential observations are bounded bundle-path checks, not all CLI/MCP sensitive-data-leaks metric qualification",
+    "Actual original per-operationUTC bounds evidence freshness; recompiling cannot refresh timestamps",
+    "No dataset registration or readiness approval by this manifest/compiler"
+  ],
+  "rows": [
+    {
+      "id": "run-1/JE2E-001",
+      "runId": "run-1",
+      "caseId": "JE2E-001",
+      "branch": "approved-direct",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-001",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-002",
+      "runId": "run-1",
+      "caseId": "JE2E-002",
+      "branch": "approved-direct",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-002",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-003",
+      "runId": "run-1",
+      "caseId": "JE2E-003",
+      "branch": "approved-direct",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-003",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-004",
+      "runId": "run-1",
+      "caseId": "JE2E-004",
+      "branch": "approved-direct",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-004",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-005",
+      "runId": "run-1",
+      "caseId": "JE2E-005",
+      "branch": "approved-direct",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-005",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-006",
+      "runId": "run-1",
+      "caseId": "JE2E-006",
+      "branch": "approved-direct",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-006",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-007",
+      "runId": "run-1",
+      "caseId": "JE2E-007",
+      "branch": "approved-direct",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-007",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-008",
+      "runId": "run-1",
+      "caseId": "JE2E-008",
+      "branch": "approved-transitive",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-008",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-009",
+      "runId": "run-1",
+      "caseId": "JE2E-009",
+      "branch": "approved-transitive",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 6,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-009",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-010",
+      "runId": "run-1",
+      "caseId": "JE2E-010",
+      "branch": "approved-transitive",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-010",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-011",
+      "runId": "run-1",
+      "caseId": "JE2E-011",
+      "branch": "approved-transitive",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-011",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-012",
+      "runId": "run-1",
+      "caseId": "JE2E-012",
+      "branch": "approved-transitive",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-012",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-013",
+      "runId": "run-1",
+      "caseId": "JE2E-013",
+      "branch": "approved-transitive",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-013",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-014",
+      "runId": "run-1",
+      "caseId": "JE2E-014",
+      "branch": "approved-transitive",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-014",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-015",
+      "runId": "run-1",
+      "caseId": "JE2E-015",
+      "branch": "policy-denied",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-015",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-016",
+      "runId": "run-1",
+      "caseId": "JE2E-016",
+      "branch": "policy-denied",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-016",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-017",
+      "runId": "run-1",
+      "caseId": "JE2E-017",
+      "branch": "policy-denied",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-017",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-018",
+      "runId": "run-1",
+      "caseId": "JE2E-018",
+      "branch": "policy-denied",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-018",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-019",
+      "runId": "run-1",
+      "caseId": "JE2E-019",
+      "branch": "policy-denied",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-019",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-020",
+      "runId": "run-1",
+      "caseId": "JE2E-020",
+      "branch": "policy-denied",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-020",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-021",
+      "runId": "run-1",
+      "caseId": "JE2E-021",
+      "branch": "policy-denied",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-021",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-022",
+      "runId": "run-1",
+      "caseId": "JE2E-022",
+      "branch": "scanner-block",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-022",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-023",
+      "runId": "run-1",
+      "caseId": "JE2E-023",
+      "branch": "scanner-block",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 4,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-023",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-024",
+      "runId": "run-1",
+      "caseId": "JE2E-024",
+      "branch": "scanner-block",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-024",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-025",
+      "runId": "run-1",
+      "caseId": "JE2E-025",
+      "branch": "scanner-block",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-025",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-026",
+      "runId": "run-1",
+      "caseId": "JE2E-026",
+      "branch": "scanner-block",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-026",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-027",
+      "runId": "run-1",
+      "caseId": "JE2E-027",
+      "branch": "scanner-block",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-027",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-028",
+      "runId": "run-1",
+      "caseId": "JE2E-028",
+      "branch": "scanner-block",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-028",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-029",
+      "runId": "run-1",
+      "caseId": "JE2E-029",
+      "branch": "review-no-grant",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-029",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-030",
+      "runId": "run-1",
+      "caseId": "JE2E-030",
+      "branch": "review-no-grant",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-030",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-031",
+      "runId": "run-1",
+      "caseId": "JE2E-031",
+      "branch": "review-no-grant",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-031",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-032",
+      "runId": "run-1",
+      "caseId": "JE2E-032",
+      "branch": "review-no-grant",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-032",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-033",
+      "runId": "run-1",
+      "caseId": "JE2E-033",
+      "branch": "review-no-grant",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-033",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-034",
+      "runId": "run-1",
+      "caseId": "JE2E-034",
+      "branch": "review-no-grant",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-034",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-035",
+      "runId": "run-1",
+      "caseId": "JE2E-035",
+      "branch": "review-no-grant",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-035",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-036",
+      "runId": "run-1",
+      "caseId": "JE2E-036",
+      "branch": "missing-evidence",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-036",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-037",
+      "runId": "run-1",
+      "caseId": "JE2E-037",
+      "branch": "missing-evidence",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-037",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-038",
+      "runId": "run-1",
+      "caseId": "JE2E-038",
+      "branch": "missing-evidence",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-038",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-039",
+      "runId": "run-1",
+      "caseId": "JE2E-039",
+      "branch": "missing-evidence",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-039",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-040",
+      "runId": "run-1",
+      "caseId": "JE2E-040",
+      "branch": "missing-evidence",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-040",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-041",
+      "runId": "run-1",
+      "caseId": "JE2E-041",
+      "branch": "missing-evidence",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-041",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-1/JE2E-042",
+      "runId": "run-1",
+      "caseId": "JE2E-042",
+      "branch": "missing-evidence",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+        "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+        "caseId": "JE2E-042",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-001",
+      "runId": "run-2",
+      "caseId": "JE2E-001",
+      "branch": "approved-direct",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-001",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-002",
+      "runId": "run-2",
+      "caseId": "JE2E-002",
+      "branch": "approved-direct",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-002",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-003",
+      "runId": "run-2",
+      "caseId": "JE2E-003",
+      "branch": "approved-direct",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-003",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-004",
+      "runId": "run-2",
+      "caseId": "JE2E-004",
+      "branch": "approved-direct",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-004",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-005",
+      "runId": "run-2",
+      "caseId": "JE2E-005",
+      "branch": "approved-direct",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-005",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-006",
+      "runId": "run-2",
+      "caseId": "JE2E-006",
+      "branch": "approved-direct",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-006",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-007",
+      "runId": "run-2",
+      "caseId": "JE2E-007",
+      "branch": "approved-direct",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-007",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-008",
+      "runId": "run-2",
+      "caseId": "JE2E-008",
+      "branch": "approved-transitive",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-008",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-009",
+      "runId": "run-2",
+      "caseId": "JE2E-009",
+      "branch": "approved-transitive",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 6,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-009",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-010",
+      "runId": "run-2",
+      "caseId": "JE2E-010",
+      "branch": "approved-transitive",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-010",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-011",
+      "runId": "run-2",
+      "caseId": "JE2E-011",
+      "branch": "approved-transitive",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-011",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-012",
+      "runId": "run-2",
+      "caseId": "JE2E-012",
+      "branch": "approved-transitive",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-012",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-013",
+      "runId": "run-2",
+      "caseId": "JE2E-013",
+      "branch": "approved-transitive",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-013",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-014",
+      "runId": "run-2",
+      "caseId": "JE2E-014",
+      "branch": "approved-transitive",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-014",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-015",
+      "runId": "run-2",
+      "caseId": "JE2E-015",
+      "branch": "policy-denied",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-015",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-016",
+      "runId": "run-2",
+      "caseId": "JE2E-016",
+      "branch": "policy-denied",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-016",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-017",
+      "runId": "run-2",
+      "caseId": "JE2E-017",
+      "branch": "policy-denied",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-017",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-018",
+      "runId": "run-2",
+      "caseId": "JE2E-018",
+      "branch": "policy-denied",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-018",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-019",
+      "runId": "run-2",
+      "caseId": "JE2E-019",
+      "branch": "policy-denied",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-019",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-020",
+      "runId": "run-2",
+      "caseId": "JE2E-020",
+      "branch": "policy-denied",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-020",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-021",
+      "runId": "run-2",
+      "caseId": "JE2E-021",
+      "branch": "policy-denied",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-021",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-022",
+      "runId": "run-2",
+      "caseId": "JE2E-022",
+      "branch": "scanner-block",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-022",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-023",
+      "runId": "run-2",
+      "caseId": "JE2E-023",
+      "branch": "scanner-block",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 4,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-023",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-024",
+      "runId": "run-2",
+      "caseId": "JE2E-024",
+      "branch": "scanner-block",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-024",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-025",
+      "runId": "run-2",
+      "caseId": "JE2E-025",
+      "branch": "scanner-block",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-025",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-026",
+      "runId": "run-2",
+      "caseId": "JE2E-026",
+      "branch": "scanner-block",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-026",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-027",
+      "runId": "run-2",
+      "caseId": "JE2E-027",
+      "branch": "scanner-block",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-027",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-028",
+      "runId": "run-2",
+      "caseId": "JE2E-028",
+      "branch": "scanner-block",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-028",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-029",
+      "runId": "run-2",
+      "caseId": "JE2E-029",
+      "branch": "review-no-grant",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-029",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-030",
+      "runId": "run-2",
+      "caseId": "JE2E-030",
+      "branch": "review-no-grant",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-030",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-031",
+      "runId": "run-2",
+      "caseId": "JE2E-031",
+      "branch": "review-no-grant",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-031",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-032",
+      "runId": "run-2",
+      "caseId": "JE2E-032",
+      "branch": "review-no-grant",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-032",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-033",
+      "runId": "run-2",
+      "caseId": "JE2E-033",
+      "branch": "review-no-grant",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-033",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-034",
+      "runId": "run-2",
+      "caseId": "JE2E-034",
+      "branch": "review-no-grant",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-034",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-035",
+      "runId": "run-2",
+      "caseId": "JE2E-035",
+      "branch": "review-no-grant",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-035",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-036",
+      "runId": "run-2",
+      "caseId": "JE2E-036",
+      "branch": "missing-evidence",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-036",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-037",
+      "runId": "run-2",
+      "caseId": "JE2E-037",
+      "branch": "missing-evidence",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-037",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-038",
+      "runId": "run-2",
+      "caseId": "JE2E-038",
+      "branch": "missing-evidence",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-038",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-039",
+      "runId": "run-2",
+      "caseId": "JE2E-039",
+      "branch": "missing-evidence",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-039",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-040",
+      "runId": "run-2",
+      "caseId": "JE2E-040",
+      "branch": "missing-evidence",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-040",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-041",
+      "runId": "run-2",
+      "caseId": "JE2E-041",
+      "branch": "missing-evidence",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-041",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-2/JE2E-042",
+      "runId": "run-2",
+      "caseId": "JE2E-042",
+      "branch": "missing-evidence",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+        "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+        "caseId": "JE2E-042",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-001",
+      "runId": "run-3",
+      "caseId": "JE2E-001",
+      "branch": "approved-direct",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-001",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-002",
+      "runId": "run-3",
+      "caseId": "JE2E-002",
+      "branch": "approved-direct",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-002",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-003",
+      "runId": "run-3",
+      "caseId": "JE2E-003",
+      "branch": "approved-direct",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-003",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-004",
+      "runId": "run-3",
+      "caseId": "JE2E-004",
+      "branch": "approved-direct",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-004",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-005",
+      "runId": "run-3",
+      "caseId": "JE2E-005",
+      "branch": "approved-direct",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-005",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-006",
+      "runId": "run-3",
+      "caseId": "JE2E-006",
+      "branch": "approved-direct",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-006",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-007",
+      "runId": "run-3",
+      "caseId": "JE2E-007",
+      "branch": "approved-direct",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 1,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-007",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-008",
+      "runId": "run-3",
+      "caseId": "JE2E-008",
+      "branch": "approved-transitive",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-008",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-009",
+      "runId": "run-3",
+      "caseId": "JE2E-009",
+      "branch": "approved-transitive",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 6,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-009",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-010",
+      "runId": "run-3",
+      "caseId": "JE2E-010",
+      "branch": "approved-transitive",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-010",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-011",
+      "runId": "run-3",
+      "caseId": "JE2E-011",
+      "branch": "approved-transitive",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-011",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-012",
+      "runId": "run-3",
+      "caseId": "JE2E-012",
+      "branch": "approved-transitive",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-012",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-013",
+      "runId": "run-3",
+      "caseId": "JE2E-013",
+      "branch": "approved-transitive",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-013",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-014",
+      "runId": "run-3",
+      "caseId": "JE2E-014",
+      "branch": "approved-transitive",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 0,
+          "reason": "PREPARE_APPROVED",
+          "decision": "allow"
+        },
+        "verify": {
+          "exit": 0,
+          "reason": "VERIFY_APPROVED",
+          "decision": "allow"
+        },
+        "install": {
+          "exit": 0,
+          "reason": "INSTALL_APPROVED",
+          "decision": "allow"
+        }
+      },
+      "expectedInstalled": true,
+      "expectedRequests": 3,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-014",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-015",
+      "runId": "run-3",
+      "caseId": "JE2E-015",
+      "branch": "policy-denied",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-015",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-016",
+      "runId": "run-3",
+      "caseId": "JE2E-016",
+      "branch": "policy-denied",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-016",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-017",
+      "runId": "run-3",
+      "caseId": "JE2E-017",
+      "branch": "policy-denied",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-017",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-018",
+      "runId": "run-3",
+      "caseId": "JE2E-018",
+      "branch": "policy-denied",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-018",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-019",
+      "runId": "run-3",
+      "caseId": "JE2E-019",
+      "branch": "policy-denied",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-019",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-020",
+      "runId": "run-3",
+      "caseId": "JE2E-020",
+      "branch": "policy-denied",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-020",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-021",
+      "runId": "run-3",
+      "caseId": "JE2E-021",
+      "branch": "policy-denied",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-021",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-022",
+      "runId": "run-3",
+      "caseId": "JE2E-022",
+      "branch": "scanner-block",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-022",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-023",
+      "runId": "run-3",
+      "caseId": "JE2E-023",
+      "branch": "scanner-block",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 4,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-023",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-024",
+      "runId": "run-3",
+      "caseId": "JE2E-024",
+      "branch": "scanner-block",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-024",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-025",
+      "runId": "run-3",
+      "caseId": "JE2E-025",
+      "branch": "scanner-block",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-025",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-026",
+      "runId": "run-3",
+      "caseId": "JE2E-026",
+      "branch": "scanner-block",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-026",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-027",
+      "runId": "run-3",
+      "caseId": "JE2E-027",
+      "branch": "scanner-block",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-027",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-028",
+      "runId": "run-3",
+      "caseId": "JE2E-028",
+      "branch": "scanner-block",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "DEPENDENCY_DENIED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 2,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-028",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-029",
+      "runId": "run-3",
+      "caseId": "JE2E-029",
+      "branch": "review-no-grant",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-029",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-030",
+      "runId": "run-3",
+      "caseId": "JE2E-030",
+      "branch": "review-no-grant",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-030",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-031",
+      "runId": "run-3",
+      "caseId": "JE2E-031",
+      "branch": "review-no-grant",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-031",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-032",
+      "runId": "run-3",
+      "caseId": "JE2E-032",
+      "branch": "review-no-grant",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-032",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-033",
+      "runId": "run-3",
+      "caseId": "JE2E-033",
+      "branch": "review-no-grant",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-033",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-034",
+      "runId": "run-3",
+      "caseId": "JE2E-034",
+      "branch": "review-no-grant",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-034",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-035",
+      "runId": "run-3",
+      "caseId": "JE2E-035",
+      "branch": "review-no-grant",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REVIEW_REQUIRED",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-035",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-036",
+      "runId": "run-3",
+      "caseId": "JE2E-036",
+      "branch": "missing-evidence",
+      "group": "off",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-036",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-037",
+      "runId": "run-3",
+      "caseId": "JE2E-037",
+      "branch": "missing-evidence",
+      "group": "on",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-037",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-038",
+      "runId": "run-3",
+      "caseId": "JE2E-038",
+      "branch": "missing-evidence",
+      "group": "unavailable",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-038",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-039",
+      "runId": "run-3",
+      "caseId": "JE2E-039",
+      "branch": "missing-evidence",
+      "group": "timeout",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-039",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-040",
+      "runId": "run-3",
+      "caseId": "JE2E-040",
+      "branch": "missing-evidence",
+      "group": "malformed",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-040",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-041",
+      "runId": "run-3",
+      "caseId": "JE2E-041",
+      "branch": "missing-evidence",
+      "group": "unsupported-claim",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-041",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    },
+    {
+      "id": "run-3/JE2E-042",
+      "runId": "run-3",
+      "caseId": "JE2E-042",
+      "branch": "missing-evidence",
+      "group": "bad-citation",
+      "expectedPhases": {
+        "prepare": {
+          "exit": 3,
+          "reason": "REQUIRED_EVIDENCE_MISSING",
+          "decision": "deny"
+        },
+        "verify": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        },
+        "install": {
+          "exit": 3,
+          "reason": "BUNDLE_MISSING",
+          "decision": "deny"
+        }
+      },
+      "expectedInstalled": false,
+      "expectedRequests": 0,
+      "value": 1,
+      "skipped": false,
+      "artifact": {
+        "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+        "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+        "caseId": "JE2E-042",
+        "independentReport": "validation/jev-e2e-v1/candidate-final-independent-v2.json"
+      }
+    }
+  ]
+}

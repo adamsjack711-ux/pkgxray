@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "scope": "Root reran both compilers and independent retained-byte replays; every indexed proof and index byte matches originals, timestamps unchanged",
+  "passed": 5,
+  "total": 5,
+  "skipped": 0,
+  "rows": [
+    {
+      "original": "validation/v2-engineering-risk-policy-proposed-v4/evidence.json",
+      "rootReplay": "validation/v2-engineering-risk-policy-root-replay-v1/evidence.json",
+      "exactBytesMatch": true
+    },
+    {
+      "original": "validation/v2-engineering-risk-policy-proposed-v4/introduced-risk-facts.json",
+      "rootReplay": "validation/v2-engineering-risk-policy-root-replay-v1/introduced-risk-facts.json",
+      "exactBytesMatch": true
+    },
+    {
+      "original": "validation/v2-engineering-risk-policy-proposed-v4/policy-outcomes.json",
+      "rootReplay": "validation/v2-engineering-risk-policy-root-replay-v1/policy-outcomes.json",
+      "exactBytesMatch": true
+    },
+    {
+      "original": "validation/v2-engineering-jev-parity-proposed-v3/evidence.json",
+      "rootReplay": "validation/v2-engineering-jev-parity-root-replay-v1/evidence.json",
+      "exactBytesMatch": true
+    },
+    {
+      "original": "validation/v2-engineering-jev-parity-proposed-v3/jev-enforcement-parity.json",
+      "rootReplay": "validation/v2-engineering-jev-parity-root-replay-v1/jev-enforcement-parity.json",
+      "exactBytesMatch": true
+    }
+  ],
+  "setupNote": "An initial broad *.json comparison also selected an auxiliary attachment-check diagnostic that is not part of either evidence index; corrected to the exact complete indexed artifact population. No proof mismatch or product failure."
+}

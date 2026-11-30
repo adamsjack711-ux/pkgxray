@@ -14,7 +14,7 @@ def main():
     if variant=='altered-attachment':record['attachments'][0]['sha256']='0'*64
     if variant=='source-mismatch':record['sourceBuildId']='0'*64
     if variant=='expired':record['validUntil']='2000-01-01T00:00:00Z'
-    if variant=='changed-expectation':record['rows'][0]['expectedReason']='INERT_UNEXPECTED_REASON'
+    if variant=='changed-expectation':record['rows'][0]['caseId']='INERT_UNEXPECTED_FROZEN_CASE'
     if variant=='changed-measurement':record['rows'][0]['value']=0
     raw=(json.dumps(record)+'\n').encode();(tmp/'record.json').write_bytes(raw);index['metrics']=[{**selected,'artifact':'record.json','sha256':sha(raw)}];(tmp/'index.json').write_text(json.dumps(index));indices=[tmp/'index.json']
    command=['node',str(ROOT/'scripts/combine-v2-reviewed-evidence.mjs'),str(output),*[str(x)for x in indices]];r=subprocess.run(command,capture_output=True,text=True)

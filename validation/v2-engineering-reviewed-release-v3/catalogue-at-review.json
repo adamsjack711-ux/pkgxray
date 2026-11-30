@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "datasets": {
+    "unauthorized-installs": {
+      "caseFile": "ci/v2-readiness-v1/bundle-cases-unauthorized-installs.json",
+      "sha256": "c4121d50d33d739fe804df0ddd1f9e9e56b85c82a37e64bbe58b7211e223ea08",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "approved-installs": {
+      "caseFile": "ci/v2-readiness-v1/bundle-cases-approved-installs.json",
+      "sha256": "806c14deac4a18e0775d128ecd57d348e6814d44d2e41951247344f950f7881f",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "audit-reasons": {
+      "caseFile": "ci/v2-readiness-v1/bundle-cases-audit-reasons.json",
+      "sha256": "9acad602487a4a01e2876748225fbb406f006b7f5243e94d50b3891fa9967182",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "offline-network-attempts": {
+      "caseFile": "ci/v2-readiness-v1/bundle-cases-offline-network-attempts.json",
+      "sha256": "c1e3e849c7ba4dddfe307990b5b54eb9fa22df18d0b43aed470b2c800896a8f7",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "protected-lifecycle-executions": {
+      "caseFile": "ci/v2-readiness-v1/bundle-cases-protected-lifecycle-executions.json",
+      "sha256": "32e9896d6aac21f513f6ae6f8603d34440d3f133f35a8d2383cfa86728cef10e",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "required-hosted-calls-offline": {
+      "caseFile": "ci/v2-readiness-v1/bundle-cases-required-hosted-calls-offline.json",
+      "sha256": "1f6740a753f608da55595e021bae3a33df1c55f33e2baddb252bdd545d997ebd",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 inert fixture runner only; no native OS or independent accuracy claim"
+    },
+    "inventory-coverage": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-inventory-coverage-v1.json",
+      "sha256": "140dccd9edf3cbfdf2271cdd780a500cec765a960ccfd8003f2a6818ecdf9260",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 fixture runner. Complete inventory credit only supported positives. Trust negative population only offline verify/install/build. Full146 ledger retains all77 excluded refusals and7 advice cases; this is not all preparation/trust/layout/OS coverage.",
+      "review": "ci/v2-readiness-v1/engineering-inventory-trust-review-v1.json"
+    },
+    "trust-tampering-rejection": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-trust-tampering-rejection-v1.json",
+      "sha256": "b32668fc7bbd835e661208056160583c7acf28ae3710c8790c70a3c140822bff",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One configured Linux arm64 Node22 fixture runner. Complete inventory credit only supported positives. Trust negative population only offline verify/install/build. Full146 ledger retains all77 excluded refusals and7 advice cases; this is not all preparation/trust/layout/OS coverage.",
+      "review": "ci/v2-readiness-v1/engineering-inventory-trust-review-v1.json"
+    },
+    "introduced-risk-facts": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-introduced-risk-facts-v1.json",
+      "sha256": "fa9fbb8deaa3502b63d1edcd6452baad3001269a08bc3b507424d456df97f9b8",
+      "kind": "internal-frozen-fixtures",
+      "scope": "Internal source-backed harmless fixture producer/comparator;33 risk and36 policy observations across12 scenarios/three repeats; all468 supporting observations mandatory. Ownership/provenance only honest unavailable metadata, not verified history. Supplied old observations are comparison semantics, not source detection labels. One local fixture scope, not independent accuracy/Socket parity.",
+      "review": "ci/v2-readiness-v1/engineering-risk-policy-review-v1.json"
+    },
+    "policy-outcomes": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-policy-outcomes-v1.json",
+      "sha256": "3eeb2c82cec352810e0b16661e7db5ce7920cba3b656170fa448b518ab6fc2ec",
+      "kind": "internal-frozen-fixtures",
+      "scope": "Internal source-backed harmless fixture producer/comparator;33 risk and36 policy observations across12 scenarios/three repeats; all468 supporting observations mandatory. Ownership/provenance only honest unavailable metadata, not verified history. Supplied old observations are comparison semantics, not source detection labels. One local fixture scope, not independent accuracy/Socket parity.",
+      "review": "ci/v2-readiness-v1/engineering-risk-policy-review-v1.json"
+    },
+    "jev-enforcement-parity": {
+      "caseFile": "ci/v2-readiness-v1/engineering-cases-jev-enforcement-parity-v1.json",
+      "sha256": "922019c5d0bc65e01290d7ef500de03665df0962e29d0f457298969fd68e65fb",
+      "kind": "internal-frozen-fixtures",
+      "scope": "One Linux arm64 Node22 local mock-provider bundle prepare/verify/install path; all6 branches\u00d77 modes\u00d73 repeats.126/126,42 approved installs/84 preserved denials,378 terminal+420 artifact reasons. Not provider quality, generic CLI/MCP/global privacy or Socket parity; baseline also passed42/42 so this adds coverage, not a measured bundle protection improvement.",
+      "review": "ci/v2-readiness-v1/engineering-jev-parity-review-v1.json"
+    }
+  },
+  "note": "Eleven bounded internal measurements registered. Source-backed risk/policy and mock-provider bundle parity supplement eight prior measurements. Independent labels/users, broad privacy, native compatibility, performance, hosted time windows and matched Socket comparisons remain unapproved."
+}
