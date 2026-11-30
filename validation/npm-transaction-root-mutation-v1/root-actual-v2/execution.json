@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "4e65eca03dea01547bae3fcdb50734c5140766c6",
+  "scope": "Actual trusted C compilation in owned inert local macOS temporary fixtures only; candidate product unchanged; no Linux, package or protected build proof",
+  "passed": 1,
+  "total": 2,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "RM001",
+      "argv": [
+        "node",
+        "/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-broker-mutation-qhlcue1s/ci/npm-transaction-primitives-v1/broker.cjs",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-workspace-composition/validation/npm-transaction-root-mutation-v1/root-actual-v2/RM001-result.json"
+      ],
+      "exit": 0,
+      "assertionRejected": false,
+      "passingResultPublished": true,
+      "passed": false,
+      "skipped": false,
+      "sourceExport": "/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-broker-mutation-qhlcue1s",
+      "mutatedSha256": "30615180861481af293b478c14b64e061e1f6d0d112d6dcd055ed262e068ce96"
+    },
+    {
+      "id": "RM002",
+      "argv": [
+        "node",
+        "/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-broker-mutation-7x5ihlvx/ci/npm-transaction-primitives-v1/broker.cjs",
+        "--output",
+        "/Users/jackadamslovell/Documents/pkgxray-2.0-workspace-composition/validation/npm-transaction-root-mutation-v1/root-actual-v2/RM002-result.json"
+      ],
+      "exit": 1,
+      "assertionRejected": true,
+      "passingResultPublished": false,
+      "passed": true,
+      "skipped": false,
+      "sourceExport": "/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-broker-mutation-7x5ihlvx",
+      "mutatedSha256": "f10ce73eca9cb14a57df4ea24321d83dfb14f220de03cf75d2ead288aed8f7f8"
+    }
+  ],
+  "setupCorrection": "Initial v1 omitted runtime bin directory and failed at import before either mutation. Preserved v1 as 0/2 setup failures; v2 adds exact fixed-commit bin only, no expectations or mutant changes."
+}

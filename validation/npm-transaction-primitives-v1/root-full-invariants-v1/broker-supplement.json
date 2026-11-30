@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "scope": "ActualtrustedlocalC+JSbroker onfreshownedtemporaryFS; original19narrowunchanged; notLinux/powerloss/hostilewriterproof",
+  "tool": {
+    "binary": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/broker-preservation-mKzode/transaction-rename",
+    "sha256": "50db5abe9c7b22c2e9b44438c7da2583da539582efde09d4a18cfb5fb055cedb",
+    "compiler": "/usr/bin/cc",
+    "compilerRealPath": "/usr/bin/cc",
+    "compilerSha256": "21df4f5520528e31b8632cfb3b4b57a3f2a33126693828bf69d1976f537aaec7",
+    "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "argv": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-root-broker-full-41bkpxoe/src/transaction-rename.c",
+      "-o",
+      "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/broker-preservation-mKzode/transaction-rename"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "HOME": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/broker-preservation-mKzode",
+      "TMPDIR": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/broker-preservation-mKzode"
+    },
+    "compileExit": 0,
+    "compileStdout": "",
+    "compileStderr": "",
+    "sourceSha256": "9db87d16a3980587aa0fb88823b86fa69f35dc2ef1abcb28c35b4a2b5a811b65",
+    "platform": "darwin",
+    "arch": "arm64",
+    "hostNode": "v26.8.2"
+  },
+  "passed": 8,
+  "total": 8,
+  "skipped": 0,
+  "sourceSha256": "8192c628f190ae7dec90633727711d34ac5abc68325c6b1f1a39fd3824380814",
+  "contractSha256": "07f39115245ff66d982067fed034e7d5741f5f1e88535bb6895fc04ff996ccdf",
+  "rows": [
+    {
+      "id": "BRP001",
+      "passed": true,
+      "skipped": false,
+      "code": "EEXIST",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438615",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438616",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "b2d8c120ea33612268a755b460dbaf412e6ff0fadd1572523975cb70cbec279f"
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438615",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438616",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "b2d8c120ea33612268a755b460dbaf412e6ff0fadd1572523975cb70cbec279f"
+        }
+      }
+    },
+    {
+      "id": "BRP002",
+      "passed": true,
+      "skipped": false,
+      "code": "EEXIST",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438618",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438619",
+          "mode": 493,
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33438620",
+              "mode": 420,
+              "type": "regular",
+              "sha256": "b2d8c120ea33612268a755b460dbaf412e6ff0fadd1572523975cb70cbec279f"
+            }
+          }
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438618",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438619",
+          "mode": 493,
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33438620",
+              "mode": 420,
+              "type": "regular",
+              "sha256": "b2d8c120ea33612268a755b460dbaf412e6ff0fadd1572523975cb70cbec279f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "BRP003",
+      "passed": true,
+      "skipped": false,
+      "code": "EEXIST",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438622",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438623",
+          "mode": 493,
+          "type": "directory",
+          "entries": {}
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438622",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438623",
+          "mode": 493,
+          "type": "directory",
+          "entries": {}
+        }
+      }
+    },
+    {
+      "id": "BRP004",
+      "passed": true,
+      "skipped": false,
+      "code": "EEXIST",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438625",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438626",
+          "mode": 493,
+          "type": "symlink",
+          "link": "source"
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438625",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438626",
+          "mode": 493,
+          "type": "symlink",
+          "link": "source"
+        }
+      }
+    },
+    {
+      "id": "BRP005",
+      "passed": true,
+      "skipped": false,
+      "code": "OK",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438628",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": null
+      },
+      "after": {
+        "source": null,
+        "target": {
+          "device": "16777231",
+          "inode": "33438628",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        }
+      }
+    },
+    {
+      "id": "BRP006",
+      "passed": true,
+      "skipped": false,
+      "code": "OK",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438631",
+          "mode": 493,
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33438632",
+              "mode": 420,
+              "type": "regular",
+              "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+            }
+          }
+        },
+        "target": null
+      },
+      "after": {
+        "source": null,
+        "target": {
+          "device": "16777231",
+          "inode": "33438631",
+          "mode": 493,
+          "type": "directory",
+          "entries": {
+            "file": {
+              "device": "16777231",
+              "inode": "33438632",
+              "mode": 420,
+              "type": "regular",
+              "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "BRP007",
+      "passed": true,
+      "skipped": false,
+      "code": "EEXIST",
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438634",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438635",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "b2d8c120ea33612268a755b460dbaf412e6ff0fadd1572523975cb70cbec279f"
+        }
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33438634",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "143f55037c7c608b869b15984ea624539e0666a74285d64a6868e1d0cb606f67"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33438635",
+          "mode": 420,
+          "type": "regular",
+          "sha256": "b2d8c120ea33612268a755b460dbaf412e6ff0fadd1572523975cb70cbec279f"
+        }
+      }
+    },
+    {
+      "id": "BRP008",
+      "passed": true,
+      "skipped": false,
+      "code": "ENOENT",
+      "before": {
+        "source": null,
+        "target": null
+      },
+      "after": {
+        "source": null,
+        "target": null
+      }
+    }
+  ]
+}

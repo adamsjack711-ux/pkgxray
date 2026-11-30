@@ -1,0 +1,71 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    caseTree: {
+      device: '16777231',
+      entries: {
+        a: {
+          device: '16777231',
++         entries: {},
++         inode: '33439293',
++         links: '2',
++         mode: 493,
++         type: 'directory'
++       },
++       b: {
++         device: '16777231',
+          entries: {
++           target: {
+-           source: {
+              device: '16777231',
+              inode: '33439295',
+              links: '1',
+              mode: 420,
+              sha256: '404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750',
+...
+          },
++         inode: '33439294',
+-         inode: '33439293',
+          links: '3',
+          mode: 493,
+          type: 'directory'
+        },
+-       b: {
+-         device: '16777231',
+-         entries: {},
+-         inode: '33439294',
+-         links: '2',
+-         mode: 493,
+-         type: 'directory'
+-       }
+      },
+      inode: '33439292',
+      links: '4',
+      mode: 493,
+      type: 'directory'
+...
+    },
++   source: null,
++   target: {
+-   source: {
+      device: '16777231',
+      inode: '33439295',
+      links: '1',
+      mode: 420,
+      sha256: '404c3e67eda1cb32370df983a944bc2aaf21edda9e84a226ea953ba0e9568750',
+      type: 'regular'
+    },
+-   target: null
+  }
+
+    at controls (/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-broker-mutation-7x5ihlvx/ci/npm-transaction-primitives-v1/broker.cjs:23:449)
+    at async /private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-broker-mutation-7x5ihlvx/ci/npm-transaction-primitives-v1/broker.cjs:26:366 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
