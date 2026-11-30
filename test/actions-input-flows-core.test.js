@@ -1,0 +1,230 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),crypto=require("node:crypto");
+const {analyzeInputFlowRecord:analyze,LIMITS,GAP_KINDS}=require("../src/actions-input-flows-core");
+const sha=s=>crypto.createHash("sha256").update(s).digest("hex");
+const cp="const cp=require('node:child_process');",input="process.env.INPUT_COMMAND",secret="process.env.INPUT_TOKEN";
+function snapshot(source,{origin="event-untrusted",literal="inert configured literal",sources={},references=[],formats={},format="cjs",roots=[{phase:"main",file:"main.js",line:7}],invocation=true,bindings={}}={}){
+ const inputs=["command","token","flag"].map((id,i)=>({id,key:`INPUT_${id.toUpperCase()}`,inputHash:sha(id),line:i+2,defaultValue:"inert-metadata-default",required:true}));
+ return{sources:{"main.js":source,...sources},sourceContext:invocation?"workspace":"action-repository",moduleFormats:Object.entries({"main.js":format,...formats}).map(([file,format])=>({file,format})),moduleReferences:references,
+  profiles:[{metadataFile:"action.yml",metadataSHA256:sha("inert metadata"),inputs,roots}],invocations:invocation?[{metadataFile:"action.yml",callerFile:".github/workflows/inert.yml",callerLine:9,identityResolved:true,invocationHash:sha("inert invocation"),bindings:inputs.map(i=>({key:i.key,inputHash:i.inputHash,line:11,origin:bindings[i.id]||origin,...((bindings[i.id]||origin)==="literal"?{literal}:{})}))}]:[],gaps:[]};
+}
+const run=(source,options={},limits)=>analyze(snapshot(source,options),limits?{limits}:undefined);
+const roles=r=>r.facts.map(f=>f.sinkRole);
+const gap=(r,name)=>assert.ok(r.coverage.gapCounts[name]>0,`${name}: ${JSON.stringify(r.coverage.gapCounts)}`);
+const noFacts=r=>assert.deepEqual(r.facts,[]);
+
+test("declared input sources preserve exact origin distinctions without literal/default/identifier-name guesses",()=>{
+ for(const origin of ["event-untrusted","secret-context","unknown"]){const r=run(cp+`cp.exec(${input});`,{origin});assert.deepEqual(roles(r),["shell-command"]);assert.equal(r.facts[0].originKind,origin);assert.equal(r.facts[0].flow,"may");assert.equal(r.facts[0].inputHash,sha("command"));}
+ const caller=run(cp+`cp.exec(${input});`,{invocation:false});assert.equal(caller.facts[0].originKind,"caller-unknown");
+ noFacts(run(cp+`cp.exec(${input});`,{origin:"literal"}));
+ const missing=run(cp+"cp.exec(process.env.INPUT_UNDECLARED);");noFacts(missing);gap(missing,"unknown-input");
+ noFacts(run(cp+"const token='public';cp.exec(token);",{origin:"secret-context"}));
+ const hyphen=snapshot(cp+"cp.exec(process.env['INPUT_COMMAND-NAME']);");hyphen.profiles[0].inputs[0].key="INPUT_COMMAND-NAME";hyphen.invocations[0].bindings[0].key="INPUT_COMMAND-NAME";assert.equal(analyze(hyphen).facts.length,1);
+});
+
+test("aliases, destructuring, object fields and captured input helpers retain only actual source/API bindings",()=>{
+ for(const source of [
+  cp+`const a=${input};const b=a;cp.exec(b);`,
+  `const {exec:launch}=require('child_process');const {env}=process;const {INPUT_COMMAND:cmd}=env;launch(cmd);`,
+  cp+`const record={cmd:${input}};const alias=record;cp.exec(alias.cmd);`,
+  cp+`function identity(x){const y=x;return y;}cp.exec(identity(${input}));`,
+  cp+`function getInput(name){return process.env['INPUT_'+name.toUpperCase()].trim();}cp.exec(getInput('command'));`,
+  cp+`const helpers={read(x){return x;}};cp.exec(helpers.read(${input}));`,
+  cp+`const a=[${input}];const [cmd]=a;cp.exec(cmd);`
+ ])assert.deepEqual(roles(run(source)),["shell-command"],source);
+ for(const source of [
+  cp+`let cmd=${input};cmd='public';cp.exec(cmd);`,
+  cp+`const a={cmd:${input}};const b=a;b.cmd='public';cp.exec(a.cmd);`,
+  cp+`const a=[${input}];const alias=a;alias.length=0;cp.exec(a[0]);`,
+  cp+`function choose(x){return 'public';}cp.exec(choose(${input}));`,
+  cp+`function inspect(process){cp.exec(process.env.INPUT_COMMAND);}inspect({env:{INPUT_COMMAND:'public'}});`,
+  `const cp={exec(value){return value;}};cp.exec(${input});`,
+  cp+`const getInput=()=> 'public';cp.exec(getInput('token'));`
+ ])noFacts(run(source));
+});
+
+test("native method receivers, arrow lexical this and parameter default TDZ cannot invent dataflow",()=>{
+ for(const source of [
+  cp+`const str=${input};const trim=str.trim;cp.exec(trim());`,
+  cp+`const str=${input};const holder={trim:str.trim};cp.exec(holder.trim());`,
+  cp+`const holder={cmd:${input},read:()=>this.cmd};cp.exec(holder.read());`,
+  cp+`function read(first=process.env.INPUT_COMMAND,process={}){return first;}cp.exec(read());`,
+  `const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST'});const write=req.write;write(${secret});`
+ ]){const r=run(source,{origin:"secret-context"});noFacts(r);assert.ok(Object.values(r.coverage.gapCounts).some(Boolean));}
+ noFacts(run(cp+`if(typeof cp.exec==='string')cp.exec(${input});`));
+ noFacts(run(cp+`const object={};if(object!==object)cp.exec(${input});`));
+ assert.deepEqual(roles(run(cp+`const holder={cmd:${input},read(){const inner=()=>this.cmd;return inner();}};cp.exec(holder.read());`)),["shell-command"]);
+});
+
+test("strictness, Annex B block functions, wrapper parameters and native identities preserve binding semantics",()=>{
+ const annex=cp+`if(false){function process(){}}cp.exec(${input});`;const held=run(annex);noFacts(held);gap(held,"unsupported-syntax");
+ assert.deepEqual(roles(run("'use strict';"+annex)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`function run(){'use strict';if(false){function process(){}}cp.exec(${input});}run();`)),["shell-command"]);
+ noFacts(run(cp+`function run(){if(this===undefined)cp.exec(${input});}run();`));
+ assert.deepEqual(roles(run(cp+`function run(){'use strict';if(this===undefined)cp.exec(${input});}run();`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`function run(){cp.exec(this.process.env.INPUT_COMMAND);}run();`)),["shell-command"]);
+ const identities=run(cp+`if(console.log===console.error)cp.exec(${input});`);noFacts(identities);gap(identities,"unknown-transform");
+ assert.deepEqual(roles(run(cp+`const log=console.log;if(log===log)cp.exec(${input});`)),["shell-command"]);
+ for(const declaration of ["const __dirname='invalid';","let __filename='invalid';","const {value:__filename}={value:'invalid'};"]){const r=run(cp+declaration+`cp.exec(${input});`);noFacts(r);gap(r,"unsupported-pattern");}
+ assert.deepEqual(roles(run(cp+`var __dirname;cp.exec(${input});`)),["shell-command"]);
+});
+
+test("inherited object/array and opaque request properties are gaps, while real own/missing fields stay distinct",()=>{
+ for(const expression of ["({}).toString","({}).hasOwnProperty","[].valueOf","[].map","[].hasOwnProperty"]){const r=run(cp+`if(${expression}===undefined)cp.exec(${input});`);noFacts(r);gap(r,"prototype-operation");}
+ const request=run(cp+`const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST'});if(req.method===undefined)cp.exec(${input});`);noFacts(request);gap(request,"unknown-property");
+ for(const before of ["const o={toString:undefined};","const o={};o.toString=undefined;","const o={};"]){const key=before==="const o={};"?"inertMissing":"toString";assert.deepEqual(roles(run(cp+before+`if(o.${key}===undefined)cp.exec(${input});`)),["shell-command"]);}
+ assert.deepEqual(roles(run(cp+`const o={};o.toString=${input};cp.exec(o.toString);`)),["shell-command"]);
+});
+
+test("literal-dead code, early returns, branch-local aliases and overwritten values do not manufacture flow",()=>{
+ noFacts(run(cp+`if(false)cp.exec(${input});function dormant(){cp.exec(${input});}`));
+ noFacts(run(cp+`function choose(x){return 'public';cp.exec(x);}choose(${input});`));
+ noFacts(run(cp+`let cmd=${input};if(process.env.INPUT_FLAG){cmd='left';}else{cmd='right';}cp.exec(cmd);`));
+ assert.deepEqual(roles(run(cp+`let cmd='public';if(process.env.INPUT_FLAG){cmd=${input};}cp.exec(cmd);`)),["shell-command"]);
+ const exclusive=run(cp+`const flag=process.env.INPUT_FLAG;let cmd='public';if(flag){cmd=${input};}if(!flag){cp.exec(cmd);}`);noFacts(exclusive);
+ const alias=run(cp+`const a={cmd:'public'};const b=a;if(process.env.INPUT_FLAG){b.cmd=${input};}cp.exec(a.cmd);`);assert.equal(alias.facts.length,1);
+ noFacts(run(cp+`const cmd=${input};{const cmd='public';cp.exec(cmd);}`));
+});
+
+test("throws in templates, arrays, object properties, arguments and defaults stop later sinks",()=>{
+ const fail="function fail(){throw 'inert';}";
+ for(const source of [
+  cp+fail+`cp.exec(\`\${${input}}\${fail()}\`);`,
+  cp+fail+`const argv=['-c',${input},fail()];cp.execFile('sh',argv);`,
+  cp+fail+`const opts={cmd:${input},later:fail()};cp.exec(opts.cmd);`,
+  cp+fail+`function consume(first,second){cp.exec(first);}consume(${input},fail());`,
+  cp+fail+`function consume(cmd=fail()){cp.exec(${input});}consume();`
+ ])noFacts(run(source));
+});
+
+test("shell command, executable selection, ordinary argv and explicit interpreter-code roles stay separate",()=>{
+ assert.deepEqual(roles(run(cp+`cp.execSync(${input});`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`cp.execFile(${input},[]);`)),["executable-path"]);
+ assert.deepEqual(roles(run(cp+`cp.spawn(${input},[]);`)),["executable-path"]);
+ for(const method of ["execFile","execFileSync","spawn","spawnSync"]){noFacts(run(cp+`cp.${method}('ordinary-tool',[${input}],{shell:false});`));assert.deepEqual(roles(run(cp+`cp.${method}('ordinary-tool',[${input}],{shell:true});`)),["shell-command"]);}
+ for(const [program,flag]of [["sh","-c"],["bash","-c"],["/bin/sh","-c"],["node","-e"],["node","--eval"],["python3","-c"]])assert.deepEqual(roles(run(cp+`cp.execFile(${JSON.stringify(program)},[${JSON.stringify(flag)},${input}]);`)),["interpreter-code"]);
+ for(const [program,flag]of [["tool","-c"],["node","--print"],["sh","script.sh"],["python3","file.py"]])noFacts(run(cp+`cp.execFile(${JSON.stringify(program)},[${JSON.stringify(flag)},${input}]);`));
+});
+
+test("invalid process overloads, callback forms, flags/options and deterministic NUL failures never earn facts",()=>{
+ for(const source of [
+  `cp.exec(${input},{shell:false});`, `cp.execSync(${input},()=>{});`,
+  `cp.spawn('sh',['-c',${input}],()=>{});`,`cp.execFile('sh',['-c',${input}],{shell:'custom'});`,
+  `cp.execFile('tool',${input});`,`cp.execFile('sh',['-c',${input}],{signal:false});`,
+  `cp.exec(${input}+'\u0000');`,`cp.execFile('sh',['-c',${input}+'\u0000']);`,
+  `cp.exec(${input},{shell:'\u0000'});`,`cp.spawn(42,[${input}]);`
+ ]){const r=run(cp+source);noFacts(r);assert.ok(Object.values(r.coverage.gapCounts).some(Boolean),source);}
+ const callback=run(cp+`cp.exec(${input},()=>{cp.exec(${secret});});cp.exec(${input});`);assert.equal(callback.facts.length,1);gap(callback,"callback-contract");
+});
+
+test("only sensitive configured input body data reaches outbound body facts, never headers/URL/public co-location",()=>{
+ const body=`fetch('https://example.invalid/inert',{method:'POST',body:${secret}});`;
+ assert.deepEqual(roles(run(body,{origin:"secret-context"})),["request-body"]);
+ for(const origin of ["literal","event-untrusted","unknown"]){noFacts(run(body,{origin}));}
+ noFacts(run(body,{invocation:false}));
+ noFacts(run(`fetch('https://example.invalid/inert',{method:'POST',body:'public',headers:{Authorization:${secret}}});`,{origin:"secret-context"}));
+ const destination=run(`fetch(${secret},{method:'POST',body:'public'});`,{origin:"secret-context"});noFacts(destination);gap(destination,"invalid-destination");
+ const json=run(`const record={value:${secret}};const opts={method:'POST',body:JSON.stringify(record)};fetch('https://example.invalid/inert',opts);`,{origin:"secret-context"});assert.deepEqual(roles(json),["request-body"]);
+ noFacts(run(`const opts={method:'POST',body:${secret}};const alias=opts;alias.body='public';fetch('https://example.invalid/inert',opts);`,{origin:"secret-context"}));
+ for(const method of ["GET","HEAD","TRACE","CONNECT","PΟST"]){const r=run(body.replace("'POST'",JSON.stringify(method)),{origin:"secret-context"});noFacts(r);gap(r,"invalid-options");}
+ for(const option of ["signal:false","credentials:'invented'","headers:{'Bad Header':'x'}","headers:{X:'bad\\nvalue'}"]){const r=run(body.replace('body:',option+',body:'),{origin:"secret-context"});noFacts(r);gap(r,"invalid-options");}
+ noFacts(run(`fetch('https://example.invalid/inert',{method:'POST',headers:{X:${secret}+'\\n'},body:${secret}});`,{origin:"secret-context"}));
+ for(const expression of [`JSON.stringify({value:${secret}},[])`,`JSON.stringify({get value(){return ${secret};}})`,`JSON.stringify({toJSON(){return ${secret};}})`]){const r=run(body.replace(secret,expression),{origin:"secret-context"});noFacts(r);assert.ok(Object.values(r.coverage.gapCounts).some(Boolean));}
+});
+
+test("captured Node request handles preserve body aliases, encoding and end-state without transport execution",()=>{
+ for(const protocol of ["http","https"]){const source=`const net=require('node:${protocol}');const req=net.request('${protocol}://example.invalid/inert',{method:'POST'});const alias=req;alias.write(${secret},'utf8');req.end();`;assert.deepEqual(roles(run(source,{origin:"secret-context"})),["request-body"]);}
+ noFacts(run(`const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST',headers:{Authorization:${secret}}});req.end('public');`,{origin:"secret-context"}));
+ const ended=run(`const net=require('https');const req=net.request('https://example.invalid/inert',{method:'POST'});req.end();req.write(${secret});`,{origin:"secret-context"});noFacts(ended);gap(ended,"invalid-request-state");
+ const wrongProtocol=run(`const net=require('https');net.request('http://example.invalid/inert',{method:'POST'}).end(${secret});`,{origin:"secret-context"});noFacts(wrongProtocol);gap(wrongProtocol,"invalid-destination");
+ noFacts(run(`const arbitrary={request(){return{write(x){return x;}}}};arbitrary.request().write(${secret});`,{origin:"secret-context"}));
+});
+
+test("process/loader/API/prototype rebinding, unknown calls and unsupported callback contracts retain gaps",()=>{
+ for(const before of [
+  "unknown();", "process.env.INPUT_COMMAND='public';", "process.env={INPUT_COMMAND:'public'};", "cp.exec=other;", "Object.prototype.exec=other;", "JSON.stringify=other;",
+  "const require=()=>({exec(){}});", "function require(){return {exec(){}}}", "let process;", "missing;", "eval('inert');", "import('unknown');"
+ ]){const r=run(cp+before+`cp.exec(${input});`);noFacts(r);assert.ok(Object.values(r.coverage.gapCounts).some(Boolean),before);}
+ const unknownTransform=run(cp+`const cmd=validate(${input});cp.exec(cmd);`);noFacts(unknownTransform);gap(unknownTransform,"unknown-call");
+ const toolkit=run("const core=require('@actions/core');"+cp+"cp.exec(core.getInput('command'));");noFacts(toolkit);gap(toolkit,"external-module");
+ noFacts(run(cp+`const cmd=${input};for(;;){}cp.exec(cmd);`));
+});
+
+test("CJS and ESM relative module functions use only exact captured edges and formats",()=>{
+ const helper="module.exports={get(name){return process.env['INPUT_'+name.toUpperCase()];},pass(value){return value;}};";
+ const cjs=run(cp+"const helper=require('./helper.js');cp.exec(helper.pass(helper.get('command')));",{sources:{"helper.js":helper},formats:{"helper.js":"cjs"},references:[{from:"main.js",request:"./helper.js",target:"helper.js",kind:"cjs",status:"collected"}]});assert.deepEqual(roles(cjs),["shell-command"]);assert.equal(cjs.facts[0].sourceFile,"helper.js");
+ const esm=run("import {exec as launch} from 'node:child_process';import {read} from './helper.mjs';launch(read());",{format:"esm",sources:{"helper.mjs":`export function read(){return ${input};}`},formats:{"helper.mjs":"esm"},references:[{from:"main.js",request:"./helper.mjs",target:"helper.mjs",kind:"esm",status:"collected"}]});assert.deepEqual(roles(esm),["shell-command"]);assert.equal(esm.facts[0].sourceFile,"helper.mjs");
+ const missing=run(cp+"const helper=require('./helper.js');cp.exec(helper.get('command'));",{sources:{"helper.js":helper},formats:{"helper.js":"cjs"}});noFacts(missing);gap(missing,"module-edge");assert.equal(missing.coverage.filesParsed,1);
+ const wrongFormat=run(cp+"const helper=require('./helper.js');cp.exec(helper.get('command'));",{sources:{"helper.js":helper},references:[{from:"main.js",request:"./helper.js",target:"helper.js",kind:"cjs",status:"collected"}]});noFacts(wrongFormat);gap(wrongFormat,"module-format");
+ const throwImport=run(cp+"require('./helper.js');cp.exec("+input+");",{sources:{"helper.js":"throw 'inert';"},formats:{"helper.js":"cjs"},references:[{from:"main.js",request:"./helper.js",target:"helper.js",kind:"cjs",status:"collected"}]});noFacts(throwImport);
+});
+
+test("ESM dependencies are evaluated before textually earlier sinks and exports do not cross snapshots",()=>{
+ const source=`import {exec} from 'node:child_process';exec(${input});import './missing.mjs';`;
+ const missing=run(source,{format:"esm"});noFacts(missing);gap(missing,"module-edge");
+ const reexport=run(`import {exec} from 'node:child_process';exec(${input});export {value} from './missing.mjs';`,{format:"esm"});noFacts(reexport);gap(reexport,"module-edge");
+ const cycle=run(cp+"require('./helper.js');cp.exec("+input+");",{sources:{"helper.js":"require('./main.js');"},formats:{"helper.js":"cjs"},references:[{from:"main.js",request:"./helper.js",target:"helper.js",kind:"cjs",status:"collected"},{from:"helper.js",request:"./main.js",target:"main.js",kind:"cjs",status:"collected"}]});noFacts(cycle);gap(cycle,"module-cycle");
+ const noFormat=snapshot(cp+`cp.exec(${input});`);delete noFormat.moduleFormats;const unknown=analyze(noFormat);noFacts(unknown);gap(unknown,"module-format");
+});
+
+test("ESM dependency source order and link failures cannot retain facts from an impossible module evaluation",()=>{
+ const sources={
+  "state.mjs":`export const data={cmd:${input}};`,
+  "redact.mjs":"import {data} from './state.mjs';data.cmd='public';export const value='inert';",
+  "sink.mjs":"import {exec} from 'node:child_process';import {data} from './state.mjs';exec(data.cmd);export const value='inert';"
+ };
+ const references=[
+  {from:"main.js",request:"./redact.mjs",target:"redact.mjs",kind:"esm",status:"collected"},
+  {from:"main.js",request:"./sink.mjs",target:"sink.mjs",kind:"esm",status:"collected"},
+  ...["redact.mjs","sink.mjs"].map(from=>({from,request:"./state.mjs",target:"state.mjs",kind:"esm",status:"collected"}))
+ ];
+ const options={format:"esm",sources,references,formats:Object.fromEntries(Object.keys(sources).map(file=>[file,"esm"]))};
+ noFacts(run("export {value} from './redact.mjs';import './sink.mjs';",options));
+ const failing=run("import {missing} from './helper.mjs';",{format:"esm",sources:{"helper.mjs":`import {exec} from 'node:child_process';exec(${input});export const present='inert';`},formats:{"helper.mjs":"esm"},references:[{from:"main.js",request:"./helper.mjs",target:"helper.mjs",kind:"esm",status:"collected"}]});noFacts(failing);gap(failing,"module-edge");
+});
+
+test("lifecycle roots and invocation contexts stay independent; missing caller/defaults are not literal-clean",()=>{
+ const record=snapshot(cp+`cp.exec(${input});`,{invocation:false,roots:[{phase:"main",file:"main.js",line:8},{phase:"pre",file:"pre.js",line:7,conditionUnknown:true},{phase:"post",file:"post.js",line:9}],sources:{"pre.js":cp+`cp.exec(${input});`,"post.js":cp+`cp.exec(${input});`},formats:{"pre.js":"cjs","post.js":"cjs"}});
+ const r=analyze(record);assert.deepEqual(new Set(r.facts.map(f=>f.lifecycle)),new Set(["main","pre","post"]));assert.ok(r.facts.every(f=>f.originKind==="caller-unknown"&&f.flow==="may"));
+ const literal=structuredClone(record);literal.invocations=snapshot('',{origin:"literal"}).invocations;noFacts(analyze(literal));
+ const configured=structuredClone(record);configured.invocations=snapshot('',{origin:"secret-context"}).invocations;assert.ok(analyze(configured).facts.every(f=>f.originKind==="secret-context"));
+});
+
+test("unsupported async interleaving, recursion and parse failures cannot become clean or definite facts",()=>{
+ const async=run(cp+`let cmd=${input};async function run(){await fetch('https://example.invalid/inert',{method:'POST',body:'public'});cp.exec(cmd);}run();cmd='public';`);noFacts(async);gap(async,"async-contract");
+ const awaited=run(`import {exec} from 'node:child_process';async function relay(x){return x;}exec(await relay(${input}));`,{format:"esm"});assert.deepEqual(roles(awaited),["shell-command"]);
+ const recursive=run(cp+`function relay(x){return relay(x);}cp.exec(relay(${input}));`);noFacts(recursive);gap(recursive,"recursive-call");
+ const parse=run(cp+`cp.exec(${input}); const invalid = ;`);noFacts(parse);gap(parse,"parse-subset");
+});
+
+test("hard and lowered source/AST/operation/call/branch/origin/fact budgets discard affected root facts",()=>{
+ for(const [key,limit,source]of [
+  ["maxFileBytes",16,cp+`cp.exec(${input});`],["maxFileNodes",5,cp+`cp.exec(${input});`],
+  ["maxOperations",20,cp+`cp.exec(${input});`+"true;".repeat(30)],
+  ["maxCalls",1,cp+`function a(x){return x;}cp.exec(a(a(${input})));`],
+  ["maxCallDepth",1,cp+`function a(x){return b(x);}function b(x){return x;}cp.exec(a(${input}));`],
+  ["maxBranches",1,cp+`if(process.env.INPUT_FLAG)cp.exec(${input});else cp.exec(${input});`],
+  ["maxFacts",1,cp+`cp.exec(${input});cp.exec(${secret});`],
+  ["maxOrigins",1,`fetch('https://example.invalid/inert',{method:'POST',body:JSON.stringify({a:${input},b:${secret}})});`]
+ ]){const r=run(source,{origin:"secret-context"},{[key]:limit});noFacts(r);assert.ok(Object.values(r.coverage.gapCounts).some(Boolean),key);}
+ const chain=Array.from({length:4},(_,i)=>`m${i}.js`),sources=Object.fromEntries(chain.map((f,i)=>[f,i===3?`module.exports=${input};`:`module.exports=require('./${chain[i+1]}');`]));
+ const references=[{from:"main.js",request:"./m0.js",target:"m0.js",kind:"cjs",status:"collected"},...chain.slice(0,-1).map((f,i)=>({from:f,request:`./${chain[i+1]}`,target:chain[i+1],kind:"cjs",status:"collected"}))];
+ const imports=run(cp+"cp.exec(require('./m0.js'));",{sources,references,formats:Object.fromEntries(chain.map(f=>[f,"cjs"]))},{maxImportDepth:1});noFacts(imports);gap(imports,"import-budget");
+ const raised=run(cp+`cp.exec(${input});`,{},{maxFacts:LIMITS.maxFacts+1});noFacts(raised);gap(raised,"invalid-limits");
+});
+
+test("core output contains only fixed/hash metadata and original citations, with no source/key/derived value",()=>{
+ const source=cp+`cp.exec('INERT_PRIVATE_PREFIX_'+${input});`,record=snapshot(source),r=analyze(record);assert.equal(r.facts.length,1);
+ const wire=JSON.stringify(r);for(const marker of [source,"INERT_PRIVATE_PREFIX_","INPUT_COMMAND","inert-metadata-default","inert configured literal"])assert.ok(!wire.includes(marker),marker);
+ for(const fact of r.facts){assert.ok(/^[a-f0-9]{64}$/.test(fact.bindingSha256));assert.ok(/^[a-f0-9]{64}$/.test(fact.metadataSHA256));assert.equal(fact.sourceFile,"main.js");assert.equal(fact.sourceLine,1);assert.equal(fact.line,1);}
+ assert.equal(r.coverage.complete,false);assert.equal(r.coverage.actualValuesResolved,false);assert.equal(r.coverage.executionObserved,false);assert.equal(r.coverage.installationAuthorized,false);assert.deepEqual(Object.keys(r.coverage.gapCounts),GAP_KINDS);
+ assert.deepEqual(analyze(record),r);assert.equal(JSON.stringify(record).includes(source),true);
+ const badHash=structuredClone(record);badHash.profiles[0].metadataSHA256=[sha("inert metadata")];const rejected=analyze(badHash);noFacts(rejected);gap(rejected,"invalid-record");
+ const badPhase=structuredClone(record);badPhase.profiles[0].roots[0].phase="PRIVATE_UNKNOWN_PHASE";const invalid=analyze(badPhase);noFacts(invalid);gap(invalid,"invalid-record");assert.ok(!JSON.stringify(invalid).includes("PRIVATE_UNKNOWN_PHASE"));
+});
+
+test("all families inspect supplied text without filesystem/network/host-env/compiler or target execution",()=>{
+ const saved=[],modules=[[require('node:fs'),['readFileSync','openSync','statSync']],[require('node:child_process'),['spawn','exec','execFile','spawnSync','execSync']],[require('node:http'),['request','get']],[require('node:https'),['request','get']],[require('node:net'),['connect','createConnection']]];
+ for(const [module,keys]of modules)for(const key of keys){saved.push([module,key,module[key]]);module[key]=()=>assert.fail('core external effect');}
+ const previousFetch=globalThis.fetch;globalThis.fetch=()=>assert.fail('core fetch');try{const r=run(cp+`cp.exec(${input});cp.execFile(${input},[]);cp.execFile('sh',['-c',${input}]);fetch('https://example.invalid/inert',{method:'POST',body:${secret}});`,{origin:"secret-context"});assert.deepEqual(new Set(roles(r)),new Set(["shell-command","executable-path","interpreter-code","request-body"]));}finally{globalThis.fetch=previousFetch;for(const [module,key,fn]of saved)module[key]=fn;}
+});
