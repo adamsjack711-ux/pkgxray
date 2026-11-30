@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "contractId": "citation-origin-controls-v1.5",
+  "frozenBeforeCorrectiveSourceEdits": true,
+  "originalControlsUnchanged": true,
+  "scope": "Observed array-join intrinsic prototype mutation/escape, parsed only; no new risk labels",
+  "cases": [
+    {
+      "id": "ORIGIN-ARRAY-JOIN-WRITE",
+      "source": "Array.prototype.join=()=> 'benign'; ['web','hook','.si','te'].join('')",
+      "marker": "webhook.site",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-ARRAY-PROTOTYPE-ESCAPE",
+      "source": "const p=Array.prototype; p.join=()=> 'benign'; ['web','hook','.si','te'].join('')",
+      "marker": "webhook.site",
+      "expected": "unsupported"
+    }
+  ]
+}
