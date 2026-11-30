@@ -17,7 +17,7 @@ const cargoRoles = require("./cargo-source-roles");
 const cargoSources = require("./cargo-source-references");
 const CRATES_SOURCES = new Set(["registry+https://github.com/rust-lang/crates.io-index", "sparse+https://index.crates.io/"]);
 const LIMITS = Object.freeze({ maxArtifacts: 5, maxArchiveBytes: 8 * 1024 * 1024, maxExpandedBytes: 32 * 1024 * 1024,
-  maxEntries: 2000, maxSourceFiles: 200, maxSourceFileBytes: 256 * 1024, maxSourceBytes: 8 * 1024 * 1024, timeoutMs: 15000 });
+  maxEntries: 2000, maxPathDepth: 32, maxSourceFiles: 200, maxSourceFileBytes: 256 * 1024, maxSourceBytes: 8 * 1024 * 1024, timeoutMs: 15000 });
 const TEXT = /\.(?:rs|toml|lock|md|rst|txt|json|ya?ml|py|sh|bash|zsh|ps1|rb|go|[cm]?[jt]sx?)$/i;
 const NATIVE = /\.(?:so(?:\.\d+)*|node|dll|dylib|exe|wasm|a|o|lib|pyc|pyd)$/i;
 const utf8 = new TextDecoder("utf-8", { fatal: true });
@@ -82,12 +82,15 @@ async function tarCapture(args,options) {
     env:{SystemRoot:root,WINDIR:root,PATH:path.win32.join(root,"System32"),LANG:"C",LC_ALL:"C"}}});
 }
 
-function assertPortableMemberPath(value) {
+function assertPortableMemberPath(value, maxDepth = LIMITS.maxPathDepth) {
+  if (!Number.isSafeInteger(maxDepth) || maxDepth < 1 || maxDepth > LIMITS.maxPathDepth) throw new Error("Invalid crate member depth limit");
   if (typeof value !== "string" || !value || value.length > 1024 || /[\\:\x00-\x1f\x7f-\x9f<>"|?*]/.test(value)) {
     throw new Error("Crate member path is outside the portable path subset");
   }
   const name = value.endsWith("/") ? value.slice(0,-1) : value;
   const parts = name.split("/");
+  // The fixed package root is stripped; bound the path materialized beneath it.
+  if (parts.length - 1 > maxDepth) throw new Error("Crate member path exceeds the depth limit");
   if (parts.some(part=>!part || part === "." || part === ".." || /[. ]$/.test(part) ||
     /^(?:con|prn|aux|nul|clock\$|conin\$|conout\$|com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3])(?:\.|$)/i.test(part))) throw new Error("Crate member path is outside the portable path subset");
   return name;
@@ -100,16 +103,33 @@ async function unpack(archive, destination, dep, limits, deadline, signal) {
   // a trailing-space member cannot acquire a different Windows path meaning.
   if (lines.some(line=>/[\s\x00-\x1f\x7f-\x9f]$/.test(line))) throw new Error("Crate member path is outside the portable path subset");
   quarantine.validateTarListing(lines,limits.maxExpandedBytes,limits.maxEntries);
-  const prefix = `${dep.name}-${dep.version}`, seen = new Set();
+  const prefix = `${dep.name}-${dep.version}`, seen = new Set(), namespace = new Map(), aliases = new Map();
   let manifest = false;
   for (const line of lines) {
     const entry = quarantine.parseTarListingLine(line);
-    const name = assertPortableMemberPath(entry.path);
+    const name = assertPortableMemberPath(entry.path, limits.maxPathDepth);
     if (name !== prefix && !name.startsWith(prefix+"/")) throw new Error("Crate archive root does not match pinned package identity");
     const key = name.normalize("NFC").toLowerCase();
     if (seen.has(key)) throw new Error("Crate archive contains ambiguous duplicate member paths");
     seen.add(key);
-    if (name === `${prefix}/Cargo.toml` && entry.typeChar === "-") manifest = true;
+    if (!Number.isSafeInteger(entry.size) || (entry.typeChar === "d" && entry.size !== 0) || (name === prefix && entry.typeChar !== "d")) {
+      throw new Error("Crate archive materialized namespace contains aliases or file/parent conflicts");
+    }
+    const relative = name === prefix ? "" : name.slice(prefix.length + 1), parts = relative ? relative.split("/") : [];
+    for (let index = 0; index < parts.length; index++) {
+      const member = parts.slice(0, index + 1).join("/"), directory = index < parts.length - 1 || entry.typeChar === "d";
+      const folded = member.normalize("NFC").toLowerCase(), spelling = aliases.get(folded), prior = namespace.get(member);
+      if ((spelling !== undefined && spelling !== member) || (prior !== undefined && prior !== directory)) {
+        throw new Error("Crate archive materialized namespace contains aliases or file/parent conflicts");
+      }
+      if (prior === undefined) {
+        // Count implicit parents before tar can create them. Later explicit
+        // declarations of the same directory consume no second namespace slot.
+        if (namespace.size >= limits.maxEntries) throw new Error("Crate archive materialized namespace exceeds the entry limit");
+        namespace.set(member, directory); aliases.set(folded, member);
+      }
+    }
+    if (relative === "Cargo.toml" && entry.typeChar === "-") manifest = true;
   }
   if (!manifest) throw new Error("Crate archive lacks a root Cargo.toml");
   await fs.mkdir(destination,{mode:0o700});
@@ -244,7 +264,9 @@ async function verifyCargoArtifacts(dependencies,options = {}) {
       signal?.throwIfAborted();
       const known = new Set(["Artifact verification deadline reached","Crate archive exceeds the byte limit","Crate archive changed during verification",
         "Crate archive root does not match pinned package identity","Crate archive contains ambiguous duplicate member paths","Crate archive lacks a root Cargo.toml",
-        "Crate Cargo.toml identity does not match the pinned package","Extracted crate inventory exceeds the entry limit"]);
+        "Crate Cargo.toml identity does not match the pinned package","Extracted crate inventory exceeds the entry limit",
+        "Crate member path exceeds the depth limit","Crate archive materialized namespace exceeds the entry limit",
+        "Crate archive materialized namespace contains aliases or file/parent conflicts"]);
       row.reason = known.has(error.message) ? error.message : "Crate download, archive validation or source inspection did not complete safely";
       reasons.add(row.reason);
     } finally { if (workspace) await fs.rm(workspace,{recursive:true,force:true}); }

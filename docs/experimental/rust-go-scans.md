@@ -310,7 +310,7 @@ Defaults and hard ceilings (trusted library callers may lower them):
 | --- | --- |
 | Artifacts | First five supported candidates; no substitution on error |
 | Compressed archive | 8 MiB each |
-| Expanded archive | 32 MiB and 2,000 entries each |
+| Expanded Cargo archive | 32 MiB; at most 2,000 explicit listing entries and 2,000 materialized files/directories including implicit parents; paths at most 32 components beneath the stripped package root (`maxPathDepth`) |
 | Collected artifact source | 200 files and 8 MiB total across the artifact phase |
 | Source file | 256 KiB; oversized files are omitted with a coverage gap |
 | Artifact phase | Shared 15-second deadline; maximum two redirects per download |

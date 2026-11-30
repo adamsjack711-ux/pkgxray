@@ -87,13 +87,13 @@ test("crate URL policy pins HTTPS origins, exact identity paths and public socke
 
 function tarBytes(entries) {
   const chunks = [];
-  for (const [name,body] of entries) {
+  for (const [name,body,type = "file"] of entries) {
     const data = Buffer.from(body),header = Buffer.alloc(512);
     if (Buffer.byteLength(name) > 100) throw Error("Fixture name too long");
     header.write(name,0,100,"utf8");header.write("0000644\0",100,8,"ascii");
     header.write("0000000\0",108,8,"ascii");header.write("0000000\0",116,8,"ascii");
     header.write(data.length.toString(8).padStart(11,"0")+"\0",124,12,"ascii");
-    header.write("00000000000\0",136,12,"ascii");header.fill(32,148,156);header[156]=48;
+    header.write("00000000000\0",136,12,"ascii");header.fill(32,148,156);header[156]=type === "directory" ? 53 : 48;
     header.write("ustar\0",257,6,"ascii");header.write("00",263,2,"ascii");
     let sum=0;for(const byte of header)sum+=byte;
     header.write(sum.toString(8).padStart(6,"0")+"\0 ",148,8,"ascii");
@@ -186,4 +186,96 @@ test("verified crate with multiline description reaches identity inspection and 
   assert.equal(result.artifacts[0].identityStatus,"matched");
   assert.equal(result.coverage.complete,true);
   assert.equal(result.sourceFiles["cargo/sample@1.2.3/Cargo.toml"],manifest);
+});
+
+async function inspectRawCargoLayout(entries, options = {}) {
+  const bytes = tarBytes(entries), cp = require('node:child_process');
+  const original = cp.ChildProcess.prototype.spawn;
+  let extractionCommands = 0;
+  cp.ChildProcess.prototype.spawn = function (settings) {
+    if (settings.args.includes('-xzf')) extractionCommands++;
+    return original.call(this, settings);
+  };
+  try {
+    const dep = { ecosystem: 'crates.io', name: 'sample', version: '1.2.3', source: 'sparse+https://index.crates.io/',
+      checksum: require('node:crypto').createHash('sha256').update(bytes).digest('hex') };
+    const result = await verifyCargoArtifacts([dep], { ...options, downloadFile: async (url, destination, config) => {
+      config.validate(url); await fs.writeFile(destination, bytes, { flag: 'wx', mode: 0o600 });
+    } });
+    return { result, extractionCommands };
+  } finally { cp.ChildProcess.prototype.spawn = original; }
+}
+
+test('Cargo materialized entry budget includes implicit directories before extraction', async () => {
+  const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
+  const entries = [[prefix + '/Cargo.toml', manifest], [prefix + '/a/b/payload.rs', '// inert\n']];
+  const { result, extractionCommands } = await inspectRawCargoLayout(entries, { maxEntries: 3 });
+  assert.equal(extractionCommands, 0);
+  assert.equal(result.artifacts[0].checksumStatus, 'verified');
+  assert.equal(result.artifacts[0].sourceStatus, 'not-inspected');
+  assert.equal(result.artifacts[0].status, 'review');
+  assert.match(result.artifacts[0].reason, /materialized namespace exceeds the entry limit/);
+  assert.equal(result.coverage.complete, false);
+  assert.deepEqual(Object.keys(result.sourceFiles), []);
+});
+
+test('Cargo fixed and reduced path depths are checked before extraction', async () => {
+  const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
+  assert.equal(LIMITS.maxPathDepth, 32);
+  for (const [relative, options] of [['a/b/payload.rs', { maxPathDepth: 2 }], ['a/'.repeat(32) + 'x.rs', {}]]) {
+    const { result, extractionCommands } = await inspectRawCargoLayout([[prefix + '/Cargo.toml', manifest], [prefix + '/' + relative, '// inert\n']], options);
+    assert.equal(extractionCommands, 0);
+    assert.match(result.artifacts[0].reason, /path exceeds the depth limit/);
+    assert.equal(result.coverage.limits.maxPathDepth, options.maxPathDepth || 32);
+    assert.equal(result.coverage.complete, false);
+    assert.deepEqual(Object.keys(result.sourceFiles), []);
+  }
+});
+
+test('Cargo implicit and explicit namespace aliases and file parents fail before extraction', async () => {
+  const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
+  const layouts = [
+    [['A/x.rs', '// inert'], ['a/y.rs', '// inert']],
+    [['A/', '', 'directory'], ['a/x.rs', '// inert']],
+    [['a/x.rs', '// inert'], ['A/', '', 'directory']],
+    [['parent', '// inert'], ['parent/child.rs', '// inert']],
+    [['parent/child.rs', '// inert'], ['parent', '// inert']],
+    [['parent/', '', 'directory'], ['parent', '// inert']]
+  ];
+  for (const layout of layouts) {
+    const entries = [[prefix + '/Cargo.toml', manifest], ...layout.map(([relative, text, type]) => [prefix + '/' + relative, text, type])];
+    const { result, extractionCommands } = await inspectRawCargoLayout(entries);
+    assert.equal(extractionCommands, 0, JSON.stringify(layout));
+    assert.equal(result.artifacts[0].sourceStatus, 'not-inspected');
+    assert.equal(result.artifacts[0].status, 'review');
+    assert.match(result.artifacts[0].reason, /aliases or file\/parent conflicts|ambiguous duplicate member paths/);
+    assert.equal(result.coverage.complete, false);
+    assert.deepEqual(Object.keys(result.sourceFiles), []);
+  }
+});
+
+test('Cargo Unicode parent aliases or escaped listings are refused before extraction', async () => {
+  const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
+  const { result, extractionCommands } = await inspectRawCargoLayout([[prefix + '/Cargo.toml', manifest],
+    [prefix + '/e\u0301/x.rs', '// inert'], [prefix + '/\u00e9/y.rs', '// inert']]);
+  // The trusted tar may escape Unicode under its pinned C locale. An
+  // unsupported listing or a raw NFC alias must both fail before extraction.
+  assert.equal(extractionCommands, 0);
+  assert.equal(result.artifacts[0].status, 'review');
+  assert.equal(result.artifacts[0].sourceStatus, 'not-inspected');
+  assert.equal(result.coverage.complete, false);
+  assert.deepEqual(Object.keys(result.sourceFiles), []);
+});
+
+test('Cargo ordinary nested namespace and matching explicit parents share one entry budget', async () => {
+  const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
+  for (const parents of [[], [[prefix + '/a/', '', 'directory'], [prefix + '/a/b/', '', 'directory']]]) {
+    const entries = [[prefix + '/Cargo.toml', manifest], [prefix + '/a/b/payload.rs', '// inert\n'], ...parents];
+    const { result, extractionCommands } = await inspectRawCargoLayout(entries, { maxEntries: 4, maxPathDepth: 3 });
+    assert.equal(extractionCommands, 1);
+    assert.equal(result.coverage.complete, true);
+    assert.equal(result.artifacts[0].status, 'verified');
+    assert.equal(result.artifacts[0].sourceCoverage.inventoryEntries, 4);
+    assert.equal(result.sourceFiles['cargo/sample@1.2.3/a/b/payload.rs'], '// inert\n');
+  }
 });
