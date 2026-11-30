@@ -6,6 +6,8 @@ const crypto = require("node:crypto");
 const LIMITS = Object.freeze({ maxCommitBytes: 256 * 1024, maxTreeBytes: 256 * 1024, maxTrees: 128, maxProofBytes: 4 * 1024 * 1024,
   maxEntries: 2000, maxExpandedEntries: 4000, maxDepth: 32, maxSelectedPaths: 100, maxSourceBytes: 4 * 1024 * 1024, maxSelectedBytes: 8 * 1024 * 1024, maxPathBytes: 4096 });
 const OID = /^[0-9a-f]{40}$/;
+// Only actual successful verifier return objects carry private selected identities.
+const VERIFIED_SELECTIONS = new WeakMap();
 function fail(reason) { const error = new Error(`GIT_PROOF_${reason}`); error.code = error.message; throw error; }
 function shape(value, keys) {
   if (!value || Object.getPrototypeOf(value) !== Object.prototype || Object.keys(value).length !== keys.length ||
@@ -127,7 +129,7 @@ function verifyGitObjectProof(options = {}) {
     selected = keys.map(key => { const descriptor = Object.getOwnPropertyDescriptor(selectedSources, key); if (!Object.hasOwn(descriptor, "value")) fail("SCHEMA"); return [key, descriptor.value]; });
   }
   if (!selected.length) fail("EMPTY_SELECTION");
-  let selectedBytes = 0; const selectedNames = new Set();
+  let selectedBytes = 0; const selectedNames = new Set(), identities = new Map();
   for (const [file, value] of selected) {
     if (!sourcePath(file)) fail("PATH");
     if (selectedNames.has(file.toLowerCase())) fail("DUPLICATE_PATH"); selectedNames.add(file.toLowerCase());
@@ -140,9 +142,18 @@ function verifyGitObjectProof(options = {}) {
       current = entry.oid;
     }
     if (objectId("blob", bytes) !== entry.oid) fail("BLOB_HASH");
+    identities.set(file, Object.freeze({ revision: expectedRevision, blobOid: entry.oid, bytes: bytes.length, sha256: crypto.createHash("sha256").update(bytes).digest("hex") }));
   }
-  return { revision: expectedRevision, rootTreeOid, selectedPathsVerified: true, treeInventoryComplete: missing.size === 0,
+  const result = { revision: expectedRevision, rootTreeOid, selectedPathsVerified: true, treeInventoryComplete: missing.size === 0,
     wholeRepositoryVerified: false, publisherAuthenticated: false, selectedPathCount: selected.length, selectedBytes, verifiedTreeCount: trees.size, missingTreeCount: missing.size };
+  VERIFIED_SELECTIONS.set(result, identities); return result;
+}
+function getVerifiedGitSourceIdentity(result, file, exactSource) {
+  const identity = VERIFIED_SELECTIONS.get(result)?.get(file);
+  if (!identity) return undefined;
+  let bytes; try { bytes = sourceBytes(exactSource); } catch { return undefined; }
+  if (bytes.length !== identity.bytes || crypto.createHash("sha256").update(bytes).digest("hex") !== identity.sha256) return undefined;
+  return identity;
 }
 function publicGitObjectIntegrity(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
@@ -159,4 +170,4 @@ function publicGitObjectIntegrity(value) {
     treeInventoryComplete: value.treeInventoryComplete === true && value.selectedPathsVerified === true && consistent && missingTreeCount === 0,
     wholeRepositoryVerified: false, publisherAuthenticated: false, selectedPathCount, selectedBytes, verifiedTreeCount, missingTreeCount };
 }
-module.exports = { verifyGitObjectProof, prepareGitObjectProof, publicGitObjectIntegrity, LIMITS };
+module.exports = { verifyGitObjectProof, prepareGitObjectProof, getVerifiedGitSourceIdentity, publicGitObjectIntegrity, LIMITS };

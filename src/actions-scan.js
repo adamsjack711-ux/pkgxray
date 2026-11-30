@@ -264,7 +264,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
   }
   async function read(relative, kind) {
     const role=kind==="action"?"action":kind==="workflow"?"workflow":null;
-    if(role&&state.metadataRoles.has(relative)&&state.metadataRoles.get(relative)!==role)throw new Error("Dual workflow/action metadata role is unresolved");
+    if(role&&state.metadataRoles.has(relative)&&state.metadataRoles.get(relative)!==role){state.ambiguousMetadataFiles.add(relative);throw new Error("Dual workflow/action metadata role is unresolved");}
     if (Object.hasOwn(sourceFiles, relative)) { if (["javascript","composite-node"].includes(kind)) state.runtimeFiles.add(relative); return true; }
     if (Object.hasOwn(state.largeSourceFiles || {}, relative)) return "large-staged";
     const absolute = await regular(relative);
@@ -288,12 +288,12 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
       if (bytes.includes(0)) throw new Error("binary local source is unsupported");
       const content = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       if (large) {
-        state.largeSourceFiles[relative] = content;
+        state.largeSourceFiles[relative] = content; state.completeSourceFiles.add(relative);
         state.largeBytes += count;
         state.largeEntries.push({ file: relative, bytes: count, sha256: require("node:crypto").createHash("sha256").update(bytes).digest("hex"), status: "staged" });
         return "large-staged";
       }
-      sourceFiles[relative] = content;
+      sourceFiles[relative] = content; state.completeSourceFiles.add(relative);
       state.totalBytes += count;
       if(role)state.metadataRoles.set(relative,role);
       if (["javascript","composite-node"].includes(kind)) state.runtimeFiles.add(relative);
@@ -481,6 +481,9 @@ async function scanGithubActions(projectPath, options = {}) {
   if ((options.expectedGitRevision === undefined) !== (options.gitObjectProof === undefined)) throw new Error("Actions Git verification requires both expectedGitRevision and gitObjectProof");
   if (options.expectedGitRevision !== undefined && (typeof options.expectedGitRevision !== "string" || !/^[a-f0-9]{40}$/.test(options.expectedGitRevision))) throw new Error("Actions expectedGitRevision must be a full lowercase Git SHA-1");
   if (options.largeEntrypointOptions !== undefined && options.inspectLargeEntrypoints !== true) throw new Error("largeEntrypointOptions requires inspectLargeEntrypoints");
+  if ((options.expectedActionGitRevision === undefined) !== (options.actionGitObjectProof === undefined)) throw new Error("Actions selected-source verification requires both expectedActionGitRevision and actionGitObjectProof");
+  const expectedActionGitRevision = options.expectedActionGitRevision;
+  const actionProof = options.actionGitObjectProof === undefined ? null : require("./git-object-proof").prepareGitObjectProof({ expectedRevision: expectedActionGitRevision, proof: options.actionGitObjectProof }).proof;
   const largeLimits = options.inspectLargeEntrypoints ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
   const limits = { ...DEFAULT_LIMITS };
   for (const key of Object.keys(limits)) if (options[key] !== undefined) {
@@ -535,7 +538,7 @@ async function scanGithubActions(projectPath, options = {}) {
     reasons.push(error.code === "ENOENT" ? "No .github/workflows directory found" : "Workflow directory or file could not be read safely");
   }
   if (sourceContext==="workspace"&&!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
-  const state = { totalBytes, skippedFiles, reasons, sourceContext, workspaceRelativeReferencesUnresolved:0, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [] };
+  const state = { totalBytes, skippedFiles, reasons, sourceContext, workspaceRelativeReferencesUnresolved:0, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [], completeSourceFiles:new Set(Object.keys(sourceFiles)), truncatedSourceFiles:new Set(), ambiguousMetadataFiles:new Set(), inputModuleSources:new Map() };
   const localReferences = await collectLocalActions(root, sourceFiles, limits, state, options.signal);
   // Trusted in-process proof inputs, never discovered in an audited project.
   // Check the exact captured text before classification, workers or Jev. This
@@ -547,6 +550,22 @@ async function scanGithubActions(projectPath, options = {}) {
       selectedSources: Object.assign(Object.create(null), sourceFiles, state.largeSourceFiles)
     })
   };
+  const inputBindings = require("./actions-input-bindings");
+  const capture = { sourceFiles:Object.assign(Object.create(null),sourceFiles,state.largeSourceFiles), metadataRoles:state.metadataRoles,
+    runtimeReferences:localReferences, localReferences, moduleSources:state.inputModuleSources, completeSourceFiles:state.completeSourceFiles,
+    truncatedSourceFiles:state.truncatedSourceFiles, ambiguousMetadataFiles:state.ambiguousMetadataFiles, sourceContext };
+  let verifiedActionGitResult, actionInputIntegrity;
+  if (actionProof) {
+    const selectedSources = inputBindings.selectedActionSources(capture);
+    const metadata = new Set([...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file).filter(file=>Object.hasOwn(selectedSources,file)));
+    const runtime = new Set(localReferences.filter(ref=>["javascript","composite-node"].includes(ref.kind)&&ref.status==="collected"&&Object.hasOwn(selectedSources,ref.target)&&!metadata.has(ref.target)).map(ref=>ref.target));
+    if (!runtime.size) { const error=new Error("ACTIONS_INPUT_EMPTY_JS_SELECTION");error.code=error.message;throw error; }
+    verifiedActionGitResult = require("./git-object-proof").verifyGitObjectProof({expectedRevision:expectedActionGitRevision,proof:actionProof,selectedSources});
+    actionInputIntegrity = inputBindings.publicActionInputIntegrity({requested:true,...verifiedActionGitResult,metadataFiles:metadata.size,runtimeFiles:runtime.size,importFiles:Object.keys(selectedSources).length-metadata.size-runtime.size});
+  }
+  let actionInputContext;
+  try { actionInputContext=inputBindings.createCollectedActionContext({...capture,verifiedActionGitResult}); }
+  catch(error) { if (typeof error.code!=="string" || !error.code.startsWith("ACTIONS_INPUT_"))throw error; }
   let largeInspection;
   if (largeLimits) {
     largeInspection = await require("./actions-large-entrypoints").inspectLargeSources(state.largeSourceFiles,{limits:largeLimits,signal:options.signal});
@@ -565,7 +584,7 @@ async function scanGithubActions(projectPath, options = {}) {
   const result = inspectGithubActions(sourceFiles, { complete: false, scannedFiles: Object.keys(sourceFiles).length, skippedFiles: state.skippedFiles, scannedBytes: state.totalBytes, reasons: state.reasons, runtimeFiles:[...state.runtimeFiles],
     sourceContext,workspaceRelativeReferencesUnresolved:state.workspaceRelativeReferencesUnresolved,sourceLimits:{...limits},
     actionFiles:[...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file),workflowFiles:[...state.metadataRoles].filter(([,role])=>role==="workflow").map(([file])=>file),localReferences,
-    ...(gitObjectIntegrity ? { gitObjectIntegrity } : {}) });
+    ...(gitObjectIntegrity ? { gitObjectIntegrity } : {}), ...(actionInputIntegrity ? { actionInputIntegrity } : {}) });
   if (largeLimits) {
     const completed = largeInspection.status === "completed";
     result.sourceCoverage.largeEntrypoints = { requested:true, limits:largeLimits, status:largeInspection.status,
@@ -589,6 +608,7 @@ async function scanGithubActions(projectPath, options = {}) {
     result.report.summary = `Experimental GitHub Actions scan: ${result.report.verdict.toUpperCase()}; large-entrypoint mode ${largeInspection.status}. Runtime behavior and references require review.`;
     result.assessment.authorization = authorizationFor(result.report,{sourceCoverage:result.sourceCoverage});
   }
+  if (actionInputContext) inputBindings.rememberActionInputContext(result,actionInputContext);
   if (options.jevReview) {
     const { reviewWithJev } = require("./jev-review");
     result.jevReview = await reviewWithJev({ sourceFiles, sourceCoverage: result.sourceCoverage }, result.report,

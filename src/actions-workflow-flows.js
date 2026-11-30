@@ -129,6 +129,16 @@ function command(node) {
   if (target === null || (interpreter === "node" ? !/\.[cm]?js$/.test(target) : interpreter === "python3" ? !/\.py$/.test(target) : !/\.(?:sh|bash)$/.test(target))) return null;
   return { path: target, interpreter };
 }
+function validWorkflowDescription(node) { return ["scalar", "block"].includes(node?.kind) && typeof node.value === "string"; }
+function validWorkflowIdentifier(value) { return typeof value === "string" && /^[A-Za-z_][A-Za-z0-9_-]*$/.test(value); }
+function validWorkflowStepIds(items) {
+  if (!Array.isArray(items)) return false;
+  const ids = new Set();
+  for (const item of items) if (item.fields.has("id")) {
+    const id = plain(item.fields.get("id")); if (!validWorkflowIdentifier(id) || ids.has(id)) return false; ids.add(id);
+  }
+  return true;
+}
 function inspectWorkflowFlow(file, text) {
   const gaps = new Set(), matches = []; let jobs = 0, steps = 0;
   const result = status => ({ status, matches, jobs, steps, gaps: [...gaps] });
@@ -140,7 +150,7 @@ function inspectWorkflowFlow(file, text) {
     if (!targetEvent) { gaps.add("unsupported-event"); return result("analyzed"); }
     const jobNodes = root.get("jobs"); if (!plainMap(jobNodes)) stop("yaml-subset");
     if (jobNodes.children.size > LIMITS.maxJobs) stop("budget");
-    if ([...jobNodes.children.keys()].some(name => !/^[A-Za-z_][A-Za-z0-9_-]*$/.test(name))) stop("job-context");
+    if ([...jobNodes.children.keys()].some(name => !validWorkflowIdentifier(name))) stop("job-context");
     if (root.has("permissions") && !permissions(root.get("permissions"))) stop("permission-context");
     for (const job of jobNodes.children.values()) {
       jobs++;
@@ -151,13 +161,7 @@ function inspectWorkflowFlow(file, text) {
       if (!permission) { gaps.add("permission-context"); continue; }
       const sequence = fields.get("steps"); if (sequence?.kind !== "map" || !Array.isArray(sequence.children)) { gaps.add("job-context"); continue; }
       if (steps + sequence.children.length > LIMITS.maxSteps) stop("budget");
-      const ids = new Set(); let invalidId = false;
-      for (const item of sequence.children) if (item.fields.has("id")) {
-        const id = plain(item.fields.get("id"));
-        if (!/^[A-Za-z_][A-Za-z0-9_-]*$/.test(id || "") || ids.has(id)) invalidId = true;
-        ids.add(id);
-      }
-      if (invalidId) { gaps.add("job-context"); continue; }
+      if (!validWorkflowStepIds(sequence.children)) { gaps.add("job-context"); continue; }
       let source = null;
       for (const item of sequence.children) {
         steps++; const step = item.fields;
@@ -209,4 +213,4 @@ function publicWorkflowFlowCoverage(value) {
   return { complete: false, scope: "workflow-checkout-execution-request-graph", filesRead: count(value.filesRead, LIMITS.maxFiles), bytesRead: count(value.bytesRead, LIMITS.maxTotalBytes), jobsExamined: count(value.jobsExamined, LIMITS.maxFiles * LIMITS.maxJobs), stepsExamined: count(value.stepsExamined, LIMITS.maxFiles * LIMITS.maxSteps), matchedChains: count(value.matchedChains, LIMITS.maxFacts),
     statusCounts: Object.fromEntries(["matched", "analyzed", "abstained", "excluded", "budget"].map(key => [key, count(value.statusCounts?.[key], key === "excluded" || key === "budget" ? Number.MAX_SAFE_INTEGER : LIMITS.maxFiles)])), gapCounts: Object.fromEntries(GAPS.map(key => [key, count(value.gapCounts?.[key], Number.MAX_SAFE_INTEGER)])), limits: { ...LIMITS }, actualGrantsResolved: false, requestedSourceBytesVerified: false, conditionsResolved: false, executionObserved: false };
 }
-module.exports = { inspectWorkflowFlow, inspectWorkflowFlows, publicWorkflowFlowCoverage, LIMITS };
+module.exports = { inspectWorkflowFlow, inspectWorkflowFlows, publicWorkflowFlowCoverage, readActionsMappingSubset: parse, readConfiguredPermissionRequest: permissions, validWorkflowIdentifier, validWorkflowStepIds, validWorkflowDescription, LIMITS };

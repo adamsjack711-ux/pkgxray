@@ -119,3 +119,15 @@ test("ordinary at-sign tree and selected path segments support scoped namespaces
   for (const name of ["@scope:pkg", "@scope\\pkg", "@scope%2fpkg", "@scope?pkg", "@scope pkg", "@scope\npkg", "@scope.", ".git", "..", "@scope/../pkg"]) reject(fixture({ rootEntries: [["100644", name, fixture().blob]] }), "PATH");
   reject(fixture({ rootEntries: [["100644", "@Scope", fixture().blob], ["100644", "@scope", fixture().blob]] }), "DUPLICATE_PATH");
 });
+test("only actual successful verifier objects carry immutable selected identities; JSON and public mutation cannot promote authority", () => {
+  const { getVerifiedGitSourceIdentity } = require("../src/git-object-proof"), f = fixture(), result = verify(f);
+  const identity = getVerifiedGitSourceIdentity(result, "dist/main.js", f.body);
+  assert.equal(identity.revision, f.expectedRevision); assert.equal(identity.blobOid, f.blob); assert.equal(Object.isFrozen(identity), true);
+  assert.equal(getVerifiedGitSourceIdentity(JSON.parse(JSON.stringify(result)), "dist/main.js", f.body), undefined);
+  assert.equal(getVerifiedGitSourceIdentity({ ...result }, "dist/main.js", f.body), undefined);
+  assert.equal(getVerifiedGitSourceIdentity(result, "dist/main.js", "different source"), undefined);
+  result.revision = "0".repeat(40); result.selectedPathsVerified = false;
+  assert.equal(getVerifiedGitSourceIdentity(result, "dist/main.js", f.body), identity);
+  assert.equal(identity.revision, f.expectedRevision);
+  assert.equal(getVerifiedGitSourceIdentity(result, "missing.js", f.body), undefined);
+});
