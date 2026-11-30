@@ -250,15 +250,12 @@ async function prepare(options) {
       // signed or used by any authorization branch.
       if (options.jev) {
         try {
-          const sourceFiles = {};
-          for (const f of [{ file: "README.md" }, ...(scan.report?.findings || [])].slice(0, 8)) {
-            if (typeof f.file !== "string" || f.file.includes("..") || path.isAbsolute(f.file)) continue;
-            const file = path.join(scan.stagedPath, f.file);
-            try { const stat = await fs.lstat(file); if (stat.isFile() && stat.size <= 65536) sourceFiles[f.file] = await fs.readFile(file, "utf8"); } catch {}
-          }
-          const result = await require("./bundle-advice").advice({ sourceFiles }, scan.report || {}, { ...options.jevOptions, optIn: true });
+          const input = await require("./bundle-advice-source").collectAdviceSource(scan);
+          const result = await require("./bundle-advice").advice(input, scan.report || {}, { ...options.jevOptions, optIn: true });
           options.onAdvice?.(result);
-        } catch { options.onAdvice?.({ reason: "ADVISORY_ONLY", status: "unavailable" }); }
+        } catch { options.onAdvice?.({ reason: "ADVISORY_ONLY", advisoryOnly: true, status: "unavailable",
+          scope: { kind: "bundle-prefilter", packageCoverageComplete: false, inventoryAccounting: "unavailable" },
+          selection: { state: "unavailable", packageCoverageComplete: false, completedSelection: false, sensitiveDetectionComplete: false } }); }
       }
       await fs.copyFile(`${scan.stagedPath}.tgz`, path.join(output, "archives", `${d.archiveSha256}.tgz`));
       dependencies.push(d);

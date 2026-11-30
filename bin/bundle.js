@@ -40,8 +40,8 @@ async function execute(argv) {
   // Advisory output is explicitly requested, separate from signed/exported and
   // authorization records. The adapter supplies grounded references, no snippets.
   options.onAdvice = advisory => {
-    const { reason, status, model, requests, references, classifications } = advisory;
-    process.stderr.write(JSON.stringify({ advisoryOnly: true, reason, status, model, requests, references, classifications }) + "\n");
+    const { reason, status, model, requests, references, classifications, selection, scope } = advisory;
+    process.stderr.write(JSON.stringify({ advisoryOnly: true, reason, status, model, requests, references, classifications, selection, scope }) + "\n");
   };
   const decisions = [];
   // Establish durable, non-symlink audit output before acquiring/installing.

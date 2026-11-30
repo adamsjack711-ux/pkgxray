@@ -2,7 +2,20 @@
 const { reviewWithJev, operatorApiKey, MODEL } = require("./jev-review");
 const { redact } = require("./jev-redaction");
 const { createHash } = require("node:crypto");
+const { publicScope } = require("./bundle-advice-source");
 const pathHash = text => createHash("sha256").update(text).digest("hex");
+function selectionSummary(review) {
+  const selected = review.selection || {};
+  const result = { state: "selected", meaning: "planned-local-selection-not-completed-package-review",
+    packageCoverageComplete: false, completedSelection: review.status === "completed", sensitiveDetectionComplete: false };
+  for (const key of ["version", "excerpts", "sampledBytes", "coveredBytes", "sourceBytes", "omittedBytes", "omittedFiles",
+    "omittedRanges", "excludedFiles", "excludedBytes", "redactedExcerpts", "coverageFilesOmitted"]) {
+    if (Number.isSafeInteger(selected[key]) && selected[key] >= 0) result[key] = selected[key];
+  }
+  result.truncated = selected.truncated === true;
+  result.sourceCoverageComplete = typeof selected.sourceCoverageComplete === "boolean" ? selected.sourceCoverageComplete : null;
+  return result;
+}
 function references(input, report, { secrets = [] } = {}) {
   const found = [];
   for (const f of report.findings || []) {
@@ -28,8 +41,10 @@ function references(input, report, { secrets = [] } = {}) {
 async function advice(input, report, options = {}) {
   const key = options.apiKey ?? operatorApiKey();
   const secrets = typeof key === "string" && key.trim() ? [key.trim()] : [];
-  const base = { reason: "ADVISORY_ONLY", advisoryOnly: true, references: references(input, report, { secrets }) };
-  if (!options.optIn) return { ...base, status: "off", requests: 0 };
+  const base = { reason: "ADVISORY_ONLY", advisoryOnly: true, references: references(input, report, { secrets }),
+    scope: publicScope(input.advisoryScope) };
+  if (!options.optIn) return { ...base, status: "off", requests: 0,
+    selection: { state: "not-requested", packageCoverageComplete: false, completedSelection: false, sensitiveDetectionComplete: false } };
   let requests = 0;
   const transport = options.request || require("./http-client").requestJson;
   const review = await reviewWithJev(input, report, { apiKey: key, request: async (url, opts) => {
@@ -40,7 +55,7 @@ async function advice(input, report, options = {}) {
         Object.values(response.answers || {}).some(a => Object.keys(a).some(k => !["type","noul"].includes(k)))) throw new Error("Unsupported model claim");
     return response;
   } });
-  return { ...base, status: review.status, requests, model: MODEL,
+  return { ...base, status: review.status, requests, model: MODEL, selection: selectionSummary(review),
     classifications: (review.results || []).map(r => ({ file: r.file, filePathSha256: r.filePathSha256, fileNameRedacted: r.fileNameRedacted, startLine: r.startLine, probability: r.promptInjectionProbability })) };
 }
 module.exports = { advice, redact, references };

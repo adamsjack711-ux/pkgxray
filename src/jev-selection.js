@@ -73,8 +73,28 @@ function selectExcerpts(input, report = {}, { secrets = [] } = {}) {
   };
   // Fair first pass: one prioritized window per file before any file consumes
   // the remainder with extra head/tail windows.
-  for (const entry of entries) {
-    add(entry, candidate(entry.file, entry.signals[0]?.offset ?? 0, entry.signals.length ? "instruction-hint" : flagged.has(entry.file.path) ? "static-finding-file" : "file-head"));
+  const firstSpan = entry => candidate(entry.file, entry.signals[0]?.offset ?? 0,
+    entry.signals.length ? "instruction-hint" : flagged.has(entry.file.path) ? "static-finding-file" : "file-head");
+  // Within a priority class, spend scarce slots on distinct wire text first.
+  // This is scheduling, not classification reuse: deferred files still need
+  // their own request and otherwise retain empty selectedRanges below.
+  for (let at = 0; at < entries.length && selected.length < MAX_EXCERPTS;) {
+    const rank = priority(entries[at]), seen = new Set(), deferred = [];
+    let end = at;
+    while (end < entries.length && priority(entries[end]) === rank) end++;
+    for (let i = at; i < end && selected.length < MAX_EXCERPTS; i++) {
+      const entry = entries[i];
+      if (entry.sensitive) continue;
+      const span = firstSpan(entry), wireText = redact(span.text, { secrets });
+      if (seen.has(wireText)) deferred.push(entry);
+      else { add(entry, span); seen.add(wireText); }
+    }
+    // Do not promote a lower-priority file over a stronger duplicate.
+    for (const entry of deferred) {
+      if (selected.length >= MAX_EXCERPTS) break;
+      add(entry, firstSpan(entry));
+    }
+    at = end;
   }
   for (const entry of entries) {
     for (const signal of entry.signals.slice(1)) add(entry, candidate(entry.file, signal.offset, "instruction-hint"));
@@ -117,7 +137,7 @@ function selectExcerpts(input, report = {}, { secrets = [] } = {}) {
       selectionReason: span.reason, text };
   });
   const sourceBytes = files.reduce((n, f) => n + Buffer.byteLength(f.content), 0);
-  return { excerpts, selection: { version: 3, excerpts: excerpts.length,
+  return { excerpts, selection: { version: 3, strategy: "same-priority-distinct-wire-text-first-v1", excerpts: excerpts.length,
     sampledBytes: excerpts.reduce((n, e) => n + Buffer.byteLength(e.text), 0), coveredBytes, sourceBytes,
     coverageMeaning: "original-source-coordinate-coverage; selected text may be redacted",
     redactedExcerpts: excerpts.filter(e => e.textRedacted).length,
