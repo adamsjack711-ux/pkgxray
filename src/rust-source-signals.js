@@ -7,7 +7,7 @@ const LIMITS=Object.freeze({maxFiles:128,maxTotalBytes:4*1024*1024,maxFileBytes:
 const SCOPE="rust-typed-immutable-stdlib-stdout-subset";
 const LEGACY_SCOPE="rust-whole-environment-stdlib-debug-stdout-literal-subset";
 function stop(code){const error=new Error(code);error.sourceCode=code;throw error;}
-function excluded(file){return typeof file!=="string"||file.length>4096||!file.endsWith(".rs")||/(?:^|\/)(?:[._][^/]*|tests?|testdata|examples?|docs?|vendor|node_modules)(?:\/|$)/i.test(file);}
+function excluded(file,custom=false){return typeof file!=="string"||file.length>4096||(!custom&&!file.endsWith(".rs"))||/(?:^|\/)(?:[._][^/]*|tests?|testdata|examples?|docs?|vendor|node_modules)(?:\/|$)/i.test(file);}
 function lex(text){
   if(/[\0\ufeff]/.test(text))stop("unsupported-character");
   const tokens=[];let at=0,line=1;
@@ -41,14 +41,14 @@ function lex(text){
       if(!closed)stop("unsupported-string");emit("string",value,start,startLine);continue;
     }
     if(/[A-Za-z_]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!"))at++;emit("id",text.slice(start,at),start);continue;}
-    if(text.startsWith("::",at)){emit("punct","::");at+=2;continue;}
-    if("(){}<>_.,;=!".includes(c)){emit("punct",c);at++;continue;}
+    if(text.startsWith("::",at)||text.startsWith("->",at)){emit("punct",text.slice(at,at+2));at+=2;continue;}
+    if("(){}<>_.,;=!#[]:".includes(c)){emit("punct",c);at++;continue;}
     stop("unsupported-syntax");
   }
   return tokens;
 }
 const RESERVED=new Set("as async await break const continue crate dyn else enum extern false fn for gen if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while yield try abstract become box do final macro override priv typeof unsized virtual".split(" "));
-function read(tokens){
+function read(tokens,profile){
   let at=0,statements=0;
   const locals=new Map();
   const peek=()=>tokens[at],take=value=>{if(peek()?.value!==value||peek()?.kind==="string")stop("unsupported-syntax");return tokens[at++];};
@@ -75,6 +75,7 @@ function read(tokens){
     }else{
       const name=identifier(),binding=locals.get(name);
       if(!binding||binding.moved)stop("unavailable-binding");
+      if(binding.value.type==="macro-input")stop("unsupported-macro-input-use");
       // The supported methods consume their receiver. Formatting the final
       // value borrows it; literal &str bindings are Copy, owned values are not.
       if(binding.value.type!=="literal"&&(mode==="move"||peek()?.value==="."))binding.moved=true;
@@ -92,7 +93,16 @@ function read(tokens){
     }
     return value;
   }
-  sequence(["fn","main","(",")","{"]);
+  let entrypointRole,input;
+  const macro=profile?.role==="cargo-proc-macro-function"&&peek()?.value==="extern";
+  if(macro){
+    sequence(["extern","crate","proc_macro",";"]);
+    sequence(["#","[","proc_macro","]","pub","fn"]);const name=identifier();
+    if(["std","proc_macro"].includes(name))stop("unsupported-macro-signature");
+    take("(");input=identifier();if(["std","proc_macro",name].includes(input))stop("unsupported-macro-signature");
+    sequence([":","::","proc_macro","::","TokenStream",")","->","::","proc_macro","::","TokenStream","{"]);
+    locals.set(input,{value:{type:"macro-input"},moved:false});entrypointRole="cargo-proc-macro-function";
+  }else{sequence(["fn","main","(",")","{"]);if(profile?.role==="cargo-build-main")entrypointRole="cargo-build-main";}
   while(peek()?.value==="let"){
     statement();take("let");const name=identifier();
     if(locals.has(name))stop("shadowed-binding");
@@ -100,33 +110,41 @@ function read(tokens){
   }
   statement();const start=peek();sequence(["::","std","::","println","!","("]);
   const format=literal();if(!["{}","{:?}"].includes(format))stop("unsupported-format");take(",");
-  const output=expression("borrow");sequence([")",";","}"]);
+  const output=expression("borrow");sequence([")",";"]);
+  if(macro){take(input);if(locals.get(input)?.moved)stop("unavailable-binding");}take("}");
   if(at!==tokens.length)stop("unsupported-syntax");
   if(!["literal","file-string","environment-vector"].includes(output.type)||(format==="{}"&&output.type==="environment-vector"))stop("unsupported-format-type");
-  if(output.type==="literal")return [];
+  if(output.type==="literal")return {matches:[],entrypointRole};
   const match={line:start.line,index:start.index};
   if(output.type==="file-string")Object.assign(match,{sourceKind:"stdlib-file-text",pathnameSha256:output.pathnameSha256});
-  return [match];
+  if(entrypointRole)Object.assign(match,{declaredSourceRole:entrypointRole,sourceSHA256:profile.sourceSHA256,manifestSHA256:profile.manifestSHA256});
+  return {matches:[match],entrypointRole};
 }
-function inspectRustSource(file,content){
-  if(excluded(file))return{status:"excluded",matches:[]};
+function inspectRustSource(file,content,profile){
+  const candidate=profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role);
+  if(excluded(file,candidate))return{status:"excluded",matches:[]};
   if(typeof content!=="string")return{status:"abstained",reason:"unsupported-source",matches:[]};
   if(content.length>LIMITS.maxFileBytes||Buffer.byteLength(content)>LIMITS.maxFileBytes)return{status:"budget",matches:[]};
-  try{const matches=read(lex(content));return{status:matches.length?"matched":"analyzed",matches};}
+  const verified=candidate&&/^[a-f0-9]{64}$/.test(profile.manifestSHA256||"")&&crypto.createHash("sha256").update(content).digest("hex")===profile.sourceSHA256;
+  if(!verified&&!file.endsWith(".rs"))return{status:"excluded",matches:[]};
+  try{const {matches,entrypointRole}=read(lex(content),verified?profile:null);return{status:matches.length?"matched":"analyzed",matches,...(entrypointRole?{entrypointRole}:{})};}
   catch(error){if(!error.sourceCode)throw error;return{status:error.sourceCode.endsWith("budget")?"budget":"abstained",reason:error.sourceCode,matches:[]};}
 }
-function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set()){
+function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set(),profiles=new Map()){
   const matches=[],counts={matched:0,analyzed:0,abstained:0,excluded:0,budget:0};let files=0,bytes=0,truncatedFilesExcluded=0;
   // Source map enumeration is bounded by the existing collector. These ceilings
   // bound selected signal reads, independently of collection coverage.
   for(const[file,content]of Object.entries(sourceFiles).sort(([a],[b])=>a.localeCompare(b))){
-    if(excluded(file)){counts.excluded++;continue;}
-    if(truncatedSourcePaths.has(file)){counts.budget++;truncatedFilesExcluded++;continue;}
-    if(typeof content!=="string"){counts.abstained++;continue;}
-    if(content.length>LIMITS.maxFileBytes){counts.budget++;continue;}
+    const profile=profiles instanceof Map?profiles.get(file):null;
+    const flow=status=>{if(profile?.reference?.status==="collected")profile.reference.flowStatus=status;};
+    if(excluded(file,profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role))){counts.excluded++;flow("excluded");continue;}
+    if(truncatedSourcePaths.has(file)){counts.budget++;truncatedFilesExcluded++;flow("budget");continue;}
+    if(typeof content!=="string"){counts.abstained++;flow("abstained");continue;}
+    if(content.length>LIMITS.maxFileBytes){counts.budget++;flow("budget");continue;}
     const size=Buffer.byteLength(content);
-    if(size>LIMITS.maxFileBytes||files>=LIMITS.maxFiles||bytes+size>LIMITS.maxTotalBytes){counts.budget++;continue;}
-    files++;bytes+=size;const result=inspectRustSource(file,content);counts[result.status]++;
+    if(size>LIMITS.maxFileBytes||files>=LIMITS.maxFiles||bytes+size>LIMITS.maxTotalBytes){counts.budget++;flow("budget");continue;}
+    files++;bytes+=size;const result=inspectRustSource(file,content,profile);counts[result.status]++;
+    flow(["matched","analyzed"].includes(result.status)?result.entrypointRole?(result.status==="matched"?"linked":"no-link"):"unmodeled-entrypoint":result.status);
     for(const match of result.matches)matches.push({...match,file});
   }
   return{matches,coverage:{complete:false,scope:SCOPE,filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,statusCounts:counts,limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};

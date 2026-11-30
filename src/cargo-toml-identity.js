@@ -8,6 +8,7 @@ function readPackageFields(content) {
   let at = 0, scope = [], keys = new Set(), packageSeen = false;
   const tables = new Set(), identity = new Map();
   let build = {kind:"absent"}, buildAlias = false,buildContext;
+  let libSeen=false,libAlias=false,libProc={kind:"absent"},libPath={kind:"absent"},libName={kind:"absent"},libContextPath,libProcDeclared=false;
   const fail = () => { throw new Error("Unsupported Cargo identity syntax"); };
   function space(lines = false) {
     while (at < content.length) {
@@ -134,6 +135,10 @@ function readPackageFields(content) {
         if (content[at++] !== "]" || (array && content[at++] !== "]")) fail();
         endLine();
         scope = header.path; keys = new Set();
+        if(scope[0]==="lib") {
+          if(array||header.quoted.some(Boolean)||scope.length!==1)libAlias=true;
+          else libSeen=true;
+        }
         if (scope[0] === "package") {
           if(scope[1]==="build")buildAlias=true;
           if (array || header.quoted.some(Boolean) || ["name", "version"].includes(scope[1])) fail();
@@ -154,6 +159,15 @@ function readPackageFields(content) {
       // Root dotted/inline package declarations or identity aliases stay
       // unresolved instead of competing with the supported package table.
       if (!scope.length && key.path[0] === "package") fail();
+      if(!scope.length&&key.path[0]==="lib")libAlias=true;
+      if(scope.length===1&&scope[0]==="lib"&&["path","name","proc-macro","proc_macro","crate-type"].includes(key.path[0])) {
+        if(key.path[0]==="path"&&key.path.length===1&&["basic","literal"].includes(parsed.kind))libContextPath=parsed.decoded;
+        if(["proc-macro","proc_macro"].includes(key.path[0])&&parsed.kind==="scalar"&&parsed.decoded==="true")libProcDeclared=true;
+        if(key.path.length!==1||key.quoted[0]||["proc_macro","crate-type"].includes(key.path[0]))libAlias=true;
+        else if(key.path[0]==="name")libName=["basic","literal"].includes(parsed.kind)&&/^[A-Za-z_][A-Za-z0-9_]*$/.test(parsed.decoded)?{kind:"name",value:parsed.decoded}:{kind:"unresolved"};
+        else if(key.path[0]==="path")libPath=["basic","literal"].includes(parsed.kind)?{kind:"path",value:parsed.decoded}:{kind:"unresolved"};
+        else libProc=parsed.kind==="scalar"&&["true","false"].includes(parsed.decoded)?{kind:parsed.decoded==="true"?"enabled":"disabled"}:{kind:"unresolved"};
+      }
       if (scope.length === 1 && scope[0] === "package" && ["name", "version"].includes(key.path[0])) {
         if (key.path.length !== 1 || key.quoted[0] || parsed.kind !== "basic" || identity.has(key.path[0])) fail();
         identity.set(key.path[0], parsed.decoded);
@@ -166,7 +180,9 @@ function readPackageFields(content) {
         else build={kind:"unresolved"};
       }
     }
-    return {packageSeen,name:identity.get("name"),version:identity.get("version"),build:buildAlias?{kind:"unresolved"}:build,buildContext};
+    if(libName.kind==="unresolved"||["std","proc_macro"].includes(libName.kind==="name"?libName.value:identity.get("name")?.replace(/-/g,"_")))libAlias=true;
+    return {packageSeen,name:identity.get("name"),version:identity.get("version"),build:buildAlias?{kind:"unresolved"}:build,buildContext,
+      procMacro:libAlias?{kind:"unresolved",...(libProcDeclared&&typeof libContextPath==="string"?{contextCandidate:libContextPath}:{})}:!libSeen?{kind:"absent"}:libProc.kind==="enabled"?(libPath.kind==="unresolved"?{kind:"unresolved"}:{kind:"path",value:libPath.kind==="path"?libPath.value:"src/lib.rs"}):libProc};
   } catch { return null; }
 }
 
@@ -180,4 +196,8 @@ function packageBuildReference(content,{context=false}={}) {
   if(context&&fields?.packageSeen&&fields.build.kind==="unresolved"&&typeof fields.buildContext==="string")return {...fields.build,contextCandidate:fields.buildContext};
   return fields?(fields.packageSeen?fields.build:{kind:"no-package"}):{kind:"unresolved"};
 }
-module.exports = { manifestIdentity,packageBuildReference };
+function packageSourceRoles(content) {
+  const fields=readPackageFields(content);
+  return fields?(fields.packageSeen?{kind:"package",procMacro:fields.procMacro}:{kind:"no-package",procMacro:{kind:"absent"}}):{kind:"unresolved",procMacro:{kind:"unresolved"}};
+}
+module.exports = { manifestIdentity,packageBuildReference,packageSourceRoles };

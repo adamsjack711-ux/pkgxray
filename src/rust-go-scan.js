@@ -9,6 +9,7 @@ const path = require("node:path");
 const { TextDecoder } = require("node:util");
 const crypto = require("node:crypto");
 const cargoSources = require("./cargo-source-references");
+const cargoRoles = require("./cargo-source-roles");
 const { auditEvidence, decideVerdict, gradeEvidence, computeRiskBands, normalizeEvidence } = require("./auditor");
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 const LIMITS = Object.freeze({ maxFiles: 256, maxFileBytes: 256 * 1024, maxTotalBytes: 8 * 1024 * 1024, maxEntries: 5000, maxDependencies: 500, timeoutMs: 15000 });
@@ -275,7 +276,7 @@ async function collectProject(root, explicit, limits, signal) {
   const sourceFiles = Object.create(null), reasons = [], paths = [], directories = [""];
   const truncatedSourcePaths = new Set();
   const inventoryFiles=new Set(),inventoryLinks=new Set(),inventorySpecial=new Set(),reads=new Map(),cargoTargets=new Set();
-  let entries = 0, inventoryComplete = true,sensitivePathsExcluded=0,cargoBuildReferences;
+  let entries = 0, inventoryComplete = true,sensitivePathsExcluded=0,cargoBuildReferences,cargoSourceRoles;
   for (let cursor = 0; cursor < directories.length; cursor++) {
     signal?.throwIfAborted();
     const relative = directories[cursor];
@@ -327,17 +328,26 @@ async function collectProject(root, explicit, limits, signal) {
             paths.splice(cursor+1,0,ref.target);
           }
         }
+        cargoSourceRoles=cargoRoles.createSourceRoleReferences(read.text,{complete:!read.truncated,authority:cargoReferenceAuthority,buildReferences:cargoBuildReferences,files:inventoryFiles,links:inventoryLinks,special:inventorySpecial,manifestRead:read});
+        for(const ref of [...cargoSourceRoles.references].reverse())if(ref.status==="pending"&&ref.target&&!reads.has(ref.target)) {
+          const queued=paths.indexOf(ref.target,cursor+1);if(queued!==-1)paths.splice(queued,1);
+          paths.splice(cursor+1,0,ref.target);
+        }
       }
     } catch { skippedFiles++;reads.set(file,{status:"unreadable"});reasons.push(`Source file could not be safely read as UTF-8 text: ${file}`); }
   }
   if(inventoryFiles.has("Cargo.toml")) {
     cargoBuildReferences ||= cargoSources.createBuildReferences(null,{complete:false});
     cargoSources.finishBuildReferences(cargoBuildReferences,reads);
+    cargoSourceRoles ||= cargoRoles.createSourceRoleReferences(null,{complete:false});
+    cargoRoles.finishSourceRoleReferences(cargoSourceRoles,reads,sourceFiles);
     if(cargoReferenceAuthority)for(const file of cargoSources.nativeBuildSources(cargoBuildReferences,Object.keys(sourceFiles)))cargoTargets.add(file);
+    if(cargoReferenceAuthority)for(const file of cargoSources.nativeBuildSources(cargoSourceRoles,Object.keys(sourceFiles)))cargoTargets.add(file);
     if(!cargoBuildReferences.complete)reasons.push("Cargo build source references were not completely collected");
+    if(cargoSourceRoles.references.some(ref=>ref.status!=="collected"))reasons.push("Cargo declared source roles were not completely bound to original captured bytes");
   }
   if (skippedFiles) reasons.push("Some source files were skipped or exceeded collection budgets");
-  return { sourceFiles, truncatedSourcePaths, cargoTargets, sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries,sensitivePathsExcluded,...(cargoBuildReferences?{cargoBuildReferences}:{}), manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
+  return { sourceFiles, truncatedSourcePaths, cargoTargets, cargoSourceProfiles:cargoRoles.capturedSourceProfiles(cargoSourceRoles), sourceCoverage: { complete: reasons.length === 0, scannedFiles: Object.keys(sourceFiles).length, skippedFiles, truncatedFiles, scannedBytes: bytes, inventoryEntries: entries,sensitivePathsExcluded,...(cargoBuildReferences?{cargoBuildReferences}:{}),...(cargoSourceRoles?{cargoSourceRoles}:{}), manifestsPresent: paths.filter(file => ["Cargo.lock", "go.sum", "go.mod", "go.work"].includes(file)), reasons: [...new Set(reasons)], behavioralScope: "rust-go-inventory-and-text", dependencySourcesInspected: false } };
 }
 
 function buildFindings(sourceFiles,truncatedSourcePaths=new Set()) {
@@ -406,7 +416,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const root = await fs.realpath(stat.isDirectory() ? requested : path.dirname(requested));
   if (options.expectedRootPath !== undefined && root !== options.expectedRootPath) throw new Error("Canonical source root changed before collection");
   const explicit = stat.isFile() ? path.basename(requested) : null;
-  const { sourceFiles, sourceCoverage, truncatedSourcePaths, cargoTargets } = await collectProject(root, explicit, limits, options.signal);
+  const { sourceFiles, sourceCoverage, truncatedSourcePaths, cargoTargets, cargoSourceProfiles } = await collectProject(root, explicit, limits, options.signal);
   const present = new Set(sourceCoverage.manifestsPresent || Object.keys(sourceFiles));
   const manifests = explicit ? [explicit] : ["Cargo.lock", present.has("go.mod") ? "go.mod" : "go.sum"].filter(file => present.has(file));
   const dependencies = [], unresolved = [], parserReasons = [];
@@ -511,6 +521,10 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
       if(kind==="cargo")for(const artifact of inspection.artifacts) {
         for(const file of cargoSources.nativeBuildSources(artifact.sourceCoverage?.cargoBuildReferences,artifactEntries.map(([file])=>file),`cargo/${artifact.name}@${artifact.version}/`))
           cargoTargets.add(namespace+"/"+file.slice(prefixLength));
+        for(const file of cargoSources.nativeBuildSources(artifact.sourceCoverage?.cargoSourceRoles,artifactEntries.map(([file])=>file),`cargo/${artifact.name}@${artifact.version}/`))
+          cargoTargets.add(namespace+"/"+file.slice(prefixLength));
+        for(const [file,profile] of cargoRoles.capturedSourceProfiles(artifact.sourceCoverage?.cargoSourceRoles,`cargo/${artifact.name}@${artifact.version}/`))
+          cargoSourceProfiles.set(namespace+"/"+file.slice(prefixLength),profile);
       }
       namespaces[kind] = namespace;
     }
@@ -530,17 +544,20 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   }
   const goSourceSignals = require("./go-source-signals").inspectGoSources(sourceFiles, truncatedSourcePaths,cargoTargets);
   sourceCoverage.goSourceSignals = goSourceSignals.coverage;
-  const rustSourceSignals = require("./rust-source-signals").inspectRustSources(sourceFiles, truncatedSourcePaths);
+  const rustSourceSignals = require("./rust-source-signals").inspectRustSources(sourceFiles, truncatedSourcePaths,cargoSourceProfiles);
   sourceCoverage.rustSourceSignals = rustSourceSignals.coverage;
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence,{textOnlySourceFiles:cargoTargets});
   for (const match of rustSourceSignals.matches) {
     const fileText=match.sourceKind==="stdlib-file-text";
+    const entrypoint=match.declaredSourceRole==="cargo-proc-macro-function"?"the declared function-like procedural macro":"main";
+    const roleRationale=match.declaredSourceRole==="cargo-build-main"?" The exact captured source and fully read Cargo manifest bind this flow to a declared build-script main candidate. Cargo captures build-script stdout; terminal delivery, selected builds, compilation and execution remain unverified.":match.declaredSourceRole==="cargo-proc-macro-function"?" The exact captured source and fully read Cargo manifest bind this flow to a declared function-like procedural macro candidate. Consumer macro invocation, selected builds, compilation and execution remain unverified.":"";
     report.findings.push({severity:"medium",category:fileText?"rust-file-stdout":"rust-environment-stdout",file:match.file,
       line:match.line,index:match.index,
+      ...(match.declaredSourceRole?{declaredSourceRole:match.declaredSourceRole,sourceSHA256:match.sourceSHA256,manifestSHA256:match.manifestSHA256}:{}),
       ...(fileText?{sourceOriginKind:"stdlib-file-text",pathnameSha256:match.pathnameSha256}:{}),
-      snippet:fileText?"Standard-library file text linked through supported immutable values to stdout in main; literal pathname SHA-256 "+match.pathnameSha256:"Whole environment snapshot collected into a standard-library Vec and linked to debug-formatted stdout in main",
-      rationale:fileText?"The supported whole-file Rust subset links a literal-path read_to_string success value, after unwrap/expect and optional immutable moves, to a standard-library println argument. This conditional source fact establishes neither file existence/content/sensitivity, physical path identity, successful reading, compilation, build selection, execution, successful output nor malicious intent. Public files and diagnostic tools can legitimately use this pattern. Native behavior and the full dependency graph remain unmodeled.":"The supported whole-file Rust subset links all environment pairs to a standard-library println debug argument under ordinary std bindings. This conditional source fact may expose sensitive values if compiled and executed, but establishes neither compilation, build selection, execution, successful output nor malicious intent. Native behavior and the full dependency graph remain unmodeled."});
+      snippet:fileText?"Standard-library file text linked through supported immutable values to stdout in "+entrypoint+"; literal pathname SHA-256 "+match.pathnameSha256:"Whole environment snapshot collected into a standard-library Vec and linked to debug-formatted stdout in "+entrypoint,
+      rationale:(fileText?"The supported whole-file Rust subset links a literal-path read_to_string success value, after unwrap/expect and optional immutable moves, to a standard-library println argument. This conditional source fact establishes neither file existence/content/sensitivity, physical path identity, successful reading, compilation, build selection, execution, successful output nor malicious intent. Public files and diagnostic tools can legitimately use this pattern. Native behavior and the full dependency graph remain unmodeled.":"The supported whole-file Rust subset links all environment pairs to a standard-library println debug argument under ordinary std bindings. This conditional source fact may expose sensitive values if compiled and executed, but establishes neither compilation, build selection, execution, successful output nor malicious intent. Native behavior and the full dependency graph remain unmodeled.")+roleRationale});
   }
   for (const match of goSourceSignals.matches) report.findings.push({ severity: "high", category: "go-environment-http-post", file: match.file,
     line: match.line, index: match.index, snippet: "Whole os.Environ result linked through strings.Join and strings.NewReader to a literal standard-library HTTP POST in " + match.entrypoint,

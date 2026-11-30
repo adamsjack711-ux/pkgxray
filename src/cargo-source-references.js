@@ -83,4 +83,4 @@ function nativeBuildSources(coverage,filenames,prefix="") {
   const hashes=new Set((coverage?.references||[]).flatMap(ref=>[ref.declarationSha256,ref.normalizedDeclarationSha256,ref.foldedNormalizedDeclarationSha256]).filter(Boolean));
   return filenames.filter(file=>file.startsWith(prefix)&&(hashes.has(sha(file.slice(prefix.length)))||hashes.has(sha(file.slice(prefix.length).toLowerCase()))));
 }
-module.exports={createBuildReferences,finishBuildReferences,publicCargoBuildReferences,sensitivePath,nativeBuildSources};
+module.exports={createBuildReferences,finishBuildReferences,publicCargoBuildReferences,sensitivePath,nativeBuildSources,sourceTargetStatus:targetStatus};

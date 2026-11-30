@@ -127,6 +127,7 @@ function summarize(result) {
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
   const rustSourceSignals=require("../src/rust-source-signals").publicRustSourceCoverage(coverage.rustSourceSignals);
   const cargoBuildReferences=require("../src/cargo-source-references").publicCargoBuildReferences(coverage.cargoBuildReferences);
+  const cargoSourceRoles=require("../src/cargo-source-roles").publicCargoSourceRoles(coverage.cargoSourceRoles);
   const shellStages=require("../src/shell-stage-signals").publicShellStageCoverage(coverage.shellStages);
   const gitObjectIntegrity=coverage.gitObjectIntegrity===undefined?undefined:require("../src/git-object-proof").publicGitObjectIntegrity(coverage.gitObjectIntegrity);
   const pinnedActionArtifact=coverage.pinnedActionArtifact===undefined?undefined:require("../src/actions-artifact").publicPinnedActionArtifact(coverage.pinnedActionArtifact);
@@ -147,7 +148,7 @@ function summarize(result) {
       limitationCount:Array.isArray(coverage.reasons)?coverage.reasons.length:0,...(Object.keys(omissionCounts).length?{omissionCounts}:{}),
       ...(Number.isSafeInteger(coverage.scriptTextFiles)&&coverage.scriptTextFiles>=0?{scriptTextFiles:coverage.scriptTextFiles}:{}),...(largeEntrypoints?{largeEntrypoints}:{}),...(goSourceSignals?{goSourceSignals}:{}),
       ...(rustSourceSignals?{rustSourceSignals}:{}),
-      ...(cargoBuildReferences?{cargoBuildReferences}:{}),...(Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?{sensitivePathsExcluded:coverage.sensitivePathsExcluded}:{})},
+      ...(cargoBuildReferences?{cargoBuildReferences}:{}),...(cargoSourceRoles?{cargoSourceRoles}:{}),...(Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?{sensitivePathsExcluded:coverage.sensitivePathsExcluded}:{})},
     mandatoryHoldReasons:(result.assessment?.authorization?.mandatoryHoldReasons||[]).filter(r=>/^[a-z0-9-]{1,100}$/.test(r)),
     installationAuthorized:false,...(artifactIdentities?{artifactIdentities}: {})};
 }

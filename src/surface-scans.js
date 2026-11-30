@@ -45,10 +45,11 @@ async function scanLocalSurface(surface, targetPath, options = {}) {
 function publicSurfaceResult(result) {
   const { sourceFiles, jevReview, ...safe } = result;
   const projectCargo=coverage=>{
-    if(!coverage||typeof coverage!=="object"||!Object.hasOwn(coverage,"cargoBuildReferences")&&!Object.hasOwn(coverage,"sensitivePathsExcluded"))return coverage;
-    const {cargoBuildReferences,...rest}=coverage;
+    if(!coverage||typeof coverage!=="object"||!Object.hasOwn(coverage,"cargoBuildReferences")&&!Object.hasOwn(coverage,"cargoSourceRoles")&&!Object.hasOwn(coverage,"sensitivePathsExcluded"))return coverage;
+    const {cargoBuildReferences,cargoSourceRoles,...rest}=coverage;
     const projected=require("./cargo-source-references").publicCargoBuildReferences(cargoBuildReferences);
-    return {...rest,...(Object.hasOwn(coverage,"sensitivePathsExcluded")?{sensitivePathsExcluded:Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?coverage.sensitivePathsExcluded:null}:{}),...(projected?{cargoBuildReferences:projected}:{})};
+    const roles=require("./cargo-source-roles").publicCargoSourceRoles(cargoSourceRoles);
+    return {...rest,...(Object.hasOwn(coverage,"sensitivePathsExcluded")?{sensitivePathsExcluded:Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?coverage.sensitivePathsExcluded:null}:{}),...(projected?{cargoBuildReferences:projected}:{}),...(roles?{cargoSourceRoles:roles}:{})};
   };
   safe.sourceCoverage=projectCargo(safe.sourceCoverage);
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"pinnedActionArtifact")) {

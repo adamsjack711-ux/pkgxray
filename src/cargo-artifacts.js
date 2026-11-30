@@ -13,6 +13,7 @@ const { TextDecoder } = require("node:util");
 const { createUpstreamPolicy } = require("./cache-upstream-policy");
 const { runCapture } = require("./bounded-process");
 const { manifestIdentity } = require("./cargo-toml-identity");
+const cargoRoles = require("./cargo-source-roles");
 const cargoSources = require("./cargo-source-references");
 const CRATES_SOURCES = new Set(["registry+https://github.com/rust-lang/crates.io-index", "sparse+https://index.crates.io/"]);
 const LIMITS = Object.freeze({ maxArtifacts: 5, maxArchiveBytes: 8 * 1024 * 1024, maxExpandedBytes: 32 * 1024 * 1024,
@@ -160,8 +161,9 @@ async function collect(root,dep,limits,budget,deadline,signal,manifest) {
   }
   // Only the already fully read, identity-verified root manifest authorizes
   // admission. A later budget-limited copy never supplies configuration.
-  const cargoBuildReferences=cargoSources.createBuildReferences(manifest,{files:inventoryFiles,scope:"artifact"});
-  const targets=new Set(cargoBuildReferences.references.filter(ref=>ref.status==="pending").map(ref=>ref.target));
+  const cargoBuildReferences=cargoSources.createBuildReferences(manifest.content,{files:inventoryFiles,scope:"artifact"});
+  const cargoSourceRoles=cargoRoles.createSourceRoleReferences(manifest.content,{buildReferences:cargoBuildReferences,files:inventoryFiles,scope:"artifact",manifestRead:manifest});
+  const targets=new Set([...cargoBuildReferences.references,...cargoSourceRoles.references].filter(ref=>ref.status==="pending").map(ref=>ref.target));
   const queued=new Set(paths.map(item=>item.relative));
   for(const target of targets)if(!queued.has(target)){paths.push({file:path.join(root,target),relative:target});queued.add(target);}
   for(const relative of opaque)if(!targets.has(relative))reasons.add(`Unsupported binary/executable artifact: ${relative}`);
@@ -184,8 +186,10 @@ async function collect(root,dep,limits,budget,deadline,signal,manifest) {
     }
   }
   cargoSources.finishBuildReferences(cargoBuildReferences,reads,{artifact:true});
+  cargoRoles.finishSourceRoleReferences(cargoSourceRoles,reads,sourceFiles,`cargo/${dep.name}@${dep.version}/`);
   if(!cargoBuildReferences.complete)reasons.add("Cargo artifact build source references were not completely collected");
-  return { sourceFiles,sourceCoverage:{complete:reasons.size === 0,scannedFiles,scannedBytes,skippedFiles,inventoryEntries:entries,reasons:[...reasons],cargoBuildReferences,behavioralScope:"cargo-artifact-supported-text",nativeBehaviorModeled:false} };
+  if(cargoSourceRoles.references.some(ref=>ref.status!=="collected"))reasons.add("Cargo artifact declared source roles were not completely bound to original captured bytes");
+  return { sourceFiles,sourceCoverage:{complete:reasons.size === 0,scannedFiles,scannedBytes,skippedFiles,inventoryEntries:entries,reasons:[...reasons],cargoBuildReferences,cargoSourceRoles,behavioralScope:"cargo-artifact-supported-text",nativeBehaviorModeled:false} };
 }
 
 async function verifyCargoArtifacts(dependencies,options = {}) {
@@ -230,7 +234,7 @@ async function verifyCargoArtifacts(dependencies,options = {}) {
       row.identityStatus = "matched";
       const previousBudget = {...budget};
       let collected;
-      try { collected = await collect(destination,dep,limits,budget,deadline,signal,manifest.content); }
+      try { collected = await collect(destination,dep,limits,budget,deadline,signal,manifest); }
       catch (error) { Object.assign(budget,previousBudget); throw error; }
       Object.assign(sourceFiles,collected.sourceFiles);
       row.sourceCoverage = collected.sourceCoverage; row.sourceStatus = collected.sourceCoverage.complete ? "completed" : "partial";
