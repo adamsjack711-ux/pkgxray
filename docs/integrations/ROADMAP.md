@@ -56,7 +56,8 @@ Status: `[x]` implemented · `[~]` partial or awaiting integration · `[ ]` rema
   dispatch semantics, external commands and transitive imports remain unresolved.
 - [~] **Rust/Go:** Cargo.lock/go.mod/go.sum candidate/OSV scans and local build
   surface reviews are implemented. Selected Cargo artifact checksum/identity verification and bounded source
-  inspection are implemented as opt-in work. Go selected graphs/replacements/workspaces, Go h1 verification,
+  inspection and bounded public Go proxy h1 verification are implemented as opt-in work.
+  Go selected graphs/replacements/workspaces, checksum-database authentication,
   full third-party source behavior and native build semantics remain unresolved.
 - [~] **VS Code extensions:** existing offline VSIX comparison core is reused by
   the new optional-Jev update adapter; it was not rebuilt from scratch. The original

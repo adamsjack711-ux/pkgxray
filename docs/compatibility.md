@@ -31,7 +31,7 @@ pkgxray follows [semantic versioning](https://semver.org/):
 ### 🟢 Stable — safe to build on
 
 Changes here are additive within a major version; removals wait for a major bump.
-The 1.3 candidate retains explicit `allow-review` handling for ordinary review
+The current 1.x contract retains explicit `allow-review` handling for ordinary review
 findings, while mandatory checks remain enforced. Per-caller review decisions
 are additive for eligible findings held by the default policy; see the
 [review contract](review-contract.md).
@@ -77,8 +77,10 @@ contracts.
 |---|---|
 | `browser-extension/` | MV3 unpacked extension; not published to any store, load-unpacked only. |
 | hookshot integration (`examples/hookshot/`) | depends on an external project's hook ABI. |
-| `pkgxray compose`, `pkgxray-compose`, `analyze_package_composition` | Bundled in the unpublished 1.3 candidate. Selected-source cross-package analysis; combined results never approve installation. Local MCP requires `PKGXRAY_COMPOSE=1`. See [Compose](compose.md). |
-| `pkgxray vm-scan`, `scan_npm_package_in_vm` | Bundled host/guest source in the unpublished 1.3 candidate; trusted VM assets must be built separately. CLI execution requires `--yes-run-untrusted-code`; local MCP exposure requires operator `PKGXRAY_VM_TESTS=1`. No quiet result clears a package. See the [VM runbook](../services/local-vm/README.md). |
+| `pkgxray compose`, `pkgxray-compose`, `analyze_package_composition` | Bundled selected-source cross-package analysis; combined results never approve installation. Local MCP requires `PKGXRAY_COMPOSE=1`. See [Compose](compose.md). |
+| `pkgxray vm-scan`, `scan_npm_package_in_vm` | Bundled host/guest source; trusted VM assets must be built separately. CLI execution requires `--yes-run-untrusted-code`; local MCP exposure requires operator `PKGXRAY_VM_TESTS=1`. No quiet result clears a package. See the [VM runbook](../services/local-vm/README.md). |
+| `pkgxray scan actions\|skills\|rust-go\|vsix`, `audit_local_supply_chain_surface` | Unpublished 1.6 candidate extensions; local MCP requires operator `PKGXRAY_SURFACE_SCANS=1` and approved roots. JSON may contain source locally; remote results are redacted. Behavioral gaps retain REVIEW and false installation authority. See the [candidate matrix](scan-surfaces.md#candidate-platform-and-interface-matrix). |
+| PyPI `--pypi-artifact`, wheel inspection and new surface SDK options | Experimental 1.6 extensions alongside the Stable guard interface. Source/RECORD collection is not complete behavior or publisher authentication. Pinned Action/Git proof and transport overrides remain trusted SDK-only; archive SDK platform limits are explicit in the [matrix](scan-surfaces.md). |
 
 The VM runbook records real guest verification on macOS ARM64/HVF. Linux KVM
 and Windows WHPX have host-side unit coverage but still need actual guest runs.

@@ -28,6 +28,10 @@ version follows the additive-command/surface [release policy](docs/release.md).
 - Keep platform, CLI/MCP roots, source-JSON privacy and SDK-only boundaries in
   the prospective [surface matrix](docs/scan-surfaces.md#candidate-platform-and-interface-matrix)
   and [operator runbook](docs/experimental/actions-cargo-operations.md).
+- Make manual release runs validation-only, require matching protected-tag
+  context for release publication, and check the workflow's same packed archive
+  through the retained CLI/MCP/SDK harness before upload. Actual protection,
+  credential scoping, signed-tag review and a protected dry run remain pending.
 
 The [unchanged maturity rubric](docs/experimental/maturity-target.md) and
 [frozen evidence index](validation/README.md) remain scoped snapshots. A version

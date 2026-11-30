@@ -51,16 +51,29 @@ the Registry, approve installation or transfer older evidence to a new build.
    Pack the candidate and exercise its installed entrypoints outside the checkout:
 
    ```bash
+   umask 077
    mkdir -p .pack
    COPYFILE_DISABLE=1 npm pack --ignore-scripts --pack-destination .pack
+   archive="$(realpath .pack/pkgxray-1.6.0.tgz)"
+   chmod 600 "$archive"
+   archive_sha256="$(shasum -a 256 "$archive" | cut -d ' ' -f 1)"
+   private_output="$(realpath "$(mktemp -d)")"
+   node scripts/validate-retained-scanner-package.js --run \
+     --archive "$archive" --archive-sha256 "$archive_sha256" \
+     --source-root "$(pwd -P)" --source-revision "$(git rev-parse HEAD)" \
+     --source-build-id "$(node -p "require('./src/artifact').BUILD_ID")" \
+     --output "$private_output/result.json" > "$private_output/stdout.json"
    candidate_unpack_dir="$(mktemp -d)"
-   tar -xzf .pack/pkgxray-1.6.0.tgz -C "$candidate_unpack_dir"
+   tar -xzf "$archive" -C "$candidate_unpack_dir"
    node scripts/check-packed-runtime.js "$candidate_unpack_dir/package"
    ```
 
-   This checks the packed CLI version, an inert Compose scan, both MCP launchers,
-   tool discovery, and inert SAFE/BLOCK evidence. It does not install or execute
-   the inspected fixture. Use the current package version in the archive name.
+   The retained harness first checks the supplied digest and every archive member
+   against tracked source before importing extracted SDK code. It exercises the
+   expanded CLI/MCP/SDK suite on those same bytes. The subsequent legacy smoke
+   checks Compose, both MCP launchers and inert SAFE/BLOCK evidence. Neither
+   installs or executes the inspected fixture. Use the current package version
+   in the archive name.
    Always extract into a new directory so files removed from the archive cannot
    survive from a previous check and conceal a packaging regression.
 6. Run the release workflow in dry-run mode, and read the result of its
@@ -108,6 +121,20 @@ The verifier also rejects a GitHub release tag that differs from the package
 version, missing or unprotected release-ref context, and an MCP npm descriptor
 pointing at another package version. Lint and
 the packed-runtime smoke check run in the unprivileged validation job.
+
+The workflow records the digest immediately after its single pack. Before
+uploading, it passes that same archive, digest and checkout revision/build to
+`validate-retained-scanner-package.js`. Raw result/stdout/stderr files stay in a
+new private directory under canonical `RUNNER_TEMP`, outside the checkout;
+only the checked tarball is uploaded. The harness rejects non-tracked or
+source-mismatched members before SDK import and rechecks inputs after execution.
+The legacy packed smoke also checks that recorded digest before extraction.
+Transfer and publication reuse the same digest. This does not assume an earlier
+Mac archive hash or a fixed member count: npm/OS packlists can differ, but every
+member of the actual workflow artifact must satisfy the source-parity checks.
+`.pack/*.tgz` is Git-ignored so packing does not itself dirty the source identity.
+An actual protected dry run and review of its artifact remain pending; local
+workflow-policy tests do not establish that a hosted workflow ran.
 
 ### Protection configuration is still pending
 

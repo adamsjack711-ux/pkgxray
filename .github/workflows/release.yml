@@ -23,7 +23,12 @@ on:
       - ".github/workflows/release.yml"
       - "scripts/verify-release.js"
       - "scripts/check-packed-runtime.js"
+      - "scripts/validate-retained-scanner-package.js"
+      - "scripts/retained-package-archive.js"
+      - "scripts/validate-scanner-package.js"
+      - "scripts/packed-*-smoke.js"
       - "test/release-checks.test.js"
+      - "test/release-event-policy.test.js"
       - "package.json"
       - "server.json"
   release:
@@ -73,22 +78,50 @@ jobs:
           node benchmark/adversarial/run.js --holdout --check-baseline
       - name: Pack without lifecycle scripts
         run: |
+          set -euo pipefail
+          umask 077
           mkdir -p .pack
           npm pack --ignore-scripts --pack-destination .pack
           mv .pack/pkgxray-*.tgz .pack/package.tgz
+          chmod 600 .pack/package.tgz
+      - name: Record the one packed archive digest
+        id: digest
+        run: |
+          set -euo pipefail
+          digest="$(sha256sum .pack/package.tgz | cut -d ' ' -f 1)"
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
       - name: Self-guard (supply-chain layer)
         run: node scripts/verify-release.js archive .pack/package.tgz
-      - name: Exercise the packed CLI, Compose and MCP launchers
+      - name: Verify that same retained archive through expanded CLI, MCP and SDK checks
+        env:
+          EXPECTED_SHA256: ${{ steps.digest.outputs.sha256 }}
         run: |
+          set -euo pipefail
+          umask 077
+          output_parent="$(mktemp -d "$(realpath "$RUNNER_TEMP")/pkgxray-retained-release.XXXXXX")"
+          source_root="$(pwd -P)"
+          source_revision="$(git rev-parse HEAD)"
+          source_build="$(node -p "require('./src/artifact').BUILD_ID")"
+          if ! node scripts/validate-retained-scanner-package.js --run \
+            --archive "$(realpath .pack/package.tgz)" \
+            --archive-sha256 "$EXPECTED_SHA256" \
+            --source-root "$source_root" --source-revision "$source_revision" \
+            --source-build-id "$source_build" --output "$output_parent/result.json" \
+            > "$output_parent/stdout.json" 2> "$output_parent/stderr.json"; then
+            echo "::error::Retained archive checks failed; raw details stay in private RUNNER_TEMP."
+            exit 1
+          fi
+          echo "Expanded retained checks passed for archive $EXPECTED_SHA256"
+      - name: Exercise the checked packed CLI, Compose and MCP launchers
+        env:
+          EXPECTED_SHA256: ${{ steps.digest.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          printf '%s  .pack/package.tgz\n' "$EXPECTED_SHA256" | sha256sum --check --strict
           candidate_unpack_dir="$(mktemp -d)"
           trap 'rm -rf "$candidate_unpack_dir"' EXIT
           tar -xzf .pack/package.tgz -C "$candidate_unpack_dir"
           node scripts/check-packed-runtime.js "$candidate_unpack_dir/package"
-      - name: Record checked archive digest
-        id: digest
-        run: |
-          digest="$(sha256sum .pack/package.tgz | cut -d ' ' -f 1)"
-          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: npm-release

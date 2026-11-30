@@ -59,6 +59,22 @@ test("the real policy CLI rejects a manual publish request without emitting a jo
   assert.equal(await fs.readFile(output, "utf8"), "publish_allowed=false\n");
 });
 
+test("the real policy CLI emits a release grant only for complete protected tag context", async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-release-grant-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const output = path.join(dir, "job-output"), version = require("../package.json").version;
+  const env = { PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_EVENT_NAME: "release",
+    GITHUB_REF_TYPE: "tag", GITHUB_REF_NAME: `v${version}`, GITHUB_REF: `refs/tags/v${version}` };
+  const args = [path.resolve(__dirname, "../scripts/verify-release.js"), "policy"];
+  const missing = spawnSync(process.execPath, args, { env, encoding: "utf8", timeout: 10000, maxBuffer: 16384 });
+  assert.equal(missing.status, 1); assert.match(missing.stderr, /protected/);
+  await assert.rejects(fs.stat(output), { code: "ENOENT" });
+  const valid = spawnSync(process.execPath, args, { env: { ...env, GITHUB_REF_PROTECTED: "true" },
+    encoding: "utf8", timeout: 10000, maxBuffer: 16384 });
+  assert.equal(valid.status, 0); assert.deepEqual(JSON.parse(valid.stdout), { publishAllowed: true });
+  assert.equal(await fs.readFile(output, "utf8"), "publish_allowed=true\n");
+});
+
 function job(text, name) {
   const match = new RegExp(`^  ${name}:\\n([\\s\\S]*?)(?=^  [a-z][a-z-]*:|$(?![\\s\\S]))`, "m").exec(text);
   assert.ok(match, `missing ${name} job`); return match[1];
@@ -80,4 +96,29 @@ test("workflow publication requires all independent grants and keeps credentials
   assert.match(publish, /npm publish .*--ignore-scripts --provenance/);
 });
 
-module.exports = { job };
+test("the workflow tests the one packed archive before uploading and reuses its digest", async () => {
+  const workflow = await fs.readFile(path.resolve(__dirname, "../.github/workflows/release.yml"), "utf8");
+  const validate = job(workflow, "validate"), transfer = job(workflow, "verify-transfer"), publish = job(workflow, "publish");
+  assert.equal((validate.match(/npm pack\b/g) || []).length, 1);
+  assert.equal((validate.match(/id: digest\b/g) || []).length, 1);
+  const packed = validate.indexOf("npm pack"), pinned = validate.indexOf("id: digest");
+  const retained = validate.indexOf("node scripts/validate-retained-scanner-package.js --run");
+  const legacyExtraction = validate.indexOf("tar -xzf");
+  const uploaded = validate.indexOf("actions/upload-artifact@");
+  assert.ok(packed < pinned && pinned < retained && retained < uploaded);
+  assert.ok(retained < legacyExtraction && legacyExtraction < uploaded);
+  assert.match(validate, /EXPECTED_SHA256: \$\{\{ steps\.digest\.outputs\.sha256 \}\}/);
+  assert.match(validate, /--archive "\$\(realpath \.pack\/package\.tgz\)"/);
+  assert.match(validate, /--archive-sha256 "\$EXPECTED_SHA256"/);
+  assert.match(validate, /--source-root "\$source_root" --source-revision "\$source_revision"/);
+  assert.match(validate, /--source-build-id "\$source_build" --output "\$output_parent\/result\.json"/);
+  assert.match(validate, /mktemp -d .*RUNNER_TEMP/);
+  assert.match(validate, /chmod 600 \.pack\/package\.tgz/);
+  assert.match(validate, /> "\$output_parent\/stdout\.json" 2> "\$output_parent\/stderr\.json"/);
+  assert.match(validate.slice(uploaded), /path: \.pack\/package\.tgz/);
+  assert.doesNotMatch(validate.slice(uploaded), /output_parent|result\.json|stdout\.json/);
+  for (const downstream of [transfer, publish]) {
+    assert.match(downstream, /EXPECTED_SHA256: \$\{\{ needs\.validate\.outputs\.archive-sha256 \}\}/);
+    assert.match(downstream, /sha256sum --check --strict/);
+  }
+});
