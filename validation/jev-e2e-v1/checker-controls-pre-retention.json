@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "scope": "Copied benign retained payload/report mutations; target row checked separately, originals unchanged.",
+  "passed": 7,
+  "total": 7,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": true,
+      "error": null,
+      "total": 42
+    },
+    {
+      "variant": "missing-chmod-trace",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Missing raw before/after blocked chmod probes",
+      "total": 42
+    },
+    {
+      "variant": "root-uid",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Unexpected actor",
+      "total": 42
+    },
+    {
+      "variant": "volume-not-removed",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Volume not removed/reused",
+      "total": 42
+    },
+    {
+      "variant": "source-in-stderr",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Raw source fragment in prepare",
+      "total": 42
+    },
+    {
+      "variant": "secret-on-wire",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Known synthetic sensitive marker on wire",
+      "total": 42
+    },
+    {
+      "variant": "invalid-signature",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Bundle signature invalid",
+      "total": 42
+    }
+  ]
+}
