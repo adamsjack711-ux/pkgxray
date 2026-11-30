@@ -24,3 +24,13 @@ The first hardened initial retained only35/42 independently checkable rows: seve
 New initial retained-source runs passed42/42 for both baseline and candidate, each14 actual installs and28 preserved denials; the same seven-mode enforcement outcomes and bounded privacy properties already held on baseline. A checker-only compatibility iteration initially required a new `hashScope` label absent on baseline; this was corrected because frozen42 expects actual wire-text SHA correctness, not that later field. The first24/42 compatibility report remains recorded, and both use actual wire hash mathematics. A present hashScope must identify wire text. Seven controls passed again with the complete valid source report exiting0.
 
 Final host controllerb97fa97 additionally records UTC start/end immediately around each real Docker operation and independently recomputes scanner identity before/after. The checker requires these intervals to enclose actual terminal audit time, and source values to match its own archived-source hash. Initials without these fields remain useful functional checks but receive no time/source-window credit; final three-run eligibility requires every stage to have verified host execution fields. These timestamps are host-attested consistency evidence, not proof against a malicious host or release performance measurements.
+
+Final candidate three-run recheck passed126/126, zero skips, with42 actual positive installs and84 denied attempts preserving the previous tree. It verified42 signatures,336 archive visits across4 unique archive contents,1344 archive-file visits,126 isolated mock requests,2604 archive-derived metadata-fragment/sink checks and378/378 real host time/source stage records. All six branches retained identical enforcement across seven modes. Baseline's independently checked42/42 already satisfies these bounded functional/privacy expectations; the gain is retained coverage and independently auditable evidence, not a measured new bundle protection outcome.
+
+```sh
+python3 ci/v2-engineering-evidence-v1/jev-e2e-recheck.py \
+  validation/jev-e2e-v1/candidate-final-1/results.json \
+  validation/jev-e2e-v1/candidate-final-2/results.json \
+  validation/jev-e2e-v1/candidate-final-3/results.json \
+  --output validation/jev-e2e-v1/candidate-final-independent-NEW.json
+```
