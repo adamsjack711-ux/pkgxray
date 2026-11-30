@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "verdict": "review",
+  "grade": "C+",
+  "score": 79,
+  "parameters": {
+    "installHooks": {
+      "score": 65,
+      "grade": "D",
+      "weight": 0.1,
+      "weightedScore": 6.5,
+      "findingCount": 1
+    },
+    "codeExecution": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "dataAccess": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "networkExposure": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "persistence": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "obfuscation": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "knownVulnerabilities": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "provenance": {
+      "score": 90,
+      "grade": "A-",
+      "weight": 0.1,
+      "weightedScore": 9,
+      "findingCount": 2
+    },
+    "injectionResistance": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "evidenceCompleteness": {
+      "score": 90,
+      "grade": "A-",
+      "weight": 0.05,
+      "weightedScore": 4.5,
+      "findingCount": 2
+    }
+  },
+  "summary": "Manual review required: 1 medium-severity finding(s) or incomplete evidence prevent a safe verdict.",
+  "packageName": "native-dep",
+  "riskBands": [
+    {
+      "band": "lifecycle-script",
+      "label": "lifecycle-script",
+      "severity": "medium",
+      "count": 1,
+      "examples": [
+        "package.json"
+      ],
+      "rationale": "Runs a script at install time with the installing user's privileges."
+    },
+    {
+      "band": "missing-metadata",
+      "label": "missing-metadata",
+      "severity": "info",
+      "count": 2,
+      "examples": [
+        "NPM_METADATA",
+        "GITHUB_METADATA"
+      ],
+      "rationale": "Provenance metadata (npm registry / GitHub) absent or weak; cross-checks skipped."
+    },
+    {
+      "band": "metadata-mimicry",
+      "label": "metadata-mimicry",
+      "severity": "info",
+      "count": 1,
+      "examples": [
+        "package.json"
+      ],
+      "rationale": "Publishes under a name that disagrees with its declared repository while running a consumer install hook. Ordinary for monorepos and multi-artifact repos; also how a typosquat borrows a trusted project's identity. Evidence only — it never changes a verdict."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "install-hook",
+      "file": "package.json",
+      "snippet": "\"postinstall\": \"node ./scripts/rebuild.js\"",
+      "rationale": "Install-time scripts run automatically with the installing user's privileges and require manual review."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "GITHUB_METADATA",
+      "snippet": "GITHUB_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "NPM_METADATA",
+      "snippet": "NPM_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "metadata-mimicry",
+      "file": "package.json",
+      "snippet": "\"name\": \"native-dep\" vs repository \"nd\"",
+      "rationale": "Declares the repository \"nd\" but publishes as \"native-dep\", and runs a \"postinstall\" hook on install. Common and harmless for monorepos and multi-artifact repos; it is also how a typosquat borrows a trusted project's identity (the easy-day-js / Mastra compromise copied dayjs's repository, homepage and author verbatim). Recorded as evidence — confirm this is the package you meant."
+    }
+  ]
+}

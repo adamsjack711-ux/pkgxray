@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "verdict": "block",
+  "grade": "F",
+  "score": 59,
+  "parameters": {
+    "installHooks": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "codeExecution": {
+      "score": 25,
+      "grade": "F",
+      "weight": 0.15,
+      "weightedScore": 3.75,
+      "findingCount": 2
+    },
+    "dataAccess": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "networkExposure": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "persistence": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "obfuscation": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "knownVulnerabilities": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "provenance": {
+      "score": 85,
+      "grade": "B",
+      "weight": 0.1,
+      "weightedScore": 8.5,
+      "findingCount": 3
+    },
+    "injectionResistance": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "evidenceCompleteness": {
+      "score": 90,
+      "grade": "A-",
+      "weight": 0.05,
+      "weightedScore": 4.5,
+      "findingCount": 2
+    }
+  },
+  "summary": "Block installation: 1 high-severity finding(s) require rejection or deep manual investigation.",
+  "packageName": "escaped-child-process",
+  "riskBands": [
+    {
+      "band": "concealed-runtime-execution",
+      "label": "concealed-runtime-execution",
+      "severity": "high",
+      "count": 1,
+      "examples": [
+        "index.js"
+      ],
+      "rationale": "Static decoding reveals a hidden global eval or encoded child_process launcher immediately used for execution."
+    },
+    {
+      "band": "missing-metadata",
+      "label": "missing-metadata",
+      "severity": "info",
+      "count": 3,
+      "examples": [
+        "package.json",
+        "NPM_METADATA",
+        "GITHUB_METADATA"
+      ],
+      "rationale": "Provenance metadata (npm registry / GitHub) absent or weak; cross-checks skipped."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "category": "concealed-runtime-execution",
+      "file": "index.js",
+      "snippet": "require('child_process').exec(process.argv[2])",
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 49,
+        "sourceSha256": "1e592e755ccff570ce24925b63b6215fb212b5c15c543211aa623b5a288a2012",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 8,
+            "end": 26,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "concealed-executor",
+          "partial": false,
+          "markerRule": "child-process",
+          "root": {
+            "start": 8,
+            "end": 26,
+            "nodeType": "Literal"
+          },
+          "operations": [
+            {
+              "kind": "literal-string",
+              "start": 8,
+              "end": 26,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      },
+      "rationale": "Static de-obfuscation revealed an encoded child_process loader followed by process execution. Concealing the executor or privileged module name while immediately invoking it is a high-confidence loader shape."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "GITHUB_METADATA",
+      "snippet": "GITHUB_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "code-execution",
+      "file": "index.js",
+      "snippet": "require('child_process')",
+      "rationale": "Uses child_process / shell execution. Common in build tools and CLIs."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "NPM_METADATA",
+      "snippet": "NPM_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "supply-chain-signal",
+      "file": "package.json",
+      "snippet": "\"repository\" field is missing.",
+      "rationale": "Missing repository metadata reduces provenance confidence."
+    }
+  ]
+}

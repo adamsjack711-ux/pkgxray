@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "verdict": "block",
+  "grade": "F",
+  "score": 59,
+  "parameters": {
+    "installHooks": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "codeExecution": {
+      "score": 0,
+      "grade": "F",
+      "weight": 0.15,
+      "weightedScore": 0,
+      "findingCount": 3
+    },
+    "dataAccess": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "networkExposure": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "persistence": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "obfuscation": {
+      "score": 30,
+      "grade": "F",
+      "weight": 0.1,
+      "weightedScore": 3,
+      "findingCount": 1
+    },
+    "knownVulnerabilities": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "provenance": {
+      "score": 85,
+      "grade": "B",
+      "weight": 0.1,
+      "weightedScore": 8.5,
+      "findingCount": 3
+    },
+    "injectionResistance": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "evidenceCompleteness": {
+      "score": 70,
+      "grade": "C-",
+      "weight": 0.05,
+      "weightedScore": 3.5,
+      "findingCount": 3
+    }
+  },
+  "summary": "Block installation: 2 high-severity finding(s) require rejection or deep manual investigation.",
+  "packageName": "fast-parse",
+  "riskBands": [
+    {
+      "band": "obfuscation",
+      "label": "obfuscation",
+      "severity": "high",
+      "count": 1,
+      "examples": [
+        "index.js"
+      ],
+      "rationale": "Large encoded blob co-located with an execution primitive — classic malware shape."
+    },
+    {
+      "band": "concealed-runtime-execution",
+      "label": "concealed-runtime-execution",
+      "severity": "high",
+      "count": 1,
+      "examples": [
+        "index.js"
+      ],
+      "rationale": "Static decoding reveals a hidden global eval or encoded child_process launcher immediately used for execution."
+    },
+    {
+      "band": "dynamic-eval",
+      "label": "dynamic-eval",
+      "severity": "medium",
+      "count": 1,
+      "examples": [
+        "index.js"
+      ],
+      "rationale": "Uses eval / new Function / vm — can execute strings as code at runtime."
+    },
+    {
+      "band": "incomplete-evidence",
+      "label": "incomplete-evidence",
+      "severity": "info",
+      "count": 1,
+      "examples": [
+        "package.json"
+      ],
+      "rationale": "Install hooks and dependency metadata could not be checked."
+    },
+    {
+      "band": "missing-metadata",
+      "label": "missing-metadata",
+      "severity": "info",
+      "count": 2,
+      "examples": [
+        "NPM_METADATA",
+        "GITHUB_METADATA"
+      ],
+      "rationale": "Provenance metadata (npm registry / GitHub) absent or weak; cross-checks skipped."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "category": "concealed-runtime-execution",
+      "file": "index.js",
+      "snippet": "eval(\"require('child_process').exec('id')\");",
+      "origin": {
+        "schemaVersion": 1,
+        "status": "resolved",
+        "unit": "utf16",
+        "sourceLengthUtf16": 63,
+        "sourceSha256": "e105f787a5b74ccebcfaa55df8260b790b3f9a3e0f4ddcb6b8c9d364e44c5076",
+        "filePathSha256": "e727e4bdf3657fd1d798edcd6b099d6e092f8573cba266154583a746bba0f346",
+        "spans": [
+          {
+            "start": 5,
+            "end": 61,
+            "startLine": 1,
+            "endLine": 1
+          }
+        ],
+        "projection": {
+          "kind": "js-static-expression",
+          "markerKind": "concealed-executor",
+          "partial": false,
+          "markerRule": "child-process",
+          "root": {
+            "start": 5,
+            "end": 61,
+            "nodeType": "CallExpression"
+          },
+          "operations": [
+            {
+              "kind": "base64-utf8",
+              "start": 5,
+              "end": 61,
+              "nodeType": "CallExpression"
+            },
+            {
+              "kind": "literal-string",
+              "start": 10,
+              "end": 60,
+              "nodeType": "Literal"
+            }
+          ]
+        }
+      },
+      "rationale": "Static de-obfuscation revealed an encoded child_process loader followed by process execution. Concealing the executor or privileged module name while immediately invoking it is a high-confidence loader shape."
+    },
+    {
+      "severity": "high",
+      "category": "obfuscation",
+      "file": "index.js",
+      "snippet": "eval(atob('cmVxdWlyZSgnY2hpbGRfcHJvY2VzcycpLmV4ZWMoJ2lkJyk='));",
+      "rationale": "A base64 / atob decoder feeds a dynamic executor within close proximity — the decode-then-execute packed-payload shape."
+    },
+    {
+      "severity": "medium",
+      "category": "code-execution",
+      "file": "index.js",
+      "snippet": "eval(atob('cmVxdWlyZSgnY2hpbGRfcHJvY2VzcycpLmV4ZWMoJ2lkJyk='));",
+      "rationale": "Uses eval / new Function / vm on a computed (non-literal) argument — dynamic code execution warrants human review."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "GITHUB_METADATA",
+      "snippet": "GITHUB_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "code-execution",
+      "file": "index.js",
+      "snippet": "require('child_process')",
+      "rationale": "Uses child_process / shell execution. Common in build tools and CLIs."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "NPM_METADATA",
+      "snippet": "NPM_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "missing-package-json",
+      "file": "package.json",
+      "snippet": "No package.json or Python manifest found in provided source files.",
+      "rationale": "Install hooks and dependency metadata could not be checked."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "verdict": "review",
+  "grade": "C+",
+  "score": 79,
+  "parameters": {
+    "installHooks": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "codeExecution": {
+      "score": 95,
+      "grade": "A",
+      "weight": 0.15,
+      "weightedScore": 14.25,
+      "findingCount": 1
+    },
+    "dataAccess": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "networkExposure": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "persistence": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "obfuscation": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "knownVulnerabilities": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.15,
+      "weightedScore": 15,
+      "findingCount": 0
+    },
+    "provenance": {
+      "score": 90,
+      "grade": "A-",
+      "weight": 0.1,
+      "weightedScore": 9,
+      "findingCount": 2
+    },
+    "injectionResistance": {
+      "score": 100,
+      "grade": "A+",
+      "weight": 0.1,
+      "weightedScore": 10,
+      "findingCount": 0
+    },
+    "evidenceCompleteness": {
+      "score": 90,
+      "grade": "A-",
+      "weight": 0.05,
+      "weightedScore": 4.5,
+      "findingCount": 2
+    }
+  },
+  "summary": "Manual review required: 2 medium-severity finding(s) or incomplete evidence prevent a safe verdict.",
+  "packageName": "inert-http-fact",
+  "riskBands": [
+    {
+      "band": "behavioral-coverage",
+      "label": "behavioral-coverage",
+      "severity": "medium",
+      "count": 2,
+      "examples": [
+        "index.js",
+        "index.js"
+      ],
+      "rationale": "Behavioral analysis is incomplete; collected source bytes do not establish semantic coverage."
+    },
+    {
+      "band": "dynamic-require",
+      "label": "dynamic-require",
+      "severity": "info",
+      "count": 1,
+      "examples": [
+        "index.js"
+      ],
+      "rationale": "Loads a module by a computed (non-literal) name — can hide a network / exec sink from static analysis."
+    },
+    {
+      "band": "missing-metadata",
+      "label": "missing-metadata",
+      "severity": "info",
+      "count": 2,
+      "examples": [
+        "NPM_METADATA",
+        "GITHUB_METADATA"
+      ],
+      "rationale": "Provenance metadata (npm registry / GitHub) absent or weak; cross-checks skipped."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "flow-analysis-gap",
+      "file": "index.js",
+      "snippet": "require(moduleName).get('https://example.invalid/inert');",
+      "rationale": "Sensitive-flow analysis is incomplete: dynamic module load (CallExpression). The cited location requires review."
+    },
+    {
+      "severity": "medium",
+      "category": "unresolved-runtime-execution",
+      "file": "index.js",
+      "snippet": "require(moduleName).get('https://example.invalid/inert');",
+      "rationale": "Runtime execution coverage is incomplete: computed module specifier."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "GITHUB_METADATA",
+      "snippet": "GITHUB_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    },
+    {
+      "severity": "info",
+      "category": "dynamic-require",
+      "file": "index.js",
+      "snippet": "require(moduleName).get('https://example.invalid/inert');",
+      "rationale": "Loads a module by a computed (non-literal) name. Common in legitimate plugin loaders; recorded but not gating on its own (no bulk-env harvest or suspicious destination in the same file)."
+    },
+    {
+      "severity": "info",
+      "category": "missing-metadata",
+      "file": "NPM_METADATA",
+      "snippet": "NPM_METADATA was not provided.",
+      "rationale": "Supply-chain reputation and repository consistency could not be checked."
+    }
+  ]
+}
