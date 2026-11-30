@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-design-before-implementation-and-any-timing",
+  "executor": {
+    "file": "ci/npm-performance-executor-v1/phase2-executor-v1.json",
+    "sha256": "702178920322fe29bc707eb973807401f5d35b7b435c1900e1b6da9dc0c4746e"
+  },
+  "controls": [
+    {
+      "id": "PX001",
+      "fixture": "valid synthetic100records",
+      "expected": "Compiler accepts synthetic unit example only; no real timing credit",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX002",
+      "fixture": "own acceptance active",
+      "expected": "Block quiet window and invoke no timed CLI",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX003",
+      "fixture": "host1mload5.01",
+      "expected": "Ineligible under unchanged<=5 rule",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX004",
+      "fixture": "other guest container present",
+      "expected": "Ineligible; never stop unrelated workload",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX005",
+      "fixture": "CPUsteal/resourcepressure",
+      "expected": "Invalidate cohort and retain all attempts",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX006",
+      "fixture": "source/git-tree/BID drift",
+      "expected": "Refuse before operation",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX007",
+      "fixture": "fixed grant SHA drift",
+      "expected": "Refuse; no ID rewrite",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX008",
+      "fixture": "expired/not-yet-valid root review",
+      "expected": "Refuse before operation; no auto renewal",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX009",
+      "fixture": "real scan identity/evidence content drift",
+      "expected": "Stop for root review; never substitute IDs",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX010",
+      "fixture": "warm prime failed/cache changed",
+      "expected": "Invalidate sample/cohort; no warm credit",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX011",
+      "fixture": "wrong AB/BA order",
+      "expected": "Reject pairing proof",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX012",
+      "fixture": "missing/unknown baseline CAS artifact",
+      "expected": "Fail private-cache preflight; no fallback",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX013",
+      "fixture": "external candidate shared-cache mount",
+      "expected": "Reject trusted command/mount plan",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX014",
+      "fixture": "nonzero/null/timeout/spawn error",
+      "expected": "Keep failure/null planned denominator; no p95",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX015",
+      "fixture": "duplicate/missing planned sample",
+      "expected": "Reject full population",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX016",
+      "fixture": "offline INET/registry presence",
+      "expected": "DedicatedVM correctness smoke refuses/no timing",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX017",
+      "fixture": "lifecycle flag removed/marker appears",
+      "expected": "Reject command or correctness result; no timing",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX018",
+      "fixture": "altered signature/archive or missing bundle",
+      "expected": "Real candidate fails closed, prior tree preserved",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX019",
+      "fixture": "signing key mounted offline",
+      "expected": "Reject mount plan/correctness proof",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX020",
+      "fixture": "stale/missing policy/trust/evidence",
+      "expected": "Real CLI refuses; no fast failure latency counted as success",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX021",
+      "fixture": "mean/marginal-p95 subtraction",
+      "expected": "Statistics checker rejects against fixed vectors",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX022",
+      "fixture": "monitor gap/late contention",
+      "expected": "Cohort ineligible; completed records and null tail retained",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX023",
+      "fixture": "timestamps refreshed but IDs differ",
+      "expected": "Refuse, no grant extension",
+      "sampleExecutionNow": false
+    },
+    {
+      "id": "PX024",
+      "fixture": "extra host mount/credential/agent/config drift",
+      "expected": "Reject VM/executor eligibility and retain diff",
+      "sampleExecutionNow": false
+    }
+  ],
+  "method": "Synthetic/copy controls for collector/statistics, plus inert dedicatedVM correctness variants after separate root authorization; no real timing credit from simulated data.",
+  "expectedCases": 24,
+  "expectNoSkippedCasesForExecutorAcceptance": true,
+  "measurements": null
+}
