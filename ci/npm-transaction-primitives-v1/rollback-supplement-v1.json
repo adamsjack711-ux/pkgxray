@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-rollback-resume-and-idempotence-corrections",
+  "original159Unchanged": true,
+  "scope": "PureownedFSactualSIGKILL/realrename/recovery; no package/npm/keygen/provider/container/liveproject",
+  "cases": [
+    {
+      "id": "JR001",
+      "fixture": "TX4publish2EACCES thenrestore4ROLLBACK_INTENTdurable SIGKILLbeforerename",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "OLD"
+    },
+    {
+      "id": "JR002",
+      "fixture": "samebutSIGKILLafterrealrestore4renamebeforecompletion",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "OLD"
+    },
+    {
+      "id": "JR003",
+      "fixture": "TX4publish2EACCES thenremove-new1intentdurable SIGKILLbeforerename",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "OLD"
+    },
+    {
+      "id": "JR004",
+      "fixture": "samebutSIGKILLafterrealremove-new1renamebeforecompletion",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "OLD"
+    },
+    {
+      "id": "JR005",
+      "fixture": "successfulOLDrecoverycalledagain unchangedcontext",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "OLD"
+    },
+    {
+      "id": "JR006",
+      "fixture": "successfulNEWcommit-recoverycalledagain unchangedcontext",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "NEW"
+    },
+    {
+      "id": "JR007",
+      "fixture": "knowntransientdoubleIOfailure,explicitstoragerepairafterIOrestored",
+      "expectedReason": "INSTALL_RECOVERED",
+      "expectedSelection": "OLD"
+    }
+  ],
+  "allCases": {
+    "buildAuthorized": false,
+    "storageOnly": true,
+    "previousOrNewUnion": "exactselectedunion inclabsences/identities",
+    "forgedUnknown": "stillpreserved+RECOVERY_REQUIRED, no guess/forwardgrant",
+    "notProtectedRunnerCredit": true
+  }
+}
