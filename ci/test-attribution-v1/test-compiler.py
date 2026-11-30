@@ -7,6 +7,7 @@ import importlib.util,pathlib,json,tempfile,shutil,sys,copy,datetime
 ROOT=pathlib.Path(__file__).resolve().parents[2];PREFIX='ci/test-attribution-v1/'
 spec=importlib.util.spec_from_file_location('compiler',ROOT/PREFIX/'compile.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 doc=json.loads((ROOT/PREFIX/'compiler-inputs-v2.json').read_text());contract=json.loads((ROOT/PREFIX/'compiler-controls-v1.json').read_text());rows=[]
+contract['cases']+=json.loads((ROOT/PREFIX/'compiler-controls-v1.1.json').read_text())['cases']
 for case in contract['cases']:
  with tempfile.TemporaryDirectory(prefix='pkgxray-attribution-control-') as folder:
   root=pathlib.Path(folder);d=copy.deepcopy(doc)
@@ -23,6 +24,7 @@ for case in contract['cases']:
   elif fixture=='invalid-adapter':
    p=root/collector;p.write_bytes((ROOT/'validation/test-attribution-v1/collector-baseline-v1/results.json').read_bytes());d['files'][collector]=m.H(p.read_bytes())
   elif fixture=='mixed-component':change(phase,lambda o:o.update(componentBuildSha256='0'*64))
+  elif fixture=='parent-failed':change(phase,lambda o:o.update(passed=False))
   elif fixture=='wrong-build':change(primary,lambda o:o.update(sourceBuildId='0'*64))
   elif fixture=='changed-contract':change(primary,lambda o:o.update(contractSha256='0'*64))
   elif fixture=='external-io':change(primary,lambda o:o.update(externalIoAttempts=1))

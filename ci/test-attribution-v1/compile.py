@@ -33,7 +33,7 @@ def evaluate(data_root,doc):
  for c in doc['cohorts']:
   label='candidate-final-attribution-'+str(c['repeat']);base='validation/test-attribution-v1/'+label
   need(c['label']==label and c['directory']==base,'Unexpected cohort')
-  p=obj(base+'/phases.json');need(p['label']==label and p['sourceBuildId']==doc['sourceBuildId'] and p['executorSha256']==doc['executorSha256'],'Phase identity')
+  p=obj(base+'/phases.json');need(p['passed'] is True,'Parent phase contradiction');need(p['label']==label and p['sourceBuildId']==doc['sourceBuildId'] and p['executorSha256']==doc['executorSha256'],'Phase identity')
   need(equal(p['componentFilesSha256'],files) and p['componentBuildSha256']==doc['componentBuildSha256'] and p['componentStable'] is True,'Mixed component')
   need(p['realCredentialsProvided'] is False and p['environmentKeys']==['HOME','LANG','PATH','TMPDIR'],'Credentials/environment')
   begin,end=instant(p['startedAt']),instant(p['completedAt']);need(begin<=end,'Cohort chronology');starts.append(begin);ends.append(end)
@@ -76,13 +76,14 @@ def evaluate(data_root,doc):
  return {'sourceBuildId':doc['sourceBuildId'],'componentBuildSha256':doc['componentBuildSha256'],'observedAt':max(ends).isoformat().replace('+00:00','Z'),'validUntil':(min(starts)+datetime.timedelta(days=7)).isoformat().replace('+00:00','Z'),'scope':expected['scope'],'datasetApproved':False,'readinessGateClaim':False,'evidenceKind':'internal-frozen-fixtures','schemaVersion':1,'metricId':'test-attribution','unclassifiedLabel':'unknown','numerator':114,'denominator':114,'support':{'passed':42,'total':42,'skipped':0},'rows':[{**x,'value':1,'skipped':False,'unsupported':False,'group':x['family'],'caseId':x['fixtureId'],'runId':'repeat-'+str(x['repeat'])}for x in measurements],'attachments':[{'file':n,'sha256':H(b)}for n,b in sorted(cache.items())]}
 def main():
  need(len(sys.argv)==3,'Usage: compile.py CONTROL_REPORT NEW_OUTPUT_DIRECTORY')
+ controlpath=pathlib.Path(sys.argv[1]).resolve();need(controlpath.is_relative_to(ROOT),'Control report outside checkout');initial={str(p.relative_to(ROOT)):p.read_bytes() for p in [controlpath]+[ROOT/PREFIX/n for n in ['compile.py','test-compiler.py','compiler-inputs-v2.json','compiler-inputs-v2.sha256','baseline-bindings-v1.json','baseline-bindings-v1.sha256','compiler-controls-v1.json','compiler-controls-v1.sha256','compiler-controls-v1.1.json','compiler-controls-v1.1.sha256']]}
  p=ROOT/(PREFIX+'compiler-inputs-v2.json');raw=p.read_bytes();need(H(raw)==p.with_suffix('.sha256').read_text().split()[0],'Frozen input manifest changed')
  doc=json.loads(raw);need(subprocess.check_output([doc['nodeExecutable'],'-e','console.log(require("./src/artifact").computeBuildId(process.cwd()))'],cwd=ROOT,text=True).strip()==doc['sourceBuildId'],'Current core source mismatch')
  record=evaluate(ROOT,doc);now=datetime.datetime.now(datetime.timezone.utc);need(datetime.datetime.fromisoformat(record['observedAt'].replace('Z','+00:00'))<=now<datetime.datetime.fromisoformat(record['validUntil'].replace('Z','+00:00')),'Future/expired measurements');out=pathlib.Path(sys.argv[2]).resolve();need(out.is_relative_to(ROOT) and not out.exists(),'New checkout output required')
- controlpath=pathlib.Path(sys.argv[1]).resolve();need(controlpath.is_relative_to(ROOT),'Control report outside checkout');controls=json.loads(controlpath.read_bytes());cc=json.loads((ROOT/PREFIX/'compiler-controls-v1.json').read_bytes())
- need(integer(controls['total'],15) and integer(controls['passed'],15) and integer(controls['skipped'],0),'Compiler controls failed')
+ controlpath=pathlib.Path(sys.argv[1]).resolve();need(controlpath.is_relative_to(ROOT),'Control report outside checkout');controls=json.loads(controlpath.read_bytes());cc=json.loads((ROOT/PREFIX/'compiler-controls-v1.json').read_bytes());cc['cases']+=json.loads((ROOT/PREFIX/'compiler-controls-v1.1.json').read_bytes())['cases']
+ need(integer(controls['total'],16) and integer(controls['passed'],16) and integer(controls['skipped'],0),'Compiler controls failed')
  need(controls['compilerSha256']==H(pathlib.Path(__file__).read_bytes()) and controls['testSha256']==H((ROOT/PREFIX/'test-compiler.py').read_bytes()) and controls['controlContractSha256']==H((ROOT/PREFIX/'compiler-controls-v1.json').read_bytes()),'Stale compiler controls')
- need(len(controls['rows'])==15 and len({x['id'] for x in controls['rows']})==15,'Control membership')
+ need(len(controls['rows'])==16 and len({x['id'] for x in controls['rows']})==16,'Control membership')
  for e in cc['cases']:
   x=next(x for x in controls['rows'] if x['id']==e['id']);need(x['fixture']==e['fixture'] and x['expected']==e['expected']==x['actual'] and x['passed'] is True and x['skipped'] is False,'Control outcome')
  baseline=json.loads((ROOT/PREFIX/'baseline-bindings-v1.json').read_bytes());need(H((ROOT/PREFIX/'baseline-bindings-v1.json').read_bytes())==(ROOT/PREFIX/'baseline-bindings-v1.sha256').read_text().split()[0],'Baseline binding changed')
@@ -97,7 +98,13 @@ def main():
   f=ROOT/PREFIX/n;record['attachments'].append({'file':str(f.relative_to(ROOT)),'sha256':H(f.read_bytes())})
  for n in ['compiler-inputs-v2.json','compiler-inputs-v2.sha256','compile.py']:
   f=ROOT/PREFIX/n;record['attachments'].append({'file':str(f.relative_to(ROOT)),'sha256':H(f.read_bytes())})
+ record['attachments'] += [{'file':n,'sha256':H(b)}for n,b in initial.items()]
+ unique={}
+ for x in record['attachments']:
+  need(x['file'] not in unique or unique[x['file']]==x['sha256'],'Conflicting attachment');unique[x['file']]=x['sha256']
+ record['attachments']=[{'file':n,'sha256':sha}for n,sha in sorted(unique.items())]
  for attachment in record['attachments']:need(H((ROOT/attachment['file']).read_bytes())==attachment['sha256'],'Attachment changed before write')
+ need(subprocess.check_output([doc['nodeExecutable'],'-e','console.log(require("./src/artifact").computeBuildId(process.cwd()))'],cwd=ROOT,text=True).strip()==doc['sourceBuildId'],'Core source changed during compilation')
  out.mkdir();(out/'test-attribution.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({'passed':114,'total':114,'supportPassed':42,'supportTotal':42,'output':str(out),'registered':False}))
 if __name__=='__main__':
  try:main()
