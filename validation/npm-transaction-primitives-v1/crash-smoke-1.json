@@ -1,0 +1,85 @@
+{
+  "root": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy",
+  "tool": {
+    "binary": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy/transaction-rename",
+    "sha256": "50db5abe9c7b22c2e9b44438c7da2583da539582efde09d4a18cfb5fb055cedb",
+    "compiler": "/usr/bin/cc",
+    "compilerRealPath": "/usr/bin/cc",
+    "compilerSha256": "21df4f5520528e31b8632cfb3b4b57a3f2a33126693828bf69d1976f537aaec7",
+    "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "argv": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-workspace-composition/src/transaction-rename.c",
+      "-o",
+      "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy/transaction-rename"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "HOME": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy",
+      "TMPDIR": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy"
+    },
+    "compileExit": 0,
+    "compileStdout": "",
+    "compileStderr": "",
+    "sourceSha256": "9db87d16a3980587aa0fb88823b86fa69f35dc2ef1abcb28c35b4a2b5a811b65",
+    "platform": "darwin",
+    "arch": "arm64",
+    "hostNode": "v26.8.2"
+  },
+  "passed": 2,
+  "total": 2,
+  "rows": [
+    {
+      "cut": "intent-written-before-file-fsync",
+      "passed": true,
+      "signal": "SIGKILL",
+      "result": {
+        "reason": "INSTALL_RECOVERED",
+        "selected": "OLD",
+        "storageOnly": true,
+        "buildAuthorized": false,
+        "protectedRunnerEligible": false
+      },
+      "hook": {
+        "case": "JC-SMOKE-intent-written-before-file-fsync",
+        "cut": "intent-written-before-file-fsync",
+        "operation": "backup",
+        "ordinal": 1,
+        "rootId": "0d23dd7e27546eff2663bfa0f4ab99905ae49394cc92f8487bc6a63b825327f1",
+        "at": "2026-11-30T08:28:27.451Z",
+        "pid": 41974,
+        "actualFilesystemReturn": true
+      }
+    },
+    {
+      "cut": "rename-before-source-parent-fsync",
+      "passed": true,
+      "signal": "SIGKILL",
+      "result": {
+        "reason": "INSTALL_RECOVERED",
+        "selected": "OLD",
+        "storageOnly": true,
+        "buildAuthorized": false,
+        "protectedRunnerEligible": false
+      },
+      "hook": {
+        "case": "JC-SMOKE-rename-before-source-parent-fsync",
+        "cut": "rename-before-source-parent-fsync",
+        "operation": "backup",
+        "ordinal": 1,
+        "rootId": "0d23dd7e27546eff2663bfa0f4ab99905ae49394cc92f8487bc6a63b825327f1",
+        "at": "2026-11-30T08:28:27.716Z",
+        "pid": 41981,
+        "actualFilesystemReturn": true,
+        "source": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy/rename-before-source-parent-fsync/project/node_modules",
+        "target": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/journal-crash-smoke-HlTPQy/rename-before-source-parent-fsync/state/projects/b4a97ccbfd168f83159f53a68ddb3891/transactions/304f1e6f5d486aa9cbce27d97d1ac8ec/backups/0d23dd7e27546eff2663bfa0f4ab99905ae49394cc92f8487bc6a63b825327f1"
+      }
+    }
+  ]
+}

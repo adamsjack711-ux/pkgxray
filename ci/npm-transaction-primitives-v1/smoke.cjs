@@ -1,0 +1,3 @@
+'use strict';
+const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+(async()=>{const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'journal-smoke-'))),tool=await require('./broker.cjs').build(root),f=await require('./fixtures.cjs').setup(root,'SMOKE',tool),options=await require('./fixtures.cjs').options(f);try{const result=await require('../../src/npm-transaction').runTransaction(options);console.log(JSON.stringify({root,result}));await require('./fixtures.cjs').checkRoots(f.project,f.expectedNew);assert.equal(result.reason,'TX_COMMITTED');}catch(e){console.error(JSON.stringify({root,reason:e.reason,detail:e.detailCode,stack:e.stack}));process.exitCode=1;}})();
