@@ -407,4 +407,4 @@ const compositionInputs = (project, policy) => require('./npm-composition').load
 const stageCompositionInputs = (...args) => require("./npm-composition-stage").stageInputs(...args);
 const verifyCompositionTree = (...args) => require("./npm-composition-stage").verifyTree(...args);
 
-module.exports = { stageCompositionInputs, verifyCompositionTree, compositionInputs, installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };
+module.exports = { inventory, stageCompositionInputs, verifyCompositionTree, compositionInputs, installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };

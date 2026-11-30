@@ -169,7 +169,7 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
   }
   const selected=registry.filter(p=>active.has(p.location)).map(p=>p.location),excluded=registry.filter(p=>!active.has(p.location)).map(p=>p.location);
   const managedRoots=[...new Set(['node_modules',...locations.map(p=>p+'/node_modules'),...registry.map(p=>(p.namespace?p.namespace+'/':'')+'node_modules')])].sort();
-  const proof={schemaVersion:1,model:MODEL,target,registry:registry.map(p=>({location:p.location,name:p.name,version:p.version,resolved:p.entry.resolved,integrity:p.entry.integrity})),firstPartyBins,inputs:inputs.sort((a,b)=>a.path.localeCompare(b.path)),members,links:Object.fromEntries(Object.entries(links).sort()),edges:edges.sort((a,b)=>canonical(a).localeCompare(canonical(b))),roles,selected,excluded,managedRoots};
+  const proof={schemaVersion:1,model:MODEL,target,runtime:require('./npm-composition-populate').PROFILE,registry:registry.map(p=>({location:p.location,name:p.name,version:p.version,resolved:p.entry.resolved,integrity:p.entry.integrity})),firstPartyBins,inputs:inputs.sort((a,b)=>a.path.localeCompare(b.path)),members,links:Object.fromEntries(Object.entries(links).sort()),edges:edges.sort((a,b)=>canonical(a).localeCompare(canonical(b))),roles,selected,excluded,managedRoots};
   return {...proof,registry,installationApproved:false,proof};
 }
 async function readBound(file, maximum = 8*1024*1024) {

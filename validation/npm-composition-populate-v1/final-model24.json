@@ -1,0 +1,1937 @@
+{
+  "schemaVersion": 1,
+  "label": "populated-final",
+  "hostNode": "v26.8.2",
+  "hostPlatform": "darwin",
+  "casesSha256": "c845c832bbdb7ea9ce3c79e9fb1c8b7f1d002e1e959312a9f27f42150a33ce9f",
+  "sourceSha256": {
+    "src/install.js": "9dc1e7c0070b12c90c76c0ad10c92c81fedba48929e9bf78a35848588f99190a",
+    "src/bundle.js": "09c4cc8fb8c0f4e0728cbfcfd073024b6f09ffb2c630af70e1975f7d8cb140eb",
+    "src/npm-composition.js": "c726c0d5ff22af361cb9077f3c535ef25690d795d4b04eaf7e65bf3e5e276495"
+  },
+  "passed": 24,
+  "total": 24,
+  "unsupported": 0,
+  "skipped": 0,
+  "packageExecutions": 0,
+  "networkRequests": 0,
+  "rows": [
+    {
+      "id": "CM001",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM002",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "2.0.0",
+            "entry": {
+              "version": "2.0.0",
+              "resolved": "https://registry.fixture/leaf-2.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "namespace": ""
+          },
+          {
+            "location": "packages/app/node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "namespace": "packages/app"
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "5274852331788d2785ac401eaa89c84612c4aac85be6dd7d3689b8d3783313fa"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          },
+          {
+            "from": "packages/app",
+            "to": "packages/app/node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          },
+          "packages/app/node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf",
+          "packages/app/node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "2.0.0",
+              "resolved": "https://registry.fixture/leaf-2.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            {
+              "location": "packages/app/node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "5274852331788d2785ac401eaa89c84612c4aac85be6dd7d3689b8d3783313fa"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            },
+            {
+              "from": "packages/app",
+              "to": "packages/app/node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            },
+            "packages/app/node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf",
+            "packages/app/node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM003",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "e2e51c42131099e643c731db96fc752b3bcaa915468ed1dbaa6f5d4bbb552e02"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          },
+          {
+            "from": "",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dev",
+            "optional": false,
+            "dev": true
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "e2e51c42131099e643c731db96fc752b3bcaa915468ed1dbaa6f5d4bbb552e02"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            },
+            {
+              "from": "",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dev",
+              "optional": false,
+              "dev": true
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM004",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "dev": true
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "b7cce42d754d057a19aad1b4ebeb7dbcb467477296305929ed6812a3703d50e0"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "b7cce42d754d057a19aad1b4ebeb7dbcb467477296305929ed6812a3703d50e0"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dev",
+            "optional": false,
+            "dev": true
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": true,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "b7cce42d754d057a19aad1b4ebeb7dbcb467477296305929ed6812a3703d50e0"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "b7cce42d754d057a19aad1b4ebeb7dbcb467477296305929ed6812a3703d50e0"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dev",
+              "optional": false,
+              "dev": true
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": true,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM005",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true,
+              "os": [
+                "darwin"
+              ]
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "optional",
+            "optional": true,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": true,
+            "devOptional": false
+          }
+        },
+        "selected": [],
+        "excluded": [
+          "node_modules/leaf"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "optional",
+              "optional": true,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": true,
+              "devOptional": false
+            }
+          },
+          "selected": [],
+          "excluded": [
+            "node_modules/leaf"
+          ],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM006",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/child",
+            "name": "child",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true
+            },
+            "namespace": ""
+          },
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true,
+              "os": [
+                "darwin"
+              ],
+              "dependencies": {
+                "child": "1.0.0"
+              }
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "node_modules/leaf",
+            "to": "node_modules/child",
+            "name": "child",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          },
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "optional",
+            "optional": true,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/child": {
+            "dev": false,
+            "optional": true,
+            "devOptional": false
+          },
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": true,
+            "devOptional": false
+          }
+        },
+        "selected": [],
+        "excluded": [
+          "node_modules/child",
+          "node_modules/leaf"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/child",
+              "name": "child",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "681e50d6b007febf5953fd7282c511e9fc37d8d41669eb722b88a86eef682480"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "node_modules/leaf",
+              "to": "node_modules/child",
+              "name": "child",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            },
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "optional",
+              "optional": true,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/child": {
+              "dev": false,
+              "optional": true,
+              "devOptional": false
+            },
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": true,
+              "devOptional": false
+            }
+          },
+          "selected": [],
+          "excluded": [
+            "node_modules/child",
+            "node_modules/leaf"
+          ],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM007",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/child",
+            "name": "child",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "namespace": ""
+          },
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true,
+              "os": "darwin",
+              "dependencies": {
+                "child": "1.0.0"
+              }
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "8661309d12c0312470d663230f7628ae3888f3ffd6151305f9a99875a89c52ea"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "8661309d12c0312470d663230f7628ae3888f3ffd6151305f9a99875a89c52ea"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "node_modules/leaf",
+            "to": "node_modules/child",
+            "name": "child",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          },
+          {
+            "from": "packages/app",
+            "to": "node_modules/child",
+            "name": "child",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          },
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "optional",
+            "optional": true,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/child": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          },
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": true,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/child"
+        ],
+        "excluded": [
+          "node_modules/leaf"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/child",
+              "name": "child",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "8661309d12c0312470d663230f7628ae3888f3ffd6151305f9a99875a89c52ea"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "8661309d12c0312470d663230f7628ae3888f3ffd6151305f9a99875a89c52ea"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "node_modules/leaf",
+              "to": "node_modules/child",
+              "name": "child",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            },
+            {
+              "from": "packages/app",
+              "to": "node_modules/child",
+              "name": "child",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            },
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "optional",
+              "optional": true,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/child": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            },
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": true,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/child"
+          ],
+          "excluded": [
+            "node_modules/leaf"
+          ],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM008",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "fixture-app": "1.0.0"
+              }
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "node_modules/leaf",
+            "to": "packages/app",
+            "name": "fixture-app",
+            "kind": "peer",
+            "optional": false,
+            "dev": false
+          },
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "node_modules/leaf",
+              "to": "packages/app",
+              "name": "fixture-app",
+              "kind": "peer",
+              "optional": false,
+              "dev": false
+            },
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM009",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "absent": "1.0.0"
+              },
+              "peerDependenciesMeta": {
+                "absent": {
+                  "optional": true
+                }
+              }
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "node_modules/leaf",
+            "to": null,
+            "name": "absent",
+            "kind": "peer",
+            "optional": true,
+            "dev": false
+          },
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "83bb3fc491a4a3317d7e99b86bd19cdde892f60c2b19ee600f8375188f285cc5"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "node_modules/leaf",
+              "to": null,
+              "name": "absent",
+              "kind": "peer",
+              "optional": true,
+              "dev": false
+            },
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM010",
+      "expected": "COMPOSITION_VALID",
+      "actual": "COMPOSITION_VALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false,
+      "model": {
+        "schemaVersion": 1,
+        "model": "npm-workspace-composition-v1",
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "runtime": {
+          "nodeVersion": "v22.23.3",
+          "npmVersion": "10.9.9",
+          "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+          "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+        },
+        "registry": [
+          {
+            "location": "node_modules/leaf",
+            "name": "leaf",
+            "version": "1.0.0",
+            "entry": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "namespace": ""
+          }
+        ],
+        "firstPartyBins": [
+          {
+            "command": "fixture-cli",
+            "path": "packages/app/cli.js",
+            "sha256": "1b49539e401f47f408b12b7134e978aabf597b9fbf1d151935e20d5087dadce4"
+          }
+        ],
+        "inputs": [
+          {
+            "path": "package.json",
+            "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+          },
+          {
+            "path": "packages/app/cli.js",
+            "sha256": "1b49539e401f47f408b12b7134e978aabf597b9fbf1d151935e20d5087dadce4",
+            "kind": "first-party-bin"
+          },
+          {
+            "path": "packages/app/package.json",
+            "sha256": "2c9fbd74e597b717f11f40187f2b6db93a9f82e093f05ab933efa74b1ad3f221"
+          }
+        ],
+        "members": [
+          {
+            "location": "packages/app",
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "manifestSha256": "2c9fbd74e597b717f11f40187f2b6db93a9f82e093f05ab933efa74b1ad3f221"
+          }
+        ],
+        "links": {
+          "node_modules/fixture-app": "packages/app"
+        },
+        "edges": [
+          {
+            "from": "packages/app",
+            "to": "node_modules/leaf",
+            "name": "leaf",
+            "kind": "dependency",
+            "optional": false,
+            "dev": false
+          }
+        ],
+        "roles": {
+          "node_modules/leaf": {
+            "dev": false,
+            "optional": false,
+            "devOptional": false
+          }
+        },
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ],
+        "installationApproved": false,
+        "proof": {
+          "schemaVersion": 1,
+          "model": "npm-workspace-composition-v1",
+          "target": {
+            "os": "linux",
+            "cpu": "arm64",
+            "libc": "glibc"
+          },
+          "runtime": {
+            "nodeVersion": "v22.23.3",
+            "npmVersion": "10.9.9",
+            "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+            "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+          },
+          "registry": [
+            {
+              "location": "node_modules/leaf",
+              "name": "leaf",
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          ],
+          "firstPartyBins": [
+            {
+              "command": "fixture-cli",
+              "path": "packages/app/cli.js",
+              "sha256": "1b49539e401f47f408b12b7134e978aabf597b9fbf1d151935e20d5087dadce4"
+            }
+          ],
+          "inputs": [
+            {
+              "path": "package.json",
+              "sha256": "a5cc3c51021f509e711c0bf0b3be41c6190e9636714b836ade3d1b230bce260a"
+            },
+            {
+              "path": "packages/app/cli.js",
+              "sha256": "1b49539e401f47f408b12b7134e978aabf597b9fbf1d151935e20d5087dadce4",
+              "kind": "first-party-bin"
+            },
+            {
+              "path": "packages/app/package.json",
+              "sha256": "2c9fbd74e597b717f11f40187f2b6db93a9f82e093f05ab933efa74b1ad3f221"
+            }
+          ],
+          "members": [
+            {
+              "location": "packages/app",
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "manifestSha256": "2c9fbd74e597b717f11f40187f2b6db93a9f82e093f05ab933efa74b1ad3f221"
+            }
+          ],
+          "links": {
+            "node_modules/fixture-app": "packages/app"
+          },
+          "edges": [
+            {
+              "from": "packages/app",
+              "to": "node_modules/leaf",
+              "name": "leaf",
+              "kind": "dependency",
+              "optional": false,
+              "dev": false
+            }
+          ],
+          "roles": {
+            "node_modules/leaf": {
+              "dev": false,
+              "optional": false,
+              "devOptional": false
+            }
+          },
+          "selected": [
+            "node_modules/leaf"
+          ],
+          "excluded": [],
+          "managedRoots": [
+            "node_modules",
+            "packages/app/node_modules"
+          ]
+        }
+      }
+    },
+    {
+      "id": "CM011",
+      "expected": "FIRST_PARTY_MISMATCH",
+      "actual": "FIRST_PARTY_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM012",
+      "expected": "FIRST_PARTY_MISMATCH",
+      "actual": "FIRST_PARTY_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM013",
+      "expected": "WORKSPACE_PATH_INVALID",
+      "actual": "WORKSPACE_PATH_INVALID",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM014",
+      "expected": "TARGET_REQUIRED_MISMATCH",
+      "actual": "TARGET_REQUIRED_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM015",
+      "expected": "UNSUPPORTED_INPUT",
+      "actual": "UNSUPPORTED_INPUT",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM016",
+      "expected": "DEPENDENCY_SET_MISMATCH",
+      "actual": "DEPENDENCY_SET_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM017",
+      "expected": "DEPENDENCY_SET_MISMATCH",
+      "actual": "DEPENDENCY_SET_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM018",
+      "expected": "DEPENDENCY_SET_MISMATCH",
+      "actual": "DEPENDENCY_SET_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM019",
+      "expected": "DEPENDENCY_SET_MISMATCH",
+      "actual": "DEPENDENCY_SET_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM020",
+      "expected": "DEPENDENCY_SET_MISMATCH",
+      "actual": "DEPENDENCY_SET_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM021",
+      "expected": "UNSUPPORTED_INPUT",
+      "actual": "UNSUPPORTED_INPUT",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM022",
+      "expected": "FIRST_PARTY_MISMATCH",
+      "actual": "FIRST_PARTY_MISMATCH",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM023",
+      "expected": "UNSUPPORTED_INPUT",
+      "actual": "UNSUPPORTED_INPUT",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    },
+    {
+      "id": "CM024",
+      "expected": "UNSUPPORTED_INPUT",
+      "actual": "UNSUPPORTED_INPUT",
+      "passed": true,
+      "unsupported": false,
+      "skipped": false
+    }
+  ]
+}

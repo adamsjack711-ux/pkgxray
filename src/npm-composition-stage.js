@@ -8,7 +8,9 @@ const fail=(reason,digest)=>{const e=new Error(reason);e.reason=reason;if(digest
 async function sameInputs(project,policy,input){let current;try{current=await model.loadProject(project,policy);}catch{fail('INPUT_CHANGED');}if(current.manifestSha256!==input.manifestSha256||current.lockfileSha256!==input.lockfileSha256||model.canonical(current.composition.proof)!==model.canonical(input.composition.proof))fail('INPUT_CHANGED');}
 async function stageInputs(project,stage,policy,archives,{captured}={}){
  const input=await model.loadProject(project,policy);if(captured)await sameInputs(project,policy,captured);
- stage=path.resolve(stage);const parent=path.dirname(stage),s=await fs.lstat(parent);if(!s.isDirectory()||s.isSymbolicLink()||await fs.realpath(parent)!==parent)fail('WORKSPACE_PATH_INVALID');
+ stage=path.resolve(stage);project=await fs.realpath(project);
+ const relative=path.relative(project,stage);if(!relative||!relative.startsWith('..'+path.sep)&&relative!=='..')fail('WORKSPACE_PATH_INVALID');
+ const parent=path.dirname(stage),s=await fs.lstat(parent);if(!s.isDirectory()||s.isSymbolicLink()||await fs.realpath(parent)!==parent)fail('WORKSPACE_PATH_INVALID');
  const expected=input.packages.map(p=>p.location).sort();if(model.canonical(Object.keys(archives).sort())!==model.canonical(expected))fail('ARCHIVE_MISSING');
  // Read and hash every source before creating the new stage, including archives
  // excluded only from the target tree. No source path is reused for a later copy.
@@ -44,6 +46,16 @@ async function verifyTree(stage,prepared,packages){
   for(const [name,digest]of p.files){safeFile(name);if(!/^[a-f0-9]{64}$/.test(digest))fail('INSTALL_TREE_MISMATCH');const file=p.location+'/'+name;expected.set(file,digest);owners.set(file,p.artifactSha256);}
  }
  const topRoots=['node_modules',...composition.members.map(m=>m.location+'/node_modules')];
+ // Enumerate the entire private project without following links, rather than
+ // only walking declared roots. Normal firstparty file contents are outside
+ // archive approval; any unplanned dependency namespace is still forbidden.
+ const namespaces=new Set(composition.managedRoots),selectedRoots=new Set(composition.selected);let catalogEntries=0;
+ async function catalog(relative=''){for(const entry of await fs.readdir(path.join(stage,relative),{withFileTypes:true})){if(++catalogEntries>100000)fail('INSTALL_TREE_MISMATCH');const file=relative?relative+'/'+entry.name:entry.name;
+  if(entry.name==='node_modules'&&!selectedRoots.has(file)&&(!namespaces.has(file)||!entry.isDirectory()))fail('INSTALL_TREE_MISMATCH');
+  if(entry.isSymbolicLink()){const binNamespace=path.posix.dirname(file);if(!Object.hasOwn(composition.links,file)&&![...namespaces].some(n=>binNamespace===n+'/.bin')&&!topRoots.some(n=>file.startsWith(n+'/')))fail('INSTALL_TREE_MISMATCH');continue;}
+  if(entry.isDirectory())await catalog(file);else if(!entry.isFile())fail('INSTALL_TREE_MISMATCH');
+ }}
+ await catalog();
  const allowedDirectories=new Set(topRoots);
  for(const file of [...expected.keys(),...Object.keys(composition.links),...composition.firstPartyBins.map(b=>'node_modules/.bin/'+b.command)]){let parent=path.posix.dirname(file);while(parent!=='.'){allowedDirectories.add(parent);parent=path.posix.dirname(parent);}}
  for(const p of packages.filter(p=>composition.selected.includes(p.location)))allowedDirectories.add(namespace(p,composition));
@@ -70,6 +82,6 @@ async function verifyTree(stage,prepared,packages){
  // Generated npm metadata is never promoted. Remove only regular files within
  // this private stage after every tree/input/link check succeeds.
  for(const file of hiddenLocks){await model.readBound(path.join(stage,file));await fs.unlink(path.join(stage,file));}
- return {reason:'TREE_VALID',installed:composition.selected,excluded:composition.excluded,removedHiddenLocks:hiddenLocks,installationApproved:false};
+ return {reason:'TREE_VALID',dependencyTreeSha256:artifact.fingerprint({inputs:composition.inputs,lock:prepared.rewrittenLockSha256,files:[...expected].sort(),workspaceLinks:composition.links,bins:actualLinks.sort((a,b)=>a.file.localeCompare(b.file)),selected:composition.selected,excluded:composition.excluded}),installed:composition.selected,excluded:composition.excluded,removedHiddenLocks:hiddenLocks,installationApproved:false};
 }
 module.exports={stageInputs,verifyTree};

@@ -345,6 +345,18 @@ async function verify(options) {
   }
   return { reason: "VERIFY_APPROVED", inputSha256: input.lockfileSha256, bundleSha256, bundleFileSha256: hash(manifestBytes), body, policy };
 }
+async function stage(options) {
+  const checked = await verify(options);
+  if (checked.body.dependencyModel !== COMPOSITION_MODEL) fail('UNSUPPORTED_INPUT');
+  if (typeof options.stage !== 'string') fail('UNSUPPORTED_INPUT');
+  const captured = await inputs(options.project, checked.policy);
+  assertCompositionBinding(captured, checked.body);
+  const archives = Object.fromEntries(checked.body.dependencies.map(p => [p.location, { path: path.join(options.bundle, 'archives', p.archiveSha256+'.tgz'), sha256: p.archiveSha256 }]));
+  const result = await require('./npm-composition-populate').populate({project:options.project,stage:options.stage,policy:checked.policy,archives,captured,npmCli:options.npmCli});
+  const current = await verify(options);
+  await recheckInputs(options.project, current.policy, captured);
+  return {reason:'STAGE_TREE_VERIFIED',stage:result.stage,dependencyTreeSha256:result.dependencyTreeSha256,installed:result.installed,excluded:result.excluded,bundleSha256:current.bundleSha256,inputSha256:current.inputSha256,runtime:result.runtime,expectedRunnerImageId:result.expectedRunnerImageId,installationApproved:false};
+}
 async function install(options) {
   const checked = await verify(options);
   if (checked.body.dependencyModel === COMPOSITION_MODEL) fail('WORKSPACE_INSTALL_NOT_READY');
@@ -380,4 +392,4 @@ async function build(options) {
     spawnOptions: { cwd: options.project, env: installEnvironment(path.dirname(options.project)) } });
   return { ...result, reason: "BUILD_APPROVED" };
 }
-module.exports = { recheckInputs, assertCompositionBinding, prepare, verify, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };
+module.exports = { recheckInputs, assertCompositionBinding, prepare, verify, stage, install, build, canonical, signed, bundleIdentity, hash, inputs, policyAt };
