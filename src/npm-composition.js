@@ -56,7 +56,7 @@ function bins(m,base) {
     const rel=relative(target.replace(/^\.\//,'')); return {command,path:(base ? base+'/' : '')+rel};
   }).sort((a,b)=>a.command.localeCompare(b.command));
 }
-function metadata(m) { return Object.fromEntries(FIELDS.filter(f=>Object.hasOwn(m,f)).map(f=>[f,m[f]])); }
+function metadata(m) { if(!object(m))fail('FIRST_PARTY_MISMATCH');return Object.fromEntries(FIELDS.filter(f=>Object.hasOwn(m,f)).map(f=>[f,m[f]])); }
 function packageLocation(location,members) {
   const member=members.filter(p=>location.startsWith(p+'/node_modules/')).sort((a,b)=>b.length-a.length)[0];
   let rest=member ? location.slice(member.length+1) : location;
@@ -111,6 +111,9 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
   }
   if (registry.length>1000) fail('UNSUPPORTED_INPUT');registry.sort((a,b)=>a.location.localeCompare(b.location));
   for (const member of members) if (links['node_modules/'+member.name]!==member.location) fail('FIRST_PARTY_MISMATCH');
+  // A link namespace must be rooted at the project, a declared member, or an
+  // actual registry package. A syntactically valid phantom ancestor is not a node.
+  for(const location of Object.keys(links)){const {namespace}=packageLocation(location,locations);if(namespace && !firstParty.has(namespace) && !registry.some(p=>p.location===namespace))fail('DEPENDENCY_SET_MISMATCH');}
   function resolve(from,name) {
     let cursor=from;
     while (true) {
@@ -182,6 +185,11 @@ async function loadProject(project,policy) {
 }
 function assertArchive(pkg,manifest) {
   shape(manifest);if(manifest.workspaces!==undefined || manifest.name!==pkg.name || manifest.version!==pkg.version)fail('DEPENDENCY_SET_MISMATCH');
-  for(const field of ['dependencies','optionalDependencies','peerDependencies','peerDependenciesMeta','os','cpu','libc'])if(canonical(manifest[field])!==canonical(pkg.entry[field]))fail('DEPENDENCY_SET_MISMATCH');
+  for(const field of ['dependencies','optionalDependencies','peerDependencies','peerDependenciesMeta'])if(canonical(manifest[field] || {})!==canonical(pkg.entry[field] || {}))fail('DEPENDENCY_SET_MISMATCH');
+  for(const field of ['os','cpu','libc'])if(canonical(manifest[field])!==canonical(pkg.entry[field]))fail('DEPENDENCY_SET_MISMATCH');
+  // npm normalizes string bins to the unscoped package command in lockfiles.
+  // Compare declared commands and exact normalized targets, not arbitrary files.
+  const archiveBins=bins(manifest,''),lockedBins=bins({...pkg.entry,name:pkg.name},'');
+  if(canonical(archiveBins)!==canonical(lockedBins))fail('DEPENDENCY_SET_MISMATCH');
 }
 module.exports={MODEL,compose,loadProject,assertArchive};
