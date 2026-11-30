@@ -267,3 +267,39 @@ test("Cargo artifact verification is explicit through CLI/MCP and missing checks
   assert.equal(invalid.status,1);
   assert.equal(fs.existsSync(f.calls),false);
 });
+
+test("Go h1 verification reaches CLI/MCP with checksum binding, source redaction and retained mismatch BLOCK", async t => {
+  const f=await fixture(t), crypto=require("node:crypto"), {zip}=require("./helpers/vsix-fixture");
+  const module="example.com/demo", version="v1.0.0", marker="private-go-artifact-source-742918";
+  const contents={ [`${module}@${version}/go.mod`]:`module ${module}\ngo 1.23.0\n`, [`${module}@${version}/demo.go`]:`package demo\n// ${marker}\n` };
+  const sha=bytes=>crypto.createHash("sha256").update(bytes).digest("hex");
+  const h1=entries=>"h1:"+crypto.createHash("sha256").update(Object.keys(entries).sort().map(name=>`${sha(entries[name])}  ${name}\n`).join("")).digest("base64");
+  const archiveHash=h1(contents), modHash=h1({"go.mod":contents[`${module}@${version}/go.mod`]});
+  const bytes=zip(contents), calls=path.join(f.root,"go-download-calls"), target=path.join(f.root,"go.sum");
+  fs.writeFileSync(target,`${module} ${version} ${archiveHash}\n${module} ${version}/go.mod ${modHash}\n`);
+  fs.appendFileSync(f.preload,`\nrequire(${JSON.stringify(path.resolve(__dirname,"../src/http-client"))}).downloadFile=async(url,destination,options)=>{if(url!==${JSON.stringify(`https://proxy.golang.org/${module}/@v/${version}.zip`)})throw Error('unexpected-proxy');options.validate(url);require('node:fs').appendFileSync(${JSON.stringify(calls)},'download\\n');require('node:fs').writeFileSync(destination,Buffer.from(${JSON.stringify(bytes.toString("base64"))},'base64'));};\n`);
+  const cli=path.resolve(__dirname,"../bin/audit.js");
+  const run=flags=>spawnSync(process.execPath,["--require",f.preload,cli,"scan","rust-go",target,"--format","json","--no-vulnerability-check",...flags],{cwd:f.root,env:f.env,encoding:"utf8",timeout:15000});
+  assert.equal(JSON.parse(run([]).stdout).artifactCoverage,undefined); assert.equal(fs.existsSync(calls),false);
+  const acquired=run(["--verify-artifacts","--jev-review-dry-run"]); assert.equal(acquired.status,3,acquired.stderr);
+  const scan=JSON.parse(acquired.stdout);
+  assert.equal(scan.artifactCoverage.goChecksumsVerified,true);
+  const artifact=scan.artifacts.find(row=>row.ecosystem==="Go");
+  assert.equal(artifact.h1,archiveHash); assert.equal(artifact.goModH1,modHash); assert.equal(artifact.identityStatus,"matched");
+  assert.equal(scan.jevReview.status,"preview");
+  const client=start("static",{cwd:f.root,execArgv:["--require",f.preload],env:f.env});
+  try {
+    await client.init(); const args={surface:"rust-go",targetPath:target,vulnerabilityCheck:false,verifyArtifacts:true,outputFormat:"json",jevReview:"preview"};
+    const safe=await client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:args});
+    assert.equal(safe.result.structuredContent.artifactCoverage.goChecksumsVerified,true);
+    assert.equal(safe.result.structuredContent.installationApproval,false); assert.ok(!JSON.stringify(safe).includes(marker));
+    fs.writeFileSync(target,`${module} ${version} h1:${Buffer.alloc(32,9).toString("base64")}\n`);
+    const mismatch=await client.request("tools/call",{name:"audit_local_supply_chain_surface",arguments:args});
+    assert.equal(mismatch.result.structuredContent.decision,"block");
+    assert.ok(mismatch.result.structuredContent.report.findings.some(finding=>finding.category==="artifact-integrity-mismatch"));
+    assert.ok(!JSON.stringify(mismatch).includes(marker));
+    assert.equal(mismatch.result.structuredContent.artifactCoverage.goChecksumsVerified,false);
+  } finally {await client.close();}
+  assert.equal(fs.readFileSync(calls,"utf8").trim().split("\n").length,3);
+  assert.equal(fs.existsSync(f.calls),false);
+});

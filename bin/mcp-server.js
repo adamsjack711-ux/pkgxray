@@ -375,13 +375,13 @@ function lockfileTriageToolDefinition() {
 function surfaceToolDefinition() {
   return {
     name: SURFACE_TOOL_NAME, title: "Audit a local supply-chain surface (experimental)",
-    description: "Read bounded local GitHub workflows, agent skills/plugins, Cargo.lock/go.mod/go.sum evidence, or a local VSIX update pair under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled; optional Cargo artifact verification downloads bounded registry archives. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
+    description: "Read bounded local GitHub workflows, agent skills/plugins, Cargo.lock/go.mod/go.sum evidence, or a local VSIX update pair under operator-approved roots. No target code is executed. Rust/Go advisory checks contact OSV unless disabled; optional Cargo/Go artifact verification downloads bounded public archives. Optional large Actions entrypoint inspection uses an offline resource-limited worker. Incomplete behavior stays REVIEW and never authorizes installation. Optional Jev reviews sampled prompt-injection text only, with operator opt-in for uploads.",
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: !JEV_LIVE_ENABLED, openWorldHint: true },
     inputSchema: { type: "object", additionalProperties: false, required: ["surface", "targetPath"], properties: {
       surface: { type: "string", enum: ["actions", "skills", "rust-go", "vsix"] },
       targetPath: { type: "string", description: "Local source directory, Rust/Go manifest, or AFTER.vsix archive under operator-approved roots" },
-      vulnerabilityCheck: { type: "boolean", default: true, description: "For Rust/Go only: query OSV for resolved dependency candidates" },
-      verifyArtifacts: { type: "boolean", default: false, description: "Rust/Go only: opt-in bounded Cargo registry artifact download, Cargo.lock checksum verification and static source inspection; does not verify Go archives" },
+      vulnerabilityCheck: { type: "boolean", default: true, description: "For Rust/Go only: query OSV for parsed dependency candidates; this does not resolve the selected or reachable build graph" },
+      verifyArtifacts: { type: "boolean", default: false, description: "Rust/Go only: opt-in bounded Cargo SHA-256 or public Go proxy h1 archive verification and static source inspection; no publisher authentication or native execution model" },
       inspectLargeEntrypoints: { type: "boolean", default: false, description: "Actions only: opt-in bounded large literal Node main/pre/post bundle inspection in an offline resource-limited worker; behavior remains incomplete" },
       baselinePath: { type: "string", description: "Required only for vsix: BEFORE.vsix archive under operator-approved roots" },
       jevReview: JEV_SCHEMA,

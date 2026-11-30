@@ -58,6 +58,7 @@ function projection(result, pin) {
   if (artifact.sha256 !== undefined && artifact.sha256 !== null && !/^[a-f0-9]{64}$/.test(artifact.sha256)) throw new Error("Invalid archive digest");
   artifact.sourceCoverage = coverage(row.sourceCoverage); artifact.publisherAuthenticated = false;
   if (artifact.status === "verified" && (artifact.checksumStatus !== "verified" || artifact.identityStatus !== "matched")) throw new Error("Incomplete artifact cannot be counted verified");
+  if (artifact.status === "verified" && (artifact.goModChecksumStatus !== "verified" || artifact.expectedGoModH1 !== pin.goModH1 || artifact.goModH1 !== pin.goModH1)) throw new Error("Selected metadata checksum was not verified");
   const findingCounts = {};
   for (const finding of result.report?.findings || []) {
     const key = `${finding.severity}:${finding.category}`;
@@ -101,6 +102,7 @@ async function runValidation(options = {}, trusted = {}) {
   report.summary = { selected: CONTROLS.length, attempted: CONTROLS.length, scanned: scanned.length, errors: CONTROLS.length - scanned.length,
     verifiedArtifacts: scanned.filter(row => row.result.artifact.status === "verified").length,
     archiveChecksumsVerified: scanned.filter(row => row.result.artifact.checksumStatus === "verified").length,
+    goModChecksumsVerified: scanned.filter(row => row.result.artifact.goModChecksumStatus === "verified").length,
     artifactCollectionComplete: scanned.filter(row => row.result.artifactCoverage?.complete === true).length,
     verdicts: { review: scanned.filter(row => row.result.decision === "review").length, block: scanned.filter(row => row.result.decision === "block").length }, metrics: null };
   report.completedAt = new Date().toISOString(); return report;

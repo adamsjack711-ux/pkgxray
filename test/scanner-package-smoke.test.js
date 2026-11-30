@@ -17,6 +17,8 @@ test('all expanded-surface runtime modules must be regular shipped files', async
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   assert.ok(MODULES.includes('src/cargo-toml-identity.js'));
+  assert.ok(MODULES.includes('src/go-artifacts.js'));
+  assert.ok(MODULES.includes('src/actions-large-entrypoints.js'));
   await assert.rejects(verifyRuntimeModules(root), { code: 'missing-runtime-module' });
   for (const module of MODULES) { await fs.mkdir(path.dirname(path.join(root, module)), { recursive: true }); await fs.writeFile(path.join(root, module), ''); }
   assert.deepEqual(await verifyRuntimeModules(root), MODULES);
