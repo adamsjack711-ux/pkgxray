@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "amendmentId": "privacy-signer-setup-v1.1",
+  "status": "frozen-proposed-before-adapter-baseline-or-key-generation; root-review-pending",
+  "amends": {
+    "proposalCommit": "eecff560",
+    "packetSha256": "9e5f28a991392ae4735d73e7b44410c183e3eee8c5385ece81f425c1567161f0",
+    "originalMatrixSha256": "2357ad590d914069be7c03a43ee92668606e20820b9f141aa82c9352d1b9e3ef",
+    "fixtureInventorySha256": "32c5616c61dce6f8cefa445a5ca98ed34a272d225e8df97aa63ffeefc4674d45",
+    "setupSupplementSha256": "d528181e6f8406c19305ecf8bcafacbb9ae796dd3841555c42514105bbdf2297"
+  },
+  "unchanged": {
+    "cases": 121,
+    "expectedExitsVerdictsDecisionsAndPrivacyRules": true,
+    "exactSourceAndArchivePayloadBytes": true,
+    "originalFilesPreserved": true,
+    "baselineMeasurements": 0,
+    "candidateMeasurements": 0,
+    "adapterImplemented": false,
+    "productEdits": false
+  },
+  "retiredKnownKey": {
+    "file": "fixtures-v1/fixture-signer.pub",
+    "sha256": "c38bd1e7d6607bf7785929b0cdf8e2d20d33583e8a8f6cde37b9b6f412583978",
+    "originalPrivateConstruction": "Publicly specified all-zero test seed; publicly derivable. It provides NO private-key secrecy or meaningful offline signer-key separation.",
+    "activeUse": "FORBIDDEN: do not mount this key, derive its private key, populate active trust with it, sign new fixture envelopes with it, or count historical boundary claims based on it. Retained solely as immutable proposal/test-data history.",
+    "sourcePayloadInventory": "The original40 files remain byte-exact, but this retired public-key file is never an active mounted trust input. Active trust is provided only by the separately captured fresh public key."
+  },
+  "freshSignerProtocol": {
+    "frequency": "One fresh independent Ed25519 pair per source/campaign/case, unique across baseline/candidate and all121 cases; no reuse of a pair across case IDs. The SAME case public key verifies that case prepare->verify->install->build chain.",
+    "generation": "Trusted controller/preparation context invokes the platform cryptographic Ed25519 generator backed by OS CSPRNG; no seed option, deterministic construction, fixture private key, input-provided key or auto-fallback. Generation has not been performed by this amendment.",
+    "privateStorage": {
+      "sourceLocation": "Case-private directory OUTSIDE writable worker workRoot and outside public source/input/snapshot directories",
+      "directoryMode": "0700 owned by trusted preparation actor",
+      "fileMode": "0600 regular nonsymlink single-link owned by preparation actor",
+      "export": "Never retain seed/private PEM/DER/base64/bytes/hash in reports, logs, manifests, fixture inventory or public kit",
+      "prepMount": "Only actual bundle prepare mounts private file in sealed native prep volume at /operator/signing.key and /work/operator/signing.key with uid1000/mode0600 and readonly aliases; source-only CLI/MCP/error/verify/install/build mounts contain no private key",
+      "nonPreparationCases": "Generate and retain only public key; immediately discard private material without mounting it. No signing authority is needed for these cases.",
+      "lifetime": "After all required prepare phases in that case, remove/destroy only owned private file/volume; report cleanup status and no private digest. Offline phases mount separately sealed keyless public config; no private directory/source mount or writable alias. No retention of private signer across campaigns."
+    },
+    "publicProvisioning": {
+      "encoding": "Canonical SPKI PEM parsed as Ed25519 public key; exact public bytes retained per case before worker, with SHA256 of public SPKI DER and PEM bytes labelled as PUBLIC fingerprints",
+      "trustPath": "operator/trust.json signers.fixture.publicKey receives the ACTUAL fresh public key before sealing; all other signer/status/purpose/time/schema fields remain unchanged",
+      "independentCheck": "Independently parse captured public key and actual sealed trust bytes before worker and on BOTH aliases before/after each phase; exact public bytes/fingerprints match case provisioning record. Reject old retired known key and duplicated public identities across case/source/campaign. Verify actual produced signature against that public key. Never infer fresh generation solely from a key-absence flag.",
+      "collisionRule": "Before worker, check exact public PEM/DER/base64, trust and all source-free setup fields for Q7x/other forbidden sentinels. Collision causes retained setup failure, no regeneration/replacement/skip to obtain a passing observation. Later cryptographic-output collision remains ambiguous failure as originally frozen."
+    },
+    "proofBoundary": "Proves configured workers receive only case-public trust and no private-key mounts during offline phases, under trusted controller/preparer/source and managed-runner assumptions. Does NOT prove key secrecy against host/root/same-UID arbitrary code, all encodings or a malicious trusted producer copying keys elsewhere. Payload code/lifecycle never executes. No known-zero-seed secrecy claim."
+  },
+  "explicitDynamicSubstitutions": {
+    "existing": [
+      "$CASE_T0_MINUS_10000MS",
+      "$CASE_T0_PLUS_3600000MS",
+      "$EXACT_SELECTED_SOURCE_BUILD_ID"
+    ],
+    "add": [
+      "$FRESH_CASE_SIGNER_PUBLIC_SPKI_PEM"
+    ],
+    "onlyTarget": "setup-supplement-v1 trustTemplate.signers.fixture.publicKey; fresh public file replaces retired fixture-signer.pub in active operator input construction. No user fields or arbitrary template expansion.",
+    "provisioningRecord": {
+      "requiredFields": [
+        "schemaVersion",
+        "campaignId",
+        "caseId",
+        "selectedSourceCommit",
+        "selectedSourceBuildId",
+        "generatedAt",
+        "publicKeyPemFile",
+        "publicKeyPemSha256",
+        "publicKeySpkiDerSha256",
+        "trustFile",
+        "trustSha256",
+        "policyFile",
+        "policySha256",
+        "evidenceFile",
+        "evidenceSha256",
+        "issuedAt",
+        "validUntil",
+        "beforeWorkerCapturedAt"
+      ],
+      "forbiddenFields": [
+        "seed",
+        "privateKey",
+        "privatePem",
+        "privateDer",
+        "privateKeySha256",
+        "privateKeyHash",
+        "rawAuthorization"
+      ],
+      "validation": "Capture exact public key/clock/build/config bytes before worker; require real generation timestamp<=capture<=phase start, validity through phase end, exact approved selected source and unique source/case identity. Record actual worker UTC/source before/after. Changed/stale/missing provisioning fails closed; no timestamp refresh or key replacement after outcomes."
+    }
+  },
+  "McpAuditNuance": {
+    "existingMcpGuardContract": "MCP guard sourceEvidence.contentReturned:false and publicGuardResult remove sourceFiles/source excerpts. Jev public projection also explicitly source-free.",
+    "existingGenericMcpAudit": "Current generic audit returns real scanner findings including snippets. Original121 source-free MCP-audit expectation is a PROPOSED STRICTER public-output target; not a claim current API advertised universal source absence.",
+    "unchangedAcceptanceTarget": "Keep original121 expectations and report actual baseline/candidate disclosure failures. A later implementation must preserve real nonempty findings, file/line/hash references, source correlation and verdict/decision parity, not return empty reports or erase useful evidence.",
+    "localExplicitReports": "Only exact enumerated local source-bearing fields may retain raw source, with all known credentials masked; no blanket sourceFiles allowance."
+  },
+  "approvalRequiredBeforeAdapter": "Root reviews this exact amendment. No adapter or runtime implementation, baseline measurement, key generation, provider call, account or VM change is authorized by the amendment itself."
+}
