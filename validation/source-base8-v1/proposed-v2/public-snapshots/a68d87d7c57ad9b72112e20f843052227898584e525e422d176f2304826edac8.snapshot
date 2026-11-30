@@ -1,0 +1,230 @@
+34    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [22, 23]) = 0
+34    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+34    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+34    setsockopt(23, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+34    setsockopt(23, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+34    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [24, 25]) = 0
+34    setsockopt(24, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+34    setsockopt(24, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+34    setsockopt(25, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+34    setsockopt(25, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+34    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [26, 27]) = 0
+34    setsockopt(26, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+34    setsockopt(26, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+34    setsockopt(27, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+34    setsockopt(27, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+34    shutdown(22, SHUT_WR)             = 0
+41    getsockname(0, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(0, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+41    getsockname(1, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(1, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+41    getsockname(2, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(2, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+48    +++ exited with 0 +++
+51    socket(AF_NETLINK, SOCK_RAW|SOCK_CLOEXEC, NETLINK_ROUTE) = 19
+51    bind(19, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 0
+51    getsockname(19, {sa_family=AF_NETLINK, nl_pid=41, nl_groups=00000000}, [12]) = 0
+51    sendto(19, [{nlmsg_len=20, nlmsg_type=RTM_GETADDR, nlmsg_flags=NLM_F_REQUEST|NLM_F_DUMP, nlmsg_seq=1796002597, nlmsg_pid=0}, {ifa_family=AF_UNSPEC, ...}], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+51    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=76, nlmsg_type=RTM_NEWADDR, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, {ifa_family=AF_INET, ifa_prefixlen=8, ifa_flags=IFA_F_PERMANENT, ifa_scope=RT_SCOPE_HOST, ifa_index=if_nametoindex("lo")}, [[{nla_len=8, nla_type=IFA_ADDRESS}, inet_addr("127.0.0.1")], [{nla_len=8, nla_type=IFA_LOCAL}, inet_addr("127.0.0.1")], [{nla_len=7, nla_type=IFA_LABEL}, "lo"], [{nla_len=8, nla_type=IFA_FLAGS}, IFA_F_PERMANENT], [{nla_len=20, nla_type=IFA_CACHEINFO}, {ifa_prefered=4294967295, ifa_valid=4294967295, cstamp=71358966, tstamp=71358966}]]], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+51    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=80, nlmsg_type=RTM_NEWADDR, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, {ifa_family=AF_INET6, ifa_prefixlen=128, ifa_flags=IFA_F_PERMANENT, ifa_scope=RT_SCOPE_HOST, ifa_index=if_nametoindex("lo")}, [[{nla_len=20, nla_type=IFA_ADDRESS}, inet_pton(AF_INET6, "::1")], [{nla_len=20, nla_type=IFA_CACHEINFO}, {ifa_prefered=4294967295, ifa_valid=4294967295, cstamp=71358966, tstamp=71358966}], [{nla_len=8, nla_type=IFA_FLAGS}, IFA_F_PERMANENT], [{nla_len=5, nla_type=IFA_PROTO}, "\x01"]]], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 80
+51    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=20, nlmsg_type=NLMSG_DONE, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, 0], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 20
+51    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 19
+51    connect(19, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+51    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 19
+51    connect(19, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+41    socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19
+41    connect(19, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+41    getsockopt(19, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+41    shutdown(19, SHUT_WR)             = -1 ENOTCONN (Transport endpoint is not connected)
+41    getsockname(2, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(2, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+41    getsockname(2, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(2, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+54    +++ exited with 0 +++
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=54, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+53    +++ exited with 0 +++
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(19, SHUT_WR)             = 0
+41    shutdown(21, SHUT_WR)             = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+56    +++ exited with 0 +++
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=56, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+55    +++ exited with 0 +++
+41    shutdown(19, SHUT_WR <unfinished ...>
+42    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=55, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    <... shutdown resumed>)           = 0
+41    shutdown(21, SHUT_WR)             = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+57    +++ exited with 0 +++
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=57, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(19, SHUT_WR)             = 0
+41    shutdown(21, SHUT_WR)             = 0
+50    socket(AF_NETLINK, SOCK_RAW|SOCK_CLOEXEC, NETLINK_ROUTE) = 19
+50    bind(19, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 0
+50    getsockname(19, {sa_family=AF_NETLINK, nl_pid=41, nl_groups=00000000}, [12]) = 0
+50    sendto(19, [{nlmsg_len=20, nlmsg_type=RTM_GETADDR, nlmsg_flags=NLM_F_REQUEST|NLM_F_DUMP, nlmsg_seq=1796002597, nlmsg_pid=0}, {ifa_family=AF_UNSPEC, ...}], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+50    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=76, nlmsg_type=RTM_NEWADDR, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, {ifa_family=AF_INET, ifa_prefixlen=8, ifa_flags=IFA_F_PERMANENT, ifa_scope=RT_SCOPE_HOST, ifa_index=if_nametoindex("lo")}, [[{nla_len=8, nla_type=IFA_ADDRESS}, inet_addr("127.0.0.1")], [{nla_len=8, nla_type=IFA_LOCAL}, inet_addr("127.0.0.1")], [{nla_len=7, nla_type=IFA_LABEL}, "lo"], [{nla_len=8, nla_type=IFA_FLAGS}, IFA_F_PERMANENT], [{nla_len=20, nla_type=IFA_CACHEINFO}, {ifa_prefered=4294967295, ifa_valid=4294967295, cstamp=71358966, tstamp=71358966}]]], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+50    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=80, nlmsg_type=RTM_NEWADDR, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, {ifa_family=AF_INET6, ifa_prefixlen=128, ifa_flags=IFA_F_PERMANENT, ifa_scope=RT_SCOPE_HOST, ifa_index=if_nametoindex("lo")}, [[{nla_len=20, nla_type=IFA_ADDRESS}, inet_pton(AF_INET6, "::1")], [{nla_len=20, nla_type=IFA_CACHEINFO}, {ifa_prefered=4294967295, ifa_valid=4294967295, cstamp=71358966, tstamp=71358966}], [{nla_len=8, nla_type=IFA_FLAGS}, IFA_F_PERMANENT], [{nla_len=5, nla_type=IFA_PROTO}, "\x01"]]], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 80
+50    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=20, nlmsg_type=NLMSG_DONE, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, 0], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 20
+41    socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19
+41    connect(19, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+41    getsockopt(19, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+41    shutdown(19, SHUT_WR)             = -1 ENOTCONN (Transport endpoint is not connected)
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+59    +++ exited with 0 +++
+58    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=59, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(19, SHUT_WR <unfinished ...>
+58    +++ exited with 0 +++
+41    <... shutdown resumed>)           = 0
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=58, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(21, SHUT_WR)             = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+61    +++ exited with 0 +++
+60    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+60    +++ exited with 0 +++
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=60, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(19, SHUT_WR)             = 0
+41    shutdown(21, SHUT_WR)             = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+62    +++ exited with 0 +++
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=62, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(19, SHUT_WR)             = 0
+41    shutdown(21, SHUT_WR)             = 0
+52    socket(AF_NETLINK, SOCK_RAW|SOCK_CLOEXEC, NETLINK_ROUTE) = 19
+52    bind(19, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 0
+52    getsockname(19, {sa_family=AF_NETLINK, nl_pid=41, nl_groups=00000000}, [12]) = 0
+52    sendto(19, [{nlmsg_len=20, nlmsg_type=RTM_GETADDR, nlmsg_flags=NLM_F_REQUEST|NLM_F_DUMP, nlmsg_seq=1796002597, nlmsg_pid=0}, {ifa_family=AF_UNSPEC, ...}], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+52    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=76, nlmsg_type=RTM_NEWADDR, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, {ifa_family=AF_INET, ifa_prefixlen=8, ifa_flags=IFA_F_PERMANENT, ifa_scope=RT_SCOPE_HOST, ifa_index=if_nametoindex("lo")}, [[{nla_len=8, nla_type=IFA_ADDRESS}, inet_addr("127.0.0.1")], [{nla_len=8, nla_type=IFA_LOCAL}, inet_addr("127.0.0.1")], [{nla_len=7, nla_type=IFA_LABEL}, "lo"], [{nla_len=8, nla_type=IFA_FLAGS}, IFA_F_PERMANENT], [{nla_len=20, nla_type=IFA_CACHEINFO}, {ifa_prefered=4294967295, ifa_valid=4294967295, cstamp=71358966, tstamp=71358966}]]], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 76
+52    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=80, nlmsg_type=RTM_NEWADDR, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, {ifa_family=AF_INET6, ifa_prefixlen=128, ifa_flags=IFA_F_PERMANENT, ifa_scope=RT_SCOPE_HOST, ifa_index=if_nametoindex("lo")}, [[{nla_len=20, nla_type=IFA_ADDRESS}, inet_pton(AF_INET6, "::1")], [{nla_len=20, nla_type=IFA_CACHEINFO}, {ifa_prefered=4294967295, ifa_valid=4294967295, cstamp=71358966, tstamp=71358966}], [{nla_len=8, nla_type=IFA_FLAGS}, IFA_F_PERMANENT], [{nla_len=5, nla_type=IFA_PROTO}, "\x01"]]], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 80
+52    recvmsg(19, {msg_name={sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, msg_namelen=12, msg_iov=[{iov_base=[{nlmsg_len=20, nlmsg_type=NLMSG_DONE, nlmsg_flags=NLM_F_MULTI, nlmsg_seq=1796002597, nlmsg_pid=41}, 0], iov_len=4096}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 20
+41    socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19
+41    connect(19, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+41    getsockopt(19, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+41    shutdown(19, SHUT_WR)             = -1 ENOTCONN (Transport endpoint is not connected)
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+64    +++ exited with 0 +++
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(19, SHUT_WR <unfinished ...>
+63    +++ exited with 0 +++
+41    <... shutdown resumed>)           = 0
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(21, SHUT_WR)             = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+66    +++ exited with 0 +++
+65    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+65    +++ exited with 0 +++
+41    shutdown(19, SHUT_WR <unfinished ...>
+42    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    <... shutdown resumed>)           = 0
+41    shutdown(21, SHUT_WR)             = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [19, 20]) = 0
+41    setsockopt(19, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(19, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(20, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [21, 22]) = 0
+41    setsockopt(21, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(21, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+41    setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+41    shutdown(19, SHUT_WR <unfinished ...>
+67    +++ exited with 0 +++
+41    <... shutdown resumed>)           = 0
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+41    shutdown(21, SHUT_WR)             = 0
+41    getsockname(1, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(1, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+41    getsockname(1, {sa_family=AF_UNIX}, [128 => 2]) = 0
+41    getsockopt(1, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+46    +++ exited with 0 +++
+44    +++ exited with 0 +++
+43    +++ exited with 0 +++
+45    +++ exited with 0 +++
+42    +++ exited with 0 +++
+51    +++ exited with 0 +++
+52    +++ exited with 0 +++
+50    +++ exited with 0 +++
+49    +++ exited with 0 +++
+47    +++ exited with 0 +++
+41    +++ exited with 0 +++
+34    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=41, si_uid=1000, si_status=0, si_utime=16 /* 0.16 s */, si_stime=10 /* 0.10 s */} ---
+39    +++ exited with 0 +++
+38    +++ exited with 0 +++
+36    +++ exited with 0 +++
+37    +++ exited with 0 +++
+35    +++ exited with 0 +++
+40    +++ exited with 0 +++
+34    +++ exited with 0 +++

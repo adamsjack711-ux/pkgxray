@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "contractId": "source-base8-compiler-controls-v1",
+  "scope": "Benign copied input/byte-consistency controls, no packageexecution or originalrawmutation. Same146ledger/8metrics only; source/roots are explicit.",
+  "cases": [
+    {
+      "id": "BASE8-CC001",
+      "variant": "valid",
+      "mutation": "Exact originalstorage and independently verifiednewruntime with complete8records",
+      "expected": "accept"
+    },
+    {
+      "id": "BASE8-CC002",
+      "variant": "storage-as-runtime",
+      "mutation": "Select oldac storage tree as runtime",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC003",
+      "variant": "wrong-source-evaluation",
+      "mutation": "Alter expectedsourcebinding",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC004",
+      "variant": "missing-case",
+      "mutation": "Drop a frozen rawcase",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC005",
+      "variant": "duplicate-snapshot",
+      "mutation": "Duplicate independent sourceSnapshot",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC006",
+      "variant": "wrong-report-sha",
+      "mutation": "Alter sourceSnapshot report SHA",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC007",
+      "variant": "provisional-boundary",
+      "mutation": "Mark boundary failed/provisional",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC008",
+      "variant": "missing-required-check",
+      "mutation": "Omit a required audit/boundary check despite passedtrue",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC009",
+      "variant": "optional-reason",
+      "mutation": "Alter optional corroboration reason",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC010",
+      "variant": "hidden-skip",
+      "mutation": "Hide an unsupported/skipped row behind successaggregate",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC011",
+      "variant": "signature-failure",
+      "mutation": "Falsify signature math result or bundle signature",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC012",
+      "variant": "installed-bytes",
+      "mutation": "Alter copied installedfile bytes",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC013",
+      "variant": "missing-public-input",
+      "mutation": "Delete a bound public readset artifact",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC014",
+      "variant": "private-key-material",
+      "mutation": "Attempt publication of private PEM material",
+      "expected": "reject"
+    },
+    {
+      "id": "BASE8-CC015",
+      "variant": "end-reread",
+      "mutation": "Change a public snapshot after initialhash",
+      "expected": "reject"
+    }
+  ]
+}

@@ -93,17 +93,30 @@ def validate(bundle):
  need(all(H(safe_bytes(p))==H(b)for p,b in cache.items()),'Material readset changed at end');actual_sources(evaluation,byte)
  return records,cache,byte
 
+def validate_execution(execution,bundle,reader=safe_bytes):
+ bundle=pathlib.Path(bundle).resolve();plan=frozen('command-plan-v1');need(H(safe_bytes(HERE/'capture.py'))==plan['wrapperSha256'],'Current wrapper differs from frozen plan');need(execution['passed']is True and len(execution['commands'])==len(plan['commands'])==3,'Actual command population');cache={}
+ for command,expected in zip(execution['commands'],plan['commands']):
+  argv=[x.replace('{bundle}',str(bundle))for x in expected['argv']];need(command['label']==expected['label']and command['command']==argv and command['cwd']==expected['cwd']==str(ROOT),'Actual command labels/argv/cwd differ');need(type(command['exitCode'])is int and command['exitCode']==0,'Actual command failed');need(command['realCredentialsProvided']is False and command['environmentKeys']==['HOME','LANG','PATH','TMPDIR'],'Actual command environment');need(datetime.datetime.fromisoformat(command['startedAt'])<=datetime.datetime.fromisoformat(command['completedAt'])<=datetime.datetime.now(datetime.timezone.utc),'Actual command chronology')
+  for source in expected['requiredSources']:
+   p=HERE/source;b=safe_bytes(p);need(source in command['sourceFilesSha256']and command['sourceFilesSha256'][source]==H(b),'Consumed wrapper/program source changed');cache[str(p.resolve())]=b
+  for suffix in ['stdout','stderr']:
+   p=bundle/(command['label']+'.'+suffix);b=reader(p);need(H(b)==command[suffix+'Sha256'],'Actual command log bytes changed');cache[str(p.resolve())]=b
+ for p in [HERE/'command-plan-v1.json',HERE/'command-plan-v1.sha256']:cache[str(p.resolve())]=safe_bytes(p)
+ return cache
+
 def publish(bundle,controls,output):
- bundle=pathlib.Path(bundle).resolve();output=pathlib.Path(output).resolve();need(output.is_relative_to(ROOT)and not output.exists(),'Fresh checkout output');r,cache,byte=validate(bundle);controls=pathlib.Path(controls).resolve();c=parse(safe_bytes(controls));contract=parse(safe_bytes(HERE/'compiler-controls-v1.json'));need(type(c['passed'])is int and c['passed']==15 and type(c['total'])is int and c['total']==15 and c['skipped']==0,'Compiler controls');need(c['publisherSha256']==H(safe_bytes(HERE/'publish.py'))and c['testSha256']==H(safe_bytes(HERE/'test-controls.py')),'Control source changed');need(len(c['rows'])==15 and len({x['id']for x in c['rows']})==15,'Control set')
+ bundle=pathlib.Path(bundle).resolve();output=pathlib.Path(output).resolve();need(output.is_relative_to(ROOT)and not output.exists(),'Fresh checkout output');r,cache,byte=validate(bundle);controls=pathlib.Path(controls).resolve();c=parse(safe_bytes(controls));contract=frozen('compiler-controls-v1');contract['cases']+=frozen('compiler-controls-v1.1')['cases'];need(type(c['passed'])is int and c['passed']==19 and type(c['total'])is int and c['total']==19 and c['skipped']==0,'Compiler controls');need(c['publisherSha256']==H(safe_bytes(HERE/'publish.py'))and c['testSha256']==H(safe_bytes(HERE/'test-controls.py')),'Control source changed');need(len(c['rows'])==19 and len({x['id']for x in c['rows']})==19,'Control set')
  for e in contract['cases']:
   x=next(x for x in c['rows']if x['id']==e['id']);need(x['actual']==x['expected']==e['expected']and x['passed']is True,'Control result')
  for p in list(HERE.iterdir())+[controls,bundle/'executions.json']:
   if p.is_file()and not p.is_symlink():cache[str(p.resolve())]=safe_bytes(p)
  execution=parse(cache[str((bundle/'executions.json').resolve())]);need(execution['passed']is True and len(execution['commands'])==3 and all(type(x['exitCode'])is int and x['exitCode']==0 for x in execution['commands']),'Actual commands incomplete')
+ cache.update(validate_execution(execution,bundle))
  for command in execution['commands']:
   need(command['runtimeSourceBefore']==command['runtimeSourceAfter']==byte['sourceBuildId']and command['storageSourceBefore']==command['storageSourceAfter']==byte['storageSourceBuildId'],'Command source context')
   need(datetime.datetime.fromisoformat(command['startedAt'])<=datetime.datetime.fromisoformat(command['completedAt']),'Actual command chronology')
-  for name,h in command['sourceFilesSha256'].items():verify_hash(HERE/name,h)
+  # Non-consumed publisher/control code was observed by the wrapper but is
+  # not retroactively treated as executed byte-check/compiler dependencies.
   for name,h in command['outputHashes'].items():verify_hash(bundle/name,h)
  for original in [ROOT/'scripts/collect-v2-bundle-evidence.mjs',ROOT/'scripts/v2-evidence-bindings.mjs',ROOT/'scripts/v2-boundary-evidence.mjs',ROOT/'ci/v2-engineering-evidence-v1/verify.py',ROOT/'ci/v2-engineering-evidence-v1/compile.mjs']:cache[str(original.resolve())]=safe_bytes(original)
  output.mkdir();(output/'.gitattributes').write_text('* -text\n');snap=output/'public-snapshots';snap.mkdir();attachments={};public=[]

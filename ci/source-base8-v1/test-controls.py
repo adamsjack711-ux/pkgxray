@@ -3,6 +3,7 @@
 import pathlib,json,importlib.util,tempfile,shutil,copy,datetime,sys
 ROOT=pathlib.Path(__file__).resolve().parents[2];HERE=ROOT/'ci/source-base8-v1'
 spec=importlib.util.spec_from_file_location('publisher',HERE/'publish.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);contract=m.frozen('compiler-controls-v1');source=ROOT/'validation/source-base8-v1';rows=[]
+contract['cases']+=m.frozen('compiler-controls-v1.1')['cases']
 for case in contract['cases']:
  variant=case['variant'];reason=None
  with tempfile.TemporaryDirectory(prefix='base8-public-control-')as temp:
@@ -41,7 +42,17 @@ for case in contract['cases']:
    p=t/'byte-readset-v1/readset.json';d=load(p);entry=next(x for x in d['files']if '/node_modules/'in x['originalPath']and x['originalPath'].endswith('.js'));copyfile=t/'installed-copy.snapshot';shutil.copyfile(entry['snapshot'],copyfile);entry['snapshot']=str(copyfile);write(p,d)
    if variant=='missing-public-input':copyfile.unlink()
    else:copyfile.write_bytes(copyfile.read_bytes()+b'\n// inert altered bytes\n')
-  if variant=='private-key-material':
+  if variant in ['changed-stdout','wrong-command','wrong-cwd','wrong-wrapper-sha']:
+   original=ROOT/'validation/source-base8-v1/qualified-run-v1';execution=load(original/'executions.json');logs={}
+   for label in ['byte','six','two']:
+    for ext in ['stdout','stderr']:logs[str(original/(label+'.'+ext))]=(original/(label+'.'+ext)).read_bytes()
+   if variant=='changed-stdout':logs[str(original/'byte.stdout')]=b'INERT_CHANGED_LOG\n'
+   elif variant=='wrong-command':execution['commands'][0]['command'].append('--INERT_UNAPPROVED')
+   elif variant=='wrong-cwd':execution['commands'][0]['cwd']=str(t)
+   else:execution['commands'][0]['sourceFilesSha256'].pop('capture.py')
+   try:m.validate_execution(execution,original,lambda p:logs[str(p)]);actual='accept'
+   except Exception as e:actual='reject';reason=str(e)
+  elif variant=='private-key-material':
    p=t/'inert-private-marker';p.write_bytes(b'-----BEGIN PRIVATE KEY-----\nQUFBQUFB\n-----END PRIVATE KEY-----\n')
    try:m.safe_bytes(p);actual='accept'
    except Exception as e:actual='reject';reason=str(e)

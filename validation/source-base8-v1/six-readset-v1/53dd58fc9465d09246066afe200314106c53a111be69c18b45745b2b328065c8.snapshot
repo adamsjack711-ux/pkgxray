@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "description": "Independent review: only the root-reachable dependency closure may be fetched/approved; unrelated locked nodes are rejected before acquisition. Frozen before reachability implementation.",
+  "intermediateBaselineCommit": "d1deafc6c405248c96fd07ec00aba4955b0133c1",
+  "cases": [
+    {
+      "id": "peer-refuse-orphan",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "orphan",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    }
+  ]
+}
