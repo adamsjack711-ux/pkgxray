@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-staging-union-code",
+  "baseCommit": "a4a73fbc",
+  "scope": "Purehostinertfixturebytes only; stage scaffolding+archiveverification andfilesystemunion verifier, no npm/packageexecution/noapproval/promotion/install success",
+  "fixturesSha256": "268c8cb8a3017e143d2a0828884fea12418fb60d6eb09fa1d6fcecb66139295e",
+  "archiveSha256": {
+    "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8.tgz": "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8",
+    "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4.tgz": "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4",
+    "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e.tgz": "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e",
+    "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0.tgz": "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0"
+  },
+  "cases": [
+    {
+      "id": "CS001",
+      "fixture": "stage exact bound firstparty files andrewriteALL4archives",
+      "expectedReason": "STAGE_READY",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS002",
+      "fixture": "full nested/hoisted tree +typedworkspace/bin union",
+      "expectedReason": "TREE_VALID",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS003",
+      "fixture": "membermanifestchanged",
+      "expectedReason": "INSTALL_INPUT_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS004",
+      "fixture": "firstpartybinchanged",
+      "expectedReason": "INSTALL_INPUT_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS005",
+      "fixture": "registryfilechanged",
+      "expectedReason": "INSTALL_TREE_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS006",
+      "fixture": "selectedpackage absent",
+      "expectedReason": "INSTALL_TREE_INCOMPLETE",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS007",
+      "fixture": "inactiveoptionalinstalled",
+      "expectedReason": "INSTALL_TREE_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS008",
+      "fixture": "memberlocalpackageabsent",
+      "expectedReason": "INSTALL_TREE_INCOMPLETE",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS009",
+      "fixture": "extraregistryfile",
+      "expectedReason": "INSTALL_TREE_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS010",
+      "fixture": "workspace linkmissing",
+      "expectedReason": "INSTALL_WORKSPACE_LINK_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS011",
+      "fixture": "workspace linkescape",
+      "expectedReason": "INSTALL_WORKSPACE_LINK_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS012",
+      "fixture": "undeclaredworkspace symlink",
+      "expectedReason": "INSTALL_WORKSPACE_LINK_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS013",
+      "fixture": "workspace linkindirection",
+      "expectedReason": "INSTALL_WORKSPACE_LINK_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS014",
+      "fixture": "declaredmemberbinmissing",
+      "expectedReason": "INSTALL_BIN_MISSING",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS015",
+      "fixture": "bin pointsapprovedwrongfile",
+      "expectedReason": "INSTALL_BIN_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS016",
+      "fixture": "legit declaredcommandcollision winner",
+      "expectedReason": "TREE_VALID",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS017",
+      "fixture": "missinginactivearchive",
+      "expectedReason": "ARCHIVE_MISSING",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS018",
+      "fixture": "alteredinactivearchive",
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS019",
+      "fixture": "changedinputaftercapture",
+      "expectedReason": "INPUT_CHANGED",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS020",
+      "fixture": "preexistingstagedestination",
+      "expectedReason": "STAGE_EXISTS",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS021",
+      "fixture": "symlinkstageparent",
+      "expectedReason": "WORKSPACE_PATH_INVALID",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS022",
+      "fixture": "regularhiddenlocks removedatALLmanagedroots beforefinalverification",
+      "expectedReason": "TREE_VALID",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    },
+    {
+      "id": "CS023",
+      "fixture": "symlinkhiddenlockrefused withoutfollowing",
+      "expectedReason": "INSTALL_TREE_MISMATCH",
+      "expectedNetwork": "none",
+      "expectedActiveFilesystem": "previousactiveprojectunchanged; no promotion",
+      "expectedLifecycle": "neverexecuted; unitbytesonly"
+    }
+  ],
+  "rules": [
+    "All4resolvedarchivesverifiedeven2targetinactiveones",
+    "Root/member/bin bytes bound to expectedlocalinput; no fakefirstpartyapproval",
+    "Workspace links literaltypedchain; no arbitrarylinks/cycles/escape",
+    "Allselectedphysicalpackagefiles andrequireddeclaredbins exact; legitimatebin collisiontargetset",
+    "Existing24+14+4+5+48 unchanged",
+    "No invocationofnpmorcodefromarchive; previousactiveprojectbytes preserved",
+    "No successfulworkspaceinstall untilstaging+actualnpm+fullverification+promotionfinished; deadlineunresolved"
+  ]
+}

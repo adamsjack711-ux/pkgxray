@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "name": "fixture-root",
+    "version": "1.0.0",
+    "workspaces": [
+      "packages/*"
+    ],
+    "dependencies": {
+      "leaf": "2.0.0"
+    },
+    "optionalDependencies": {
+      "off": "1.0.0"
+    }
+  },
+  "lock": {
+    "lockfileVersion": 3,
+    "packages": {
+      "": {
+        "name": "fixture-root",
+        "version": "1.0.0",
+        "workspaces": [
+          "packages/*"
+        ],
+        "dependencies": {
+          "leaf": "2.0.0"
+        },
+        "optionalDependencies": {
+          "off": "1.0.0"
+        }
+      },
+      "packages/app": {
+        "name": "fixture-app",
+        "version": "1.0.0",
+        "dependencies": {
+          "leaf": "1.0.0"
+        },
+        "bin": {
+          "fixture-cli": "cli.js"
+        }
+      },
+      "node_modules/fixture-app": {
+        "link": true,
+        "resolved": "packages/app"
+      },
+      "node_modules/leaf": {
+        "version": "2.0.0",
+        "resolved": "https://registry.fixture/leaf-2.0.0.tgz",
+        "integrity": "sha512-LHQKki0c7Oi2drxDPWZCS6wnzssQfhzl2sQhlvD8fSyy0V4jFFuZzU/etkF81ITUAF74LHOV4rmTL7GY4ajeXw==",
+        "bin": {
+          "leaf": "cli.js"
+        }
+      },
+      "packages/app/node_modules/leaf": {
+        "version": "1.0.0",
+        "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+        "integrity": "sha512-5CdvgEvayJ2b/J7Uxb4schH6y3lEKhVONUjrRhvqF2hrn0O7Sk5UagQIQUi9hItBF7WPzR+gQJnDPN26Dtll7A==",
+        "bin": {
+          "leaf": "cli.js"
+        }
+      },
+      "node_modules/off": {
+        "version": "1.0.0",
+        "resolved": "https://registry.fixture/off-1.0.0.tgz",
+        "integrity": "sha512-suY/p5j2C/4VfWzifHMzU1sfo7fqZ9C3ZWpIrL8Xef2zPtj0P/MR9I/oWbvcu24+ZpoixTOiyPrTQnhuHllSVQ==",
+        "optional": true,
+        "os": [
+          "darwin"
+        ],
+        "dependencies": {
+          "child": "1.0.0"
+        }
+      },
+      "node_modules/child": {
+        "version": "1.0.0",
+        "resolved": "https://registry.fixture/child-1.0.0.tgz",
+        "integrity": "sha512-5RRfKDM0zlc6fOKbebiMZHnPxW2/GEYjxp+J4e1six4fI6jZ3s7pYD4PyWtn5Ij1+u3zep3i62Mz2Ub5EFbymA==",
+        "optional": true
+      }
+    }
+  },
+  "members": {
+    "packages/app": {
+      "name": "fixture-app",
+      "version": "1.0.0",
+      "dependencies": {
+        "leaf": "1.0.0"
+      },
+      "bin": {
+        "fixture-cli": "cli.js"
+      }
+    }
+  },
+  "binFiles": {
+    "packages/app/cli.js": "#!/usr/bin/env node\n// INERT_FIRST_PARTY_NOT_EXECUTED\n"
+  },
+  "target": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc"
+  },
+  "archives": [
+    {
+      "location": "node_modules/leaf",
+      "file": "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8.tgz",
+      "sha256": "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8",
+      "integrity": "sha512-LHQKki0c7Oi2drxDPWZCS6wnzssQfhzl2sQhlvD8fSyy0V4jFFuZzU/etkF81ITUAF74LHOV4rmTL7GY4ajeXw==",
+      "files": {
+        "package.json": {
+          "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"2.0.0\",\"scripts\":{\"postinstall\":\"node install.js\"},\"bin\":{\"leaf\":\"cli.js\"}}\n",
+          "sha256": "0b3fe6b23615ec0338f2223269d049c7766d25c86650a5a8dc040d5d932611e7"
+        },
+        "index.js": {
+          "bytesUtf8": "module.exports = 42; // INERT_NOT_EXECUTED\n",
+          "sha256": "092d514d21469ae2e52b54b523dd2ce1b731c8e3d61579f5fac117b8880361ec"
+        },
+        "install.js": {
+          "bytesUtf8": "require('fs').writeFileSync('/tmp/COMPOSITION_SCRIPT_RAN','INERT');\n",
+          "sha256": "e9f994d705cf400b64816272d3beae770f3333daeb2359b383298b64303e867b"
+        },
+        "cli.js": {
+          "bytesUtf8": "#!/usr/bin/env node\n// INERT_NOT_EXECUTED\n",
+          "sha256": "4c65c2340b89fe2255a5a3fcb443a266716e96bd326fc0cd166713189ad1de06"
+        }
+      }
+    },
+    {
+      "location": "packages/app/node_modules/leaf",
+      "file": "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4.tgz",
+      "sha256": "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4",
+      "integrity": "sha512-5CdvgEvayJ2b/J7Uxb4schH6y3lEKhVONUjrRhvqF2hrn0O7Sk5UagQIQUi9hItBF7WPzR+gQJnDPN26Dtll7A==",
+      "files": {
+        "package.json": {
+          "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"1.0.0\",\"scripts\":{\"postinstall\":\"node install.js\"},\"bin\":{\"leaf\":\"cli.js\"}}\n",
+          "sha256": "c69d0aaae7c917b52883537265b050d6da49d0d130261522e39283604fed1540"
+        },
+        "index.js": {
+          "bytesUtf8": "module.exports = 42; // INERT_NOT_EXECUTED\n",
+          "sha256": "092d514d21469ae2e52b54b523dd2ce1b731c8e3d61579f5fac117b8880361ec"
+        },
+        "install.js": {
+          "bytesUtf8": "require('fs').writeFileSync('/tmp/COMPOSITION_SCRIPT_RAN','INERT');\n",
+          "sha256": "e9f994d705cf400b64816272d3beae770f3333daeb2359b383298b64303e867b"
+        },
+        "cli.js": {
+          "bytesUtf8": "#!/usr/bin/env node\n// INERT_NOT_EXECUTED\n",
+          "sha256": "4c65c2340b89fe2255a5a3fcb443a266716e96bd326fc0cd166713189ad1de06"
+        }
+      }
+    },
+    {
+      "location": "node_modules/off",
+      "file": "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e.tgz",
+      "sha256": "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e",
+      "integrity": "sha512-suY/p5j2C/4VfWzifHMzU1sfo7fqZ9C3ZWpIrL8Xef2zPtj0P/MR9I/oWbvcu24+ZpoixTOiyPrTQnhuHllSVQ==",
+      "files": {
+        "package.json": {
+          "bytesUtf8": "{\"name\":\"off\",\"version\":\"1.0.0\",\"scripts\":{\"postinstall\":\"node install.js\"},\"os\":[\"darwin\"],\"dependencies\":{\"child\":\"1.0.0\"}}\n",
+          "sha256": "05be593d774db18e454092fcce785dfdd4c3e369fc2d036fa8b5d4ab55588e9d"
+        },
+        "index.js": {
+          "bytesUtf8": "module.exports = 42; // INERT_NOT_EXECUTED\n",
+          "sha256": "092d514d21469ae2e52b54b523dd2ce1b731c8e3d61579f5fac117b8880361ec"
+        },
+        "install.js": {
+          "bytesUtf8": "require('fs').writeFileSync('/tmp/COMPOSITION_SCRIPT_RAN','INERT');\n",
+          "sha256": "e9f994d705cf400b64816272d3beae770f3333daeb2359b383298b64303e867b"
+        }
+      }
+    },
+    {
+      "location": "node_modules/child",
+      "file": "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0.tgz",
+      "sha256": "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0",
+      "integrity": "sha512-5RRfKDM0zlc6fOKbebiMZHnPxW2/GEYjxp+J4e1six4fI6jZ3s7pYD4PyWtn5Ij1+u3zep3i62Mz2Ub5EFbymA==",
+      "files": {
+        "package.json": {
+          "bytesUtf8": "{\"name\":\"child\",\"version\":\"1.0.0\",\"scripts\":{\"postinstall\":\"node install.js\"}}\n",
+          "sha256": "5341d6e4b7a54d5714909ad51a2a873585e1fb8c2fa9658ebeaf2040d387d1eb"
+        },
+        "index.js": {
+          "bytesUtf8": "module.exports = 42; // INERT_NOT_EXECUTED\n",
+          "sha256": "092d514d21469ae2e52b54b523dd2ce1b731c8e3d61579f5fac117b8880361ec"
+        },
+        "install.js": {
+          "bytesUtf8": "require('fs').writeFileSync('/tmp/COMPOSITION_SCRIPT_RAN','INERT');\n",
+          "sha256": "e9f994d705cf400b64816272d3beae770f3333daeb2359b383298b64303e867b"
+        }
+      }
+    }
+  ],
+  "oracle": {
+    "selected": [
+      "node_modules/leaf",
+      "packages/app/node_modules/leaf"
+    ],
+    "excluded": [
+      "node_modules/child",
+      "node_modules/off"
+    ],
+    "workspaceLinks": {
+      "node_modules/fixture-app": "packages/app"
+    },
+    "binTargets": {
+      "node_modules/.bin/leaf": [
+        "node_modules/leaf/cli.js"
+      ],
+      "packages/app/node_modules/.bin/leaf": [
+        "packages/app/node_modules/leaf/cli.js"
+      ],
+      "node_modules/.bin/fixture-cli": [
+        "packages/app/cli.js"
+      ]
+    }
+  }
+}
