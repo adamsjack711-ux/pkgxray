@@ -1,0 +1,35 @@
+{
+  "passed": 1,
+  "total": 3,
+  "skipped": 0,
+  "scope": "Inert prepared-store inspection only; no install/build authority",
+  "rows": [
+    {
+      "id": "GR001",
+      "expected": "GENERATION_PREPARED",
+      "actual": "GENERATION_PREPARED",
+      "passed": true,
+      "filesystemUnchanged": true,
+      "buildAuthorized": false,
+      "skipped": false
+    },
+    {
+      "id": "GR002",
+      "expected": "GENERATION_CONTEXT_INVALID",
+      "actual": "GENERATION_PREPARED",
+      "passed": false,
+      "filesystemUnchanged": true,
+      "buildAuthorized": false,
+      "skipped": false
+    },
+    {
+      "id": "GR003",
+      "expected": "GENERATION_CONTEXT_INVALID",
+      "actual": "GENERATION_PREPARED",
+      "passed": false,
+      "filesystemUnchanged": true,
+      "buildAuthorized": false,
+      "skipped": false
+    }
+  ]
+}
