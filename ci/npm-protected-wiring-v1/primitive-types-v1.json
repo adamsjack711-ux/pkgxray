@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "frozenBeforeProbesAndFix": true,
+  "scope": "Malformed configuration admission; no claimed installed-byte bypass. Parent identified coercion class before measurement.",
+  "cases": [
+    {
+      "id": "PT001",
+      "field": "projectId",
+      "value": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "expectedReason": "WORKSPACE_CONTEXT_INVALID"
+    },
+    {
+      "id": "PT002",
+      "field": "expectedBundleSha256",
+      "value": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "expectedReason": "WORKSPACE_CONTEXT_INVALID"
+    },
+    {
+      "id": "PT003",
+      "field": "projectId",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n",
+      "expectedReason": "WORKSPACE_CONTEXT_INVALID"
+    },
+    {
+      "id": "PT004",
+      "field": "expectedBundleSha256",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+      "expectedReason": "WORKSPACE_CONTEXT_INVALID"
+    },
+    {
+      "id": "PT005",
+      "field": "broker.sha256",
+      "value": [
+        "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ],
+      "expectedReason": "WORKSPACE_CONTEXT_INVALID"
+    },
+    {
+      "id": "PT006",
+      "field": "broker.sha256",
+      "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n",
+      "expectedReason": "WORKSPACE_CONTEXT_INVALID"
+    }
+  ]
+}
