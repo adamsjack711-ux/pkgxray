@@ -2,6 +2,7 @@
 
 const { matchInjection } = require("./injection");
 const { REGISTRY_PUBLISH_REGEX } = require("./patterns");
+const { inspectRuntimeLoaders } = require("../runtime-loaders");
 const { stripComments, clipAround } = require("./text");
 
 // --- Declared-identity mismatch (metadata mimicry) -------------------------
@@ -68,6 +69,16 @@ function inspectPackageJson(path, json, findings) {
           rationale:
             "An install hook publishes to the package registry. Installing this package would republish from the installing user's credentials — the self-replication step of a registry worm."
         });
+      }
+      // The hook command itself is install-time code. Downloading content and
+      // handing it to an interpreter there (`curl … | sh`, `node -e` evaluating
+      // a fetched body) runs bytes absent from the reviewed artifact, so it is
+      // held to the install-time standard rather than the runtime one.
+      if (typeof scripts[hook] === "string") {
+        for (const finding of inspectRuntimeLoaders({ file: { path, content: scripts[hook] }, code: scripts[hook],
+          normalized: scripts[hook], normChanged: false, isInstallTime: true })) {
+          findings.push({ ...finding, keepHighInTests: true, snippet: `"${hook}": ${finding.snippet}` });
+        }
       }
     }
   }

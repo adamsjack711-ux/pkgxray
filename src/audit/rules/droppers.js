@@ -1,6 +1,6 @@
 "use strict";
 
-const { EXEC_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX } = require("../patterns");
+const { EXEC_REGEX, findDynamicEval, NETWORK_REGEX, REGISTRY_PUBLISH_REGEX, sliceCallArgs } = require("../patterns");
 const { matchIndexes, clipAround } = require("../text");
 
 // --- Alternate-runtime download+exec (#4) ----------------------------------
@@ -128,37 +128,41 @@ const STAGED_FS_WRITE_G =
 const STAGED_COMPUTED_EXEC_G =
   /(?<![.\w$])(?:execFileSync|execFile|execSync|spawnSync|spawn|fork|exec)\s*\(\s*(?!['"`])[A-Za-z_$][\w$.]*|(?<![.\w$])(?:require|import)\s*\(\s*(?!['"`])[A-Za-z_$]/g;
 const STAGED_DROPPER_PROXIMITY = 1000;
-// Native-addon loaders — node-gyp-build / prebuild-install / node-pre-gyp /
-// `bindings` — decompress a prebuilt `.node` binary, write it, then require it:
-// the same decode->write->require triad, but entirely legitimate. This is NOT a
-// JS-execution path a dropper can hide in — `require("x.node")` dlopens a
-// compiled addon, so JS text written to it just fails to load; a genuinely
-// malicious compiled addon is a separate threat class static JS analysis can't
-// read anyway.
-//
-// Only a STRUCTURAL signal exempts the file, NOT a bareword: a string-literal
-// path to the compiled binary (`"…/addon.node"`, `".node.gz"`) or an import of a
-// known native-addon loader package. This closes the trivial bypass where a
-// dropper drops the word `napi`/`prebuilds` into an unrelated string literal to
-// opt itself out (comments are already stripped; a bare keyword in a string is
-// not). Residual: a crafted `"x.node"` literal still exempts — accepted, because
-// a real dropper's JS runs via a `.js`/computed path and `require("x.node")`
-// dlopens a binary rather than executing JS.
-const NATIVE_ADDON_LOAD_REGEX =
-  /['"`][^'"`\n]*\.node(?:\.gz)?['"`]|\b(?:require\s*\(\s*|from\s+)['"](?:node-gyp-build|prebuild-install|node-pre-gyp|@mapbox\/node-pre-gyp|bindings|node-addon-api|@napi-rs\/[^'"]+|@node-rs\/[^'"]+)['"]/i;
+// Native-addon loaders (node-gyp-build, prebuild-install, node-pre-gyp,
+// bindings) decompress a prebuilt `.node` binary, write it, then require it:
+// the same decode->write->require triad, but legitimate, because
+// `require("x.node")` dlopens a compiled addon and JS text written there just
+// fails to load. The exemption is per executed path, never per file: a `.node`
+// literal anywhere else in the file used to exempt an unrelated dropper. A pair
+// is exempt only when the computed target itself is a `.node` path, written
+// inline or assigned to the variable passed to require/exec.
+const NODE_ADDON_PATH_LITERAL_RE = /['"`][^'"`\n]*\.node(?:\.gz)?['"`]/;
+
+function executesNativeAddon(text, execIndex) {
+  const open = text.indexOf("(", execIndex);
+  const args = open === -1 ? null : sliceCallArgs(text, open, 400);
+  if (args === null) return false;
+  if (NODE_ADDON_PATH_LITERAL_RE.test(args)) return true;
+  const target = /^\s*([A-Za-z_$][\w$]*)\s*(?:[,)]|$)/.exec(args);
+  if (!target) return false;
+  // The latest assignment to that variable before the call.
+  const assignment = new RegExp(`(?<![\\w$.])${target[1].replace(/\$/g, "\\$")}\\s*=(?!=)([^;\\n]{0,300})`, "g");
+  let rhs = null, m;
+  while ((m = assignment.exec(text)) !== null && m.index < execIndex) rhs = m[1];
+  return rhs !== null && NODE_ADDON_PATH_LITERAL_RE.test(rhs);
+}
 
 function inspectStagedDropper(scan, findings) {
   const { file, content, normChanged, code: codeText, codeNorm } = scan;
   const findDropper = (text) => {
     if (!STAGED_DECODER_REGEX.test(text)) return -1;
-    if (NATIVE_ADDON_LOAD_REGEX.test(text)) return -1; // prebuilt .node addon loader
     const writes = matchIndexes(STAGED_FS_WRITE_G, text);
     if (!writes.length) return -1;
     const execs = matchIndexes(STAGED_COMPUTED_EXEC_G, text);
     if (!execs.length) return -1;
     for (const w of writes) {
       for (const e of execs) {
-        if (Math.abs(e - w) <= STAGED_DROPPER_PROXIMITY) return Math.min(w, e);
+        if (Math.abs(e - w) <= STAGED_DROPPER_PROXIMITY && !executesNativeAddon(text, e)) return Math.min(w, e);
       }
     }
     return -1;
