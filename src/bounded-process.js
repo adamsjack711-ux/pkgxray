@@ -27,6 +27,11 @@ function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 10
       // AbortError may arrive before the child closes, including when it ignores
       // the signal option's default SIGTERM. Settle only after close/reaping.
       try { child.kill("SIGKILL"); } catch { /* close/error still owns settlement */ }
+      // An unrelated descendant can inherit the pipe write ends. Close our
+      // readers on failure so its open descriptors cannot delay child.close.
+      // This is direct-child teardown, not process-tree containment.
+      child.stdout.destroy();
+      child.stderr.destroy();
     };
     const timer = setTimeout(() => stop(new Error(`${command} timed out`)), timeoutMs);
     child.stdout.on("data", (chunk) => {

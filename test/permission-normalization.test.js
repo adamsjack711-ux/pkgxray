@@ -55,3 +55,31 @@ test("aborting a trusted SIGTERM-ignoring child hard-kills and reaps before runC
 test("spawn failures still settle promptly after close",async()=>{
  await assert.rejects(runCapture(path.join(os.tmpdir(),"pkgxray-nonexistent-trusted-command-442961"),[],{timeoutMs:200}),error=>error.code==="ENOENT");
 });
+test("failed capture closes inherited output pipes without waiting for descendant self-exit",{skip:process.platform==="win32"},async t=>{
+ const parent=await workspace(t),ready=path.join(parent,"ready.json"),done=path.join(parent,"done");let pids;
+ const descendant=`const fs=require("node:fs");fs.writeFileSync(process.argv[1],JSON.stringify({direct:Number(process.argv[3]),descendant:process.pid}));
+ function finish(reason){fs.writeFileSync(process.argv[2],reason);process.exit(0);}
+ process.stdout.on("error",error=>finish(error.code));process.stderr.on("error",error=>finish(error.code));
+ setInterval(()=>{process.stdout.write("inert\\n");process.stderr.write("inert\\n");},20);setTimeout(()=>finish("bounded-self-exit"),3000);`;
+ const direct=`require("node:child_process").spawn(process.execPath,["-e",${JSON.stringify(descendant)},process.argv[1],process.argv[2],String(process.pid)],{stdio:["ignore","inherit","inherit"]});setInterval(()=>{},1000);`;
+ const rejected=assert.rejects(runCapture(process.execPath,["-e",direct,ready,done],{timeoutMs:1000}),/timed out/);
+ try {
+  const deadline=Date.now()+800;
+  while(Date.now()<deadline){try{pids=JSON.parse(await fs.readFile(ready,"utf8"));break;}catch{await new Promise(resolve=>setTimeout(resolve,5));}}
+  assert.ok(pids?.direct&&pids?.descendant,"trusted descendant inherited both capture pipes");
+  await rejected;assert.throws(()=>process.kill(pids.direct,0),{code:"ESRCH"});
+  let reason;const cleanupDeadline=Date.now()+1000;
+  while(Date.now()<cleanupDeadline){try{reason=await fs.readFile(done,"utf8");break;}catch{await new Promise(resolve=>setTimeout(resolve,5));}}
+  assert.ok(["EPIPE","ECONNRESET"].includes(reason),"local pipe readers closed before the descendant's bounded fallback exit");
+ } finally {
+  // The helper does not promise descendant containment; this authored fixture
+  // has its own bounded exit and explicit cleanup on any assertion failure.
+  if(!pids)try{pids=JSON.parse(await fs.readFile(ready,"utf8"));}catch{}
+  for(const pid of [pids?.direct,pids?.descendant])if(pid)try{process.kill(pid,"SIGKILL");}catch{}
+  await rejected;
+ }
+});
+test("successful capture still drains complete output",async()=>{
+ const expected="inert\n".repeat(20000);
+ assert.equal(await runCapture(process.execPath,["-e","process.stdout.write('inert\\n'.repeat(20000))"]),expected);
+});

@@ -193,6 +193,9 @@ resolves a project-provided tool from inherited `PATH`; unsupported platforms
 fail closed. Cargo's remaining artifact deadline and cancellation signal cover
 this stage. Cancellation hard-kills the trusted child and waits for close
 before settling, so rejected work does not leave a live normalization process.
+Failure closes the local output readers so inherited pipe descriptors cannot
+delay direct-child settlement. This does not provide descendant containment or
+an operating-system sandbox.
 
 Custom suffixes identify source bytes, not an interpreter. Native Python-, Go-
 or executable-looking target names retain the trusted native text context and
