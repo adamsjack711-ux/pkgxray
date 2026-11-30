@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scope": "Explicit versioned evaluation selection; actual retained-data verification is separate",
+  "checkerSha256": "da903ff00a9f9cbcc5509f7c1c5fead2e3b5fd28cea0f9eef8d0133f98cd4345",
+  "evaluationSha256": "ef4f72d5dc2b2474912b41c6fd1ae91c8c669c5c861100c949705411a77e03f7",
+  "passed": 9,
+  "total": 9,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "default",
+      "expectedAccept": true,
+      "actualAccept": true,
+      "passed": true,
+      "error": null,
+      "skipped": false
+    },
+    {
+      "variant": "valid",
+      "expectedAccept": true,
+      "actualAccept": true,
+      "passed": true,
+      "error": null,
+      "skipped": false
+    },
+    {
+      "variant": "missing-source-root",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Evaluation and source-root must be supplied together",
+      "skipped": false
+    },
+    {
+      "variant": "source-without-evaluation",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Evaluation and source-root must be supplied together",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-source-build",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Selected source build mismatch",
+      "skipped": false
+    },
+    {
+      "variant": "missing-repeat",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Evaluation full three-run population required",
+      "skipped": false
+    },
+    {
+      "variant": "reordered-repeat",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Evaluation full three-run population required",
+      "skipped": false
+    },
+    {
+      "variant": "wrong-file",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Evaluation full three-run population required",
+      "skipped": false
+    },
+    {
+      "variant": "altered-evaluation",
+      "expectedAccept": false,
+      "actualAccept": false,
+      "passed": true,
+      "error": "Unsupported or changed versioned evaluation",
+      "skipped": false
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Evaluation selection controls only; no provider/sample/guest execution."""
 import importlib.util,pathlib,tempfile,json,hashlib,argparse
-ROOT=pathlib.Path(__file__).resolve().parents[2];p=ROOT/'ci/v2-engineering-evidence-v1/jev-e2e-recheck.py';spec=importlib.util.spec_from_file_location('checker',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True);args=parser.parse_args();assert not args.output.exists();evaluation=ROOT/'ci/citation-source-rechecks-v1/jev-evaluation-v1.json';source=pathlib.Path('/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding');reports=[ROOT/f'validation/jev-e2e-v1/citation-source-final-{i}/results.json'for i in [1,2,3]];rows=[]
+ROOT=pathlib.Path(__file__).resolve().parents[2];p=ROOT/'ci/v2-engineering-evidence-v1/jev-e2e-recheck-citation-v1.py';spec=importlib.util.spec_from_file_location('checker',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True);args=parser.parse_args();assert not args.output.exists();evaluation=ROOT/'ci/citation-source-rechecks-v1/jev-evaluation-v1.json';source=pathlib.Path('/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding');reports=[ROOT/f'validation/jev-e2e-v1/citation-source-final-{i}/results.json'for i in [1,2,3]];rows=[]
 for name in ['default','valid','missing-source-root','source-without-evaluation','wrong-source-build','missing-repeat','reordered-repeat','wrong-file','altered-evaluation']:
  with tempfile.TemporaryDirectory(prefix='jev-evaluation-control-')as tmp:
   file,selected,paths=evaluation,source,reports
