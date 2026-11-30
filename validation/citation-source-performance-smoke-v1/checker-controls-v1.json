@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "Copied inert retained input mutation controls; originals unchanged; no timing samples.",
+  "passed": 10,
+  "total": 10,
+  "skipped": 0,
+  "rows": [
+    {
+      "variant": "valid",
+      "passed": true,
+      "checkerExit": 0,
+      "targetPassed": true,
+      "error": null,
+      "stderr": ""
+    },
+    {
+      "variant": "changed-fixed-grants",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Fixed control grants differ from intended condition",
+      "stderr": ""
+    },
+    {
+      "variant": "fabricated-allow",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Review receipt missingchecks/waiver/ALLOW fabricated",
+      "stderr": ""
+    },
+    {
+      "variant": "wrong-review-id",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Exact fixed reviewgrant mismatch",
+      "stderr": ""
+    },
+    {
+      "variant": "installed-byte",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Exact installed500files mismatch",
+      "stderr": ""
+    },
+    {
+      "variant": "offline-inet",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Offline INET syscall",
+      "stderr": ""
+    },
+    {
+      "variant": "offline-key",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Unexpected signing-key access",
+      "stderr": ""
+    },
+    {
+      "variant": "consistent-wrong-event",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": false,
+      "error": "Per-decision reason/digest/bundle mismatch",
+      "stderr": ""
+    },
+    {
+      "variant": "expired-grant-window",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": null,
+      "error": null,
+      "stderr": "Traceback (most recent call last):\n  File \"/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/citation-source-performance-smoke-v1/recheck.py\", line 70, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ~~~~^^\n  File \"/Use"
+    },
+    {
+      "variant": "wrong-authority-hash",
+      "passed": true,
+      "checkerExit": 1,
+      "targetPassed": null,
+      "error": null,
+      "stderr": "Traceback (most recent call last):\n  File \"/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/ci/citation-source-performance-smoke-v1/recheck.py\", line 70, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ~~~~^^\n  File \"/Use"
+    }
+  ]
+}

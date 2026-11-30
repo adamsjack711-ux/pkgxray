@@ -1,0 +1,20 @@
+# New-source fixed-grant correctness smoke
+
+The separate contract froze the exact788f source/04a5 BUILD_ID, root-reviewed fixed100grant file56b2cb65fbeb46cd5af1ec896086802a91f6af924b2a3db1b0bfdb9467c333c9 and all original11case outcomes before execution. Historical measured paths remain unchanged. No grants were generated or rewritten by the runner: only deliberate negative-case disposable copies remove or replace IDs as the original contract requires.
+
+The initial full run passed11/11,0skips. It included a real100-location offline install with500exact archive files plus its installer receipt, skipped[] and lifecycle scripts disabled. All negative controls retained their original reasons and filesystem outcomes. Independent checks passed11/11:2Ed25519signatures,200actual REVIEW/exact fixed-ID bindings,1000archive-file visits,1100controlled archive visits,14actualCLI phases and501individual artifact decision reasons. These counts corroborate the same cases and are not additional unique scenarios.
+
+The runner checks the exact root authorization bytes and expiry before setup, before each CLI operation and after each operation:29checks in this run. Policy, evidence, trust, signer and signed-manifest validity cannot extend beyond that root review. Unexpected source, identity, evidence, phase, tree or boundary drift stops the run and retains the failed case plus unexecuted tail; it never regenerates IDs or retries until success. Fresh empty fixture-feed timestamps only accompany actual rescans; positive paths must still produce the exact authorized identities. All200bindings were independently recomputed.
+
+The bytechecker reads retained signed bundles, every archive, installed files, actual child stdout/audit sequences, raw syscall/mount/status records, readonly native operator and fixed-grant files, signing-key scope, exact loopback HTTPS8443requests and cleanup. It verifies each root-review check and operation lies inside the authorization window.10/10benign copied-evidence controls reject changed grants, re-signed fabricated ALLOW, re-signed wrong IDs, altered installed bytes, offline networking/key access, consistent wrong audit reasons, expired authorization checks and wrong authority hashes.8/8actual runner-guard unit controls reject expired/not-yet-valid approval and source/policy/inventory/hash mismatches. None executes samples.
+
+This used the existing default Linuxarm64 Node22/npm10.9.9 runner. No performance VM mount/profile/config changed, and0timing samples were collected. CLI elapsedMs values are diagnostics only; performanceEligible remains false. Root eligibility/executor approval is still required before any timing or performance VM change. The public grant review expires at the recorded validUntil; stale runs fail closed. No paid/live AI, account, registry service, push, publication or deployment occurred.
+
+Exact local commands with fresh labels/output files:
+
+    python3 ci/citation-source-performance-smoke-v1/run.py --label FRESH-LABEL
+    python3 ci/citation-source-performance-smoke-v1/recheck.py validation/citation-source-performance-smoke-v1/FRESH-LABEL/results.json --output /FRESH/independent.json
+    python3 ci/citation-source-performance-smoke-v1/test-recheck.py --report validation/citation-source-performance-smoke-v1/FRESH-LABEL/results.json --output /FRESH/controls.json
+    python3 ci/citation-source-performance-smoke-v1/test-authority.py --output /FRESH/authority-controls.json
+
+The actual controller used a filtered host environment, fresh own Docker client config and explicit existing default socket; its exact command/UTC/exit/log hashes are retained in validation/citation-source-performance-smoke-v1/initial-full-v1-controller.json. Worker entrypoints reset the environment and keep Jev off. The source/grant authorization, real reviewed100receipt report and held fixture archives must remain available. Summary: validation/citation-source-performance-smoke-v1/SUMMARY.json. This proves approved fixture-input correctness within this boundary, not that arbitrary packages are harmless or Socket parity.
