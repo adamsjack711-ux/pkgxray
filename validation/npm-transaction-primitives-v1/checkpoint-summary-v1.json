@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "status": "component-evidence-only/root-independent-replay-required",
+  "scope": "Local macOS arm64 Node26.8.2/Appleclang21; owned inert FS + trusted native helper only. No npm, package code, keygen, provider, container or Linux kernel proof.",
+  "sourceBuildId": "0841664870cf24c807b67874e7610b754e7cb02fb5b461e3357ddffd23ba48ad",
+  "full159": {
+    "passed": 159,
+    "total": 159,
+    "skipped": 0,
+    "groups": {
+      "broker": {
+        "passed": 19,
+        "total": 19,
+        "skipped": 0
+      },
+      "journal-success": {
+        "passed": 4,
+        "total": 4,
+        "skipped": 0
+      },
+      "journal-rename-failure": {
+        "passed": 8,
+        "total": 8,
+        "skipped": 0
+      },
+      "journal-crash": {
+        "passed": 88,
+        "total": 88,
+        "skipped": 0
+      },
+      "commit-crash": {
+        "passed": 4,
+        "total": 4,
+        "skipped": 0
+      },
+      "journal-negative": {
+        "passed": 20,
+        "total": 20,
+        "skipped": 0
+      },
+      "generation": {
+        "passed": 16,
+        "total": 16,
+        "skipped": 0
+      }
+    },
+    "report": "full-final-1.json"
+  },
+  "supplements": {
+    "rollback-final": {
+      "passed": 7,
+      "total": 7,
+      "skipped": 0
+    },
+    "broker-supplement-final": {
+      "passed": 8,
+      "total": 8,
+      "skipped": 0
+    },
+    "generation-receipts-final": {
+      "passed": 3,
+      "total": 3,
+      "skipped": 0
+    },
+    "generation-publish-after-identity-fix": {
+      "passed": 4,
+      "total": 4,
+      "skipped": 0
+    }
+  },
+  "iterations": [
+    {
+      "report": "full-initial.json",
+      "passed": 150,
+      "total": 159,
+      "sourceCommit": "70c842fe",
+      "failures": [
+        "JN013",
+        "JN020",
+        "GN009",
+        "GN010",
+        "GN011",
+        "GN012",
+        "GN013",
+        "GN014",
+        "GN015"
+      ]
+    },
+    {
+      "report": "full-corrected-1.json",
+      "passed": 159,
+      "total": 159,
+      "sourceCommit": "44c8fc77"
+    },
+    {
+      "report": "rollback-before-fix.json",
+      "passed": 0,
+      "total": 7
+    },
+    {
+      "report": "rollback-after-fix.json",
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "report": "generation-publish-before-identity-fix.json",
+      "passed": 1,
+      "total": 4,
+      "sourceCommit": "44c8fc77"
+    }
+  ],
+  "limits": [
+    "All606 workspace product cases remain NOT_MEASURED; this159 suite tests storage primitives, not full install/build.",
+    "Protected selected-generation publication is NOT_READY; strict publication-time freshness remains unresolved.",
+    "Developer journal is explicit cooperative in-place storage only: no global atomicity or hostile same-UID writer/ABA defense.",
+    "Prepared local chmod is owner-reversible and requires independently selected read-only runner boundary before any protected use.",
+    "Actual SIGKILL recovery is live-kernel process failure evidence, not powerloss/filesystem durability proof.",
+    "Interrupted cleanup is fail-closed/backup retaining; exhaustive cleanup interruption/resume and all606 end-to-end cases are not qualified.",
+    "Errors retain private unselected objects for explicit recovery; no automatic mixed-tree fallback or build authorization."
+  ],
+  "installationApproved": false,
+  "buildAuthorized": false,
+  "protectedRunnerEligible": false,
+  "all606Qualified": false
+}
