@@ -1,15 +1,15 @@
 "use strict";
 // Private literal-module/config acquisition. Candidates remain text-only for the
 // generic auditor; only the contextual evaluator may follow a collected edge.
-const fs = require("node:fs/promises"), path = require("node:path"), crypto = require("node:crypto");
+const fs = require("node:fs/promises"), path = require("node:path");
 const { constants } = require("node:fs"), { TextDecoder } = require("node:util");
 const { getVerifiedGitDirectoryEntries } = require("./git-object-proof");
+const { sensitivePath } = require("./cargo-source-references");
 const { discoverActionInputImports } = require("./actions-input-flows");
 const LIMITS = Object.freeze({ maxReferences: 512, maxDepth: 8, maxPackageBytes: 256 * 1024, maxAstNodes: 200000 });
-const hash = text => crypto.createHash("sha256").update(text).digest("hex");
 function fail(code) { const error = new Error(`ACTIONS_INPUT_${code}`); error.code = error.message; throw error; }
 function remaining(deadline, signal) { signal?.throwIfAborted(); if (Date.now() >= deadline) fail("TIMEOUT"); }
-function safeSegment(part) { return /^[A-Za-z0-9._@-]+$/.test(part) && part.length <= 255 && !part.endsWith(".") && !/^(?:\.git|\.aws|\.ssh|\.kube|\.docker|\.gnupg|\.env(?:\..*)?|credentials|con(?:\..*)?|prn(?:\..*)?|aux(?:\..*)?|nul(?:\..*)?|com[0-9](?:\..*)?|lpt[0-9](?:\..*)?)$/i.test(part); }
+function safeSegment(part) { return /^[A-Za-z0-9._@-]+$/.test(part) && part.length <= 255 && !sensitivePath(part) && !part.endsWith(".") && !/^(?:\.git|con(?:\..*)?|prn(?:\..*)?|aux(?:\..*)?|nul(?:\..*)?|com[0-9](?:\..*)?|lpt[0-9](?:\..*)?)$/i.test(part); }
 // Reject non-existent intermediate components BEFORE lexical '..' reduction.
 // This does not turn missing/../target into an alias for an existing target.
 async function literalTarget(root, from, request, deadline, signal) {

@@ -62,3 +62,14 @@ test("verified resolution requires absence evidence and never skips an unavailab
   const g=await setup(t,{"pkg/helper.cjs":"module.exports=1;"},"require('./pkg/helper.cjs');");g.proof.proof.trees=g.proof.proof.trees.filter(row=>row.oid===g.proof.rootTreeOid);
   const unknown=await collectActionInputModules(g.root,g.capture,g.options);assert.equal(unknown.moduleReferences[0].status,"unresolved");assert.ok(unknown.gaps.some(gap=>gap.kind==="module-namespace-unresolved"));assert.equal(g.capture.moduleSources.has("pkg/helper.cjs"),false);
 });
+test("sensitive literal imports and package main references never open or retain credential-shaped paths",async t=>{
+  for(const name of[".npmrc",".pypirc",".envrc","id_rsa","credentials.cjs","private_key"]){
+    for(const throughPackage of[false,true]){
+      const extras={[name]:"opaque inert sentinel bytes",...(throughPackage?{"pkg/package.json":JSON.stringify({main:`../${name}`})}:{})};
+      const f=await setup(t,extras,`require(${JSON.stringify(throughPackage?"./pkg":`./${name}`)});`),open=fs.open;let forbiddenOpens=0;
+      fs.open=async function(file,...args){if(file===path.join(f.root,name)){forbiddenOpens++;assert.fail("sensitive candidate body opened");}return open.call(this,file,...args);};
+      try{const result=await collectActionInputModules(f.root,f.capture,f.options);assert.equal(result.moduleReferences[0].status,"unresolved");assert.equal(f.capture.moduleSources.has(name),false);}finally{fs.open=open;}
+      assert.equal(forbiddenOpens,0);
+    }
+  }
+});
