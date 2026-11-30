@@ -64,7 +64,8 @@ the Registry, approve installation or transfer older evidence to a new build.
    Always extract into a new directory so files removed from the archive cannot
    survive from a previous check and conceal a packaging regression.
 6. Run the release workflow in dry-run mode, and read the result of its
-   self-guard on the packed artifact.
+   self-guard on the packed artifact. Manual dispatch is validation-only:
+   `dry_run=false` is rejected before tests or packing and cannot publish.
 7. Create a release tag that is signed and reviewed. Publish only through the
    protected release workflow.
 8. Check the npm package version, the provenance attestation, the registry
@@ -104,8 +105,33 @@ verifies provenance or establishes npm/GitHub source parity; those remain
 separate maintainer checks. Dry-run mode validates, uploads and verifies artifact
 transfer without publishing. Pull-request events cannot enter the publish job.
 The verifier also rejects a GitHub release tag that differs from the package
-version and an MCP npm descriptor pointing at another package version. Lint and
+version, missing or unprotected release-ref context, and an MCP npm descriptor
+pointing at another package version. Lint and
 the packed-runtime smoke check run in the unprivileged validation job.
+
+### Protection configuration is still pending
+
+The 2026-11-30 read-only inventory found no repository rulesets, no environments,
+and an unprotected `main`. These local workflow guards do not configure any of
+those settings. Real publication therefore fails closed while the release tag
+has no configured protection. Manual runs and pull requests cannot publish,
+even when their ref happens to be protected.
+
+GitHub defines [`github.ref_protected`](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context)
+as a boolean indicating configured protections/rulesets for the triggering ref;
+for a release event that ref is the release tag. The verifier checks the matching
+[`GITHUB_REF`, `GITHUB_REF_TYPE`, `GITHUB_REF_NAME` and `GITHUB_REF_PROTECTED`](https://docs.github.com/en/actions/reference/workflows-and-actions/variables#default-environment-variables).
+That signal is necessary, but does not prove a tag signature, review of the
+commit/archive, a required reviewer, an approval, or adequate bypass restrictions.
+
+Before enabling publication, separately configure and read back appropriate
+main/release-ref protections and an actual required-review/deployment policy.
+Scope credentials to the verified protected environment, removing any
+repository-wide duplicate token, or review a workflow/environment-bound trusted
+publisher setup. Only then bind a publishing job to that verified configuration.
+Adding an environment label by itself is not evidence of protection. Signed-tag
+verification, final artifact approval and a protected dry run remain separate
+pending steps; no account settings or credentials were changed here.
 
 ## Coordinate the publication surfaces
 

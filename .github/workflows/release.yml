@@ -6,7 +6,7 @@ name: release
 # no business vetting anyone else's.
 #
 # Trigger: publishing a GitHub Release (tag like v1.0.3). Also runnable via
-# workflow_dispatch with dry_run=true to exercise everything except the publish.
+# workflow_dispatch is validation-only; dry_run=false is rejected.
 #
 # Why the self-guard uses --no-source-scan: pkgxray's source *is* a catalogue of
 # attack signatures (injection phrases, `http://1.2.3.4`, `pastebin.com`, bidi
@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Run every gate but skip npm publish"
+        description: "Must remain true: manual runs validate only and cannot publish"
         type: boolean
         default: true
 
@@ -43,8 +43,11 @@ jobs:
     # Action-only releases use their own tags and do not republish the npm CLI.
     if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'action-')
     runs-on: ubuntu-latest
+    env:
+      PKGXRAY_RELEASE_DRY_RUN: ${{ inputs.dry_run }}
     outputs:
       archive-sha256: ${{ steps.digest.outputs.sha256 }}
+      publish_allowed: ${{ steps.release-policy.outputs.publish_allowed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -52,6 +55,9 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: "22"
+      - name: Check release event and protected ref before validation
+        id: release-policy
+        run: node scripts/verify-release.js policy
       - name: Tests
         run: |
           npm run lint
@@ -108,7 +114,9 @@ jobs:
 
   publish:
     needs: [validate, verify-transfer]
-    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
+    # A protected-ref signal is necessary, not proof of signed/reviewed policy.
+    # No environment label is added until real approval/credential protection is configured.
+    if: github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected && needs.validate.outputs.publish_allowed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
