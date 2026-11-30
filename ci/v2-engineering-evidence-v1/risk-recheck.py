@@ -2,13 +2,17 @@
 """Independent retained inert fixture input/signature/output checks (not scan recall).
 Does not import the scanner, execute package code or contact any service.
 """
-import argparse,base64,hashlib,json,pathlib,re,stat,subprocess,tarfile
+import argparse,base64,datetime,hashlib,json,pathlib,re,stat,subprocess,tarfile
 p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--expected-build',required=True);p.add_argument('--contract',type=pathlib.Path);p.add_argument('--source-root',type=pathlib.Path,required=True);p.add_argument('reports',type=pathlib.Path,nargs='+');a=p.parse_args()
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 contractPath=a.contract or ROOT/'ci/v2-engineering-evidence-v1/authenticated-risk-contract-v1.json'
 rawContract=contractPath.read_bytes();digest=lambda b:hashlib.sha256(b).hexdigest()
 assert digest(rawContract)==pathlib.Path(str(contractPath)+'.sha256').read_text().split()[0]
 contract=json.loads(rawContract);cases=contract['cases'];signatures=[];rows=[]
+def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
+def when(value):return datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+def fresh_at(value,at):return when(value['issuedAt'])<=at<when(value['validUntil'])
+
 def source_build(root):
  names=['package.json'];size=0
  prefixes=['src','bin']
@@ -70,17 +74,29 @@ for reportPath in a.reports:
    intended="require('https').get('https://example.invalid/inert');\n"if side=='after'and case['fixture']=='network-change'else"require('fs').readFileSync(require('os').homedir()+'/.config/gcloud/application_default_credentials.json');\n"if side=='after'and case['fixture']in['ignore-introduced','credential-block','credential-warn']else'module.exports = 42; // inert fixture\n'
    assert source==intended
    snapshot=directorySide/'snapshot.json'
-   if case['stage']=='produce':assert not snapshot.exists();continue
+   if case['stage']=='produce':
+    assert not snapshot.exists()
+    feed=json.loads((directorySide/'evidence.json').read_bytes());vulns=feed['packages']['alpha@'+package['version']]['vulnerabilities'];assert len(vulns)==1 and vulns[0]['id']=='CVE-2099-0001'
+    assert set(json.loads((directory/'before/policy.json').read_bytes())['rules'].values())=={'ignore'}
+    continue
    envelope=json.loads(snapshot.read_bytes());body=envelope['body'];artifact=body['artifacts'];assert len(artifact)==1 and artifact[0]['archiveSha256']==digest(data)and artifact[0]['integrity']==sri
    assert body['scannerBuildId']==report['scannerBuildId']and body['manifestSha256']==digest(manifestBytes)and body['lockfileSha256']==digest(lockBytes)
+   scanPolicy=json.loads((directory/'before/scan-policy.json').read_bytes());reviewPolicy=json.loads((directory/'before/policy.json').read_bytes());feedBytes=(directorySide/'evidence.json').read_bytes();feed=json.loads(feedBytes)
+   assert body['scanPolicySha256']==digest(canonical(scanPolicy))and body['reviewPolicySha256']==digest(canonical(reviewPolicy))and body['vulnerabilityEvidenceSha256']==digest(feedBytes)
+   at=when(body['issuedAt']);evaluated=when(report['evaluatedAt']);assert fresh_at(body,at)and fresh_at(body,evaluated)and fresh_at(scanPolicy,at)
+   packageFeed=feed['packages']['alpha@'+package['version']];assert fresh_at(feed,at)and fresh_at(packageFeed,at)and packageFeed['vulnerabilities']==[]
+   for fact in expected['requiredFacts']:assert reviewPolicy['rules'][fact['category']]==fact['action']
    evidence=body['snapshot']['evidence']['node_modules/alpha'];assert evidence['binding']['artifactSha256']==digest(data)
    assert evidence['metadataCoverage']=={'ownership':'unavailable','provenance':'unavailable'}and evidence['manifest']['maintainers']==[]and evidence['manifest']['provenance']=={'status':'unavailable'}
    assert evidence['manifest']['scripts']=={'postinstall':'sha256:'+digest(command.encode())}
    assessment=evidence['outcome']['assessment'];assert assessment['checks']['source']=='completed'and assessment['checks']['vulnerabilities']=='completed'
-   trust=json.loads((directory/'before/trust.json').read_bytes());signature=envelope.pop('signature');payload=json.dumps(envelope,sort_keys=True,separators=(',',':'),ensure_ascii=False)
+   assert assessment['engine']['buildId']==a.expected_build and assessment['policySha256']==digest(canonical(scanPolicy['scannerConfig']))
+   assert assessment['authorization']['behavioralCoverage']=='completed'and assessment['authorization']['explicitOverride']is False and assessment['authorization']['mandatoryHoldReasons']==[]
+   observation=evidence['observationReceipt'];assert set(observation)=={'analysisSha256','evidenceSha256'}and all(re.fullmatch('[a-f0-9]{64}',v)for v in observation.values())
+   trust=json.loads((directory/'before/trust.json').read_bytes());signer=trust['signers'][envelope['signerId']];assert fresh_at(trust,evaluated)and fresh_at(signer,evaluated)and signer['status']=='active'and signer['purposes']==['dependency-review'];signature=envelope.pop('signature');payload=json.dumps(envelope,sort_keys=True,separators=(',',':'),ensure_ascii=False)
    signatures.append({'publicKey':trust['signers'][envelope['signerId']]['publicKey'],'signature':signature,'payload':payload})
   rows.append({'report':str(reportPath),'reportSha256':digest(reportPath.read_bytes()),'id':case['id'],'passed':True,'skipped':False})
 code="const c=require('crypto'),f=require('fs');console.log(JSON.stringify(JSON.parse(f.readFileSync(0)).map(x=>c.verify(null,Buffer.from(x.payload),c.createPublicKey(x.publicKey),Buffer.from(x.signature,'base64')))));"
 verified=json.loads(subprocess.check_output(['node','-e',code],input=json.dumps(signatures).encode()));assert len(verified)==len(signatures)and all(verified)
-out={'schemaVersion':1,'expectedBuildId':a.expected_build,'sourceRoot':str(a.source_root.resolve()),'sourceContentVerified':True,'contractSha256':digest(rawContract),'passed':len(rows),'total':len(cases)*len(a.reports),'skipped':0,'signaturesVerified':len(verified),'method':'Independent retained file SHA/SRI/tar inputs, exact inert source construction, public signature mathematics, structured facts and honest unavailable metadata; no product imports.','limits':'No independent labels, scanner implementation proof, kernel network isolation or package harmlessness claim. Mock network/marker observations remain harness-scoped.','rows':rows}
+out={'schemaVersion':1,'expectedBuildId':a.expected_build,'sourceRoot':str(a.source_root.resolve()),'sourceContentVerified':True,'authorizationScope':'Historical validity at original evaluation only; no current install authorization.','contractSha256':digest(rawContract),'passed':len(rows),'total':len(cases)*len(a.reports),'skipped':0,'signaturesVerified':len(verified),'method':'Independent retained file SHA/SRI/tar inputs, exact inert source construction, public signature mathematics, structured facts and honest unavailable metadata; no product imports.','limits':'No independent labels, scanner implementation proof, kernel network isolation or package harmlessness claim. Mock network/marker observations remain harness-scoped.','rows':rows}
 assert not a.output.exists();a.output.write_text(json.dumps(out,indent=2)+'\n');print(json.dumps({k:v for k,v in out.items()if k!='rows'}))
