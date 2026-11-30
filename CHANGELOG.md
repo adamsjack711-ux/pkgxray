@@ -1,10 +1,37 @@
 # Changelog
 
-## Unreleased — integrated Jev review
+## Unreleased — 1.6.0 candidate: expanded static scan surfaces
 
-- Run explicitly requested Jev review inside the shared guard pipeline before decisions, receipts and promotion.
-- Add opt-in decision gating to evidence, guard and deep-all lockfile scans across CLI and local MCP. High scores or unavailable reviews require REVIEW; low scores never clear static findings.
-- Offer free maintainer-funded Jev review/gating in the public MCP with bounded source uploads, redacted responses and private daily request/token counters.
+This is an unpublished candidate, not a release or installation approval.
+Published installation examples remain pinned to verified npm 1.5.3. The minor
+version follows the additive-command/surface [release policy](docs/release.md).
+
+- Add bounded local Actions, skills/plugin, Rust/Go and before/after VSIX scans
+  across CLI and opt-in local MCP, plus wheel selection and RECORD verification.
+- Add exact Cargo/Go checksum-bound artifact inspection and a separate POSIX
+  root-Action SDK requiring an externally supplied archive digest and raw Git
+  proof. Local selected-source proof is SDK-only; it is not a CLI/MCP proof or
+  remote acquisition override. No publisher authentication is inferred.
+- Connect bounded Actions configuration/input flows, literal shell envelopes,
+  Go source patterns and typed Rust build/procedural-macro/CFG flows. Unknown
+  syntax, external/native behavior, unresolved dependencies and resource gaps
+  remain explicit; these are conditional source facts, not execution proofs.
+- Offer original-source-only advisory Jev review and keyless preview for the
+  experimental surfaces. Their complete static report and freshly calculated
+  authorization remain unchanged; no model response can authorize installation.
+- Preserve the published 1.5.2/1.5.3 modular auditor and CLI refactors, Jev guard
+  integration, credential/flow and lexer/bypass fixes, fail-closed policy and
+  recheck behavior, and npm archive paths containing spaces or punctuation.
+- Keep platform, CLI/MCP roots, source-JSON privacy and SDK-only boundaries in
+  the prospective [surface matrix](docs/scan-surfaces.md#candidate-platform-and-interface-matrix)
+  and [operator runbook](docs/experimental/actions-cargo-operations.md).
+
+The [unchanged maturity rubric](docs/experimental/maturity-target.md) and
+[frozen evidence index](validation/README.md) remain scoped snapshots. A version
+bump, synthetic test, packed smoke or prior-source result grants no maturity
+point, malware-detection accuracy claim or publication status to this candidate.
+All expanded surfaces retain false installation authority and unsupported
+behavior/graph holds; blocking evidence remains blocking.
 
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 

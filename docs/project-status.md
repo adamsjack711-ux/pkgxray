@@ -44,7 +44,7 @@ record for source identity and separate npm release evidence.
 
 - Development [Python wheel, Actions, skill/plugin, Rust/Go and VSIX update scans](scan-surfaces.md)
   include optional Jev review and opt-in Cargo artifact verification. They retain
-  mandatory behavioral holds and are not in the published 1.5.1 archive. The
+  mandatory behavioral holds and are not in the verified published 1.5.3 archive. The
   original VSIX UI remains separate; its core is reused by the new adapter.
 
 - [Jev review](integrations/jev.md) is an opt-in hosted advisory for CLI guard

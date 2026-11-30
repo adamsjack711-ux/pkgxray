@@ -22,7 +22,7 @@ For complete package scans, use the [local MCP server](docs/mcp.md).
 **Jev is live on the public MCP and free during public testing.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
 Connect to **`https://mcp.pkgxray.ca/mcp`** and request `audit_agent_extension_supply_chain` with `sourceFiles` and `jevReview: "live"` or `jevGate: true`. [Setup and example](services/public-mcp/README.md).
 Jev is optional and experimental. Selected source excerpts and file names go to TypeSafe; remove secrets and share only permitted material. With the gate, high scores or unavailable reviews require REVIEW; low scores never clear static findings. Hosted scans do not approve installation.
-The endpoint is ready now. The new CLI gate is in [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135), pending an npm release.
+The CLI gate from [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135) is included in verified published 1.5.3. Experimental local-surface Jev review remains advisory and never authorizes installation.
 
 ## First scan
 
@@ -31,6 +31,8 @@ Published CLI **1.5.3**, Node.js 18+ and network access:
 ```bash
 npx --yes pkgxray@1.5.3 guard npm:ms@2.1.3
 ```
+
+**Unpublished 1.6.0 candidate:** see the [local scan/platform matrix](docs/scan-surfaces.md#candidate-platform-and-interface-matrix) for new interfaces and limits. Published commands remain at 1.5.3; preparation is not release, accuracy or installation authority.
 
 ## See it catch credential theft
 
@@ -63,7 +65,5 @@ The maintainer has no commercial relationship with TypeSafe.
 
 [Docs](docs/README.md) · [Reference](docs/reference.md) · [Glama connector](https://glama.ai/mcp/connectors/io.github.adamsjack711-ux/pkgxray) ·
 [Threat model](docs/threat-model.md) · [Security](SECURITY.md) · [Website](https://pkgxray.ca)
-
 [Signed npm dependency bundles (experimental)](docs/npm-bundles.md) · [GitHub Action](docs/integrations/github-actions.md)
-
 [30-second demo (synthetic fixture, terminal replay)](docs/demo/agent-safety-2026-11-29.gif)

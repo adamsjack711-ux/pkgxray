@@ -19,7 +19,7 @@ Configuration checked against [Claude Code docs](https://code.claude.com/docs/en
 and [Cursor docs](https://cursor.com/docs/mcp) on 2026-11-29; human setup sessions
 remain an open usability gate.
 
-The local commands below pin CLI 1.5.3, verified on npm on 2026-11-29.
+The local commands below pin CLI 1.5.3, verified on npm on 2026-11-30.
 
 The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
 
