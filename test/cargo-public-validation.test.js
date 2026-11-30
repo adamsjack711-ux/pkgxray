@@ -33,7 +33,10 @@ test("Cargo run pins all selections first, forwards static options, redacts sour
       return { decision: "review", installationApproval: false, sourceFiles: { "secret.rs": "PRIVATE-MARKER" },
         artifacts: [{ name, version, status: verified ? "verified" : "review", checksumStatus: "verified",
           sourceStatus: verified ? "completed" : "not-inspected", expectedSha256: checksum,
-          sourceCoverage: { complete: true, reasons: ["PRIVATE-MARKER"] } }],
+          sourceCoverage: { complete: true, reasons: ["PRIVATE-MARKER"], cargoBuildReferences: {
+            scope: "cargo-artifact-package-build-source", complete: false, references: [{ target: "PRIVATE-MARKER" }],
+            statusCounts: { collected: 1 }, unknownRawTarget: "PRIVATE-MARKER"
+          } } }],
         artifactCoverage: { complete: verified, reasons: ["PRIVATE-MARKER"] },
         report: { findings: [{ severity: "medium", category: "unsupported-behavior", snippet: "PRIVATE-MARKER", rationale: "PRIVATE-MARKER" }] } };
     }
@@ -44,5 +47,12 @@ test("Cargo run pins all selections first, forwards static options, redacts sour
   assert.equal(report.summary.artifactVerificationIncomplete, 1);
   assert.equal(report.summary.metrics, null);
   assert.ok(!JSON.stringify(report).includes("PRIVATE-MARKER"));
+  const referenceCoverage = report.rows.find(row => row.status === "scanned").result.artifacts[0].sourceCoverage.cargoBuildReferences;
+  assert.equal(referenceCoverage.referenceCount, 1);
+  assert.equal(referenceCoverage.statusCounts.collected, 1);
+  assert.equal(referenceCoverage.scope, "cargo-artifact-package-build-source");
+  assert.equal(referenceCoverage.nativeBehaviorModeled, false);
+  assert.equal(referenceCoverage.unknownRawTarget, undefined);
+  assert.equal(referenceCoverage.references, undefined);
   for (const target of paths) await assert.rejects(fs.access(target));
 });

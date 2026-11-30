@@ -9,6 +9,8 @@ const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const { BUILD_ID } = require("../src/artifact");
 const { requestText } = require("../src/http-client");
+const { publicCargoBuildReferences } = require("../src/cargo-source-references");
+const { createCapture, openReplay, archiveUrl, ARCHIVE_LIMIT, ORIGINAL_ARCHIVE_PINS } = require("./cargo-private-capture");
 const { createUpstreamPolicy } = require("../src/cache-upstream-policy");
 const CONTROLS = Object.freeze([
   ["itoa", "1.0.14", "it/oa/itoa"], ["ryu", "1.0.19", "3/r/ryu"],
@@ -49,21 +51,40 @@ function projection(result) {
 }
 function coverageProjection(value) {
   if (!value) return null;
+  const cargoBuildReferences = publicCargoBuildReferences(value.cargoBuildReferences);
   const keys = ["requested", "complete", "candidates", "selected", "verified", "sourceFiles", "sourceBytes", "omitted",
     "goChecksumsVerified", "nativeBehaviorModeled", "scannedFiles", "scannedBytes", "skippedFiles", "inventoryEntries"];
   return { ...Object.fromEntries(keys.filter(key => typeof value[key] === "boolean" || Number.isSafeInteger(value[key])).map(key => [key, value[key]])),
+    ...(cargoBuildReferences ? { cargoBuildReferences } : {}),
     reasonCount: value.reasons?.length || 0, reasonSha256: (value.reasons || []).map(reason => sha(String(reason))) };
 }
 async function runValidation(options = {}, trusted = {}) {
+  if ((options.captureDir && options.runNetwork !== true) || (options.replayDir && (options.runNetwork || options.captureDir || !/^[a-f0-9]{64}$/.test(options.manifestSha256 || ""))) || (options.manifestSha256 && !options.replayDir)) throw new Error("Conflicting capture/replay options");
+  let replay = null, capture = null;
   const report = { schemaVersion: 1, cohortId: "cargo-public-five-v1", cohortSha256: sha(JSON.stringify(CONTROLS)),
-    mode: options.runNetwork === true ? "network-static-scan" : "offline-plan", recordedAt: new Date().toISOString(),
+    mode: options.replayDir ? "offline-capture-replay" : options.captureDir ? "network-static-capture" : options.runNetwork === true ? "network-static-scan" : "offline-plan", recordedAt: new Date().toISOString(),
     selection: "Five exact-version established-package controls fixed before scanning; no replacement on failure.",
     labelPolicy: "Unlabelled controls, not independently certified benign; no recall, false-positive or safety estimate.",
     runnerSha256: sha(await fs.readFile(__filename)), scannerBuildId: BUILD_ID, node: process.version,
     targetCodeExecuted: false, installed: false, jevRequested: false, sourceContentReturned: false, rows: [] };
   report.sourceRevision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
   report.worktreeDirtyAtStart = Boolean(execFileSync("git", ["status", "--porcelain"], { cwd: ROOT, encoding: "utf8" }).trim());
-  if (options.runNetwork !== true) {
+  if (options.captureDir || options.replayDir) {
+    report.captureHelperSha256 = sha(await fs.readFile(path.join(__dirname, "cargo-private-capture.js")));
+    report.originalArchivePinsSha256 = sha(JSON.stringify(trusted.fixtureArchivePins || ORIGINAL_ARCHIVE_PINS));
+  }
+  try {
+    if (options.replayDir) replay = await openReplay(options.replayDir, CONTROLS, indexPin, options.manifestSha256, trusted.fixtureArchivePins);
+    if (options.captureDir) capture = await createCapture(options.captureDir, CONTROLS, trusted.fixtureArchivePins);
+  } catch {
+    report.capture = { complete: false, manifestSha256: options.manifestSha256 || null };
+    report.rows = CONTROLS.map(pin => ({ ...pin, status: "not-run", errorCategory: options.replayDir ? "capture-preflight-failed" : "capture-directory-unavailable" }));
+    report.summary = { selected: CONTROLS.length, attempted: 0, scanned: 0, errors: CONTROLS.length, metrics: null };
+    report.completedAt = new Date().toISOString();
+    return report;
+  }
+  if (replay) report.capture = { complete: true, manifestSha256: replay.manifestSha256 };
+  if (options.runNetwork !== true && !replay) {
     report.rows = CONTROLS.map(pin => ({ ...pin, status: "planned" }));
     report.summary = { selected: 5, attempted: 0, scanned: 0, errors: 0, metrics: null };
     return report;
@@ -71,7 +92,16 @@ async function runValidation(options = {}, trusted = {}) {
   const acquire = trusted.getIndex || getIndex;
   // Observe every selected index pin before starting any artifact scan.
   for (const pin of CONTROLS) {
-    try { report.rows.push({ ...indexPin(pin, await acquire(pin)), status: "pinned" }); }
+    try {
+      let pinned;
+      if (replay) pinned = replay.pins.find(row => row.name === pin.name);
+      else {
+        const body = await acquire(pin);
+        pinned = indexPin(pin, body);
+        if (capture) await capture.index(pinned, body);
+      }
+      report.rows.push({ ...pinned, status: "pinned" });
+    }
     catch { report.rows.push({ ...pin, status: "index-error", errorCategory: "exact-index-pin-unavailable" }); }
   }
   const scan = trusted.scan || require("../src/rust-go-scan").scanRustGo;
@@ -84,15 +114,29 @@ async function runValidation(options = {}, trusted = {}) {
       const lock = `version = 3\n\n[[package]]\nname = "${row.name}"\nversion = "${row.version}"\nsource = "registry+https://github.com/rust-lang/crates.io-index"\nchecksum = "${row.expectedArchiveSha256}"\n`;
       row.lockSha256 = sha(lock);
       await fs.writeFile(path.join(directory, "Cargo.lock"), lock, { mode: 0o600 });
+      let artifactOptions;
+      if (replay) artifactOptions = { downloadFile: replay.downloadFile };
+      else if (capture) artifactOptions = { downloadFile: async (url, destination, downloadOptions) => {
+        if (String(url) !== archiveUrl(row)) throw new Error("Unexpected capture download");
+        await (trusted.downloadFile || require("../src/http-client").downloadFile)(url, destination, downloadOptions);
+        await capture.archive(row, destination);
+      } };
       const result = projection(await scan(path.join(directory, "Cargo.lock"), {
-        verifyArtifacts: true, vulnerabilityCheck: false, signal: AbortSignal.timeout(20000)
+        verifyArtifacts: true, vulnerabilityCheck: false, ...(artifactOptions ? { artifactOptions } : {}), signal: AbortSignal.timeout(20000)
       }));
       if (result.artifacts.length !== 1 || result.artifacts[0].name !== row.name || result.artifacts[0].version !== row.version ||
           result.artifacts[0].expectedSha256 !== row.expectedArchiveSha256) throw new Error("Artifact selection mismatch");
+      const artifact = result.artifacts[0];
+      if ((capture || replay) && artifact.checksumStatus === "verified" &&
+          (artifact.sha256 !== row.expectedArchiveSha256 || !Number.isSafeInteger(artifact.archiveBytes) || artifact.archiveBytes < 1 || artifact.archiveBytes > ARCHIVE_LIMIT)) throw new Error("Invalid archive verification claim");
       row.status = "scanned"; row.result = result;
     } catch { row.status = "scan-error"; row.errorCategory = "artifact-scan-did-not-complete"; }
     finally { if (directory) await fs.rm(directory, { recursive: true, force: true }); }
     trusted.progress?.(row.name, row.status);
+  }
+  if (capture) {
+    try { report.capture = await capture.finish(); }
+    catch { report.capture = { complete: false, manifestSha256: null }; }
   }
   const scanned = report.rows.filter(row => row.status === "scanned");
   report.summary = { selected: CONTROLS.length, attempted: CONTROLS.length, scanned: scanned.length,
@@ -110,9 +154,15 @@ function parseArgs(args) {
   const options = {};
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--run-network" && !options.runNetwork) options.runNetwork = true;
-    else if (args[i] === "--output" && !options.output && args[i + 1] && !args[i + 1].startsWith("--")) options.output = path.resolve(args[++i]);
+    else if (args[i] === "--manifest-sha256" && !options.manifestSha256 && /^[a-f0-9]{64}$/.test(args[i + 1] || "")) options.manifestSha256 = args[++i];
+    else if (["--output", "--capture-dir", "--replay-dir"].includes(args[i]) && args[i + 1] && !args[i + 1].startsWith("--")) {
+      const key = { "--output": "output", "--capture-dir": "captureDir", "--replay-dir": "replayDir" }[args[i]];
+      if (options[key]) throw new Error("Repeated validation option");
+      options[key] = path.resolve(args[++i]);
+    }
     else throw new Error("Unknown or incomplete validation option");
   }
+  if ((options.captureDir && options.runNetwork !== true) || (options.replayDir && (options.runNetwork || options.captureDir || !/^[a-f0-9]{64}$/.test(options.manifestSha256 || ""))) || (options.manifestSha256 && !options.replayDir)) throw new Error("Conflicting capture/replay options");
   return options;
 }
 async function main() {
@@ -122,7 +172,7 @@ async function main() {
   const output = JSON.stringify(report, null, 2) + "\n";
   if (options.output) await fs.writeFile(options.output, output, { flag: "wx", mode: 0o600 });
   else process.stdout.write(output);
-  if (report.summary.errors || report.summary.artifactVerificationIncomplete) process.exitCode = 1;
+  if (report.summary.errors || report.summary.artifactVerificationIncomplete || report.capture?.complete === false) process.exitCode = 1;
 }
 if (require.main === module) main().catch(() => { process.stderr.write("Public Cargo validation did not complete; no raw errors or source returned.\n"); process.exitCode = 1; });
 module.exports = { CONTROLS, runValidation, indexPin, parseArgs };
