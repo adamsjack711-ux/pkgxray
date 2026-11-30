@@ -48,6 +48,11 @@ function publicSurfaceResult(result) {
     return {...rest,...(Object.hasOwn(coverage,"sensitivePathsExcluded")?{sensitivePathsExcluded:Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?coverage.sensitivePathsExcluded:null}:{}),...(projected?{cargoBuildReferences:projected}:{})};
   };
   safe.sourceCoverage=projectCargo(safe.sourceCoverage);
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"shellStages")) {
+    const {shellStages,...coverage}=safe.sourceCoverage;
+    const projected=require("./shell-stage-signals").publicShellStageCoverage(shellStages);
+    safe.sourceCoverage={...coverage,...(projected?{shellStages:projected}:{})};
+  }
   if(Array.isArray(safe.artifacts))safe.artifacts=safe.artifacts.map(artifact=>({...artifact,sourceCoverage:projectCargo(artifact.sourceCoverage)}));
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"goSourceSignals")) {
     const {goSourceSignals,...coverage}=safe.sourceCoverage;

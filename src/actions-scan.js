@@ -190,6 +190,11 @@ function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
   const runtimeFiles = Array.isArray(suppliedCoverage.runtimeFiles) ? suppliedCoverage.runtimeFiles.filter(file => Object.hasOwn(sourceFiles,file)) : Object.keys(sourceFiles).filter(file=>/\.(?:[cm]?js)$/i.test(file));
   const javascript = Object.fromEntries(Object.entries(sourceFiles).filter(([file]) => runtimeFiles.includes(file)));
   const sourceCoverage = { ...suppliedCoverage, complete: false, behavioralScope: "github-actions-block-mapping-subset-and-local-entrypoints", runtimeFiles, reasons: [...reasons] };
+  const shellStages = require("./shell-stage-signals").inspectShellStages(sourceFiles, suppliedCoverage.localReferences);
+  sourceCoverage.shellStages = shellStages.coverage;
+  for (const match of shellStages.matches) findings.push(finding(match.file, match.line, "actions-encoded-interpreter-stage",
+    "This complete supported shell source contains a canonical literal base64 pipeline ending in an interpreter. Decoding was data-only. Runtime command bindings, pipeline success, decoded-language behavior, branch selection and execution are not established. Encoding alone does not establish malicious intent or authorize a BLOCK.",
+    `Literal decoded stage: ${match.decodedBytes} UTF-8 bytes; SHA-256 ${match.decodedSha256}; interpreter ${match.interpreter}`));
   const evidence = { packageName: "GitHub Actions workflows", ecosystem: "GitHubActions", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence);
   // npm registry/manifest completeness does not describe this local workflow
