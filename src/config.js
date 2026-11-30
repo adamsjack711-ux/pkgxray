@@ -500,6 +500,7 @@ function guardDecision(report, { policy = "safe-only", config = DEFAULTS, vulner
   // safe-only; it does not replace an explicit ordinary-review policy.
   if (decision === "review" && policy === "allow-review") decision = "allow";
   const authorization = require("./approval-policy").authorizationFor(report, { sourceCoverage, dependencyAudit });
+  if (report.jevGate?.status === "held" && decision !== "block") return "review";
   if (authorization.explicitOverride) return decision;
   if (authorization.mandatoryHoldReasons.length && decision !== "block") return "review";
   return floorVerdictForScanGap(decision, Boolean(vulnerabilityScanError), config);

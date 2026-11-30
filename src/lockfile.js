@@ -582,6 +582,8 @@ async function postBatch(queries, signal) {
 const DEEP_CONCURRENCY = 4;
 
 async function auditLockfile(filePath, options = {}) {
+  const jev = require("./jev-integration").reviewOptions(options);
+  if (jev.mode && !options.deepAll) throw new Error("Jev lockfile review requires deepAll");
   options.signal?.throwIfAborted();
   const { format, deps } = await parseLockfile(filePath);
   options.signal?.throwIfAborted();
@@ -723,7 +725,8 @@ async function runDeep(results, options, scheme = "npm") {
   // Lazy-require to avoid a cycle (lockfile -> quarantine -> lockfile).
   const { guardExtension } = require("./quarantine");
   const { mapPool } = require("./pool");
-  await mapPool(results, Math.min(DEEP_CONCURRENCY, results.length), async (r) => {
+  const concurrency = require("./jev-integration").reviewOptions(options).mode ? 2 : DEEP_CONCURRENCY;
+  await mapPool(results, Math.min(concurrency, results.length), async (r) => {
     options.signal?.throwIfAborted();
     try {
       const identities = r.artifacts || [];
@@ -736,11 +739,15 @@ async function runDeep(results, options, scheme = "npm") {
         githubMetadata: options.githubMetadata !== false,
         githubDiff: false, // diff is the slow path; skip in deep-mode aggregate
         quarantineRoot: options.quarantineRoot,
+        jevReview: options.jevReview, jevReviewDryRun: options.jevReviewDryRun,
+        jevGate: options.jevGate, jevOptions: options.jevOptions,
         typosquat: options.typosquat,
         signal: options.signal
       });
       r.deep = {
         verdict: result.report.verdict,
+        ...(result.jevReview ? { jevReview: result.jevReview } : {}),
+        ...(result.report.jevGate ? { jevGate: result.report.jevGate } : {}),
         approval: result.approval || null,
         artifactVerified: Boolean(result.approval),
         grade: result.report.grade,
@@ -817,6 +824,10 @@ function renderLockfileMarkdown(result) {
   }
   for (const r of result.results.filter(r => r.deep && r.deep.error)) {
     lines.push(`- REVIEW ${sanitizeForTerminal(r.name)}@${sanitizeForTerminal(r.version)}: deep scan failed — ${sanitizeForTerminal(r.deep.error)}`);
+  }
+  for (const r of result.results.filter(r => r.deep?.jevReview)) {
+    lines.push(`Jev: ${sanitizeForTerminal(r.name)}@${sanitizeForTerminal(r.version)}`, require("./jev-review").renderJevReview(r.deep.jevReview));
+    if (r.deep.jevGate) lines.push(`Jev gate: ${r.deep.jevGate.status}.`);
   }
   if (result.timings.deepMs > 0) {
     lines.push("");
