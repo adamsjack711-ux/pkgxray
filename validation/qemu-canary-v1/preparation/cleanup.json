@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "ownedInitialFailureContainer": "5202fb5744e255b162f827bfdcae0d9c0637ad15ae4f114e64f0f9ebf092aa36",
+  "name": "/clever_clarke",
+  "created": "2026-11-30T00:37:20.920986172Z",
+  "statusBefore": "created",
+  "neverStarted": true,
+  "mounts": [],
+  "command": [
+    "/bin/sh",
+    "-c",
+    "apt-get update && apt-get install -y --no-install-recommends     linux-image-${TARGETARCH} initramfs-tools e2fsprogs coreutils passwd strace tar util-linux iproute2     && useradd --uid 10001 --create-home --home-dir /home/pkgxray --shell /usr/sbin/nologin pkgxray     && rm -rf /var/lib/apt/lists/*"
+  ],
+  "removed": true,
+  "absenceConfirmed": true
+}

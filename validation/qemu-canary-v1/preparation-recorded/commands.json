@@ -1,0 +1,286 @@
+[
+  {
+    "number": "01",
+    "originalArgs": [
+      "context",
+      "inspect",
+      "--format",
+      "{{json .Endpoints.docker.Host}}"
+    ],
+    "actualArgs": [
+      "context",
+      "inspect",
+      "--format",
+      "{{json .Endpoints.docker.Host}}"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:41:18.383Z",
+    "completedAt": "2026-11-30T00:41:18.399Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "01.stdout",
+    "stdoutSha256": "e751eaad547f2a3855be0a1037edfa9ca59c98fc58cc9f2f57dcf7330ae856d9",
+    "stderr": "01.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "02",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "build",
+      "--platform",
+      "linux/arm64",
+      "--build-arg",
+      "TARGETARCH=arm64",
+      "-f",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/context/services/local-vm/Dockerfile",
+      "-t",
+      "pkgxray-vm-assets:local",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/context"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "build",
+      "--network=host",
+      "--platform",
+      "linux/arm64",
+      "--build-arg",
+      "TARGETARCH=arm64",
+      "-f",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/context/services/local-vm/Dockerfile",
+      "-t",
+      "pkgxray-vm-assets:local",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/context"
+    ],
+    "contextFiles": [
+      {
+        "file": "services/local-vm/Dockerfile",
+        "sha256": "8bd07947bda73c47117686d776a544d4c89a0db59761a4875bd959093ae10fb1"
+      },
+      {
+        "file": "services/local-vm/guest.mjs",
+        "sha256": "3447a7bf92f94f0670cca204b0228154800f63544e6a7b423274fab076c4d538"
+      },
+      {
+        "file": "services/local-vm/vm-init",
+        "sha256": "c6dfb8225c1cfdd260bed7106f5332730c235d8c9f861a06cba77d2e389e053f"
+      },
+      {
+        "file": "services/resolver-worker/container/runner.mjs",
+        "sha256": "736943ef06865f248f315a5c4f4dd0cfbeb562ee28f1a0f38f65ce581c5697bc"
+      },
+      {
+        "file": "services/resolver-worker/container/vm-probes.mjs",
+        "sha256": "1971931cd2a837294342887bf60a04cdcc96eb563915cb31fad6a374041b1058"
+      }
+    ],
+    "startedAt": "2026-11-30T00:41:18.411Z",
+    "completedAt": "2026-11-30T00:42:51.331Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "02.stdout",
+    "stdoutSha256": "c6b03d10fc282f81a4c7a137f9e38458b471d7074e39eaa26257c2f591184c34",
+    "stderr": "02.stderr",
+    "stderrSha256": "d86cb49dd44ce17a9da506b4e732433d5755f98bac9a709da0462523638defc5",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "03",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "image",
+      "inspect",
+      "pkgxray-vm-assets:local"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "image",
+      "inspect",
+      "pkgxray-vm-assets:local"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:42:51.332Z",
+    "completedAt": "2026-11-30T00:42:51.377Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "03.stdout",
+    "stdoutSha256": "ebf04ecce72f6476f350756324dbeb3c1998c89b1f862669b308159155b11a2b",
+    "stderr": "03.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "04",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "create",
+      "--name",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b",
+      "--network=none",
+      "sha256:3e89cec9b1598c71ba58e159ee9ac408c8901a0e8050571202ebc9403f97d431",
+      "/unused"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "create",
+      "--name",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b",
+      "--network=none",
+      "sha256:3e89cec9b1598c71ba58e159ee9ac408c8901a0e8050571202ebc9403f97d431",
+      "/unused"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:42:51.378Z",
+    "completedAt": "2026-11-30T00:42:51.410Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "04.stdout",
+    "stdoutSha256": "1e2e772e470a5ffc6a77f3ff2d7e95ac2a5935b11722cd7cf67aa8b90d0ea2bf",
+    "stderr": "04.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "05",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "cp",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b:/kernel",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/kernel"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "cp",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b:/kernel",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/kernel"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:42:51.411Z",
+    "completedAt": "2026-11-30T00:42:51.623Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "05.stdout",
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "05.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "06",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "cp",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b:/initrd",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/initrd"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "cp",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b:/initrd",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/initrd"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:42:51.649Z",
+    "completedAt": "2026-11-30T00:42:51.849Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "06.stdout",
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "06.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "07",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "cp",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b:/root.ext4",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/root.ext4"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "cp",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b:/root.ext4",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/root.ext4"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:42:51.870Z",
+    "completedAt": "2026-11-30T00:42:53.532Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "07.stdout",
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "07.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  },
+  {
+    "number": "08",
+    "originalArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "rm",
+      "--force",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b"
+    ],
+    "actualArgs": [
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray/vm/build-p686GV/config",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/default/docker.sock",
+      "rm",
+      "--force",
+      "pkgxray-vm-build-1d770930-7e1f-4aa8-b3bb-7df74b616a9b"
+    ],
+    "contextFiles": null,
+    "startedAt": "2026-11-30T00:42:53.798Z",
+    "completedAt": "2026-11-30T00:42:53.830Z",
+    "exit": 0,
+    "signal": null,
+    "stdout": "08.stdout",
+    "stdoutSha256": "244750461c04a0a681c09a793b4eb217aa38e702dc314f587dc4e4b087870086",
+    "stderr": "08.stderr",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "Not serialized: no real credential values recorded."
+  }
+]
