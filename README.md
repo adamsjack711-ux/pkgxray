@@ -19,32 +19,10 @@ For complete package scans, use the [local MCP server](docs/mcp.md).
 
 ## Try Jev free — live now
 
-**Jev is live on the public MCP and free to use during public testing.**
-The maintainer covers the TypeSafe API credits. You do not need a TypeSafe
-account, your own API key, or payment details. There is no paywall during testing.
-
-Connect your agent to **`https://mcp.pkgxray.ca/mcp`**, then ask it to call
-`audit_agent_extension_supply_chain` with your source and `jevReview: "live"`:
-
-```json
-{
-  "sourceFiles": {
-    "README.md": "Paste the text you want checked here."
-  },
-  "jevReview": "live"
-}
-```
-
-For an explicit decision gate, use `jevGate: true` instead of `jevReview`.
-High prompt-injection scores or an unavailable requested review require REVIEW;
-low scores never clear static findings. Jev review is optional and samples
-bounded excerpts. Selected source text and file names are sent to TypeSafe,
-so submit only material you are allowed to share and remove secrets first.
-The hosted service does not approve installation.
-
-The public endpoint is ready now. The new CLI gate is in
-[PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135) and is not yet in
-the published npm CLI.
+**Jev is live on the public MCP and free during public testing.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
+Connect to **`https://mcp.pkgxray.ca/mcp`** and request `audit_agent_extension_supply_chain` with `sourceFiles` and `jevReview: "live"` or `jevGate: true`. [Setup and example](services/public-mcp/README.md).
+Jev is optional and experimental. Selected source excerpts and file names go to TypeSafe; remove secrets and share only permitted material. With the gate, high scores or unavailable reviews require REVIEW; low scores never clear static findings. Hosted scans do not approve installation.
+The endpoint is ready now. The new CLI gate is in [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135), pending an npm release.
 
 ## First scan
 
@@ -75,14 +53,12 @@ REVIEW asks for investigation; it is not a malware accusation.
 
 ## Scope and privacy
 
-Default CLI source analysis runs locally; acquisition and advisory checks contact
-registries and OSV. Static analysis cannot see runtime-fetched payloads.
+Default CLI source analysis runs locally; acquisition and advisory checks contact registries and OSV.
+Static analysis cannot see runtime-fetched payloads.
 MCP discovery and the runtime proxy can start the target server.
 
-The published CLI's optional [Jev review](docs/integrations/jev.md) is
-experimental, off by default, requires your own TypeSafe key, uploads selected
-source excerpts, and is advisory. The public MCP also offers the free hosted
-review and opt-in gate described above.
+The published CLI's optional [Jev review](docs/integrations/jev.md) is experimental, off by default, requires your own TypeSafe key, uploads selected source excerpts, and is advisory.
+The public MCP also offers the free hosted review and opt-in gate described above.
 The maintainer has no commercial relationship with TypeSafe.
 
 [Docs](docs/README.md) · [Reference](docs/reference.md) · [Glama connector](https://glama.ai/mcp/connectors/io.github.adamsjack711-ux/pkgxray) ·
