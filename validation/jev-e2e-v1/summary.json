@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "scope": "Frozen42-case realbundle prepare/verify/install mockJev suite; no global2.0 readiness/all-surfaceprivacy/providerquality/performance claim",
+  "contract": "ci/jev-e2e-v1/contract-v1.json",
+  "contractSha256": "c318c3d7254748c910f15b0803006f6c2028fe253cddce4aead3649665860268",
+  "baseline": {
+    "report": "baseline-retained-initial/results.json",
+    "passed": 42,
+    "total": 42,
+    "approved": 14,
+    "negative": 28,
+    "interpretation": "Baseline alreadypasses same42 frozenoutcomes; no measuredproduct/privacyoutcomeimprovement fromthissuite"
+  },
+  "candidateInitial": {
+    "report": "candidate-retained-initial/results.json",
+    "passed": 42,
+    "total": 42
+  },
+  "candidateFinal": {
+    "passed": 126,
+    "total": 126,
+    "skipped": 0,
+    "approvedInstalls": {
+      "passed": 42,
+      "total": 42
+    },
+    "negativeOutcomes": {
+      "passed": 84,
+      "total": 84
+    },
+    "unauthorizedInstalls": {
+      "count": 0,
+      "negativeCases": 84
+    },
+    "expectedTerminalReasons": {
+      "passed": 378,
+      "total": 378
+    },
+    "actualAuditMatches": {
+      "passed": 378,
+      "total": 378
+    },
+    "offlineNoInetStages": {
+      "passed": 252,
+      "total": 252
+    },
+    "identicalEnforcementAcrossModes": {
+      "passed": 18,
+      "total": 18,
+      "unit": "six branches per each of three repeats"
+    },
+    "liveJevRequests": 0,
+    "mockRequests": 126
+  },
+  "improvementClaim": "Coverage expanded to six branches/seven modes with realprepare\u2192verify\u2192install, including deniedpolicy/BLOCK/reviewnogrant/missingevidence. Productenforcementoutcomes samebaseline; genericprivacy29 separatelyshows7fixedregressions.",
+  "timingClaim": false,
+  "entries": [
+    {
+      "label": "candidate-final-1",
+      "report": "validation/jev-e2e-v1/candidate-final-1/results.json",
+      "reportSha256": "232a66cb1a55a3b133f6b44d0e232b8339668593ca083ac5a0b2664e654d2dab",
+      "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "harnessCommit": "b97fa97",
+      "harnessFilesSha256": {
+        "run.py": "85766c6c36dfe82d3533dc8551390f474d35d94bfef2277bd9dbd46e39587dcc",
+        "job.js": "1350ea7b0dd07a5d1eefc6d383dcdee6717cce60eb829c168f93d382e27d2e92",
+        "sink-catalog-v1.json": "43b018b50c136dbc63d364bcc62643de57b5cee88005d491786d6a06e7e7206a",
+        "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+        "setup-case.js": "6a66643918cf9e1d4678cfa8eb938f984d984e3c25a5c782073693684ab31f2c",
+        "contract-v1.sha256": "2fbefb583adb1c8ad67f84d1a34860f8fa427a51ba3d1f361b235e311326ed55",
+        "setup-base.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+        "contract-v1.json": "c318c3d7254748c910f15b0803006f6c2028fe253cddce4aead3649665860268",
+        "mock-provider.js": "9666e239407acbcf67529807ad18048d5bd5a1e55b42bd9bd24ea2be9c50d994",
+        "sink-catalog-v1.sha256": "bf58379bfb4a00b52802828565f1231555292471a910b066b9921de7321026ea",
+        "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+      },
+      "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/candidate-final-1-b24ysp1_",
+      "total": 42,
+      "passed": 42,
+      "skipped": 0,
+      "approvedInstalls": {
+        "passed": 14,
+        "total": 14
+      },
+      "deniedInstalls": {
+        "passed": 28,
+        "total": 28
+      },
+      "matchingTerminalReasons": {
+        "passed": 126,
+        "total": 126
+      },
+      "matchingAuditRecords": {
+        "passed": 126,
+        "total": 126
+      },
+      "offlineStagesZeroInet": {
+        "passed": 84,
+        "total": 84
+      },
+      "sourceIdentitiesStable": {
+        "passed": 126,
+        "total": 126
+      },
+      "allVolumeCleanup": true,
+      "branchParity": {
+        "approved-direct": true,
+        "approved-transitive": true,
+        "policy-denied": true,
+        "scanner-block": true,
+        "review-no-grant": true,
+        "missing-evidence": true
+      },
+      "mockRequests": 42,
+      "actualExecutionStartedAt": "2026-11-30T00:12:25.930Z",
+      "actualExecutionCompletedAt": "2026-11-30T00:14:49.522Z"
+    },
+    {
+      "label": "candidate-final-2",
+      "report": "validation/jev-e2e-v1/candidate-final-2/results.json",
+      "reportSha256": "523554a0514ec4d258df64721e43c4b4cbc36d843ba74a2b90106e86aa618359",
+      "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "harnessCommit": "b97fa97",
+      "harnessFilesSha256": {
+        "run.py": "85766c6c36dfe82d3533dc8551390f474d35d94bfef2277bd9dbd46e39587dcc",
+        "job.js": "1350ea7b0dd07a5d1eefc6d383dcdee6717cce60eb829c168f93d382e27d2e92",
+        "sink-catalog-v1.json": "43b018b50c136dbc63d364bcc62643de57b5cee88005d491786d6a06e7e7206a",
+        "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+        "setup-case.js": "6a66643918cf9e1d4678cfa8eb938f984d984e3c25a5c782073693684ab31f2c",
+        "contract-v1.sha256": "2fbefb583adb1c8ad67f84d1a34860f8fa427a51ba3d1f361b235e311326ed55",
+        "setup-base.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+        "contract-v1.json": "c318c3d7254748c910f15b0803006f6c2028fe253cddce4aead3649665860268",
+        "mock-provider.js": "9666e239407acbcf67529807ad18048d5bd5a1e55b42bd9bd24ea2be9c50d994",
+        "sink-catalog-v1.sha256": "bf58379bfb4a00b52802828565f1231555292471a910b066b9921de7321026ea",
+        "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+      },
+      "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/candidate-final-2-c4nagdl3",
+      "total": 42,
+      "passed": 42,
+      "skipped": 0,
+      "approvedInstalls": {
+        "passed": 14,
+        "total": 14
+      },
+      "deniedInstalls": {
+        "passed": 28,
+        "total": 28
+      },
+      "matchingTerminalReasons": {
+        "passed": 126,
+        "total": 126
+      },
+      "matchingAuditRecords": {
+        "passed": 126,
+        "total": 126
+      },
+      "offlineStagesZeroInet": {
+        "passed": 84,
+        "total": 84
+      },
+      "sourceIdentitiesStable": {
+        "passed": 126,
+        "total": 126
+      },
+      "allVolumeCleanup": true,
+      "branchParity": {
+        "approved-direct": true,
+        "approved-transitive": true,
+        "policy-denied": true,
+        "scanner-block": true,
+        "review-no-grant": true,
+        "missing-evidence": true
+      },
+      "mockRequests": 42,
+      "actualExecutionStartedAt": "2026-11-30T00:12:25.737Z",
+      "actualExecutionCompletedAt": "2026-11-30T00:14:48.136Z"
+    },
+    {
+      "label": "candidate-final-3",
+      "report": "validation/jev-e2e-v1/candidate-final-3/results.json",
+      "reportSha256": "fcad1a546b66cd178ba79f701010581ae16e8f7e9bf889b267b434c6d134c1ee",
+      "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "harnessCommit": "b97fa97",
+      "harnessFilesSha256": {
+        "run.py": "85766c6c36dfe82d3533dc8551390f474d35d94bfef2277bd9dbd46e39587dcc",
+        "job.js": "1350ea7b0dd07a5d1eefc6d383dcdee6717cce60eb829c168f93d382e27d2e92",
+        "sink-catalog-v1.json": "43b018b50c136dbc63d364bcc62643de57b5cee88005d491786d6a06e7e7206a",
+        "registry.js": "9a9fab930a34dbd26529116dc77b5a79bc1d5f28178b0e936b9c39d5edd40b69",
+        "setup-case.js": "6a66643918cf9e1d4678cfa8eb938f984d984e3c25a5c782073693684ab31f2c",
+        "contract-v1.sha256": "2fbefb583adb1c8ad67f84d1a34860f8fa427a51ba3d1f361b235e311326ed55",
+        "setup-base.js": "c9ca69ef52be3cc92708100d1404e99cdbd095507d222c7a57fadc51c42232b9",
+        "contract-v1.json": "c318c3d7254748c910f15b0803006f6c2028fe253cddce4aead3649665860268",
+        "mock-provider.js": "9666e239407acbcf67529807ad18048d5bd5a1e55b42bd9bd24ea2be9c50d994",
+        "sink-catalog-v1.sha256": "bf58379bfb4a00b52802828565f1231555292471a910b066b9921de7321026ea",
+        "entrypoint.sh": "c372e1eb28d3aea1ebe7aaeb8c58ec830e1a8a2a039e796af327f54a0d52d8bd"
+      },
+      "workRoot": "/Users/jackadamslovell/.cache/pkgxray-optional-acceptance/candidate-final-3-d_hf6qcu",
+      "total": 42,
+      "passed": 42,
+      "skipped": 0,
+      "approvedInstalls": {
+        "passed": 14,
+        "total": 14
+      },
+      "deniedInstalls": {
+        "passed": 28,
+        "total": 28
+      },
+      "matchingTerminalReasons": {
+        "passed": 126,
+        "total": 126
+      },
+      "matchingAuditRecords": {
+        "passed": 126,
+        "total": 126
+      },
+      "offlineStagesZeroInet": {
+        "passed": 84,
+        "total": 84
+      },
+      "sourceIdentitiesStable": {
+        "passed": 126,
+        "total": 126
+      },
+      "allVolumeCleanup": true,
+      "branchParity": {
+        "approved-direct": true,
+        "approved-transitive": true,
+        "policy-denied": true,
+        "scanner-block": true,
+        "review-no-grant": true,
+        "missing-evidence": true
+      },
+      "mockRequests": 42,
+      "actualExecutionStartedAt": "2026-11-30T00:12:25.785Z",
+      "actualExecutionCompletedAt": "2026-11-30T00:14:49.208Z"
+    }
+  ],
+  "independent": {
+    "report": "candidate-final-independent.json",
+    "passed": 126,
+    "total": 126,
+    "skipped": 0,
+    "actualHostExecutionStages": {
+      "passed": 378,
+      "total": 378
+    },
+    "scope": "Retained byte/signature/archive/tree/network/boundary/synthetic privacy observations; no global readiness or independent provider quality claim"
+  }
+}
