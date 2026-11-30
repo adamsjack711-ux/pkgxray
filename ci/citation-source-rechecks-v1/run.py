@@ -44,5 +44,5 @@ def main():
   if v.phase=='risk'and row['passed']:
    subprocess.run(['python3',str(ROOT/'ci/v2-engineering-evidence-v1/risk-retain.py'),str(stdout),str(out/(label+'-public'))],check=True,stdout=subprocess.PIPE)
   assert row['passed'],'Actual refresh failure retained; do not weaken expectations'
- assert summary['total']==(36 if v.phase=='risk'else468) and summary['failed']==summary['skipped']==0
+ assert summary['total']==(36 if v.phase=='risk' else 468) and summary['failed']==summary['skipped']==0
 if __name__=='__main__':main()
