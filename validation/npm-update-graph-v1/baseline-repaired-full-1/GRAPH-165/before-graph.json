@@ -1,0 +1,163 @@
+{
+  "nodes": [
+    {
+      "location": "node_modules/spine-5-0",
+      "name": "spine-5-0",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/spine-5-0/-/spine-5-0-1.0.0.tgz",
+        "integrity": "sha512-B1I6x/bPn4JlaEj9xN32Uvm1DHFawP9FGfZVIEmdkCXPuQiorhXy/w1Xy8Cl6qrrrmTehWydLvQ0EzEAwvkpWg==",
+        "dependencies": {
+          "@fixture/spine-5-1": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/@fixture/spine-5-1",
+      "name": "@fixture/spine-5-1",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-5-1/-/spine-5-1-1.0.0.tgz",
+        "integrity": "sha512-zkHRrmGqRn0FrJd8RXJhBSEUiM3Q7ivmqmL1QF+D7PP9yl6C4H0eWXo3Y5HBDeTYghEs8V6ZC+bluqAZaQ9ZtA==",
+        "dependencies": {
+          "spine-5-2": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-5-2",
+      "name": "spine-5-2",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/spine-5-2/-/spine-5-2-1.0.0.tgz",
+        "integrity": "sha512-cvdMbJyRRAfZ3CZiYQKkCi6pQaGEtGDuJ1eowvzaIMmmxgZP28OJRJy/73qF/7DGaNwiA4LDMI+rWQpbLkf5Pg==",
+        "dependencies": {
+          "@fixture/spine-5-3": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/@fixture/spine-5-3",
+      "name": "@fixture/spine-5-3",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-5-3/-/spine-5-3-1.0.0.tgz",
+        "integrity": "sha512-0s0pCwCemTp0eBGIyKXu2eO2v07nqDWhcXNX38LS+cCWZoMV1zmniLPwUm4Seu3w0ZV6PIgUMBoznv7rISQmEg==",
+        "dependencies": {
+          "spine-5-4": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-5-4",
+      "name": "spine-5-4",
+      "version": "1.0.1",
+      "entry": {
+        "version": "1.0.1",
+        "resolved": "https://registry.npmjs.org/spine-5-4/-/spine-5-4-1.0.1.tgz",
+        "integrity": "sha512-IVFwktGwpg7WP6Zbk1+a1D+vdxm1G7c2/gZ7Zve3AFoAwstxkQVomBintraSjbgaFBsfDYKVIj5cMHKDXdsHWA==",
+        "dependencies": {
+          "probe-5": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/dev-tool-5",
+      "name": "dev-tool-5",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/dev-tool-5/-/dev-tool-5-1.0.0.tgz",
+        "integrity": "sha512-xMe6yoYmjuva2qeLbQiqQBD2XeQDhwli0oWYn3WX2SMO/3xj8llyQdae4FdC4u31hUcfrTqlBYD0Hymb5FGphA=="
+      }
+    },
+    {
+      "location": "node_modules/spine-5-4/node_modules/probe-5",
+      "name": "probe-5",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/probe-5/-/probe-5-1.0.0.tgz",
+        "integrity": "sha512-u2SUuQAzPIDLcrDkJAomTrGmj/1pa5+7+oc2J+6tZiynnQoYa3uSxSVFudfMV5wqoa9iq/vUmujHtWwfW9fS5A=="
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "node_modules/@fixture/spine-5-1",
+      "field": "dependencies",
+      "name": "spine-5-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-5-2",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/@fixture/spine-5-3",
+      "field": "dependencies",
+      "name": "spine-5-4",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-5-4",
+      "version": "1.0.1",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-5-0",
+      "field": "dependencies",
+      "name": "@fixture/spine-5-1",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-5-1",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-5-2",
+      "field": "dependencies",
+      "name": "@fixture/spine-5-3",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-5-3",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-5-4",
+      "field": "dependencies",
+      "name": "probe-5",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-5-4/node_modules/probe-5",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "spine-5-0",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-5-0",
+      "version": "1.0.0",
+      "direct": true
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "spine-5-4",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-5-4",
+      "version": "1.0.1",
+      "direct": true
+    },
+    {
+      "from": "",
+      "field": "devDependencies",
+      "name": "dev-tool-5",
+      "spec": "^1.0.0",
+      "target": "node_modules/dev-tool-5",
+      "version": "1.0.0",
+      "direct": true
+    }
+  ]
+}

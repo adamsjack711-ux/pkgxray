@@ -1,0 +1,206 @@
+{
+  "nodes": [
+    {
+      "location": "node_modules/@fixture/spine-6-0",
+      "name": "@fixture/spine-6-0",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-6-0/-/spine-6-0-1.0.0.tgz",
+        "integrity": "sha512-xAuN7Kl4D8kOzujBwO7pgU4RL5qOVLGhRJueISAZCxfPVid0EufoJWUl7zRKG5/Od816gYRda1t/RwFR28DKeQ==",
+        "dependencies": {
+          "spine-6-1": "^1.0.0",
+          "@fixture/spine-6-2": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-6-1",
+      "name": "spine-6-1",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/spine-6-1/-/spine-6-1-1.0.0.tgz",
+        "integrity": "sha512-xldeG+U0O+tcKqDDUs0guLPSTQozhhUGTGgqTvJeWZEi8WDIkxhoybKxHR2Ed+kXyJplVyRgU16tOJ4gJxwNEg==",
+        "dependencies": {
+          "@fixture/spine-6-2": "^1.0.0",
+          "spine-6-3": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/@fixture/spine-6-2",
+      "name": "@fixture/spine-6-2",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-6-2/-/spine-6-2-1.0.0.tgz",
+        "integrity": "sha512-fm1Tz7qdvb2DkSlEnCweiemiXTZB8CMvC6A+T02wnyLAqtXOgzs+n4wrRyw8pBLhPL2M4Y496f1P65ptIzYCQw==",
+        "dependencies": {
+          "spine-6-3": "^1.0.0",
+          "@fixture/spine-6-4": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-6-3",
+      "name": "spine-6-3",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/spine-6-3/-/spine-6-3-1.0.0.tgz",
+        "integrity": "sha512-XZEpJDiDe5Q+W1sHiId29wzU779RjeGpPgwKKesJU9P/7uoK2Z2Sl6y6yJElXjFYMcQmOuyGkDy8mtxzI0305Q==",
+        "dependencies": {
+          "@fixture/spine-6-4": "^1.0.0",
+          "spine-6-5": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/@fixture/spine-6-4",
+      "name": "@fixture/spine-6-4",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/spine-6-4/-/spine-6-4-1.0.0.tgz",
+        "integrity": "sha512-+V7fEiOAzsj0XaqXzzy0dluZJu6weZLbTCyKyuQf2cQzqL+05+oapYps21G07ZPH9Kv/w9+Zee1/m2rFnXRNPg==",
+        "dependencies": {
+          "spine-6-5": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/spine-6-5",
+      "name": "spine-6-5",
+      "version": "1.0.1",
+      "entry": {
+        "version": "1.0.1",
+        "resolved": "https://registry.npmjs.org/spine-6-5/-/spine-6-5-1.0.1.tgz",
+        "integrity": "sha512-MC/FIJfByP9BT6GX7+F6EbSzSkJvEnZUMG+ESnarze2nw98PRqJeawT8NAhxfEmB929Cs3dhl9ix3JhQ6UE7AQ==",
+        "dependencies": {
+          "@fixture/probe-6": "^1.0.0"
+        }
+      }
+    },
+    {
+      "location": "node_modules/@fixture/probe-6",
+      "name": "@fixture/probe-6",
+      "version": "1.0.0",
+      "entry": {
+        "version": "1.0.0",
+        "resolved": "https://registry.npmjs.org/@fixture/probe-6/-/probe-6-1.0.0.tgz",
+        "integrity": "sha512-JA/rif8AtGKQo1w6OlEcs+xXslO8yjlXl0XctqhGFcJUrfP/h4RjRoKTKeh9IlIHMewHL9UVVZoLTIzUwfh7OA=="
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "node_modules/@fixture/spine-6-0",
+      "field": "dependencies",
+      "name": "@fixture/spine-6-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-6-2",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/@fixture/spine-6-0",
+      "field": "dependencies",
+      "name": "spine-6-1",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-6-1",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/@fixture/spine-6-2",
+      "field": "dependencies",
+      "name": "@fixture/spine-6-4",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-6-4",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/@fixture/spine-6-2",
+      "field": "dependencies",
+      "name": "spine-6-3",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-6-3",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/@fixture/spine-6-4",
+      "field": "dependencies",
+      "name": "spine-6-5",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-6-5",
+      "version": "1.0.1",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-6-1",
+      "field": "dependencies",
+      "name": "@fixture/spine-6-2",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-6-2",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-6-1",
+      "field": "dependencies",
+      "name": "spine-6-3",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-6-3",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-6-3",
+      "field": "dependencies",
+      "name": "@fixture/spine-6-4",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-6-4",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-6-3",
+      "field": "dependencies",
+      "name": "spine-6-5",
+      "spec": "^1.0.0",
+      "target": "node_modules/spine-6-5",
+      "version": "1.0.1",
+      "direct": false
+    },
+    {
+      "from": "node_modules/spine-6-5",
+      "field": "dependencies",
+      "name": "@fixture/probe-6",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/probe-6",
+      "version": "1.0.0",
+      "direct": false
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "@fixture/probe-6",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/probe-6",
+      "version": "1.0.0",
+      "direct": true
+    },
+    {
+      "from": "",
+      "field": "dependencies",
+      "name": "@fixture/spine-6-0",
+      "spec": "^1.0.0",
+      "target": "node_modules/@fixture/spine-6-0",
+      "version": "1.0.0",
+      "direct": true
+    }
+  ]
+}

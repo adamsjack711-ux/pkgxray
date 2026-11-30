@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "updated",
+      "location": "node_modules/@fixture/probe-10",
+      "before": {
+        "name": "@fixture/probe-10",
+        "version": "1.0.0",
+        "sourceSha256": "7c98643c17b74d27bbfba4b6fde2f59dae2578cf6156d3f4c0c698a82b69dc3a",
+        "integritySha256": "26b4f29266b8552141622b477bee2f72100a80051b31531405f996c721279628"
+      },
+      "after": {
+        "name": "@fixture/probe-10",
+        "version": "1.1.0",
+        "sourceSha256": "6f1ca0264bff93144157adf53aa47ddf669395d23bba2e6e4aa13ea2a3975131",
+        "integritySha256": "390fea3bd59356c29ffc1c0573c05ff78c91ef4ee674d625b2ef5a2f2148a771"
+      }
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "",
+        "field": "dependencies",
+        "name": "@fixture/probe-10",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-10",
+        "version": "1.0.0",
+        "direct": true
+      },
+      "after": null
+    },
+    {
+      "before": null,
+      "after": {
+        "from": "",
+        "field": "devDependencies",
+        "name": "@fixture/probe-10",
+        "spec": "^1.0.0",
+        "target": "node_modules/@fixture/probe-10",
+        "version": "1.1.0",
+        "direct": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-updated",
+      "change": "observed",
+      "location": "node_modules/@fixture/probe-10",
+      "beforeSha256": "a6cefddd91cfef5688eb3c0f88504f6395efaf14f85371c7f44b0d28dccdf6fd",
+      "afterSha256": "f3e111d38e22f418582782c03f1702de965706e5bdac03f21552534a8cf087fe",
+      "reference": "after.lock.packages[\"node_modules/@fixture/probe-10\"]",
+      "count": 1,
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+  "inputSha256": {
+    "before": "c430c07bdec9b7b6034233e9fa3177d662a299685ef7c12259018f87ca46c168",
+    "after": "5e429d883d37f89fbb76e7faab71887ff8429a7c5e79a910492a1ebcd4fe6a2d"
+  },
+  "counts": {
+    "dependenciesBefore": 12,
+    "dependenciesAfter": 12,
+    "changes": 1,
+    "edgesBefore": 12,
+    "edgesAfter": 12,
+    "edgeChanges": 2,
+    "facts": 1
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "014e066835f39a72e18ecc26513d7d8550205e1f1ebe52a39ec944a4bb2d51d3",
+    "after": "38cb1e06fd9be333373e29b618834ada496560efefc3fa19c839424d2d6b5d4c"
+  },
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}

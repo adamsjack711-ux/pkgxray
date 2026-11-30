@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "id": "GRAPH-195",
+  "before": {
+    "manifest": {
+      "name": "inert-graph-195",
+      "version": "1.0.0",
+      "dependencies": {
+        "spine-15-0": "^1.0.0",
+        "spine-15-14": "^1.0.0",
+        "probe-15": "^1.0.0"
+      },
+      "devDependencies": {
+        "dev-tool-15": "^1.0.0"
+      }
+    },
+    "lock": {
+      "name": "inert-graph-195",
+      "lockfileVersion": 3,
+      "packages": {
+        "": {
+          "name": "inert-graph-195",
+          "version": "1.0.0",
+          "dependencies": {
+            "spine-15-0": "^1.0.0",
+            "spine-15-14": "^1.0.0",
+            "probe-15": "^1.0.0"
+          },
+          "devDependencies": {
+            "dev-tool-15": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-0": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-0/-/spine-15-0-1.0.0.tgz",
+          "integrity": "sha512-YhjWkSCGX3u9KCDurVdGIfTVvvoXp3G0AR5M6a/IfdglJSm1dzN2d5lACBZRswepgpDq51iyFEF3fkSDo66qdw==",
+          "dependencies": {
+            "@fixture/spine-15-1": "^1.0.0",
+            "spine-15-2": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-1": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-1/-/spine-15-1-1.0.0.tgz",
+          "integrity": "sha512-qzr8fz12VwbPiL5jzMeEGuBI0NMi+iRgFN0W+D8DAu4dPLH6Ejyo8mjzu6xhv8sKfJUjLaGS1Fa1/qFe9XaQ/g==",
+          "dependencies": {
+            "spine-15-2": "^1.0.0",
+            "@fixture/spine-15-3": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-2": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-2/-/spine-15-2-1.0.0.tgz",
+          "integrity": "sha512-PcDwyeKI2jUB7ovHBeY7mc/MkO4PPWeDo0UU4gC1qlojhn2NZKRZjnJOiaD0DMP6yFKDQsdR3xDWU4DLmiWB+Q==",
+          "dependencies": {
+            "@fixture/spine-15-3": "^1.0.0",
+            "spine-15-4": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-3": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-3/-/spine-15-3-1.0.0.tgz",
+          "integrity": "sha512-6TW6KVbvIqSMgi1fWdQ4fpo5xcDVGVgWC3AH2NLzTGS2BXhysdy1+3zmsT3pBvgOtSP8jpU5gprt6KSRQjjNnA==",
+          "dependencies": {
+            "spine-15-4": "^1.0.0",
+            "@fixture/spine-15-5": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-4": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-4/-/spine-15-4-1.0.0.tgz",
+          "integrity": "sha512-XG17MiNtb+AMDMgyhFZW+MS2i+1hpTbN0lOgWUAFgKJSMBq1/NjvcmlPqo1Yv1rU3VhEeYYPuOppXrkA8GSJGg==",
+          "dependencies": {
+            "@fixture/spine-15-5": "^1.0.0",
+            "spine-15-6": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-5": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-5/-/spine-15-5-1.0.0.tgz",
+          "integrity": "sha512-4u8rDWRNAMbGJiREwjZ+NF34puv/0y29m1z9yhDHLfjcPKfBOcwQgp7dKzYWOXZ/TT5by7prZbk1oro1Hr6ukA==",
+          "dependencies": {
+            "spine-15-6": "^1.0.0",
+            "@fixture/spine-15-7": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-6": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-6/-/spine-15-6-1.0.0.tgz",
+          "integrity": "sha512-OWrZ4yaQtO6dqhauAwTvJIbvzC59X2xpBgpRXEoukjKWiXzP0lxO0qQm+rBLOWekG7Swwbjxzr4DV0wAteY9hw==",
+          "dependencies": {
+            "@fixture/spine-15-7": "^1.0.0",
+            "spine-15-8": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-7": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-7/-/spine-15-7-1.0.0.tgz",
+          "integrity": "sha512-koD1B5tRikSYVDKXFbhrUgUK8l895Uun2apFBSfBZ/JKXSYpFZekFOLB7fxsgwbxqykl48CjiKi/L0hziHAzSg==",
+          "dependencies": {
+            "spine-15-8": "^1.0.0",
+            "@fixture/spine-15-9": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-8": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-8/-/spine-15-8-1.0.0.tgz",
+          "integrity": "sha512-lBFW+8zGUGYz/HAIAli3vtH/B2aCOqCXOKU8/wnxZw5LAP5VX4LJp0P0vc7trwavI/kLuW9nhb5Nk6z0sHJzwg==",
+          "dependencies": {
+            "@fixture/spine-15-9": "^1.0.0",
+            "spine-15-10": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-9": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-9/-/spine-15-9-1.0.0.tgz",
+          "integrity": "sha512-ik6reg3wHtBCKYGJZUbWdhmkA3jxgfNmR90c50OB8cpnI2yPjOE2XKmPn7hv1X/E2qwOO+GQQs/5pvhLWjKrdg==",
+          "dependencies": {
+            "spine-15-10": "^1.0.0",
+            "@fixture/spine-15-11": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-10": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-10/-/spine-15-10-1.0.0.tgz",
+          "integrity": "sha512-jIqo/HDKqgFz/idd9dP5aEX+Br38Ghvp+C5al0q6VHjrr4yKX5ZJRTGYoBCTu++Eq4oXjv+EYJ51FLKl7rMEfQ==",
+          "dependencies": {
+            "@fixture/spine-15-11": "^1.0.0",
+            "spine-15-12": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-11": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-11/-/spine-15-11-1.0.0.tgz",
+          "integrity": "sha512-ktAq7+1/PvhjWE86ercOVu9vqb18CWBPo3bDw9NhwAvAqUom/M/FR+ErBFr8CIOh1a3VsTM5G7QVgYeZtkAinw==",
+          "dependencies": {
+            "spine-15-12": "^1.0.0",
+            "@fixture/spine-15-13": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-12": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-12/-/spine-15-12-1.0.0.tgz",
+          "integrity": "sha512-j4PC3Hkx0VmCXCTdIGp3HH4vgXJX7VJRcQy0LOrtapzMGyEcaImKTTZaH4cxKm2FtKA8eMpxgry8NF8n69Nipw==",
+          "dependencies": {
+            "@fixture/spine-15-13": "^1.0.0",
+            "spine-15-14": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-13": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-13/-/spine-15-13-1.0.0.tgz",
+          "integrity": "sha512-V0zAhqWiSKNGzSGNO5YZE/4a+StzVFb10pUaBvShPjdzaq4uDUG1eZicfiXrHVasor4gculzsdcEU9hvNXQbqQ==",
+          "dependencies": {
+            "spine-15-14": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-14": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-14/-/spine-15-14-1.0.0.tgz",
+          "integrity": "sha512-8fTK1I12J3xJQRCU8Bwy3WkIe9wnyQ44Y33iDfqwp/X0Y/852P+M3VR7oW6dMoe6dDgGMI2LQKz40pToub/qew=="
+        },
+        "node_modules/dev-tool-15": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/dev-tool-15/-/dev-tool-15-1.0.0.tgz",
+          "integrity": "sha512-+bFYFM6O+SrCFcD+PUv0ZofYYnLKO7AozsS+L+lgL/BmfbUjmba9sp/mg/K0YHWsmUI8g0dfNVX73GGrJOrdLg=="
+        },
+        "node_modules/probe-15": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/probe-15/-/probe-15-1.0.0.tgz",
+          "integrity": "sha512-bieq21alIKXsbHUA6dXXiRqi/SUXNC8AIBMir5aO9O4XXldP27Ra1CTTWpcswpADvFfkFugSaVzFHsilS0v3Sw=="
+        }
+      }
+    },
+    "artifacts": [
+      {
+        "location": "node_modules/spine-15-0",
+        "name": "spine-15-0",
+        "version": "1.0.0",
+        "archive": "/output/archives/c872ace717ef08df724164c1f014a646ea53b7b787c0c395a67d97b1c7b269b3.tgz",
+        "archiveSha256": "c872ace717ef08df724164c1f014a646ea53b7b787c0c395a67d97b1c7b269b3",
+        "integrity": "sha512-YhjWkSCGX3u9KCDurVdGIfTVvvoXp3G0AR5M6a/IfdglJSm1dzN2d5lACBZRswepgpDq51iyFEF3fkSDo66qdw==",
+        "files": {
+          "package/package.json": "ed526c7c701248da811714f5e2dea15ac8b2e178fcf474944dfa1a08b395ab4a",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-1",
+        "name": "@fixture/spine-15-1",
+        "version": "1.0.0",
+        "archive": "/output/archives/ba7c9812fe80f5d4dfcdff5e50f75272e094cd3fe5082da610bcd78d26291772.tgz",
+        "archiveSha256": "ba7c9812fe80f5d4dfcdff5e50f75272e094cd3fe5082da610bcd78d26291772",
+        "integrity": "sha512-qzr8fz12VwbPiL5jzMeEGuBI0NMi+iRgFN0W+D8DAu4dPLH6Ejyo8mjzu6xhv8sKfJUjLaGS1Fa1/qFe9XaQ/g==",
+        "files": {
+          "package/package.json": "78676b66fb794ca95f2bcda1a9c7152112ce769466daeece7c6702e7cd6dc4dd",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-2",
+        "name": "spine-15-2",
+        "version": "1.0.0",
+        "archive": "/output/archives/4962d06abc30dbc4556bdb40bccf75b01602845d180f26e5576ab4e985139569.tgz",
+        "archiveSha256": "4962d06abc30dbc4556bdb40bccf75b01602845d180f26e5576ab4e985139569",
+        "integrity": "sha512-PcDwyeKI2jUB7ovHBeY7mc/MkO4PPWeDo0UU4gC1qlojhn2NZKRZjnJOiaD0DMP6yFKDQsdR3xDWU4DLmiWB+Q==",
+        "files": {
+          "package/package.json": "b3538a7cec06571a1518c95a46d2439d337d8da5f81d125d4961c27de1fdbe09",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-3",
+        "name": "@fixture/spine-15-3",
+        "version": "1.0.0",
+        "archive": "/output/archives/d301074b170b378c8160ce22c4e5433dac51da8cdd95c7c13cb3e030c181d2ab.tgz",
+        "archiveSha256": "d301074b170b378c8160ce22c4e5433dac51da8cdd95c7c13cb3e030c181d2ab",
+        "integrity": "sha512-6TW6KVbvIqSMgi1fWdQ4fpo5xcDVGVgWC3AH2NLzTGS2BXhysdy1+3zmsT3pBvgOtSP8jpU5gprt6KSRQjjNnA==",
+        "files": {
+          "package/package.json": "82354aaf1b4b36bc651987135d792a71e59d075b3af16d1b9dc39f892e6b4f7f",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-4",
+        "name": "spine-15-4",
+        "version": "1.0.0",
+        "archive": "/output/archives/d9669779abbab0652f7f481245aed169f01de6a899c6e20a43ec499915431797.tgz",
+        "archiveSha256": "d9669779abbab0652f7f481245aed169f01de6a899c6e20a43ec499915431797",
+        "integrity": "sha512-XG17MiNtb+AMDMgyhFZW+MS2i+1hpTbN0lOgWUAFgKJSMBq1/NjvcmlPqo1Yv1rU3VhEeYYPuOppXrkA8GSJGg==",
+        "files": {
+          "package/package.json": "da31a74001f5a7b866c8cd0c6964c16344995755423dbffbc8f689e50bf6d664",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-5",
+        "name": "@fixture/spine-15-5",
+        "version": "1.0.0",
+        "archive": "/output/archives/9828493cbb874a3be1c59f6688b37ddd220be7a0d383806e8b65ad4fe35f6079.tgz",
+        "archiveSha256": "9828493cbb874a3be1c59f6688b37ddd220be7a0d383806e8b65ad4fe35f6079",
+        "integrity": "sha512-4u8rDWRNAMbGJiREwjZ+NF34puv/0y29m1z9yhDHLfjcPKfBOcwQgp7dKzYWOXZ/TT5by7prZbk1oro1Hr6ukA==",
+        "files": {
+          "package/package.json": "3e6386c1b0c6430be84fea770a7b698f91832c445268131299addd967cfe2309",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-6",
+        "name": "spine-15-6",
+        "version": "1.0.0",
+        "archive": "/output/archives/a81fa05331ce25f511a12d0b2ab8ed44f534fae27f5bb6a6d39b080fc2c0ae7a.tgz",
+        "archiveSha256": "a81fa05331ce25f511a12d0b2ab8ed44f534fae27f5bb6a6d39b080fc2c0ae7a",
+        "integrity": "sha512-OWrZ4yaQtO6dqhauAwTvJIbvzC59X2xpBgpRXEoukjKWiXzP0lxO0qQm+rBLOWekG7Swwbjxzr4DV0wAteY9hw==",
+        "files": {
+          "package/package.json": "39b52c28572095ca8ab8ddd16c22d5038ea7e28ba2e7401c0afe6e87b69c5a89",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-7",
+        "name": "@fixture/spine-15-7",
+        "version": "1.0.0",
+        "archive": "/output/archives/bacccc7751f51ea181cfe1c993e43760b48dcacacf9c5fc4bbaa85afd2fd5726.tgz",
+        "archiveSha256": "bacccc7751f51ea181cfe1c993e43760b48dcacacf9c5fc4bbaa85afd2fd5726",
+        "integrity": "sha512-koD1B5tRikSYVDKXFbhrUgUK8l895Uun2apFBSfBZ/JKXSYpFZekFOLB7fxsgwbxqykl48CjiKi/L0hziHAzSg==",
+        "files": {
+          "package/package.json": "aad064bd670a090cd47a03bb9afb0b55cc6f6105557702473107d60700fa5c45",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-8",
+        "name": "spine-15-8",
+        "version": "1.0.0",
+        "archive": "/output/archives/0dccbe8fc54966da8a42a2d98b0be9d1db2276315e30eefc24eeed2e2390aac3.tgz",
+        "archiveSha256": "0dccbe8fc54966da8a42a2d98b0be9d1db2276315e30eefc24eeed2e2390aac3",
+        "integrity": "sha512-lBFW+8zGUGYz/HAIAli3vtH/B2aCOqCXOKU8/wnxZw5LAP5VX4LJp0P0vc7trwavI/kLuW9nhb5Nk6z0sHJzwg==",
+        "files": {
+          "package/package.json": "108475bb34095848e77b9fd781be46165e9c726baacaf7471ebd27fd8c4bbd9d",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-9",
+        "name": "@fixture/spine-15-9",
+        "version": "1.0.0",
+        "archive": "/output/archives/85090b0ed738dc54c46ad95e6392d9d8e527918e6611fd54bc63722c5d8836ea.tgz",
+        "archiveSha256": "85090b0ed738dc54c46ad95e6392d9d8e527918e6611fd54bc63722c5d8836ea",
+        "integrity": "sha512-ik6reg3wHtBCKYGJZUbWdhmkA3jxgfNmR90c50OB8cpnI2yPjOE2XKmPn7hv1X/E2qwOO+GQQs/5pvhLWjKrdg==",
+        "files": {
+          "package/package.json": "34b4146a6934fa852131db9fdadb87fd81ebb01a1abc5155150ad1b9f221467b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-10",
+        "name": "spine-15-10",
+        "version": "1.0.0",
+        "archive": "/output/archives/225982b3a5f735bcee57425aae7d5ccd3ebe2d620eb65051b54b950cee2e4f08.tgz",
+        "archiveSha256": "225982b3a5f735bcee57425aae7d5ccd3ebe2d620eb65051b54b950cee2e4f08",
+        "integrity": "sha512-jIqo/HDKqgFz/idd9dP5aEX+Br38Ghvp+C5al0q6VHjrr4yKX5ZJRTGYoBCTu++Eq4oXjv+EYJ51FLKl7rMEfQ==",
+        "files": {
+          "package/package.json": "65afe3029c4384155a5523f41d55de7ade81ff877854dc785fbe6b766cf581ed",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-11",
+        "name": "@fixture/spine-15-11",
+        "version": "1.0.0",
+        "archive": "/output/archives/09ec49074b495ce546bcf1df1ecae5a0c7897e9c86c6fe087fd7680d13e5710f.tgz",
+        "archiveSha256": "09ec49074b495ce546bcf1df1ecae5a0c7897e9c86c6fe087fd7680d13e5710f",
+        "integrity": "sha512-ktAq7+1/PvhjWE86ercOVu9vqb18CWBPo3bDw9NhwAvAqUom/M/FR+ErBFr8CIOh1a3VsTM5G7QVgYeZtkAinw==",
+        "files": {
+          "package/package.json": "590fbd5702a1db0d1accca05f8dd04f479613b991c7a8a0710dc05173acb9bcf",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-12",
+        "name": "spine-15-12",
+        "version": "1.0.0",
+        "archive": "/output/archives/2d295e9ca89b27a1c28e93d6f903f3d4a08f803d664d329a930f61c98899dece.tgz",
+        "archiveSha256": "2d295e9ca89b27a1c28e93d6f903f3d4a08f803d664d329a930f61c98899dece",
+        "integrity": "sha512-j4PC3Hkx0VmCXCTdIGp3HH4vgXJX7VJRcQy0LOrtapzMGyEcaImKTTZaH4cxKm2FtKA8eMpxgry8NF8n69Nipw==",
+        "files": {
+          "package/package.json": "97fab51b0fe3c5c4bfe140ecd0522ef7cc21d3dfe36faf40187eb89a0e24b13b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-13",
+        "name": "@fixture/spine-15-13",
+        "version": "1.0.0",
+        "archive": "/output/archives/e97f1c04f4a6571f067b2d412b334afd9190a0b8c2e22d07c1891171f3590c49.tgz",
+        "archiveSha256": "e97f1c04f4a6571f067b2d412b334afd9190a0b8c2e22d07c1891171f3590c49",
+        "integrity": "sha512-V0zAhqWiSKNGzSGNO5YZE/4a+StzVFb10pUaBvShPjdzaq4uDUG1eZicfiXrHVasor4gculzsdcEU9hvNXQbqQ==",
+        "files": {
+          "package/package.json": "98a5cda690897cdbf8aacfc490cb291b9cbd47cd6eedd732651f50615dddff26",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-14",
+        "name": "spine-15-14",
+        "version": "1.0.0",
+        "archive": "/output/archives/9d83cc8488a26f9e10c2e8bcd098deeac8fad105b838d7d588f1798535581fc8.tgz",
+        "archiveSha256": "9d83cc8488a26f9e10c2e8bcd098deeac8fad105b838d7d588f1798535581fc8",
+        "integrity": "sha512-8fTK1I12J3xJQRCU8Bwy3WkIe9wnyQ44Y33iDfqwp/X0Y/852P+M3VR7oW6dMoe6dDgGMI2LQKz40pToub/qew==",
+        "files": {
+          "package/package.json": "5c8b6c76c839318fad26a396e9d64b5973f65e5bffd048edbc672406a37b8980",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/dev-tool-15",
+        "name": "dev-tool-15",
+        "version": "1.0.0",
+        "archive": "/output/archives/a19b8172735e07a8be89942e61565ad10553700a851fe8b4ab854f64e2ac24cb.tgz",
+        "archiveSha256": "a19b8172735e07a8be89942e61565ad10553700a851fe8b4ab854f64e2ac24cb",
+        "integrity": "sha512-+bFYFM6O+SrCFcD+PUv0ZofYYnLKO7AozsS+L+lgL/BmfbUjmba9sp/mg/K0YHWsmUI8g0dfNVX73GGrJOrdLg==",
+        "files": {
+          "package/package.json": "b240ea97360d25bfb6649e8eb5dde14d516857ad1bd6153710ec8ebc25fbe59b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/probe-15",
+        "name": "probe-15",
+        "version": "1.0.0",
+        "archive": "/output/archives/b019bcb730b7ab9c4535950a947fa65169ac6460e1fb75dbe2a726384452ff8c.tgz",
+        "archiveSha256": "b019bcb730b7ab9c4535950a947fa65169ac6460e1fb75dbe2a726384452ff8c",
+        "integrity": "sha512-bieq21alIKXsbHUA6dXXiRqi/SUXNC8AIBMir5aO9O4XXldP27Ra1CTTWpcswpADvFfkFugSaVzFHsilS0v3Sw==",
+        "files": {
+          "package/package.json": "13e60a32e7fc8c84c41027ba64a47b461bac0b0b97a1ce23b4314d09cf45e96b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      }
+    ]
+  },
+  "after": {
+    "manifest": {
+      "name": "inert-graph-195",
+      "version": "1.0.0",
+      "dependencies": {
+        "spine-15-0": "^1.0.0",
+        "spine-15-14": "^1.0.0"
+      },
+      "devDependencies": {
+        "dev-tool-15": "^1.0.0",
+        "probe-15": "^1.0.0"
+      }
+    },
+    "lock": {
+      "name": "inert-graph-195",
+      "lockfileVersion": 3,
+      "packages": {
+        "": {
+          "name": "inert-graph-195",
+          "version": "1.0.0",
+          "dependencies": {
+            "spine-15-0": "^1.0.0",
+            "spine-15-14": "^1.0.0"
+          },
+          "devDependencies": {
+            "dev-tool-15": "^1.0.0",
+            "probe-15": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-0": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-0/-/spine-15-0-1.0.0.tgz",
+          "integrity": "sha512-YhjWkSCGX3u9KCDurVdGIfTVvvoXp3G0AR5M6a/IfdglJSm1dzN2d5lACBZRswepgpDq51iyFEF3fkSDo66qdw==",
+          "dependencies": {
+            "@fixture/spine-15-1": "^1.0.0",
+            "spine-15-2": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-1": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-1/-/spine-15-1-1.0.0.tgz",
+          "integrity": "sha512-qzr8fz12VwbPiL5jzMeEGuBI0NMi+iRgFN0W+D8DAu4dPLH6Ejyo8mjzu6xhv8sKfJUjLaGS1Fa1/qFe9XaQ/g==",
+          "dependencies": {
+            "spine-15-2": "^1.0.0",
+            "@fixture/spine-15-3": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-2": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-2/-/spine-15-2-1.0.0.tgz",
+          "integrity": "sha512-PcDwyeKI2jUB7ovHBeY7mc/MkO4PPWeDo0UU4gC1qlojhn2NZKRZjnJOiaD0DMP6yFKDQsdR3xDWU4DLmiWB+Q==",
+          "dependencies": {
+            "@fixture/spine-15-3": "^1.0.0",
+            "spine-15-4": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-3": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-3/-/spine-15-3-1.0.0.tgz",
+          "integrity": "sha512-6TW6KVbvIqSMgi1fWdQ4fpo5xcDVGVgWC3AH2NLzTGS2BXhysdy1+3zmsT3pBvgOtSP8jpU5gprt6KSRQjjNnA==",
+          "dependencies": {
+            "spine-15-4": "^1.0.0",
+            "@fixture/spine-15-5": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-4": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-4/-/spine-15-4-1.0.0.tgz",
+          "integrity": "sha512-XG17MiNtb+AMDMgyhFZW+MS2i+1hpTbN0lOgWUAFgKJSMBq1/NjvcmlPqo1Yv1rU3VhEeYYPuOppXrkA8GSJGg==",
+          "dependencies": {
+            "@fixture/spine-15-5": "^1.0.0",
+            "spine-15-6": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-5": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-5/-/spine-15-5-1.0.0.tgz",
+          "integrity": "sha512-4u8rDWRNAMbGJiREwjZ+NF34puv/0y29m1z9yhDHLfjcPKfBOcwQgp7dKzYWOXZ/TT5by7prZbk1oro1Hr6ukA==",
+          "dependencies": {
+            "spine-15-6": "^1.0.0",
+            "@fixture/spine-15-7": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-6": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-6/-/spine-15-6-1.0.0.tgz",
+          "integrity": "sha512-OWrZ4yaQtO6dqhauAwTvJIbvzC59X2xpBgpRXEoukjKWiXzP0lxO0qQm+rBLOWekG7Swwbjxzr4DV0wAteY9hw==",
+          "dependencies": {
+            "@fixture/spine-15-7": "^1.0.0",
+            "spine-15-8": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-7": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-7/-/spine-15-7-1.0.0.tgz",
+          "integrity": "sha512-koD1B5tRikSYVDKXFbhrUgUK8l895Uun2apFBSfBZ/JKXSYpFZekFOLB7fxsgwbxqykl48CjiKi/L0hziHAzSg==",
+          "dependencies": {
+            "spine-15-8": "^1.0.0",
+            "@fixture/spine-15-9": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-8": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-8/-/spine-15-8-1.0.0.tgz",
+          "integrity": "sha512-lBFW+8zGUGYz/HAIAli3vtH/B2aCOqCXOKU8/wnxZw5LAP5VX4LJp0P0vc7trwavI/kLuW9nhb5Nk6z0sHJzwg==",
+          "dependencies": {
+            "@fixture/spine-15-9": "^1.0.0",
+            "spine-15-10": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-9": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-9/-/spine-15-9-1.0.0.tgz",
+          "integrity": "sha512-ik6reg3wHtBCKYGJZUbWdhmkA3jxgfNmR90c50OB8cpnI2yPjOE2XKmPn7hv1X/E2qwOO+GQQs/5pvhLWjKrdg==",
+          "dependencies": {
+            "spine-15-10": "^1.0.0",
+            "@fixture/spine-15-11": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-10": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-10/-/spine-15-10-1.0.0.tgz",
+          "integrity": "sha512-jIqo/HDKqgFz/idd9dP5aEX+Br38Ghvp+C5al0q6VHjrr4yKX5ZJRTGYoBCTu++Eq4oXjv+EYJ51FLKl7rMEfQ==",
+          "dependencies": {
+            "@fixture/spine-15-11": "^1.0.0",
+            "spine-15-12": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-11": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-11/-/spine-15-11-1.0.0.tgz",
+          "integrity": "sha512-ktAq7+1/PvhjWE86ercOVu9vqb18CWBPo3bDw9NhwAvAqUom/M/FR+ErBFr8CIOh1a3VsTM5G7QVgYeZtkAinw==",
+          "dependencies": {
+            "spine-15-12": "^1.0.0",
+            "@fixture/spine-15-13": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-12": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-12/-/spine-15-12-1.0.0.tgz",
+          "integrity": "sha512-j4PC3Hkx0VmCXCTdIGp3HH4vgXJX7VJRcQy0LOrtapzMGyEcaImKTTZaH4cxKm2FtKA8eMpxgry8NF8n69Nipw==",
+          "dependencies": {
+            "@fixture/spine-15-13": "^1.0.0",
+            "spine-15-14": "^1.0.0"
+          }
+        },
+        "node_modules/@fixture/spine-15-13": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/@fixture/spine-15-13/-/spine-15-13-1.0.0.tgz",
+          "integrity": "sha512-V0zAhqWiSKNGzSGNO5YZE/4a+StzVFb10pUaBvShPjdzaq4uDUG1eZicfiXrHVasor4gculzsdcEU9hvNXQbqQ==",
+          "dependencies": {
+            "spine-15-14": "^1.0.0"
+          }
+        },
+        "node_modules/spine-15-14": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/spine-15-14/-/spine-15-14-1.0.0.tgz",
+          "integrity": "sha512-8fTK1I12J3xJQRCU8Bwy3WkIe9wnyQ44Y33iDfqwp/X0Y/852P+M3VR7oW6dMoe6dDgGMI2LQKz40pToub/qew=="
+        },
+        "node_modules/dev-tool-15": {
+          "version": "1.0.0",
+          "resolved": "https://registry.npmjs.org/dev-tool-15/-/dev-tool-15-1.0.0.tgz",
+          "integrity": "sha512-+bFYFM6O+SrCFcD+PUv0ZofYYnLKO7AozsS+L+lgL/BmfbUjmba9sp/mg/K0YHWsmUI8g0dfNVX73GGrJOrdLg=="
+        },
+        "node_modules/probe-15": {
+          "version": "1.1.0",
+          "resolved": "https://registry.npmjs.org/probe-15/-/probe-15-1.1.0.tgz",
+          "integrity": "sha512-CMkePYYRpqwipxoZpefdg0u1FZrqPg8k7lvJn27INFapyDfNDCyuQc6fK9vlQHxq2nxbtrm8Id8cBFSDqsAcQA=="
+        }
+      }
+    },
+    "artifacts": [
+      {
+        "location": "node_modules/spine-15-0",
+        "name": "spine-15-0",
+        "version": "1.0.0",
+        "archive": "/output/archives/c872ace717ef08df724164c1f014a646ea53b7b787c0c395a67d97b1c7b269b3.tgz",
+        "archiveSha256": "c872ace717ef08df724164c1f014a646ea53b7b787c0c395a67d97b1c7b269b3",
+        "integrity": "sha512-YhjWkSCGX3u9KCDurVdGIfTVvvoXp3G0AR5M6a/IfdglJSm1dzN2d5lACBZRswepgpDq51iyFEF3fkSDo66qdw==",
+        "files": {
+          "package/package.json": "ed526c7c701248da811714f5e2dea15ac8b2e178fcf474944dfa1a08b395ab4a",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-1",
+        "name": "@fixture/spine-15-1",
+        "version": "1.0.0",
+        "archive": "/output/archives/ba7c9812fe80f5d4dfcdff5e50f75272e094cd3fe5082da610bcd78d26291772.tgz",
+        "archiveSha256": "ba7c9812fe80f5d4dfcdff5e50f75272e094cd3fe5082da610bcd78d26291772",
+        "integrity": "sha512-qzr8fz12VwbPiL5jzMeEGuBI0NMi+iRgFN0W+D8DAu4dPLH6Ejyo8mjzu6xhv8sKfJUjLaGS1Fa1/qFe9XaQ/g==",
+        "files": {
+          "package/package.json": "78676b66fb794ca95f2bcda1a9c7152112ce769466daeece7c6702e7cd6dc4dd",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-2",
+        "name": "spine-15-2",
+        "version": "1.0.0",
+        "archive": "/output/archives/4962d06abc30dbc4556bdb40bccf75b01602845d180f26e5576ab4e985139569.tgz",
+        "archiveSha256": "4962d06abc30dbc4556bdb40bccf75b01602845d180f26e5576ab4e985139569",
+        "integrity": "sha512-PcDwyeKI2jUB7ovHBeY7mc/MkO4PPWeDo0UU4gC1qlojhn2NZKRZjnJOiaD0DMP6yFKDQsdR3xDWU4DLmiWB+Q==",
+        "files": {
+          "package/package.json": "b3538a7cec06571a1518c95a46d2439d337d8da5f81d125d4961c27de1fdbe09",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-3",
+        "name": "@fixture/spine-15-3",
+        "version": "1.0.0",
+        "archive": "/output/archives/d301074b170b378c8160ce22c4e5433dac51da8cdd95c7c13cb3e030c181d2ab.tgz",
+        "archiveSha256": "d301074b170b378c8160ce22c4e5433dac51da8cdd95c7c13cb3e030c181d2ab",
+        "integrity": "sha512-6TW6KVbvIqSMgi1fWdQ4fpo5xcDVGVgWC3AH2NLzTGS2BXhysdy1+3zmsT3pBvgOtSP8jpU5gprt6KSRQjjNnA==",
+        "files": {
+          "package/package.json": "82354aaf1b4b36bc651987135d792a71e59d075b3af16d1b9dc39f892e6b4f7f",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-4",
+        "name": "spine-15-4",
+        "version": "1.0.0",
+        "archive": "/output/archives/d9669779abbab0652f7f481245aed169f01de6a899c6e20a43ec499915431797.tgz",
+        "archiveSha256": "d9669779abbab0652f7f481245aed169f01de6a899c6e20a43ec499915431797",
+        "integrity": "sha512-XG17MiNtb+AMDMgyhFZW+MS2i+1hpTbN0lOgWUAFgKJSMBq1/NjvcmlPqo1Yv1rU3VhEeYYPuOppXrkA8GSJGg==",
+        "files": {
+          "package/package.json": "da31a74001f5a7b866c8cd0c6964c16344995755423dbffbc8f689e50bf6d664",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-5",
+        "name": "@fixture/spine-15-5",
+        "version": "1.0.0",
+        "archive": "/output/archives/9828493cbb874a3be1c59f6688b37ddd220be7a0d383806e8b65ad4fe35f6079.tgz",
+        "archiveSha256": "9828493cbb874a3be1c59f6688b37ddd220be7a0d383806e8b65ad4fe35f6079",
+        "integrity": "sha512-4u8rDWRNAMbGJiREwjZ+NF34puv/0y29m1z9yhDHLfjcPKfBOcwQgp7dKzYWOXZ/TT5by7prZbk1oro1Hr6ukA==",
+        "files": {
+          "package/package.json": "3e6386c1b0c6430be84fea770a7b698f91832c445268131299addd967cfe2309",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-6",
+        "name": "spine-15-6",
+        "version": "1.0.0",
+        "archive": "/output/archives/a81fa05331ce25f511a12d0b2ab8ed44f534fae27f5bb6a6d39b080fc2c0ae7a.tgz",
+        "archiveSha256": "a81fa05331ce25f511a12d0b2ab8ed44f534fae27f5bb6a6d39b080fc2c0ae7a",
+        "integrity": "sha512-OWrZ4yaQtO6dqhauAwTvJIbvzC59X2xpBgpRXEoukjKWiXzP0lxO0qQm+rBLOWekG7Swwbjxzr4DV0wAteY9hw==",
+        "files": {
+          "package/package.json": "39b52c28572095ca8ab8ddd16c22d5038ea7e28ba2e7401c0afe6e87b69c5a89",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-7",
+        "name": "@fixture/spine-15-7",
+        "version": "1.0.0",
+        "archive": "/output/archives/bacccc7751f51ea181cfe1c993e43760b48dcacacf9c5fc4bbaa85afd2fd5726.tgz",
+        "archiveSha256": "bacccc7751f51ea181cfe1c993e43760b48dcacacf9c5fc4bbaa85afd2fd5726",
+        "integrity": "sha512-koD1B5tRikSYVDKXFbhrUgUK8l895Uun2apFBSfBZ/JKXSYpFZekFOLB7fxsgwbxqykl48CjiKi/L0hziHAzSg==",
+        "files": {
+          "package/package.json": "aad064bd670a090cd47a03bb9afb0b55cc6f6105557702473107d60700fa5c45",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-8",
+        "name": "spine-15-8",
+        "version": "1.0.0",
+        "archive": "/output/archives/0dccbe8fc54966da8a42a2d98b0be9d1db2276315e30eefc24eeed2e2390aac3.tgz",
+        "archiveSha256": "0dccbe8fc54966da8a42a2d98b0be9d1db2276315e30eefc24eeed2e2390aac3",
+        "integrity": "sha512-lBFW+8zGUGYz/HAIAli3vtH/B2aCOqCXOKU8/wnxZw5LAP5VX4LJp0P0vc7trwavI/kLuW9nhb5Nk6z0sHJzwg==",
+        "files": {
+          "package/package.json": "108475bb34095848e77b9fd781be46165e9c726baacaf7471ebd27fd8c4bbd9d",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-9",
+        "name": "@fixture/spine-15-9",
+        "version": "1.0.0",
+        "archive": "/output/archives/85090b0ed738dc54c46ad95e6392d9d8e527918e6611fd54bc63722c5d8836ea.tgz",
+        "archiveSha256": "85090b0ed738dc54c46ad95e6392d9d8e527918e6611fd54bc63722c5d8836ea",
+        "integrity": "sha512-ik6reg3wHtBCKYGJZUbWdhmkA3jxgfNmR90c50OB8cpnI2yPjOE2XKmPn7hv1X/E2qwOO+GQQs/5pvhLWjKrdg==",
+        "files": {
+          "package/package.json": "34b4146a6934fa852131db9fdadb87fd81ebb01a1abc5155150ad1b9f221467b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-10",
+        "name": "spine-15-10",
+        "version": "1.0.0",
+        "archive": "/output/archives/225982b3a5f735bcee57425aae7d5ccd3ebe2d620eb65051b54b950cee2e4f08.tgz",
+        "archiveSha256": "225982b3a5f735bcee57425aae7d5ccd3ebe2d620eb65051b54b950cee2e4f08",
+        "integrity": "sha512-jIqo/HDKqgFz/idd9dP5aEX+Br38Ghvp+C5al0q6VHjrr4yKX5ZJRTGYoBCTu++Eq4oXjv+EYJ51FLKl7rMEfQ==",
+        "files": {
+          "package/package.json": "65afe3029c4384155a5523f41d55de7ade81ff877854dc785fbe6b766cf581ed",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-11",
+        "name": "@fixture/spine-15-11",
+        "version": "1.0.0",
+        "archive": "/output/archives/09ec49074b495ce546bcf1df1ecae5a0c7897e9c86c6fe087fd7680d13e5710f.tgz",
+        "archiveSha256": "09ec49074b495ce546bcf1df1ecae5a0c7897e9c86c6fe087fd7680d13e5710f",
+        "integrity": "sha512-ktAq7+1/PvhjWE86ercOVu9vqb18CWBPo3bDw9NhwAvAqUom/M/FR+ErBFr8CIOh1a3VsTM5G7QVgYeZtkAinw==",
+        "files": {
+          "package/package.json": "590fbd5702a1db0d1accca05f8dd04f479613b991c7a8a0710dc05173acb9bcf",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-12",
+        "name": "spine-15-12",
+        "version": "1.0.0",
+        "archive": "/output/archives/2d295e9ca89b27a1c28e93d6f903f3d4a08f803d664d329a930f61c98899dece.tgz",
+        "archiveSha256": "2d295e9ca89b27a1c28e93d6f903f3d4a08f803d664d329a930f61c98899dece",
+        "integrity": "sha512-j4PC3Hkx0VmCXCTdIGp3HH4vgXJX7VJRcQy0LOrtapzMGyEcaImKTTZaH4cxKm2FtKA8eMpxgry8NF8n69Nipw==",
+        "files": {
+          "package/package.json": "97fab51b0fe3c5c4bfe140ecd0522ef7cc21d3dfe36faf40187eb89a0e24b13b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/@fixture/spine-15-13",
+        "name": "@fixture/spine-15-13",
+        "version": "1.0.0",
+        "archive": "/output/archives/e97f1c04f4a6571f067b2d412b334afd9190a0b8c2e22d07c1891171f3590c49.tgz",
+        "archiveSha256": "e97f1c04f4a6571f067b2d412b334afd9190a0b8c2e22d07c1891171f3590c49",
+        "integrity": "sha512-V0zAhqWiSKNGzSGNO5YZE/4a+StzVFb10pUaBvShPjdzaq4uDUG1eZicfiXrHVasor4gculzsdcEU9hvNXQbqQ==",
+        "files": {
+          "package/package.json": "98a5cda690897cdbf8aacfc490cb291b9cbd47cd6eedd732651f50615dddff26",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/spine-15-14",
+        "name": "spine-15-14",
+        "version": "1.0.0",
+        "archive": "/output/archives/9d83cc8488a26f9e10c2e8bcd098deeac8fad105b838d7d588f1798535581fc8.tgz",
+        "archiveSha256": "9d83cc8488a26f9e10c2e8bcd098deeac8fad105b838d7d588f1798535581fc8",
+        "integrity": "sha512-8fTK1I12J3xJQRCU8Bwy3WkIe9wnyQ44Y33iDfqwp/X0Y/852P+M3VR7oW6dMoe6dDgGMI2LQKz40pToub/qew==",
+        "files": {
+          "package/package.json": "5c8b6c76c839318fad26a396e9d64b5973f65e5bffd048edbc672406a37b8980",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/dev-tool-15",
+        "name": "dev-tool-15",
+        "version": "1.0.0",
+        "archive": "/output/archives/a19b8172735e07a8be89942e61565ad10553700a851fe8b4ab854f64e2ac24cb.tgz",
+        "archiveSha256": "a19b8172735e07a8be89942e61565ad10553700a851fe8b4ab854f64e2ac24cb",
+        "integrity": "sha512-+bFYFM6O+SrCFcD+PUv0ZofYYnLKO7AozsS+L+lgL/BmfbUjmba9sp/mg/K0YHWsmUI8g0dfNVX73GGrJOrdLg==",
+        "files": {
+          "package/package.json": "b240ea97360d25bfb6649e8eb5dde14d516857ad1bd6153710ec8ebc25fbe59b",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      },
+      {
+        "location": "node_modules/probe-15",
+        "name": "probe-15",
+        "version": "1.1.0",
+        "archive": "/output/archives/2b2031276259087bdeda6c65669f23802e9d4ace5fdbbaffc67a02b0e54e20b0.tgz",
+        "archiveSha256": "2b2031276259087bdeda6c65669f23802e9d4ace5fdbbaffc67a02b0e54e20b0",
+        "integrity": "sha512-CMkePYYRpqwipxoZpefdg0u1FZrqPg8k7lvJn27INFapyDfNDCyuQc6fK9vlQHxq2nxbtrm8Id8cBFSDqsAcQA==",
+        "files": {
+          "package/package.json": "93c7427c52cd4403c8a2f17214665cd0b016dcae834b48427545e9f74391c132",
+          "package/index.js": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766",
+          "package/lifecycle-marker.js": "08b6a92c88a64e7283958e0e2fdc023bbd89357ed37b386c4d0c6d9f790b2c2b"
+        }
+      }
+    ]
+  },
+  "keyMaterialRetained": false
+}

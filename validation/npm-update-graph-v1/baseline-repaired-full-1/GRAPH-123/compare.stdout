@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "advisoryOnly": true,
+  "installationApproved": false,
+  "evidenceTrust": "Signed scanner observations verified against independently supplied project bytes, local trust and policies; not installation approval.",
+  "changes": [
+    {
+      "type": "updated",
+      "location": "node_modules/probe-3",
+      "before": {
+        "name": "probe-3",
+        "version": "1.0.0",
+        "sourceSha256": "8dfb923c2124c42d6bf645d91bf39572e15c9694fdd139220d77685e17a34981",
+        "integritySha256": "3f6b06b452612c17ade01f95b4466ee3e833d82dc99cd7f89999fbe1e701a2e6"
+      },
+      "after": {
+        "name": "probe-3",
+        "version": "1.1.0",
+        "sourceSha256": "d77eca9d79d9a4463e113ce674c2d91bec921902346aa136b94f780d0607f8c1",
+        "integritySha256": "d3354907175fd324a3e768d3f5ec1eaf14a7daa5039012724b149b4569c706df"
+      }
+    }
+  ],
+  "edgeChanges": [
+    {
+      "before": {
+        "from": "node_modules/spine-3-2",
+        "field": "dependencies",
+        "name": "probe-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/probe-3",
+        "version": "1.0.0",
+        "direct": false
+      },
+      "after": {
+        "from": "node_modules/spine-3-2",
+        "field": "dependencies",
+        "name": "probe-3",
+        "spec": "^1.0.0",
+        "target": "node_modules/probe-3",
+        "version": "1.1.0",
+        "direct": false
+      }
+    }
+  ],
+  "facts": [
+    {
+      "category": "dependency-updated",
+      "change": "observed",
+      "location": "node_modules/probe-3",
+      "beforeSha256": "3d29c1ce382cb1d2df3e4d66ed055318a1b6e7eaaeae50058ac293702c25e001",
+      "afterSha256": "261cd2f1a6987714cb7ba7c3367c6742933890ae93277f39e8d2207ec2a63658",
+      "reference": "after.lock.packages[\"node_modules/probe-3\"]",
+      "count": 1,
+      "action": "monitor"
+    }
+  ],
+  "limitations": [],
+  "truncated": false,
+  "policySha256": "e5680d8273a1196ec6053893324a1debe9f2d80ea8f2b087773f708bb856e047",
+  "inputSha256": {
+    "before": "14966960462e69c052b28807e635b9adf6125f721dd35f4ebb6e83cd253d4e59",
+    "after": "cfcc7de304fb9119c0978451db954416b60fb8eed03277f8ef16bf3956331154"
+  },
+  "counts": {
+    "dependenciesBefore": 4,
+    "dependenciesAfter": 4,
+    "changes": 1,
+    "edgesBefore": 6,
+    "edgesAfter": 6,
+    "edgeChanges": 1,
+    "facts": 1
+  },
+  "status": "compared",
+  "verdict": "safe",
+  "reason": "UPDATE_REVIEW_COMPLETE",
+  "evidenceAuthenticated": true,
+  "snapshots": {
+    "before": "0496b41fcc3b540b7b6089450523e40b478214842159260ede6dd04334194718",
+    "after": "73260f483305671443c70c72d191fb1c6e8db78da9a2937c6e833c22026dc167"
+  },
+  "scannerBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "metadataCoverage": {
+    "ownership": "unavailable",
+    "provenance": "unavailable"
+  }
+}
