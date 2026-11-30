@@ -56,10 +56,12 @@ not complete behavior analysis. The hold applies even to wheels containing no co
 
 ```sh
 node bin/audit.js scan actions /path/to/project --jev-review-dry-run
+node bin/audit.js scan actions /path/to/project --inspect-large-entrypoints --jev-review-dry-run
 node bin/audit.js scan skills /path/to/skill-or-plugin --jev-review-dry-run
 node bin/audit.js scan rust-go /path/to/project --jev-review-dry-run
 node bin/audit.js scan rust-go /path/to/go.mod --no-vulnerability-check --format json
 node bin/audit.js scan rust-go /path/to/go.sum --no-vulnerability-check --format json
+node bin/audit.js scan rust-go /path/to/go.sum --verify-artifacts --no-vulnerability-check --jev-review-dry-run
 node bin/audit.js scan rust-go /path/to/rust-project --verify-artifacts --jev-review-dry-run
 node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix --jev-review-dry-run
 ```
@@ -72,6 +74,9 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   main/pre/post entrypoints, composite action declarations and Dockerfiles reach
   static analysis and Jev selection. Remote actions, imports, container contents,
   unsupported YAML constructs and name ownership remain unmodeled.
+  Explicit `--inspect-large-entrypoints` adds separate bounded large Node
+  main/pre/post text inspection in an offline worker. Default limits stay intact;
+  larger text does not remove the existing flow/runtime-analysis limits.
   [Actions scope and API](actions-scan.md).
 - **Skills/plugins:** scans nested instruction files, supported bundled text and
   plugin/hook/MCP command declarations. It reuses the existing prompt-injection
@@ -90,9 +95,12 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   unresolved. Explicit `go.sum` scans retain inventory semantics: candidates can
   be stale or metadata-only. Neither mode proves selected versions or symbol reachability.
   Default scans do not download dependency artifacts. Explicit `--verify-artifacts`
-  downloads selected public Cargo archives, verifies Cargo.lock SHA-256 and
-  declared manifest identity, and inspects bounded source. Go h1 verification and
-  native semantics remain unresolved. No build tools or target code execute.
+  downloads selected public Cargo/Go archives, verifies exact Cargo.lock SHA-256
+  or go.sum archive h1 assertions and supported root identities, and inspects
+  bounded source. Supplied separate Go metadata h1 assertions are also checked.
+  Go uses only its fixed public proxy under a conservative ZIP/path subset;
+  checksum-database authentication and native semantics remain unresolved.
+  No build tools or target code execute.
   [Rust/Go scope and API](experimental/rust-go-scans.md).
 - **VSIX updates:** reuses the existing offline comparison core on a before/after
   archive pair. The adapter preserves static comparison identity, floors prototype
