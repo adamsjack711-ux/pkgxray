@@ -1,6 +1,6 @@
 # pkgxray status
 
-npm and GitHub **1.5.1 are published**. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
+npm, GitHub, hosted MCP and the MCP Registry **1.5.2 are published and verified**. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
 feedback from 5–10 human users before another feature announcement.
 
 ## Current work
@@ -44,3 +44,5 @@ Website and hosted MCP deployed 2026-11-29: [exact revisions, live verification 
 The [1.5.1 release workflow](https://github.com/adamsjack711-ux/pkgxray/actions/runs/46283560874) passed archive validation, transfer verification, npm publication and downloaded-byte verification. Fresh published scans returned ms SAFE and Express/Chalk REVIEW; the Express summary now names its computed module load. The inert credential fixture returned BLOCK.
 
 Current website deployment: `a67cdce5.pkgxray.pages.dev`, with 1.5.1 install commands and new versioned scan receipts. [Publication receipt](validation/first-run-2026-11-29/publication.json) records registry integrity, 141 archive files matching the release tag, source parity and the verified production page.
+
+1.5.2 ships the modular detection engine. npm signatures and Sigstore provenance verified; all 165 archive files match signed tag v1.5.2. Hosted MCP health, initialization and the suggested CLI report 1.5.2. [Publication verification](validation/release-1.5.2-2026-11-29/publication.json).

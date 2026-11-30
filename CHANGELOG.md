@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.2 (unreleased) — detection engine refactor
+## 1.5.2 (2026-11-29) — detection engine refactor
 
 - Split the static auditor into focused modules while preserving its public API, reports and verdicts.
 - Reuse per-file detection views and syntax trees, and reduce repeated normalization, domain matching and flow-state copying work.

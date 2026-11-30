@@ -17,7 +17,7 @@ immutable commit, then run the published scanner:
 ```bash
 curl --fail --location --output pkgxray-onboarding.json \
   https://raw.githubusercontent.com/adamsjack711-ux/pkgxray/751ff97332650f983fdc39a013dfcec855a8b4de/examples/onboarding-malicious.json
-npx --yes pkgxray@1.5.1 --file ./pkgxray-onboarding.json --format markdown
+npx --yes pkgxray@1.5.2 --file ./pkgxray-onboarding.json --format markdown
 ```
 
 Expected exit code: **`2`** (`BLOCK`). The excerpt below is from the published

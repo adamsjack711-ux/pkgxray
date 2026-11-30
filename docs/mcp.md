@@ -24,7 +24,7 @@ you submit is processed on Cloudflare; do not submit secrets. See the
 For the full local MCP, use the configuration below. The official Registry
 descriptor advertises both the hosted URL and the local npm package.
 
-The configuration below pins CLI 1.5.2, prepared for the 1.5.2 release.
+The configuration below pins CLI 1.5.2, verified on npm on 2026-11-29.
 The hosted endpoint is deployed separately; publishing the CLI does not upgrade that service.
 
 Use an exact npm version from any MCP-capable agent:

@@ -19,10 +19,10 @@ For complete package scans, use the [local MCP server](docs/mcp.md).
 
 ## First scan
 
-Published CLI **1.5.1**, Node.js 18+ and network access:
+Published CLI **1.5.2**, Node.js 18+ and network access:
 
 ```bash
-npx --yes pkgxray@1.5.1 guard npm:ms@2.1.3
+npx --yes pkgxray@1.5.2 guard npm:ms@2.1.3
 ```
 
 ## See it catch credential theft

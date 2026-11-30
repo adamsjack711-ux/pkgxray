@@ -1,12 +1,10 @@
 # MCP Registry
 
-Status: `io.github.adamsjack711-ux/pkgxray` is listed at **1.5.0**,
-verified against the live Registry on **2026-11-29** (published 2026-11-29).
-Its package entry is `pkgxray@1.5.0`, with the hosted Streamable HTTP
-endpoint `https://mcp.pkgxray.ca/mcp`. The Registry record, npm release and
-hosted deployment are independent publication surfaces. npm **1.5.0** is now
-published and its Registry descriptor is active and latest. The exact descriptor
-and both version/latest lookup receipts are [recorded here](../validation/registry-1.5.0-2026-11-29/README.md).
+Status: `io.github.adamsjack711-ux/pkgxray` is listed at **1.5.2**,
+verified against the exact-version and latest Registry records on **2026-11-29**.
+Its package entry is `pkgxray@1.5.2`, with the hosted Streamable HTTP
+endpoint `https://mcp.pkgxray.ca/mcp`. npm, the Registry and the hosted MCP server
+are all verified at 1.5.2. [Publication verification](../validation/release-1.5.2-2026-11-29/publication.json).
 The hosted endpoint provides bounded static source-evidence analysis and npm
 metadata/advisory checks; it does not expose the complete local toolset or VM execution.
 The Registry is still in
@@ -17,8 +15,7 @@ local or uses `npx` does not depend on the Registry at all.
 
 ## Prepared metadata
 
-The source Registry descriptor now targets **1.5.1**. Publishing that future
-entry remains separate; the status above records verified Registry **1.5.0**.
+The source Registry descriptor and published Registry entry both target **1.5.2**.
 
 - Registry name: `io.github.adamsjack711-ux/pkgxray`
 - npm package: `pkgxray`
