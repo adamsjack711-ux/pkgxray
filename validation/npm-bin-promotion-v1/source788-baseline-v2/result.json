@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 1,
+  "scope": "Ordinary installer real inert npm staging and safe-promotion regression only. Not signed bundle, protected runner, syscall network observation, compatibility or release qualification.",
+  "contractSha256": "6d36f9be58237966805528508ff4cda1069307f3bcfeb8d68da989d6f44b22ca",
+  "source": "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding",
+  "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "node": "v26.8.2",
+  "startedAt": "2026-11-30T04:58:08.159Z",
+  "completedAt": "2026-11-30T04:58:10.363Z",
+  "passed": 2,
+  "total": 8,
+  "skipped": 0,
+  "positive": {
+    "passed": 2,
+    "total": 2
+  },
+  "negative": {
+    "passed": 0,
+    "total": 6
+  },
+  "osvTransportMockRequests": 16,
+  "jevCalls": 0,
+  "binExecutions": 0,
+  "syscallNetworkObservation": false,
+  "root": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu",
+  "rows": [
+    {
+      "id": "BP001",
+      "fixture": "declared",
+      "fault": "none",
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "previousTree": "preserved-in-returned-backup",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": true,
+      "mismatches": [],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP001/project/.pkgxray-install-sqYbp0/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP001/project/.pkgxray-install-sqYbp0/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP001/project/.pkgxray-install-sqYbp0/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/demo": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".bin/transitive": {
+          "type": "link",
+          "target": "../transitive/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "1af1eb6e820210c680b487b09e68c17295a16e85320df653849a861ec4fe7d14"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP002",
+      "fixture": "no-bin",
+      "fault": "none",
+      "expected": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "previousTree": "preserved-in-returned-backup",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": true,
+      "mismatches": [],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP002/project/.pkgxray-install-zDk9OZ/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP002/project/.pkgxray-install-zDk9OZ/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP002/project/.pkgxray-install-zDk9OZ/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "7c918135289740a9bb7c1ed380f2976d3bee5de679653a604a0420d192585901"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "9b7d0084dcb6ec781221367cd0989db3257495cc238e1e65fd35665d3484900e"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "1438b12eda899b0a5fb166fa40a3f91f10487ef2396411335baed408e30227d6"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP003",
+      "fixture": "declared",
+      "fault": "remove-demo-command",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISSING",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": false,
+      "mismatches": [
+        {
+          "field": "outcome",
+          "expected": "threw",
+          "actual": "returned"
+        },
+        {
+          "field": "reason",
+          "expected": "INSTALL_BIN_MISSING",
+          "actual": null
+        },
+        {
+          "field": "installedPackageCount",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "field": "previousTree",
+          "expected": "byte-identical-at-original-path",
+          "actual": "preserved-in-returned-backup"
+        }
+      ],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP003/project/.pkgxray-install-6NotO2/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP003/project/.pkgxray-install-6NotO2/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP003/project/.pkgxray-install-6NotO2/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/transitive": {
+          "type": "link",
+          "target": "../transitive/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "3c0b692bfab138a7e4d5b8ebbfc2ad1de4aa8f2ec716d45fcdacbf084daee8b6"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP004",
+      "fixture": "declared",
+      "fault": "remove-transitive-command",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISSING",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": false,
+      "mismatches": [
+        {
+          "field": "outcome",
+          "expected": "threw",
+          "actual": "returned"
+        },
+        {
+          "field": "reason",
+          "expected": "INSTALL_BIN_MISSING",
+          "actual": null
+        },
+        {
+          "field": "installedPackageCount",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "field": "previousTree",
+          "expected": "byte-identical-at-original-path",
+          "actual": "preserved-in-returned-backup"
+        }
+      ],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP004/project/.pkgxray-install-Cj4rUA/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP004/project/.pkgxray-install-Cj4rUA/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP004/project/.pkgxray-install-Cj4rUA/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/demo": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "e39c25de0ddd2bbeb07a298c2d2c5261b4d912ffd2ec821f713fc7b24805f963"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP005",
+      "fixture": "declared",
+      "fault": "add-extra-alias",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": false,
+      "mismatches": [
+        {
+          "field": "outcome",
+          "expected": "threw",
+          "actual": "returned"
+        },
+        {
+          "field": "reason",
+          "expected": "INSTALL_BIN_MISMATCH",
+          "actual": null
+        },
+        {
+          "field": "installedPackageCount",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "field": "previousTree",
+          "expected": "byte-identical-at-original-path",
+          "actual": "preserved-in-returned-backup"
+        }
+      ],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP005/project/.pkgxray-install-UFtddj/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP005/project/.pkgxray-install-UFtddj/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP005/project/.pkgxray-install-UFtddj/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/demo": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".bin/extra": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".bin/transitive": {
+          "type": "link",
+          "target": "../transitive/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "ba5194c9db183d7bc05bde2f6395b6c4e860ce989e56aff9afd299293868a8e8"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP006",
+      "fixture": "no-bin",
+      "fault": "add-undeclared-alias",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": false,
+      "mismatches": [
+        {
+          "field": "outcome",
+          "expected": "threw",
+          "actual": "returned"
+        },
+        {
+          "field": "reason",
+          "expected": "INSTALL_BIN_MISMATCH",
+          "actual": null
+        },
+        {
+          "field": "installedPackageCount",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "field": "previousTree",
+          "expected": "byte-identical-at-original-path",
+          "actual": "preserved-in-returned-backup"
+        }
+      ],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP006/project/.pkgxray-install-Ul9YOu/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP006/project/.pkgxray-install-Ul9YOu/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP006/project/.pkgxray-install-Ul9YOu/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/extra": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "2e16d86e1df3b329a12c865e3bcd442a8149d5f548e07568bbc194a9959cdd0b"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "9b7d0084dcb6ec781221367cd0989db3257495cc238e1e65fd35665d3484900e"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "1438b12eda899b0a5fb166fa40a3f91f10487ef2396411335baed408e30227d6"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP007",
+      "fixture": "declared",
+      "fault": "demo-command-to-approved-readme",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": false,
+      "mismatches": [
+        {
+          "field": "outcome",
+          "expected": "threw",
+          "actual": "returned"
+        },
+        {
+          "field": "reason",
+          "expected": "INSTALL_BIN_MISMATCH",
+          "actual": null
+        },
+        {
+          "field": "installedPackageCount",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "field": "previousTree",
+          "expected": "byte-identical-at-original-path",
+          "actual": "preserved-in-returned-backup"
+        }
+      ],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP007/project/.pkgxray-install-LRy0Hc/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP007/project/.pkgxray-install-LRy0Hc/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP007/project/.pkgxray-install-LRy0Hc/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/demo": {
+          "type": "link",
+          "target": "../demo/README.md"
+        },
+        ".bin/transitive": {
+          "type": "link",
+          "target": "../transitive/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "fb8c7721cebff35772a5f1630665c52994b9b01877b8a2398a2c681ba520146f"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    },
+    {
+      "id": "BP008",
+      "fixture": "declared",
+      "fault": "transitive-command-to-demo-index",
+      "expected": {
+        "outcome": "threw",
+        "reason": "INSTALL_BIN_MISMATCH",
+        "installedPackageCount": null,
+        "previousTree": "byte-identical-at-original-path",
+        "persistentLifecycleMarkerAbsent": true,
+        "realNpmRuns": 1,
+        "sourceManifestAndLockUnchanged": true
+      },
+      "actual": {
+        "outcome": "returned",
+        "reason": null,
+        "installedPackageCount": 2,
+        "realNpmRuns": 1,
+        "mutationApplied": true,
+        "persistentLifecycleMarkerAbsent": true,
+        "sourceManifestAndLockUnchanged": true,
+        "previousTree": "preserved-in-returned-backup"
+      },
+      "passed": false,
+      "mismatches": [
+        {
+          "field": "outcome",
+          "expected": "threw",
+          "actual": "returned"
+        },
+        {
+          "field": "reason",
+          "expected": "INSTALL_BIN_MISMATCH",
+          "actual": null
+        },
+        {
+          "field": "installedPackageCount",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "field": "previousTree",
+          "expected": "byte-identical-at-original-path",
+          "actual": "preserved-in-returned-backup"
+        }
+      ],
+      "error": null,
+      "npmArgv": [
+        "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--no-update-notifier",
+        "--include=dev",
+        "--include=optional",
+        "--include=peer",
+        "--registry=http://127.0.0.1:9",
+        "--cache=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP008/project/.pkgxray-install-rOT4rQ/cache",
+        "--userconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP008/project/.pkgxray-install-rOT4rQ/home/user.npmrc",
+        "--globalconfig=/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-bin-promotion-g35XIu/BP008/project/.pkgxray-install-rOT4rQ/home/global.npmrc"
+      ],
+      "activeInventory": {
+        ".bin": {
+          "type": "directory",
+          "mode": 493
+        },
+        ".bin/demo": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".bin/transitive": {
+          "type": "link",
+          "target": "../demo/index.js"
+        },
+        ".pkgxray-install.json": {
+          "type": "file",
+          "mode": 384,
+          "sha256": "60e198b6960ccacdab255a4e1f26f86f751ec4bce1a40267fd4b23bc0fb3075d"
+        },
+        "demo": {
+          "type": "directory",
+          "mode": 493
+        },
+        "demo/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "demo/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "demo/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "ea84d12d47c79a777f6b102522f845f8e106c82c78f3a713f9f3072b5d266317"
+        },
+        "demo/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        },
+        "transitive": {
+          "type": "directory",
+          "mode": 493
+        },
+        "transitive/index.js": {
+          "type": "file",
+          "mode": 493,
+          "sha256": "1737ef29ba647e558b55fccbdaebad1b5737bc2528f166d42d062e240a25c766"
+        },
+        "transitive/install.js": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "da48e4adf3d24c126814a4a6c72d3e1255ef4e5c75eff21635592075d40ce29d"
+        },
+        "transitive/package.json": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "670db91aa82c7c3f4077b2a7ef450daab7833830463754c1741a3dd0cdb96b14"
+        },
+        "transitive/README.md": {
+          "type": "file",
+          "mode": 420,
+          "sha256": "2ae2efab138e2897600e0814bf07afceb5138d8ecacfc044ed1f270b6cce2ca7"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T04:59:38.215396+00:00",
+  "contractCommit": "0c5d164c",
+  "probeCommit": "e74b3e10",
+  "probeSha256": "5b28825dce91a475acd024e796d5d11fa1533554d7a16508eae1ca1eaf71b5e3",
+  "reports": {
+    "source788-baseline": [
+      {
+        "round": 1,
+        "path": "validation/npm-bin-promotion-v1/source788-baseline-v1/result.json",
+        "sha256": "90c87d5f629477ffc06125dc1370b0846a54f2aaeeb3d5a33d4a3b8f8f1a95dd",
+        "passed": 2,
+        "total": 8,
+        "skipped": 0,
+        "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747"
+      },
+      {
+        "round": 2,
+        "path": "validation/npm-bin-promotion-v1/source788-baseline-v2/result.json",
+        "sha256": "d6757736078d8759e1e70dc9d5c11995cd3f6c83321e66683636c035d87173bd",
+        "passed": 2,
+        "total": 8,
+        "skipped": 0,
+        "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747"
+      },
+      {
+        "round": 3,
+        "path": "validation/npm-bin-promotion-v1/source788-baseline-v3/result.json",
+        "sha256": "31c22956ddbc416fed62e26dc6b16c8a0e3efb5ce0ad1a0f48c335ba70a94578",
+        "passed": 2,
+        "total": 8,
+        "skipped": 0,
+        "buildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747"
+      }
+    ],
+    "candidate": [
+      {
+        "round": 1,
+        "path": "validation/npm-bin-promotion-v1/candidate-v1/result.json",
+        "sha256": "11b6f887350601b20f8c091b8b906b5a1e29e010015f1fed450320af7d381237",
+        "passed": 8,
+        "total": 8,
+        "skipped": 0,
+        "buildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e"
+      },
+      {
+        "round": 2,
+        "path": "validation/npm-bin-promotion-v1/candidate-v2/result.json",
+        "sha256": "9101bddeea3c69d792a32777a1e25cc978383bae7f648b8c2fe6e80037d657c4",
+        "passed": 8,
+        "total": 8,
+        "skipped": 0,
+        "buildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e"
+      },
+      {
+        "round": 3,
+        "path": "validation/npm-bin-promotion-v1/candidate-v3/result.json",
+        "sha256": "32dd56859ffe0ebdf02f4e476124b13c1d4d5b67b6b3b5c986cbdde16239a2a3",
+        "passed": 8,
+        "total": 8,
+        "skipped": 0,
+        "buildId": "6db9c66ffc89efc6ab1addc77683bb3b52f21e7312519207da604feb90c9600e"
+      }
+    ]
+  },
+  "runtime": {
+    "command": [
+      "/opt/homebrew/bin/node",
+      "/opt/homebrew/lib/node_modules/npm/bin/npm-cli.js",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "12.0.2\n",
+    "stderr": "",
+    "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "nodeExecutable": "/opt/homebrew/bin/node",
+    "nodeExecutableSha256": "f023ca4cc73074018b8085e846c8f46fc175f923d6349708e9af2e3cef76af59"
+  },
+  "baseline": {
+    "passed": 6,
+    "total": 24,
+    "positivePassed": 6,
+    "positiveTotal": 6,
+    "negativePassed": 0,
+    "negativeTotal": 18,
+    "malformedLayoutPromoted": 18,
+    "expectedNegativeReasons": 0,
+    "expectedNegativeReasonsTotal": 18,
+    "lifecycleMarkers": 0,
+    "lifecycleMarkerChecks": 24,
+    "skipped": 0
+  },
+  "candidate": {
+    "passed": 24,
+    "total": 24,
+    "positivePassed": 6,
+    "positiveTotal": 6,
+    "negativePassed": 18,
+    "negativeTotal": 18,
+    "malformedLayoutPromoted": 0,
+    "expectedNegativeReasons": 18,
+    "expectedNegativeReasonsTotal": 18,
+    "lifecycleMarkers": 0,
+    "lifecycleMarkerChecks": 24,
+    "skipped": 0
+  },
+  "fixtureRegistrationNote": "Contract committed before probe implementation and binds all four archive digests and member bytes. .tgz files were initially ignored by directory git-add, then explicitly force-added unchanged before final result registration. Historical contract/probe commits preserved.",
+  "scope": "Ordinary installer actual inert npm stage+verifier+promotion tests, 8 frozen cases repeated3 on each source; test-only stage mutations, real guard/scanners and byte approval, explicit fixture allow-review policy, OSV transport mock. Every artifact was approved: invalid-layout promotions are not an unauthorized-package count or new34gate qualification.",
+  "limits": [
+    "No package/bin code executed; persistent lifecycle marker absence corroborated for all48 installs",
+    "No syscall network observer; offline flag is not proof of zero network attempts",
+    "Not a signed bundle/protected runner/workspace/native12cell/performance pilot",
+    "No signed grants/provider/keys/deploy; current15/source788 remains unchanged",
+    "No p95 performance credit: acceptance workload differs from frozen100dependency performance workload"
+  ],
+  "reproduction": [
+    "HOME=\"$(mktemp -d)\" node ci/npm-bin-promotion-v1/probe.cjs /ABS/NEW/candidate.json",
+    "HOME=\"$(mktemp -d)\" PKGXRAY_PROBE_SOURCE=/ABS/TO/SOURCE788 node ci/npm-bin-promotion-v1/probe.cjs /ABS/NEW/baseline.json"
+  ],
+  "timingP95": null
+}
