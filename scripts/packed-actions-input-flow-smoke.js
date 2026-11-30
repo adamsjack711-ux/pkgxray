@@ -68,13 +68,14 @@ async function runActionsInputFlowCases({ candidate, root }) {
       assert.equal(plain.sourceCoverage.actionInputIntegrity.selectedPathsVerified, true);
       assert.equal(plain.sourceCoverage.actionInputIntegrity.importFiles, definition.imports);
       assert.equal(plain.sourceCoverage.actionInputIntegrity.selectedPathCount, Object.keys(action).length);
-      assert.equal(plain.sourceCoverage.actionInputIntegrity.workflowSourceAuthenticated, false);
+      for (const key of ['workflowSourceAuthenticated', 'publisherAuthenticated', 'wholeRepositoryVerified']) assert.equal(plain.sourceCoverage.actionInputIntegrity[key], false);
       assert.equal(plain.sourceCoverage.actionInputFlows.factCount, definition.roles.length);
       if (definition.unknownFormat) {
         assert.ok(plain.sourceCoverage.actionInputFlows.gapCounts['module-format'] > 0);
         assert.ok(plain.sourceCoverage.actionInputFlows.collectionGapCounts['outside-root-package-context'] > 0);
       }
       if (definition.repository) assert.ok(flowFindings.every(finding => finding.snippet.includes('origin caller-unknown')));
+      assert.deepEqual(Object.keys(plain.sourceFiles).sort(), Object.keys(originals).sort());
       for (const [file, text] of Object.entries(originals)) assert.equal(plain.sourceFiles[file], text);
       for (const file of Object.keys(definition.extra || {})) if (!['pre.cjs', 'post.cjs'].includes(file)) assert.equal(plain.sourceCoverage.runtimeFiles.includes(prefix + file), false);
       const staticReport = structuredClone(plain.report), authorization = authorizationFor(plain.report, { sourceCoverage: plain.sourceCoverage });
@@ -86,6 +87,10 @@ async function runActionsInputFlowCases({ candidate, root }) {
         assert.equal(result.allowed, false); assert.equal(result.installationApproval, false);
         assert.equal(result.assessment.installationAuthorized, false);
         assert.deepEqual(result.sourceCoverage.actionInputFlows, plain.sourceCoverage.actionInputFlows);
+        assert.deepEqual(result.sourceCoverage.actionInputIntegrity, plain.sourceCoverage.actionInputIntegrity);
+        assert.deepEqual(Object.keys(result.sourceFiles).sort(), Object.keys(originals).sort());
+        for (const [file, text] of Object.entries(originals)) assert.equal(result.sourceFiles[file], text);
+        for (const key of ['complete', 'actualValuesResolved', 'executionObserved', 'installationAuthorized']) assert.equal(result.sourceCoverage.actionInputFlows[key], false);
         const publicResult = publicSurfaceResult(result), raw = JSON.stringify(publicResult);
         assert.equal(Object.hasOwn(publicResult, 'sourceFiles'), false);
         for (const privateValue of [marker, 'INPUT_PAYLOAD', 'OPAQUE_CONTEXT', proof.proof.commitBase64]) assert.equal(raw.includes(privateValue), false);
@@ -107,6 +112,7 @@ async function runActionsInputFlowCases({ candidate, root }) {
         const result = await scan({ jevReview: 'live', jevOptions: { apiKey: 'trusted-inert-mock-key', request: async (url, request) => {
           mockedRequests++; caseRequests++;
           assert.equal(url, 'https://api.typesafe.ai/v1/systemone');
+          assert.equal(request.method, 'POST'); assert.equal(request.maxBytes, 65536); assert.equal(request.timeoutMs, 15000);
           assert.ok(caseRequests <= 8); const body = JSON.parse(request.body);
           try { originalWire(body); } catch(error) { wireFailures++;throw error; }
           if (probability === null) throw new Error('inert packed mock failure');
