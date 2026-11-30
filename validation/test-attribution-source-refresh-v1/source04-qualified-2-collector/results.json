@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "scope": "Mocked actual monitoring() CLI/Git API flow; internal support only, no users, live providers, credentials or external IO. Original frozen 26 classifier outcomes unchanged. Timestamp precision may be refused rather than silently rounded. A declared in-capacity response must contain the declared rows; >100 remains explicitly incomplete.",
+  "contractSha256": "db4836fd49e2c6ae5062e5b1d55be515a00f2af93681700412e8261926603971",
+  "runnerSha256": "040a12c0c4c90e08f0ccdffcc3aebd260dbc450237909454e66169f4e3deafd1",
+  "component": "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/tools/usage-dashboard",
+  "componentSha256": "5f1791466a3d62fdd587a18d27c90b1c0bc0f0de6739496fb0be9a5f7f45decb",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "launcherCommit": "f97746c7fc22ee36ae2b3a816e7a018e483c8870",
+  "simulatedNow": "2026-11-29T21:00:00.000Z",
+  "startedAt": "2026-11-30T02:21:54.686Z",
+  "completedAt": "2026-11-30T02:21:54.718Z",
+  "externalIoAttempts": 0,
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "ATTR-C001",
+      "fixture": "valid",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22",
+        "contents/services/public-mcp/test/smoke.mjs?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/.github/workflows/public-mcp-live.yml?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/services/public-mcp/package.json?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C002",
+      "fixture": "wrong-smoke",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22",
+        "contents/services/public-mcp/test/smoke.mjs?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/.github/workflows/public-mcp-live.yml?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/services/public-mcp/package.json?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C003",
+      "fixture": "wrong-workflow",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22",
+        "contents/services/public-mcp/test/smoke.mjs?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/.github/workflows/public-mcp-live.yml?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/services/public-mcp/package.json?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C004",
+      "fixture": "wrong-command",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22",
+        "contents/services/public-mcp/test/smoke.mjs?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/.github/workflows/public-mcp-live.yml?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/services/public-mcp/package.json?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C005",
+      "fixture": "api-error",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C006",
+      "fixture": "bad-history",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C007",
+      "fixture": "incomplete",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": false,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": false,
+        "classification": "known-successful-monitors-only"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22",
+        "contents/services/public-mcp/test/smoke.mjs?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/.github/workflows/public-mcp-live.yml?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/services/public-mcp/package.json?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C008",
+      "fixture": "negative-total",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C009",
+      "fixture": "smaller-total",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C010",
+      "fixture": "missing-history",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C011",
+      "fixture": "utc-offset",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22",
+        "contents/services/public-mcp/test/smoke.mjs?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/.github/workflows/public-mcp-live.yml?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contents/services/public-mcp/package.json?ref=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-C012",
+      "fixture": "fractional-backwards",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "mockedApiRoutes": [
+        "actions/workflows/public-mcp-live.yml/runs?per_page=100&created=%3E%3D2026-11-22"
+      ],
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}

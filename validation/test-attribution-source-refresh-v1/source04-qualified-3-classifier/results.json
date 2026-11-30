@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-test-attribution-v1",
+  "contractSha256": "e935b0507619bd0e26d59f0f7da1aaadd470ad5ce52908224ae25d99a898e2e3",
+  "supplementSha256": "076d92a6eee2c699694f773a1417e1f6ecd8e064672766dc95c7ad8bee701eee",
+  "runnerSha256": "890348471d3a4a046b8a71e92ebde9f3e60816429187806de234553f73ff8d9a",
+  "launcherCommit": "f97746c7fc22ee36ae2b3a816e7a018e483c8870",
+  "provenanceGitReadBeforeIoGuard": true,
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "component": "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/tools/usage-dashboard",
+  "componentFilesSha256": {
+    "README.md": "6a41e6b63395e3a16a3bcdaa1f804aafa18b1cef806275489becc07352fea0c4",
+    "app.js": "b7e61b90330ee0b8072495b4718bb892e124f80c8236f6231a1621ba6f8548b5",
+    "app.test.mjs": "4e2fb4746adbd2eef98657f9c74b9682e23ff349c7be79796366148b043b0111",
+    "index.html": "458b36c7fe18ccf98345b19bf2882d4cc515070a140bc184fde41fbec45dd26e",
+    "metrics.mjs": "889863132f303670d7e3646abf32813fc9530cf4f1d59bdd9274b2b9ecdd83a6",
+    "metrics.test.mjs": "612c134f60c64a19c68e38a2f7cd2db3871fc340bacf81c643c8730a385992b2",
+    "monitoring.mjs": "5f1791466a3d62fdd587a18d27c90b1c0bc0f0de6739496fb0be9a5f7f45decb",
+    "monitoring.test.mjs": "51d85e333212b9271e316cf54d31d4b986b6272a3975249dfe27fd7e73091563",
+    "server.mjs": "5303559453747d46a157114af52c827bf84d9ffb07e9afe2d9bc69f82e1c5cb0",
+    "server.test.mjs": "6e9e2af608bfd7f6b9a14fc5ef6e42f1d5f13a06bf7708cf250c9550610ba424",
+    "style.css": "ffe9d2825aef0c5c2f9fdb93114b4ca16ef45478b086dcd105dea5507302d2bd",
+    "testing.mjs": "a0e43a962ffd1d012e53cc8dc7e7327ff01e7f03d9ef738709d744aaca6802f1",
+    "testing.test.mjs": "7848ec6920c2e0e5ee891c1f519dcddfcdbe0078a9f6155ac998188ed471fee9"
+  },
+  "componentBuildSha256": "2dc626ba6488599e31238b70effe18a862bd5503370deea374e719c4bf17f58e",
+  "node": "v26.8.2",
+  "startedAt": "2026-11-30T02:21:55.140Z",
+  "completedAt": "2026-11-30T02:21:55.147Z",
+  "scope": "Private optional local usage-dashboard monitor classifier only. Supplied inert workflow metadata plus mandatory existing private-tool support tests, not real user/usage observations or coverage of uninstrumented CLI tests. CLI/offline product has no telemetry.",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "externalIoAttempts": 0,
+  "unknownLabelVerified": true,
+  "unclassifiedLabel": "unknown",
+  "rows": [
+    {
+      "id": "ATTR-001",
+      "fixture": "verified-success",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-002",
+      "fixture": "two-distinct-successes",
+      "expected": {
+        "status": "available",
+        "requests": 28,
+        "confirmedRuns": 2,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 28,
+        "confirmedRuns": 2,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-003",
+      "fixture": "identical-duplicate-not-double-counted",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-004",
+      "fixture": "unverified-revision",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-005",
+      "fixture": "failed-monitor-count-unknown",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-006",
+      "fixture": "rerun-not-given-fixed-request-count",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-007",
+      "fixture": "cross-midnight-not-fixed-count",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-008",
+      "fixture": "incomplete-history-stays-labelled",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": false,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": false,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-009",
+      "fixture": "outside-window-ignored",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-010",
+      "fixture": "ongoing-monitor-unquantified",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-011",
+      "fixture": "cancelled-monitor-unquantified",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-012",
+      "fixture": "conflicting-duplicate-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-013",
+      "fixture": "missing-stable-id-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-014",
+      "fixture": "in-progress-success-contradiction-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-015",
+      "fixture": "malformed-start-time-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-016",
+      "fixture": "malformed-completion-time-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-017",
+      "fixture": "noninteger-attempt-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-018",
+      "fixture": "invalid-source-revision-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-019",
+      "fixture": "exact-window-start",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-020",
+      "fixture": "nonboolean-completeness-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-S001",
+      "fixture": "queued-not-yet-started-is-unquantified",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-S002",
+      "fixture": "UTC-offset-normalized-before-day-comparison",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-S003",
+      "fixture": "UTC-offset-window-boundary",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-S004",
+      "fixture": "backwards-completion-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-S005",
+      "fixture": "missing-completed-status-refused",
+      "expected": {
+        "status": "unavailable"
+      },
+      "actual": {
+        "status": "unavailable"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "id": "ATTR-S006",
+      "fixture": "empty-history-is-genuine-zero",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "actual": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      },
+      "inputUnchanged": true,
+      "ioAttempts": 0,
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}
