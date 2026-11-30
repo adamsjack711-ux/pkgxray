@@ -1,0 +1,240 @@
+{
+  "schema": "pkgxray-packed-smoke-v1",
+  "mode": "executed",
+  "passed": true,
+  "recordedAt": "2026-11-30T15:21:55.695Z",
+  "sourceRevision": "cbd86ba6013e97b4f31732248252be1a7cf95f7a",
+  "sourceClean": true,
+  "packageVersion": "1.5.1",
+  "sourceBuildId": "fd080d463f1d54aeda1384831ecb42200448fd9b644ced1b11f6eb62c4d8301a",
+  "packedBuildId": "fd080d463f1d54aeda1384831ecb42200448fd9b644ced1b11f6eb62c4d8301a",
+  "archiveSHA256": "3e6a1b1f703603cf42bb5f37f080ed60d9deba159fb9d86dc20de36da0d1b199",
+  "archiveBytes": 603249,
+  "verifiedRuntimeModules": [
+    "src/vsix-scan.js",
+    "src/cargo-artifacts.js",
+    "src/cargo-toml-identity.js",
+    "src/cargo-source-references.js",
+    "src/go-artifacts.js",
+    "src/go-source-signals.js",
+    "src/rust-source-signals.js",
+    "src/shell-stage-signals.js",
+    "src/actions-large-entrypoints.js",
+    "src/actions-composite-scripts.js",
+    "src/vsix/archive.js",
+    "src/vsix/compare.js",
+    "src/vsix/worker.js",
+    "src/vsix/metadata.js",
+    "src/vsix/diff.js",
+    "src/vsix/surfaces.js",
+    "src/vsix/graph.js",
+    "src/vsix/offline.js",
+    "src/vsix/jobs.js"
+  ],
+  "cli": [
+    {
+      "id": "actions-unpinned",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "actions-large-runtime",
+      "surface": "actions",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "actions-root-composite",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "actions-encoded-stage",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "actions-file-staged-envelope",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "actions-quoted-variable-stage",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "skills-hook",
+      "surface": "skills",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "skills-inert-credential-pattern",
+      "surface": "skills",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "cargo-missing-checksum",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "cargo-custom-build-source",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "rust-environment-stdout",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "go-missing-sum",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "go-inert-environment-post",
+      "surface": "rust-go",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "python-inert-decoding-pattern",
+      "surface": "python-evidence",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "vsix-theme-pair",
+      "surface": "vsix",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    }
+  ],
+  "mcp": {
+    "entrypoint": "bin/mcp-server.js",
+    "listedTool": "audit_local_supply_chain_surface",
+    "surface": "skills",
+    "verdict": "review",
+    "contentReturned": false,
+    "markerAbsent": true,
+    "jevPreview": "preview",
+    "previewVerdictUnchanged": true,
+    "previewStaticReportUnchanged": true,
+    "previewAuthorizationUnchanged": true,
+    "installationAuthorized": false,
+    "jevLiveDenied": true
+  },
+  "mcpActions": {
+    "entrypoint": "bin/mcp-server.js",
+    "listedTool": "audit_local_supply_chain_surface",
+    "surface": "actions",
+    "verdict": "review",
+    "contentReturned": false,
+    "markerAbsent": true,
+    "jevPreview": "preview",
+    "previewVerdictUnchanged": true,
+    "previewStaticReportUnchanged": true,
+    "previewAuthorizationUnchanged": true,
+    "installationAuthorized": false,
+    "jevLiveDenied": true,
+    "fileStagedEnvelopeMatched": true,
+    "quotedVariableStages": 0,
+    "decodedMarkerAbsent": true,
+    "stagedPathAbsent": true
+  },
+  "mcpActionsVariable": {
+    "entrypoint": "bin/mcp-server.js",
+    "listedTool": "audit_local_supply_chain_surface",
+    "surface": "actions",
+    "verdict": "review",
+    "contentReturned": false,
+    "markerAbsent": true,
+    "jevPreview": "preview",
+    "previewVerdictUnchanged": true,
+    "previewStaticReportUnchanged": true,
+    "previewAuthorizationUnchanged": true,
+    "installationAuthorized": false,
+    "jevLiveDenied": true,
+    "fileStagedEnvelopeMatched": true,
+    "quotedVariableStages": 1,
+    "decodedMarkerAbsent": true,
+    "stagedPathAbsent": true
+  },
+  "library": [
+    {
+      "id": "cargo-artifact-custom-text",
+      "passed": true,
+      "verdict": "review",
+      "sourceCaptured": true,
+      "contentReturned": false,
+      "checksumVerified": true,
+      "identityMatched": true,
+      "buildReference": "collected",
+      "installationApproval": false,
+      "jevPreview": true,
+      "targetCodeExecution": false,
+      "trustedTarCommands": 2,
+      "trustedPermissionCommands": 1
+    },
+    {
+      "id": "cargo-artifact-native-python-suffix",
+      "passed": true,
+      "verdict": "review",
+      "sourceCaptured": true,
+      "contentReturned": false,
+      "checksumVerified": true,
+      "identityMatched": true,
+      "buildReference": "collected",
+      "installationApproval": false,
+      "jevPreview": true,
+      "targetCodeExecution": false,
+      "trustedTarCommands": 2,
+      "trustedPermissionCommands": 1
+    }
+  ],
+  "boundaries": {
+    "lifecycleScripts": false,
+    "targetCodeExecution": false,
+    "installs": false,
+    "externalNetwork": false,
+    "deniedExternalAttempts": 0,
+    "trustedCargoTarCommands": 4,
+    "trustedCargoPermissionCommands": 2,
+    "jevLive": false,
+    "published": false
+  },
+  "limitations": [
+    "Synthetic regression smoke; no detection accuracy or benignity estimate.",
+    "No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.",
+    "VSIX and inert Cargo fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.",
+    "CLI/MCP guard denies network and subprocess creation. Separate Cargo library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox."
+  ]
+}
