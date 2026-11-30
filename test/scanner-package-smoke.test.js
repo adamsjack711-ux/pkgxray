@@ -6,7 +6,7 @@ const path = require('node:path');
 const os = require('node:os');
 const { EventEmitter } = require('node:events');
 const { PassThrough } = require('node:stream');
-const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, offlineGuardSource, MODULES } = require('../scripts/validate-scanner-package');
+const { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, mcpSmokeMode, offlineGuardSource, MODULES } = require('../scripts/validate-scanner-package');
 test('inherited worker boundary still logs caught attempts after SDK offline initialization', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-pack-guard-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
@@ -85,4 +85,19 @@ test('packed preview checks reject static changes and installation authority eve
     row => row.installationApproval = true, row => delete row.assessment.authorization,
     row => row.jevReview.status = 'completed'
   ]) { const changed = structuredClone(preview); mutate(changed); assert.throws(() => assertPreviewInvariant(base, changed), { code: 'mcp-jev-static-authority' }); }
+});
+
+test('packed MCP fixture modes reject invalid and mismatched harness options', () => {
+  assert.equal(mcpSmokeMode('skills'), 'skills'); assert.equal(mcpSmokeMode('actions'), 'shell-stage');
+  assert.equal(mcpSmokeMode('actions', {mode:'workflow-secret'}), 'workflow-secret');
+  for (const [surface, options] of [['unknown', {}], ['actions', {mode:'skills'}], ['skills', {mode:'workflow-secret'}], ['actions', {mode:'untrusted'}], ['actions', {mode:'workflow-secret', proof:{}}], ['actions', null], ['actions', []]]) assert.throws(() => mcpSmokeMode(surface, options), {code:'mcp-mode'});
+});
+test('workflow secret MCP assertions require fresh policy, medium fact, exact coverage and no install authority', () => {
+  const { authorizationFor } = require('../src/approval-policy');
+  const base = { sourceCoverage:{complete:false,workflowSecretFlows:{matchedChains:1,secretAvailabilityResolved:false,runtimeBindingsVerified:false,executionObserved:false}}, report:{verdict:'review',findings:[{category:'actions-secret-context-request-template',severity:'medium'}]}, allowed:false,installationApproval:false,assessment:{installationAuthorized:false} };
+  base.assessment.authorization = authorizationFor(base.report,{sourceCoverage:base.sourceCoverage});
+  assert.doesNotThrow(() => assertWorkflowSecretMcp(base, authorizationFor));
+  for (const mutate of [row=>row.sourceCoverage.workflowSecretFlows.matchedChains=0,row=>row.sourceCoverage.workflowSecretFlows.secretAvailabilityResolved=true,row=>row.sourceCoverage.workflowSecretFlows.runtimeBindingsVerified=true,row=>row.sourceCoverage.workflowSecretFlows.executionObserved=true,row=>row.report.findings[0].severity='high',row=>row.report.findings=[],row=>row.allowed=true,row=>row.installationApproval=true,row=>row.assessment.installationAuthorized=true,row=>row.assessment.authorization.explicitOverride=true]) {
+    const changed=structuredClone(base);mutate(changed);assert.throws(()=>assertWorkflowSecretMcp(changed,authorizationFor),{code:'mcp-workflow-secret'});
+  }
 });

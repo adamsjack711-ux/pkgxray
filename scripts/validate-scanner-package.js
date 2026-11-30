@@ -82,7 +82,23 @@ function assertPreviewInvariant(result, preview) {
       result.assessment?.installationAuthorized !== false || preview.assessment?.installationAuthorized !== false ||
       result.allowed !== false || preview.allowed !== false || result.installationApproval !== false || preview.installationApproval !== false) throw fail('mcp-jev-static-authority');
 }
-async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, surface = 'skills', additionalMarkers = [], expectedQuotedVariableStages = 0) {
+function mcpSmokeMode(surface, options = {}) {
+  if (!options || typeof options !== 'object' || Array.isArray(options) || Object.keys(options).some(key => key !== 'mode')) throw fail('mcp-mode');
+  const mode = options.mode === undefined ? surface === 'actions' ? 'shell-stage' : 'skills' : options.mode;
+  if (!['skills', 'shell-stage', 'workflow-secret'].includes(mode) || (surface === 'actions' ? mode === 'skills' : surface !== 'skills' || mode !== 'skills')) throw fail('mcp-mode');
+  return mode;
+}
+function assertWorkflowSecretMcp(result, authorizationFor) {
+  const coverage = result.sourceCoverage?.workflowSecretFlows;
+  if (coverage?.matchedChains !== 1 || coverage.secretAvailabilityResolved !== false || coverage.runtimeBindingsVerified !== false || coverage.executionObserved !== false ||
+      !result.report?.findings?.some(row => row.category === 'actions-secret-context-request-template' && row.severity === 'medium') ||
+      result.allowed !== false || result.installationApproval !== false || result.assessment?.installationAuthorized !== false ||
+      JSON.stringify(result.assessment?.authorization) !== JSON.stringify(authorizationFor(result.report, { sourceCoverage: result.sourceCoverage }))) throw fail('mcp-workflow-secret');
+}
+async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, surface = 'skills', additionalMarkers = [], expectedQuotedVariableStages = 0, options = {}) {
+  const mode = mcpSmokeMode(surface, options);
+  if (mode === 'workflow-secret' && env.PKGXRAY_JEV_REVIEW !== '0') throw fail('mcp-mode-env');
+  const authorizationFor = mode === 'workflow-secret' ? require(path.resolve(path.dirname(entrypoint), '../src/approval-policy')).authorizationFor : null;
   const checkedRedaction = response => { const result = assertRedacted(response, marker); for (const extra of additionalMarkers) assertRedacted(response, extra); return result; };
   const child = spawn(process.execPath, [...args, entrypoint], { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
   let pending = new Map(), buffer = '', bytes = 0, counter = 0, failure;
@@ -98,6 +114,7 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     while (buffer.includes('\n')) {
       const n = buffer.indexOf('\n'), line = buffer.slice(0, n); buffer = buffer.slice(n + 1);
       let response; try { response = JSON.parse(line); } catch { return abort('mcp-json'); }
+      if ([marker, ...additionalMarkers].some(value => line.includes(value))) return abort('mcp-redaction-failed');
       const p = pending.get(response.id); if (p) { pending.delete(response.id); p.resolve(response); }
     }
   });
@@ -113,14 +130,17 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     const response = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false } });
     const result = checkedRedaction(response);
     if (result.report?.verdict !== 'review') throw fail('mcp-verdict');
-    if (surface === 'actions' && (result.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || result.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || result.sourceCoverage?.shellStages?.quotedVariableStages !== expectedQuotedVariableStages)) throw fail('mcp-shell-stage');
+    if (mode === 'shell-stage' && (result.sourceCoverage?.shellStages?.envelopeCounts?.fileStaged !== 1 || result.sourceCoverage?.shellStages?.envelopeCounts?.pipeline !== 0 || result.sourceCoverage?.shellStages?.quotedVariableStages !== expectedQuotedVariableStages)) throw fail('mcp-shell-stage');
+    if (mode === 'workflow-secret') assertWorkflowSecretMcp(result, authorizationFor);
     const preview = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false, jevReview: 'preview' } });
     const previewResult = checkedRedaction(preview);
     assertPreviewInvariant(result, previewResult);
+    if (mode === 'workflow-secret') assertWorkflowSecretMcp(previewResult, authorizationFor);
     const denied = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', jevReview: 'live' } });
     if (denied.error?.code !== -32602) throw fail('mcp-jev-operator-gate');
     return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface, verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, previewStaticReportUnchanged: true, previewAuthorizationUnchanged: true, installationAuthorized: false, jevLiveDenied: true,
-      ...(surface === 'actions' ? { fileStagedEnvelopeMatched: true, quotedVariableStages: expectedQuotedVariableStages, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
+      ...(mode === 'workflow-secret' ? { mode, workflowSecretTemplateMatched: true, matchedChains: 1, secretAvailabilityResolved: false, runtimeBindingsVerified: false, executionObserved: false, freshAuthorizationVerified: true, secretNameAbsent: true, endpointAbsent: true, operatorReviewEnabled: false, jevLiveDeniedBeforeModel: true } : {}),
+      ...(mode === 'shell-stage' ? { fileStagedEnvelopeMatched: true, quotedVariableStages: expectedQuotedVariableStages, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
   } finally { clearTimeout(timer); child.stdin.destroy(); child.kill('SIGKILL'); await new Promise(resolve => { if (child.exitCode !== null || child.signalCode !== null) resolve(); else child.once('close', resolve); }); }
 }
 // Serialized only as a trusted fixture driver, never as audited source.
@@ -421,6 +441,9 @@ async function runSmoke(options = {}) {
       { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-file-stage') }, path.join(snapshot, 'actions-file-stage'), sample.stagedEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.stagedDecodedMarker, 'staged-fixture.py']);
     const mcpActionsVariable = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
       { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-variable-stage') }, path.join(snapshot, 'actions-variable-stage'), sample.variableEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.variableDecodedMarker, 'variable-staged-fixture.py', 'stage_output'], 1);
+    const mcpWorkflowSecret = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
+      { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-workflow-secret') }, path.join(snapshot, 'actions-workflow-secret'),
+      'COPY="$TOKEN"', Math.min(20000, remaining()), 'actions', ['INERT_REQUEST_TOKEN', 'https://receiver.invalid/request'], 0, { mode: 'workflow-secret' });
     const proofDriver = path.join(temp, 'actions-proof-driver.cjs');
     await fs.writeFile(proofDriver, `(${actionsProofCase.toString()})(${JSON.stringify({ candidate, root: path.join(snapshot, 'actions-proof'), ...sample.gitProofFixture, marker: sample.marker })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-actions-proof-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
     const proofRun = await command(process.execPath, [...nodeArgs, proofDriver], { cwd: temp });
@@ -446,7 +469,7 @@ async function runSmoke(options = {}) {
     const library = await require('./packed-cargo-library-smoke').runCargoLibraryCases({ candidate, temp, command, deniedPath: deniedOperations });
     const pinnedAction = await require('./packed-actions-artifact-smoke').runActionsArtifactCase({ candidate, temp, command, deniedPath: deniedOperations });
     try { await fs.access(deniedOperations); throw fail('unexpected-external-operation'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision: git.stdout.trim(), sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, verifiedRuntimeModules: modules, cli: rows, mcp, mcpActions, mcpActionsVariable, actionsProof, pinnedAction, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), trustedActionsTarCommands: pinnedAction.trustedTarCommands, trustedActionsPermissionCommands: pinnedAction.trustedPermissionCommands, jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX/Cargo/raw-Git/inert action fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo/pinned-Action library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
+    const record = { schema: 'pkgxray-packed-smoke-v1', mode: 'executed', passed: true, recordedAt: new Date().toISOString(), sourceRevision: git.stdout.trim(), sourceClean: true, packageVersion: packageInfo.version, sourceBuildId, packedBuildId, archiveSHA256, archiveBytes: stat.size, verifiedRuntimeModules: modules, cli: rows, mcp, mcpActions, mcpActionsVariable, mcpWorkflowSecret, actionsProof, pinnedAction, library, boundaries: { lifecycleScripts: false, targetCodeExecution: false, installs: false, externalNetwork: false, deniedExternalAttempts: 0, trustedCargoTarCommands: library.reduce((sum, row) => sum + row.trustedTarCommands, 0), trustedCargoPermissionCommands: library.reduce((sum, row) => sum + row.trustedPermissionCommands, 0), trustedActionsTarCommands: pinnedAction.trustedTarCommands, trustedActionsPermissionCommands: pinnedAction.trustedPermissionCommands, jevLive: false, published: false }, limitations: ['Synthetic regression smoke; no detection accuracy or benignity estimate.', 'No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.', 'VSIX/Cargo/raw-Git/inert action fixture builders run from trusted checkout; all scanner entrypoints run from its extracted package.', 'CLI/MCP guard denies network and subprocess creation. Separate Cargo/pinned-Action library children allow exactly one trusted system-tar listing/extraction and one fixed system permission-normalization command per hash-bound inert fixture; other subprocess/network calls are denied. Not an OS sandbox.'] };
     record.declaredFlows = declaredFlows;
     record.rustControlFlows = rustControlFlows;
     record.actionInputFlows = actionInputFlows;
@@ -454,5 +477,5 @@ async function runSmoke(options = {}) {
     return record;
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 }
-module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, offlineGuardSource, MODULES };
+module.exports = { parseArgs, runSmoke, runBoundedCommand, verifyRuntimeModules, assertRedacted, assertPreviewInvariant, assertWorkflowSecretMcp, mcpSmokeMode, offlineGuardSource, MODULES };
 if (require.main === module) Promise.resolve().then(() => runSmoke(parseArgs(process.argv.slice(2)))).then(result => process.stdout.write(JSON.stringify(result, null, 2) + '\n')).catch(error => { process.stderr.write(JSON.stringify({ passed: false, error: /^[a-z-]+$/.test(error.code || '') ? error.code : 'smoke-failed' }) + '\n'); process.exitCode = 1; });
