@@ -262,6 +262,62 @@ no-link/stable-read guards, the same phase deadline and caller cancellation.
 Synchronous filesystem syscalls are not claimed to be preemptible. No descendant
 process-containment claim is introduced.
 
+## Staged capture and module-context ordering
+
+Import discovery precedes the final expanded selection. When proof is requested,
+verify initial metadata/runtime bytes before sending them to the isolated
+**discovery** parser. After each new import or package-config acquisition, verify
+the cumulative selected bytes before parsing that batch. Configuration JSON is
+also interpreted only after its bytes pass the requested proof. Finalize the
+exact full selected source set before caller-origin construction, the separate
+**flow** worker, generic audit or Jev. Intermediate results are private and cannot
+stand in for an expanded final set: a previously unverified added source fails
+the actual-result identity lookup. Never fall back to source-only mode after an
+explicit proof mismatch.
+
+Both requested proofs are independent: the all-captured-source proof covers
+workflow/configuration and every newly captured import/config, while selected
+runtime proof A excludes workflow B. Their private tokens are not mixed; source
+bytes must satisfy both when both are requested. Only runtime A can authorize
+that source epoch's caller binding. Final public success counts refer to the
+full verified selection, not an intermediate prefix.
+
+Relative module references have a private exact-edge ledger. CommonJS follows
+bounded file/extension and directory/main/index resolution without inventing
+alternative paths when an earlier candidate is unsupported. ESM requires the
+literal file target, with no extension/directory repair. Bare package lookups,
+node_modules traversal, native modules, sensitive paths and outside-root reads
+are unsupported. A missing intermediate component followed by `..` cannot be
+normalized into an existing source alias. Candidate acquisition stays separate
+from generic runtime provenance, even for dormant import syntax.
+
+Module formats are explicit in the private worker record. `.cjs`/`.mjs` identify
+formats; `.js` requires a within-root package boundary. Scope-config bytes enter
+the cumulative proof before JSON interpretation. Actual registered Git directory
+records can establish a provided direct tree's names; missing/unprovided trees
+are unknown, never an empty directory or an absence proof. Directory records
+are immutable copied objects/arrays, not mutable Maps or public JSON claims.
+
+An absent-type package boundary permits CommonJS only for CJS-compatible syntax,
+without ESM-only syntax or lexical wrapper-variable redeclarations. Ambiguous ESM
+syntax stays a gap because Node20 patch-level syntax-detection defaults differ.
+If no package boundary exists within the root, an external parent could control
+`.js`; retain `outside-root-package-context` rather than reading or assuming that
+parent. These constraints follow the official
+[package/module-format](https://nodejs.org/api/packages.html#determining-module-system)
+and [CommonJS resolution](https://nodejs.org/api/modules.html#all-together)
+references. Cross-format interop, unsupported live export binding and unawaited
+async interleaving remain explicit gaps. Explicitly awaited bounded local async
+helpers may be modeled; unknown callback contracts are not executed.
+
+Trusted IPC snapshots are additionally bounded at 16 MiB of counted string/key/
+primitive data and 100,000 visited record fields, including repeated defaults;
+this check does not construct an unbounded JSON serialization. Worker results
+remain capped at 1 MiB. Discovery and interpretation share the frozen 200,000
+visited-AST-node budget; interpretation receives only the remaining allowance.
+Two input-analysis/discovery workers and the separately bounded two existing
+large workers are per-scanner-process caps, not an OS-wide cross-process limit.
+
 ## Implementation and assessment gates
 
 Freeze the full declared scope before implementation, then review the binding
@@ -292,3 +348,96 @@ Release 2 still needs the actual reviewed adapter to be published and operated
 with documented supported platforms, configuration, compatibility/update/rollback
 and operational evidence. Packed tests are engineering evidence, not publication.
 Without publication the existing rubric still caps the achievable total at 8/10.
+
+### Cumulative collection and the two independent proof scopes
+
+The implementation uses isolated Acorn discovery for literal candidate requests,
+then parent-side bounded, stable, canonical, single-link reads. Discovery does not
+load modules or make candidates runtime roots. Captured candidates/configuration
+remain text-only for generic language behavior checks; the contextual evaluator
+follows only exact privately collected edges. Original excerpts remain available
+through the ordinary source inventory and redaction path.
+
+When both proof pairs are requested, all-captured revision B and selected-action
+revision A are checked independently. B includes stable workflow configuration
+plus every newly captured import/configuration byte; A includes the derived
+metadata/runtime/import/configuration selection, never workflow configuration.
+A alone supplies runtime invocation identity and runtime namespace evidence. B
+alone cannot substitute for it. An initial metadata/runtime check precedes the
+first isolated discovery parse. Each newly captured file is cumulatively checked
+against every requested scope before its AST or package JSON is interpreted.
+The final exact expanded sets are checked again before context creation, workers,
+classification or Jev. A mismatch is categorical; explicit proof requests never
+fall back to a source-only result. Intermediate successful tokens are private and
+do not expose final counters or establish caller-origin authority.
+
+Only root-linked, provided direct Git trees can establish namespace evidence.
+A missing subtree is unresolved, never an empty directory or evidence of absence.
+This applies to each CJS resolution candidate as well as package boundaries:
+an unavailable earlier Git file cannot be skipped in favor of a later `.js`
+candidate. Relative requests retain intermediate-directory checks before lexical
+parent reduction; missing/parent aliases, links and sensitive paths are not
+repaired into captured files. CJS file/extension/directory ordering and ESM exact
+file lookup remain distinct. No bare dependency or node_modules search occurs.
+
+`.cjs` and `.mjs` have explicit module formats. Other supported JavaScript names
+use the nearest captured within-root package boundary. Its exact bytes pass all
+requested checks before JSON interpretation; duplicate top-level fields and
+unsupported type values hold the format. An absent type at an actual package
+boundary permits the supported CJS-compatible syntax subset. With no within-root
+package boundary, external parent package state remains unresolved and is never
+read. Unknown/missing tree namespaces and ambiguous ESM detection remain gaps.
+
+Discovery and interpretation share the 200,000 visited-AST-node ceiling and the
+15-second phase deadline. Discovery work is deducted before interpretation.
+Source byte/file budgets remain lower-only and shared with the original capture.
+The fixed public `actionInputFlows` coverage contains status, bounded counters,
+fixed gap enums and hard-false actual-value/execution/installation flags. It
+contains no private profile, input/secret names, symbolic values or derived
+source. Missing historical counters remain unknown rather than invented zeros.
+
+## Implemented slice and remaining semantic boundaries
+
+The contextual evaluator supports immutable/mutable lexical bindings, aliases,
+plain captured arrays/objects, destructuring, primitive string operations and
+supported JSON serialization, bounded disjunctive branches, early return/throw,
+first-order local functions and exact collected same-format CJS/ESM modules.
+Branch states stay separate: an API from one alternative is not paired with a
+value from an incompatible alternative. Explicitly awaited local async helpers
+are supported within the same bounds; unawaited async interleaving, unknown
+callbacks, recursion/cycles and unmodeled calls retain gaps. Literal replacement
+removes input provenance. No absence of a fact means a value is safe.
+
+All retained facts are conditional `may` relationships and medium review signals:
+
+| Argument role | Supported request family | Negative distinction |
+| --- | --- | --- |
+| Shell command | Exact standard `child_process.exec`/`execSync`, or supported explicit shell-enabled process options | Ordinary executable argv with shell disabled is data |
+| Executable path | First argument of supported `execFile`/`execFileSync`/`spawn`/`spawnSync` overloads | A literal executable is not input-controlled merely because argv contains an input |
+| Interpreter code | Supported literal sh/bash `-c`, node `-e`/`--eval`, python3 `-c` code operand | Script filenames and ordinary flags/argv are not code operands |
+| Sensitive body | Supported global fetch or Node http(s).request write/end body linked to a configured secret-context input | URL/header/public/event/unknown body data is not inferred secret exfiltration |
+
+API aliases must retain ordinary standard-library/global identity. Unsupported
+options/overloads, property/prototype manipulation, shadowing/rebinding, unknown
+result shapes and dependency/link failures hold the affected relationship.
+Unknown values are not promoted clean, and missing exports/dependencies do not
+leave prefix facts that presume successful ESM linking. No external package is
+modeled solely because its import name resembles a toolkit. `.json`, `.node`,
+TypeScript and other non-JavaScript runtime suffixes do not receive contextual
+JavaScript execution models.
+
+Configured origin classes describe supported workflow syntax, not secret values
+or actual control/grants. Without a privately verified matching runtime checkout
+and local invocation, captured action source retains `caller-unknown`; action-
+repository mode always does. Explicit workflow startup/environment uncertainty
+holds invocation binding. Actual runner flags, inherited host/global state,
+checkout success, installed runtime version, external dependencies, asynchronous
+scheduling, filesystem effects and completed requests remain unverified.
+
+This implements the prospectively declared bounded slice, not full Actions or
+JavaScript semantics. Unsupported syntax/control flow/import interop, remote
+verified invocation plumbing, arbitrary runner environments and broader native/
+dynamic behavior remain explicit gaps. Independent whole-slice review, packaged
+checks and the unchanged empirical/release gates are still required before any
+behavior-score reassessment. Development fixtures and repeated controls do not
+supply independent empirical evidence.

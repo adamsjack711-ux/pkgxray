@@ -131,3 +131,15 @@ test("only actual successful verifier objects carry immutable selected identitie
   assert.equal(identity.revision, f.expectedRevision);
   assert.equal(getVerifiedGitSourceIdentity(result, "missing.js", f.body), undefined);
 });
+test("private direct-directory namespace distinguishes verified empty/absent names from missing trees and copied public claims", () => {
+  const { getVerifiedGitDirectoryEntries } = require("../src/git-object-proof"), f = fixture(), verified = verify(f);
+  const root = getVerifiedGitDirectoryEntries(verified, ""); assert.equal(root.revision, f.expectedRevision); assert.equal(root.treeOid, f.rootId); assert.equal(root.entries[0].name, "dist");
+  const directory = getVerifiedGitDirectoryEntries(verified, "dist"); assert.equal(directory.entries[0].name, "main.js"); assert.equal(directory.entries.some(entry => entry.name === "package.json"), false);
+  assert.equal(Object.isFrozen(directory), true); assert.equal(Object.isFrozen(directory.entries), true); assert.equal(Object.isFrozen(directory.entries[0]), true); assert.throws(() => directory.entries.push({}), TypeError);
+  assert.equal(getVerifiedGitDirectoryEntries({ ...verified }, "dist"), undefined); assert.equal(getVerifiedGitDirectoryEntries(verified, "missing"), undefined); assert.equal(getVerifiedGitDirectoryEntries(verified, "../dist"), undefined);
+  const incomplete = fixture({ rootEntries: [["40000", "dist", f.childId], ["40000", "unprovided", "2".repeat(40)]] }), partial = verify(incomplete);
+  assert.equal(getVerifiedGitDirectoryEntries(partial, "unprovided"), undefined);
+  const empty = Buffer.alloc(0), emptyOid = hash("tree", empty), withEmpty = fixture({ rootEntries: [["40000", "dist", f.childId], ["40000", "empty", emptyOid]], extras: [{ oid: emptyOid, base64: "" }] });
+  assert.deepEqual(getVerifiedGitDirectoryEntries(verify(withEmpty), "empty").entries, []);
+  verified.revision = "0".repeat(40); assert.equal(getVerifiedGitDirectoryEntries(verified, "").revision, f.expectedRevision);
+});

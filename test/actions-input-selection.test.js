@@ -42,3 +42,30 @@ test("new selected-action proof pair is SDK-only Actions input and public projec
   result.sourceCoverage.actionInputIntegrity = value; assert.deepEqual(publicSurfaceResult(result).sourceCoverage.actionInputIntegrity, projected);
   assert.deepEqual(require("../scripts/validate-surface-cohort").summarize(result).coverage.actionInputIntegrity, projected);
 });
+
+test("paired proofs keep runtime A and all-captured B independent through every imported/config byte",async t=>{
+  const f=await fixture(t), oldRevision=f.proofA.expectedRevision;
+  Object.assign(f.files,{"action/main.js":"const helper=require('./helper.cjs'); helper(process.env.INPUT_COMMAND);\n","action/helper.cjs":"module.exports = function(value){ return value; };\n","action/package.json":'{"type":"commonjs"}'});
+  const actionFiles=Object.fromEntries(Object.entries(f.files).filter(([file])=>file.startsWith("action/"))), proofA=gitProofFixture(actionFiles);
+  f.files[".github/workflows/check.yml"]=f.files[".github/workflows/check.yml"].replace(oldRevision,proofA.expectedRevision);
+  for(const[file,text]of Object.entries(f.files))await fs.writeFile(path.join(f.root,file),text);
+  const proofB=gitProofFixture(f.files),options={expectedActionGitRevision:proofA.expectedRevision,actionGitObjectProof:proofA.proof,expectedGitRevision:proofB.expectedRevision,gitObjectProof:proofB.proof};
+  const result=await scanGithubActions(f.root,options);
+  assert.equal(result.sourceCoverage.gitObjectIntegrity.selectedPathCount,5);assert.equal(result.sourceCoverage.actionInputIntegrity.selectedPathCount,4);assert.equal(result.sourceCoverage.actionInputIntegrity.importFiles,2);
+  const context=getCollectedActionContext(getScannedActionInputContext(result));assert.equal(context.invocations[0].identityResolved,true);assert.equal(context.moduleFormats.find(row=>row.file==="action/main.js").format,"cjs");assert.equal(context.moduleReferences[0].target,"action/helper.cjs");
+  for(const file of["action/package.json","action/helper.cjs"]){
+    const changed={...f.files,[file]:file.endsWith("json")?'{"type":"module"}':"module.exports = 'inert changed';\n"};
+    await fs.writeFile(path.join(f.root,file),changed[file]);
+    const changedA=gitProofFixture(Object.fromEntries(Object.entries(changed).filter(([name])=>name.startsWith("action/")))),changedB=gitProofFixture(changed);
+    for(const candidate of[{...options,expectedGitRevision:changedB.expectedRevision,gitObjectProof:changedB.proof},{...options,expectedActionGitRevision:changedA.expectedRevision,actionGitObjectProof:changedA.proof}]){
+      let requests=0;await assert.rejects(scanGithubActions(f.root,{...candidate,jevReview:"live",jevOptions:{apiKey:"test-only",request:()=>{requests++;assert.fail("proof mismatch reached model");}}}),error=>error.code==="GIT_PROOF_BLOB_HASH");assert.equal(requests,0);
+    }
+    await fs.writeFile(path.join(f.root,file),f.files[file]);
+  }
+});
+
+test("all-source preflight also snapshots its pin and raw proof before asynchronous collection",async t=>{
+  const f=await fixture(t),options={...f.options,expectedGitRevision:f.proofB.expectedRevision,gitObjectProof:structuredClone(f.proofB.proof)},pending=scanGithubActions(f.root,options);
+  options.expectedGitRevision="0".repeat(40);options.gitObjectProof.commitBase64="";options.gitObjectProof.trees.length=0;
+  const result=await pending;assert.equal(result.sourceCoverage.gitObjectIntegrity.revision,f.proofB.expectedRevision);assert.equal(result.sourceCoverage.gitObjectIntegrity.selectedPathsVerified,true);
+});

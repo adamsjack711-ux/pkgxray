@@ -124,6 +124,7 @@ function summarize(result) {
   const coverage=result.sourceCoverage||{},count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
   const actionsContext=["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(coverage,key))?require("../src/actions-scan").publicActionsContextCoverage(coverage):undefined;
   const actionInputIntegrity=require("../src/actions-input-bindings").publicActionInputIntegrity(coverage.actionInputIntegrity);
+  const actionInputFlows=require("../src/actions-input-flows").publicActionInputFlowCoverage(coverage.actionInputFlows);
   const workflowFlows=require("../src/actions-workflow-flows").publicWorkflowFlowCoverage(coverage.workflowFlows);
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
   const rustSourceSignals=require("../src/rust-source-signals").publicRustSourceCoverage(coverage.rustSourceSignals);
@@ -143,6 +144,7 @@ function summarize(result) {
     coverage:{complete:coverage.complete===true,scannedFiles:count(coverage.scannedFiles),skippedFiles:count(coverage.skippedFiles),truncatedFiles:count(coverage.truncatedFiles),
       ...(actionsContext||{}),
       ...(workflowFlows?{workflowFlows}:{}),
+      ...(actionInputFlows?{actionInputFlows}:{}),
       ...(actionInputIntegrity?{actionInputIntegrity}:{}),
       ...(shellStages?{shellStages}:{}),
       ...(gitObjectIntegrity?{gitObjectIntegrity}:{}),

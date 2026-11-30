@@ -67,6 +67,11 @@ function publicSurfaceResult(result) {
     const projected=require("./actions-input-bindings").publicActionInputIntegrity(actionInputIntegrity);
     safe.sourceCoverage={...coverage,...(projected?{actionInputIntegrity:projected}:{})};
   }
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"actionInputFlows")) {
+    const {actionInputFlows,...coverage}=safe.sourceCoverage;
+    const projected=require("./actions-input-flows").publicActionInputFlowCoverage(actionInputFlows);
+    safe.sourceCoverage={...coverage,...(projected?{actionInputFlows:projected}:{})};
+  }
   const actionsContext=safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(safe.sourceCoverage,key))?require("./actions-scan").publicActionsContextCoverage(safe.sourceCoverage):undefined;
   if(actionsContext)safe.sourceCoverage={...safe.sourceCoverage,...actionsContext};
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"gitObjectIntegrity")) {

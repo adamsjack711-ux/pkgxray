@@ -146,14 +146,28 @@ function verifyGitObjectProof(options = {}) {
   }
   const result = { revision: expectedRevision, rootTreeOid, selectedPathsVerified: true, treeInventoryComplete: missing.size === 0,
     wholeRepositoryVerified: false, publisherAuthenticated: false, selectedPathCount: selected.length, selectedBytes, verifiedTreeCount: trees.size, missingTreeCount: missing.size };
-  VERIFIED_SELECTIONS.set(result, identities); return result;
+  const directories = new Map();
+  for (const [treeOid, entries] of trees) directories.set(treeOid, Object.freeze({ revision: expectedRevision, treeOid,
+    entries: Object.freeze(entries.map(entry => Object.freeze({ name: entry.name, mode: entry.mode, oid: entry.oid }))) }));
+  VERIFIED_SELECTIONS.set(result, Object.freeze({ identities, directories, rootTreeOid })); return result;
 }
 function getVerifiedGitSourceIdentity(result, file, exactSource) {
-  const identity = VERIFIED_SELECTIONS.get(result)?.get(file);
+  const identity = VERIFIED_SELECTIONS.get(result)?.identities.get(file);
   if (!identity) return undefined;
   let bytes; try { bytes = sourceBytes(exactSource); } catch { return undefined; }
   if (bytes.length !== identity.bytes || crypto.createHash("sha256").update(bytes).digest("hex") !== identity.sha256) return undefined;
   return identity;
+}
+function getVerifiedGitDirectoryEntries(result, directory = "") {
+  const selection = VERIFIED_SELECTIONS.get(result);
+  if (!selection || typeof directory !== "string" || (directory && !sourcePath(directory))) return undefined;
+  let treeOid = selection.rootTreeOid;
+  for (const name of directory ? directory.split("/") : []) {
+    const provided = selection.directories.get(treeOid); if (!provided) return undefined;
+    const entry = provided.entries.find(item => item.name === name && item.mode === "40000"); if (!entry) return undefined;
+    treeOid = entry.oid;
+  }
+  return selection.directories.get(treeOid);
 }
 function publicGitObjectIntegrity(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
@@ -170,4 +184,4 @@ function publicGitObjectIntegrity(value) {
     treeInventoryComplete: value.treeInventoryComplete === true && value.selectedPathsVerified === true && consistent && missingTreeCount === 0,
     wholeRepositoryVerified: false, publisherAuthenticated: false, selectedPathCount, selectedBytes, verifiedTreeCount, missingTreeCount };
 }
-module.exports = { verifyGitObjectProof, prepareGitObjectProof, getVerifiedGitSourceIdentity, publicGitObjectIntegrity, LIMITS };
+module.exports = { verifyGitObjectProof, prepareGitObjectProof, getVerifiedGitSourceIdentity, getVerifiedGitDirectoryEntries, publicGitObjectIntegrity, LIMITS };
