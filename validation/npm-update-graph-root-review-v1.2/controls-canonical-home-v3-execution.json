@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "command": [
+    "python3",
+    "ci/npm-update-graph-audit-v1.2/test-controls.py",
+    "--report-root",
+    "validation/npm-update-graph-v1/candidate-final-1",
+    "--output",
+    "validation/npm-update-graph-root-review-v1.2/copied-controls-canonical-home-v3.json"
+  ],
+  "startedAt": "2026-11-30T03:52:52.106856+00:00",
+  "completedAt": "2026-11-30T03:53:05.986314+00:00",
+  "exit": 0,
+  "isolatedHome": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-graph-controls-home-jzs_cdwh",
+  "explicitPrerequisite": "Own empty cache parent and canonical nonsymlink HOME path; checker intentionally rejects any symlink ancestor",
+  "stdoutSha256": "e68de9d6a892131562c393f525c7ed362e3fb27a27de03077be3e983b0318e2b",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "newRawFixtureRuns": 0,
+  "priorAttemptsPreserved": [
+    "controls-execution.json: missing scratch parent aftervalidpositive replay",
+    "controls-isolated-home-v2-execution.json: macOS /var ancestor is symlink; copied positive guard refusedbeforemutations"
+  ],
+  "expectedControlsAndCodeUnchanged": true
+}

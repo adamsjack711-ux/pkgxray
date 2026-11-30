@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1.2/test-controls.py", line 127, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/jackadamslovell/Documents/pkgxray-2.0-citation-grounding/ci/npm-update-graph-audit-v1.2/test-controls.py", line 16, in main
+    with tempfile.TemporaryDirectory(prefix='graph-byte-controls-',dir=pathlib.Path.home()/'.cache/pkgxray-optional-acceptance')as temp:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py", line 961, in __init__
+    self.name = mkdtemp(suffix, prefix, dir)
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.0/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py", line 435, in mkdtemp
+    _os.mkdir(file, 0o700)
+    ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent/.cache/pkgxray-optional-acceptance/graph-byte-controls-a9qwpcmp'

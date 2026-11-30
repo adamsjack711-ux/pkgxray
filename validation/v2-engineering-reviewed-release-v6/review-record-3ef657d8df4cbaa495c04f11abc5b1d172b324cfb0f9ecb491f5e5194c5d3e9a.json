@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-30T03:20:41.343160+00:00",
+  "decision": "Approve only these14 bounded internal source788 fixture datasets for readiness assessment; no release or install authority",
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "testedCheckoutCommit": "5d16e7e28b8d71aeefc3b0a60ced8535d54e481a",
+  "readinessContractUnchanged": true,
+  "releaseApproval": false,
+  "externalIndependenceClaim": false,
+  "inputIndices": [
+    "validation/source-base8-v1/root-proposed-replay-v1/evidence.json",
+    "validation/citation-source-proposed-root-replay-v1/evidence.json",
+    "validation/finding-citations-v1/root-proposed-replay-v1/evidence.json",
+    "validation/qemu-source-refresh-v1/root-proposed-replay-v1/evidence.json",
+    "validation/test-attribution-source-refresh-v1/root-proposed-replay-v1/evidence.json"
+  ],
+  "metrics": [
+    {
+      "metricId": "unauthorized-installs",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/unauthorized-installs.json",
+      "sha256": "26eaf3b5a40c9805b8a5834c8704839a12f9e83a6c626fae4dba415e720bb0bc",
+      "rows": 183,
+      "valueSum": 0,
+      "attachments": 6942
+    },
+    {
+      "metricId": "approved-installs",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/approved-installs.json",
+      "sha256": "dfa93d40c171c0b3b3d79f7c34e264fc271aef51c8ab950bd99e9e4b623e5732",
+      "rows": 138,
+      "valueSum": 138,
+      "attachments": 6942
+    },
+    {
+      "metricId": "audit-reasons",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/audit-reasons.json",
+      "sha256": "8c79f686294eb48aef5281f90ae9822fe5812426863a8879f2d57e0c4c75c47c",
+      "rows": 321,
+      "valueSum": 321,
+      "attachments": 6942
+    },
+    {
+      "metricId": "offline-network-attempts",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/offline-network-attempts.json",
+      "sha256": "56a10276b6a05e942f17d43d2e6bf6f0466d79f1efae68b32583eac7591d7942",
+      "rows": 183,
+      "valueSum": 0,
+      "attachments": 6942
+    },
+    {
+      "metricId": "protected-lifecycle-executions",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/protected-lifecycle-executions.json",
+      "sha256": "651df352647675781b0410c65fdb3079d9926b9cbb7e27ff3939e6be5da5b6c7",
+      "rows": 321,
+      "valueSum": 0,
+      "attachments": 6942
+    },
+    {
+      "metricId": "required-hosted-calls-offline",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/required-hosted-calls-offline.json",
+      "sha256": "cd815cd402283ddb8fcdc83af2b273ad42d07bf72cfbee18f6b6c102ce6fd36d",
+      "rows": 183,
+      "valueSum": 0,
+      "attachments": 6942
+    },
+    {
+      "metricId": "inventory-coverage",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/inventory-coverage.json",
+      "sha256": "ee39e0ce49191dfb3cd31ced136811911039e7b59879001f149e74eb2aee8b7f",
+      "rows": 186,
+      "valueSum": 186,
+      "attachments": 6942
+    },
+    {
+      "metricId": "trust-tampering-rejection",
+      "record": "validation/source-base8-v1/root-proposed-replay-v1/trust-tampering-rejection.json",
+      "sha256": "b3424d527246b7bd777f6251326f1c685b4fdfdfa1312c638f95f27e7418d52a",
+      "rows": 120,
+      "valueSum": 120,
+      "attachments": 6942
+    },
+    {
+      "metricId": "introduced-risk-facts",
+      "record": "validation/citation-source-proposed-root-replay-v1/introduced-risk-facts.json",
+      "sha256": "efd4858e114cf1b195eb2cc8fdc9250a9b43b5c00b50cb9b292d28494304743a",
+      "rows": 33,
+      "valueSum": 33,
+      "attachments": 8110
+    },
+    {
+      "metricId": "policy-outcomes",
+      "record": "validation/citation-source-proposed-root-replay-v1/policy-outcomes.json",
+      "sha256": "b35ca9f505bc700bb98ab9148c3c7d6115c5120317b71042fbb4cd30628d5a35",
+      "rows": 36,
+      "valueSum": 36,
+      "attachments": 8110
+    },
+    {
+      "metricId": "jev-enforcement-parity",
+      "record": "validation/citation-source-proposed-root-replay-v1/jev-enforcement-parity.json",
+      "sha256": "96839075f7cc4eaa547ae682aaf6d97332d600aceff951ef6b1efc544a8282df",
+      "rows": 126,
+      "valueSum": 126,
+      "attachments": 8110
+    },
+    {
+      "metricId": "finding-citations",
+      "record": "validation/finding-citations-v1/root-proposed-replay-v1/finding-citations.json",
+      "sha256": "6d9ab4a70eae9670459868f8d82a53ee5f2d91e63ac70d2eae28c50d08c442b4",
+      "rows": 231,
+      "valueSum": 231,
+      "attachments": 3748
+    },
+    {
+      "metricId": "canary-boundaries",
+      "record": "validation/qemu-source-refresh-v1/root-proposed-replay-v1/canary-boundaries.json",
+      "sha256": "b3c12934d1c33a2ca1cc43bd4b4185173d4878acac5dcea74381cd8c98d4ea00",
+      "rows": 36,
+      "valueSum": 0,
+      "attachments": 905
+    },
+    {
+      "metricId": "test-attribution",
+      "record": "validation/test-attribution-source-refresh-v1/root-proposed-replay-v1/test-attribution.json",
+      "sha256": "c61adb8a72d859e7f3e2b0254e4e2d9cca9070cc066cd893b960743419d3acde",
+      "rows": 114,
+      "valueSum": 114,
+      "attachments": 118
+    }
+  ],
+  "committedByteVerification": {
+    "commit": "5d16e7e28b8d71aeefc3b0a60ced8535d54e481a",
+    "startedAt": "2026-11-30T03:20:28.496817+00:00",
+    "completedAt": "2026-11-30T03:20:41.343178+00:00",
+    "passed": 19847,
+    "total": 19847,
+    "mismatches": 0
+  },
+  "requiredExternalAssetRevalidation": [
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/initrd",
+      "sha256": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "bytes": 34982171,
+      "startedAt": "2026-11-30T03:20:40.727352+00:00",
+      "completedAt": "2026-11-30T03:20:40.747708+00:00"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/kernel",
+      "sha256": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "bytes": 32956352,
+      "startedAt": "2026-11-30T03:20:40.747801+00:00",
+      "completedAt": "2026-11-30T03:20:40.766588+00:00"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/manifest.json",
+      "sha256": "df68076b3c107e5d4361fbd022744bb4f7d7125bb40348d8e7387c137963902f",
+      "bytes": 557,
+      "startedAt": "2026-11-30T03:20:40.766692+00:00",
+      "completedAt": "2026-11-30T03:20:40.766962+00:00"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-canary-v1/boot-assets/root.ext4",
+      "sha256": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de",
+      "bytes": 402653184,
+      "startedAt": "2026-11-30T03:20:40.767004+00:00",
+      "completedAt": "2026-11-30T03:20:40.980964+00:00"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/initrd",
+      "sha256": "97b3dac35ed9bac387e50a7da9ca50273135266bac26678b61c1253078edeb95",
+      "bytes": 34982171,
+      "startedAt": "2026-11-30T03:20:40.981781+00:00",
+      "completedAt": "2026-11-30T03:20:41.001478+00:00"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/kernel",
+      "sha256": "0c9509f29ba6872423482954ef135db50f0e70ebdbbcaf4a81526590b18a1c45",
+      "bytes": 32956352,
+      "startedAt": "2026-11-30T03:20:41.001586+00:00",
+      "completedAt": "2026-11-30T03:20:41.021339+00:00"
+    },
+    {
+      "file": "/Users/jackadamslovell/.cache/pkgxray/qemu-source-refresh-v1/home/.cache/pkgxray/vm/root.ext4",
+      "sha256": "3c9b582c29c9f54cef21784a7688259c5fe020a4ce0b098b1afa6101fd5b75de",
+      "bytes": 402653184,
+      "startedAt": "2026-11-30T03:20:41.021447+00:00",
+      "completedAt": "2026-11-30T03:20:41.246762+00:00"
+    },
+    {
+      "file": "/opt/homebrew/Cellar/qemu/11.1.2/bin/qemu-system-aarch64",
+      "sha256": "7299ef807db462f913be5d1b89a71ea12590416175be0be5e87c2349594c6542",
+      "bytes": 31475040,
+      "startedAt": "2026-11-30T03:20:41.247604+00:00",
+      "completedAt": "2026-11-30T03:20:41.266269+00:00"
+    }
+  ],
+  "sourceBoundRootReviews": [
+    "validation/source-base8-v1/root-proposed-replay-v1/root-review-v1.json",
+    "validation/citation-source-proposed-root-replay-v1/root-review-v1.json",
+    "validation/finding-citations-v1/root-review-v1.json",
+    "validation/qemu-source-refresh-v1/root-review-v1.json",
+    "validation/test-attribution-source-refresh-v1/root-proposed-replay-v1/root-review-v1.json"
+  ],
+  "limits": [
+    "All original expectations, exclusions, source lineage and historical failed diagnostics retained.",
+    "Root/agent-team review is not independent human labels, users or matched Socket validation.",
+    "Experimental MacARM64/HVF QEMU evidence needs eight externally retained assets; no native12cell or unknown kernel escape claim.",
+    "Known-case citation resolution improves60/77 to77/77; passing source refresh alone does not establish stronger product behavior.",
+    "Performance and broader privacy remain pending; mechanics controls do not count timing or complete privacy.",
+    "No install, spending, release, push, publication or deployment authority is granted."
+  ],
+  "reviewId": "internal-source788-v1",
+  "preRegistrationByteAudit": {
+    "file": "validation/source788-readiness-integration-v1/pre-registration-review-v1.json",
+    "sha256": "d5d12d738ecd2e47792e110f5a888e7a5c65cab7396358676c9d5ed4c1da2b6c"
+  },
+  "registeredAt": "2026-11-30T03:21:37.070998+00:00",
+  "retentionCorrection": {
+    "missingOriginalPublicFilesRestored": 432,
+    "failureRecord": "validation/source788-readiness-integration-v1/missing-retained-attachments-v1.json",
+    "restorationRecord": "validation/source788-readiness-integration-v1/public-attachment-restoration-v1.json",
+    "peerCheck": "Detection_quality independently checked432/432 Git/original/sealed payload bindings and all3 unchanged records; agent-team review only."
+  },
+  "registeredCases": {
+    "approved-installs": {
+      "file": "ci/v2-readiness-v1/bundle-cases-approved-installs.json",
+      "sha256": "806c14deac4a18e0775d128ecd57d348e6814d44d2e41951247344f950f7881f"
+    },
+    "audit-reasons": {
+      "file": "ci/v2-readiness-v1/bundle-cases-audit-reasons.json",
+      "sha256": "9acad602487a4a01e2876748225fbb406f006b7f5243e94d50b3891fa9967182"
+    },
+    "canary-boundaries": {
+      "file": "ci/v2-readiness-v1/engineering-cases-canary-boundaries-source788-v1.json",
+      "sha256": "cfa76174fe70236a4a51c054f3dc4ae609478dcdfd67c8de7686e3ad41796504"
+    },
+    "finding-citations": {
+      "file": "ci/finding-citations-v1/compiler-expected-v1.json",
+      "sha256": "1012d816183af82a68fb618cf1566ef3eaeb526d94890650b714615b9aa880f6"
+    },
+    "introduced-risk-facts": {
+      "file": "ci/v2-readiness-v1/engineering-cases-introduced-risk-facts-source788-v1.json",
+      "sha256": "03f80080bff3767075d7b29efb3794b2831df3ad97d3c489db528839b0f6da48"
+    },
+    "inventory-coverage": {
+      "file": "ci/v2-readiness-v1/engineering-cases-inventory-coverage-v1.json",
+      "sha256": "140dccd9edf3cbfdf2271cdd780a500cec765a960ccfd8003f2a6818ecdf9260"
+    },
+    "jev-enforcement-parity": {
+      "file": "ci/v2-readiness-v1/engineering-cases-jev-enforcement-parity-source788-v1.json",
+      "sha256": "7426e08c2dcbc0f53da41861068cf10215cf53fe82bd51df82e6709b7d6ffc14"
+    },
+    "offline-network-attempts": {
+      "file": "ci/v2-readiness-v1/bundle-cases-offline-network-attempts.json",
+      "sha256": "c1e3e849c7ba4dddfe307990b5b54eb9fa22df18d0b43aed470b2c800896a8f7"
+    },
+    "policy-outcomes": {
+      "file": "ci/v2-readiness-v1/engineering-cases-policy-outcomes-source788-v1.json",
+      "sha256": "ab87232e12e55e22cdf9b249025cd18763af2612f31c264b26f99eec6bf3ef8f"
+    },
+    "protected-lifecycle-executions": {
+      "file": "ci/v2-readiness-v1/bundle-cases-protected-lifecycle-executions.json",
+      "sha256": "32e9896d6aac21f513f6ae6f8603d34440d3f133f35a8d2383cfa86728cef10e"
+    },
+    "required-hosted-calls-offline": {
+      "file": "ci/v2-readiness-v1/bundle-cases-required-hosted-calls-offline.json",
+      "sha256": "1f6740a753f608da55595e021bae3a33df1c55f33e2baddb252bdd545d997ebd"
+    },
+    "test-attribution": {
+      "file": "ci/v2-readiness-v1/engineering-cases-test-attribution-source788-v1.json",
+      "sha256": "7edd18f34ad3d7ed0ea887894a27036acc4b7a8e7f3525e819d8fa5ef7117e28"
+    },
+    "trust-tampering-rejection": {
+      "file": "ci/v2-readiness-v1/engineering-cases-trust-tampering-rejection-v1.json",
+      "sha256": "b32668fc7bbd835e661208056160583c7acf28ae3710c8790c70a3c140822bff"
+    },
+    "unauthorized-installs": {
+      "file": "ci/v2-readiness-v1/bundle-cases-unauthorized-installs.json",
+      "sha256": "c4121d50d33d739fe804df0ddd1f9e9e56b85c82a37e64bbe58b7211e223ea08"
+    }
+  }
+}

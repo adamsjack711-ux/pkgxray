@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "command": [
+    "python3",
+    "ci/npm-update-graph-audit-v1.2/test-controls.py",
+    "--report-root",
+    "validation/npm-update-graph-v1/candidate-final-1",
+    "--output",
+    "validation/npm-update-graph-root-review-v1.2/copied-controls-isolated-home-v2.json"
+  ],
+  "startedAt": "2026-11-30T03:51:53.654057+00:00",
+  "completedAt": "2026-11-30T03:51:56.147685+00:00",
+  "exit": 1,
+  "isolatedHome": "/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-graph-controls-home-ipgjlgc7",
+  "explicitPrerequisite": "Own empty .cache/pkgxray-optional-acceptance temp parent created before control invocation",
+  "stdoutSha256": "56b713802dd0f776475a72112739ab95ccffc6916ee1ca3fadea120b9bf73372",
+  "stderrSha256": "d7b437984558d8608cfb8b76f2fc0e41387f88600d528d43ae5f08e2447572be",
+  "newRawFixtureRuns": 0,
+  "initialAttemptPreserved": "controls-execution.json: firstpositivecontrolpassed then missing HOME temp parent stoppedremaining38; no control expectation or source change"
+}

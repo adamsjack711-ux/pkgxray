@@ -150,7 +150,7 @@ async function main(){
   const args=process.argv.slice(2);const release=args.length===1&&args[0]==='--for-release';
   if(release){const version=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8')).version;if(Number(version.split('.')[0])<2){console.log('2.0 readiness gate: not applicable to1.x publication');return;}}
   if(!release&&(args.length!==1||args[0].startsWith('--')))throw new Error('Usage: node scripts/v2-readiness.mjs <evidence-index.json> | --for-release');
-  const file=release?path.join(root,'validation/v2-engineering-reviewed-release-v5/evidence.json'):path.resolve(args[0]);
+  const file=release?path.join(root,'validation/v2-engineering-reviewed-release-v6/evidence.json'):path.resolve(args[0]);
   let index;try{index=JSON.parse(await fs.readFile(file,'utf8'));}catch{index={schemaVersion:1,contractId:(await contract()).contractId,metrics:[]};}
   const report=await evaluate(index,{evidenceRoot:await fs.stat(path.dirname(file)).then(()=>path.dirname(file)).catch(()=>root),sourceBuildId:require('../src/artifact').BUILD_ID});
   console.log(JSON.stringify(report,null,2));if(!report.ready)process.exitCode=3;
