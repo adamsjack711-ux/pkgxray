@@ -14,8 +14,14 @@ rubric. A newer build or synthetic test does not inherit an original-case result
 - [Reviewed MCP transport fix](mcp-stdin-transport-fix-2026-11-30/README.md)
   records current **db7fc43** runtime, awaited notification writes, fatal pipe
   error handling and safe fixture teardown. The explicit host suite passed
-  1973 tests with five skips and no failures; lint passed. Full Linux and packed
-  checks for this runtime remain pending.
+  1973 tests with five skips and no failures; lint passed. Its [exact packed
+  artifact](packed-db7-current-2026-11-30/README.md) passed 31 module checks,
+  24 CLI cases and five MCP flows. Full Linux checks remain pending.
+- [Published-version local restoration](published-153-db7-restoration-2026-11-30/README.md)
+  verified exact published 1.5.3 → db7 candidate → published 1.5.3 on common
+  CLI/MCP/policy interfaces. Complete restored reports matched; new adapter
+  availability was absent → present → absent. This performed no system install,
+  publication or production deployment and supplies no new empirical case.
 - [Clean revised Node 20 checks](linux-mcp-stdin-db7-2026-11-30/README.md)
   retain a safe fixture-only control, two targeted passes and 84 related passes
   with one sandbox skip, unchanged source and confirmed cleanup.

@@ -48,7 +48,7 @@ the Registry, approve installation or transfer older evidence to a new build.
    in recall.
 5. Look through `npm pack --dry-run --ignore-scripts` for files you did not expect, secrets,
    fixtures, or missing docs.
-   Pack the candidate and exercise its installed entrypoints outside the checkout:
+   Pack the candidate and exercise its packed entrypoints outside the checkout:
 
    ```bash
    umask 077
@@ -196,3 +196,20 @@ MCP endpoint has changed. Record pending surfaces in the release handoff.
 Security fixes go to the latest released `1.x` version on `main`. Upgrade before
 you report a vulnerability. See [SECURITY.md](../SECURITY.md) for private
 reporting and scope.
+
+### Current local candidate checkpoints
+
+The frozen source `2fbb7cec17bc9aeb21c784cc6699bc2efc013a73` has runtime
+`db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1`. Its
+[retained package check](../validation/packed-db7-current-2026-11-30/README.md)
+verified every member against Git before running the expanded CLI/MCP/SDK suite.
+The [published-version restoration check](../validation/published-153-db7-restoration-2026-11-30/README.md)
+then selected the exact published 1.5.3 archive, that candidate, and the same
+published archive. Complete common-interface reports and policy outputs matched
+after restoration; adapter availability was absent, present, then absent.
+
+These local checks do not establish a protected hosted run, a signed/reviewed
+release tag, publisher provenance, npm publication, deployment or production
+rollback. They do not transfer previous original-case results to this runtime.
+The full Linux matrix and remaining current-candidate maintainer checks are
+recorded separately as they finish. Release maturity remains unchanged.
