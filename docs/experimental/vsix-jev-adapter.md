@@ -57,12 +57,26 @@ advisory mode. The wrapper never records a demo Proceed/Decline decision.
 ## Source and Jev coverage
 
 The adapter reuses exactly the files selected by the prototype's static scans:
-supported JavaScript/TypeScript/JSX names, `extension/package.json`, README text
-and supported tasks files. Before/after names receive distinct prefixes, such as
+supported JavaScript/TypeScript/JSX names, `extension/package.json`, README text,
+supported tasks files and selected `.py`, `.rb`, `.ps1`, `.sh`, `.bash`, `.zsh`
+script text. Before/after names receive distinct prefixes, such as
 `before/extension/main.js` and `after/extension/main.js`. Each archive retains the
 prototype's 100-file, 256-KiB-per-file and 2-MiB-total source budgets. Unsupported
 languages, binary/native files, oversized inputs and other omissions are listed
 with their archive side. Source coverage always remains incomplete.
+
+The selected script suffixes use a separate non-npm pass inside the existing
+offline worker. It preserves real file names/bytes for neutral text, comment,
+hidden-Unicode and existing narrow Python dynamic-execution signals, while
+excluding JavaScript-shaped behavior heuristics from these languages. Script
+comments can contain prompt injections; reading a script is not evidence that
+its interpreter, imports, shell expansion, external commands or complete behavior
+have been modeled. An explicit unsupported-behavior hold remains even if script
+text has no findings. Scripts share the unchanged source budgets and follow the
+existing JS/manifest/document candidates, so they cannot displace earlier checks.
+No interpreter, extension activation, build or target program runs. Jev preview
+and explicit live sampling see the same selected script text after static checks;
+advisory responses cannot alter those findings or authorization.
 
 `jevReview: "preview"` uses the existing bounded excerpt selector without a
 request. Explicit `"live"` calls the existing pinned TypeSafe model/endpoint with
@@ -99,7 +113,7 @@ inputs, links, budgets, cancellation and extreme/advisory failure isolation.
 These checks establish adapter behavior, not extension detection accuracy.
 
 `sourceCoverage.omissionCounts` reports fixed categories without source paths or
-snippets: content compared by hash only, native inventory only, unsupported
+snippets: content compared by hash only, native or opaque executable inventory only, unsupported
 executable languages, static/adapter source budgets, invalid selected text and
 scanner unavailability. Counts sum to `skippedFiles` across both archives. A
 hash-only asset is an inventory observation, not a failed malware detection;
@@ -107,6 +121,8 @@ budget/format failures and unsupported runtime semantics still require review.
 The combined `sourceCoverage.complete` flag remains false for the experimental
 adapter and must not be interpreted as a collection-only success rate. The pinned
 cohort runner preserves only recognized nonnegative counters in its projection.
+`scriptTextFiles` counts selected before/after script text inputs; binary
+executable-bit assets such as NUL-bearing lockfiles remain inventory only.
 
 
 The copied core now lives under `src/` so normal package inclusion and recursive

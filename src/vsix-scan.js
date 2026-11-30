@@ -42,6 +42,7 @@ function selectedSource(bytes, scan, side) {
   }
   const categories = new Map([
     ["Native/WASM inventory and hashes only; no disassembly or behavioral analysis", "native-inventory-only"],
+    ["Opaque executable inventory and hashes only; no text inspection", "opaque-executable-inventory-only"],
     ["Unsupported executable language; inventory/hash and text excerpt only", "unsupported-executable-language"],
     ["Content hash comparison only; no semantic analysis", "content-hash-only"],
     ["Static source-analysis budget exceeded", "static-source-budget"],
@@ -98,6 +99,7 @@ async function scanVsixUpdate(beforePath, afterPath, options = {}) {
     skippedFiles: oldSource.omissions.length + newSource.omissions.length, truncatedFiles: 0,
     omissionCounts,
     sourceLimitsPerArchive: SOURCE_LIMITS,
+    scriptTextFiles: comparison.scans.before.scriptTextFiles.length + comparison.scans.after.scriptTextFiles.length,
     reasons: [SEMANTIC_GAP, ...oldSource.omissions, ...newSource.omissions]
   };
   const findings = (comparison.scans.after.report?.findings || []).map(f => ({

@@ -60,9 +60,11 @@ test("private snapshots and safe report projection never return command/source o
   const json=JSON.stringify(run);assert.ok(!json.includes(marker));assert.ok(!json.includes("sourceFiles"));assert.ok(!json.includes("snippet"));assert.ok(!json.includes(f.root));
   await fs.writeFile(path.join(f.root,"archives/after.vsix"),Buffer.from(marker));await pin(f);
   const invalid=await evaluate(f.file,{run:true});assert.equal(invalid.rows.find(r=>r.id==="extension").status,"error");assert.ok(!JSON.stringify(invalid).includes(marker));
-  const projected=summarize({sourceCoverage:{scannedFiles:marker,skippedFiles:-1,truncatedFiles:2,omissionCounts:{"content-hash-only":4,"invalid-text":-1,"scanner-unavailable":marker,[marker]:1}},report:{verdict:"review",findings:[{category:"demo",severity:"medium",snippet:marker}]},comparison:{artifacts:{before:{sha256:"a".repeat(64),size:1,text:marker},after:{sha256:"b".repeat(64),size:2}}}});
+  const projected=summarize({sourceCoverage:{scannedFiles:marker,skippedFiles:-1,truncatedFiles:2,scriptTextFiles:marker,omissionCounts:{"content-hash-only":4,"opaque-executable-inventory-only":2,"invalid-text":-1,"scanner-unavailable":marker,[marker]:1}},report:{verdict:"review",findings:[{category:"demo",severity:"medium",snippet:marker}]},comparison:{artifacts:{before:{sha256:"a".repeat(64),size:1,text:marker},after:{sha256:"b".repeat(64),size:2}}}});
   assert.ok(!JSON.stringify(projected).includes(marker));assert.equal(projected.coverage.scannedFiles,null);assert.equal(projected.coverage.skippedFiles,null);assert.equal(projected.coverage.truncatedFiles,2);
-  assert.deepEqual(projected.coverage.omissionCounts,{"content-hash-only":4});
+  assert.deepEqual(projected.coverage.omissionCounts,{"opaque-executable-inventory-only":2,"content-hash-only":4});
+  assert.equal(projected.coverage.scriptTextFiles,undefined);
+  assert.equal(summarize({sourceCoverage:{scriptTextFiles:6},report:{verdict:"review"}}).coverage.scriptTextFiles,6);
 });
 test("per-entry and cohort deadlines retain errors and explicitly unprocessed cases",async t=>{
   const f=await fixture(t);await pin(f);

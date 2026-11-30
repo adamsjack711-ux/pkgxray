@@ -12,6 +12,9 @@ const POLICY = Object.freeze({ id: 'local-vsix-review-v2', executionChanges: 're
 const SOURCE_LIMITS = Object.freeze({ file: 256 * 1024, total: 2 * 1024 * 1024, files: 100 });
 const JS = /\.(?:[cm]?js|jsx|[cm]?ts|tsx)$/i;
 const SCRIPT = /\.(?:sh|bash|zsh|ps1|bat|cmd|py|rb|pl)$/i;
+// These suffixes have existing neutral-text/comment checks. They are not
+// JavaScript behavioral targets and never become interpreter invocations.
+const TEXT_SCRIPT = /\.(?:sh|bash|zsh|ps1|py|rb)$/i;
 const NATIVE = /\.(?:exe|dll|node|so(?:\.\d+)*|dylib|wasm|a|lib|o|pyd|sys|scr)$/i;
 function text(entry) { if (!entry || entry.data.includes(0)) return null; try { return new TextDecoder('utf-8', { fatal: true }).decode(entry.data); } catch { return null; } }
 function classify(entry) {
@@ -67,25 +70,29 @@ function cite(entry, { line, endLine, against } = {}) {
 }
 function fieldEvidence(m, key) { return m.locations[key] ? cite(m.entry, m.locations[key]) : { file: m.entry.path, sha256: m.entry.sha256, line: null, snippet: `${key} is absent from this manifest.` }; }
 async function scan(archive, m) {
-  const sourceFiles = [], notAnalyzed = []; let bytes = 0, files = 0;
+  const sourceFiles = [], scriptTextFiles = [], notAnalyzed = []; let bytes = 0, files = 0;
   const analyzed = new Set();
-  for (const entry of [...archive.entries.values()].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)) {
+  // Preserve the original JS/manifest/document budget before admitting the new
+  // script-text scope, so a bundle of scripts cannot displace existing checks.
+  for (const entry of [...archive.entries.values()].sort((a, b) => Number(TEXT_SCRIPT.test(a.path)) - Number(TEXT_SCRIPT.test(b.path)) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))) {
     const kind = classify(entry);
-    const eligible = JS.test(entry.path) || entry.path === 'extension/package.json' || /(?:^|\/)(?:README[^/]*|tasks\.json)$/i.test(entry.path);
+    const scriptText = TEXT_SCRIPT.test(entry.path);
+    const eligible = JS.test(entry.path) || scriptText || entry.path === 'extension/package.json' || /(?:^|\/)(?:README[^/]*|tasks\.json)$/i.test(entry.path);
     let reason;
     if (kind === 'native') reason = 'Native/WASM inventory and hashes only; no disassembly or behavioral analysis';
+    else if (!eligible && kind === 'executable' && entry.data.includes(0)) reason = 'Opaque executable inventory and hashes only; no text inspection';
     else if (!eligible) reason = kind === 'executable' ? 'Unsupported executable language; inventory/hash and text excerpt only' : 'Content hash comparison only; no semantic analysis';
     else if (entry.size > SOURCE_LIMITS.file || bytes + entry.size > SOURCE_LIMITS.total || files >= SOURCE_LIMITS.files) reason = 'Static source-analysis budget exceeded';
     else {
       const content = text(entry);
       if (content === null) reason = 'Not valid UTF-8 text';
-      else { sourceFiles.push({ path: entry.path, content }); analyzed.add(entry.path); bytes += entry.size; files++; }
+      else { (scriptText ? scriptTextFiles : sourceFiles).push({ path: entry.path, content }); analyzed.add(entry.path); bytes += entry.size; files++; }
     }
     if (reason) notAnalyzed.push({ file: entry.path, kind, reason });
   }
   // Existing raw-evidence scanner; no registry, vulnerability or Jev clients.
   const raw = await new Promise(resolve => {
-    const worker = new Worker(path.join(__dirname, 'worker.js'), { workerData: { packageName: m.identity, sourceFiles }, resourceLimits: { maxOldGenerationSizeMb: 128, maxYoungGenerationSizeMb: 32 } });
+    const worker = new Worker(path.join(__dirname, 'worker.js'), { workerData: { packageName: m.identity, sourceFiles, scriptTextFiles }, resourceLimits: { maxOldGenerationSizeMb: 128, maxYoungGenerationSizeMb: 32 } });
     let settled = false;
     const finish = result => { if (settled) return; settled = true; clearTimeout(timer); void worker.terminate(); resolve(result); };
     const timer = setTimeout(() => finish({ error: 'Static scanner exceeded 15-second deadline' }), 15000);
@@ -100,7 +107,7 @@ async function scan(archive, m) {
     const source = entry && text(entry), at = source && f.snippet ? source.indexOf(f.snippet) : -1;
     return { ...f, line: at >= 0 ? source.slice(0, at).split('\n').length : null, evidenceKind: 'scanner-inference' };
   });
-  return { ...raw, analyzed: [...analyzed], notAnalyzed };
+  return { ...raw, analyzed: [...analyzed], scriptTextFiles: raw.error ? [] : scriptTextFiles.map(file => file.path), notAnalyzed };
 }
 async function compareArchives(oldArchive, newArchive) {
   const before = manifest(oldArchive), after = manifest(newArchive);
@@ -174,6 +181,7 @@ async function compareArchives(oldArchive, newArchive) {
     'Native/WASM behavior, unsupported languages, nested archives, external dependencies and runtime-fetched payloads are not analyzed.',
     'Only selected implicit activation rules and literal JS imports are inventoried; engine compatibility, full reachability, external module resolution and VS Code API behavior are not verified.',
     'The source scanner uses existing npm-oriented heuristics on supplied text; findings are indicators, not proof of extension behavior.',
+    'Selected Python, shell, Ruby and PowerShell text receives neutral text/comment checks and narrow existing Python signals; their runtime behavior and imports are not modeled.',
     ...unresolved.map(e => `Unresolved new ${e.field} target: ${e.after}; only bounded literal local candidates were checked.`)
   ];
   const changedExecution = changes.filter(c => c.severity === 'medium').length;
