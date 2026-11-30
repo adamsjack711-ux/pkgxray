@@ -1,7 +1,8 @@
 # Experimental GitHub Actions scan
 
 `scanGithubActions(projectPath, options)` in `src/actions-scan.js` inspects the
-project's immediate `.github/workflows/*.yml` and `*.yaml` files as data. It never
+project's immediate `.github/workflows/*.yml` and `*.yaml` files and a supported
+standalone root `action.yml`/`action.yaml` as data. It never
 runs a workflow, clones an action, downloads a container, or executes package code.
 Literal local `uses:` references are followed within the canonical project root.
 This is an experimental local scan, not a workflow execution approval.
@@ -61,6 +62,13 @@ is not necessarily a count of distinct unread files. The
 [public-cohort diagnosis](../validation/actions-coverage-followup-2026-11-29/README.md)
 records this distinction without changing the limits or original receipts.
 
+A selected action directory can be inspected without a workflow. Exactly one
+regular root `action.yml` or `action.yaml` is admitted under the same source and
+reference budgets; ambiguous pairs, linked metadata or unsafe reads remain gaps.
+A collected root appears as `kind: "action-root"` in the reference ledger.
+Missing-workflow reasons are suppressed when that standalone metadata is read,
+while unsupported runtime semantics keep the mandatory hold.
+
 ## Local action and reusable-workflow sources
 
 A workflow's literal `uses: ./path` can collect one `action.yml` or `action.yaml`
@@ -69,6 +77,14 @@ references must name a file directly under `.github/workflows`. Local `uses`
 inside composite action steps remain workspace-relative, matching workflow
 checkout semantics. Fields named `uses` inside environment or input mappings
 and text inside `run` block scalars cannot create file-read requests.
+Executable steps require the exact workflow `jobs/<job>/steps` or composite
+action `runs/steps` context. Nested data fields named `steps`, fake workflow
+jobs in action metadata, and Node-action `steps` do not create execution edges.
+Metadata roles come from initial workflow discovery, explicit standalone root
+admission or resolved local-action references. A workflow named `action.yml`
+does not gain action authority from its basename; dual-role requests stay
+unresolved. The collected `workflowFiles`/`actionFiles` ledgers preserve these
+roles separately from Node `runtimeFiles`.
 
 For JavaScript actions with a recognized `runs.using`, literal `main`, `pre` and
 `post` `.js`/`.cjs`/`.mjs` candidates are read relative to the action directory.
@@ -81,8 +97,52 @@ Docker actions can collect a literal `Dockerfile` (including names such as
 `build.Dockerfile`) as text, but no image, build context or referenced COPY/RUN
 file is fetched or executed. Unsupported runtime declarations remain explicit gaps.
 
+Composite Bash/sh steps additionally collect a narrow class of literal bundled
+script targets anchored to the captured action directory. Supported anchors are
+`$GITHUB_ACTION_PATH`, `${GITHUB_ACTION_PATH}` and `${{ github.action_path }}`;
+the scanner maps these names to captured source, never its own environment.
+GitHub documents the composite-only action path in its
+[default-variable reference](https://docs.github.com/en/actions/reference/workflows-and-actions/variables#default-environment-variables).
+The command must put the anchored path in executable position, or pass it as the
+script argument to a supported literal Bash/sh, Python or Node interpreter.
+Interpreter options/inline code remain unresolved except a literal `--` separator.
+
+The initial grammar supports direct `.sh`/`.bash`/`.py`/`.rb` targets and matching
+explicit Shell, Python and Node suffixes; Node scripts use `.js`/`.cjs`/`.mjs`.
+Unsupported suffix/interpreter pairs, custom Node suffixes and PowerShell/custom
+outer shells remain hashed unresolved references. Shell/Python/Ruby sources
+remain language-neutral or unsupported-language text; only explicit Node
+declarations/invocations populate the collector's JavaScript runtime list.
+A JS-looking suffix under Bash does not promote a script to Node analysis.
+
+Only the supported Bash/sh run grammar is inspected. Comments do not create
+references; echo/string examples, assignments, unknown commands, substitutions,
+escaping, operators, other expression contexts, unsafe/parent paths and ambiguous
+YAML abstain. The captured action directory and target suffix use a conservative
+ASCII path subset; spaces or quoting characters in that directory stay unresolved.
+Folded `run` scalars stay unresolved; ordinary scalar commands and
+literal `|` blocks use the bounded command grammar. Dynamic environment mappings,
+changed action-path bindings or
+startup/PATH overrides also remain unresolved. GitHub expression replacement is
+recognized before shell quoting; single-quoted ordinary environment variables
+are treated as literal text. Unknown GitHub contexts are rejected before shell
+comments are removed, because GitHub expands those contexts before parsing the
+script. At most 32 simple command lines, 64 words per line
+and 8,192 characters are considered. The helper does no shell parsing beyond
+this subset and never invokes an interpreter, command or target code.
+
+Collected composite source shares the unchanged 256-KiB/file, 100-file and
+4-MiB limits. It does not inherit the opt-in large Node main/pre/post allowance.
+Sensitive composite script paths, links/hard links, binary text and changed
+reads remain gaps. Unresolved composite references expose a fixed reason and
+`referenceSha256` rather than raw command text; omitted resolved targets retain
+only their hash. Imports, child processes, conditional execution and runtime
+file mutations remain unmodeled, so collection does not authorize execution or
+establish complete language behavior. Optional Jev sampling retains its existing
+source exclusions, bounds and static-verdict isolation.
+
 All target paths remain inside the canonical project root. Parent traversal,
-absolute paths, expression/expansion paths, links, special files, non-UTF-8 or
+absolute paths, other expression/expansion paths, links, special files, non-UTF-8 or
 binary text, oversized files and unstable reads are omitted with coverage reasons.
 No arbitrary directory tree is walked: only supported literal targets are read.
 The source budgets are shared with workflow collection; exhausted budgets and
