@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "contractId": "test-attribution-collector-support-v1",
+  "scope": "Mocked actual monitoring() CLI/Git API flow; internal support only, no users, live providers, credentials or external IO. Original frozen 26 classifier outcomes unchanged. Timestamp precision may be refused rather than silently rounded. A declared in-capacity response must contain the declared rows; >100 remains explicitly incomplete.",
+  "simulatedNow": "2026-11-29T21:00:00.000Z",
+  "cases": [
+    {
+      "id": "ATTR-C001",
+      "fixture": "valid",
+      "setup": {},
+      "description": "valid three independently checked Git API version responses",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      }
+    },
+    {
+      "id": "ATTR-C002",
+      "fixture": "wrong-smoke",
+      "setup": {
+        "smokeSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "description": "unreviewed smoke blob",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      }
+    },
+    {
+      "id": "ATTR-C003",
+      "fixture": "wrong-workflow",
+      "setup": {
+        "workflowSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "description": "unreviewed workflow blob",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      }
+    },
+    {
+      "id": "ATTR-C004",
+      "fixture": "wrong-command",
+      "setup": {
+        "command": "node inert.js"
+      },
+      "description": "different package live command",
+      "expected": {
+        "status": "available",
+        "requests": 0,
+        "confirmedRuns": 0,
+        "unclassifiedRuns": 1,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      }
+    },
+    {
+      "id": "ATTR-C005",
+      "fixture": "api-error",
+      "setup": {
+        "apiError": true
+      },
+      "description": "provider rejects history",
+      "expected": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "id": "ATTR-C006",
+      "fixture": "bad-history",
+      "setup": {
+        "run": {
+          "status": null
+        }
+      },
+      "description": "malformed successful metadata",
+      "expected": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "id": "ATTR-C007",
+      "fixture": "incomplete",
+      "setup": {
+        "totalCount": 101
+      },
+      "description": "history exceeds first-page capacity",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": false,
+        "classification": "known-successful-monitors-only"
+      }
+    },
+    {
+      "id": "ATTR-C008",
+      "fixture": "negative-total",
+      "setup": {
+        "totalCount": -1
+      },
+      "description": "invalid negative declared count",
+      "expected": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "id": "ATTR-C009",
+      "fixture": "smaller-total",
+      "setup": {
+        "totalCount": 0
+      },
+      "description": "declared count smaller than actual history",
+      "expected": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "id": "ATTR-C010",
+      "fixture": "missing-history",
+      "setup": {
+        "totalCount": 100
+      },
+      "description": "declared in-capacity history is missing rows",
+      "expected": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "id": "ATTR-C011",
+      "fixture": "utc-offset",
+      "setup": {
+        "run": {
+          "run_started_at": "2026-11-29T00:30:00+01:00",
+          "updated_at": "2026-11-28T23:31:00Z"
+        }
+      },
+      "description": "raw next-day offset normalizes into window",
+      "expected": {
+        "status": "available",
+        "requests": 14,
+        "confirmedRuns": 1,
+        "unclassifiedRuns": 0,
+        "complete": true,
+        "classification": "known-successful-monitors-only"
+      }
+    },
+    {
+      "id": "ATTR-C012",
+      "fixture": "fractional-backwards",
+      "setup": {
+        "run": {
+          "run_started_at": "2026-11-23T12:00:00.000000001Z",
+          "updated_at": "2026-11-23T12:00:00.000000000Z"
+        }
+      },
+      "description": "one nanosecond backwards must not count",
+      "expected": {
+        "status": "unavailable"
+      }
+    }
+  ]
+}
