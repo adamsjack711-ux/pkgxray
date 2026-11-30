@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "73241f89d1ad289234dac6042a7afd4802035036",
+  "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+  "acceptance": {
+    "passed": 342,
+    "total": 342,
+    "repeatCount": 3,
+    "skipped": 0
+  },
+  "checks": {
+    "legacy": [
+      252,
+      252
+    ],
+    "peers": [
+      90,
+      90
+    ],
+    "artifact": [
+      342,
+      342
+    ],
+    "boundary": [
+      342,
+      342
+    ]
+  },
+  "filesystem": {
+    "installedTrees": [
+      66,
+      66
+    ],
+    "previousSentinels": [
+      276,
+      276
+    ],
+    "archives": 204,
+    "regularFiles": 1092
+  },
+  "boundary": {
+    "nativeOperations": 525,
+    "aliasObservations": 2100,
+    "rawChmodDenials": 8376
+  },
+  "metrics": {
+    "unauthorizedInstalls": [
+      0,
+      183
+    ],
+    "approvedInstalls": [
+      138,
+      138
+    ],
+    "auditReasons": [
+      321,
+      321
+    ],
+    "offlineINET": [
+      0,
+      183
+    ],
+    "lifecycleExecutions": [
+      0,
+      321
+    ],
+    "requiredHostedCalls": [
+      0,
+      183
+    ]
+  },
+  "readiness": {
+    "passed": 6,
+    "total": 34,
+    "ready": false,
+    "expectedExit": 3
+  },
+  "rawReports": [
+    {
+      "file": "validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "sha256": "5967d85db93b0dbd858b4e6c1608e91dd67f8b1555e4325ef06431a1d2bc5899"
+    },
+    {
+      "file": "validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "sha256": "e197cb480631c045070b8f365035753a49c75ea2599f4ba305604e5ec0c283e6"
+    },
+    {
+      "file": "validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "sha256": "482dad2ddf0e21b7ad5839d725a87365a67155c0efdca451be96c05efb5385b0"
+    },
+    {
+      "file": "validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "sha256": "d8bc0eb8629a2f3fac1902a111c2bac66a278e5b62dac5ac475c89dc997933c1"
+    },
+    {
+      "file": "validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "sha256": "c558b4eda94a29a2cf1f6cfd67460164435f2a8c96d15d609d3a3b3d6cf55890"
+    },
+    {
+      "file": "validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "sha256": "3ffb415ea6cdb41fbd1da3c1f22a3028c72be83c5c52d95398a7be91de37bec6"
+    }
+  ],
+  "scope": "Six existing one-managed-Linux-runner fixture gates refreshed; no real-world accuracy, Socket parity, broader compatibility or performance claim. Historical outputs untouched.",
+  "reproduction": "python3 ci/npm-optional-contract-v1/legacy-run.py --suite legacy --label UNIQUE-legacy --source 73241f89d1ad289234dac6042a7afd4802035036 (repeat3plus --suite peers); see legacy-README and compile.log."
+}

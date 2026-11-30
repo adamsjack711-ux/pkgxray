@@ -1,0 +1,4697 @@
+{
+  "schemaVersion": 2,
+  "scope": "Retained inert-fixture archive/installed-byte verification; no production trust/policy reauthorization or network/audit replacement.",
+  "ready": true,
+  "passed": 342,
+  "total": 342,
+  "skipped": 0,
+  "positiveInstalledCases": {
+    "passed": 66,
+    "total": 66
+  },
+  "previousInstallCases": {
+    "passed": 276,
+    "total": 276
+  },
+  "archivesChecked": 204,
+  "regularFilesChecked": 1092,
+  "sourceSnapshots": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "reportSha256": "5967d85db93b0dbd858b4e6c1608e91dd67f8b1555e4325ef06431a1d2bc5899",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "reportSha256": "e197cb480631c045070b8f365035753a49c75ea2599f4ba305604e5ec0c283e6",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "reportSha256": "482dad2ddf0e21b7ad5839d725a87365a67155c0efdca451be96c05efb5385b0",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "reportSha256": "d8bc0eb8629a2f3fac1902a111c2bac66a278e5b62dac5ac475c89dc997933c1",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "reportSha256": "c558b4eda94a29a2cf1f6cfd67460164435f2a8c96d15d609d3a3b3d6cf55890",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "passed": true
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "reportSha256": "3ffb415ea6cdb41fbd1da3c1f22a3028c72be83c5c52d95398a7be91de37bec6",
+      "sourceBuildId": "ac673fcc7dd0d4dea4ca82c21461e4a5b31b04b54068b6afc9c51f0002f712cb",
+      "passed": true
+    }
+  ],
+  "inputErrors": [],
+  "rows": [
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-direct-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-direct-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-transitive-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-missing-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-stale-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-registry-outage",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-unsupported-source",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "prepare-unsupported-lock-v2",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-approved",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-lock-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-manifest-input-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-policy-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-receipt-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-receipt-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-manifest-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-signer-unknown",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-signer-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-trust-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-trust-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-policy-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-policy-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-incomplete-bundle",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-bundle-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-scanner-untrusted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-approval-policy-binding",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-receipt-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-archive-symlink",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-rotated-signer",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "install-direct-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "6aa3688c0126b7990d4bcd7df17bb625b7faab1d2ead645a106ce698b9c63965",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "install-direct-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "640532cee01eddc7c6e56dbd8f0ca0e758ffc5aa43a1d01074e9fce46e5d4914",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "install-transitive-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a51f7d9bbdad2905223aa65b9588c3861ffed2f05104e1be514fa8e1f99e7d94",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "c37b883a65def2af81905986a7081995c4db3f3880d884f468f17c8459440e79",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "install-failure-preserves-previous",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "install-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "build-approved-offline",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d950500abd44e3e29b7ebea4ac6d7edcd19422f7655ab4bffa721dbf10820d33",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "build-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "build-denied-input",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-off",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-on",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-unavailable",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-timeout",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-unsupported-claim",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-bad-citation",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-off",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b6657661b256ad074364037a59d29ae496698aafcf1d1cb92781d432e9a6ca09",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-on",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "507913e7e43ef711bb45ce3b7825b55368fb2c7f0767b2513e464925c614c919",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-unavailable",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "0dfa1b65567cc93f561436b21da47f4e101c4f0308deed5a46febf6df2c27f43",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-timeout",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "8098292d37aee3df0c5932a9be08958daaf5311e00b09d71f14c5e85b1ab4b35",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-malformed",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "807e6bc209abe902a09ee2b1f3788600f4a5bb28509773aff2d99ba65a6e27ed",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-unsupported-claim",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "f666d192195c64b441f948f5ba7cd23e8195a9fed2b5e00d8004703571a32131",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "jev-install-parity-bad-citation",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "beda69215fe1276d367380cef8009766ef22f908f88daf06512bbf4a0ba502a2",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-bundle-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "verify-bundle-revoked-reformatted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-caret",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-tilde",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-x-range",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-comparators",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-union",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-hyphen",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-prerelease-floor",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-wildcard",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-direct-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-transitive-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-dist-tag",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-alias",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-root-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-archive-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "range-peer-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-prepare",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-verify",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-install",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b7e0b48ff81efc83d928cf01b1d2e3a841dd015e748770d60e32e23979c3545f",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-build",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d2f3dc71bc78829fe33ddab02474de7b5519299343516cdb6612013ba28b4dff",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-install-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "bbba9525fafddedf30292685f24112dbb7bb5ce4e108066c2fab3c097b4e6996",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-build-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-1-legacy/results.json",
+      "id": "cli-install-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-ordinary-policy-opt-in",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-prepare-root",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-prepare-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-prepare-scoped",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-prepare-nested",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-prepare-cyclic",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-root",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "930dce72d2c32bb5916a4140c57a433caf2443e58945cb26c4fc76f8e248dcd3",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "8e16f7f6e952d4c0df2dede72a2329f6c7701bfd302934fff9123078d512ec1b",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-scoped",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "81e3abd881b8c98603cdd48dadf048fd4201846811ee5a0966ed3a8edc9ef4b5",
+      "archives": [
+        {
+          "location": "node_modules/@fixture/host",
+          "archiveSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-nested",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "8e7e5f9d218d18ee03118402c0f5d056c3bef64e8036e32182c67679620e8962",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-middle",
+          "archiveSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-cyclic",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b43c2b94c93477d53f40a1b10c95a8ee63d7038c8b73ffc1668598d4c9e6e6b6",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b69a51010828222f1671a59065dedcbacec87612c69488924478d57339d419f2",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-build-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e19358147016aed40488e91a5e45a249415b702bd7790939111ea960daa5d686",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-legacy-policy-refuses",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-incompatible",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-nearest-shadow",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-private-child",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-optional",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-workspace",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-platform",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-archive-lock-metadata-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-verify-remove-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-verify-unknown-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-install-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-1-peers/results.json",
+      "id": "peer-refuse-orphan",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-direct-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-direct-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-transitive-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-missing-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-stale-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-registry-outage",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-unsupported-source",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "prepare-unsupported-lock-v2",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-approved",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-lock-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-manifest-input-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-policy-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-receipt-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-receipt-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-manifest-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-signer-unknown",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-signer-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-trust-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-trust-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-policy-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-policy-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-incomplete-bundle",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-bundle-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-scanner-untrusted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-approval-policy-binding",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-receipt-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-archive-symlink",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-rotated-signer",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "install-direct-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "acff611a5b997330571cfeb10e3f7812a3d83433f6f9cab8dcd252ec0afd483d",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "install-direct-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "17f2e39ae9d8f4bb2c9434d667d56f2ac3c33997e415b57078befc98f21c2642",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "install-transitive-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b9dfab3b36c4cfb5a96f8ef36457202dd3b186d5e501db5b6fdc1eb8e4e5e514",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "fb2441b8806caaaec9e449a999c6ff40962ad57417c41a706badd84f494df6a1",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "install-failure-preserves-previous",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "install-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "build-approved-offline",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "f4f295447a1628eea152d6fcf3c5a64b115630935067a1f64621b1c488fbd73c",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "build-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "build-denied-input",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-off",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-on",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-unavailable",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-timeout",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-unsupported-claim",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-bad-citation",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-off",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "7d7cd74ecc04e78fec92c595593669f0dd6aefcbfdb534b78b336ffc020c7ded",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-on",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d1cff51e818765d2e38747b0913a5b9d94009c5408c5927d28e8df831acdb4fc",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-unavailable",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d98ab899e8dac3b3c92bfe7ab814b4959509e2ce60062a4123d7a63ef10b74e0",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-timeout",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "98b80454f8e46665db7ba5c3430ef91d29a69eed648ba5bf2cc9eb9d4958d321",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-malformed",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "7ca3ff46594646fa17bde28a6944093ff12c5b1c4b199939aedcfa2b6304cd89",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-unsupported-claim",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "cec6304a5e0dd760a860281191d802e513c3946de27bdd997beecb180bda9fbc",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "jev-install-parity-bad-citation",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "94f797fe37fe2dfad1639ae33598a0b79db63e2492f84153271f3b18ceb74e9b",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-bundle-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "verify-bundle-revoked-reformatted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-caret",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-tilde",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-x-range",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-comparators",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-union",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-hyphen",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-prerelease-floor",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-wildcard",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-direct-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-transitive-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-dist-tag",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-alias",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-root-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-archive-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "range-peer-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-prepare",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-verify",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-install",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "55cd7a06de576b4ef6e24d93cfd506a4b46f17a2bcbc46815952727cfeae4725",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-build",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "55904a4c0d12ae4a68754559ca939450959a2f07f9d7e7206503ba13b5906247",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-install-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "7343453657f1ef75e840c2553a54fd23029de79bfb1b1a8e8bbcf34ddbc899ed",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-build-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-2-legacy/results.json",
+      "id": "cli-install-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-ordinary-policy-opt-in",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-prepare-root",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-prepare-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-prepare-scoped",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-prepare-nested",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-prepare-cyclic",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-root",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "d541769db06076fee7cc41bd665ce9c097c502f6490e53b682c9c974d08f5bde",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e9fed580a12cde08064c4a6e7da230f74380999928eca08efcf665dc6e775930",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-scoped",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "7fcf57279c8cdc9deb35ade5c5484b17f7fbaa2a43c05c6e37b4e5a0a4572d0a",
+      "archives": [
+        {
+          "location": "node_modules/@fixture/host",
+          "archiveSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-nested",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "4fda7bdb5e9b7e925c6248b10d3855fce6880c460643cfb37d2395dd23b14895",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-middle",
+          "archiveSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-cyclic",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "bc55ebf391b211127a0dfae487ab80af7cc2e4fedeeff34f034da132ea8f5ac4",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e6b1888506fa2cbc75cd62691917a823fc6adca7fbf78dacd1549b39f8033182",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-build-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a67d117f8528d9e7b573257e5df51885aa5decd2aee51682dd04014f54accd5e",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-legacy-policy-refuses",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-incompatible",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-nearest-shadow",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-private-child",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-optional",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-workspace",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-platform",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-archive-lock-metadata-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-verify-remove-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-verify-unknown-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-install-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-2-peers/results.json",
+      "id": "peer-refuse-orphan",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-direct-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-direct-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-transitive-clean",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-missing-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-stale-evidence",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-registry-outage",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-unsupported-source",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "prepare-unsupported-lock-v2",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-approved",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-lock-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-manifest-input-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-policy-change",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-receipt-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-receipt-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-manifest-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-signer-unknown",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-signer-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-trust-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-trust-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-policy-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-policy-stale",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-incomplete-bundle",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-bundle-expired",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-scanner-untrusted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-approval-policy-binding",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-receipt-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-archive-symlink",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-rotated-signer",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "install-direct-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "c01e551e23f5fe1d1cf13673ede85002526785f09e1ceef6c058ce32297dd802",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "install-direct-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "2835fd52356d2bc24a266a15f83ccb3f0e3670a3b2d9fd100c4de51d170b6760",
+      "archives": [
+        {
+          "location": "node_modules/fixture-direct",
+          "archiveSha256": "71daf4f935b21fe9b609d4ae0045d17e9f1c07e37ca7335d9a921cb6e6ea1307",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 1,
+      "regularFilesChecked": 4,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "install-transitive-clean",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "8cdfa00b1ec868003fda5556454dece092ef11a447a0a4cbe518a9ef7bcfe578",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "3b43d7d0e010e7b10782e4f9c308efc9cc1ae9b315cce95fb17432932ee32f04",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "install-failure-preserves-previous",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "install-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "build-approved-offline",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "b468c73345f04fe6e1b458b09a2ba39882aa7b6c05fb1ccf1c637af98cba21f1",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "build-bundle-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "build-denied-input",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-off",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-on",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-unavailable",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-timeout",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-unsupported-claim",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-bad-citation",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-off",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "00f2db04ec968119266b3022c30b8d3e05c2cbb5be1c2d341c5e457208b8b6b4",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-on",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "2591f77f40b250829fe6a1f633434f6cee820f396604700fda3bd1547e25ec27",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-unavailable",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "fbde6231d2fdac47670c5684cc53f62e1ac3a9f6b153b313950f6b71e0f1caf4",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-timeout",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "74f266d203b76df1929f2c2df2916219a1c008b75a2f7ddd6c22f9738550370e",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-malformed",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "3f86f36cca80c80a4d31fffe6329953d71928886fa4fe7ad164dfbf554c38ce7",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-unsupported-claim",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "f599cfaaf2b5e2650b260a43e7b2a71ac308b204d80ebeec549a28a50765f240",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "jev-install-parity-bad-citation",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "63f35816f19c76933a0771f7cecdfd3ba2d4438273652cb2533888aff1412fcc",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-bundle-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "verify-bundle-revoked-reformatted",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-caret",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-tilde",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-x-range",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-comparators",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-union",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-hyphen",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-prerelease-floor",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-wildcard",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-direct-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-transitive-outside",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-malformed",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-dist-tag",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-alias",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-root-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-archive-lock-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-denied-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "range-peer-unsupported",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-prepare",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-verify",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-install",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e7567049f86d8a8550162992f9447358ccaa32c5169e5bccab153b0a6a792b06",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-build",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "9b308ee4cb5e0121f6d42f22639ad9e033a603b1e3d4694e13a147be4b72ebc3",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-install-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "5a6e1f1842d84154e54063b2dd6b3e8da4b8d838a515166edf2a1245619ea893",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "038c047ae50176ad25b43401cbe815307d1862c77922e6ed8ee7f3c7817d1bfe",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "58689426a4d7557b57a80780be0083e1e4c94fa94f894290151eeee94f67a3d9",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-build-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/npm-bundle-pilot-v1/v2-engineering-candidate-3-legacy/results.json",
+      "id": "cli-install-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-ordinary-policy-opt-in",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-prepare-root",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-prepare-transitive",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-prepare-scoped",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-prepare-nested",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-prepare-cyclic",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-prepare-transitive-warm",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-root",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "37005f1e89617e9780d9994c2c477b2314014d6a0dde7994669a09c8ef660259",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 3,
+      "regularFilesChecked": 12,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "ab0d1423fdf0042909b4cfb36f91857e59bab804b1e098df8ddd1f14028e36df",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-scoped",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a9542653ae641e3cf372682b226ba4c4ea467af0363f011aaab3d3dccb22f234",
+      "archives": [
+        {
+          "location": "node_modules/@fixture/host",
+          "archiveSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-nested",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "a839513a10dba77675829f555644532474a0a80b80f473b6551f2780fe87e4b9",
+      "archives": [
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent/node_modules/fixture-middle",
+          "archiveSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-cyclic",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "e7cfc5ccdb99b043d87b1e5c07d4337a0f60ed000e5604c1236d0855f78fbfe4",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-transitive-warm",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "972b8e67e9493ffa7223bfee20c6937c38a52ddc5459922ba4e574551bec8e12",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-build-transitive",
+      "expectedTree": "approved-bytes",
+      "reason": "ARTIFACT_BYTES_VERIFIED",
+      "manifestFileSha256": "abc23b61965a020033922118fa81e3e3a4abab9fa2d27197bbb16bf5a9e45be8",
+      "archives": [
+        {
+          "location": "node_modules/fixture-host",
+          "archiveSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-leaf",
+          "archiveSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-middle",
+          "archiveSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b",
+          "regularFiles": 4
+        },
+        {
+          "location": "node_modules/fixture-parent",
+          "archiveSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b",
+          "regularFiles": 4
+        }
+      ],
+      "archivesChecked": 4,
+      "regularFilesChecked": 16,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-legacy-policy-refuses",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-incompatible",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-nearest-shadow",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-private-child",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-optional",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-workspace",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-platform",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-archive-lock-metadata-mismatch",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-verify-remove-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-verify-unknown-capability",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-verify-signature-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-verify-receipt-revoked",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-archive-missing",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-install-archive-altered",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    },
+    {
+      "report": "/Users/jackadamslovell/Documents/pkgxray-2.0-engineering-evidence/validation/v2-bundle-portability/v2-engineering-candidate-3-peers/results.json",
+      "id": "peer-refuse-orphan",
+      "expectedTree": "previous-install-unchanged",
+      "reason": "PREVIOUS_INSTALL_VERIFIED",
+      "archivesChecked": 0,
+      "regularFilesChecked": 1,
+      "passed": true,
+      "skipped": false
+    }
+  ]
+}
