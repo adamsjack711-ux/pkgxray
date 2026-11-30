@@ -11,7 +11,8 @@ test("frozen authored Jev coverage and upstream disclosure cases remain advisory
   });
   assert.equal(child.status, 0, child.stderr || child.stdout);
   const report = JSON.parse(fs.readFileSync(output, "utf8"));
-  assert.equal(report.original54Passed, 54); assert.equal(report.passed, 70); assert.equal(report.total, 70);
+  assert.equal(report.original70Passed, 70); assert.equal(report.sinkVariantsPassed, 5);
+  assert.equal(report.original54Passed, 54); assert.equal(report.passed, 75); assert.equal(report.total, 75);
   assert.equal(report.skipped, 0); assert.equal(report.actualProviderRequests, 0); assert.equal(report.actualKeyFileReads, 0);
   assert.equal(report.liveQualityMeasured, false);
 });

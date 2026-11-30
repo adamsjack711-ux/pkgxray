@@ -3,6 +3,8 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const { isPromise } = require("node:util").types;
+const advicePromiseThen = Promise.prototype.then;
 const artifact = require("./artifact");
 const npmRange = require("./npm-range");
 const { validateLock, installProject, installEnvironment, compositionInputs } = require("./install");
@@ -12,6 +14,17 @@ const { reviewIdentity } = require("./review");
 const { runCapture } = require("./bounded-process");
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const fail = (reason, digest) => { const e = new Error(reason); e.reason = reason; if (digest) e.artifactDigest = digest; throw e; };
+function emitAdvice(options, advisory) {
+  // The operator's output sink is not installation authority. Invoke once,
+  // contain synchronous errors and observe native Promise rejection without
+  // waiting for it or touching arbitrary returned then/catch getters.
+  try {
+    const sink = options.onAdvice;
+    if (typeof sink !== "function") return;
+    const pending = sink(advisory);
+    if (isPromise(pending)) advicePromiseThen.call(pending, undefined, () => {});
+  } catch {}
+}
 function canonical(value) {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
   if (value && typeof value === "object") return `{${Object.keys(value).sort().map(k => `${JSON.stringify(k)}:${canonical(value[k])}`).join(",")}}`;
@@ -249,13 +262,14 @@ async function prepare(options) {
       // Advisory executes only after deterministic approval; its result is never
       // signed or used by any authorization branch.
       if (options.jev) {
+        let advisory;
         try {
           const input = await require("./bundle-advice-source").collectAdviceSource(scan);
-          const result = await require("./bundle-advice").advice(input, scan.report || {}, { ...options.jevOptions, optIn: true });
-          options.onAdvice?.(result);
-        } catch { options.onAdvice?.({ reason: "ADVISORY_ONLY", advisoryOnly: true, status: "unavailable",
+          advisory = await require("./bundle-advice").advice(input, scan.report || {}, { ...options.jevOptions, optIn: true });
+        } catch { advisory = { reason: "ADVISORY_ONLY", advisoryOnly: true, status: "unavailable",
           scope: { kind: "bundle-prefilter", packageCoverageComplete: false, inventoryAccounting: "unavailable" },
-          selection: { state: "unavailable", packageCoverageComplete: false, completedSelection: false, sensitiveDetectionComplete: false } }); }
+          selection: { state: "unavailable", packageCoverageComplete: false, completedSelection: false, sensitiveDetectionComplete: false } }; }
+        emitAdvice(options, advisory);
       }
       await fs.copyFile(`${scan.stagedPath}.tgz`, path.join(output, "archives", `${d.archiveSha256}.tgz`));
       dependencies.push(d);
