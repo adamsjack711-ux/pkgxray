@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "contractId": "citation-origin-controls-v1.4",
+  "frozenBeforeCorrectiveSourceEdits": true,
+  "originalControlsUnchanged": true,
+  "scope": "Observed returned/prototype helper object escape, static source only; no execution or detection-label change",
+  "cases": [
+    {
+      "id": "ORIGIN-BUFFER-PROTOTYPE-ESCAPE",
+      "source": "const p=Buffer.prototype; p.toString=()=> 'benign'; Buffer.from('Ly5zc2gvaWRfcnNh','base64').toString()",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-RETURNED-BUFFER-ESCAPE",
+      "source": "const p=Object.getPrototypeOf(Buffer.from('','base64')); p.toString=()=> 'benign'; Buffer.from('Ly5zc2gvaWRfcnNh','base64').toString()",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    }
+  ]
+}
