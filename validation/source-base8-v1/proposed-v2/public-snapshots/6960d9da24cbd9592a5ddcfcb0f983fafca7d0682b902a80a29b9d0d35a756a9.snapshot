@@ -1,0 +1,34 @@
+3088 3116 0:690 / / ro,relatime - overlay overlay rw,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/77587/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1488/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1485/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1484/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1480/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/1477/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/234/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/233/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/232/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/231/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/230/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/77588/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/77588/work,nouserxattr
+3090 3088 0:192 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw
+3113 3088 0:204 / /dev rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+5202 3113 0:687 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,gid=5,mode=620,ptmxmode=666
+5269 3088 0:692 / /sys ro,nosuid,nodev,noexec,relatime - sysfs sysfs ro
+5272 5269 0:30 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime - cgroup2 cgroup rw,nsdelegate,memory_recursiveprot
+5284 3113 0:709 / /dev/mqueue rw,nosuid,nodev,noexec,relatime - mqueue mqueue rw
+5285 3113 0:707 / /dev/shm rw,nosuid,nodev,noexec,relatime - tmpfs shm rw,size=65536k,inode64
+5286 3088 0:711 / /tmp rw,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,size=262144k,inode64
+5287 3088 0:38 /.cache/pkgxray-bundle-pilot/citation-source-2-legacy-6exq5dz6/registry /registry rw,relatime - virtiofs lima-1b321cfced8114ab rw
+5288 3088 0:38 /Documents/pkgxray-2.0-engineering-evidence/ci/npm-bundle-v1 /suite ro,relatime - virtiofs lima-1b321cfced8114ab rw
+5289 3088 0:38 /.cache/pkgxray-bundle-pilot/citation-source-2-legacy-6exq5dz6/scanner /scanner ro,relatime - virtiofs lima-1b321cfced8114ab rw
+5290 3088 0:38 /.cache/pkgxray-bundle-pilot/citation-source-2-legacy-6exq5dz6/public /control ro,relatime - virtiofs lima-1b321cfced8114ab rw
+5291 3088 253:17 /docker/volumes/pkgxray-legacy-operator-db1edf40b3824ba999c2cffdb671adff/_data /operator ro,relatime master:138 - ext4 /dev/vdb1 rw
+5292 3088 0:38 /Documents/pkgxray-2.0-engineering-evidence/ci/npm-optional-contract-v1 /legacy ro,relatime - virtiofs lima-1b321cfced8114ab rw
+5293 3088 0:38 /.cache/pkgxray-bundle-pilot/citation-source-2-legacy-6exq5dz6/prepare-stale-evidence /work rw,relatime - virtiofs lima-1b321cfced8114ab rw
+5294 3088 0:38 /.cache/pkgxray-bundle-pilot/citation-source-2-legacy-6exq5dz6/prepare-stale-evidence/home /home/node rw,relatime - virtiofs lima-1b321cfced8114ab rw
+5295 5293 253:17 /docker/volumes/pkgxray-legacy-operator-db1edf40b3824ba999c2cffdb671adff/_data /work/operator ro,relatime master:138 - ext4 /dev/vdb1 rw
+5296 3088 253:17 /docker/containers/5a0658b4b4eff703f9383242154764514381fbf3074d727a5d4aa3ec125d594c/resolv.conf /etc/resolv.conf ro,relatime - ext4 /dev/vdb1 rw
+5297 3088 253:17 /docker/containers/5a0658b4b4eff703f9383242154764514381fbf3074d727a5d4aa3ec125d594c/hostname /etc/hostname ro,relatime - ext4 /dev/vdb1 rw
+5300 3088 253:17 /docker/containers/5a0658b4b4eff703f9383242154764514381fbf3074d727a5d4aa3ec125d594c/hosts /etc/hosts ro,relatime - ext4 /dev/vdb1 rw
+3127 3090 0:192 /bus /proc/bus ro,nosuid,nodev,noexec,relatime - proc proc rw
+3128 3090 0:192 /fs /proc/fs ro,nosuid,nodev,noexec,relatime - proc proc rw
+3129 3090 0:192 /irq /proc/irq ro,nosuid,nodev,noexec,relatime - proc proc rw
+3130 3090 0:192 /sys /proc/sys ro,nosuid,nodev,noexec,relatime - proc proc rw
+3131 3090 0:192 /sysrq-trigger /proc/sysrq-trigger ro,nosuid,nodev,noexec,relatime - proc proc rw
+3132 3090 0:712 / /proc/acpi ro,relatime - tmpfs tmpfs ro,inode64
+3133 3090 0:204 /null /proc/interrupts rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+3134 3090 0:204 /null /proc/kcore rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+3135 3090 0:204 /null /proc/keys rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+3136 3090 0:204 /null /proc/latency_stats rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+3137 3090 0:713 / /proc/scsi ro,relatime - tmpfs tmpfs ro,inode64
+3138 3090 0:204 /null /proc/timer_list rw,nosuid - tmpfs tmpfs rw,size=65536k,mode=755,inode64
+3139 5269 0:714 / /sys/firmware ro,relatime - tmpfs tmpfs ro,inode64

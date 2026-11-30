@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "Implementation-only synthetic/copied controls and actual zero-attempt refusal; no performance measurement",
+  "implementationManifestSha256": "78ae72ee64fa015d29d714fc90e394a958fd89af8a4ad90f479de2cd32cdcc00",
+  "sourceCommit": "6df838a5ecf7c8c929739b4a559f69bcae159676",
+  "selectedFutureCandidateCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "selectedFutureCandidateBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "performanceEvidence": false,
+  "actualTimedAttempts": 0,
+  "eligibleWindows": 0,
+  "vmChanges": 0,
+  "rows": [
+    {
+      "name": "controls",
+      "command": [
+        "python3",
+        "ci/npm-performance-controlled-v1/test-controls.py"
+      ],
+      "startedAt": "2026-11-30T03:08:25.044334+00:00",
+      "completedAt": "2026-11-30T03:08:25.224957+00:00",
+      "exit": 0,
+      "stdoutSha256": "4a07c36d772d9373c875297f1e768100e5faab7105149838d8a3357708032b19",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "manifest-controls",
+      "command": [
+        "python3",
+        "ci/npm-performance-controlled-v1/test-manifest.py"
+      ],
+      "startedAt": "2026-11-30T03:08:25.225604+00:00",
+      "completedAt": "2026-11-30T03:08:25.615236+00:00",
+      "exit": 0,
+      "stdoutSha256": "b56bd09653953992a21f967f0600bf0b609f66fc3d5cbf1a1827a635ffc79a41",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "live-refusal",
+      "command": [
+        "python3",
+        "ci/npm-performance-controlled-v1/run.py"
+      ],
+      "startedAt": "2026-11-30T03:08:25.615695+00:00",
+      "completedAt": "2026-11-30T03:08:25.653255+00:00",
+      "exit": 3,
+      "stdoutSha256": "cbd2f771c14654d81168b611eb2f2c637e8bdab9bc3af8b0defc1c20e767740f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

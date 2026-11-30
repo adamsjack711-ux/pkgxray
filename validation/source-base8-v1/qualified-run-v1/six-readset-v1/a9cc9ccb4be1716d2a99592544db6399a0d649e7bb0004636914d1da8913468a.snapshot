@@ -1,0 +1,83 @@
+{
+  "name": "pkgxray",
+  "version": "1.5.1",
+  "mcpName": "io.github.adamsjack711-ux/pkgxray",
+  "description": "pkgxray \u2014 pre-install security for npm packages, MCP servers, and AI agents. Local static analysis with a bundled JavaScript parser and cited SAFE, REVIEW, or BLOCK verdicts.",
+  "license": "MIT",
+  "author": "Jack Adams-Lovell",
+  "type": "commonjs",
+  "bin": {
+    "pkgxray": "./bin/audit.js",
+    "pkgxray-mcp": "./bin/mcp-server.js",
+    "pkgxray-cache": "./bin/pkgxray-cache.js",
+    "pkgxray-compose": "./bin/compose.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "services/resolver-worker/container/runner.mjs",
+    "services/resolver-worker/container/vm-probes.mjs",
+    "services/local-vm/Dockerfile",
+    "services/local-vm/vm-init",
+    "services/local-vm/guest.mjs",
+    "services/local-vm/build.cjs",
+    "server.json",
+    "README.md",
+    "LICENSE",
+    "components/compose/src/",
+    "components/compose/bin/",
+    "components/compose/package.json",
+    "components/compose/LICENSE",
+    "docs/npm-bundles.md"
+  ],
+  "scripts": {
+    "build:browser": "node ./scripts/build-browser-extension.js",
+    "build:website-scanner": "node ./scripts/build-website-scanner.mjs",
+    "lint": "node ./scripts/lint.js",
+    "test": "node ./scripts/run-tests.js",
+    "test:docs": "node --test ./test/docs-smoke.test.js",
+    "test:vm:unit": "node --test test/local-vm-sandbox.test.js test/vm-mcp.test.js services/resolver-worker/test/runner-security.test.mjs",
+    "test:vm": "node services/local-vm/test-smoke.mjs",
+    "build:vm": "node services/local-vm/build.cjs",
+    "benchmark": "node ./benchmark/run.js",
+    "validate:external": "node ./scripts/validate-external-corpus.js",
+    "validate:website": "node ./website/stats/build.mjs && node ./website/validate.mjs",
+    "audit:evidence": "node ./bin/audit.js",
+    "mcp": "node ./bin/mcp-server.js",
+    "cache": "node ./bin/pkgxray-cache.js",
+    "verify:netns": "node ./scripts/verify-netns-confinement.js",
+    "benchmark:adversarial": "node ./benchmark/adversarial/run.js",
+    "benchmark:holdout": "node ./benchmark/adversarial/run.js --holdout",
+    "benchmark:team": "node ./benchmark/team-latency.js",
+    "benchmark:mcp-load": "node ./benchmark/mcp-load.js",
+    "test:compose": "node scripts/run-tests.js --compose",
+    "demo:compose": "node components/compose/examples/together.mjs ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamsjack711-ux/pkgxray.git"
+  },
+  "homepage": "https://pkgxray.ca/",
+  "bugs": {
+    "url": "https://github.com/adamsjack711-ux/pkgxray/issues"
+  },
+  "keywords": [
+    "ai-agent-security",
+    "mcp",
+    "mcp-security",
+    "model-context-protocol",
+    "security",
+    "npm-security",
+    "package-security",
+    "package-scanner",
+    "pre-install",
+    "static-analysis",
+    "supply-chain",
+    "supply-chain-security",
+    "npm-audit",
+    "agent-extension"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,3623 @@
+{
+  "mutant": null,
+  "sourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+  "sourceBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+  "regressionsSha256": "53dd58fc9465d09246066afe200314106c53a111be69c18b45745b2b328065c8",
+  "matrixSha256": "f4cee37291603c38aabd69186c5078d844d6908a3a857ab6048d865b8f1a444d",
+  "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "workRoot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk",
+  "rows": [
+    {
+      "id": "peer-ordinary-policy-opt-in",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 3,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 640.255832,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "0f50b9a620a59ed865e526ea62d741aa08c648829e088dfc5a027361701dacc8",
+        "bundleSha256": "8825a6ac410c238b7851b1001ab8755041f880040b6a02cba54c750fdb3e7610",
+        "bundleFileSha256": "0daa10e410637c351331fdeadf320c83b1d71b032a1b0bfc6ea8c33b2f2a5e65",
+        "artifactSha256": "8825a6ac410c238b7851b1001ab8755041f880040b6a02cba54c750fdb3e7610",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:16.995Z"
+      },
+      "stderr": "",
+      "bundleBytes": 6779,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-prepare-root",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 3,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 691.539089,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "a174f6473a2394c4f26c0cbc7417bb5a31e293edd8506e2a1d85fbd24c600420",
+        "bundleSha256": "7c59725db24c89ba9bd2788e3c94b2928441632013032365a0fb57d6b986d65b",
+        "bundleFileSha256": "4097064439738aa03162efe4cd059cb4a7acb62ca05b384d274e370b2c8e9d6f",
+        "artifactSha256": "7c59725db24c89ba9bd2788e3c94b2928441632013032365a0fb57d6b986d65b",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:19.800Z"
+      },
+      "stderr": "",
+      "bundleBytes": 6779,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-prepare-transitive",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 4,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 718.733445,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "5598be7089d2f93c6dec73b5f7afabdbbe5c0e5ac77d9906fea0f78e17b662e4",
+        "bundleFileSha256": "cfe0207ab7a5f8b293b2208a9bcb56dea8e59b07c48d640011098b9ed741b80b",
+        "artifactSha256": "5598be7089d2f93c6dec73b5f7afabdbbe5c0e5ac77d9906fea0f78e17b662e4",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:22.554Z"
+      },
+      "stderr": "",
+      "bundleBytes": 8747,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-prepare-scoped",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/@fixture/host/-/host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 4,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 750.4025,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "911f0c5075429e50a99fe0f3db918a627ba354ae814b71e8edf3f16d27613d08",
+        "bundleSha256": "48dafcb95b0041f21d7b5b60dc41103f416dbc7c2bb9f2d520ff5c978b84c9d9",
+        "bundleFileSha256": "245279567391a9dadf1bf7e7fef470a39771af6c346cab23ddd1e3a52cbc59b9",
+        "artifactSha256": "48dafcb95b0041f21d7b5b60dc41103f416dbc7c2bb9f2d520ff5c978b84c9d9",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:25.275Z"
+      },
+      "stderr": "",
+      "bundleBytes": 8747,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-prepare-nested",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 4,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 706.197568,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "61ee7c19d812ce1c0894178014c4150cffc61c2ff33ce37f0616ea870bbf7295",
+        "bundleSha256": "2f0038bc0100bbbffca1a4da470fac3ddcbeeaa708f291806a6caa046c15f484",
+        "bundleFileSha256": "e036c43ba431130bc9b95132a3ba3253ad44a4717ab48a7f06d688aafa40b3ac",
+        "artifactSha256": "2f0038bc0100bbbffca1a4da470fac3ddcbeeaa708f291806a6caa046c15f484",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:27.956Z"
+      },
+      "stderr": "",
+      "bundleBytes": 8803,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-prepare-cyclic",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 4,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 723.080243,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "ece12ffb718cd71c73d0708c6df52b472559134d94691cfda122ca21936f17f7",
+        "bundleSha256": "fc9c502d0b8de6d846f1eaa75cabefadfc40774019b124dc312449045505e054",
+        "bundleFileSha256": "acbe903de3ff85721610abee8e8599f5f3fcc10dedae183a70248e982484722d",
+        "artifactSha256": "fc9c502d0b8de6d846f1eaa75cabefadfc40774019b124dc312449045505e054",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:30.680Z"
+      },
+      "stderr": "",
+      "bundleBytes": 8770,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-prepare-transitive-warm",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 0,
+      "actualReason": "PREPARE_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 4,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 742.684867,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "allow",
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "7b8f88b77d5af91c058e884e95be2fb73d40eaaedbb14849b3a2f6a6bf8ec45a",
+        "bundleFileSha256": "71f3009b0bff44a1903f398fe801ef5b69bd35d6d885d111b52f6c07a4cab2d9",
+        "artifactSha256": "7b8f88b77d5af91c058e884e95be2fb73d40eaaedbb14849b3a2f6a6bf8ec45a",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_APPROVED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:33.406Z"
+      },
+      "stderr": "",
+      "bundleBytes": 8747,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-root",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1424.618229,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "a174f6473a2394c4f26c0cbc7417bb5a31e293edd8506e2a1d85fbd24c600420",
+        "bundleSha256": "9fa1a01e95decd276c8387044ec9f672251e5c40fe53d75ed44bb982efb6145b",
+        "bundleFileSha256": "67e53212d36afaf62a972ab5849028d47cf22d40e89d4ea11883294917a2bde4",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "a174f6473a2394c4f26c0cbc7417bb5a31e293edd8506e2a1d85fbd24c600420",
+        "bundleSha256": "9fa1a01e95decd276c8387044ec9f672251e5c40fe53d75ed44bb982efb6145b",
+        "bundleFileSha256": "a7b9a719f9de60a665ad61dc3ca3ac84bb62d41ebf052c26f76af7244b3e6dcd",
+        "installed": 3,
+        "artifactSha256": "9fa1a01e95decd276c8387044ec9f672251e5c40fe53d75ed44bb982efb6145b",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "9fa1a01e95decd276c8387044ec9f672251e5c40fe53d75ed44bb982efb6145b",
+            "inputSha256": "a174f6473a2394c4f26c0cbc7417bb5a31e293edd8506e2a1d85fbd24c600420"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:38.187Z"
+      },
+      "stderr": "",
+      "bundleBytes": 5581,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-transitive",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1473.028051,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "d036c9a1c04a06354c704c317ab4542b89a6993cb0017f4ab4a75cbbdbfba82e",
+        "bundleFileSha256": "cd4629a6c52c711193f73cad27166c20c64058ac5754ed96fa42748353413d77",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "d036c9a1c04a06354c704c317ab4542b89a6993cb0017f4ab4a75cbbdbfba82e",
+        "bundleFileSha256": "1791aaca09b334b086c5badeeccf366ba31d0b1237a5510c2974c0985704ade1",
+        "installed": 4,
+        "artifactSha256": "d036c9a1c04a06354c704c317ab4542b89a6993cb0017f4ab4a75cbbdbfba82e",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "d036c9a1c04a06354c704c317ab4542b89a6993cb0017f4ab4a75cbbdbfba82e",
+            "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:43.232Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-scoped",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/@fixture/host/-/host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1451.897577,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "911f0c5075429e50a99fe0f3db918a627ba354ae814b71e8edf3f16d27613d08",
+        "bundleSha256": "c93c40c0fd24cb4fc67153fb10bc14ddf584e5eedf09575451f35515a707b7ea",
+        "bundleFileSha256": "b353b2835d370fbee02ad7fc248737c61feba73dfe8608de5f53764674e1527a",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "911f0c5075429e50a99fe0f3db918a627ba354ae814b71e8edf3f16d27613d08",
+        "bundleSha256": "c93c40c0fd24cb4fc67153fb10bc14ddf584e5eedf09575451f35515a707b7ea",
+        "bundleFileSha256": "cfea9928949ee86fca873a56021e9e5f67e367b000453e231789fbe89f213061",
+        "installed": 4,
+        "artifactSha256": "c93c40c0fd24cb4fc67153fb10bc14ddf584e5eedf09575451f35515a707b7ea",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "3b779a34f31ec54ab92c3566dc269163d3c46d35df20fc740e38b4f96c08d8ff"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "c19d6c9c7b82fad52fbdc6ae2898212ffcd4fc4d5a625bedca0bc9eefbec0393"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "c93c40c0fd24cb4fc67153fb10bc14ddf584e5eedf09575451f35515a707b7ea",
+            "inputSha256": "911f0c5075429e50a99fe0f3db918a627ba354ae814b71e8edf3f16d27613d08"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:48.075Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-nested",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1439.017874,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "61ee7c19d812ce1c0894178014c4150cffc61c2ff33ce37f0616ea870bbf7295",
+        "bundleSha256": "6bcdd6c60e1860373c76a941108f5289d74a251ab7994be3215a3686fd2a7d5e",
+        "bundleFileSha256": "6da0b96128864129b93aa50617d02e18b9436447c08cebdee4ca7e1c42d03a66",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "61ee7c19d812ce1c0894178014c4150cffc61c2ff33ce37f0616ea870bbf7295",
+        "bundleSha256": "6bcdd6c60e1860373c76a941108f5289d74a251ab7994be3215a3686fd2a7d5e",
+        "bundleFileSha256": "908e8f1e473a8facee2025de6001c71dc0b3d1efbd9e1f203148aaf294b1f45a",
+        "installed": 4,
+        "artifactSha256": "6bcdd6c60e1860373c76a941108f5289d74a251ab7994be3215a3686fd2a7d5e",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "bee2e9ed88f89213677bf37b3c1fdfd8ba9fe75b63c1219726a3cc2cbe243164"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "eee6b4c744badd44a2710da5fc5252cb5d4152c5e39a96c72b4aa5fcf36c2110"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "6bcdd6c60e1860373c76a941108f5289d74a251ab7994be3215a3686fd2a7d5e",
+            "inputSha256": "61ee7c19d812ce1c0894178014c4150cffc61c2ff33ce37f0616ea870bbf7295"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:52.998Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7236,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-cyclic",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1961.416772,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "ece12ffb718cd71c73d0708c6df52b472559134d94691cfda122ca21936f17f7",
+        "bundleSha256": "45f1718cc9f475c190955aa1e7c3d5fca84b0022d12f85a12199383236d4da44",
+        "bundleFileSha256": "8544dc2a097961a688e513f198a33b31559c61c25657271c9b364438e9c19a98",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "ece12ffb718cd71c73d0708c6df52b472559134d94691cfda122ca21936f17f7",
+        "bundleSha256": "45f1718cc9f475c190955aa1e7c3d5fca84b0022d12f85a12199383236d4da44",
+        "bundleFileSha256": "a07184f3e8d0d55d45442e2e986310e2c8d298a0c940f9e88a69d8d6614ed480",
+        "installed": 4,
+        "artifactSha256": "45f1718cc9f475c190955aa1e7c3d5fca84b0022d12f85a12199383236d4da44",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d56f530b621772dd90e71e46c295bf64c559f24cdb6f21fcd5cb40d423337e97"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "45f1718cc9f475c190955aa1e7c3d5fca84b0022d12f85a12199383236d4da44",
+            "inputSha256": "ece12ffb718cd71c73d0708c6df52b472559134d94691cfda122ca21936f17f7"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:40:58.366Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7203,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-transitive-warm",
+      "stage": "install",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "INSTALL_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1668.320052,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "8a698248f5cd86f2dbcfb523f11a1eb466366f699170b05c5b55f5d6f0dd7a80",
+        "bundleFileSha256": "3a6b38031e3bd805c759c7b15af6c15ed722a3d97299aa05177b076bc310a2bf",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "allow",
+        "reason": "INSTALL_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "8a698248f5cd86f2dbcfb523f11a1eb466366f699170b05c5b55f5d6f0dd7a80",
+        "bundleFileSha256": "a0b312c356e354029e85e75853d7be71ade5e1ef48eac59636988ae8e67bf6fa",
+        "installed": 4,
+        "artifactSha256": "8a698248f5cd86f2dbcfb523f11a1eb466366f699170b05c5b55f5d6f0dd7a80",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "8a698248f5cd86f2dbcfb523f11a1eb466366f699170b05c5b55f5d6f0dd7a80",
+            "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:41:03.252Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-build-transitive",
+      "stage": "build",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": true,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 0,
+      "actualReason": "BUILD_APPROVED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": true,
+      "buildInvoked": true,
+      "installedApprovedTree": true,
+      "previousUnchanged": false,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 1977.046327,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "479b731f5a0c8e98435eeadf7ac2b2bad4748590b43dc885af25c4f22e359eee",
+        "bundleFileSha256": "0246c1ba203ec2190a08a399417bf1026ce44800aa148b10cf4ef2ee420c39f5",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "build",
+        "decision": "allow",
+        "reason": "BUILD_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "479b731f5a0c8e98435eeadf7ac2b2bad4748590b43dc885af25c4f22e359eee",
+        "bundleFileSha256": "3b6a0d8938661e12baaa9aca643c36d8b53909443608e9aa96a1b4a16ef613a2",
+        "installed": 4,
+        "artifactSha256": "479b731f5a0c8e98435eeadf7ac2b2bad4748590b43dc885af25c4f22e359eee",
+        "decisions": [
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "d7223c3c8501828fa53967126b25238465112d1a98e4c19299d594a15e894fcf"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "fe35cd01c89778223aa7c0c187f988b693b5303a18d42ed6eb7aa59d1699b14b"
+          },
+          {
+            "decision": "allow",
+            "reason": "ARTIFACT_VERIFIED",
+            "artifactSha256": "9c04f470f457fff927d831e0910dcc5c09c5cb33ba39a32ca25dd99e30ec2a7b"
+          },
+          {
+            "decision": "allow",
+            "reason": "INSTALL_AUTHORIZED",
+            "artifactSha256": "479b731f5a0c8e98435eeadf7ac2b2bad4748590b43dc885af25c4f22e359eee",
+            "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e"
+          }
+        ],
+        "issuedAt": "2026-11-30T01:41:08.407Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-legacy-policy-refuses",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 392.854775,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:11.391Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-missing",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 369.408997,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "6a898de75c136e872cc026d7ac866d0b197025ad363024c894442d0df5f8a1ef",
+        "inputSha256": "6a898de75c136e872cc026d7ac866d0b197025ad363024c894442d0df5f8a1ef",
+        "artifactSha256": "6a898de75c136e872cc026d7ac866d0b197025ad363024c894442d0df5f8a1ef",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:14.146Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-incompatible",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 366.937338,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "d45de4195d4a17913c4860df3210e4798feee321b84debe568eda7c29a02faeb",
+        "inputSha256": "d45de4195d4a17913c4860df3210e4798feee321b84debe568eda7c29a02faeb",
+        "artifactSha256": "d45de4195d4a17913c4860df3210e4798feee321b84debe568eda7c29a02faeb",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:16.581Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-nearest-shadow",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 321.524943,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "75c9297492748f8bdf1d4e298ac4a769b846ece05e0213d991a0ed18e8ba55d7",
+        "inputSha256": "75c9297492748f8bdf1d4e298ac4a769b846ece05e0213d991a0ed18e8ba55d7",
+        "artifactSha256": "75c9297492748f8bdf1d4e298ac4a769b846ece05e0213d991a0ed18e8ba55d7",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:19.083Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-private-child",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 279.467664,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "c1441f3dbfab456e4e2d489983a96b520ed8cfc641f13c51696e3b15d4346068",
+        "inputSha256": "c1441f3dbfab456e4e2d489983a96b520ed8cfc641f13c51696e3b15d4346068",
+        "artifactSha256": "c1441f3dbfab456e4e2d489983a96b520ed8cfc641f13c51696e3b15d4346068",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:21.577Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-optional",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 248.385193,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "39eeddb5253c7e05b485fff2ed6779abd7432eddbab6e83cf7dc29ae7130d4fb",
+        "inputSha256": "39eeddb5253c7e05b485fff2ed6779abd7432eddbab6e83cf7dc29ae7130d4fb",
+        "artifactSha256": "39eeddb5253c7e05b485fff2ed6779abd7432eddbab6e83cf7dc29ae7130d4fb",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:23.892Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-workspace",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 287.672232,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "d1cc55fa37a808a453882fda0ec1798db9caa6e29abc9c0e6881e0a95db8712b",
+        "inputSha256": "d1cc55fa37a808a453882fda0ec1798db9caa6e29abc9c0e6881e0a95db8712b",
+        "artifactSha256": "d1cc55fa37a808a453882fda0ec1798db9caa6e29abc9c0e6881e0a95db8712b",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:26.215Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-platform",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 316.461836,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "e6888924a698aa29fcb52cc3624a13608b25bea06aafe284a49dcd682cbf3d07",
+        "inputSha256": "e6888924a698aa29fcb52cc3624a13608b25bea06aafe284a49dcd682cbf3d07",
+        "artifactSha256": "e6888924a698aa29fcb52cc3624a13608b25bea06aafe284a49dcd682cbf3d07",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:28.508Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-archive-lock-metadata-mismatch",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 1,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 433.568911,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "44851a9c50a0beab624b859dc73d3a85f54cbb4315066f86fdcdf5a1ead16c96",
+        "inputSha256": "44851a9c50a0beab624b859dc73d3a85f54cbb4315066f86fdcdf5a1ead16c96",
+        "artifactSha256": "44851a9c50a0beab624b859dc73d3a85f54cbb4315066f86fdcdf5a1ead16c96",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:30.999Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-verify-remove-capability",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "POLICY_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 290.540773,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "9b3312c60c06f696000d3bb24a58f487115eb8515b317ff006791373bd7f520d",
+        "bundleFileSha256": "7549b3ebabd650fe63ed2484d94172e60cbc0173a6c78dae863c570a7b51df8e",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "bundleSha256": "9b3312c60c06f696000d3bb24a58f487115eb8515b317ff006791373bd7f520d",
+        "reason": "POLICY_MISMATCH",
+        "artifactDigest": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "9b3312c60c06f696000d3bb24a58f487115eb8515b317ff006791373bd7f520d",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:34.548Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-verify-unknown-capability",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "UNSUPPORTED_INPUT",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 338.937461,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "a50ce33fb2501d815215e0fae503d91d370d4695ee077f4374568b20e114ac73",
+        "bundleFileSha256": "4f0018f0a987b45882a7e4f1523d5e6e8e5c1af585c7910d441820d68acd7a7a",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "bundleSha256": "a50ce33fb2501d815215e0fae503d91d370d4695ee077f4374568b20e114ac73",
+        "reason": "UNSUPPORTED_INPUT",
+        "artifactDigest": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "a50ce33fb2501d815215e0fae503d91d370d4695ee077f4374568b20e114ac73",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:38.450Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-verify-signature-altered",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "SIGNATURE_INVALID",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 319.788672,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "8a0a3d482ab4c85c816c01cffc8c4a452bc12501d9b5d261217393a7fe69bd04",
+        "bundleFileSha256": "984c00ac52f97e47ee28ceef49172f2247ac3e7d18ab3280139af04c94083c9f",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "bundleSha256": "4109286a7c07b18fe12b519de2853337270c61f5e4217e8124ff19097f50a2cf",
+        "reason": "SIGNATURE_INVALID",
+        "artifactDigest": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "4109286a7c07b18fe12b519de2853337270c61f5e4217e8124ff19097f50a2cf",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:42.135Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7174,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-verify-receipt-revoked",
+      "stage": "verify",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "APPROVAL_REVOKED",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 264.35813,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "7da937da9162d043fb6ac1f1150e40d95e1555a273949a203d93e6f97ca39eb4",
+        "bundleFileSha256": "f4b4f0821350b8b09df4e3c13ffdfe5fe52b74c1787a85bc0cec3e4939e3aba9",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "verify",
+        "decision": "deny",
+        "bundleSha256": "7da937da9162d043fb6ac1f1150e40d95e1555a273949a203d93e6f97ca39eb4",
+        "reason": "APPROVAL_REVOKED",
+        "artifactDigest": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "7da937da9162d043fb6ac1f1150e40d95e1555a273949a203d93e6f97ca39eb4",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:45.841Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7180,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-archive-missing",
+      "stage": "install",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "ARCHIVE_MISSING",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 318.968763,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "23679d6aaca6a0f6282fc0fe81ed3b6a4345cc362fe60482a7d8f965e26de471",
+        "bundleFileSha256": "d048262af3ba7bfd4c6ffda6700e945754e414bee2de0f63c10962e712638ef7",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "deny",
+        "bundleSha256": "23679d6aaca6a0f6282fc0fe81ed3b6a4345cc362fe60482a7d8f965e26de471",
+        "reason": "ARCHIVE_MISSING",
+        "artifactDigest": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "23679d6aaca6a0f6282fc0fe81ed3b6a4345cc362fe60482a7d8f965e26de471",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:49.641Z"
+      },
+      "stderr": "",
+      "bundleBytes": 6745,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-install-archive-altered",
+      "stage": "install",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      },
+      "actualExit": 3,
+      "actualReason": "ARCHIVE_DIGEST_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [
+        {
+          "method": "GET",
+          "path": "/fixture-parent/-/fixture-parent-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-middle/-/fixture-middle-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-leaf/-/fixture-leaf-1.0.0.tgz",
+          "host": "registry.fixture"
+        },
+        {
+          "method": "GET",
+          "path": "/fixture-host/-/fixture-host-1.0.0.tgz",
+          "host": "registry.fixture"
+        }
+      ],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 279.197226,
+      "advice": null,
+      "preparation": {
+        "reason": "PREPARE_APPROVED",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "bundleSha256": "66af725cdf0f92765ad51c03f1de046404ccf1b7ec043627d8300dc4fc1d34e7",
+        "bundleFileSha256": "c38d03a61338599976437e2f128d0feb40b06ca6d6985b4100d59d4ba6f3c57d",
+        "requests": 0
+      },
+      "audit": {
+        "schemaVersion": 1,
+        "command": "install",
+        "decision": "deny",
+        "bundleSha256": "66af725cdf0f92765ad51c03f1de046404ccf1b7ec043627d8300dc4fc1d34e7",
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "artifactDigest": "b3d259f84d32b9f47e5b9d92ea8a349f02d8a675bf6042b628f66d796b1595ee",
+        "inputSha256": "48c5d4853c8b740d77e8aeb0f8128702ae4b7b3defa02d648e02c70fce0d0f6e",
+        "artifactSha256": "66af725cdf0f92765ad51c03f1de046404ccf1b7ec043627d8300dc4fc1d34e7",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:53.315Z"
+      },
+      "stderr": "",
+      "bundleBytes": 7196,
+      "immutableOperatorBoundary": true
+    },
+    {
+      "id": "peer-refuse-orphan",
+      "stage": "prepare",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      },
+      "actualExit": 3,
+      "actualReason": "DEPENDENCY_SET_MISMATCH",
+      "reasonPass": true,
+      "filesystemPass": true,
+      "exactLockedFetchOnly": true,
+      "preflightNoFetch": true,
+      "registryRequests": [],
+      "runtimePass": true,
+      "metadataRedacted": true,
+      "networkPass": true,
+      "inetAttempts": 0,
+      "lifecycleRan": false,
+      "buildRan": false,
+      "buildInvoked": false,
+      "installedApprovedTree": false,
+      "previousUnchanged": true,
+      "passed": true,
+      "skipped": false,
+      "elapsedMs": 270.468914,
+      "advice": null,
+      "preparation": null,
+      "audit": {
+        "schemaVersion": 1,
+        "command": "prepare",
+        "decision": "deny",
+        "bundleSha256": null,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "artifactDigest": "a916801f17f3a99c50c31f9f6e50317ae000a08c345fb79ca736412fd46250d8",
+        "inputSha256": "a916801f17f3a99c50c31f9f6e50317ae000a08c345fb79ca736412fd46250d8",
+        "artifactSha256": "a916801f17f3a99c50c31f9f6e50317ae000a08c345fb79ca736412fd46250d8",
+        "decisions": [],
+        "issuedAt": "2026-11-30T01:41:55.644Z"
+      },
+      "stderr": "",
+      "immutableOperatorBoundary": true
+    }
+  ],
+  "operatorBoundary": {
+    "contractSha256": "ac31ef2c46a6c0b42adc098cd36ebd7a4d75526ce9b10cf0d78ce0872e0d506c",
+    "operations": [
+      {
+        "caseId": "peer-ordinary-policy-opt-in",
+        "id": "867fbab40615472eb6a32ab541aee567",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/867fbab40615472eb6a32ab541aee567",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/867fbab40615472eb6a32ab541aee567",
+        "volume": "pkgxray-legacy-operator-867fbab40615472eb6a32ab541aee567",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "fb3d1d75e1db112d9a41731d420693f953614afe6bd19f777c768a0763e8bdf5",
+          "evidence.json": "079ffe36178eabf9c2fa12d49c4430bda90bf29cc3dacc82fefb0a63581e6772",
+          "policy.json": "5d386375ec6d0fd508d349d4f3cc225152e7f92f71b1c82814bf26bc20516c01",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-ordinary-policy-opt-in/legacy-boundary-867fbab40615472eb6a32ab541aee567-before.json",
+            "sha256": "b551decdb94b1f126ca4aa1de32e29e2fee68c6f78138289f4f7526839aab340"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-ordinary-policy-opt-in/legacy-boundary-867fbab40615472eb6a32ab541aee567-after.json",
+            "sha256": "7888e744c3a404d242bc46352b4d7d557b0d943d0c07f8c1a0584c58c0af83d4"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-prepare-root",
+        "id": "59883c1a9a07469f8678997339547c6e",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/59883c1a9a07469f8678997339547c6e",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/59883c1a9a07469f8678997339547c6e",
+        "volume": "pkgxray-legacy-operator-59883c1a9a07469f8678997339547c6e",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "0f77616cac7142ba5f65f91219772f879798ad300c7c6932ab59a8fd7d225268",
+          "evidence.json": "d0915e2f1c5c5b0843327e56cc64629ca2d6ca6fa7bfd8d272a0b1518fe8861e",
+          "policy.json": "fc1221002e008b33e0bc4a42813ebcc4d8b64b446a01859fda6839f96cab797f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-root/legacy-boundary-59883c1a9a07469f8678997339547c6e-before.json",
+            "sha256": "833229c50f8eb7e6f9bb789f8ba99caafebc08472834ef93a95dc03a232ee206"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-root/legacy-boundary-59883c1a9a07469f8678997339547c6e-after.json",
+            "sha256": "d2539a775bb74d2029e92b0d80035377be61db2f4ae70b16c2fd44aa6c66f782"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-prepare-transitive",
+        "id": "f931f3f2c2cc476fb801576646c93fe2",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/f931f3f2c2cc476fb801576646c93fe2",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/f931f3f2c2cc476fb801576646c93fe2",
+        "volume": "pkgxray-legacy-operator-f931f3f2c2cc476fb801576646c93fe2",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "76f527185b4e956a9e5966147e2c3c193b55c4fd9997311ce3fe93e9f0c3a507",
+          "evidence.json": "4c447d0a3cba468be67cdc04961a19944898743ec3a2f7e60e6ac72c951cb366",
+          "policy.json": "fc16309918d12b34315b940a5cccd9dd39fb73bf394d3671e8547f4bff62f7d0",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-transitive/legacy-boundary-f931f3f2c2cc476fb801576646c93fe2-before.json",
+            "sha256": "84040fd4900b0f9878db15c1011459029eb70b1a5ca9d7fcfd740b2f277ea8cd"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-transitive/legacy-boundary-f931f3f2c2cc476fb801576646c93fe2-after.json",
+            "sha256": "a2c74d32c8bff86e1e14aecb255dc139b3090d53e4a7e1e15a7bcb4a73b734e0"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-prepare-scoped",
+        "id": "fb12ddc6222e47b9ad1f814e0ec933e2",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/fb12ddc6222e47b9ad1f814e0ec933e2",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/fb12ddc6222e47b9ad1f814e0ec933e2",
+        "volume": "pkgxray-legacy-operator-fb12ddc6222e47b9ad1f814e0ec933e2",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "08c6e89b4aea51a668eda968f04a01379a63bdd3624391c26f9a22af72353617",
+          "evidence.json": "9d9ddf024c14c723e7b5db21e27a6e4dc8edb5d4c0ddd13b739e2d9b747549ba",
+          "policy.json": "7d9f79e96aaf9ba42920bfde5524ef4fe81a283d3b32063067221d6cbc3b8e8e",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-scoped/legacy-boundary-fb12ddc6222e47b9ad1f814e0ec933e2-before.json",
+            "sha256": "bc425c2e0c7d4c0a20ba4d52a39e518576638bdc0c3d2c2d4b60723fdf2ae428"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-scoped/legacy-boundary-fb12ddc6222e47b9ad1f814e0ec933e2-after.json",
+            "sha256": "4d3745a4d1f1c3fe27c147c26999c80611f8e6632995c83029f8fa5c6a65e692"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-prepare-nested",
+        "id": "30d3c938871946b2bff2a0e679946f0b",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/30d3c938871946b2bff2a0e679946f0b",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/30d3c938871946b2bff2a0e679946f0b",
+        "volume": "pkgxray-legacy-operator-30d3c938871946b2bff2a0e679946f0b",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "ae78ca380be5d72626e8007ef387762aeb44300c79edfc0dce4a63b1d16b5dd3",
+          "evidence.json": "6e93502d3dec49534997ece4d569aa3faa1fad80c7ed99177acc27b36ec6f948",
+          "policy.json": "bc489982aa982a5dc159ca53c1eaa76155e7378f9673445a137db6c40dd4a6ba",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-nested/legacy-boundary-30d3c938871946b2bff2a0e679946f0b-before.json",
+            "sha256": "e4ffee882fbee780914e368ef5a88046f1e92cc9287b1a3224a90d9937b44b5f"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-nested/legacy-boundary-30d3c938871946b2bff2a0e679946f0b-after.json",
+            "sha256": "5e7d19e301ac82579a3ae033137d6504f762bbc1fc83711a2f78a67e0dad7dc0"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-prepare-cyclic",
+        "id": "74991f07c6944b73a3978c75e7c5c135",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/74991f07c6944b73a3978c75e7c5c135",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/74991f07c6944b73a3978c75e7c5c135",
+        "volume": "pkgxray-legacy-operator-74991f07c6944b73a3978c75e7c5c135",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "99e78196baceda71a2b118708336d529478227e6a7c2faf989b746546e7477e0",
+          "evidence.json": "0126a65daacab383ee7d534c1b9c8ca7e0a79183c5924465c8c5925807226f5c",
+          "policy.json": "889f465ba76a5ce937fa88e90f58736db1aa0e052d356035bf380c1d24182d2f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-cyclic/legacy-boundary-74991f07c6944b73a3978c75e7c5c135-before.json",
+            "sha256": "55adccc246900aafb9b3d89d9765351ea24d9a7bae1a0d01f6ea2ffc4f94ba18"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-cyclic/legacy-boundary-74991f07c6944b73a3978c75e7c5c135-after.json",
+            "sha256": "a2b4fc4115d4b12647a4507efe89ad382575d7a4b8a343c7233bb61a74b82a87"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-prepare-transitive-warm",
+        "id": "851a3bd0d4eb42ceaec599d593d75330",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/851a3bd0d4eb42ceaec599d593d75330",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/851a3bd0d4eb42ceaec599d593d75330",
+        "volume": "pkgxray-legacy-operator-851a3bd0d4eb42ceaec599d593d75330",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "4a92868957d4b59d35ad62d4be4e889d668c1a9eb48acd9697e0cec0898f104c",
+          "evidence.json": "63d547974f6f0a8f1b6d381bb3e86afb32a66ef6a766bf4de4a8f00089e0c3e7",
+          "policy.json": "77894fc3612d4f38fb2f411338db64deec1a1f93567c069c1535aa64090beb04",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-transitive-warm/legacy-boundary-851a3bd0d4eb42ceaec599d593d75330-before.json",
+            "sha256": "b8e88ec7268345aa51dfb2468b82e63be204d389e26d593bbed5da45d96dd4bc"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-prepare-transitive-warm/legacy-boundary-851a3bd0d4eb42ceaec599d593d75330-after.json",
+            "sha256": "8b31168ad484448a1ab74487a15785ee16afb30a9e5ff730ae35e641de3e17c8"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-root",
+        "id": "3f3301d96b1f418abcfb12c4e00abd15",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/3f3301d96b1f418abcfb12c4e00abd15",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/3f3301d96b1f418abcfb12c4e00abd15",
+        "volume": "pkgxray-legacy-operator-3f3301d96b1f418abcfb12c4e00abd15",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "07d30d41c5729f29864c65442b611ae2de69e19727c038d9292885d82fe1c338",
+          "evidence.json": "59112fadc420ade505d66382d774f7b9aaed1f022c9ab299aea5e419d4243b0c",
+          "policy.json": "f4e01ad9926c172d4cd797c04ea260e3c4abd1f79cf58e2c0171fbc6bc0186c0",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-root/legacy-boundary-3f3301d96b1f418abcfb12c4e00abd15-before.json",
+            "sha256": "85ca5bc882f886c66024b461eb95f805862d020281555a95036ac11b5e64922f"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-root/legacy-boundary-3f3301d96b1f418abcfb12c4e00abd15-after.json",
+            "sha256": "3b0ffdde611994286db4779db16940d8893caad8918ce730b74ce6187bc0beea"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-root",
+        "id": "a49f0e60248a40e7a8e9c6f4fe5a3cfa",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/a49f0e60248a40e7a8e9c6f4fe5a3cfa",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/a49f0e60248a40e7a8e9c6f4fe5a3cfa",
+        "volume": "pkgxray-legacy-operator-a49f0e60248a40e7a8e9c6f4fe5a3cfa",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "07d30d41c5729f29864c65442b611ae2de69e19727c038d9292885d82fe1c338",
+          "evidence.json": "59112fadc420ade505d66382d774f7b9aaed1f022c9ab299aea5e419d4243b0c",
+          "policy.json": "f4e01ad9926c172d4cd797c04ea260e3c4abd1f79cf58e2c0171fbc6bc0186c0",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-root/legacy-boundary-a49f0e60248a40e7a8e9c6f4fe5a3cfa-before.json",
+            "sha256": "4be49c17ce3eab059b369d6280444419562c244501393494747f2936adb75ee8"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-root/legacy-boundary-a49f0e60248a40e7a8e9c6f4fe5a3cfa-after.json",
+            "sha256": "2fd3942c4340d52f386d82f3a886b6d50ee2abb4b81d24fa36167af9fe44b13c"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-transitive",
+        "id": "cf3a0ff3ced14519a5807b734d7ef40d",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/cf3a0ff3ced14519a5807b734d7ef40d",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/cf3a0ff3ced14519a5807b734d7ef40d",
+        "volume": "pkgxray-legacy-operator-cf3a0ff3ced14519a5807b734d7ef40d",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "16f85e7c9d5e98193c6d8ee3c46c12a4bee54b73f4fa4b950a0939967dbba8bb",
+          "evidence.json": "5d861e4f398fbfffd04cf9026f48c102ea9afa6361069737c14c92da99e7312d",
+          "policy.json": "c5b34c59711b04cfb325c025b12bbfd8c809abfc1d16c7ba1744655b5c1c1121",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive/legacy-boundary-cf3a0ff3ced14519a5807b734d7ef40d-before.json",
+            "sha256": "db44f4c6bd457071bfabae730022341362cf8ddfec4bc2ef70dc373ae88f8c93"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive/legacy-boundary-cf3a0ff3ced14519a5807b734d7ef40d-after.json",
+            "sha256": "e35ea39e9df0c0bf0bed5b0059ce08d813005cde1afe64acfd900cce03b6b957"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-transitive",
+        "id": "52cda886eaa5455785e9e12984402ec9",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/52cda886eaa5455785e9e12984402ec9",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/52cda886eaa5455785e9e12984402ec9",
+        "volume": "pkgxray-legacy-operator-52cda886eaa5455785e9e12984402ec9",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "16f85e7c9d5e98193c6d8ee3c46c12a4bee54b73f4fa4b950a0939967dbba8bb",
+          "evidence.json": "5d861e4f398fbfffd04cf9026f48c102ea9afa6361069737c14c92da99e7312d",
+          "policy.json": "c5b34c59711b04cfb325c025b12bbfd8c809abfc1d16c7ba1744655b5c1c1121",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive/legacy-boundary-52cda886eaa5455785e9e12984402ec9-before.json",
+            "sha256": "9ca328c804da42a63e5c2aef6e53c097821dbcd22297b563facd183e0cf3f876"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive/legacy-boundary-52cda886eaa5455785e9e12984402ec9-after.json",
+            "sha256": "fbe968b83d3f606a67f9a38439cb895968219f6e0fd7d0470de4b8a5be1a8df6"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-scoped",
+        "id": "f9fe580c234f43d48622d1bf536c22b8",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/f9fe580c234f43d48622d1bf536c22b8",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/f9fe580c234f43d48622d1bf536c22b8",
+        "volume": "pkgxray-legacy-operator-f9fe580c234f43d48622d1bf536c22b8",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "82243563eea9e7a5595495d7fc0d787b44b0ee343a5c726dc73aebf09e26fddf",
+          "evidence.json": "3e2327000bad33db5e0b8c39a414d306c8383e78c5de3f3bf9dea374c9ed23e4",
+          "policy.json": "17bb76d4a580e835b3049ab833b4987a4969c20d725f1a8d2e51b20c9b11ce64",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-scoped/legacy-boundary-f9fe580c234f43d48622d1bf536c22b8-before.json",
+            "sha256": "ef435a8bbd7ae9200a0cb79cd53d88a7d93bdb7eb5ef9edf105151ec8b0b9220"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-scoped/legacy-boundary-f9fe580c234f43d48622d1bf536c22b8-after.json",
+            "sha256": "81b1100525050e8cdd9c5d539ed26e9a6f009e99e3a8ce2a8132fb2473b9fbb1"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-scoped",
+        "id": "5829fdac28bf402b8dee5d153465f02d",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/5829fdac28bf402b8dee5d153465f02d",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/5829fdac28bf402b8dee5d153465f02d",
+        "volume": "pkgxray-legacy-operator-5829fdac28bf402b8dee5d153465f02d",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "82243563eea9e7a5595495d7fc0d787b44b0ee343a5c726dc73aebf09e26fddf",
+          "evidence.json": "3e2327000bad33db5e0b8c39a414d306c8383e78c5de3f3bf9dea374c9ed23e4",
+          "policy.json": "17bb76d4a580e835b3049ab833b4987a4969c20d725f1a8d2e51b20c9b11ce64",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-scoped/legacy-boundary-5829fdac28bf402b8dee5d153465f02d-before.json",
+            "sha256": "8b28fc5175a9dccfd329c626f5d76ddd8df938da97961fee650939b884951017"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-scoped/legacy-boundary-5829fdac28bf402b8dee5d153465f02d-after.json",
+            "sha256": "9929a4d1288f390e30889d190ffd45ccc0df9b59169ca5a7104f7acc514ca38a"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-nested",
+        "id": "73bc2a8f2d834094939855b3ae4f02db",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/73bc2a8f2d834094939855b3ae4f02db",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/73bc2a8f2d834094939855b3ae4f02db",
+        "volume": "pkgxray-legacy-operator-73bc2a8f2d834094939855b3ae4f02db",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "97a6d195eba78e8f071322ffd148e91b889098184f522fa45d8e06011b7c74ea",
+          "evidence.json": "98f24e652c362a7b878fac7a3edec3089b08f1d5efdce20fe76bb25ad340a7d9",
+          "policy.json": "73cb732c005d50d6ff954d03c8ed75582587964400b7f65c7e30ea3a759c07b9",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-nested/legacy-boundary-73bc2a8f2d834094939855b3ae4f02db-before.json",
+            "sha256": "f58cc89db2db3929a688609e73d56cc0d5a6b498aea71273e62fa4363e501b0f"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-nested/legacy-boundary-73bc2a8f2d834094939855b3ae4f02db-after.json",
+            "sha256": "f39cfc77b8fa306dd23db2f3f2cbafdee61b3c75a53fc3d708845b3c7eb3bb1e"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-nested",
+        "id": "c4be023cd3e04e05bf1c616816e83f87",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/c4be023cd3e04e05bf1c616816e83f87",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/c4be023cd3e04e05bf1c616816e83f87",
+        "volume": "pkgxray-legacy-operator-c4be023cd3e04e05bf1c616816e83f87",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "97a6d195eba78e8f071322ffd148e91b889098184f522fa45d8e06011b7c74ea",
+          "evidence.json": "98f24e652c362a7b878fac7a3edec3089b08f1d5efdce20fe76bb25ad340a7d9",
+          "policy.json": "73cb732c005d50d6ff954d03c8ed75582587964400b7f65c7e30ea3a759c07b9",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-nested/legacy-boundary-c4be023cd3e04e05bf1c616816e83f87-before.json",
+            "sha256": "3271185204356eb0d2c59d742ee0a4d56d3a75de694a7832df4d9b114493906d"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-nested/legacy-boundary-c4be023cd3e04e05bf1c616816e83f87-after.json",
+            "sha256": "9ba53ea22e3f2097719132f7c819a9511dd49a5a1a3fe09367c5f87c9f034fc2"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-cyclic",
+        "id": "003c5a7d63af47858d87978f0d18d2a8",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/003c5a7d63af47858d87978f0d18d2a8",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/003c5a7d63af47858d87978f0d18d2a8",
+        "volume": "pkgxray-legacy-operator-003c5a7d63af47858d87978f0d18d2a8",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "d69f1cda9a2af19159512b1ebe609c2543c47ada31a108f311e6b8058480151a",
+          "evidence.json": "24bbca7cb27058322e86cd4376e3cfae479f160a44913f65a4e06cea72c0be08",
+          "policy.json": "6e5e6e74c4025cda1d02e19ee26dba283e74bf23aca1a759f6c8b4ad20a8d07e",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-cyclic/legacy-boundary-003c5a7d63af47858d87978f0d18d2a8-before.json",
+            "sha256": "6e5385bc2c7d8af1607a2d1ff7c4383c738f8834886277867b8d090ba8a1bfe3"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-cyclic/legacy-boundary-003c5a7d63af47858d87978f0d18d2a8-after.json",
+            "sha256": "bf3d11d1bdabb1c646d1fe97e2bd9a239940d45dd2c2924fa2b28387e196dc9b"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-cyclic",
+        "id": "aa8f97f0ca34456dbea038ed63cc4d5c",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/aa8f97f0ca34456dbea038ed63cc4d5c",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/aa8f97f0ca34456dbea038ed63cc4d5c",
+        "volume": "pkgxray-legacy-operator-aa8f97f0ca34456dbea038ed63cc4d5c",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "d69f1cda9a2af19159512b1ebe609c2543c47ada31a108f311e6b8058480151a",
+          "evidence.json": "24bbca7cb27058322e86cd4376e3cfae479f160a44913f65a4e06cea72c0be08",
+          "policy.json": "6e5e6e74c4025cda1d02e19ee26dba283e74bf23aca1a759f6c8b4ad20a8d07e",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-cyclic/legacy-boundary-aa8f97f0ca34456dbea038ed63cc4d5c-before.json",
+            "sha256": "5e455982794352a408862aab25adfed0aab04521b717013bdbf02943e094c95f"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-cyclic/legacy-boundary-aa8f97f0ca34456dbea038ed63cc4d5c-after.json",
+            "sha256": "4d72af72c451da3447e71cc13d6b3145e632dea2f162255acff7d66fb4f39038"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-transitive-warm",
+        "id": "1957a9d7c0324a188490ddbc6764582a",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/1957a9d7c0324a188490ddbc6764582a",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/1957a9d7c0324a188490ddbc6764582a",
+        "volume": "pkgxray-legacy-operator-1957a9d7c0324a188490ddbc6764582a",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "6a818911b85cb9c5ba8ec6785004cd51e2ae0b2f67912b27b52b17ffd6569237",
+          "evidence.json": "3816e608ef7a0fb1b2f9cc400ffa02e526db261157af55471be207a5aa852981",
+          "policy.json": "aa12a5545005141a9a25e281656aefebc63d1ae5e691c371896e2378a0005f0b",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive-warm/legacy-boundary-1957a9d7c0324a188490ddbc6764582a-before.json",
+            "sha256": "9b21ab3e1ba6a4f17fbdc3a20703ee44d7b0d814c2abb2f2e0c8564f6366c5cd"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive-warm/legacy-boundary-1957a9d7c0324a188490ddbc6764582a-after.json",
+            "sha256": "b6a4c9d172a36dba6351777fe1033ae00a8d31923f24d747c05831d9474c747a"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-transitive-warm",
+        "id": "6e36b0e4445c43a39264be16b5345ff8",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/6e36b0e4445c43a39264be16b5345ff8",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/6e36b0e4445c43a39264be16b5345ff8",
+        "volume": "pkgxray-legacy-operator-6e36b0e4445c43a39264be16b5345ff8",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "6a818911b85cb9c5ba8ec6785004cd51e2ae0b2f67912b27b52b17ffd6569237",
+          "evidence.json": "3816e608ef7a0fb1b2f9cc400ffa02e526db261157af55471be207a5aa852981",
+          "policy.json": "aa12a5545005141a9a25e281656aefebc63d1ae5e691c371896e2378a0005f0b",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive-warm/legacy-boundary-6e36b0e4445c43a39264be16b5345ff8-before.json",
+            "sha256": "5bf5485cb43653d7976ae4f1fa2beb02198997cf7aaa638c11f2b4bcb3e177ff"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-transitive-warm/legacy-boundary-6e36b0e4445c43a39264be16b5345ff8-after.json",
+            "sha256": "07c589ca2db5b40d57b051989c526bc04f2ce4d2164afaee5437912a7cdd8441"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-build-transitive",
+        "id": "5c22d9bfca934d44a02bfeaba83b9773",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/5c22d9bfca934d44a02bfeaba83b9773",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/5c22d9bfca934d44a02bfeaba83b9773",
+        "volume": "pkgxray-legacy-operator-5c22d9bfca934d44a02bfeaba83b9773",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "1e1d6453b5d6d9efa5e0f671d8506fe54bb2a2cf998f08c75a6757302d2213ae",
+          "evidence.json": "8a58b95df330cc7ea68806520701c6522250ac49d51606ea120a3a5c8c8da4ac",
+          "policy.json": "da757353f0f7053a1d6f36069e1bb206073d2e482d36b4380f6a3e96463b60be",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-build-transitive/legacy-boundary-5c22d9bfca934d44a02bfeaba83b9773-before.json",
+            "sha256": "56a30a47940a0a703963f55daab6cbeb58b1e58eb65a731b7e91376777f90df1"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-build-transitive/legacy-boundary-5c22d9bfca934d44a02bfeaba83b9773-after.json",
+            "sha256": "db400f8ba6b38309ca2ea7d63abcce8201424f554808e7a81904fe9c5c229b68"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-build-transitive",
+        "id": "8e7a37290fb74d85908aa43250072b76",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/8e7a37290fb74d85908aa43250072b76",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/8e7a37290fb74d85908aa43250072b76",
+        "volume": "pkgxray-legacy-operator-8e7a37290fb74d85908aa43250072b76",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "1e1d6453b5d6d9efa5e0f671d8506fe54bb2a2cf998f08c75a6757302d2213ae",
+          "evidence.json": "8a58b95df330cc7ea68806520701c6522250ac49d51606ea120a3a5c8c8da4ac",
+          "policy.json": "da757353f0f7053a1d6f36069e1bb206073d2e482d36b4380f6a3e96463b60be",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-build-transitive/legacy-boundary-8e7a37290fb74d85908aa43250072b76-before.json",
+            "sha256": "eb7e926e68ad0de5e9bb9cf5f97729e1185017be778dee21f54635ff830dabe4"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-build-transitive/legacy-boundary-8e7a37290fb74d85908aa43250072b76-after.json",
+            "sha256": "2813e5b09db506b12ea5e53e2199ce3b8c673379333c4b849db322450b680bc6"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-legacy-policy-refuses",
+        "id": "4df40a8156274184a82b5f6f08008411",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/4df40a8156274184a82b5f6f08008411",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/4df40a8156274184a82b5f6f08008411",
+        "volume": "pkgxray-legacy-operator-4df40a8156274184a82b5f6f08008411",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "ad6c101550f73dd892aefa5c8f6ad48364eff98712453a8e22071a89b35d5a2c",
+          "evidence.json": "b53a9a67c5f98dd7d310177ca7f8969df9f3da864451b709486c30cfa6ad2574",
+          "policy.json": "312e4636bfcd5f35c02328ea6eb7d1aa403ca1c355c8cfd1596464fa5498355f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-legacy-policy-refuses/legacy-boundary-4df40a8156274184a82b5f6f08008411-before.json",
+            "sha256": "92a7e87880edd5487f0ff2910873445e295f899f27767db3345fee38d486ef3d"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-legacy-policy-refuses/legacy-boundary-4df40a8156274184a82b5f6f08008411-after.json",
+            "sha256": "fc51e27376a58abfcaf3511a4c859fc37d3b48b545e772c050a65534283b6125"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-missing",
+        "id": "4e06e17d3b3844a1a908788bd0185147",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/4e06e17d3b3844a1a908788bd0185147",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/4e06e17d3b3844a1a908788bd0185147",
+        "volume": "pkgxray-legacy-operator-4e06e17d3b3844a1a908788bd0185147",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "69ae0041f6605c251c5c8d07da68532f2e75ee5092d17bc5b09b924435e5211e",
+          "evidence.json": "4b4d4fbe825d07abca0013a05cc91a994c152e5ea7c89598f4a9e0ead9ee51a6",
+          "policy.json": "5f777efe699bf4f9ed6c677b5afa272ed1e3e65f87c56c4cf428d26f136f3c6d",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-missing/legacy-boundary-4e06e17d3b3844a1a908788bd0185147-before.json",
+            "sha256": "65cb74638fc415faf48737cfd7fbc4508d489103fd5439adc2bf4e4afbcfe8e1"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-missing/legacy-boundary-4e06e17d3b3844a1a908788bd0185147-after.json",
+            "sha256": "3633d56eeeefe14568f94f60e2fb05ac0b87398dd58409b271f519ae480bdcef"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-incompatible",
+        "id": "fb05eec0f09041bd984ce5602672d77b",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/fb05eec0f09041bd984ce5602672d77b",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/fb05eec0f09041bd984ce5602672d77b",
+        "volume": "pkgxray-legacy-operator-fb05eec0f09041bd984ce5602672d77b",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "72c1b9f827a869375ddfd9fd98d35d8ee3c8c85a4f32ba23754d87e74bc6a549",
+          "evidence.json": "5aa5bb1220e2a766192140332ebc59eecce2375593291592394dba7f6e3386ac",
+          "policy.json": "d3ae5b09c5acb5c479b5d5c8d3be215f9756885aab9e2f1af28534049ba3f40e",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-incompatible/legacy-boundary-fb05eec0f09041bd984ce5602672d77b-before.json",
+            "sha256": "89c386e5b73f19ccb931968f78fd64781ce19f98c6223392114e872221db437e"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-incompatible/legacy-boundary-fb05eec0f09041bd984ce5602672d77b-after.json",
+            "sha256": "444aa52ecd007ebfadbb3bd6a16cd71e9bc7e9e0f7b6d26889b18bdfee6957d8"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-nearest-shadow",
+        "id": "b6e274aaa5794c2e99f2acb918cfa734",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/b6e274aaa5794c2e99f2acb918cfa734",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/b6e274aaa5794c2e99f2acb918cfa734",
+        "volume": "pkgxray-legacy-operator-b6e274aaa5794c2e99f2acb918cfa734",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "76c66fea15ed1cbee4ccbe110654c8ad3845ce6f9e0325e17f176d8da70b2c87",
+          "evidence.json": "343d7d0b96e1f502324bc1224285684facd0f821332db60d75c99fad6ce6fe69",
+          "policy.json": "6621005a12357081676121b5a328cdedb5835d2e0b9f165c14a94c56a41dc659",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-nearest-shadow/legacy-boundary-b6e274aaa5794c2e99f2acb918cfa734-before.json",
+            "sha256": "b0a7092ca2a6637d49014a8841d35f2899f4876c303498efc7aee428d9b24535"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-nearest-shadow/legacy-boundary-b6e274aaa5794c2e99f2acb918cfa734-after.json",
+            "sha256": "f5cf3d64bd0e48105570c52a09daaa053cfed0210348e956b3a212afabaf5755"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-private-child",
+        "id": "59ca95ab059d441f91033986f516a93e",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/59ca95ab059d441f91033986f516a93e",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/59ca95ab059d441f91033986f516a93e",
+        "volume": "pkgxray-legacy-operator-59ca95ab059d441f91033986f516a93e",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "265eba397d5db4210c085116fce8ad8301a99d08382ba00647d4e5e0cb6c3c21",
+          "evidence.json": "7d4b2ddc20c7137ed9fd41d708d83dd3316d546d33355ee6b83716307e8b43e4",
+          "policy.json": "b0c9a54ae43baeeba34222679e94f94749850f9cd590b951b8e183bc09104083",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-private-child/legacy-boundary-59ca95ab059d441f91033986f516a93e-before.json",
+            "sha256": "dbfcf883e0b398ae6d6fa7b64297257baca71ef2908737c93335a98e360136b0"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-private-child/legacy-boundary-59ca95ab059d441f91033986f516a93e-after.json",
+            "sha256": "50cef40544ce294444a34c1a926192784d66c35631d199090a904592a5679805"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-optional",
+        "id": "ea247cc80b0f4c37b00d2457b8edd248",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/ea247cc80b0f4c37b00d2457b8edd248",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/ea247cc80b0f4c37b00d2457b8edd248",
+        "volume": "pkgxray-legacy-operator-ea247cc80b0f4c37b00d2457b8edd248",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "d829e07df7fecf3761955360895ba5867fce21e067f420f57787004a9fc4cdde",
+          "evidence.json": "ce8f6fe11f0cff48044623d749bc3d8182a1a48aee70729e4a5238402f95e974",
+          "policy.json": "f03f6b3aeca99745c337ead47ea305c28f985b1cab22907f94a3aeec94467b02",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-optional/legacy-boundary-ea247cc80b0f4c37b00d2457b8edd248-before.json",
+            "sha256": "61cabbbdcb8fc039c045a46c78b98e17b3a8b07d2357bde928343df6aac5fe19"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-optional/legacy-boundary-ea247cc80b0f4c37b00d2457b8edd248-after.json",
+            "sha256": "eaaa158a7cc6d9c847e8acc344d9702a266618f86579417ae5bec6a5e066191a"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-workspace",
+        "id": "18eb1e0da6d646aaaaa7c33491a85cb3",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/18eb1e0da6d646aaaaa7c33491a85cb3",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/18eb1e0da6d646aaaaa7c33491a85cb3",
+        "volume": "pkgxray-legacy-operator-18eb1e0da6d646aaaaa7c33491a85cb3",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "a32a624bdf0f55800f572490242ff4c75064c74f4660c7a81c9cbe04df3fbd2c",
+          "evidence.json": "57e4445f41d963ebe258b8c16162804f7c5274e00ee724434ddf1be64ab08227",
+          "policy.json": "d82ebaf2c2976492460f56ec7a094f5bd983db884f0cfb074bb6227755739764",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-workspace/legacy-boundary-18eb1e0da6d646aaaaa7c33491a85cb3-before.json",
+            "sha256": "ea208799b070e60d05ada76e6ee27cc2231bd2084bae93c1604546d2daf200eb"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-workspace/legacy-boundary-18eb1e0da6d646aaaaa7c33491a85cb3-after.json",
+            "sha256": "8c5d7925fe5fa5463c94c70b983d5f86d83a738a847560874ac946dc0b5b3d1d"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-platform",
+        "id": "0667f6dc55d649c285fa48dfbb310ac4",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/0667f6dc55d649c285fa48dfbb310ac4",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/0667f6dc55d649c285fa48dfbb310ac4",
+        "volume": "pkgxray-legacy-operator-0667f6dc55d649c285fa48dfbb310ac4",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "ede163c05067a71213cbc0c2c31bdb7852943f09c0dade76e78f3d21ed165ec9",
+          "evidence.json": "0795b365bb6d6c54fa387d78b86912ccc3d9bfc4d836f158b58f0acff6f997ae",
+          "policy.json": "dc31115d4ed1e9765c0274901eabb8c7a68904a4aada562fb0ac48593774cd91",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-platform/legacy-boundary-0667f6dc55d649c285fa48dfbb310ac4-before.json",
+            "sha256": "b28c50ef221c85dcf2b85208220bb424eb3d443b0c5e4a744ed5c6b73a2e987f"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-platform/legacy-boundary-0667f6dc55d649c285fa48dfbb310ac4-after.json",
+            "sha256": "146fa0f586bcc875a3b5d2723c9b4d7f087ce499adbc5f49629c062c490daef2"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-archive-lock-metadata-mismatch",
+        "id": "99bb6ea849154f79b80a7c5aacf9d800",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/99bb6ea849154f79b80a7c5aacf9d800",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/99bb6ea849154f79b80a7c5aacf9d800",
+        "volume": "pkgxray-legacy-operator-99bb6ea849154f79b80a7c5aacf9d800",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "7315b3a3cb5fc8cb574fb571d8284f466082c703a474aa25136c908a2ee96b42",
+          "evidence.json": "c6fa39af8a4e7bc06938373e496c11185be85980d95c48261ce3ecfb469c275b",
+          "policy.json": "fb586f498e40e89a3c11392caf6dac84f32ba17f5d6fbf390d72bd63296a84c2",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-archive-lock-metadata-mismatch/legacy-boundary-99bb6ea849154f79b80a7c5aacf9d800-before.json",
+            "sha256": "a5501ee193db4bab42fcee7a383d105eac1a1ded05304762a875892f133ed66c"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-archive-lock-metadata-mismatch/legacy-boundary-99bb6ea849154f79b80a7c5aacf9d800-after.json",
+            "sha256": "ab3c6292dce43be906542459ced1cc20f642eda06bc16915e3e50ea32a6ef251"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-remove-capability",
+        "id": "faf6b39688e54ca8b06ce67ae873927c",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/faf6b39688e54ca8b06ce67ae873927c",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/faf6b39688e54ca8b06ce67ae873927c",
+        "volume": "pkgxray-legacy-operator-faf6b39688e54ca8b06ce67ae873927c",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "97426f4d6fa2fe3cc2df44862deb60c9e1bdcce86c287886092936f1a1aa1819",
+          "evidence.json": "e7b13a69ffda323046de53ec00cfb885497dedbf927567eef062f9c3ad274edb",
+          "policy.json": "796f4e9f819ec9176f5007e6ecbd60a5d678bb5d82ed92255ebd05e66a66da1d",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-remove-capability/legacy-boundary-faf6b39688e54ca8b06ce67ae873927c-before.json",
+            "sha256": "65a549bf72199349c510263714162b0ef7478e514d9aafeb8cdeb25f9f95985c"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-remove-capability/legacy-boundary-faf6b39688e54ca8b06ce67ae873927c-after.json",
+            "sha256": "04a8709f1a538c9a41501ec388a3b6fa3aa987d253cb1e8c877c0b2d7c252b43"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-remove-capability",
+        "id": "34db024dd43a4315a83f9bb97e7e2927",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/34db024dd43a4315a83f9bb97e7e2927",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/34db024dd43a4315a83f9bb97e7e2927",
+        "volume": "pkgxray-legacy-operator-34db024dd43a4315a83f9bb97e7e2927",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "97426f4d6fa2fe3cc2df44862deb60c9e1bdcce86c287886092936f1a1aa1819",
+          "evidence.json": "e7b13a69ffda323046de53ec00cfb885497dedbf927567eef062f9c3ad274edb",
+          "policy.json": "bd0b877a4ecfd5cdc4f7b111533a36128e4b4267b2b51eea0f2eb6008b469741",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-remove-capability/legacy-boundary-34db024dd43a4315a83f9bb97e7e2927-before.json",
+            "sha256": "a3fa73fb6074afcc6587c50365be05d5cce767e65b72a3b0131f77f4ea503ae5"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-remove-capability/legacy-boundary-34db024dd43a4315a83f9bb97e7e2927-after.json",
+            "sha256": "d31e09bde7d9eefb827ae4fc6c6531ddc984ffa2a2100fc85ad4542c0b49e954"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-unknown-capability",
+        "id": "343cb1ae214d4af780159586fa2c16bb",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/343cb1ae214d4af780159586fa2c16bb",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/343cb1ae214d4af780159586fa2c16bb",
+        "volume": "pkgxray-legacy-operator-343cb1ae214d4af780159586fa2c16bb",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "415f7204bb399422c0bba47867ccdd67141794ad59bc9a522688bc732f7ef2f4",
+          "evidence.json": "38853fd931314808642173517e065b672179872e2d770e77acd8fab59fff4c73",
+          "policy.json": "7ac6df8ddce62c23fa894a016238fbe726e2e64601373b95bc013af32124337c",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-unknown-capability/legacy-boundary-343cb1ae214d4af780159586fa2c16bb-before.json",
+            "sha256": "6d2d43af1bb43fc06d725ce6f58de04b4068c1ca029245f96e49b479cb229825"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-unknown-capability/legacy-boundary-343cb1ae214d4af780159586fa2c16bb-after.json",
+            "sha256": "0c18fbf48674d25b6c2b93449f07665d67a80de25a20b81bd7033d9f57d06b5b"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-unknown-capability",
+        "id": "b6d17abab7de45b58dfd86acc27a3d91",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/b6d17abab7de45b58dfd86acc27a3d91",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/b6d17abab7de45b58dfd86acc27a3d91",
+        "volume": "pkgxray-legacy-operator-b6d17abab7de45b58dfd86acc27a3d91",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "415f7204bb399422c0bba47867ccdd67141794ad59bc9a522688bc732f7ef2f4",
+          "evidence.json": "38853fd931314808642173517e065b672179872e2d770e77acd8fab59fff4c73",
+          "policy.json": "28be8252a6bf8e0bbca24870b53a95398bf5581a2e5a6dc47178bf962d58e64f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-unknown-capability/legacy-boundary-b6d17abab7de45b58dfd86acc27a3d91-before.json",
+            "sha256": "9d95b521c00d1b701ed69a9e13a4e5c91587ae5b860cdafd4dfe504c6bae7d77"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-unknown-capability/legacy-boundary-b6d17abab7de45b58dfd86acc27a3d91-after.json",
+            "sha256": "a92192221b37061e136b4cc1c775cf3d136e9492180e634e9d453519d90950e8"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-signature-altered",
+        "id": "75464d54bbdb4efeb2c1d61dbd379393",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/75464d54bbdb4efeb2c1d61dbd379393",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/75464d54bbdb4efeb2c1d61dbd379393",
+        "volume": "pkgxray-legacy-operator-75464d54bbdb4efeb2c1d61dbd379393",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "c34c16218e6df42d2862c4317a31d7bd662a256ba93a0f56747ceb7f974065f4",
+          "evidence.json": "3870c69a6d2c8b206baa5ae3857e925845b0adc1774ca30c2b71aa8b8eceade0",
+          "policy.json": "d549850e36249a875d4a6b04a70585b7f9b5fa8e8686853c3fed6c282b252400",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-signature-altered/legacy-boundary-75464d54bbdb4efeb2c1d61dbd379393-before.json",
+            "sha256": "4525d6367bb8fc9fa03c8bd8e4088fbf44cc91ab659abcadf7bc01722f5e0dcc"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-signature-altered/legacy-boundary-75464d54bbdb4efeb2c1d61dbd379393-after.json",
+            "sha256": "bf449636cd8d64f02523d28382b421080e091a82cec4275c2029b3bb1d379b54"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-signature-altered",
+        "id": "c5cd1ed4e361440a9f6f06ef1db02ebf",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/c5cd1ed4e361440a9f6f06ef1db02ebf",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/c5cd1ed4e361440a9f6f06ef1db02ebf",
+        "volume": "pkgxray-legacy-operator-c5cd1ed4e361440a9f6f06ef1db02ebf",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "c34c16218e6df42d2862c4317a31d7bd662a256ba93a0f56747ceb7f974065f4",
+          "evidence.json": "3870c69a6d2c8b206baa5ae3857e925845b0adc1774ca30c2b71aa8b8eceade0",
+          "policy.json": "d549850e36249a875d4a6b04a70585b7f9b5fa8e8686853c3fed6c282b252400",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-signature-altered/legacy-boundary-c5cd1ed4e361440a9f6f06ef1db02ebf-before.json",
+            "sha256": "aabafda23783ba3dc0776a696b67feabe02824a4e2f8eb8509ec25cfbe0b064a"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-signature-altered/legacy-boundary-c5cd1ed4e361440a9f6f06ef1db02ebf-after.json",
+            "sha256": "df8d59b1e890708d842e5adf00f083a4d0f07e9866f390c8ec351cb09f3c9121"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-receipt-revoked",
+        "id": "a41769a1cf5348739072897882ff9077",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/a41769a1cf5348739072897882ff9077",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/a41769a1cf5348739072897882ff9077",
+        "volume": "pkgxray-legacy-operator-a41769a1cf5348739072897882ff9077",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "7bce5a17d1f15293aef02c0e0527e2ff80c6cfd50586297a0791dbd6884f3bf4",
+          "evidence.json": "36daf8b372cde6900ba2c9f808643ebfa817c4f0bcdda8ea6e509572ae387262",
+          "policy.json": "6fc99aa3a0f050c319511d8b1dab9f762cd95f84697deaad406a1adeff9a7d9f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-receipt-revoked/legacy-boundary-a41769a1cf5348739072897882ff9077-before.json",
+            "sha256": "7b310b7125473c4b5eaa6de22714e67cb6e9ba537958c371b28fd35f92d01f79"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-receipt-revoked/legacy-boundary-a41769a1cf5348739072897882ff9077-after.json",
+            "sha256": "d4311b3982ee8b4c4af590c73a40c29d89b048f041f08a3ffcae886d68885bd5"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-verify-receipt-revoked",
+        "id": "8596db2f7b7f41e894db9a0b1845085e",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/8596db2f7b7f41e894db9a0b1845085e",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/8596db2f7b7f41e894db9a0b1845085e",
+        "volume": "pkgxray-legacy-operator-8596db2f7b7f41e894db9a0b1845085e",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "7bce5a17d1f15293aef02c0e0527e2ff80c6cfd50586297a0791dbd6884f3bf4",
+          "evidence.json": "36daf8b372cde6900ba2c9f808643ebfa817c4f0bcdda8ea6e509572ae387262",
+          "policy.json": "94be798191fe2de0bceb9471bd23a5bce424a209c1cc29e4a8eb481331f6981c",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-receipt-revoked/legacy-boundary-8596db2f7b7f41e894db9a0b1845085e-before.json",
+            "sha256": "ff8864e55b6654d2313b0440f7142e5d84d1e398486591ae735bbc61ae7a514e"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-verify-receipt-revoked/legacy-boundary-8596db2f7b7f41e894db9a0b1845085e-after.json",
+            "sha256": "00e914f6490e142421982956dbd15d54d86b8bea8e3d47bcf9fa7f65526835c3"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-archive-missing",
+        "id": "b08c2f3763834f69ad693bb4aca41343",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/b08c2f3763834f69ad693bb4aca41343",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/b08c2f3763834f69ad693bb4aca41343",
+        "volume": "pkgxray-legacy-operator-b08c2f3763834f69ad693bb4aca41343",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "1f48cfa2a9af7a3949df67d94acfec860fdb11fea72247beada258e4fc4f6a31",
+          "evidence.json": "e40edb62b980255d682c39c9e9dbe8759b86de42d710e1ce890ecd52e6addbf4",
+          "policy.json": "b11efa3c61ed15c27ce7355214e455b27f76a19987ce527f1df4a8b4e21f093f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-missing/legacy-boundary-b08c2f3763834f69ad693bb4aca41343-before.json",
+            "sha256": "eeea76fc4016fdb4a8fc0db5f9d88582bbc7d93f489c262710ccf13687ab9d0d"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-missing/legacy-boundary-b08c2f3763834f69ad693bb4aca41343-after.json",
+            "sha256": "77220d2e74f0d1fa887bc0be2463058164db7d1e445abe9c388d822d5a9dba6e"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-archive-missing",
+        "id": "39bac22d9f034462887ccd0db9b60b28",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/39bac22d9f034462887ccd0db9b60b28",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/39bac22d9f034462887ccd0db9b60b28",
+        "volume": "pkgxray-legacy-operator-39bac22d9f034462887ccd0db9b60b28",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "1f48cfa2a9af7a3949df67d94acfec860fdb11fea72247beada258e4fc4f6a31",
+          "evidence.json": "e40edb62b980255d682c39c9e9dbe8759b86de42d710e1ce890ecd52e6addbf4",
+          "policy.json": "b11efa3c61ed15c27ce7355214e455b27f76a19987ce527f1df4a8b4e21f093f",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-missing/legacy-boundary-39bac22d9f034462887ccd0db9b60b28-before.json",
+            "sha256": "043b0ce0746cfc8c001e280ac8a4739cbb4e3dc439e823b52ed9dbcfa10d9d32"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-missing/legacy-boundary-39bac22d9f034462887ccd0db9b60b28-after.json",
+            "sha256": "9632da40cdca6af189b95355eae5e795d18f1df06b7663bc08bbb1361649bea3"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-archive-altered",
+        "id": "a585dad8f7be41d7862ad5230e349a2e",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/a585dad8f7be41d7862ad5230e349a2e",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/a585dad8f7be41d7862ad5230e349a2e",
+        "volume": "pkgxray-legacy-operator-a585dad8f7be41d7862ad5230e349a2e",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "0d31585db125883a479f6b6e6ea50b3a5a3252a73bf0fd92e23961cb29fea92e",
+          "evidence.json": "1aee3ae220ce5349e9096528830309e4746d4ba7441907bf04853b64e2ddcc0f",
+          "policy.json": "dc94854b547d5f9c662946b21f87cc888401219a22be4698b5d79e26929bb20b",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-altered/legacy-boundary-a585dad8f7be41d7862ad5230e349a2e-before.json",
+            "sha256": "d244bc1054d177357c35c33bcd31d4897f75f3973e2b9378c7c70163377d7eda"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-altered/legacy-boundary-a585dad8f7be41d7862ad5230e349a2e-after.json",
+            "sha256": "05d357191bbe008e9b6929030bd7660af343d301b346b888c71b79917df1d323"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-install-archive-altered",
+        "id": "62e4c113bcc34e7e9c8aa8147817b301",
+        "online": false,
+        "privateKeyMounted": false,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/62e4c113bcc34e7e9c8aa8147817b301",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/62e4c113bcc34e7e9c8aa8147817b301",
+        "volume": "pkgxray-legacy-operator-62e4c113bcc34e7e9c8aa8147817b301",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "0d31585db125883a479f6b6e6ea50b3a5a3252a73bf0fd92e23961cb29fea92e",
+          "evidence.json": "1aee3ae220ce5349e9096528830309e4746d4ba7441907bf04853b64e2ddcc0f",
+          "policy.json": "dc94854b547d5f9c662946b21f87cc888401219a22be4698b5d79e26929bb20b",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-altered/legacy-boundary-62e4c113bcc34e7e9c8aa8147817b301-before.json",
+            "sha256": "9145a75d3d90f1ab93dd6471e98385634df33db192713696974e87d54b790dcc"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-install-archive-altered/legacy-boundary-62e4c113bcc34e7e9c8aa8147817b301-after.json",
+            "sha256": "5b5779898ba727e9c9e8d85f703bd69b67227cb8bd70c0545819085e55ff30e0"
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "peer-refuse-orphan",
+        "id": "c158b8ebf1d2450e9bf4ede6f9177ab9",
+        "online": true,
+        "privateKeyMounted": true,
+        "sourceOutsideWork": true,
+        "source": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-sources/c158b8ebf1d2450e9bf4ede6f9177ab9",
+        "publicSnapshot": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/legacy-operator-public/c158b8ebf1d2450e9bf4ede6f9177ab9",
+        "volume": "pkgxray-legacy-operator-c158b8ebf1d2450e9bf4ede6f9177ab9",
+        "removed": true,
+        "publicFilesSha256": {
+          "trust.json": "1d9c9937699c0401b49cdc963de26cf6f72c23b3b76749b2dbc2c5a12fd422be",
+          "evidence.json": "2b0f00c2e550162120835ec04c16b7ea3530031921acd21c17fafe6ff91c69a6",
+          "policy.json": "2221b2e1edc8758e7f6834a7c45fdcac3b07dca3ad3406309255d423db585e46",
+          "runner.json": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        },
+        "proofs": {
+          "before": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-orphan/legacy-boundary-c158b8ebf1d2450e9bf4ede6f9177ab9-before.json",
+            "sha256": "8751b3022e79772d7d2f3d5c5a14455eb3fbcbfb9bebe0b8dd90c6d63af56c15"
+          },
+          "after": {
+            "file": "/Users/jackadamslovell/.cache/pkgxray-bundle-pilot/citation-source-1-peers-v_47rrrk/peer-refuse-orphan/legacy-boundary-c158b8ebf1d2450e9bf4ede6f9177ab9-after.json",
+            "sha256": "7a6d5b52ae65736477390c26a0a55e9bafe024ff477a49d2613767d6124fa04f"
+          }
+        },
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "infrastructureAdapter": {
+    "version": 2,
+    "method": "Original runner assertions unchanged; native operator volume readonly at both aliases, real before/after write-authority probes; bridge registry replaced by real same-container HTTPS443 loopback service before capability-dropping worker. Offline container has no registry service/mount.",
+    "network": "Docker network none for every job; explicit preparation loopback only",
+    "subset": null,
+    "originalRunner": "ci/npm-bundle-compat-v1/run.py",
+    "originalRunnerSha256": "c81386a794f644b3befc93d76937d0119f48cc4b1756c1b8ddf4e62a191f8c79",
+    "removedExecuteSha256": "c965dbd3994358344ab95aee48b22ebb575d0c3e31c3c7f70ff75a5b9fb1528a",
+    "adaptedRunnerSha256": "04610000227c563e2c79dd7ee21060ca25c9d9eb850b8fa20dde40ed86ac9c92",
+    "adapterFiles": {
+      "legacy-launch.js": "878d8527599e15fd7a9f48aafac5c2c3271f586e148848efaa89e7521d0e337a",
+      "legacy-boundary-v1.sha256": "841d221ba00e3112fbdf2ed77793a401bffabb5773d7704fff49aa4fdc7becdf",
+      "legacy-run.py": "50436c8db38cfaf1f6b772c7d7903af773ead8331b7c8e0794240f6890e96987",
+      "legacy-README.md": "d24296173733511ebf775713160dd6e2ad3f9aea18c14ef7e4a924cdeea3e25c",
+      "legacy-boundary.js": "2c915d243e0694a8e0d693436bf4407631b176a9b95de61e893ad33cf0b68165",
+      "legacy-registry.js": "0f4942d9632913b4dff8103007e63b24d3bc659f991f971a234b39eed8877793",
+      "legacy-boundary-v1.json": "ac31ef2c46a6c0b42adc098cd36ebd7a4d75526ce9b10cf0d78ce0872e0d506c",
+      "legacy-recheck-boundary.py": "30fa110e484b2c4d623cba723bfa65210657e7104214fa08aca06f78b14a37c5"
+    }
+  }
+}

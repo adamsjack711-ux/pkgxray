@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": 1,
+  "metricId": "trust-tampering-rejection",
+  "status": "proposed-unapproved",
+  "frozenBeforeFreshCandidateCompilation": true,
+  "fullLedgerSha256": "3ac16e28879f73f3bea112f76f4e314b4301ab64fe8cd962075fd4fb3a5b3b6f",
+  "evaluationSha256": "f9ffaa6e9c86891bcbc527d05a2e4a2252875646f7dc363f16d9ecdd7c93ad17",
+  "scope": "One configured Linux arm64 Node22 fixture runner only; complete-inventory credit limited to62 supported positives; trust rejection limited to40 offline negatives, not preparation/all trust surfaces. Full146 ledger preserves exclusions and unsupported layout/native cells.",
+  "uniqueScenarios": 40,
+  "repeats": 3,
+  "cases": [
+    {
+      "id": "run-1/legacy/verify-lock-change",
+      "runId": "run-1",
+      "caseId": "legacy/verify-lock-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "LOCKFILE_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-manifest-input-change",
+      "runId": "run-1",
+      "caseId": "legacy/verify-manifest-input-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "PROJECT_MANIFEST_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-policy-change",
+      "runId": "run-1",
+      "caseId": "legacy/verify-policy-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-archive-missing",
+      "runId": "run-1",
+      "caseId": "legacy/verify-archive-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/legacy/verify-archive-altered",
+      "runId": "run-1",
+      "caseId": "legacy/verify-archive-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/legacy/verify-receipt-missing",
+      "runId": "run-1",
+      "caseId": "legacy/verify-receipt-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-receipt-expired",
+      "runId": "run-1",
+      "caseId": "legacy/verify-receipt-expired",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_EXPIRED",
+      "group": "expired-approval"
+    },
+    {
+      "id": "run-1/legacy/verify-receipt-revoked",
+      "runId": "run-1",
+      "caseId": "legacy/verify-receipt-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-1/legacy/verify-manifest-altered",
+      "runId": "run-1",
+      "caseId": "legacy/verify-manifest-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "manifest"
+    },
+    {
+      "id": "run-1/legacy/verify-signature-altered",
+      "runId": "run-1",
+      "caseId": "legacy/verify-signature-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "signature"
+    },
+    {
+      "id": "run-1/legacy/verify-signer-unknown",
+      "runId": "run-1",
+      "caseId": "legacy/verify-signer-unknown",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNER_UNKNOWN",
+      "group": "unknown-signer"
+    },
+    {
+      "id": "run-1/legacy/verify-signer-revoked",
+      "runId": "run-1",
+      "caseId": "legacy/verify-signer-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNER_REVOKED",
+      "group": "revoked-signer"
+    },
+    {
+      "id": "run-1/legacy/verify-trust-missing",
+      "runId": "run-1",
+      "caseId": "legacy/verify-trust-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "TRUST_MISSING",
+      "group": "missing-trust"
+    },
+    {
+      "id": "run-1/legacy/verify-trust-stale",
+      "runId": "run-1",
+      "caseId": "legacy/verify-trust-stale",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "TRUST_STALE",
+      "group": "stale-trust"
+    },
+    {
+      "id": "run-1/legacy/verify-policy-missing",
+      "runId": "run-1",
+      "caseId": "legacy/verify-policy-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISSING",
+      "group": "missing-policy"
+    },
+    {
+      "id": "run-1/legacy/verify-policy-stale",
+      "runId": "run-1",
+      "caseId": "legacy/verify-policy-stale",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_STALE",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-incomplete-bundle",
+      "runId": "run-1",
+      "caseId": "legacy/verify-incomplete-bundle",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "DEPENDENCY_SET_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-bundle-expired",
+      "runId": "run-1",
+      "caseId": "legacy/verify-bundle-expired",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_EXPIRED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-scanner-untrusted",
+      "runId": "run-1",
+      "caseId": "legacy/verify-scanner-untrusted",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SCANNER_UNTRUSTED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-approval-policy-binding",
+      "runId": "run-1",
+      "caseId": "legacy/verify-approval-policy-binding",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_BINDING_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-receipt-unsupported",
+      "runId": "run-1",
+      "caseId": "legacy/verify-receipt-unsupported",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_INVALID",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-archive-symlink",
+      "runId": "run-1",
+      "caseId": "legacy/verify-archive-symlink",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "UNSUPPORTED_INPUT",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/install-failure-preserves-previous",
+      "runId": "run-1",
+      "caseId": "legacy/install-failure-preserves-previous",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/legacy/install-bundle-missing",
+      "runId": "run-1",
+      "caseId": "legacy/install-bundle-missing",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/build-bundle-missing",
+      "runId": "run-1",
+      "caseId": "legacy/build-bundle-missing",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/build-denied-input",
+      "runId": "run-1",
+      "caseId": "legacy/build-denied-input",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-1/legacy/verify-bundle-revoked",
+      "runId": "run-1",
+      "caseId": "legacy/verify-bundle-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_REVOKED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/verify-bundle-revoked-reformatted",
+      "runId": "run-1",
+      "caseId": "legacy/verify-bundle-revoked-reformatted",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_REVOKED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/cli-build-missing",
+      "runId": "run-1",
+      "caseId": "legacy/cli-build-missing",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/legacy/cli-install-altered",
+      "runId": "run-1",
+      "caseId": "legacy/cli-install-altered",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/peers/peer-verify-remove-capability",
+      "runId": "run-1",
+      "caseId": "peers/peer-verify-remove-capability",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/peers/peer-verify-unknown-capability",
+      "runId": "run-1",
+      "caseId": "peers/peer-verify-unknown-capability",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "UNSUPPORTED_INPUT",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-1/peers/peer-verify-signature-altered",
+      "runId": "run-1",
+      "caseId": "peers/peer-verify-signature-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "signature"
+    },
+    {
+      "id": "run-1/peers/peer-verify-receipt-revoked",
+      "runId": "run-1",
+      "caseId": "peers/peer-verify-receipt-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-1/peers/peer-install-archive-missing",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-archive-missing",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/peers/peer-install-archive-altered",
+      "runId": "run-1",
+      "caseId": "peers/peer-install-archive-altered",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/optionals/OC-018",
+      "runId": "run-1",
+      "caseId": "optionals/OC-018",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/optionals/OC-019",
+      "runId": "run-1",
+      "caseId": "optionals/OC-019",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-1/optionals/OC-021",
+      "runId": "run-1",
+      "caseId": "optionals/OC-021",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-1/optionals/OC-026",
+      "runId": "run-1",
+      "caseId": "optionals/OC-026",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "INSTALL_TREE_INCOMPLETE",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-lock-change",
+      "runId": "run-2",
+      "caseId": "legacy/verify-lock-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "LOCKFILE_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-manifest-input-change",
+      "runId": "run-2",
+      "caseId": "legacy/verify-manifest-input-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "PROJECT_MANIFEST_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-policy-change",
+      "runId": "run-2",
+      "caseId": "legacy/verify-policy-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-archive-missing",
+      "runId": "run-2",
+      "caseId": "legacy/verify-archive-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/legacy/verify-archive-altered",
+      "runId": "run-2",
+      "caseId": "legacy/verify-archive-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/legacy/verify-receipt-missing",
+      "runId": "run-2",
+      "caseId": "legacy/verify-receipt-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-receipt-expired",
+      "runId": "run-2",
+      "caseId": "legacy/verify-receipt-expired",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_EXPIRED",
+      "group": "expired-approval"
+    },
+    {
+      "id": "run-2/legacy/verify-receipt-revoked",
+      "runId": "run-2",
+      "caseId": "legacy/verify-receipt-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-2/legacy/verify-manifest-altered",
+      "runId": "run-2",
+      "caseId": "legacy/verify-manifest-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "manifest"
+    },
+    {
+      "id": "run-2/legacy/verify-signature-altered",
+      "runId": "run-2",
+      "caseId": "legacy/verify-signature-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "signature"
+    },
+    {
+      "id": "run-2/legacy/verify-signer-unknown",
+      "runId": "run-2",
+      "caseId": "legacy/verify-signer-unknown",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNER_UNKNOWN",
+      "group": "unknown-signer"
+    },
+    {
+      "id": "run-2/legacy/verify-signer-revoked",
+      "runId": "run-2",
+      "caseId": "legacy/verify-signer-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNER_REVOKED",
+      "group": "revoked-signer"
+    },
+    {
+      "id": "run-2/legacy/verify-trust-missing",
+      "runId": "run-2",
+      "caseId": "legacy/verify-trust-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "TRUST_MISSING",
+      "group": "missing-trust"
+    },
+    {
+      "id": "run-2/legacy/verify-trust-stale",
+      "runId": "run-2",
+      "caseId": "legacy/verify-trust-stale",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "TRUST_STALE",
+      "group": "stale-trust"
+    },
+    {
+      "id": "run-2/legacy/verify-policy-missing",
+      "runId": "run-2",
+      "caseId": "legacy/verify-policy-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISSING",
+      "group": "missing-policy"
+    },
+    {
+      "id": "run-2/legacy/verify-policy-stale",
+      "runId": "run-2",
+      "caseId": "legacy/verify-policy-stale",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_STALE",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-incomplete-bundle",
+      "runId": "run-2",
+      "caseId": "legacy/verify-incomplete-bundle",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "DEPENDENCY_SET_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-bundle-expired",
+      "runId": "run-2",
+      "caseId": "legacy/verify-bundle-expired",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_EXPIRED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-scanner-untrusted",
+      "runId": "run-2",
+      "caseId": "legacy/verify-scanner-untrusted",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SCANNER_UNTRUSTED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-approval-policy-binding",
+      "runId": "run-2",
+      "caseId": "legacy/verify-approval-policy-binding",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_BINDING_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-receipt-unsupported",
+      "runId": "run-2",
+      "caseId": "legacy/verify-receipt-unsupported",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_INVALID",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-archive-symlink",
+      "runId": "run-2",
+      "caseId": "legacy/verify-archive-symlink",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "UNSUPPORTED_INPUT",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/install-failure-preserves-previous",
+      "runId": "run-2",
+      "caseId": "legacy/install-failure-preserves-previous",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/legacy/install-bundle-missing",
+      "runId": "run-2",
+      "caseId": "legacy/install-bundle-missing",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/build-bundle-missing",
+      "runId": "run-2",
+      "caseId": "legacy/build-bundle-missing",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/build-denied-input",
+      "runId": "run-2",
+      "caseId": "legacy/build-denied-input",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-2/legacy/verify-bundle-revoked",
+      "runId": "run-2",
+      "caseId": "legacy/verify-bundle-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_REVOKED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/verify-bundle-revoked-reformatted",
+      "runId": "run-2",
+      "caseId": "legacy/verify-bundle-revoked-reformatted",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_REVOKED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/cli-build-missing",
+      "runId": "run-2",
+      "caseId": "legacy/cli-build-missing",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/legacy/cli-install-altered",
+      "runId": "run-2",
+      "caseId": "legacy/cli-install-altered",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/peers/peer-verify-remove-capability",
+      "runId": "run-2",
+      "caseId": "peers/peer-verify-remove-capability",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/peers/peer-verify-unknown-capability",
+      "runId": "run-2",
+      "caseId": "peers/peer-verify-unknown-capability",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "UNSUPPORTED_INPUT",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-2/peers/peer-verify-signature-altered",
+      "runId": "run-2",
+      "caseId": "peers/peer-verify-signature-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "signature"
+    },
+    {
+      "id": "run-2/peers/peer-verify-receipt-revoked",
+      "runId": "run-2",
+      "caseId": "peers/peer-verify-receipt-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-2/peers/peer-install-archive-missing",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-archive-missing",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/peers/peer-install-archive-altered",
+      "runId": "run-2",
+      "caseId": "peers/peer-install-archive-altered",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/optionals/OC-018",
+      "runId": "run-2",
+      "caseId": "optionals/OC-018",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/optionals/OC-019",
+      "runId": "run-2",
+      "caseId": "optionals/OC-019",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-2/optionals/OC-021",
+      "runId": "run-2",
+      "caseId": "optionals/OC-021",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-2/optionals/OC-026",
+      "runId": "run-2",
+      "caseId": "optionals/OC-026",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "INSTALL_TREE_INCOMPLETE",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-lock-change",
+      "runId": "run-3",
+      "caseId": "legacy/verify-lock-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "LOCKFILE_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-manifest-input-change",
+      "runId": "run-3",
+      "caseId": "legacy/verify-manifest-input-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "PROJECT_MANIFEST_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-policy-change",
+      "runId": "run-3",
+      "caseId": "legacy/verify-policy-change",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-archive-missing",
+      "runId": "run-3",
+      "caseId": "legacy/verify-archive-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/legacy/verify-archive-altered",
+      "runId": "run-3",
+      "caseId": "legacy/verify-archive-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/legacy/verify-receipt-missing",
+      "runId": "run-3",
+      "caseId": "legacy/verify-receipt-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-receipt-expired",
+      "runId": "run-3",
+      "caseId": "legacy/verify-receipt-expired",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_EXPIRED",
+      "group": "expired-approval"
+    },
+    {
+      "id": "run-3/legacy/verify-receipt-revoked",
+      "runId": "run-3",
+      "caseId": "legacy/verify-receipt-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-3/legacy/verify-manifest-altered",
+      "runId": "run-3",
+      "caseId": "legacy/verify-manifest-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "manifest"
+    },
+    {
+      "id": "run-3/legacy/verify-signature-altered",
+      "runId": "run-3",
+      "caseId": "legacy/verify-signature-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "signature"
+    },
+    {
+      "id": "run-3/legacy/verify-signer-unknown",
+      "runId": "run-3",
+      "caseId": "legacy/verify-signer-unknown",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNER_UNKNOWN",
+      "group": "unknown-signer"
+    },
+    {
+      "id": "run-3/legacy/verify-signer-revoked",
+      "runId": "run-3",
+      "caseId": "legacy/verify-signer-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNER_REVOKED",
+      "group": "revoked-signer"
+    },
+    {
+      "id": "run-3/legacy/verify-trust-missing",
+      "runId": "run-3",
+      "caseId": "legacy/verify-trust-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "TRUST_MISSING",
+      "group": "missing-trust"
+    },
+    {
+      "id": "run-3/legacy/verify-trust-stale",
+      "runId": "run-3",
+      "caseId": "legacy/verify-trust-stale",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "TRUST_STALE",
+      "group": "stale-trust"
+    },
+    {
+      "id": "run-3/legacy/verify-policy-missing",
+      "runId": "run-3",
+      "caseId": "legacy/verify-policy-missing",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISSING",
+      "group": "missing-policy"
+    },
+    {
+      "id": "run-3/legacy/verify-policy-stale",
+      "runId": "run-3",
+      "caseId": "legacy/verify-policy-stale",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_STALE",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-incomplete-bundle",
+      "runId": "run-3",
+      "caseId": "legacy/verify-incomplete-bundle",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "DEPENDENCY_SET_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-bundle-expired",
+      "runId": "run-3",
+      "caseId": "legacy/verify-bundle-expired",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_EXPIRED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-scanner-untrusted",
+      "runId": "run-3",
+      "caseId": "legacy/verify-scanner-untrusted",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SCANNER_UNTRUSTED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-approval-policy-binding",
+      "runId": "run-3",
+      "caseId": "legacy/verify-approval-policy-binding",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_BINDING_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-receipt-unsupported",
+      "runId": "run-3",
+      "caseId": "legacy/verify-receipt-unsupported",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_INVALID",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-archive-symlink",
+      "runId": "run-3",
+      "caseId": "legacy/verify-archive-symlink",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "UNSUPPORTED_INPUT",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/install-failure-preserves-previous",
+      "runId": "run-3",
+      "caseId": "legacy/install-failure-preserves-previous",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/legacy/install-bundle-missing",
+      "runId": "run-3",
+      "caseId": "legacy/install-bundle-missing",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/build-bundle-missing",
+      "runId": "run-3",
+      "caseId": "legacy/build-bundle-missing",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/build-denied-input",
+      "runId": "run-3",
+      "caseId": "legacy/build-denied-input",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-3/legacy/verify-bundle-revoked",
+      "runId": "run-3",
+      "caseId": "legacy/verify-bundle-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_REVOKED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/verify-bundle-revoked-reformatted",
+      "runId": "run-3",
+      "caseId": "legacy/verify-bundle-revoked-reformatted",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_REVOKED",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/cli-build-missing",
+      "runId": "run-3",
+      "caseId": "legacy/cli-build-missing",
+      "scope": "offline-negative",
+      "stage": "build",
+      "expectedExit": 3,
+      "expectedReason": "BUNDLE_MISSING",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/legacy/cli-install-altered",
+      "runId": "run-3",
+      "caseId": "legacy/cli-install-altered",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/peers/peer-verify-remove-capability",
+      "runId": "run-3",
+      "caseId": "peers/peer-verify-remove-capability",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "POLICY_MISMATCH",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/peers/peer-verify-unknown-capability",
+      "runId": "run-3",
+      "caseId": "peers/peer-verify-unknown-capability",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "UNSUPPORTED_INPUT",
+      "group": "other-refusal"
+    },
+    {
+      "id": "run-3/peers/peer-verify-signature-altered",
+      "runId": "run-3",
+      "caseId": "peers/peer-verify-signature-altered",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "SIGNATURE_INVALID",
+      "group": "signature"
+    },
+    {
+      "id": "run-3/peers/peer-verify-receipt-revoked",
+      "runId": "run-3",
+      "caseId": "peers/peer-verify-receipt-revoked",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-3/peers/peer-install-archive-missing",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-archive-missing",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/peers/peer-install-archive-altered",
+      "runId": "run-3",
+      "caseId": "peers/peer-install-archive-altered",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/optionals/OC-018",
+      "runId": "run-3",
+      "caseId": "optionals/OC-018",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_MISSING",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/optionals/OC-019",
+      "runId": "run-3",
+      "caseId": "optionals/OC-019",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "ARCHIVE_DIGEST_MISMATCH",
+      "group": "archive"
+    },
+    {
+      "id": "run-3/optionals/OC-021",
+      "runId": "run-3",
+      "caseId": "optionals/OC-021",
+      "scope": "offline-negative",
+      "stage": "verify",
+      "expectedExit": 3,
+      "expectedReason": "APPROVAL_REVOKED",
+      "group": "revoked-approval"
+    },
+    {
+      "id": "run-3/optionals/OC-026",
+      "runId": "run-3",
+      "caseId": "optionals/OC-026",
+      "scope": "offline-negative",
+      "stage": "install",
+      "expectedExit": 3,
+      "expectedReason": "INSTALL_TREE_INCOMPLETE",
+      "group": "other-refusal"
+    }
+  ]
+}

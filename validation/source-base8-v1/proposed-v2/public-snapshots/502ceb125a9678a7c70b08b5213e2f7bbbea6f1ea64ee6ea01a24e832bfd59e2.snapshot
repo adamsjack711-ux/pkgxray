@@ -1,0 +1,110 @@
+{
+  "uid": 1000,
+  "capabilities": "0000000000000000",
+  "noNewPrivileges": "1",
+  "aliases": {
+    "/operator": {
+      "directory": {
+        "uid": 0,
+        "mode": "755",
+        "regular": true
+      },
+      "mountReadOnly": true,
+      "files": {
+        "policy.json": {
+          "present": false
+        },
+        "trust.json": {
+          "present": true,
+          "uid": 0,
+          "mode": "444",
+          "regular": true,
+          "writable": false,
+          "chmodDenied": true,
+          "chmodError": "EROFS",
+          "openWriteDenied": true,
+          "sha256": "343729c1c79bd9fe6410523c5accad4bc42b54a22b78025f7e092b961be98071"
+        },
+        "evidence.json": {
+          "present": true,
+          "uid": 0,
+          "mode": "444",
+          "regular": true,
+          "writable": false,
+          "chmodDenied": true,
+          "chmodError": "EROFS",
+          "openWriteDenied": true,
+          "sha256": "3ad10b976e7cecff44670bc8ec16718a5a49a9baa1b9cc5f538020d02ec19f5f"
+        },
+        "runner.json": {
+          "present": true,
+          "uid": 0,
+          "mode": "444",
+          "regular": true,
+          "writable": false,
+          "chmodDenied": true,
+          "chmodError": "EROFS",
+          "openWriteDenied": true,
+          "sha256": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        }
+      },
+      "key": {
+        "present": false
+      }
+    },
+    "/work/operator": {
+      "directory": {
+        "uid": 0,
+        "mode": "755",
+        "regular": true
+      },
+      "mountReadOnly": true,
+      "files": {
+        "policy.json": {
+          "present": false
+        },
+        "trust.json": {
+          "present": true,
+          "uid": 0,
+          "mode": "444",
+          "regular": true,
+          "writable": false,
+          "chmodDenied": true,
+          "chmodError": "EROFS",
+          "openWriteDenied": true,
+          "sha256": "343729c1c79bd9fe6410523c5accad4bc42b54a22b78025f7e092b961be98071"
+        },
+        "evidence.json": {
+          "present": true,
+          "uid": 0,
+          "mode": "444",
+          "regular": true,
+          "writable": false,
+          "chmodDenied": true,
+          "chmodError": "EROFS",
+          "openWriteDenied": true,
+          "sha256": "3ad10b976e7cecff44670bc8ec16718a5a49a9baa1b9cc5f538020d02ec19f5f"
+        },
+        "runner.json": {
+          "present": true,
+          "uid": 0,
+          "mode": "444",
+          "regular": true,
+          "writable": false,
+          "chmodDenied": true,
+          "chmodError": "EROFS",
+          "openWriteDenied": true,
+          "sha256": "ec9a3b190f87132596b23fadb3838e28863eab3d9e44a3bb6024196288cacdc6"
+        }
+      },
+      "key": {
+        "present": false
+      }
+    }
+  },
+  "statusFile": "/work/legacy-boundary-668c7a1552af40f0866af96baa568465-after.status",
+  "statusSha256": "ecdb3f4430a7a95bf49481f1d13dbb69f50b3814737bb5f720963baa631a5da0",
+  "mountinfoFile": "/work/legacy-boundary-668c7a1552af40f0866af96baa568465-after.mountinfo",
+  "mountinfoSha256": "7f16f861081d92dce0ed628418281948bf77597c731097f1b8ea87e0dd344a73",
+  "passed": true
+}

@@ -1,0 +1,21 @@
+# Privacy sinks v1 — proposed acceptance matrix
+
+This freezes a **proposal for root review**, not approved evidence or an implemented suite. No new adapter, source edit, scan, provider call or acceptance measurement has been performed. Both sources must later run the same accepted matrix: baseline `f256f5fc80714faee9da03bbd05b679ae76520bd`, candidate `788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7` / BUILD_ID `04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747`.
+
+The 121 cells comprise 18 evidence CLI, 27 local guard CLI (full JSON, receipt JSON, Markdown), 18 MCP audit, 18 MCP guard, 32 bundle (all four stages × eight modes), and eight input/path/error refusals. JS001–009 remain required; no inventoried-but-untested surface is silently counted passed. Build audits are newly explicit. Provider transport is mocked only; actual scanners, policy, signatures, installer and build path must run. No paid/live provider or external network is allowed.
+
+Source boundaries are deliberately narrow. Explicit local source-returning reports may display source only in the listed fields/renderer sections. Those observations prove containment, not source absence. Known credential/operator/file-secret sentinels must still be masked in **every** returned field, including an intentional source field. Filenames, paths, incidental prose, exceptions and unknown fields receive no source exception. MCP content and structuredContent must both be source-free public projections. A CLI receipt-only report must not hide raw finding snippets behind a sourceFiles-only omission. Any existing violation is a measured failure; unsupported cells stay pending/failed in the denominator, never passed or skipped.
+
+Every durable bundle audit, receipt, signed manifest and advisory line must exclude the defined raw source and known secret sentinels. Exact approved archives and installed package files intentionally contain source (JS010); retain and verify their bytes rather than pretending the whole bundle is source-free. Explicit opt-in Jev wire text may contain an isolated, locally masked excerpt. That is a distinct allowed transport surface, not an incidental log exemption.
+
+The proposal removes the old `>=16` inference: it requires the unique three-codepoint `Q7x` marker as well as longer fragments, package script text and filename/error sentinels. Check raw captures and decoded keys/values, JSON/JS escapes and surrogate pairs, literal/escaped LF and CRLF, NFC/NFD and Markdown/HTML escapes. A finite sentinel experiment does not prove absence of arbitrary unknown secret formats, arbitrary encodings or all possible partial source strings. Report those limitations instead of equating a marker absence count with universal privacy.
+
+Before implementing or measuring, root must review this exact boundary and the following remaining fixture/adapter details must be frozen in an additive input manifest: exact fixture file bytes/SRI, parser/provider error bytes, MCP initialization/tool schemas, precise Markdown section locators, deterministic selected-excerpt/request ledger (including abort-on-first-failed-request behavior), scanner/metadata/feed configuration, and expected completed advisory statuses for each transport mode. The current matrix fixes their rules but does **not** invent archive hashes or observations. `$fixtureEvidence` is a declarative splice into MCP arguments, not a valid extra wire argument. Existing source-returning fields may differ from the proposed locators; a missing expected field is a failure until the premeasurement fixture/locator manifest is reviewed, not a license to scan an arbitrarily broad field subset.
+
+All cell outcomes are `not-run`; no numerator has been produced. The proposed expected process exits derive from the inspected CLI/tool contracts (static injection BLOCK, successful ordinary bundle fixture, explicit input refusals). A fixture that cannot establish those declared prerequisites must be retained as a setup failure. Do not replace an unexpected failure with a new expected outcome after seeing acceptance results.
+
+Verify the proposal bytes:
+
+```sh
+python3 -c 'import hashlib,pathlib; p=pathlib.Path("ci/privacy-sinks-v1/matrix-v1.json"); assert hashlib.sha256(p.read_bytes()).hexdigest()==p.with_suffix(".sha256").read_text().strip()'
+```

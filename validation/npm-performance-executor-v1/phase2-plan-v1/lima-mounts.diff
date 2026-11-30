@@ -1,0 +1,24 @@
+--- before
++++ proposed-after
+@@ -12,10 +12,19 @@
+       format: true
+       fsType: ext4
+ mounts:
+-    - location: /Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/source/
++    - location: /Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1/source/
+       mountPoint: /pkgxray-source/
+       writable: false
+-    - location: /Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/results/
++    - location: /Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1/fixtures/
++      mountPoint: /pkgxray-fixtures/
++      writable: false
++    - location: /Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/executor/
++      mountPoint: /pkgxray-executor/
++      writable: false
++    - location: /Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/review/
++      mountPoint: /pkgxray-review/
++      writable: false
++    - location: /Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/results/
+       mountPoint: /pkgxray-results/
+       writable: true
+ mountType: virtiofs

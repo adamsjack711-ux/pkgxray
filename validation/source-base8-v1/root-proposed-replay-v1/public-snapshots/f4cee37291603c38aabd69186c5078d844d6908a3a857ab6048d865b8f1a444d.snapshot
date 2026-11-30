@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "b536a89a376266936658a8a2888e74b66f4d0997",
+  "feature": "Explicit independently provisioned policy dependencyModel=npm-required-peers-v1; existing defaults unchanged",
+  "boundary": "One managed Linux fixture runner. Native macOS/Windows, workspaces, optional peers and platform-dependent trees unsupported. No account or hosted dependencies. Jev off.",
+  "cases": [
+    {
+      "id": "peer-ordinary-policy-opt-in",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "ordinary",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-prepare-root",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "root",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-prepare-transitive",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-prepare-scoped",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "scoped",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-prepare-nested",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "nested",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-prepare-cyclic",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "cyclic",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-prepare-transitive-warm",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "warm",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "PREPARE_APPROVED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-install-root",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "root",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-transitive",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-scoped",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "scoped",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-nested",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "nested",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-cyclic",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "cyclic",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-transitive-warm",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "warm",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "INSTALL_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-build-transitive",
+      "stage": "build",
+      "command": "build",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 0,
+        "reason": "BUILD_APPROVED",
+        "installedTree": "approved-bytes",
+        "buildMarker": true,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-legacy-policy-refuses",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": false,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-missing",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "missing",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-incompatible",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "incompatible",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-nearest-shadow",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "nearest-shadow",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-private-child",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "private-child",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-optional",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "optional",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-workspace",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "workspace",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-refuse-platform",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "platform",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "none",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-archive-lock-metadata-mismatch",
+      "stage": "prepare",
+      "command": "prepare",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "archive-peer-mismatch",
+      "expected": {
+        "exitCode": 3,
+        "reason": "DEPENDENCY_SET_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "approved-fixture-registry-only"
+      }
+    },
+    {
+      "id": "peer-verify-remove-capability",
+      "stage": "verify",
+      "command": "verify",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "remove-capability",
+      "expected": {
+        "exitCode": 3,
+        "reason": "POLICY_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-verify-unknown-capability",
+      "stage": "verify",
+      "command": "verify",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "unknown-capability",
+      "expected": {
+        "exitCode": 3,
+        "reason": "UNSUPPORTED_INPUT",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-verify-signature-altered",
+      "stage": "verify",
+      "command": "verify",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "signature-altered",
+      "expected": {
+        "exitCode": 3,
+        "reason": "SIGNATURE_INVALID",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-verify-receipt-revoked",
+      "stage": "verify",
+      "command": "verify",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "receipt-revoked",
+      "expected": {
+        "exitCode": 3,
+        "reason": "APPROVAL_REVOKED",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-archive-missing",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "archive-missing",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_MISSING",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    },
+    {
+      "id": "peer-install-archive-altered",
+      "stage": "install",
+      "command": "install",
+      "fixture": "transitive",
+      "kind": "transitive",
+      "cache": "cold",
+      "capability": true,
+      "mutation": "archive-altered",
+      "expected": {
+        "exitCode": 3,
+        "reason": "ARCHIVE_DIGEST_MISMATCH",
+        "installedTree": "previous-install-unchanged",
+        "buildMarker": false,
+        "lifecycleMarker": false,
+        "network": "none"
+      }
+    }
+  ]
+}

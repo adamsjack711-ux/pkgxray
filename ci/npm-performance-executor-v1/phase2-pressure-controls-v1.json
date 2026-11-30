@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-proposed-control-semantics-only-not-executed",
+  "classifier": {
+    "file": "ci/npm-performance-executor-v1/phase2-pressure-classifier-v1.json",
+    "sha256": "20d3547217243029d840b847b16c85b64883530851609d05e462d88bb1510a09"
+  },
+  "originalNegativeControlsUnchanged": {
+    "file": "ci/npm-performance-executor-v1/phase2-negative-controls-v1.json",
+    "sha256": "1b503a376683e1cf644f2ecf1f315c821633470d3d918b02e14f639a9140392c"
+  },
+  "cases": [
+    {
+      "id": "PM001",
+      "fixture": "Synthetic full300supported arming intervals with complete pending-awareIO bound and allconditions clear",
+      "expectedState": "CLEAR_SUPPORTED_INTERVAL",
+      "requiredEffect": "Synthetic test only; no hardware timing credit",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM002",
+      "fixture": "Root ownacceptance/graph active despite low counters",
+      "expectedState": "BLOCKED_ACTIVE_ACCEPTANCE",
+      "requiredEffect": "Never start arming/timedCLI",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM003",
+      "fixture": "Only299continuous supported seconds",
+      "expectedState": "QUIET_WINDOW_INCOMPLETE",
+      "requiredEffect": "No timer starts",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM004",
+      "fixture": "Precohort host1mload5.01",
+      "expectedState": "QUIET_WINDOW_INCOMPLETE",
+      "requiredEffect": "Restart pre-timing arming, retain rejected interval",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM005",
+      "fixture": "One other guestcontainer",
+      "expectedState": "BLOCKED_REFERENCE_SCOPE",
+      "requiredEffect": "Do not stop other work",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM006",
+      "fixture": "GuestCPU3",
+      "expectedState": "BLOCKED_REFERENCE_SCOPE",
+      "requiredEffect": "Actual usable memory separate",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM007",
+      "fixture": "Gueststeal increases1tick",
+      "expectedState": "PRESSURE_GLOBAL",
+      "requiredEffect": "Any owner; invalidate",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM008",
+      "fixture": "Thermalstate1fair",
+      "expectedState": "PRESSURE_GLOBAL",
+      "requiredEffect": "Nominal0 only",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM009",
+      "fixture": "Positive hostSwapOutPageDelta1",
+      "expectedState": "PRESSURE_GLOBAL",
+      "requiredEffect": "Historical usedSwap alone is context, not current swapping",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM010",
+      "fixture": "GuestMemAvailable1073741823bytes",
+      "expectedState": "PRESSURE_GLOBAL",
+      "requiredEffect": "Do not call own allocation external",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM011",
+      "fixture": "OwnVM3.9cores/40MiBpslogicalIO, otheractorslow, independently provenwholephysicalbound0.005",
+      "expectedState": "CLEAR_SUPPORTED_INTERVAL",
+      "requiredEffect": "OWN_EXPECTED; do not apply prequiet CPUload to own work",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM012",
+      "fixture": "High aggregateIO during ownwork, attribution incomplete",
+      "expectedState": "UNKNOWN_IO_ACTIVITY",
+      "requiredEffect": "Not external-contention claim; ineligible",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM013",
+      "fixture": "Known non-own host totalCPU1.1cores for5s",
+      "expectedState": "CONTENDED_EXTERNAL_CPU",
+      "requiredEffect": "Preserve offending PIDnumericdelta",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM014",
+      "fixture": "Known non-own singlePID0.6core for5s",
+      "expectedState": "CONTENDED_EXTERNAL_CPU",
+      "requiredEffect": "No unrelated commandlines",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM015",
+      "fixture": "Known non-own PIDlogicalIO>1MiBps5s",
+      "expectedState": "CONTENDED_EXTERNAL_LOGICAL_IO",
+      "requiredEffect": "Actor activity, not physical-service proof",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM016",
+      "fixture": "PIDIO EPERM but complete independently verifiedwholebusybound includingpending <=1%",
+      "expectedState": "CLEAR_SUPPORTED_INTERVAL",
+      "requiredEffect": "Do not assume PIDzero; alternate bound explicitly covers missing actors",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM017",
+      "fixture": "PIDIO EPERM and no alternate verified bound",
+      "expectedState": "UNKNOWN_IO_BOUND",
+      "requiredEffect": "Currentplatform gap blocks",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM018",
+      "fixture": "Completed service counters all0, no pending gauge",
+      "expectedState": "UNKNOWN_IO_BOUND",
+      "requiredEffect": "Critical: zero completed !=idle",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM019",
+      "fixture": "Physicaldriver entryID set changed",
+      "expectedState": "UNKNOWN_COUNTERS",
+      "requiredEffect": "No normalization to0",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM020",
+      "fixture": "Heartbeat gap1501ms",
+      "expectedState": "UNKNOWN_COUNTERS",
+      "requiredEffect": "No interpolatedquiet",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM021",
+      "fixture": "PIDsame but birthidentity changed",
+      "expectedState": "UNKNOWN_OWNERSHIP",
+      "requiredEffect": "No process-name/ancestor whitelist",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM022",
+      "fixture": "GuestCPU/IO PSI rises onlyduring known ownwork; memorynormal+validexternalbound",
+      "expectedState": "CLEAR_SUPPORTED_INTERVAL",
+      "requiredEffect": "Own expected pressure not external; globalmemoryguard unchanged",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM023",
+      "fixture": "Expiredrootreview/source/grant drift",
+      "expectedState": "BLOCKED_AUTHORITY",
+      "requiredEffect": "No refresh/IDrewrite; no timer",
+      "actual": null,
+      "executed": false
+    },
+    {
+      "id": "PM024",
+      "fixture": "Capability/synthetic observations labelled actualeligible or failedtimingsomitted",
+      "expectedState": "REJECT_EVIDENCE",
+      "requiredEffect": "No measured numerator credit",
+      "actual": null,
+      "executed": false
+    }
+  ],
+  "totalExpected": 24,
+  "noSyntheticOrCapabilityTimingCredit": true,
+  "implementationAuthorized": false
+}

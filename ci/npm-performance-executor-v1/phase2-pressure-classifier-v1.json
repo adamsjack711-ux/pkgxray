@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-proposed-root-review-required-not-implemented",
+  "purpose": "Conservative monitored-pressure classification, not assertion of dedicated physical host",
+  "parentPlan": {
+    "file": "ci/npm-performance-executor-v1/phase2-vm-plan-v1.json",
+    "sha256": "35659a970c8354406b82fec0775a2de390892e02f923d26b2d35ad475cc89e21"
+  },
+  "capabilityEvidence": [
+    {
+      "file": "validation/npm-performance-executor-v1/pressure-capabilities-v1/SUMMARY.json",
+      "sha256": "98a40e429fda1a640a8f42766fcb6bbe7d5f8cb57968d1328b6073abba108de1",
+      "eligible": false,
+      "quiet": false
+    },
+    {
+      "file": "validation/npm-performance-executor-v1/pressure-storage-capabilities-v1/SUMMARY.json",
+      "sha256": "95d9b2ad86e0dfa1840ac7a6f53908384c37714388ec3b0cf9226705335adc74",
+      "eligible": false,
+      "quiet": false
+    }
+  ],
+  "noVmOrTimingAuthority": true,
+  "currentEligibilityBlocked": true,
+  "currentBlockers": [
+    "Root-reported graph223/repeats active; no quiet window collected.",
+    "No verified whole-device in-flight/true-busy bound; completed-request totals cannot clear in-flight I/O.",
+    "Trusted executor implementation and independent mutation acceptance not approved."
+  ],
+  "unchangedRootCriteria": {
+    "quietSeconds": 300,
+    "precohortHost1mLoadMaximum": 5.0,
+    "hostLogicalCpus": 10,
+    "guestCpus": 4,
+    "configuredMemoryBytes": 8589934592,
+    "otherGuestContainers": 0,
+    "ownAcceptanceOverlap": false,
+    "guestCpuSteal": 0
+  },
+  "states": [
+    "BLOCKED_ACTIVE_ACCEPTANCE",
+    "QUIET_WINDOW_INCOMPLETE",
+    "BLOCKED_REFERENCE_SCOPE",
+    "BLOCKED_AUTHORITY",
+    "PRESSURE_GLOBAL",
+    "CONTENDED_EXTERNAL_CPU",
+    "CONTENDED_EXTERNAL_LOGICAL_IO",
+    "UNKNOWN_COUNTERS",
+    "UNKNOWN_OWNERSHIP",
+    "UNKNOWN_IO_BOUND",
+    "UNKNOWN_IO_ACTIVITY",
+    "CLEAR_SUPPORTED_INTERVAL",
+    "REJECT_EVIDENCE"
+  ],
+  "thresholds": {
+    "samplingIntervalMs": 1000,
+    "maximumHeartbeatGapMs": 1500,
+    "rollingRateWindowSeconds": 5,
+    "hostNonOwnTotalCpuCoresMax5s": 1.0,
+    "hostNonOwnTotalCpuCoresMax1s": 2.0,
+    "hostNonOwnSinglePidCpuCoresMax5s": 0.5,
+    "guestNonOwnTotalCpuCoresMax5s": 0.1,
+    "guestNonOwnTotalCpuCoresMax1s": 0.5,
+    "observedNonOwnPidLogicalIoBytesPerSecondMax5s": 1048576,
+    "wholeDeviceExternalServiceUpperBoundFractionMax": 0.01,
+    "hostThermalAllowedStates": [
+      0
+    ],
+    "hostDispatchMemoryPressureAllowedValues": [
+      1
+    ],
+    "hostSwapInPageDeltaMax": 0,
+    "hostSwapOutPageDeltaMax": 0,
+    "guestSwapInPageDeltaMax": 0,
+    "guestSwapOutPageDeltaMax": 0,
+    "guestOomKillDeltaMax": 0,
+    "guestMemoryEventsHighMaxOomOomKillDeltaMax": 0,
+    "guestMemAvailableMinimumBytes": 1073741824,
+    "guestMemoryPsiSomeFullTotalDeltaMaxUs": 0,
+    "quietGuestCpuIoPsiAvg10MaximumPercent": 0.0,
+    "quietGuestCpuIoPsiFullTotalDeltaMaxUs": 0
+  },
+  "thresholdJustification": "Prefrozen before timed data: bound known external actor CPU to10%ofhost capacity and known guest outsiders to2.5%ofguest capacity; this does not claim physical CPU reservation or observe every kernel/subsecond event; reject a single external half-core or2-core burst.1MiB/s of observed non-own logical IO is conservative obvious actor activity, not claimed physical service.1% external whole-device service budget permits at most10ms/s only if a genuine conservative bound is available.1GiB guest headroom protects the8GiB reference against low-memory effects. Thermal nominal/no new swap/OOM/memory stalls are strict pressure guards. These are proposed engineering eligibility limits, not tuned workload performance thresholds.",
+  "attribution": {
+    "ownHostRoots": "Exact ownperf ha.pid/vz.pid numericPID+start identity; exact dedicated controller/monitor PID+start roots and descendants caused by that run. Never whitelist Codex/terminal/browser/user-session ancestors or process names. PID reuse/counter reset/unexplained new lineage =>UNKNOWN.",
+    "ownGuestWork": "Actual own active container ID mapped through DockerState.Pid and /proc/PID/cgroup; no other containers. Exact controller/monitor PIDs and explicitly bound Docker/containerd support cgroups only. Never entire user.slice/system.slice blanket exclusions.",
+    "cpuCounter": "Use ps cumulative TIME user+system seconds and /proc/stat/PIDstat clock ticks with probedCLK_TCK. Do not treat libproc raw CPU fields as nanoseconds; their units are not used by this proposal. Intervals require matchingPID+birth IDs and nonnegative deltas.",
+    "expectedOwnActivity": "During active benchmark/prime/setup, ownVM/container CPU+logical IO and guest CPU/IO PSI are labelled OWN_EXPECTED and never alone called external contention. During300s arming no benchmark/prime/setup runs; monitor/support activity remains visible.",
+    "privilegedPidIo": "285hostrusage failures and103guest/procIO failures are unavailable, not zero. Per-PID IO is optional attribution evidence; inability to read it may only be bypassed by independently verified whole-device conservative pressure bounds covering all actors including in-flight IO. No logical PID subtraction from physical bytes or service time.",
+    "globalEffects": "Thermal, swap/OOM/memory-pressure or CPUsteal affect validity regardless owner; classify PRESSURE_GLOBAL rather than falsely calling own activity external."
+  },
+  "ioDecision": {
+    "availableNow": "Five IOBlockStorageDriver instances expose12numeric completed-request statistics; official headers specify nanoseconds for TotalTime(Read/Write). All whole BSD disks map under those drivers.",
+    "notABusyGauge": "IOServiceBusyState/BusyTime is IOService registration/service state, not block-device utilization. iostat-x unsupported.",
+    "completionGap": "Official completion routine adds read/write total time when the request completes. A pending request can contribute0delta before completion. These totals alone are NOT an upper bound on instantaneous/whole-window busy time; low/zero completed totals do not prove quiet.",
+    "admissibleRouteA": "Verified physical service event attribution plus complete in-flight/queue coverage can bound NONOWN service <=1%; only actual physical events, never logical-byte subtraction. Not available/approved here.",
+    "admissibleRouteB": "Verified WHOLE-device busy/service UPPERBOUND including pending requests <=1% per interval across all relevant devices bounds external impact without requiring every PID readable. Summing overlapping service durations is conservative only when pending coverage is proven. Not available/approved here.",
+    "highActivity": "If valid aggregate bound exceeds1% while own work is active and attribution is incomplete, emit UNKNOWN_IO_ACTIVITY/ineligible, not CONTENDED_EXTERNAL_IO. Known other-actor logical activity can independently emit CONTENDED_EXTERNAL_LOGICAL_IO.",
+    "missingOrReset": "Missing pending bound, device-set change, reset/wrap, unreadable required stats or unsupported units =>UNKNOWN_IO_BOUND/UNKNOWN_COUNTERS. Never fill0 or infer idle from absence.",
+    "effectiveCurrentResult": "UNKNOWN_IO_BOUND plus BLOCKED_ACTIVE_ACCEPTANCE; no eligible/timing evidence possible from these capability probes."
+  },
+  "phaseRules": {
+    "arming": "Require300continuous supported intervals, unchangedrootquiet load<=5, no own acceptance/benchmark/setup and no other guest containers, all authority/resource/global-pressure checks clear. Any invalid interval resets arming only before any timing; do not label capability probes as window.",
+    "active": "Do NOT apply prequiet aggregate load or guest CPU/IO PSI baseline to expected own work. Apply explicit non-own actor CPU/logicalIO thresholds, whole-device bound semantics, global memory/thermal/steal guards and heartbeat/source/authority checks. Unknown attribution invalidates just as observed contention but is labelled honestly.",
+    "failureRetention": "Any detected failure/unknown/contention invalidates cohort; preserve attemptedrecords and all planned null tails. No replacements, survivor p95, zero-fill, hiddenrenewal or automatic reruns."
+  },
+  "observabilityLimits": [
+    "Periodic1s counters do not prove absence of allsubsecond interference or unknown kernel/hypervisor behavior.",
+    "Direct whole-device pending/busy bound remains unavailable under current probes; this is an actual execution blocker, not an assumed quiet state.",
+    "No privileges, process stops, source mounts, profile/config changes, eligible windows or timing samples occurred."
+  ],
+  "implementationAuthorized": false,
+  "timedSamples": 0,
+  "primarySemantics": [
+    {
+      "source": "https://raw.githubusercontent.com/apple-oss-distributions/IOStorageFamily/main/IOBlockStorageDriver.h",
+      "meaning": "Statistics byte/operation counters and TotalTime nanoseconds; not generic utilization."
+    },
+    {
+      "source": "https://raw.githubusercontent.com/apple-oss-distributions/IOStorageFamily/main/IOBlockStorageDriver.cpp",
+      "meaning": "prepareRequestCompletion updates totals after transfer completion; no in-flight upperbound inferred."
+    },
+    {
+      "source": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/bsd/kern/kern_memorystatus_notify.c",
+      "meaning": "Sysctl converts pressure todispatch NOTE_MEMORYSTATUS values; normal1."
+    },
+    {
+      "source": "Local SDK dispatch/source.h and Foundation NSProcessInfo.h, hashes recorded bycapability provenance",
+      "meaning": "Dispatchnormal0x01 and thermal nominal0/fair1/serious2/critical3."
+    }
+  ]
+}

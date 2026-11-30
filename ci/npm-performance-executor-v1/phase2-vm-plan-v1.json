@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-proposed-root-review-required-NO-ACTIONS",
+  "profileChangeAuthorized": false,
+  "eligibilityMeasurementAuthorized": false,
+  "timingAuthorized": false,
+  "activeOwnAcceptanceJobs": "Root reports graph223 plus3runs ACTIVE: hard block on any eligibility/timing capture until explicit root closure/admission record. No new eligible observations collected for this plan.",
+  "ownProfile": "pkgxray-perf-v1",
+  "neverTouchProfiles": [
+    "default",
+    "aegis-5b-pilot",
+    "tcpdump-lab"
+  ],
+  "configuredResources": {
+    "cpus": 4,
+    "memoryBytes": 8589934592,
+    "rootDiskGiB": 20,
+    "runtimeDiskGiB": 20,
+    "architecture": "aarch64",
+    "vmType": "vz",
+    "mountType": "virtiofs",
+    "actualUsableMemory": "Record independently after approval; phase1 historicalMemTotal8113564KiB is not a fresh eligibility capture.",
+    "physicalHostDedicated": false
+  },
+  "sourceEvaluation": {
+    "file": "ci/npm-performance-executor-v1/phase2-evaluation-v1.json",
+    "sha256": "c35387cdcbbeb982c18676621163fa93c172175cb737196cb9c18cf69926a015"
+  },
+  "executorDesign": {
+    "file": "ci/npm-performance-executor-v1/phase2-executor-v1.json",
+    "sha256": "702178920322fe29bc707eb973807401f5d35b7b435c1900e1b6da9dc0c4746e"
+  },
+  "negativeControls": {
+    "file": "ci/npm-performance-executor-v1/phase2-negative-controls-v1.json",
+    "sha256": "1b503a376683e1cf644f2ecf1f315c821633470d3d918b02e14f639a9140392c"
+  },
+  "mounts": [
+    {
+      "source": "/Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1/source",
+      "guest": "/pkgxray-source",
+      "writable": false
+    },
+    {
+      "source": "/Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1/fixtures",
+      "guest": "/pkgxray-fixtures",
+      "writable": false
+    },
+    {
+      "source": "/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/executor",
+      "guest": "/pkgxray-executor",
+      "writable": false
+    },
+    {
+      "source": "/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/review",
+      "guest": "/pkgxray-review",
+      "writable": false
+    },
+    {
+      "source": "/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/results",
+      "guest": "/pkgxray-results",
+      "writable": true
+    }
+  ],
+  "nativeStaging": "After separate root approval, copy and rehash read-only source/fixtures/executor/review into own guest-native ext4 snapshots before correctness/timers. Timed work/cache native ext4, not host VirtioFS. Export only receipts/public metadata to hostresults; never signing-key bytes.",
+  "executorExportBlocked": "Trusted executor not implemented/pinned yet; hosttarget directories must be new private disjoint siblings, no .git/.env/.npmrc/.ssh/cloud/auth/key files. Public review export is fixed56b2 list+f84a record+frozen inventory/policy/realreceipt facts only.",
+  "beforeAndAfter": {
+    "ownColimaConfig": {
+      "file": "/Users/jackadamslovell/.colima/pkgxray-perf-v1/colima.yaml",
+      "beforeSha256": "c1da2db0e6a07a56e1e74fd7e4529393fae326e97dbdfc49b9787f00cbbd18a2",
+      "proposedAfterSha256": "38492cf9fdcfeb62de40c58a25fcb571561aedc5af87f4ac8064a1c28520af87"
+    },
+    "ownLimaConfig": {
+      "file": "/Users/jackadamslovell/.colima/_lima/colima-pkgxray-perf-v1/lima.yaml",
+      "beforeSha256": "1a717506ad621be58ea1d7151ed4048942b9ede315be953a335592a413ce7c3e",
+      "proposedAfterSha256": "490fef95e61c0d6db44e6191e97b99ea08df852073cdb38acf439e723a860aef"
+    },
+    "retainedProposedDiffs": [
+      "validation/npm-performance-executor-v1/phase2-plan-v1/colima-mounts.diff",
+      "validation/npm-performance-executor-v1/phase2-plan-v1/lima-mounts.diff"
+    ],
+    "allowedConfigChange": "Only2oldmounts replaced with5explicit listedmounts; all other ownconfig bytes/settings unchanged. Colima-generated actualLima diff must equal proposed mount-only diff; any other change stops for root review, never normalize away.",
+    "otherConfigState": "Record before/after SHA of other profiles colima.yaml, user ~/.ssh/config, global Docker currentContext and public Lima defaults/overrides; require unchanged. No private key bytes logged.",
+    "expectedContext": "colima unchanged; all performance Docker commands use --config OWN_EMPTY_CONFIG --host exactownsocket; never Docker context use."
+  },
+  "environment": {
+    "names": [
+      "HOME",
+      "USER",
+      "LOGNAME",
+      "TMPDIR",
+      "PATH",
+      "LANG",
+      "LC_ALL",
+      "DOCKER_CONFIG"
+    ],
+    "HOME": "Preserve actual /Users/jackadamslovell, never redirect",
+    "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "DOCKER_CONFIG": "/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/results/docker-client-new-empty",
+    "omitAllOthers": "Strip API/proxy/SSH_AUTH_SOCK/DOCKER_HOST/DOCKER_CONTEXT/DOCKER_CERT_PATH/COLIMA_HOME/LIMA_HOME/XDG config overrides; no real credentials.",
+    "worker": "Image + explicit fixed safe settings only, reset env; no host HOME/agent/config mounts."
+  },
+  "argv": {
+    "stopOwn": [
+      "/opt/homebrew/bin/colima",
+      "--profile",
+      "pkgxray-perf-v1",
+      "stop"
+    ],
+    "startOwnWithExactMounts": [
+      "/opt/homebrew/bin/colima",
+      "--profile",
+      "pkgxray-perf-v1",
+      "start",
+      "--activate=false",
+      "--template=false",
+      "--ssh-agent=false",
+      "--ssh-config=false",
+      "--port-forwarder=none",
+      "--runtime=docker",
+      "--arch=aarch64",
+      "--vm-type=vz",
+      "--mount-type=virtiofs",
+      "--cpus=4",
+      "--memory=8",
+      "--disk=20",
+      "--root-disk=20",
+      "--kubernetes=false",
+      "--binfmt=false",
+      "--vz-rosetta=false",
+      "--network-address=false",
+      "--disk-image=/Users/jackadamslovell/Library/Caches/colima/caches/b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3",
+      "--force-disk-image=false",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1/source:/pkgxray-source",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-citation-performance-identities-v1/fixtures:/pkgxray-fixtures",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/executor:/pkgxray-executor",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/review:/pkgxray-review",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/results:/pkgxray-results:w"
+    ],
+    "dockerOwnPrefix": [
+      "/opt/homebrew/bin/docker",
+      "--config",
+      "/Users/jackadamslovell/.cache/pkgxray-perf-phase2-v1/results/docker-client-new-empty",
+      "--host",
+      "unix:///Users/jackadamslovell/.colima/pkgxray-perf-v1/docker.sock"
+    ],
+    "guestControlPrefix": [
+      "/opt/homebrew/bin/colima",
+      "--profile",
+      "pkgxray-perf-v1",
+      "ssh",
+      "--"
+    ]
+  },
+  "rollback": {
+    "onlyAfterRootAuthorizesChange": true,
+    "sequence": [
+      "Stop exactownprofile only.",
+      "Retain actualfailedconfig/logs/diff/source/publicmetadata; never delete evidence or VMdisks.",
+      "Restore ownColima config exactbeforebackup then start with originalphase1argv two mounts; let Colima regenerate Lima (never overwrite running Lima config).",
+      "Require before hashes and unchanged otherprofiles/context/userSSH config. If rollback fails stop for root review, no recreate/downloadfallback/globalprune."
+    ],
+    "startArgv": [
+      "/opt/homebrew/bin/colima",
+      "--profile",
+      "pkgxray-perf-v1",
+      "start",
+      "--activate=false",
+      "--template=false",
+      "--ssh-agent=false",
+      "--ssh-config=false",
+      "--port-forwarder=none",
+      "--runtime=docker",
+      "--arch=aarch64",
+      "--vm-type=vz",
+      "--mount-type=virtiofs",
+      "--cpus=4",
+      "--memory=8",
+      "--disk=20",
+      "--root-disk=20",
+      "--kubernetes=false",
+      "--binfmt=false",
+      "--vz-rosetta=false",
+      "--network-address=false",
+      "--disk-image=/Users/jackadamslovell/Library/Caches/colima/caches/b0992ab88f5a3c0c436bbb3065c01466f20dc1dd0eb0a60299d410176f21a1c3",
+      "--force-disk-image=false",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/source:/pkgxray-source",
+      "--mount=/Users/jackadamslovell/.cache/pkgxray-perf-v1-infra/results:/pkgxray-results:w"
+    ],
+    "never": "No colima delete, Docker prune, globalcontext/config changes or touching unrelatedprojects."
+  },
+  "runtimeHandshake": {
+    "Colima": "0.10.3 binarySHAaddb6ffdbc7932d0075c490ab5feb87e9e28874eb9226a63a7c06af16333bb4a",
+    "Lima": "2.2.0",
+    "bootCompressedSha256": "1fc0354f4f99734ce3886628cc7af8b0437c1a1d391b126bd09cba0df35ee53f",
+    "bootDecompressedSha256": "7ab64981326b7c34f4822d58764e83d2b4cb097472fa1c23975f3bb7b53790d0",
+    "existingGuestKernel": "6.8.0-117-generic aarch64; re-observe/hash after approvedrestart, no upgrade",
+    "imageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+    "imageSavedTarSha256": "294feb3333797483c80dd9143bb6b831b2945e5d91e127fda329cad7096559e0",
+    "Node": "v22.23.3",
+    "npm": "10.9.9",
+    "NodeBinarySha256": "d09e299258c24f7cdf6f5d5ec185e3a56512b27a697113735dac909f1cac7b8d",
+    "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "rule": "Own image must already match exactID/layers/config and tools. Missing/mismatch blocks; no pull/apt/service/signup/downloadfallback. Any needed local savedimage load requires separate reviewed argv/provenance, never defaultdaemonfallback."
+  },
+  "eligibility": {
+    "rootApprovedQuietRuleUnchanged": true,
+    "quietSeconds": 300,
+    "hostLogicalCpus": 10,
+    "hostOneMinuteLoadMaximum": 5.0,
+    "otherGuestContainers": 0,
+    "noOwnAcceptanceOverlap": true,
+    "noObviousExternalCpuOrIoContention": true,
+    "guestCpuStealAllowed": 0,
+    "resourcePressure": "No CPUsteal, OOM, swapping or memory pressure; record cpu/io/memory PSI. Expected own benchmark CPU/IO is labelled, not hidden external contention. Root review of exact monitor classification mandatory before implementation/eligibility; ambiguous pressure blocks.",
+    "actualMemory": "Configured8GiB exact, actual MemTotal/MemAvailable recorded separately; never assert usable equals configured.",
+    "monitorCadenceSeconds": 1,
+    "monitorProvenance": "Beforecohort300s and duringallattempts: host load/process names/PIDs/CPU/memory/swap/thermal/disk deltas, guest/proc/stat/meminfo/vmstat/pressure and ownDockercontainer count. No process env/secret arguments collected. Overhead fixed and reported. Heartbeat gaps/unknown classification fail closed.",
+    "admission": "Explicit root record all activegraph/acceptance jobs completed and no new own jobs admitted; exclusive own timing lock plus actual PID/container monitoring. Existing frozen jobs do not retroactively honor new locks; lock alone proves nothing. Unrelated workloads observed only, never stopped.",
+    "invalidation": "Any contention/failure/null/skip/unknown observation invalidates cohort; preserve all planned IDs/actual attempts/null tails; no sample replacement or retrospective eligibility."
+  },
+  "timedSamples": 0,
+  "measurements": null,
+  "sources": [
+    "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/cmd/start.go",
+    "https://raw.githubusercontent.com/abiosoft/colima/v0.10.3/environment/vm/lima/yaml.go"
+  ]
+}

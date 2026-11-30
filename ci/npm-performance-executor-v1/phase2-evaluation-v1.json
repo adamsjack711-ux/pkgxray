@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-proposed-unapproved-no-VM-or-timing-execution",
+  "originalWorkload": {
+    "file": "ci/npm-performance-v1/workload-v1.json",
+    "sha256": "763ab7cfab47805e0b46d6cfb4c8e9a977c14f7014d6d453de2029c255429707"
+  },
+  "originalWorkloadUnchanged": true,
+  "overridesOnly": {
+    "candidateSourceCommit": "788f360f0c90ce53323c1f0c3e5b6c5eedb5eed7",
+    "candidateBuildId": "04a5fa33fef6f288e7df3c7a21853c4d26038396a53b6055e0b8473b186db747",
+    "fixedFixtureGrantFile": "validation/citation-source-performance-v1/fixed-review-grants-v1.json",
+    "fixedFixtureGrantFileSha256": "56b2cb65fbeb46cd5af1ec896086802a91f6af924b2a3db1b0bfdb9467c333c9"
+  },
+  "inventory": {
+    "file": "validation/v2-engineering-evidence/performance-inputs-v1/inventory.json",
+    "sha256": "410dd01fd5214d14e150761021c681d19bda8eff530376a970a86b1391a6ce0d"
+  },
+  "rootGrantReview": {
+    "file": "validation/citation-source-performance-v1/root-grant-review-v1.json",
+    "sha256": "f84ac61a9ce158b339a5e7332bec2d5d406818399aa24c31fc458a223d46faa8",
+    "validUntil": "2026-11-30T06:14:22.793306+00:00"
+  },
+  "cohortExpectationsCopiedExactly": [
+    {
+      "id": "cold-preparation",
+      "samples": 100,
+      "order": "P-COLD-001 through P-COLD-100",
+      "timer": "Monotonic wall clock immediately before spawn of real bundle prepare CLI to its exit; includes fetch, byte verification, scanning, exact approvals, manifest signing and atomic export; excludes fixture/controller/server setup only",
+      "cache": "New private HOME/XDG/npm/pkgxray cache roots and quarantine per sample; retained empty-before file inventory. No shared application cache. OS page cache state recorded but not represented as a cold OS cache.",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED",
+      "p95MaximumMs": 30000
+    },
+    {
+      "id": "warm-preparation",
+      "samples": 100,
+      "order": "P-WARM-001 through P-WARM-100",
+      "timer": "Same full real bundle prepare CLI boundary as cold",
+      "cache": "Each sample primes its own private cache using a successful untimed identical full preparation, verifies exact supported cache content digests, then uses that cache unchanged for the timed fresh export. A mode that currently refetches or rescans is recorded honestly; no inferred cache hit or skipped required check.",
+      "expectedExit": 0,
+      "expectedReason": "PREPARE_APPROVED",
+      "p95MaximumMs": 5000
+    },
+    {
+      "id": "added-offline-install",
+      "samples": 100,
+      "order": "P-PAIR-001 through P-PAIR-100; odd baseline-then-candidate, even candidate-then-baseline",
+      "timer": "Actual monotonic baseline npm ci --offline --ignore-scripts --no-audit --no-fund versus actual bundle install CLI through its exit (including full verification, staging/tree checks and promotion). deltaMs=candidateMs-baselineMs for each pair.",
+      "cache": "Baseline npm ci uses its exact-artifact preprimed private cache; candidate receives only verified bundle archives and always constructs a NEW internal private npm cache inside the measured protected workflow. This is warm-cache plain npm versus mandated fresh-cache bundle workflow overhead, not symmetric cache hits. Retain baseline cache manifest and candidate internal-cache empty/populated evidence from correctness smoke; no external HOME cache presented as a candidate cache hit.",
+      "expectedBaselineExit": 0,
+      "expectedCandidateExit": 0,
+      "expectedReason": "INSTALL_APPROVED",
+      "p95AddedMaximumMs": 2000
+    }
+  ],
+  "baselineNpmCopiedExactly": {
+    "flags": [
+      "ci",
+      "--offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--no-update-notifier",
+      "--include=dev",
+      "--include=optional",
+      "--include=peer",
+      "--registry=http://127.0.0.1:9"
+    ],
+    "environment": "Fixed trusted Node/npm, private HOME, npm userconfig/globalconfig files empty, explicit private cache, no inherited credentials/proxy/environment config. Root manifest+lock bytes identical before/after and bound in frozen fixture inventory.",
+    "prime": "Trusted pinned npm cache add FILE for each of100 frozen archives, offline,ignore-scripts,no-audit/no-fund, private HOME/config/cache, before pair timer; verify every content digest and full cache manifest, no unverified shared cache.",
+    "failure": "Child spawn timeout300000ms or any nonzero/null exit invalidates sample/cohort; retain elapsed and diagnostics, no retry replacement."
+  },
+  "runtimeImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6",
+  "thresholdsOrSampleCountsChanged": false,
+  "newGrantIssuance": false,
+  "timedSamples": 0,
+  "registrationApproved": false
+}

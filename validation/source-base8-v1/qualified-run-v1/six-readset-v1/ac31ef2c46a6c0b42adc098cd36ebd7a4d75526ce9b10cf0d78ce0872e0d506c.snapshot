@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "contractId": "legacy-immutable-operator-boundary-v1",
+  "scope": "Additional real boundary observations for original unchanged84+30suites; all old expected outcomes remain unchanged.",
+  "layout": "Operator input copies outside writable /work; native Docker volume authoritative root-owned public config, mounted readonly at /operator and /work/operator; per-operation volume removed afterward.",
+  "publicFiles": [
+    "policy.json",
+    "trust.json",
+    "evidence.json",
+    "runner.json"
+  ],
+  "requiredObservations": {
+    "uid": 1000,
+    "capabilities": "0000000000000000",
+    "noNewPrivileges": "1",
+    "aliases": [
+      "/operator",
+      "/work/operator"
+    ],
+    "directoryUid": 0,
+    "directoryMode": "755",
+    "presentConfigUid": 0,
+    "presentConfigMode": "444",
+    "writeAccess": false,
+    "chmodSameModeDenied": true,
+    "openWriteDenied": true,
+    "mountReadOnly": true,
+    "publicFileHashesUnchanged": true,
+    "offlineSigningKeyAbsentBothAliases": true,
+    "prepSigningKeyMode": "600",
+    "prepSigningKeyUid": 1000
+  },
+  "invariants": [
+    "Missing public config in intentionally negative scenarios remains missing; do not fabricate it to satisfy setup.",
+    "No private-key bytes/hashes enter boundary observation; only existence/uid/mode is recorded.",
+    "Before and after same-container unprivileged probes must pass, else infrastructure refuses before accepting any row.",
+    "Original audit/FS/network/runtime assertions and frozen matrices remain unchanged.",
+    "Old provisional raw reports are retained unchanged and cannot be compiled as release evidence."
+  ]
+}
