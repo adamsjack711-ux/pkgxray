@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-private-stage-active-overlap-correction",
+  "baseCommit": "a4a73fbc",
+  "scope": "Purehostinertprivate-stage pathboundary control; no npmorpackageexecution",
+  "fixturesSha256": "268c8cb8a3017e143d2a0828884fea12418fb60d6eb09fa1d6fcecb66139295e",
+  "archiveSha256": {
+    "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8.tgz": "b04c5e417476a5d5fc0c0ed4e931f8f12dde9343c617dff0ab17f146ad22b0f8",
+    "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4.tgz": "fca02928c8b6043d0850a520e18b813a2d74ee15ad0f109ffcc271d5d61d72e4",
+    "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e.tgz": "7d21ee052be689759fc243d1af5dae9d9e6474aca611a5841041e23db11ae46e",
+    "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0.tgz": "0f4e8fb43357053bd1baaaf3b5f1187cc9225e65a80546bee8701afa83a313e0"
+  },
+  "cases": [
+    {
+      "id": "CSB001",
+      "fixture": "otherwisevalidsource withstageinsideactive member packages/app/node_modules (initiallyabsent)",
+      "expectedReason": "WORKSPACE_PATH_INVALID"
+    }
+  ],
+  "rules": [
+    "All4resolvedarchivesverifiedeven2targetinactiveones",
+    "Root/member/bin bytes bound to expectedlocalinput; no fakefirstpartyapproval",
+    "Workspace links literaltypedchain; no arbitrarylinks/cycles/escape",
+    "Allselectedphysicalpackagefiles andrequireddeclaredbins exact; legitimatebin collisiontargetset",
+    "Existing24+14+4+5+48 unchanged",
+    "No invocationofnpmorcodefromarchive; previousactiveprojectbytes preserved",
+    "No successfulworkspaceinstall untilstaging+actualnpm+fullverification+promotionfinished; deadlineunresolved"
+  ]
+}
