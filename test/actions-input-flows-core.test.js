@@ -70,6 +70,20 @@ test("named function expressions keep private self-name scope distinct from glob
  const hidden=run(cp+`const f=function hidden(){};hidden();cp.exec(${input});`);noFacts(hidden);gap(hidden,"unknown-binding");
 });
 
+test("ordinary-function arguments barriers prevent outer-binding authority without modeling argument objects",()=>{
+ for(const source of [
+  cp+`const arguments=process;function run(){cp.exec(arguments.env.INPUT_COMMAND);}run();`,
+  cp+`function arguments(){if(typeof arguments==='function')cp.exec(${input});}arguments();`,
+  cp+`const arguments=process;function run(){const arrow=()=>arguments;cp.exec(arrow().env.INPUT_COMMAND);}run();`,
+  cp+`function run(){var arguments;if(typeof arguments==='undefined')cp.exec(${input});}run();`,
+  cp+`if(typeof arguments==='undefined')cp.exec(${input});`,
+  cp+`function outer(arguments){function set(){arguments=cp.exec;}set();arguments(${input});}outer(function(){});`
+ ]){const r=run(source);noFacts(r);gap(r,"unknown-binding");}
+ assert.deepEqual(roles(run(cp+`function run(arguments){cp.exec(arguments);}run(${input});`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`function run(){const arrow=(arguments)=>cp.exec(arguments);arrow(${input});}run();`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`function run(){{const arguments=${input};cp.exec(arguments);}}run();`)),["shell-command"]);
+});
+
 test("strictness, Annex B block functions, wrapper parameters and native identities preserve binding semantics",()=>{
  const annex=cp+`if(false){function process(){}}cp.exec(${input});`;const held=run(annex);noFacts(held);gap(held,"unsupported-syntax");
  assert.deepEqual(roles(run("'use strict';"+annex)),["shell-command"]);
