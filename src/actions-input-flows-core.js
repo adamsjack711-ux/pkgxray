@@ -232,7 +232,13 @@ function analyzeInputFlowRecord(record,{limits={}}={}){
  }
  function invoke(fn,args,s,node,depth,receiver,awaited){
   if(++coverage.localCalls>cap.maxCalls||s.stack.length>=cap.maxCallDepth)stop("call-budget");if(s.stack.includes(fn.node)){poison(s,"recursive-call");return[{s,v:unknown(union(args))}];}if(fn.node.generator||fn.node.async&&!awaited){poison(s,"async-contract");return[{s,v:unknown(union(args))}];}
-  const env=frame(s,fn.env,"function",fn.strict);s.stack.push(fn.node);declare(s,env,"this",fn.node.type==="ArrowFunctionExpression"?(find(s,fn.env,"this")?resolve(s,find(s,fn.env,"this").value):scalar(undefined)):(receiver||(fn.strict?scalar(undefined):builtin("global"))),"parameter");let rows=[{s,v:scalar(undefined)}];
+  if(fn.node.type==="FunctionExpression"&&fn.node.id?.name==="arguments")return[{s:poisonState(s,"unsupported-syntax"),v:unknown(union(args))}];
+  // Named expressions own an immutable self-name outside their parameter scope.
+  // It must shadow globals without leaking into the enclosing module, while a
+  // same-named parameter may still shadow it inside this invocation.
+  let parent=fn.env;
+  if(fn.node.type==="FunctionExpression"&&fn.node.id){parent=frame(s,fn.env,"block",fn.strict);declare(s,parent,fn.node.id.name,fn,"const");}
+  const env=frame(s,parent,"function",fn.strict);s.stack.push(fn.node);declare(s,env,"this",fn.node.type==="ArrowFunctionExpression"?(find(s,fn.env,"this")?resolve(s,find(s,fn.env,"this").value):scalar(undefined)):(receiver||(fn.strict?scalar(undefined):builtin("global"))),"parameter");let rows=[{s,v:scalar(undefined)}];
   for(const p of fn.node.params)for(const name of identifiers(p))declare(s,env,name,unknown(),"parameter",false);
   for(let i=0;i<fn.node.params.length;i++){const p=fn.node.params[i];rows=flat(rows,r=>bind(p,args[i]||scalar(undefined),r.s,env,fn.file,"parameter"));}
   if(fn.node.body.type==="BlockStatement"){for(const row of rows)if(!row.control)predeclare(fn.node.body.body,row.s,env,fn.file);rows=flat(rows,r=>statements(fn.node.body.body,r.s,env,fn.file,depth+1));rows=rows.map(r=>({...r,v:r.control==="return"?r.v:scalar(undefined)}));}else rows=flat(rows,r=>expr(fn.node.body,r.s,env,fn.file,0));

@@ -56,6 +56,20 @@ test("native method receivers, arrow lexical this and parameter default TDZ cann
  assert.deepEqual(roles(run(cp+`const holder={cmd:${input},read(){const inner=()=>this.cmd;return inner();}};cp.exec(holder.read());`)),["shell-command"]);
 });
 
+test("named function expressions keep private self-name scope distinct from globals and parameters",()=>{
+ const shadowed=run(cp+`const f=function process(){cp.exec(process.env.INPUT_COMMAND);};f();`);noFacts(shadowed);gap(shadowed,"unknown-property");
+ const loader=run(cp+`const f=function require(){return require('./helper.cjs');};cp.exec(f());`,{sources:{"helper.cjs":`module.exports=${input};`},formats:{"helper.cjs":"cjs"},references:[{from:"main.js",request:"./helper.cjs",target:"helper.cjs",kind:"cjs",status:"collected"}]});noFacts(loader);gap(loader,"recursive-call");assert.equal(loader.coverage.filesParsed,1);
+ const defaultSelf=run(cp+`const f=function process(value=process){cp.exec(value.env.INPUT_COMMAND);};f();`);noFacts(defaultSelf);gap(defaultSelf,"unknown-property");
+ assert.deepEqual(roles(run(cp+`const f=function ordinary(value){return value;};cp.exec(f(${input}));`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`const f=function process(process){return process.env.INPUT_COMMAND;};cp.exec(f(globalThis.process));`)),["shell-command"]);
+ assert.deepEqual(roles(run(cp+`const f=function self(value){if(self===f)return value;return 'public';};cp.exec(f(${input}));`)),["shell-command"]);
+ const implicit=run(cp+`const f=function arguments(){if(typeof arguments==='undefined')cp.exec(${input});};f();`);noFacts(implicit);gap(implicit,"unsupported-syntax");
+ const implicitFunction=run(cp+`const f=function arguments(){if(typeof arguments==='function')cp.exec(${input});};f();`);noFacts(implicitFunction);gap(implicitFunction,"unsupported-syntax");
+ assert.deepEqual(roles(run(cp+`const f=function ordinary(arguments){return arguments;};cp.exec(f(${input}));`)),["shell-command"]);
+ const lexical=run(cp+`function outer(){const read=()=>arguments;if(typeof read()==='undefined')cp.exec(${input});}outer();`);noFacts(lexical);gap(lexical,"unknown-binding");
+ const hidden=run(cp+`const f=function hidden(){};hidden();cp.exec(${input});`);noFacts(hidden);gap(hidden,"unknown-binding");
+});
+
 test("strictness, Annex B block functions, wrapper parameters and native identities preserve binding semantics",()=>{
  const annex=cp+`if(false){function process(){}}cp.exec(${input});`;const held=run(annex);noFacts(held);gap(held,"unsupported-syntax");
  assert.deepEqual(roles(run("'use strict';"+annex)),["shell-command"]);
