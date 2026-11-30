@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "scope": "ActualtrustedCpureFSmacOSprimitive tests only; notLinuxkernel/powerloss/hostilewriterproof",
+  "tool": {
+    "binary": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-7Ipxqm/transaction-rename",
+    "sha256": "50db5abe9c7b22c2e9b44438c7da2583da539582efde09d4a18cfb5fb055cedb",
+    "compiler": "/usr/bin/cc",
+    "compilerRealPath": "/usr/bin/cc",
+    "compilerSha256": "21df4f5520528e31b8632cfb3b4b57a3f2a33126693828bf69d1976f537aaec7",
+    "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "argv": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "/Users/jackadamslovell/Documents/pkgxray-2.0-workspace-composition/src/transaction-rename.c",
+      "-o",
+      "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-7Ipxqm/transaction-rename"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "HOME": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-7Ipxqm",
+      "TMPDIR": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/transaction-native-7Ipxqm"
+    },
+    "compileExit": 0,
+    "compileStdout": "",
+    "compileStderr": "",
+    "sourceSha256": "9db87d16a3980587aa0fb88823b86fa69f35dc2ef1abcb28c35b4a2b5a811b65",
+    "platform": "darwin",
+    "arch": "arm64",
+    "hostNode": "v26.8.2"
+  },
+  "passed": 19,
+  "total": 19,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "RB001",
+      "expected": "OK",
+      "actual": "OK",
+      "passed": true,
+      "skipped": false,
+      "stdout": "{\"ok\":true,\"device\":\"16777231\",\"inode\":\"33179612\"}\n",
+      "stderr": ""
+    },
+    {
+      "id": "RB002",
+      "expected": "OK",
+      "actual": "OK",
+      "passed": true,
+      "skipped": false,
+      "stdout": "{\"ok\":true,\"device\":\"16777231\",\"inode\":\"33179618\"}\n",
+      "stderr": ""
+    },
+    {
+      "id": "RB003",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB004",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB005",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB006",
+      "expected": "EEXIST",
+      "actual": "EEXIST",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=17\n"
+    },
+    {
+      "id": "RB007",
+      "expected": "ELOOP",
+      "actual": "ELOOP",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=62\n"
+    },
+    {
+      "id": "RB008",
+      "expected": "ELOOP",
+      "actual": "ELOOP",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=62\n"
+    },
+    {
+      "id": "RB009",
+      "expected": "ELOOP",
+      "actual": "ELOOP",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=62\n"
+    },
+    {
+      "id": "RB010",
+      "expected": "EINVAL",
+      "actual": "EINVAL",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=22\n"
+    },
+    {
+      "id": "RB011",
+      "expected": "ESTALE",
+      "actual": "ESTALE",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=70\n"
+    },
+    {
+      "id": "RB012",
+      "expected": "ENOENT",
+      "actual": "ENOENT",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=2\n"
+    },
+    {
+      "id": "RB013",
+      "expected": "ENOTDIR",
+      "actual": "ENOTDIR",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=20\n"
+    },
+    {
+      "id": "RB014",
+      "expected": "TX_CONTEXT_INVALID",
+      "actual": "TX_CONTEXT_INVALID",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "RB015",
+      "expected": "TX_CONTEXT_INVALID",
+      "actual": "TX_CONTEXT_INVALID",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "RB016",
+      "expected": "EINVAL",
+      "actual": "EINVAL",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=22\n"
+    },
+    {
+      "id": "RB017",
+      "expected": "ENOENT",
+      "actual": "ENOENT",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=2\n"
+    },
+    {
+      "id": "RB018",
+      "expected": "EMLINK",
+      "actual": "EMLINK",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=31\n"
+    },
+    {
+      "id": "RB019",
+      "expected": "EINVAL",
+      "actual": "EINVAL",
+      "passed": true,
+      "skipped": false,
+      "stdout": "",
+      "stderr": "ERRNO=22\n"
+    }
+  ]
+}
