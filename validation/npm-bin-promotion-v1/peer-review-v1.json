@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent read-only review of retained local ordinary-installer promotion regressions; no product/npm/package/provider/Docker/network execution by reviewer",
+  "reviewedHead": "c24fba3119927979d861ee6e54efdb5b35e661e3",
+  "reviewedAt": "2026-11-30T05:02:42.978411+00:00",
+  "status": "bounded-outcomes-confirmed-with-provenance-limits",
+  "readyForRootReview": true,
+  "registrationApproved": false,
+  "readinessGateClaim": false,
+  "contractSha256": "6d36f9be58237966805528508ff4cda1069307f3bcfeb8d68da989d6f44b22ca",
+  "probeSha256": "5b28825dce91a475acd024e796d5d11fa1533554d7a16508eae1ca1eaf71b5e3",
+  "freezeOrder": "Exact8contract bytes committed0c5d164c ancestorofprobe e74b3e10; allcaseexpectations unchanged; 4archiveSHA/memberbytes boundbeforeprobe. Ignoredtars forceaddedunchangedlater, exactcurrentGitbytes independentlychecked.",
+  "archives": [
+    {
+      "file": "ci/npm-bin-promotion-v1/no-bin-demo.tgz",
+      "sha256": "79d1806f972c5d8baa45339eac53f7a27e7fd053ff123b7664e350e97f9bc403",
+      "family": "no-bin",
+      "package": "demo",
+      "passed": true
+    },
+    {
+      "file": "ci/npm-bin-promotion-v1/no-bin-transitive.tgz",
+      "sha256": "ad69f82cac6807344bb4c19169497cec0027bd666cb3a9ad841adaeab2b917c8",
+      "family": "no-bin",
+      "package": "transitive",
+      "passed": true
+    },
+    {
+      "file": "ci/npm-bin-promotion-v1/declared-demo.tgz",
+      "sha256": "1495d6b5c4102c8c1915863aad69566a4e7d444086924eeeeb8d32af09195aa7",
+      "family": "declared",
+      "package": "demo",
+      "passed": true
+    },
+    {
+      "file": "ci/npm-bin-promotion-v1/declared-transitive.tgz",
+      "sha256": "c6769218f1d7ba08172f3d9072bdec0fba0c86cab9aac2f28c6f59e9c19a165c",
+      "family": "declared",
+      "package": "transitive",
+      "passed": true
+    }
+  ],
+  "rawReports": [
+    {
+      "path": "validation/npm-bin-promotion-v1/source788-baseline-v1/result.json",
+      "sha256": "90c87d5f629477ffc06125dc1370b0846a54f2aaeeb3d5a33d4a3b8f8f1a95dd",
+      "passed": true
+    },
+    {
+      "path": "validation/npm-bin-promotion-v1/source788-baseline-v2/result.json",
+      "sha256": "d6757736078d8759e1e70dc9d5c11995cd3f6c83321e66683636c035d87173bd",
+      "passed": true
+    },
+    {
+      "path": "validation/npm-bin-promotion-v1/source788-baseline-v3/result.json",
+      "sha256": "31c22956ddbc416fed62e26dc6b16c8a0e3efb5ce0ad1a0f48c335ba70a94578",
+      "passed": true
+    },
+    {
+      "path": "validation/npm-bin-promotion-v1/candidate-v1/result.json",
+      "sha256": "11b6f887350601b20f8c091b8b906b5a1e29e010015f1fed450320af7d381237",
+      "passed": true
+    },
+    {
+      "path": "validation/npm-bin-promotion-v1/candidate-v2/result.json",
+      "sha256": "9101bddeea3c69d792a32777a1e25cc978383bae7f648b8c2fe6e80037d657c4",
+      "passed": true
+    },
+    {
+      "path": "validation/npm-bin-promotion-v1/candidate-v3/result.json",
+      "sha256": "32dd56859ffe0ebdf02f4e476124b13c1d4d5b67b6b3b5c986cbdde16239a2a3",
+      "passed": true
+    }
+  ],
+  "totals": {
+    "source788-baseline": {
+      "positive": 6,
+      "positiveTotal": 6,
+      "negative": 0,
+      "negativeTotal": 18,
+      "malformedLayoutPromoted": 18,
+      "persistentMarkerChecks": 24,
+      "markersPresent": 0
+    },
+    "candidate": {
+      "positive": 6,
+      "positiveTotal": 6,
+      "negative": 18,
+      "negativeTotal": 18,
+      "malformedLayoutPromoted": 0,
+      "persistentMarkerChecks": 24,
+      "markersPresent": 0
+    }
+  },
+  "caseChecks": {
+    "passed": 48,
+    "total": 48,
+    "skipped": 0,
+    "rows": [
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP001",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP002",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP003",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP004",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP005",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP006",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP007",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 1,
+        "id": "BP008",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP001",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP002",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP003",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP004",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP005",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP006",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP007",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 2,
+        "id": "BP008",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP001",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP002",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP003",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP004",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP005",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP006",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP007",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "source788-baseline",
+        "round": 3,
+        "id": "BP008",
+        "expectedBehaviorMatched": false,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP001",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP002",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP003",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISSING",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP004",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISSING",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP005",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP006",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP007",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 1,
+        "id": "BP008",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP001",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP002",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP003",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISSING",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP004",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISSING",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP005",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP006",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP007",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 2,
+        "id": "BP008",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP001",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP002",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "returned",
+        "actualReason": null,
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP003",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISSING",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP004",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISSING",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP005",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP006",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP007",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      },
+      {
+        "source": "candidate",
+        "round": 3,
+        "id": "BP008",
+        "expectedBehaviorMatched": true,
+        "actualOutcome": "threw",
+        "actualReason": "INSTALL_BIN_MISMATCH",
+        "activeInventoryIndependentlyChecked": true,
+        "passed": true
+      }
+    ]
+  },
+  "gitRetention": {
+    "passed": 32,
+    "total": 32,
+    "missing": 0,
+    "files": [
+      {
+        "file": "ci/npm-bin-promotion-v1/no-bin-transitive.tgz",
+        "sha256": "ad69f82cac6807344bb4c19169497cec0027bd666cb3a9ad841adaeab2b917c8",
+        "passed": true
+      },
+      {
+        "file": "ci/npm-bin-promotion-v1/probe.cjs",
+        "sha256": "5b28825dce91a475acd024e796d5d11fa1533554d7a16508eae1ca1eaf71b5e3",
+        "passed": true
+      },
+      {
+        "file": "ci/npm-bin-promotion-v1/contract-v1.sha256",
+        "sha256": "3b9f5c8ea6a6741f604af3259d36fe8f47608a2119d53cfd1973511537bd000b",
+        "passed": true
+      },
+      {
+        "file": "ci/npm-bin-promotion-v1/declared-transitive.tgz",
+        "sha256": "c6769218f1d7ba08172f3d9072bdec0fba0c86cab9aac2f28c6f59e9c19a165c",
+        "passed": true
+      },
+      {
+        "file": "ci/npm-bin-promotion-v1/declared-demo.tgz",
+        "sha256": "1495d6b5c4102c8c1915863aad69566a4e7d444086924eeeeb8d32af09195aa7",
+        "passed": true
+      },
+      {
+        "file": "ci/npm-bin-promotion-v1/no-bin-demo.tgz",
+        "sha256": "79d1806f972c5d8baa45339eac53f7a27e7fd053ff123b7664e350e97f9bc403",
+        "passed": true
+      },
+      {
+        "file": "ci/npm-bin-promotion-v1/contract-v1.json",
+        "sha256": "6d36f9be58237966805528508ff4cda1069307f3bcfeb8d68da989d6f44b22ca",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/summary-v1.json",
+        "sha256": "816446c708e00908a8cea02abfc0d5a77b47088e7cac0e2b2dc63bf79312d170",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v3/result.json",
+        "sha256": "32dd56859ffe0ebdf02f4e476124b13c1d4d5b67b6b3b5c986cbdde16239a2a3",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v3/actual.stdout",
+        "sha256": "c7f23a795f65c2e8b5d45660998a1ced9e2a4a8a24341c590ee00ed5bf7cb483",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v3/execution.json",
+        "sha256": "1f147bde7339055d872235e9601ed02aa5c9aff071b447d33460a828f8b89734",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v3/actual.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v1/result.json",
+        "sha256": "90c87d5f629477ffc06125dc1370b0846a54f2aaeeb3d5a33d4a3b8f8f1a95dd",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v1/actual.stdout",
+        "sha256": "03edb30446c8dfd375e93e97386db56dbd7cfbf3039e5d304b0ad45e10a1dbf1",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v1/execution.json",
+        "sha256": "fa59699a84d8b332a790629e96b313fe78a58997f77b30ea89b241f22b5b10e5",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v1/actual.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v2/result.json",
+        "sha256": "9101bddeea3c69d792a32777a1e25cc978383bae7f648b8c2fe6e80037d657c4",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v2/actual.stdout",
+        "sha256": "9dc9e23e65fd5004943ee76da68699d2bd863941e9adeaba0b8ebaa06fe0bade",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v2/execution.json",
+        "sha256": "d984a06fba80f428dbaf8777e4edfc7b5552e1f99e4b6dcb4e6f9d392fda24c3",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v2/actual.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v2/result.json",
+        "sha256": "d6757736078d8759e1e70dc9d5c11995cd3f6c83321e66683636c035d87173bd",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v2/actual.stdout",
+        "sha256": "77171cdd32b7fda45c12d66e5a2622f0ee1a2581fa186cfd56c891e04e41054a",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v2/execution.json",
+        "sha256": "9e355b5a5a5f5fd6aad48ad866f24e524a53a714cae635f3353e4b414e86f835",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v2/actual.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v1/result.json",
+        "sha256": "11b6f887350601b20f8c091b8b906b5a1e29e010015f1fed450320af7d381237",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v1/actual.stdout",
+        "sha256": "b22872511278affd47537d90b46fbfa98c341d489011f94e61769d650020362c",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v1/execution.json",
+        "sha256": "b5e63f30f6eb55191d611d0e41e6a7cd9c2a3c4dc19977fb2c23ba85cfbad62c",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/candidate-v1/actual.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v3/result.json",
+        "sha256": "31c22956ddbc416fed62e26dc6b16c8a0e3efb5ce0ad1a0f48c335ba70a94578",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v3/actual.stdout",
+        "sha256": "8e424c724151e6f9250cb26999ab0d5ce4452fe0286d563590b57a752320b0b1",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v3/execution.json",
+        "sha256": "effccf22bef8a167d4aac52b3b74d5b35e9f8e6f7cf498554280d11e5ac88ce2",
+        "passed": true
+      },
+      {
+        "file": "validation/npm-bin-promotion-v1/source788-baseline-v3/actual.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": true
+      }
+    ]
+  },
+  "codeReview": [
+    "guardExtension and installerreceipt/approval checks execute actualsource; onlytransport.requestJson is replacedwith assertedOSVurl+emptyresponse",
+    "deps.run awaits productionrunCapture beforeeveryfault; nopackage/bin/verifierresultmock",
+    "marker walks toownedPROBE-ROOT outsideprivateinstallstage and survivesstage cleanupuntilchecked",
+    "badbaselineactive.binlayouts independentlyverified; candidateeachnegativeactiveinventoryexactsinglePREVIOUS bytes/mode",
+    "Allpackages exactapprovedfixtures; invalid-layoutpromotions are notunauthorizedpackagecount"
+  ],
+  "limits": [
+    "MacOSlocalNode26.8.2/npm12.0.2 ordinaryinstaller only; notmanagedLinux/signedbundle/workspace/protectednetwork/releasegate evidence",
+    "No syscallnetwork/execobserver: npmflags+codepath+benignpersistentmarker corroboration, notOSattestation",
+    "Newprobe importsartifact/installbeforeindependenthash; oldexecutionrecords lackhistoricalpreimport/postprocesssourcewitness. Rootplansseparateversionedouterwrapper, no inferencefromcurrenthash",
+    "Fullpreviousbackupinventory and originalprojectinputbytes are checkedin trustedharness butnotretainedraw aftertempcleanup; candidate negativeactivePREVIOUSinventories are independentlyrecheckable",
+    "Child npmstdout/stderr/typedexit notretainedseparately; realnpm0 inferredfromawaitedproductionrunCapture returningbeforemutation. Outeractualstdoutstderr/typedexit bound",
+    "No providerkeys/paidcalls or sign/grant/deploy actions; no15prooftransfer tosource6db"
+  ],
+  "reviewerExecution": "Read files, tarJSON/hash/Git parsing only; no copiedsmoke needed"
+}
