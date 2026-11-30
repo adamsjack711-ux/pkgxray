@@ -3,10 +3,52 @@
 These development scanners inspect local artifacts and report cited findings.
 They never execute project code or authorize installation. All new surfaces
 retain mandatory behavioral REVIEW holds; existing blocking evidence stays BLOCK.
-They are not included in the published 1.5.1 archive until a future release.
+They are not included in the verified published 1.5.3 archive. This checkout prepares an
+unpublished 1.6.0 candidate; its version is not publication or installation authority.
 The [Actions/Cargo operator runbook](experimental/actions-cargo-operations.md)
 records safe configuration, platform evidence and update/rollback requirements;
 it is a preparation plan, not a release receipt.
+
+## Candidate platform and interface matrix
+
+This is the prospective **1.6.0 candidate** scope. Verified published npm 1.5.3
+installation commands remain unchanged; do not request unpublished 1.6.0 from
+npm to use these examples. Source-tree examples below use the trusted checkout.
+The package declares Node >=18; configured CI/platform jobs are not evidence
+that a particular candidate passed on every OS or Node version.
+
+| Surface | Candidate interface and input | Platform and authority boundary |
+| --- | --- | --- |
+| Python wheels | PyPI guard selection via `--pypi-artifact wheel`, or wheel SDK inspection; exact selected wheel/RECORD checks | Bounded ZIP/text subset; no Python interpreter, installation, native extension or complete behavior claim. |
+| Local Actions | `scan actions`, SDK, opt-in local MCP; workflow directory or supported action root | Local bounded reads only. Remote actions and requested workspace revisions are not silently fetched. Full dependency/runtime behavior stays unresolved. |
+| Pinned root Action | Trusted SDK only, full revision plus externally pinned archive SHA-256/raw Git proof | Initial archive SDK is POSIX-only; no CLI/MCP transport, proof or executable override. Selected bytes do not authenticate a publisher or prove execution. |
+| Skills/plugins | `scan skills`, SDK, opt-in local MCP; instruction/plugin directory | Literal command references share collection guards. Unsupported languages, dynamic commands and remote contents remain gaps; no agent is run. |
+| Cargo/Rust and Go | `scan rust-go`, SDK, opt-in local MCP; directory or supported manifest/lock/checksum file | Default source collection does not download dependencies. Explicit artifact verification is bounded and separate. Native compilation, selected graph/build/feature behavior and external crates remain unresolved. |
+| Cargo artifact acquisition | Explicit `--verify-artifacts` or SDK; exact Cargo.lock registry pin | Supported release scope is POSIX trusted tar/permission utilities. Windows archive extraction is not claimed by this candidate; errors/omissions must remain visible. |
+| Go artifact acquisition | Explicit `--verify-artifacts` or SDK; eligible exact go.sum archive assertion | Fixed public Go proxy and conservative ZIP/path subset; no arbitrary proxy or checksum-database/publisher authentication claim. |
+| VSIX update comparison | `scan vsix --baseline`, SDK, opt-in local MCP; selected before/after archive pair | Offline bounded comparison; no extension installation/loading or publisher-trust inference. |
+
+Local MCP requires `PKGXRAY_SURFACE_SCANS=1` and narrow operator-approved
+`PKGXRAY_MCP_ALLOWED_ROOTS`; file approvals do not grant their parent directories.
+Proofs, SDK transports and source-role authority are not MCP input fields. These
+experimental routes do not become hosted HTTP or browser acquisition endpoints
+merely because the local package includes them.
+
+Local `--format json` and full SDK results contain captured source: keep them
+private. Remote MCP projections remove source-valued detail and retain bounded
+coverage counters. Jev preview is keyless and does not upload; live review needs
+explicit operator opt-in and sends sampled original source/filenames. No decoded
+shell stage, generated replacement or private evaluation case is required for
+Jev. Experimental surface static reports and installation holds remain unchanged
+by Jev responses, failures or low scores.
+
+The [platform/operator runbook](experimental/actions-cargo-operations.md) states
+which actual platform checks are needed before a support claim. The
+[existing rubric](experimental/maturity-target.md),
+[current maturity pointer](../validation/current-maturity.json) and historical
+[evidence index](../validation/README.md) retain their original scope; none is
+relabelled as an evaluation or release of this new candidate. No new score or
+accuracy claim follows from this matrix, version or packed smoke.
 
 ## Python wheels
 

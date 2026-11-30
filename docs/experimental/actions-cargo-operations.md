@@ -4,7 +4,8 @@ This is a prospective runbook for the experimental adapters in this checkout,
 not a publication or platform-test receipt. Follow the repository
 [release policy](../release.md) for the complete package. The current maturity
 pointer is [current-maturity.json](../../validation/current-maturity.json).
-These adapters are not present in the previously published 1.5.1 archive.
+These adapters are not present in the verified published 1.5.3 archive. The 1.6.0 checkout is an
+unpublished candidate; published install commands remain pinned to 1.5.3.
 
 ## Operator configuration
 

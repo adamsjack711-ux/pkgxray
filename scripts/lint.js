@@ -33,30 +33,13 @@ for (const file of roots.flatMap(filesUnder).sort()) {
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 const server = JSON.parse(fs.readFileSync(path.join(ROOT, "server.json"), "utf8"));
 if (Object.keys(pkg.dependencies || {}).length) failures.push("package.json must keep runtime dependencies empty");
-// Registry entries are immutable. Metadata-only revisions sort after the
-// current release and before the next patch, while retaining its exact package.
-const nextRegistryPatch = pkg.version.replace(/\.(\d+)$/, (_, patch) => `.${Number(patch) + 1}`);
-const registryRevision = new RegExp(`^${nextRegistryPatch.replaceAll(".", "\\.")}-registry\\.[1-9]\\d*$`);
-if ((server.version !== pkg.version && !registryRevision.test(server.version)) || server.packages?.[0]?.version !== pkg.version) {
-  failures.push("package.json and server.json versions are not synchronized");
-}
-
-const activeVersionFiles = [
-  ".github/ISSUE_TEMPLATE/bug_report.yml",
-  ".github/ISSUE_TEMPLATE/incorrect_verdict.yml",
-  ".github/workflows/pkgxray-audit.yml",
-  "docs/integrations/coding-agents.md",
-  "docs/integrations/github-actions.md",
-  "docs/mcp.md",
-  "examples/hookshot/README.md"
-];
-for (const relative of activeVersionFiles) {
-  const text = fs.readFileSync(path.join(ROOT, relative), "utf8");
-  const stale = [...text.matchAll(/pkgxray@(\d+\.\d+\.\d+)/g)]
-    .map((match) => match[1])
-    .filter((version) => version !== pkg.version);
-  if (stale.length) failures.push(`${relative} contains stale pkgxray example version(s): ${[...new Set(stale)].join(", ")}`);
-}
+// Candidate metadata and verified published install instructions are distinct.
+const { validateReleaseVersions, PUBLISHED_PIN_FILES, PUBLISHED_TEMPLATE_FILES } = require("./release-version-policy");
+const service = JSON.parse(fs.readFileSync(path.join(ROOT, "services/public-mcp/package.json"), "utf8"));
+const serviceLock = JSON.parse(fs.readFileSync(path.join(ROOT, "services/public-mcp/package-lock.json"), "utf8"));
+const texts = Object.fromEntries([...PUBLISHED_PIN_FILES, ...PUBLISHED_TEMPLATE_FILES].map(relative =>
+  [relative, fs.readFileSync(path.join(ROOT, relative), "utf8")]));
+failures.push(...validateReleaseVersions({ pkg, server, service, serviceLock, texts }));
 
 const bundle = spawnSync(process.execPath, [path.join(ROOT, "scripts/build-browser-extension.js"), "--check"], {
   cwd: ROOT, encoding: "utf8"

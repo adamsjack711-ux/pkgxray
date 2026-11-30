@@ -16,6 +16,20 @@ A patch release can move a package from `SAFE` to `REVIEW` or `BLOCK`, when
 detection starts to recognize new evidence. Any such change needs regression
 fixtures, a benchmark review, and release notes.
 
+## Candidate versus published version pins
+
+Candidate `package.json`, `server.json` and public MCP service/lockfile versions
+track the intended release together. The service's `publishedCliVersion` tracks
+the separately verified published npm version. Installation commands, reusable
+workflow defaults and public issue-template examples follow that published pin,
+not an unpublished candidate. `scripts/lint.js` checks this distinction without
+contacting npm; its consistency check is not publication authentication.
+
+The 1.6.0 preparation keeps published commands at verified 1.5.3 until a separate
+publication and verification step. Candidate-only source-tree commands may use
+`node bin/audit.js`; changing a version does not deploy the public MCP, update
+the Registry, approve installation or transfer older evidence to a new build.
+
 ## Maintainer checklist
 
 1. Review the complete release diff and update `CHANGELOG.md`.
@@ -40,7 +54,7 @@ fixtures, a benchmark review, and release notes.
    mkdir -p .pack
    COPYFILE_DISABLE=1 npm pack --ignore-scripts --pack-destination .pack
    candidate_unpack_dir="$(mktemp -d)"
-   tar -xzf .pack/pkgxray-1.3.0.tgz -C "$candidate_unpack_dir"
+   tar -xzf .pack/pkgxray-1.6.0.tgz -C "$candidate_unpack_dir"
    node scripts/check-packed-runtime.js "$candidate_unpack_dir/package"
    ```
 
