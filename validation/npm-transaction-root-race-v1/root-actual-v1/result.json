@@ -1,0 +1,170 @@
+{
+  "sourceCommit": "4e65eca03dea01547bae3fcdb50734c5140766c6",
+  "originalSourceSha256": "9db87d16a3980587aa0fb88823b86fa69f35dc2ef1abcb28c35b4a2b5a811b65",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "scope": "Actual local owned inert trusted C fixtures, test-only rendezvous; no runtime edits, Linux or powerloss claims",
+  "passed": 2,
+  "total": 2,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "RR001",
+      "passed": true,
+      "skipped": false,
+      "exit": 1,
+      "preservationExpectationMet": true,
+      "outsidePreserved": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33439562",
+          "mode": 33188,
+          "sha256": "3456c87bb1aeba3e7e906bce4f6aa615059dea3285d8366cecf19cff1902671c"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33439563",
+          "mode": 33188,
+          "sha256": "f20fe244446374b201c563d9d1e9172ea3cf1ce59b37074db14222d9182b70f6"
+        }
+      },
+      "racingTargetBeforeRename": {
+        "device": "16777231",
+        "inode": "33439564",
+        "mode": 33188,
+        "sha256": "ca2da26bef7e77ddd0f78e4ef4bd3ac65993504ea0fec00ef660b669871753ec"
+      },
+      "after": {
+        "source": {
+          "device": "16777231",
+          "inode": "33439562",
+          "mode": 33188,
+          "sha256": "3456c87bb1aeba3e7e906bce4f6aa615059dea3285d8366cecf19cff1902671c"
+        },
+        "target": {
+          "device": "16777231",
+          "inode": "33439564",
+          "mode": 33188,
+          "sha256": "ca2da26bef7e77ddd0f78e4ef4bd3ac65993504ea0fec00ef660b669871753ec"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33439563",
+          "mode": 33188,
+          "sha256": "f20fe244446374b201c563d9d1e9172ea3cf1ce59b37074db14222d9182b70f6"
+        }
+      },
+      "compiler": "/usr/bin/cc",
+      "compilerSha256": "21df4f5520528e31b8632cfb3b4b57a3f2a33126693828bf69d1976f537aaec7",
+      "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "compileArgv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b/helper.c",
+        "-o",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b/helper"
+      ],
+      "compileExit": 0,
+      "argv": [
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b/helper",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b/source",
+        "artifact",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b/target",
+        "artifact",
+        "16777231",
+        "33439562"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "HOME": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b",
+        "TMPDIR": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-ctonse5b"
+      },
+      "sourceSha256": "67278e58cad497dcfd4fa0566bcb365e5740d9530caf89d41d064d369e2e557b",
+      "binarySha256": "a5bd0384e34e58a540c39ac60f4416a86dd4795f0fec4e4b96136055a12e9167"
+    },
+    {
+      "id": "RR002",
+      "passed": true,
+      "skipped": false,
+      "exit": 0,
+      "preservationExpectationMet": false,
+      "outsidePreserved": true,
+      "before": {
+        "source": {
+          "device": "16777231",
+          "inode": "33439579",
+          "mode": 33188,
+          "sha256": "3456c87bb1aeba3e7e906bce4f6aa615059dea3285d8366cecf19cff1902671c"
+        },
+        "target": null,
+        "outside": {
+          "device": "16777231",
+          "inode": "33439580",
+          "mode": 33188,
+          "sha256": "f20fe244446374b201c563d9d1e9172ea3cf1ce59b37074db14222d9182b70f6"
+        }
+      },
+      "racingTargetBeforeRename": {
+        "device": "16777231",
+        "inode": "33439581",
+        "mode": 33188,
+        "sha256": "ca2da26bef7e77ddd0f78e4ef4bd3ac65993504ea0fec00ef660b669871753ec"
+      },
+      "after": {
+        "source": null,
+        "target": {
+          "device": "16777231",
+          "inode": "33439579",
+          "mode": 33188,
+          "sha256": "3456c87bb1aeba3e7e906bce4f6aa615059dea3285d8366cecf19cff1902671c"
+        },
+        "outside": {
+          "device": "16777231",
+          "inode": "33439580",
+          "mode": 33188,
+          "sha256": "f20fe244446374b201c563d9d1e9172ea3cf1ce59b37074db14222d9182b70f6"
+        }
+      },
+      "compiler": "/usr/bin/cc",
+      "compilerSha256": "21df4f5520528e31b8632cfb3b4b57a3f2a33126693828bf69d1976f537aaec7",
+      "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "compileArgv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam/helper.c",
+        "-o",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam/helper"
+      ],
+      "compileExit": 0,
+      "argv": [
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam/helper",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam/source",
+        "artifact",
+        "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam/target",
+        "artifact",
+        "16777231",
+        "33439579"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "HOME": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam",
+        "TMPDIR": "/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/pkgxray-owned-rename-race-7twypnam"
+      },
+      "sourceSha256": "b74082fb238e341590c4b4283d6c9a6fa4e3222ce370e0fe74cc4d56cc0aa310",
+      "binarySha256": "d804f605ded25b2fb67e19172a19a3bbb267b5adca079d90776aa54acf248101"
+    }
+  ]
+}
