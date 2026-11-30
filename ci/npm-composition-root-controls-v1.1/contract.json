@@ -1,0 +1,20 @@
+{
+  "schemaVersion":1,
+  "status":"frozen-before-firstparty-normalization-fixes",
+  "baselineCommit":"7806414f",
+  "scope":"Additive firstparty semantic metadata controls; exact raw input hashes remain mandatory. Original 4,24,14,142,464 controls unchanged.",
+  "command":"node ci/npm-composition-root-controls-v1.1/run.cjs --output /NEW-report.json",
+  "cases":[
+    {"id":"RCM005","fixture":"CM001 root adds empty dependency maps omitted by lock","expectedReason":"ALLOW"},
+    {"id":"RCM006","fixture":"CM001 member adds empty optional/dev/peer maps omitted by lock","expectedReason":"ALLOW"},
+    {"id":"RCM007","fixture":"CM010 member string bin matches normalized lock command map","expectedReason":"ALLOW"},
+    {"id":"RCM008","fixture":"CM001 member dependency range differs from lock","expectedReason":"FIRST_PARTY_MISMATCH"},
+    {"id":"RCM009","fixture":"CM010 member bin target differs from lock","expectedReason":"FIRST_PARTY_MISMATCH"}
+  ],
+  "stage":"composition-inputs",
+  "expectedSuiteExit":0,
+  "expectedFilesystem":"output report only, no installation mutation",
+  "expectedNetwork":"no network",
+  "newKeyGeneration":false,
+  "productOrReadinessCredit":false
+}
