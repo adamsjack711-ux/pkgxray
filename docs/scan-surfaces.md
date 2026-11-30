@@ -136,6 +136,11 @@ node bin/audit.js scan vsix /path/to/after.vsix --baseline /path/to/before.vsix 
   connects supported PR-head checkout requests to the next literal workspace
   script command and configured token requests. It does not read or authenticate
   the requested revision's script, resolve actual grants or establish execution.
+  A separate [workflow secret request-template reader](experimental/actions-workflow-secret-flows.md)
+  connects supported declared environment mappings and same-step shell aliases
+  to explicit curl body/header templates. Runtime bindings, secret availability
+  and transmission remain unverified; unsupported shell syntax and file staging
+  stay coverage gaps. These conditional medium facts retain REVIEW holds.
   [Actions scope and API](actions-scan.md).
 - **Skills/plugins:** scans nested instruction files, supported bundled text and
   plugin/hook/MCP command declarations. It reuses the existing prompt-injection

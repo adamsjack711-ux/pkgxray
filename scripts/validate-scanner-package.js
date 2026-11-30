@@ -352,7 +352,7 @@ async function fixtures(root) {
   ] };
 }
 async function runSmoke(options = {}) {
-  if (!options.run) return { schema: 'pkgxray-packed-smoke-v1', mode: 'plan', requires: '--run', actions: ['pack trusted checkout with --offline --ignore-scripts', 'verify runtime modules and build identity', 'run packed CLI and MCP with network/process boundary', 'run three declared workflow/build/macro SDK flow cases with static policy and original-only Jev parity', 'run four Rust control-flow SDK cases for three sinks and two-arm redaction', 'run six selected-action input SDK cases with four sink roles, lifecycle, imports and mocked Jev parity', 'run two inert Cargo and one pinned-Action artifact library case with fixed trusted archive utilities'], requiredRuntimeModules: MODULES };
+  if (!options.run) return { schema: 'pkgxray-packed-smoke-v1', mode: 'plan', requires: '--run', actions: ['pack trusted checkout with --offline --ignore-scripts', 'verify runtime modules and build identity', 'run packed CLI and MCP with network/process boundary', 'run declared workflow/build/macro SDK flow cases with static policy and original-only Jev parity', 'run four Rust control-flow SDK cases for three sinks and two-arm redaction', 'run six selected-action input SDK cases with four sink roles, lifecycle, imports and mocked Jev parity', 'run two inert Cargo and one pinned-Action artifact library case with fixed trusted archive utilities'], requiredRuntimeModules: MODULES };
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-package-smoke-'));
   const temp = await fs.realpath(directory); await fs.chmod(temp, 0o700);
   try {

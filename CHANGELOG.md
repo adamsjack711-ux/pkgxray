@@ -16,6 +16,9 @@ version follows the additive-command/surface [release policy](docs/release.md).
   Go source patterns and typed Rust build/procedural-macro/CFG flows. Unknown
   syntax, external/native behavior, unresolved dependencies and resource gaps
   remain explicit; these are conditional source facts, not execution proofs.
+- Link supported workflow secret-context environment mappings and same-step
+  aliases to explicit curl body/header templates. Reserved bindings and unknown
+  shell syntax abstain; no runtime secret, grant or transmission is resolved.
 - Offer original-source-only advisory Jev review and keyless preview for the
   experimental surfaces. Their complete static report and freshly calculated
   authorization remain unchanged; no model response can authorize installation.
