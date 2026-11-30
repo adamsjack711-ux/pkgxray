@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "scope": "Benign copied retained-data controls only; no VM/sample execution or runtime source edits. Original25expectations unchanged; explicit exported newsource root, not stableac relabelling.",
+  "executedAt": "2026-11-30T02:10:52.207895+00:00",
+  "compilerSha256": "7f6fdaf38b12310f232695e05d13acd73595322434d563aeb894c5ed49afe24a",
+  "testSha256": "b1202db1549c5eab738d27cf9906887cacd61558c5d5dda914c6421c5d83d8c7",
+  "contractSha256": "5e51bdf34ab3ffc76c3f1a9092a015b60d3c26dc62123e1dfa07c9f19928492d",
+  "supplementSha256": "cbf3cba77c3baaba886f4267ac6c084b68b705c3897ca0a70bdf1a1c6718003d",
+  "sourceInventorySha256": "8783e6d329b117c58abd45027dd9f6a1afa193dffa15b675f5bf84e1d81ea258",
+  "passed": 11,
+  "total": 12,
+  "skipped": 0,
+  "rows": [
+    {
+      "id": "QREF-CC001",
+      "variant": "valid",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true,
+      "skipped": false,
+      "reason": null
+    },
+    {
+      "id": "QREF-CC002",
+      "variant": "missing-case",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Case set/order"
+    },
+    {
+      "id": "QREF-CC003",
+      "variant": "report-failed",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Report contradiction"
+    },
+    {
+      "id": "QREF-CC004",
+      "variant": "qemu-network",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "QEMU boundary configuration"
+    },
+    {
+      "id": "QREF-CC005",
+      "variant": "wrong-source",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Report source"
+    },
+    {
+      "id": "QREF-CC006",
+      "variant": "quiet-approved",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Quiet canary never approval"
+    },
+    {
+      "id": "QREF-CC007",
+      "variant": "goal-contradicts",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Incomplete phase"
+    },
+    {
+      "id": "QREF-CC008",
+      "variant": "mutually-altered-probe",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Original AST probe differs"
+    },
+    {
+      "id": "QREF-CC009",
+      "variant": "full-source-bytes",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Entire exported source bytes"
+    },
+    {
+      "id": "QREF-CC010",
+      "variant": "missing-attachment",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "[Errno 2] No such file or directory: '/private/var/folders/y_/lly0mqfs4gvc_nshj6vlcb8c0000gn/T/qemu-newsource-compiler-control-uy3me0gy/runs/candidate-final-1/QVM-003-network-denied/qemu.stdout'"
+    },
+    {
+      "id": "QREF-CC011",
+      "variant": "writable-disk",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true,
+      "skipped": false,
+      "reason": "Readonly block devices"
+    },
+    {
+      "id": "QREF-CC012",
+      "variant": "consistent-wrong-policy",
+      "expected": "reject",
+      "actual": "accept",
+      "passed": false,
+      "skipped": false,
+      "reason": null
+    }
+  ]
+}
