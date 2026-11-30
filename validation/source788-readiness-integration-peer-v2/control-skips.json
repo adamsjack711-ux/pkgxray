@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "fixedGitCommit": "6a9c7143c1f91e3cc44a72f879262baee03ac000",
+  "scope": "Additional read-only control skip inspection; files independently fixed-Git/working-byte verified in retained-files.json. Expected refusals count as successful validator controls, never metric cases. Historical decoder baseline failures outside this qualified control population. Jev control schema uses variant identifiers and has no per-row skipped property; no rows omitted.",
+  "passed": 135,
+  "total": 135,
+  "skipped": 0,
+  "rows": [
+    {
+      "file": "validation/source-base8-v1/root-proposed-replay-v1/public-snapshots/5fbfeac62ee9169062459df5ecc3c6aea8c2b748c939a038618e42c4b47da3f0.snapshot",
+      "sha256": "5fbfeac62ee9169062459df5ecc3c6aea8c2b748c939a038618e42c4b47da3f0",
+      "passed": 19,
+      "total": 19,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    },
+    {
+      "file": "validation/citation-source-compiler-v1/compiler-controls-v5.json",
+      "sha256": "f229f445a268c6f4130b8e71de5f1005e7d51ca051c2389fe153518fd664363a",
+      "passed": 19,
+      "total": 19,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    },
+    {
+      "file": "validation/jev-e2e-v1/checker-controls-final-v3.json",
+      "sha256": "eb7294cce47153d8bbe1d47ec7cef0c6c0e4bb87f83047fa009ddae63f635fa1",
+      "passed": 10,
+      "total": 10,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    },
+    {
+      "file": "validation/finding-citations-v1/compiler-controls-qualified-v2.json",
+      "sha256": "24fffc3f1a596ff357eddd2ad39c8d718126a64e69e33b7dfdc5a78e9aa46ae5",
+      "passed": 20,
+      "total": 20,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    },
+    {
+      "file": "validation/qemu-source-refresh-v1/compiler-controls-policy-fixed-v1.json",
+      "sha256": "6403ca3d5a290986f7cc231acb2cfb52f0d38e26aa745f3cc46e93d45bc62fe6",
+      "passed": 12,
+      "total": 12,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    },
+    {
+      "file": "validation/test-attribution-source-refresh-v1/compiler-controls-v1-results.json",
+      "sha256": "637dfbd7256e2fbebbee9846ebd487526c5cac581ce192ff2e43197ef01247e4",
+      "passed": 16,
+      "total": 16,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    },
+    {
+      "file": "validation/npm-update-graph-v1/byte-controls-v1.2-final.json",
+      "sha256": "0daae84a9b0c00b8ff3b2fc9a87d509ec852fd1fb9571b1cf78e61ac37a78964",
+      "passed": 39,
+      "total": 39,
+      "skippedRows": 0,
+      "canonicalMetricDenominatorCredit": 0
+    }
+  ],
+  "additionalRootReplay": {
+    "file": "validation/npm-update-graph-root-review-v1.2/copied-controls-canonical-home-v3.json",
+    "passed": 39,
+    "total": 39,
+    "skipped": 0,
+    "newUniqueControls": 0,
+    "canonicalMetricDenominatorCredit": 0
+  },
+  "historicalRootSetupAttempts": {
+    "attempts": 2,
+    "completedControlsEach": 1,
+    "unexecutedControlsEach": 38,
+    "qualified": false,
+    "failureRecords": [
+      "validation/npm-update-graph-root-review-v1.2/controls-execution.json",
+      "validation/npm-update-graph-root-review-v1.2/controls-isolated-home-v2-execution.json"
+    ],
+    "qualification": "Retained setup failures are not counted as passed, skipped acceptance or new metric cases; later same-control canonical-HOME replay qualifies39/39."
+  }
+}
