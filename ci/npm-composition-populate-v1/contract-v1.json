@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-bundle-private-population-wiring",
+  "baselineCommit": "13784ff5",
+  "scope": "Purehostruntime-observation validators+fixedcommandrecipe tests only. Actualnpm/extraction/pinnedLinuxrun NOTauthorized/measured. Signing/scanning/approvals unchanged.",
+  "profile": {
+    "nodeVersion": "v22.23.3",
+    "npmVersion": "10.9.9",
+    "npmCliSha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "expectedRunnerImageId": "sha256:ee4f9e8732160bd59b9fc5742ab20360b145b5a1d4931c8c0f5cd733f7849bc6"
+  },
+  "runnerImageScope": "Wholeimage isindependentcontrollerboundary; module cannotattestDockerimagefrominsidetheprocess. Expectedimageidentity isboundproofselection, notclaimedobserved bylibrary.",
+  "target": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc"
+  },
+  "cases": [
+    {
+      "id": "PT001",
+      "fixture": "commandrecipe requestedprivatecwd/home/cache",
+      "expected": "exacttrustedNode+CLI ci/offline/ignore-scripts/dev+optional+peer/nofund/noaudit/no-updater/loopbackdeadregistry/privateconfigs"
+    },
+    {
+      "id": "PT002",
+      "fixture": "mockobservation exactlymatchesprofile",
+      "expected": "RUNTIME_VALID mockonly"
+    },
+    {
+      "id": "PT003",
+      "fixture": "os=darwin",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT004",
+      "fixture": "cpu=x64",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT005",
+      "fixture": "libc=unknown",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT006",
+      "fixture": "nodeVersion=v26.8.2",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT007",
+      "fixture": "npmVersion=12.0.2",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT008",
+      "fixture": "npmCliSha256=zeros",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT009",
+      "fixture": "NODE_OPTIONS present",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT010",
+      "fixture": "NODE_PATH present",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT011",
+      "fixture": "execArgv preload present",
+      "expected": "RUNTIME_UNSUPPORTED"
+    },
+    {
+      "id": "PT012",
+      "fixture": "freshchildenvironment with syntheticinheritedsecrets/npmrc/nodeconfig",
+      "expected": "environment exactallowlist only; secrets/options absent; TMP private"
+    },
+    {
+      "id": "PT013",
+      "fixture": "actualhostfacts (hostmacOSNode26) validator",
+      "expected": "RUNTIME_UNSUPPORTED beforechildoperations; notguestNode22proof"
+    }
+  ],
+  "requiredFlow": [
+    "existingbundle.verify signature/trust/currentpolicy/allarchives fromexpectedlocalinputs",
+    "actualprocessos/cpu/glibc/Node+trustedinstallednpmversionandexactCLIhash beforecreatingstage",
+    "freshprivateinput/archive scaffold; allarchives copiedandSRIverified includinginactive",
+    "existingextractTarball+installerinventory deriveALLarchivefilemaps fromverifiedbytes; do NOTacceptsubmittedfileinventories",
+    "trustedfixedofflineci; scriptsalwaysdisabled; no inheritedproject.npmrc/.NODEpreload/.npmrc controls",
+    "fullunionverify; inputs/archive/CLI/policy/trust reread afteroperation",
+    "return privateSTAGE_TREE_VERIFIED withinstallationApprovedfalse; install/buildstillNOT_READY; no promotion"
+  ],
+  "futureActiveBoundary": "Absentcompletepromotion/recovery/generationselection andpublicationdeadline resolution, no publiccompositioninstall orbuild success",
+  "noLiveExecution": true
+}
