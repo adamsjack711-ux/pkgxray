@@ -435,6 +435,12 @@ declarations and import/export attributes are rejected during AST preflight.
 Captured option, argv, export and compound-assignment values consume the current
 constraint on their immutable value identity; they do not reread a mutable
 binding after evaluating a right-hand side. Sparse argv slots remain unsupported.
+Named function expressions have a private self-name scope outside their
+parameters; private loader names do not acquire import authority. Implicit
+ordinary-function and CJS-wrapper `arguments` semantics remain unsupported:
+reads and identifier writes stop at that boundary, including var-without-init
+and outer-name cases. Formal parameters and nearer supported block/arrow
+bindings may shadow it. No arguments-object behavior is inferred.
 
 All retained facts are conditional `may` relationships and medium review signals:
 
