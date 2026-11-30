@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "contractId": "citation-origin-controls-v1.1",
+  "frozenBeforeCorrectiveSourceEdits": true,
+  "original12ControlsUnchanged": true,
+  "scope": "Additive benign static grammar regressions from independent origin-only review; source is parsed as data, never executed; no new detection labels or threshold changes",
+  "decoderRequirement": "Accepted recipes must reproduce actual standard decoder semantics, under unshadowed/unmodified observed helper bindings; unsupported is honest when no exact proof exists. UTF8 recipe for atob limited to ASCII equality with binary-string semantics.",
+  "cases": [
+    {
+      "id": "ORIGIN-URI-RESERVED",
+      "source": "decodeURI('%2F.ssh%2Fid_rsa')",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-COMPONENT-MALFORMED",
+      "source": "decodeURIComponent('%u002F.ssh%u002Fid_rsa')",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-ATOB-REASSIGNED",
+      "source": "atob = () => 'benign'; atob('Ly5zc2gvaWRfcnNh')",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-BUFFER-METHOD-REASSIGNED",
+      "source": "Buffer.from = () => ({toString(){return 'benign'}}); Buffer.from('Ly5zc2gvaWRfcnNh','base64').toString()",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-ATOB-NONASCII",
+      "source": "atob('w6kvLnNzaC9pZF9yc2E=')",
+      "marker": "\u00e9/.ssh/id_rsa",
+      "expected": "unsupported"
+    },
+    {
+      "id": "ORIGIN-COMPONENT-VALID",
+      "source": "decodeURIComponent('%2F.ssh%2Fid_rsa')",
+      "marker": "/.ssh/id_rsa",
+      "expected": "resolved"
+    },
+    {
+      "id": "ORIGIN-URI-VALID",
+      "source": "decodeURI('%41')",
+      "marker": "A",
+      "expected": "resolved"
+    },
+    {
+      "id": "ORIGIN-UNESCAPE-UPPER-U",
+      "source": "unescape('%U002F.ssh%U002Fid_rsa')",
+      "marker": "/.ssh/id_rsa",
+      "expected": "unsupported"
+    }
+  ]
+}
