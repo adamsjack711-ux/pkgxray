@@ -432,7 +432,7 @@ async function runSmoke(options = {}) {
     const flowRun = await command(process.execPath, [...nodeArgs, flowDriver], { cwd: temp });
     if (flowRun.code !== 0) throw fail('packed-declared-flow');
     let declaredFlows; try { declaredFlows = JSON.parse(flowRun.stdout); } catch { throw fail('packed-declared-flow-json'); }
-    if (!Array.isArray(declaredFlows) || declaredFlows.length !== 3) throw fail('packed-declared-flow-result');
+    if (!Array.isArray(declaredFlows) || declaredFlows.length !== 4) throw fail('packed-declared-flow-result');
     const cfgDriver = path.join(temp, 'rust-control-flow-driver.cjs');
     await fs.writeFile(cfgDriver, `(${rustControlFlowCases.toString()})(${JSON.stringify({ candidate, root: snapshot })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-rust-control-flow-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
     const cfgRun = await command(process.execPath, [...nodeArgs, cfgDriver], { cwd: temp });

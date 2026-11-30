@@ -45,7 +45,8 @@ literal parameter spelling or unrelated assignment cannot create a body/header
 fact. Direct expressions inside shell single quotes still substitute in Actions.
 
 Declared command-search, interpreter startup or curl configuration bindings
-(including PATH, IFS, BASH_ENV, ENV, HOME and CURL_HOME) abstain, including
+(including PATH, IFS, BASH_ENV, ENV, HOME and CURL_HOME), and reserved shell
+variables (including RANDOM, SECONDS, LINENO and BASH_*), abstain, including
 assignment/unset forms. Inherited machine state is never resolved.
 
 Unknown transformations, unset forms, functions, shell aliases, substitutions,
@@ -61,8 +62,10 @@ Facts cite original workflow/source/request lines, fixed body/header enums and a
 SHA-256 of the secret name. They contain no secret values, raw names, destinations,
 generated shell source or derived payloads. `sourceCoverage.workflowSecretFlows`
 exposes fixed counters/gap enums and false availability/conditions/execution
-flags. Public SDK/CLI/local MCP and cohort projections drop unknown metadata;
-original source is excluded from the public surface result. Jev receives only
+flags, including `runtimeBindingsVerified: false`. Only `publicSurfaceResult`,
+local MCP and cohort projections drop unknown metadata and captured source. Raw
+SDK `scanLocalSurface` results and CLI `--format json` output include captured
+original source and must stay private. Jev receives only
 selected original workflow excerpts. Keyless preview and mocked success/failure
 responses preserve the entire static report and fresh authorization policy.
 

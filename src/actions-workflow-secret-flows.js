@@ -6,6 +6,8 @@ const { readActionsMappingSubset, validWorkflowIdentifier, validWorkflowStepIds,
 const LIMITS = Object.freeze({ maxNodes: MAPPING_LIMITS.maxNodes, maxDepth: MAPPING_LIMITS.maxDepth, maxFiles: 100, maxFileBytes: 262144, maxTotalBytes: 4194304, maxJobs: 64, maxSteps: 256, maxRunBytes: 16384, maxWords: 4096, maxOperations: 200000, maxFacts: 256, timeoutMs: 1000 });
 const GAPS = ["yaml-subset", "workflow-context", "job-context", "step-context", "env-context", "shell-context", "shell-subset", "request-subset", "budget", "internal-error"];
 const CONTROL_BINDINGS = new Set("PATH IFS BASH_ENV ENV SHELLOPTS BASHOPTS CDPATH GLOBIGNORE POSIXLY_CORRECT HOME XDG_CONFIG_HOME CURL_HOME CURL_CA_BUNDLE SSL_CERT_FILE SSL_CERT_DIR LD_PRELOAD LD_LIBRARY_PATH DYLD_INSERT_LIBRARIES DYLD_LIBRARY_PATH".split(" "));
+const SPECIAL_BINDINGS = new Set("_ RANDOM SRANDOM SECONDS EPOCHREALTIME EPOCHSECONDS LINENO BASHPID UID EUID PPID PWD OLDPWD SHLVL OPTIND OPTARG OPTERR REPLY DIRSTACK PIPESTATUS FUNCNAME GROUPS HISTCMD HISTFILE HISTFILESIZE HISTSIZE HISTCONTROL HISTIGNORE HISTTIMEFORMAT histchars COPROC MAPFILE PROMPT_COMMAND PS0 PS1 PS2 PS3 PS4 TMOUT TIMEFORMAT FIGNORE EXECIGNORE HOSTNAME HOSTTYPE OSTYPE MACHTYPE SHELL TERM COLUMNS LINES".split(" "));
+const reservedBinding = key => CONTROL_BINDINGS.has(key) || SPECIAL_BINDINGS.has(key) || /^(?:BASH(?:_|$)|COMP_|READLINE_)/.test(key);
 const digest = value => crypto.createHash("sha256").update(value).digest("hex");
 const scalar = node => node?.kind === "scalar" ? node.value : undefined;
 const map = node => node?.kind === "map" && node.children instanceof Map ? node.children : null;
@@ -20,7 +22,7 @@ function environment(node, inherited, state) {
   const result = new Map(inherited); if (!node) return result;
   const fields = map(node); if (!fields) stop("env-context");
   for (const [key, value] of fields) {
-    tick(state); const text = scalar(value); if (CONTROL_BINDINGS.has(key) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || text === undefined) stop("env-context");
+    tick(state); const text = scalar(value); if (reservedBinding(key) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) || text === undefined) stop("env-context");
     const sources = []; let literal = "";
     for (let at = 0; at < text.length;) {
       tick(state); const match = secret(text, at);
@@ -64,11 +66,11 @@ function words(line, bindings, sourceLine, state) {
   if (quote) stop("shell-subset"); if (token) result.push(token);
   state.words += result.length; if (state.words > LIMITS.maxWords) stop("budget"); return result;
 }
-function request(tokens) {
+function request(tokens, state) {
   if (tokens[0]?.literal !== "curl" || tokens[0].dynamic) stop("shell-subset");
   let destination = false; const sources = [];
   for (let at = 1; at < tokens.length; at++) {
-    const token = tokens[at], option = token.literal;
+    tick(state); const token = tokens[at], option = token.literal;
     if (token.unquoted && token.dynamic) stop("request-subset");
     if (!token.dynamic && ["-s", "-S", "-sS", "--silent", "--show-error", "--fail", "--fail-with-body"].includes(option)) continue;
     const body = !token.dynamic && ["-d", "--data", "--data-raw", "--data-binary", "--data-urlencode"].includes(option);
@@ -78,6 +80,8 @@ function request(tokens) {
       // urlencode supports additional file syntax; exclude all '='/'@' forms.
       if (option === "--data-urlencode" && /[@=]/.test(operand.literal)) stop("request-subset");
       if (header && !operand.literal.includes(":")) stop("request-subset");
+      if (sources.length + operand.sources.length > LIMITS.maxFacts) stop("budget");
+      tick(state, operand.sources.length);
       for (const source of operand.sources) sources.push({ ...source, operand: header ? "header" : "body" }); continue;
     }
     if (!token.dynamic && ["--url", "-X", "--request"].includes(option)) {
@@ -92,7 +96,8 @@ function request(tokens) {
   if (!destination) stop("request-subset"); return sources;
 }
 function run(node, inherited, state) {
-  if (!["scalar", "block"].includes(node?.kind) || Buffer.byteLength(node.value) > LIMITS.maxRunBytes) stop("shell-subset");
+  if (!["scalar", "block"].includes(node?.kind)) stop("shell-subset");
+  if (Buffer.byteLength(node.value) > LIMITS.maxRunBytes) stop("budget");
   const bindings = new Map(inherited), matches = [];
   const lines = node.value.split(/\r?\n/);
   for (let index = 0; index < lines.length; index++) {
@@ -100,7 +105,7 @@ function run(node, inherited, state) {
     if (!text || text.startsWith("#")) continue;
     const assignment = /^(?:export[ \t]+)?([A-Za-z_][A-Za-z0-9_]*)=/.exec(text);
     if (assignment) {
-      if (CONTROL_BINDINGS.has(assignment[1])) stop("shell-context");
+      if (reservedBinding(assignment[1])) stop("shell-context");
       const values = words(text.slice(assignment[0].length), bindings, line, state);
       if (values.length > 1) stop("shell-subset");
       bindings.set(assignment[1], values[0] || { literal: "", sources: [] }); continue;
@@ -109,11 +114,13 @@ function run(node, inherited, state) {
     if (!tokens.length) continue;
     if (tokens[0].literal === "unset" && !tokens[0].dynamic) {
       if (tokens.length !== 2 || tokens[1].dynamic || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(tokens[1].literal)) stop("shell-subset");
-      if (CONTROL_BINDINGS.has(tokens[1].literal)) stop("shell-context");
+      if (reservedBinding(tokens[1].literal)) stop("shell-context");
       bindings.set(tokens[1].literal, { literal: "", sources: [] }); continue;
     }
-    for (const source of request(tokens)) matches.push({ line, ...source });
-    if (matches.length > LIMITS.maxFacts) stop("budget");
+    const sources = request(tokens, state);
+    if (matches.length + sources.length > LIMITS.maxFacts) stop("budget");
+    tick(state, sources.length);
+    for (const source of sources) matches.push({ line, ...source });
   }
   return matches;
 }
@@ -164,11 +171,11 @@ function inspectWorkflowSecretFlows(sourceFiles, { workflowFiles, sourceContext 
     if (matches.length + result.matches.length > LIMITS.maxFacts) { statusCounts.budget++; gapCounts.budget++; continue; }
     statusCounts[result.status]++; for (const gap of result.gaps) gapCounts[gap]++; matches.push(...result.matches);
   }
-  return { matches, coverage: { complete: false, scope: "workflow-secret-context-request-operands", filesRead, bytesRead, jobsExamined, stepsExamined, matchedChains: matches.length, operations: state.operations, statusCounts, gapCounts, limits: LIMITS, secretAvailabilityResolved: false, conditionsResolved: false, executionObserved: false, fileStagingSupported: false } };
+  return { matches, coverage: { complete: false, scope: "workflow-secret-context-request-operands", filesRead, bytesRead, jobsExamined, stepsExamined, matchedChains: matches.length, operations: state.operations, statusCounts, gapCounts, limits: LIMITS, secretAvailabilityResolved: false, runtimeBindingsVerified: false, conditionsResolved: false, executionObserved: false, fileStagingSupported: false } };
 }
 function publicWorkflowSecretFlowCoverage(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
   const count = number => Number.isSafeInteger(number) && number >= 0 && number <= Number.MAX_SAFE_INTEGER ? number : null;
-  return { complete: false, scope: "workflow-secret-context-request-operands", ...Object.fromEntries(["filesRead", "bytesRead", "jobsExamined", "stepsExamined", "matchedChains", "operations"].map(key => [key, count(value[key])])), statusCounts: Object.fromEntries(["matched", "analyzed", "abstained", "excluded", "budget"].map(key => [key, count(value.statusCounts?.[key])])), gapCounts: Object.fromEntries(GAPS.map(key => [key, count(value.gapCounts?.[key])])), limits: { ...LIMITS }, secretAvailabilityResolved: false, conditionsResolved: false, executionObserved: false, fileStagingSupported: false };
+  return { complete: false, scope: "workflow-secret-context-request-operands", ...Object.fromEntries(["filesRead", "bytesRead", "jobsExamined", "stepsExamined", "matchedChains", "operations"].map(key => [key, count(value[key])])), statusCounts: Object.fromEntries(["matched", "analyzed", "abstained", "excluded", "budget"].map(key => [key, count(value.statusCounts?.[key])])), gapCounts: Object.fromEntries(GAPS.map(key => [key, count(value.gapCounts?.[key])])), limits: { ...LIMITS }, secretAvailabilityResolved: false, runtimeBindingsVerified: false, conditionsResolved: false, executionObserved: false, fileStagingSupported: false };
 }
 module.exports = { inspectWorkflowSecretFlow, inspectWorkflowSecretFlows, publicWorkflowSecretFlowCoverage, LIMITS };
