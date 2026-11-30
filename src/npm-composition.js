@@ -82,6 +82,7 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
   try { manifest=JSON.parse(manifestBytes);lock=JSON.parse(lockBytes); } catch { fail('UNSUPPORTED_INPUT'); }
   shape(manifest); const patterns=declarations(manifest);
   if (lock.lockfileVersion!==3 || !object(lock.packages) || !object(lock.packages[''])) fail('UNSUPPORTED_INPUT');
+  shape(lock.packages['']);
   if (canonical(metadata(manifest))!==canonical(metadata(lock.packages[''])) || canonical(manifest.workspaces)!==canonical(lock.packages[''].workspaces)) fail('FIRST_PARTY_MISMATCH');
   const locations=Object.keys(memberBytes).sort();
   if (!locations.length || locations.length>200 || new Set(locations.map(p=>p.toLowerCase())).size!==locations.length) fail('FIRST_PARTY_MISMATCH');
@@ -89,7 +90,9 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
   for (const location of locations) {
     relative(location);if (!patterns.some(p=>matches(p,location))) fail('FIRST_PARTY_MISMATCH');
     let m;try {m=JSON.parse(memberBytes[location]);}catch {fail('FIRST_PARTY_MISMATCH');}shape(m);
-    if (!NAME.test(m.name || '') || !range.validVersion(m.version) || names.has(m.name.toLowerCase()) || m.workspaces!==undefined || canonical(metadata(m))!==canonical(metadata(lock.packages[location]))) fail('FIRST_PARTY_MISMATCH');
+    if (!NAME.test(m.name || '') || !range.validVersion(m.version) || names.has(m.name.toLowerCase()) || m.workspaces!==undefined) fail('FIRST_PARTY_MISMATCH');
+    if(!object(lock.packages[location]))fail('FIRST_PARTY_MISMATCH');shape(lock.packages[location]);
+    if(canonical(metadata(m))!==canonical(metadata(lock.packages[location]))) fail('FIRST_PARTY_MISMATCH');
     names.add(m.name.toLowerCase());firstParty.set(location,m);members.push({location,name:m.name,version:m.version,manifestSha256:hash(memberBytes[location])});inputs.push({path:location+'/package.json',sha256:hash(memberBytes[location])});
   }
   for (const pattern of patterns) if (!locations.some(p=>matches(pattern,p))) fail('FIRST_PARTY_MISMATCH');
@@ -169,10 +172,10 @@ function compose({manifestBytes,lockBytes,memberBytes={},binFiles={},target,allo
   const proof={schemaVersion:1,model:MODEL,target,registry:registry.map(p=>({location:p.location,name:p.name,version:p.version,resolved:p.entry.resolved,integrity:p.entry.integrity})),firstPartyBins,inputs:inputs.sort((a,b)=>a.path.localeCompare(b.path)),members,links:Object.fromEntries(Object.entries(links).sort()),edges:edges.sort((a,b)=>canonical(a).localeCompare(canonical(b))),roles,selected,excluded,managedRoots};
   return {...proof,registry,installationApproved:false,proof};
 }
-async function readBound(file) {
+async function readBound(file, maximum = 8*1024*1024) {
   const absolute=path.resolve(file);let prefix=path.parse(absolute).root;
   for(const part of absolute.slice(prefix.length).split(path.sep).slice(0,-1)){prefix=path.join(prefix,part);const s=await fs.lstat(prefix);if(!s.isDirectory()||s.isSymbolicLink())fail('WORKSPACE_PATH_INVALID');}
-  let handle;try{handle=await fs.open(absolute,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const before=await handle.stat();if(!before.isFile()||before.nlink!==1||before.size>8*1024*1024)fail('FIRST_PARTY_MISMATCH');const bytes=await handle.readFile();const after=await handle.stat();if(before.size!==after.size||before.mtimeMs!==after.mtimeMs||before.ctimeMs!==after.ctimeMs)fail('FIRST_PARTY_MISMATCH');return bytes;}catch(error){if(error.reason)throw error;if(['ENOENT','ENOTDIR','ELOOP'].includes(error.code))fail('FIRST_PARTY_MISMATCH');throw error;}finally{await handle?.close();}
+  let handle;try{handle=await fs.open(absolute,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);const before=await handle.stat();if(!before.isFile()||before.nlink!==1||before.size>maximum)fail('FIRST_PARTY_MISMATCH');const bytes=await handle.readFile();const after=await handle.stat();if(before.size!==after.size||before.mtimeMs!==after.mtimeMs||before.ctimeMs!==after.ctimeMs)fail('FIRST_PARTY_MISMATCH');return bytes;}catch(error){if(error.reason)throw error;if(['ENOENT','ENOTDIR','ELOOP'].includes(error.code))fail('FIRST_PARTY_MISMATCH');throw error;}finally{await handle?.close();}
 }
 async function loadProject(project,policy) {
   const rootStat=await fs.lstat(project);if(!rootStat.isDirectory()||rootStat.isSymbolicLink())fail('WORKSPACE_PATH_INVALID');project=await fs.realpath(project);
@@ -198,4 +201,4 @@ function assertArchive(pkg,manifest) {
   const archiveBins=bins(manifest,''),lockedBins=bins({...pkg.entry,name:pkg.name},'');
   if(canonical(archiveBins)!==canonical(lockedBins))fail('DEPENDENCY_SET_MISMATCH');
 }
-module.exports={MODEL,compose,loadProject,assertArchive};
+module.exports={MODEL,compose,loadProject,assertArchive,readBound,bins,canonical};

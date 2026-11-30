@@ -404,4 +404,7 @@ async function installProject(project = ".", options = {}, deps = {}) {
 
 const compositionInputs = (project, policy) => require('./npm-composition').loadProject(project, policy);
 
-module.exports = { compositionInputs, installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };
+const stageCompositionInputs = (...args) => require("./npm-composition-stage").stageInputs(...args);
+const verifyCompositionTree = (...args) => require("./npm-composition-stage").verifyTree(...args);
+
+module.exports = { stageCompositionInputs, verifyCompositionTree, compositionInputs, installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };

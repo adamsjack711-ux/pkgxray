@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "private-staging-and-filesystem-verifier-checkpoint-not-install-approval",
+  "candidateBuildId": "811fdd1425d6676627bb9aaae73dccd798fe7fe48fa746bc4e85116aa145589b",
+  "frozenStageContract": "4808f4b1",
+  "frozenExecutableBeforeCode": "89c715c7",
+  "frozenAdditional3": "1f24789d",
+  "frozenTypes62": "b7800a73",
+  "scope": "Purehost onmacOSNode26.8.2; actualprivateinput/archivecopy scaffolding+syntheticallymaterialized installedtrees checked by productunionverifier. NO npm/package/scanner/provider/keygen/network/Docker execution. Not actual npm install or signedbundle E2E.",
+  "results": {
+    "stageBaseline": {
+      "passed": 0,
+      "unsupported": 23,
+      "total": 23
+    },
+    "stageInitial": {
+      "passed": 4,
+      "total": 23,
+      "cause": "compared base64 digest string against artifact.integrityEntries digest Buffer; preserved exactsource"
+    },
+    "stageFinal": {
+      "passed": 23,
+      "total": 23,
+      "skipped": 0
+    },
+    "additionalBeforeClosure": {
+      "passed": 0,
+      "total": 3,
+      "cause": "emptyinactive directories andchanged/missing copiedinactivearchive notchecked"
+    },
+    "additionalFinal": {
+      "passed": 3,
+      "total": 3,
+      "skipped": 0
+    },
+    "lockTypes": {
+      "passed": 62,
+      "total": 62,
+      "skipped": 0,
+      "invalidAccepted": 0
+    },
+    "model": {
+      "passed": 24,
+      "total": 24
+    },
+    "rootControls": {
+      "passed": 9,
+      "total": 9
+    },
+    "proofAndLegacy": {
+      "passed": 62,
+      "total": 62,
+      "skipped": 0
+    },
+    "lint": "pass"
+  },
+  "newCode": [
+    "src/npm-composition-stage.js",
+    "src/npm-composition.js",
+    "src/install.js"
+  ],
+  "sourceSha256": {
+    "src/npm-composition-stage.js": "1d77e6bd3ff8a792a05d0ab5e5fe286daba914c213688a4bbf034fc979b1dbb6",
+    "src/npm-composition.js": "6c87001dada1c8c1a516af208b53f09478962976eb997fd81c450bb861643050",
+    "src/install.js": "5932635b7bec98272f2218c9ee99d3f155310013171c58d278cdb43d99ff5a95",
+    "src/bundle.js": "ec09a8e4d2f81c8536d9548176fd7ee4f5b70b75cd3e4dd265d5f9b31403db68"
+  },
+  "pending": [
+    "Actual trusted npm population/extraction pipeline notyetwired/run; nextstep explicitprivatebundle.stage withactualtarget/Node/npmguard andfixedoffline/scripts-off command",
+    "No promotion/recovery/generationselection; installProject andbundle.install stillWORKSPACE_INSTALL_NOT_READY",
+    "Unionverifier accepts trustedupstream archivefileinventories; futurewiring must derive via existingverifiedarchive extraction/inventory, notsubmittedclaims",
+    "No15sourcegatestransfer;142+464 fullcompatibility pending",
+    "Publication-timefreshness unresolved, not reinterpreted",
+    "No malicioussameUIDwriter/ABA orarbitrarypowerloss claim"
+  ],
+  "commands": [
+    "node ci/npm-composition-stage-v1/run.cjs --label review --output /NEW-stage.json",
+    "node ci/npm-composition-stage-v1/run-supplement.cjs --label review --output /NEW-stage-supplement.json",
+    "node ci/npm-composition-root-types-v1/run.cjs --output /NEW-types.json",
+    "node ci/npm-composition-model-v1/run.cjs --label review --output /NEW-model.json",
+    "node ci/npm-composition-root-controls-v1/run.cjs --output /NEW-root4.json",
+    "node ci/npm-composition-root-controls-v1.1/run.cjs --output /NEW-root5.json",
+    "node --test test/npm-composition-proof.test.js test/bundle-complete-optionals.test.js test/bundle-required-peers.test.js test/install-bin-identity.test.js test/install-file-attribution.test.js",
+    "node scripts/lint.js"
+  ]
+}
