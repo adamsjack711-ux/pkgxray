@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "go-public-three-v1",
+  "cohortSha256": "49ff3cb0181fe8a90615f87e880c7382e38b7d742585bb389cfb8f8d381c2979",
+  "mode": "network-static-scan",
+  "recordedAt": "2026-11-30T00:15:08.961Z",
+  "selection": "Three exact module versions selected before artifact scanning; same public project/version choices as the source cohort; no replacement on failure.",
+  "labelPolicy": "Unlabelled controls; no safety, recall or false-positive estimate. Lookup data is observed over HTTPS; checksum database signatures are not verified.",
+  "runnerSha256": "3e64c621de4c8ef8347bd9b5cf0ec6fe2deca806999b20bffadb9f53230766c4",
+  "scannerBuildId": "afcd843f6b5e5348e9a4735bd7198514241ac1f0f7e585ecda45fdb4f3ccd0f0",
+  "node": "v26.8.2",
+  "targetsExecuted": false,
+  "installed": false,
+  "jevRequested": false,
+  "sourceContentReturned": false,
+  "rows": [
+    {
+      "name": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "lookupUrl": "https://sum.golang.org/lookup/github.com/google/uuid@v1.6.0",
+      "archiveH1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+      "goModH1": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=",
+      "lookupBodySha256": "502080227aa52bf1208426a9f96a7e1ce219fa6d83de0730ebe262ede28d39cd",
+      "checksumDatabaseSignatureVerified": false,
+      "status": "scanned",
+      "goSumSha256": "0bc3ed6c0782aa9090e414e133f44c5f4cb8bc2ff942b89fc3298c52eee332fd",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": false,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 29,
+          "sourceBytes": 77874,
+          "omitted": 0,
+          "goChecksumsVerified": true,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 1,
+          "reasonSha256": [
+            "86275bf43588cf6aff89f7b3071e8fed54df6662dc357058dd9cadb4e00b0be7"
+          ]
+        },
+        "artifact": {
+          "name": "github.com/google/uuid",
+          "version": "v1.6.0",
+          "ecosystem": "Go",
+          "status": "verified",
+          "checksumStatus": "verified",
+          "sourceStatus": "partial",
+          "identityStatus": "matched",
+          "archiveBytes": 31981,
+          "expectedH1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+          "h1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+          "sha256": "d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed",
+          "expectedGoModH1": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=",
+          "goModH1": "h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=",
+          "goModChecksumStatus": "verified",
+          "sourceCoverage": {
+            "complete": false,
+            "nativeBehaviorModeled": false,
+            "scannedFiles": 29,
+            "scannedBytes": 77874,
+            "skippedFiles": 2,
+            "inventoryEntries": 31,
+            "reasonCount": 1,
+            "reasonSha256": [
+              "86275bf43588cf6aff89f7b3071e8fed54df6662dc357058dd9cadb4e00b0be7"
+            ]
+          },
+          "publisherAuthenticated": false
+        },
+        "findingCounts": {
+          "medium:incomplete-source-scan": 1,
+          "info:missing-metadata": 2,
+          "medium:incomplete-dependency-scan": 2,
+          "medium:unsupported-behavior": 1
+        }
+      }
+    },
+    {
+      "name": "github.com/gorilla/mux",
+      "version": "v1.8.1",
+      "lookupUrl": "https://sum.golang.org/lookup/github.com/gorilla/mux@v1.8.1",
+      "archiveH1": "h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=",
+      "goModH1": "h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=",
+      "lookupBodySha256": "d3c5645df368f45224f61dc4a1028067f2a1b3d6d54d4c3950150549f34125ae",
+      "checksumDatabaseSignatureVerified": false,
+      "status": "scanned",
+      "goSumSha256": "941b1ae1ce64c0b8e6a723a3330be627a5fc1167951029b390f7e97310202b03",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": false,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 23,
+          "sourceBytes": 236884,
+          "omitted": 0,
+          "goChecksumsVerified": true,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 1,
+          "reasonSha256": [
+            "86275bf43588cf6aff89f7b3071e8fed54df6662dc357058dd9cadb4e00b0be7"
+          ]
+        },
+        "artifact": {
+          "name": "github.com/gorilla/mux",
+          "version": "v1.8.1",
+          "ecosystem": "Go",
+          "status": "verified",
+          "checksumStatus": "verified",
+          "sourceStatus": "partial",
+          "identityStatus": "matched",
+          "archiveBytes": 60113,
+          "expectedH1": "h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=",
+          "h1": "h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=",
+          "sha256": "728243623caa67f64e4a0b6c59dde3f762918d9e729266167ba46d8df56c193a",
+          "expectedGoModH1": "h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=",
+          "goModH1": "h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=",
+          "goModChecksumStatus": "verified",
+          "sourceCoverage": {
+            "complete": false,
+            "nativeBehaviorModeled": false,
+            "scannedFiles": 23,
+            "scannedBytes": 236884,
+            "skippedFiles": 3,
+            "inventoryEntries": 26,
+            "reasonCount": 1,
+            "reasonSha256": [
+              "86275bf43588cf6aff89f7b3071e8fed54df6662dc357058dd9cadb4e00b0be7"
+            ]
+          },
+          "publisherAuthenticated": false
+        },
+        "findingCounts": {
+          "medium:incomplete-source-scan": 1,
+          "info:missing-metadata": 2,
+          "medium:incomplete-dependency-scan": 2,
+          "medium:unsupported-behavior": 1
+        }
+      }
+    },
+    {
+      "name": "github.com/go-chi/chi/v5",
+      "version": "v5.2.1",
+      "lookupUrl": "https://sum.golang.org/lookup/github.com/go-chi/chi/v5@v5.2.1",
+      "archiveH1": "h1:KOIHODQj58PmL80G2Eak4WdvUzjSJSm0vG72crDCqb8=",
+      "goModH1": "h1:L2yAIGWB3H+phAw1NxKwWM+7eUH/lU8pOMm5hHcoops=",
+      "lookupBodySha256": "06ac4d715e4cacd121d54ef2eb6af85186a2ef16276699e1c911a57ba496cef0",
+      "checksumDatabaseSignatureVerified": false,
+      "status": "scanned",
+      "goSumSha256": "a6cb6e1b75b73332d6aed18bf111069cacca7657ee8b6ea8a6e182997c3a02fc",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": false,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 76,
+          "sourceBytes": 297735,
+          "omitted": 0,
+          "goChecksumsVerified": true,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 2,
+          "reasonSha256": [
+            "86275bf43588cf6aff89f7b3071e8fed54df6662dc357058dd9cadb4e00b0be7",
+            "d742c76f4e55ad57cd20e37598bcbbacf57f7fc57112ff758ff1e1b9fcd064ec"
+          ]
+        },
+        "artifact": {
+          "name": "github.com/go-chi/chi/v5",
+          "version": "v5.2.1",
+          "ecosystem": "Go",
+          "status": "verified",
+          "checksumStatus": "verified",
+          "sourceStatus": "partial",
+          "identityStatus": "matched",
+          "archiveBytes": 108726,
+          "expectedH1": "h1:KOIHODQj58PmL80G2Eak4WdvUzjSJSm0vG72crDCqb8=",
+          "h1": "h1:KOIHODQj58PmL80G2Eak4WdvUzjSJSm0vG72crDCqb8=",
+          "sha256": "2ed7379eb2858a109d7ef1d161e3d961ee117ba0788b559663b2c8e30f9a322b",
+          "expectedGoModH1": "h1:L2yAIGWB3H+phAw1NxKwWM+7eUH/lU8pOMm5hHcoops=",
+          "goModH1": "h1:L2yAIGWB3H+phAw1NxKwWM+7eUH/lU8pOMm5hHcoops=",
+          "goModChecksumStatus": "verified",
+          "sourceCoverage": {
+            "complete": false,
+            "nativeBehaviorModeled": false,
+            "scannedFiles": 76,
+            "scannedBytes": 297735,
+            "skippedFiles": 5,
+            "inventoryEntries": 81,
+            "reasonCount": 2,
+            "reasonSha256": [
+              "86275bf43588cf6aff89f7b3071e8fed54df6662dc357058dd9cadb4e00b0be7",
+              "d742c76f4e55ad57cd20e37598bcbbacf57f7fc57112ff758ff1e1b9fcd064ec"
+            ]
+          },
+          "publisherAuthenticated": false
+        },
+        "findingCounts": {
+          "medium:incomplete-source-scan": 1,
+          "info:missing-metadata": 2,
+          "medium:incomplete-dependency-scan": 2,
+          "medium:unsupported-behavior": 1
+        }
+      }
+    }
+  ],
+  "sourceRevision": "959eed467edb28e9b95f379adcf86d35966014ac",
+  "worktreeDirtyAtStart": false,
+  "summary": {
+    "selected": 3,
+    "attempted": 3,
+    "scanned": 3,
+    "errors": 0,
+    "verifiedArtifacts": 3,
+    "archiveChecksumsVerified": 3,
+    "goModChecksumsVerified": 3,
+    "artifactCollectionComplete": 0,
+    "verdicts": {
+      "review": 3,
+      "block": 0
+    },
+    "metrics": null
+  },
+  "completedAt": "2026-11-30T00:15:09.524Z"
+}
