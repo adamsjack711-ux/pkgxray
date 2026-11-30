@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-direct-http-network-capability-v1",
+  "freezeOrder": "Frozen after confirmed10-case baseline9/10 and before product helper or tests.",
+  "baselineCommit": "f256f5fc80714faee9da03bbd05b679ae76520bd",
+  "baselineBuildId": "c457e603a558e40cc3498e65d35fdb4f1b8d4869dd91756f8872e7c2b5391238",
+  "scope": "Syntactic informational direct literal unshadowed require(http/https/node:http/node:https).get/request call observations; no invocation, reachability or maliciousness proof.",
+  "limits": [
+    "Computed module/method forms and optional chaining not newly supported; no complete capability inventory claim.",
+    "Vendored Acorn only; bounded1MiB source/50000AST nodes/128depth; invalid syntax or budget reports unsupported, never executes source.",
+    "Global require reassignment suppresses new observations conservatively; aliases are outside this slice.",
+    "Generic quoted/comment handling of existing network regex is unchanged; controls target newly supported direct require syntax.",
+    "Existing frozen authenticated10case expectations stay unchanged."
+  ],
+  "cases": [
+    {
+      "id": "HTTP-http-get",
+      "source": "\n// inert source, never executed\nrequire('http').get('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-http-request",
+      "source": "\n// inert source, never executed\nrequire('http').request('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-https-get",
+      "source": "\n// inert source, never executed\nrequire('https').get('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-https-request",
+      "source": "\n// inert source, never executed\nrequire('https').request('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-node-http-get",
+      "source": "\n// inert source, never executed\nrequire('node:http').get('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-node-http-request",
+      "source": "\n// inert source, never executed\nrequire('node:http').request('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-node-https-get",
+      "source": "\n// inert source, never executed\nrequire('node:https').get('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-node-https-request",
+      "source": "\n// inert source, never executed\nrequire('node:https').request('https://example.invalid/inert');\n",
+      "expected": {
+        "calls": 1,
+        "line": 3,
+        "severity": "info",
+        "category": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-quoted",
+      "source": "const example = \"require('https').get('https://example.invalid/inert')\";",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-comment",
+      "source": "// require('https').get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-block-comment",
+      "source": "/* require('node:http').request('https://example.invalid/inert'); */",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-local-object",
+      "source": "const local={get(){return 42}}; local.get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-parameter-shadow",
+      "source": "function local(require){require('https').get('https://example.invalid/inert');}",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-arrow-shadow",
+      "source": "const local=(require)=>require('https').get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-lexical-shadow",
+      "source": "const require=()=>({get(){}}); require('https').get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-hoisted-var-shadow",
+      "source": "require('https').get('https://example.invalid/inert'); var require;",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-function-shadow",
+      "source": "require('https').get('https://example.invalid/inert'); function require(){return {get(){}};}",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-destructured-shadow",
+      "source": "function local({require}){require('https').get('https://example.invalid/inert');}",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-catch-shadow",
+      "source": "try{}catch(require){require('https').get('https://example.invalid/inert');}",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-assigned-global",
+      "source": "require=()=>({get(){}});require('https').get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-dynamic-module",
+      "source": "require(moduleName).get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-computed-method",
+      "source": "require('https')[method]('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-other-module",
+      "source": "require('local-client').get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-invalid-syntax",
+      "source": "require('https').get('https://example.invalid/inert'); const = ;",
+      "expected": {
+        "calls": 0,
+        "categoryAbsent": "network-access"
+      }
+    },
+    {
+      "id": "HTTP-SCOPED-SHADOW-ISOLATION",
+      "source": "function local(require){require('https').get('https://example.invalid/inert');}\nrequire('https').get('https://example.invalid/inert');",
+      "expected": {
+        "calls": 1,
+        "line": 2,
+        "severity": "info",
+        "category": "network-access"
+      }
+    }
+  ]
+}

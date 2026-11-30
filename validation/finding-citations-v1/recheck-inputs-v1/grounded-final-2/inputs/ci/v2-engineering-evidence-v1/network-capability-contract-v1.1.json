@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "contractId": "pkgxray-direct-http-network-capability-v1.1",
+  "freezeOrder": "Independent reasoning controls frozen before these regression executions and corrective source edits. Original25 controls unchanged.",
+  "cases": [
+    {
+      "id": "HTTP-CONTROL-ANNEX-B-SHADOW",
+      "file": "index.js",
+      "source": "if (true) { function require(){return {get(){}};} }\nrequire('https').get('https://example.invalid/inert');",
+      "expected": {
+        "helperCalls": 0,
+        "networkFacts": 0
+      }
+    },
+    {
+      "id": "HTTP-CONTROL-NON-JAVASCRIPT",
+      "file": "index.py",
+      "source": "require('https').get('https://example.invalid/inert')",
+      "expected": {
+        "helperCalls": 1,
+        "networkFacts": 0
+      }
+    }
+  ],
+  "limits": [
+    "Conservatively suppress AnnexB function-name binding in containing function, even where strict/module scope could permit a real loader.",
+    "New helper is used only on JavaScript-family source paths; other existing regex behavior unchanged."
+  ]
+}

