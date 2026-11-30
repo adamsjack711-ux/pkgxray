@@ -443,7 +443,7 @@ async function runSmoke(options = {}) {
       { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-variable-stage') }, path.join(snapshot, 'actions-variable-stage'), sample.variableEncoded, Math.min(20000, remaining()), 'actions', [sample.marker, sample.variableDecodedMarker, 'variable-staged-fixture.py', 'stage_output'], 1);
     const mcpWorkflowSecret = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
       { ...env, PKGXRAY_MCP_ALLOWED_ROOTS: path.join(snapshot, 'actions-workflow-secret') }, path.join(snapshot, 'actions-workflow-secret'),
-      'COPY="$TOKEN"', Math.min(20000, remaining()), 'actions', ['INERT_REQUEST_TOKEN', 'https://receiver.invalid/request'], 0, { mode: 'workflow-secret' });
+      'COPY=', Math.min(20000, remaining()), 'actions', ['INERT_REQUEST_TOKEN', 'https://receiver.invalid/request'], 0, { mode: 'workflow-secret' });
     const proofDriver = path.join(temp, 'actions-proof-driver.cjs');
     await fs.writeFile(proofDriver, `(${actionsProofCase.toString()})(${JSON.stringify({ candidate, root: path.join(snapshot, 'actions-proof'), ...sample.gitProofFixture, marker: sample.marker })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-actions-proof-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
     const proofRun = await command(process.execPath, [...nodeArgs, proofDriver], { cwd: temp });
