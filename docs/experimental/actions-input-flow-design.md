@@ -429,6 +429,12 @@ headers remain unresolved when the supported ByteString validation cannot be
 established. Unary BigInt coercion is held rather than treated as Number
 conversion. These gaps qualify conditional request facts and do not establish
 general JavaScript path feasibility or native request success.
+Unsupported class declarations are rejected before evaluating their scope, so
+unmodeled lexical shadows cannot create earlier flow facts. Explicit resource
+declarations and import/export attributes are rejected during AST preflight.
+Captured option, argv, export and compound-assignment values consume the current
+constraint on their immutable value identity; they do not reread a mutable
+binding after evaluating a right-hand side. Sparse argv slots remain unsupported.
 
 All retained facts are conditional `may` relationships and medium review signals:
 
