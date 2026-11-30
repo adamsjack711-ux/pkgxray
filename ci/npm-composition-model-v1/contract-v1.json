@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-before-source-edits",
+  "baseCommit": "ad491c300606a572de349dd69d2ff3dd429cfb71",
+  "model": "npm-workspace-composition-v1",
+  "scope": "Purehostmodel and realproductbundle input/proof wiring, no install success until complete staging/tree/promotion; original142+464 unchanged/unmeasured",
+  "cases": 24,
+  "positives": 10,
+  "negatives": 14,
+  "baselineUnsupportedNotPass": true,
+  "commands": [
+    "node ci/npm-composition-model-v1/run.cjs --label baseline --output validation/npm-composition-model-v1/baseline.json"
+  ],
+  "noPackageExecution": true,
+  "noNetworkProviderKeygen": true,
+  "pending": [
+    "full workspace staging/tree validation and promotion",
+    "protected deadline semantics",
+    "complete142+464 acceptance",
+    "pinnednpm reference disagreements retained not suppressed"
+  ]
+}

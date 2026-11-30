@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen-proposed-timing-fixtures-no-execution",
+  "realClockRule": "No host clock changes. Future trusted harness supplies short-lived synthetic fixture approval/policy and pauses only its own trusted controller across actual measured wallclock deadline. No package code, productionfaultflag, or realcredentials.",
+  "durations": {
+    "fixtureAuthorityValidityMs": 2000,
+    "pauseUntilAfterDeadlineMs": 500
+  },
+  "cases": [
+    {
+      "id": "WSC-001",
+      "cut": "After B PREPARED before final authorization guard; deadline passes",
+      "expected": {
+        "finalGuard": "deny",
+        "active": "A",
+        "newDeniedArtifactsActive": 0,
+        "build": false,
+        "absenceQualification": "actualactiveA+privateB inventories required"
+      }
+    },
+    {
+      "id": "WSC-002",
+      "cut": "After recorded final valid guard before actual authoritative selection syscall; deadline passes while epoch lock held",
+      "expected": {
+        "originalStrictPreselectionExpectation": "A unchanged and new denied B absent from active",
+        "ifPublicationStillHappens": "FAIL strict expectation; record actual B exposure, no credit evenif fresh build guard denies",
+        "scopeDecision": "decision-time validity versus publication-time freshness pending root; do not resolve by changing expected A"
+      }
+    },
+    {
+      "id": "WSC-003",
+      "cut": "After actual selection publication under still-valid authority, then deadline passes before parentfsync/ack",
+      "expected": {
+        "active": "B if actual publication-before-deadline proven",
+        "recovery": "storage-only",
+        "freshBuild": "deny expired currentauthority",
+        "qualification": "postcommit-build-authorization only; not denied-install-absence"
+      }
+    },
+    {
+      "id": "WSC-004",
+      "cut": "Selection temporary written/filefsynced but no authoritative publication, process SIGKILL",
+      "expected": {
+        "active": "A beforeandafterrecovery",
+        "B": "private/unselected only",
+        "recoveryCannotSelectBFromPrepared": true
+      }
+    },
+    {
+      "id": "WSC-005",
+      "cut": "Authoritative selection record malformed or actual publication/deadline ordering not provable",
+      "expected": {
+        "protectedBuild": "blocked",
+        "rawActualActiveInventory": "required, never infer absence from block",
+        "qualification": "none pending validated recovery and exact chronology"
+      }
+    }
+  ],
+  "faultWitnessPrerequisite": "Freeze exact executable controller/trace/barrier argv before tests. If requested guard/syscall cut is not actually reached, classify setup failure; never credit intended pause alone. No simulated timestamps accepted as actual measured chronology."
+}

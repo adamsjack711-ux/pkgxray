@@ -1,0 +1,1666 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "CM001",
+      "label": "hoisted member production",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM002",
+      "label": "member local conflicting version",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ],
+          "dependencies": {
+            "leaf": "2.0.0"
+          }
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ],
+              "dependencies": {
+                "leaf": "2.0.0"
+              }
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "2.0.0",
+              "resolved": "https://registry.fixture/leaf-2.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "packages/app/node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf",
+          "packages/app/node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf",
+          "packages/app/node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM003",
+      "label": "root dev member production shared",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ],
+          "devDependencies": {
+            "leaf": "1.0.0"
+          }
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ],
+              "devDependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM004",
+      "label": "member dev-only",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "devDependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "devDependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "dev": true
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM005",
+      "label": "inactive optional parent full closure",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "optionalDependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true,
+              "os": [
+                "darwin"
+              ]
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [],
+        "excluded": [
+          "node_modules/leaf"
+        ],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM006",
+      "label": "inactive optional subtree",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "optionalDependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true,
+              "os": [
+                "darwin"
+              ],
+              "dependencies": {
+                "child": "1.0.0"
+              }
+            },
+            "node_modules/child": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [],
+        "excluded": [
+          "node_modules/child",
+          "node_modules/leaf"
+        ],
+        "registry": [
+          "node_modules/child",
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM007",
+      "label": "inactive parent child separately required",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "1.0.0"
+            },
+            "dependencies": {
+              "child": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "optionalDependencies": {
+                "leaf": "1.0.0"
+              },
+              "dependencies": {
+                "child": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true,
+              "os": "darwin",
+              "dependencies": {
+                "child": "1.0.0"
+              }
+            },
+            "node_modules/child": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/child"
+        ],
+        "excluded": [
+          "node_modules/leaf"
+        ],
+        "registry": [
+          "node_modules/child",
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM008",
+      "label": "required peer correct parent context",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "fixture-app": "1.0.0"
+              }
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM009",
+      "label": "optional peer absent",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "absent": "1.0.0"
+              },
+              "peerDependenciesMeta": {
+                "absent": {
+                  "optional": true
+                }
+              }
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM010",
+      "label": "firstparty bin bytes bound",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            },
+            "bin": {
+              "fixture-cli": "cli.js"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              },
+              "bin": {
+                "fixture-cli": "cli.js"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {
+          "packages/app/cli.js": "#!/usr/bin/env node\n// INERT_NO_EXECUTION\n"
+        }
+      },
+      "expected": {
+        "reason": "COMPOSITION_VALID",
+        "selected": [
+          "node_modules/leaf"
+        ],
+        "excluded": [],
+        "registry": [
+          "node_modules/leaf"
+        ],
+        "members": [
+          "packages/app"
+        ],
+        "managedRoots": [
+          "node_modules",
+          "packages/app/node_modules"
+        ]
+      }
+    },
+    {
+      "id": "CM011",
+      "label": "missing member bytes",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {},
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "FIRST_PARTY_MISMATCH"
+      }
+    },
+    {
+      "id": "CM012",
+      "label": "member lock drift",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "2.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "FIRST_PARTY_MISMATCH"
+      }
+    },
+    {
+      "id": "CM013",
+      "label": "workspace escape",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "../outside",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "WORKSPACE_PATH_INVALID"
+      }
+    },
+    {
+      "id": "CM014",
+      "label": "required platform mismatch",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "os": "darwin"
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "TARGET_REQUIRED_MISMATCH"
+      }
+    },
+    {
+      "id": "CM015",
+      "label": "malformed defined platform",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "cpu": null
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "UNSUPPORTED_INPUT"
+      }
+    },
+    {
+      "id": "CM016",
+      "label": "missing required peer",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "absent": "1.0.0"
+              }
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "DEPENDENCY_SET_MISMATCH"
+      }
+    },
+    {
+      "id": "CM017",
+      "label": "optional peer present invalid",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "fixture-app": "2.0.0"
+              },
+              "peerDependenciesMeta": {
+                "fixture-app": {
+                  "optional": true
+                }
+              }
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "DEPENDENCY_SET_MISMATCH"
+      }
+    },
+    {
+      "id": "CM018",
+      "label": "private child cannot satisfy peer",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "peerDependencies": {
+                "host": "1.0.0"
+              }
+            },
+            "node_modules/leaf/node_modules/host": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "DEPENDENCY_SET_MISMATCH"
+      }
+    },
+    {
+      "id": "CM019",
+      "label": "orphan archive",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            },
+            "node_modules/orphan": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "DEPENDENCY_SET_MISMATCH"
+      }
+    },
+    {
+      "id": "CM020",
+      "label": "role metadata lie",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "optional": true
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "DEPENDENCY_SET_MISMATCH"
+      }
+    },
+    {
+      "id": "CM021",
+      "label": "unapproved registry",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://unapproved.fixture/a.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "UNSUPPORTED_INPUT"
+      }
+    },
+    {
+      "id": "CM022",
+      "label": "missing firstparty bin bytes",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            },
+            "bin": {
+              "fixture-cli": "cli.js"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              },
+              "bin": {
+                "fixture-cli": "cli.js"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "FIRST_PARTY_MISMATCH"
+      }
+    },
+    {
+      "id": "CM023",
+      "label": "engines unsupported explicit",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "engines": {
+                "node": ">=18"
+              }
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "arm64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "UNSUPPORTED_INPUT"
+      }
+    },
+    {
+      "id": "CM024",
+      "label": "target tuple not current pilot",
+      "input": {
+        "manifest": {
+          "name": "fixture-root",
+          "version": "1.0.0",
+          "workspaces": [
+            "packages/*"
+          ]
+        },
+        "members": {
+          "packages/app": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "1.0.0"
+            }
+          }
+        },
+        "lock": {
+          "lockfileVersion": 3,
+          "packages": {
+            "": {
+              "name": "fixture-root",
+              "version": "1.0.0",
+              "workspaces": [
+                "packages/*"
+              ]
+            },
+            "packages/app": {
+              "name": "fixture-app",
+              "version": "1.0.0",
+              "dependencies": {
+                "leaf": "1.0.0"
+              }
+            },
+            "node_modules/fixture-app": {
+              "resolved": "packages/app",
+              "link": true
+            },
+            "node_modules/leaf": {
+              "version": "1.0.0",
+              "resolved": "https://registry.fixture/leaf-1.0.0.tgz",
+              "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "target": {
+          "os": "linux",
+          "cpu": "x64",
+          "libc": "glibc"
+        },
+        "binFiles": {}
+      },
+      "expected": {
+        "reason": "UNSUPPORTED_INPUT"
+      }
+    }
+  ]
+}

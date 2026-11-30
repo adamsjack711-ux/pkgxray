@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-semantic-contract-before-pinned-npm-reference-probes",
+  "target": {
+    "os": "linux",
+    "cpu": "arm64",
+    "libc": "glibc"
+  },
+  "scopeLocations": [
+    "root-manifest-and-root-lock",
+    "workspace-member-and-member-lock",
+    "registry-lock-entry",
+    "registry-archive-manifest"
+  ],
+  "grammar": {
+    "absent": "unconstrained; absence remains different from malformed present value",
+    "value": "one nonempty token string OR nonempty array of unique token strings; no whitespace coercion, nested arrays, null, numbers, booleans or objects",
+    "tokens": "atomic positive target name or !name; any allowed onlyas sole positive entry; unknown token names unsupported byversion1, not automatically excluded",
+    "osNames": [
+      "aix",
+      "android",
+      "darwin",
+      "freebsd",
+      "linux",
+      "openbsd",
+      "sunos",
+      "win32"
+    ],
+    "cpuNames": [
+      "arm",
+      "arm64",
+      "ia32",
+      "mips",
+      "mipsel",
+      "ppc",
+      "ppc64",
+      "riscv64",
+      "s390",
+      "s390x",
+      "x64"
+    ],
+    "libcNames": [
+      "glibc",
+      "musl"
+    ],
+    "evaluation": "For eachfield: explicit negative matchingactual denies; ifanypositive non-anytokens exist, at leastone mustmatch; otherwise negative-only allows non-denied targets. os AND cpu AND libc. Fields on root/firstparty are requiredtargetconstraints; only all-optional reachable registry nodes may be excluded.",
+    "metadataBinding": "Raw manifest/lock bytes alwaysbound. Compare exact declared shape/values unless a separately frozen pinned-npm reference demonstrates documented normalization; no silent coercion basedon observed acceptance failures.",
+    "enginePolicy": "Any defined engines, engineStrict, devEngines or packageManager is explicitly unsupported ininitialnewmodel at root/member/registry lock/archive; matching rangeisnotanexception. No warning-only behavior."
+  },
+  "referencePrerequisite": "Freeze inert npm reference fixture protocol first and compare this intended grammar with actualpinnednpm; any disagreement blocks implementationapproval or requires separately reviewed/versioned supportdecision BEFORE productmeasurements. These declarations are not npm observations."
+}

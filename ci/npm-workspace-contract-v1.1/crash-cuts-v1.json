@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "termination": "SIGKILL process only, same kernel/filesystem staysalive; no machine-powerloss durability claim",
+  "dataRenameCuts": [
+    {
+      "id": "intent-written-before-file-fsync",
+      "exactPoint": "intent temporary write-all returned; no finalintentrecord; no data rename",
+      "physicalOperation": "pre-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "intent-file-fsynced-before-parent-fsync",
+      "exactPoint": "intent temporaryfilefsync returned, BEFORE rename temporary\u2192finalrecord; no data rename",
+      "physicalOperation": "pre-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "intent-published-before-journal-parent-fsync",
+      "exactPoint": "intent atomicpublication returned; journalparentfsync notcalled; no data rename",
+      "physicalOperation": "pre-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "intent-durable-before-rename",
+      "exactPoint": "intentpublication+parentfsync returned; data rename notcalled",
+      "physicalOperation": "pre-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "rename-before-source-parent-fsync",
+      "exactPoint": "data rename returned; neither data parentfsync called",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "source-parent-fsynced-before-destination-parent-fsync",
+      "exactPoint": "data rename+sourceparentfsync returned; destinationparentfsync notcalled",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "parents-fsynced-before-completion-record",
+      "exactPoint": "bothdataparentfsync calls returned; completionrecord notcreated",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "completion-written-before-record-file-fsync",
+      "exactPoint": "completiontemporary write-all returned; nofilefsync/finalpublication",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "completion-file-fsynced-before-record-parent-fsync",
+      "exactPoint": "completiontemporary filefsync returned; BEFORE rename temporary\u2192finalrecord",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "completion-published-before-journal-parent-fsync",
+      "exactPoint": "completionatomicpublication returned; journalparentfsync notcalled",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    },
+    {
+      "id": "completion-durable",
+      "exactPoint": "completionpublication+parentfsync returned",
+      "physicalOperation": "post-data",
+      "expectedRecoverySelection": "OLD",
+      "expectedRecoveryReason": "INSTALL_RECOVERED"
+    }
+  ],
+  "commitCuts": [
+    {
+      "id": "before-final-commit-publication",
+      "finalCommitRecord": "absent",
+      "expectedSelection": "OLD"
+    },
+    {
+      "id": "after-final-commit-publication-before-parentfsync",
+      "finalCommitRecord": "completevalidvisible",
+      "expectedSelection": "NEW"
+    },
+    {
+      "id": "after-final-commit-publication-parentfsync",
+      "finalCommitRecord": "completevalidvisible",
+      "expectedSelection": "NEW"
+    },
+    {
+      "id": "invalid-or-truncated-final-commit-record",
+      "finalCommitRecord": "invalid",
+      "expectedSelection": "blocked",
+      "expectedReason": "INSTALL_RECOVERY_REQUIRED"
+    }
+  ],
+  "unknownFilesystemState": "Separately tested negative; never alternateexpectedOLDorNEW. Preservebackups/stage and blockbuild."
+}

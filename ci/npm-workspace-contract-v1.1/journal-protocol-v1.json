@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-frozen-before-implementation",
+  "authority": {
+    "protected": "Trusted controller owns state directory outside submitted project and all writable worker mounts; journals are accepted only through independently configured state root, never project-supplied path. Operator/controller identity and sealed state are authority; hashchains are corruption/binding checks, NOT authentication against malicious operator. No bundle signing key or network is needed for journal writes.",
+    "developer": "Local cooperating mode assumes exclusive participating writer and trustworthy local state owner. A lock does not stop sameUID hostile writers, open FDs or writable aliases. Do not qualify hostilewriter prevention in this mode.",
+    "foreign": "Ignore incidental .pkgxray journal-like files in project; refuse any attempt to select them as authority. Never use journal root paths as permission to mutate arbitrary files."
+  },
+  "stateLayout": [
+    "operator-state/projects/<independently-assigned-projectId>/selected-generation.json",
+    "operator-state/projects/<projectId>/transactions/<txid>/plan.json",
+    "operator-state/projects/<projectId>/transactions/<txid>/records/<sequence>.json",
+    "operator-state/objects/sha256/<inventory-or-ledger-digest>.json"
+  ],
+  "writes": "Strict regular nofollow files, exclusive temporary creation, write-all, fsync(file), atomic rename-no-replace into reserved sequence name, fsync(containing directory); chain sequence is fixed by single trusted writer. Cross-device is refused. Durable support not inferred from mocked successful fsync.",
+  "renameProtocol": [
+    {
+      "step": "1",
+      "action": "Acquire exclusive controller install/recovery lease and independent authority epoch; reject unknown pending transaction before new install."
+    },
+    {
+      "step": "2",
+      "action": "Read sealed root/member/bin/source inputs and all artifacts once, stage and verify full union. Capture exactold root inventories including absentroots; verify no pathoverlap/symlink/mount/device drift. Write/fsync immutable plan+old/new ledgers, then PLAN_DURABLE."
+    },
+    {
+      "step": "3",
+      "action": "For each old-present root sortedby rootpath: recheck current local authority/deadline, durable RENAME_INTENT(operationbackup,rootId); rename validated root handle to unique same-filesystem backup; fsync both source/destination parentdirs; durable RENAME_DURABLE. Old-absent roots have no backup operation."
+    },
+    {
+      "step": "4",
+      "action": "For each new-present root sortedby rootpath: recheck current local authority/deadline, durable RENAME_INTENT(operationpublish,rootId); rename exact verified stage root to absent target; fsync both parentdirs; durable RENAME_DURABLE. New-absent roots remain absent."
+    },
+    {
+      "step": "5",
+      "action": "Verify complete actualroot set/bytes/links/newabsences; revalidate sealedinputs and currenttrustedepoch/deadline. Durable COMMIT_INTENT, then write commitrecordtemporary/filefsync/atomicpublish. Validpublished COMMIT record is recoverydecision; acknowledge durablecommit onlyafter journalparentfsync. No successfulterminalreceipt beforethis."
+    },
+    {
+      "step": "6",
+      "action": "Publish controllerselected generation/ledger pointer by exclusive temp+filefsync+atomicrename+parentfsync; SELECTION_DURABLE. If crash after COMMIT_DURABLE before selection, recovery may only select complete verified NEW, not rollbackasifuncommitted."
+    },
+    {
+      "step": "7",
+      "action": "Cleanup only unleased old generations/backups named by already validated plan. Durable CLEANUP_INTENT perroot then removeonlyvalidatedoldbytes, fsyncparent, CLEANUP_DURABLE. Retain commit/audit record. Cleanup failure never destroys currentgeneration nor grants build."
+    }
+  ],
+  "ambiguousRenameRule": "Intent is durable BEFORE rename. After crash, inspect all stage/target/backup locations via trusted root handles and exact dev/inode+inventory identities. Recognize only predeclared states for that root/operation. If placement is duplicate, missing, unexpected, modified, symlinked or not provable after missing fsync, preserve everything and enter RECOVERY_REQUIRED. Do not infer action from lastrecord alone or from before/after hash equality (ABA).",
+  "recognizedRootPlacements": [
+    {
+      "name": "old-not-backed-up",
+      "priorPresent": true,
+      "oldIdentityAt": "target",
+      "newIdentityAt": "stage",
+      "backup": "absent"
+    },
+    {
+      "name": "old-backed-up",
+      "priorPresent": true,
+      "oldIdentityAt": "backup",
+      "newIdentityAt": "stage",
+      "target": "absent"
+    },
+    {
+      "name": "new-published-with-old",
+      "priorPresent": true,
+      "oldIdentityAt": "backup",
+      "newIdentityAt": "target",
+      "stage": "absent"
+    },
+    {
+      "name": "previous-absent-not-published",
+      "priorPresent": false,
+      "oldIdentityAt": null,
+      "newIdentityAt": "stage",
+      "target": "absent",
+      "backup": "absent"
+    },
+    {
+      "name": "previous-absent-new-published",
+      "priorPresent": false,
+      "oldIdentityAt": null,
+      "newIdentityAt": "target",
+      "stage": "absent",
+      "backup": "absent"
+    }
+  ],
+  "recovery": {
+    "beforeDurableCommit": "No valid published COMMIT decision: restore exact OLD union and priorabsences using validatedbackups evenif approvals expired. INSTALL_RECOVERED/storageOnlytrue/buildAuthorizedfalse. Freshbuild independentlyreverifies currentbundle/inputs/policy/trust/approvals.",
+    "afterDurableCommit": "Valid published COMMIT decision+verified completeNEW: selectNEW once and fsync decision/state if needed, resume safe cleanup. INSTALL_RECOVERED/storageOnlytrue/buildAuthorizedfalse. Freshbuild independentlyreverifies currentauthority; expiry/revocation canleave selectedbytespresent but nobuild.",
+    "badJournalOrUnknownState": "No destructive cleanup or new promotion; retain all candidate backups/stages and emit INSTALL_RECOVERY_REQUIRED plus bounded detailCode. Explicit operator recovery must separately authenticate project/objects; no guess basedon filename.",
+    "doubleIoFailure": "Retain exact remaining backups/stages and durable recoveryrequired status. If required state cannot be made durable, controller independently blocksproject in its authoritative registry. No visible alltree restoration guarantee; no protectedbuild."
+  },
+  "authorizationEpoch": "Protected policy/trust selections are immutable independently provisioned snapshots with controller-serialized authorityepochs. Recheck currently available epoch and wallclock freshness before each mutation, commit and every build. If epoch changes midpromotion, rollback/storage-only repair; do not reread userwritable mutable config and call hashes an ABA defense. Offline data cannot reveal an unreceived revocation; required stale/unavailable epoch failsclosed.",
+  "logicalCommitVsDurability": "A complete strictly validated COMMIT record atomically published at its final sequence filename is the recovery commit decision. The live controller acknowledges successful durablecommit onlyAFTER parent fsync. A SIGKILL after publication but before parentfsync stillleaves validvisiblecommit inthislivekernel fixture and recovers NEW after revalidating/fsyncing. Thisdoesnotclaim powerloss persistence. On realrestart, absentvalidcommit=>restoreOLD; presentvalidcommit+completevalidatedNEW=>NEW; malformed/unknownplacement=>RECOVERY_REQUIRED. Neverchoose basedon reportedpassedflag."
+}

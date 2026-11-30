@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-mode-specific-decision-before-implementation; root-validity-scope-decision-pending",
+  "preserveOriginal464": true,
+  "originalFilesSha256": {
+    "claim-boundaries-v1.json": "f7e3c67651c9da18c897dc2e885f27b363f53b55fd998c98774b8d916fd1fcdc",
+    "journal-protocol-v1.json": "a26fdc6a4f15d308ffc0d409c2ecca16dafb403ece43168ced04b73ba0c2bc0c",
+    "state-machine-v1.json.sha256": "4a411d222c42fae4ec94ef637bc8d9f9d69ae61187011a98242b564031e0b5a8",
+    "bin-fixtures-v1.json.sha256": "9dabd6ea47e975ba644c37614dcced769ab1c070ccf30953829c5eebe3a6ddaa",
+    "journal-schema-v1.json.sha256": "35843ff0461f717d58900c5ea9449e7b1ed85c105df51623e579a7362d10e4ec",
+    "transaction-fixtures-v1.json": "3e72f9f7e9aae59b4861dd312c8758ddc2adf230ee8c4b4de51c159a2ba9dbcb",
+    "protected-generation-v1.json": "d0d705dc7cb67ac96d678659a50b6855cd0387d6dc4219e480bcdaf7eada114c",
+    "crash-cuts-v1.json": "e9b66f931be8763b6722feacc3d8f7616762ce413834eff8acdf16790cc4a4a9",
+    "matrix-supplement-v1.json": "af6225ef97db341e897966b226e5cd8cb84fdf492c4a72e92fff553cf3f0d31b",
+    "state-machine-v1.json": "db8caf71b72a108560c5404a5b0f4e53aa0bffa989ce25c3de6756ba58633940",
+    "bin-fixtures-v1.json": "9990c3d0b64ba7a3f51c76d209a598671d943a976718d3913598123ed6ae9a40",
+    "journal-protocol-v1.json.sha256": "3156a00782ac54426115e87a887723699a2f51c85ca2c89ac1364aebb6a5e801",
+    "SUPPLEMENT.md": "c58cc659e4ed335c9530320992d24ed2acbe0039f2ad0457923ffdd46d1662c8",
+    "supplement-contract-v1.json.sha256": "ac507cb9b75bd11644f27c13c73d78bf7b4ab80f9d446cf96316ddef0c8b168a",
+    "supplement-contract-v1.json": "7b39b52f3b6829e973731b550a4e2fcc5486acf97ccaea2e84bbf56ae5325066",
+    "platform-grammar-v1.json.sha256": "9286ca4995c3a499054cf73faa479c12a02ec0a56260ac05ef3d92601c4807e7",
+    "profiles-supplement-v1.json.sha256": "0282d6480247babb7419d053c8bb18e41e93298c67a37e90513974c51b84dba7",
+    "journal-schema-v1.json": "61939fa2de136bbc45fb5f33363278707452a2adbcf5d577f2a48cd1053711a8",
+    "protected-generation-v1.json.sha256": "0307d3a3124cb7df0cc17731057a0c6131cdf5059e152ebbafd9d61987e313e3",
+    "matrix-supplement-v1.json.sha256": "f9d5914d621bb0875e440e186ebf3611837e52d6221d15eda6ad1ad7acb897e8",
+    "transaction-fixtures-v1.json.sha256": "c6e63f43c542666abe7caf8bd44c3c2dada159f06ab3175dd54bc8effa3b0eeb",
+    "profiles-supplement-v1.json": "0514bd8632a4f379613ef00e35096919c50eddeabf1f3ba2c0321bf6067e9504",
+    "platform-grammar-v1.json": "87675c791dcc7a520128af351637636e87206dc4b93732656b8641a78b1a0bdf",
+    "claim-boundaries-v1.json.sha256": "7d5706b47da1360f90a83e8ab63de7325ada62def796cf85f4b0e596c2e7b9a3",
+    "crash-cuts-v1.json.sha256": "e88b4e9b0d05d3ecf4b7cbbf770c32c326bb03da1760f07a0510b275fc963133"
+  },
+  "modes": {
+    "developer-in-place": {
+      "recoveryDecision": "Original valid published COMMIT record semantics remain unchanged. May have mixed visible roots during promotion. Does not qualify mandatory protected active-absence guarantee."
+    },
+    "protected-complete-generation": {
+      "recoveryDecision": "Authoritative selected-generation record atomic publication is this mode commit. Every earlier plan/generation-store publication/record is PREPARED, never a commit or permission to select B. Do not apply developer COMMIT rules.",
+      "stateTransitions": [
+        {
+          "from": "A_SELECTED",
+          "event": "B_PRIVATE_COMPLETE",
+          "to": "B_PREPARED_A_SELECTED"
+        },
+        {
+          "from": "B_PREPARED_A_SELECTED",
+          "event": "B_STORE_PUBLISHED_AND_SEALED",
+          "to": "B_PREPARED_A_SELECTED"
+        },
+        {
+          "from": "B_PREPARED_A_SELECTED",
+          "event": "SELECTION_TEMP_WRITTEN_OR_FILE_FSYNCED",
+          "to": "B_PREPARED_A_SELECTED"
+        },
+        {
+          "from": "B_PREPARED_A_SELECTED",
+          "event": "AUTHORITATIVE_SELECTION_ATOMIC_PUBLICATION",
+          "to": "B_SELECTED_COMMITTED"
+        },
+        {
+          "from": "B_SELECTED_COMMITTED",
+          "event": "SELECTION_PARENT_FSYNC_RETURNED",
+          "to": "B_SELECTED_DURABLE_ACKNOWLEDGEABLE"
+        }
+      ],
+      "recoveryBeforeSelection": "Keep exact A selected, inventory B as private/unselected, quarantine or safely retain B. Storage repair cannot select B solely from a PREPARED record. Fresh install/selection needs new current authorization.",
+      "recoveryAfterSelection": "Validate actual authoritative selection and complete immutable B bytes, complete durability/cleanup if provable; storage-only recovery never authorizes a build. Invalid/unknown selection=>preserve all+RECOVERY_REQUIRED.",
+      "crashMapping": {
+        "WSS-G-CRASH-5": "Selection temporary written, no final publication: A remains active before and after recovery.",
+        "WSS-G-CRASH-6": "Selection temporary filefsynced, no final publication: A remains active before and after recovery."
+      }
+    }
+  },
+  "deadlineSemantics": {
+    "decisionTimeValidity": "Authorization evaluated at a precisely recorded final guard event under protected authority epoch lock. This can be valid evenif scheduler pause causes later selection publication after deadline. Treating that as permitted activation would narrow original preselection-expiry A expectations and requires a new reviewed/versioned scope decision; it is NOT silently accepted.",
+    "publicationTimeFreshness": "Selection must not publish B after deadline. A userspace pre-syscall clock check and epoch lock cannot guarantee this under arbitrary pause between guard and rename; no claim they do. Required stronger mechanism or explicit scoped semantics remains unresolved before implementation.",
+    "epochSerialization": "Serializes trusted policy/trust update ordering only; time continues to pass.",
+    "postPublicationExpiry": "A genuinely valid selection followed by later expiry/revocation is a separate authorization chronology case; report B bytes present and deny futurebuild. It cannot qualify preselection denied-install-absence.",
+    "lateOrUncertainPublication": "Retain exact guard/actualpublication/wallclock/monotonic/authority witnesses and all active/private inventories. If B became active after deadline or ordering cannot be proved, the strict original A expectation fails/is unqualified. Later build denial or restoration cannot erase transient B exposure or manufacture an absence pass."
+  },
+  "claims": {
+    "implemented": false,
+    "measured": false,
+    "compatibilityGateCredit": false
+  }
+}

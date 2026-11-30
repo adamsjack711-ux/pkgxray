@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed strict journal data schemas, not authority by themselves",
+  "$defs": {
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "pkgxray-workspace-transaction-plan-v1"
+        },
+        "transactionId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "projectRootIdentity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "canonicalOperatorPath": {
+              "type": "string"
+            },
+            "device": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "inode": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "ownerUid": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "canonicalOperatorPath",
+            "device",
+            "inode",
+            "ownerUid"
+          ]
+        },
+        "scannerBuildId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dependencyModel": {
+          "const": "npm-workspace-composition-v1"
+        },
+        "bundleSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "projectInputSetSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "targetPlanSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "oldLedgerSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "newLedgerSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "authorityEpochSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "authorizationDeadline": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "roots": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1001,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rootId": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "relativePath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "priorPresent": {
+                "type": "boolean"
+              },
+              "priorInventorySha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "priorRootIdentity": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                      },
+                      "inode": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                      }
+                    },
+                    "required": [
+                      "device",
+                      "inode"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "newPresent": {
+                "type": "boolean"
+              },
+              "newInventorySha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "newRootIdentity": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                      },
+                      "inode": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$"
+                      }
+                    },
+                    "required": [
+                      "device",
+                      "inode"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "rootId",
+              "relativePath",
+              "priorPresent",
+              "priorInventorySha256",
+              "priorRootIdentity",
+              "newPresent",
+              "newInventorySha256",
+              "newRootIdentity"
+            ]
+          }
+        },
+        "planSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "transactionId",
+        "projectId",
+        "projectRootIdentity",
+        "scannerBuildId",
+        "dependencyModel",
+        "bundleSha256",
+        "projectInputSetSha256",
+        "targetPlanSha256",
+        "oldLedgerSha256",
+        "newLedgerSha256",
+        "authorityEpochSha256",
+        "authorizationDeadline",
+        "createdAt",
+        "roots",
+        "planSha256"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "pkgxray-workspace-transaction-record-v1"
+        },
+        "transactionId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "planSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previousRecordSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event": {
+          "enum": [
+            "PLAN_DURABLE",
+            "RENAME_INTENT",
+            "RENAME_DURABLE",
+            "ROLLBACK_INTENT",
+            "ROLLBACK_DURABLE",
+            "COMMIT_INTENT",
+            "COMMIT_DURABLE",
+            "SELECTION_DURABLE",
+            "CLEANUP_INTENT",
+            "CLEANUP_DURABLE",
+            "RECOVERY_REQUIRED",
+            "RECOVERY_DURABLE"
+          ]
+        },
+        "operation": {
+          "enum": [
+            null,
+            "backup",
+            "publish",
+            "restore",
+            "remove-new",
+            "select-generation",
+            "cleanup-backup"
+          ]
+        },
+        "rootId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authorityEpochSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "transactionId",
+        "projectId",
+        "planSha256",
+        "sequence",
+        "previousRecordSha256",
+        "event",
+        "operation",
+        "rootId",
+        "authorityEpochSha256",
+        "recordedAt",
+        "recordSha256"
+      ]
+    }
+  },
+  "semanticRules": [
+    "JSON duplicate keys/nonfinite numbers/unknown fields rejected; UTF8 canonical serialization for SHA256 excludes final self hash only",
+    "sequence exact0..n, record0 previous=null/eventPLAN_DURABLE, every later previous equals exact prior recordSHA; no gaps/forks",
+    "root IDs unique; root paths canonical nonoverlapping managed node_modules roots from independently verified current+trustedprevious ledger, never journal-selected paths",
+    "priorPresent false requires priorInventory/rootIdentity null; true requires both; same rules for newPresent",
+    "no source arbitrary backup path; derive backup/stage paths from trusted generation+transaction+root IDs",
+    "operator projectId registry and actual rootdevice/inode/owner must match; rootidentity doesnot imply sourcebytes or pathsealing",
+    "plan/record schemas additionally require bounded budget, full ledger content hashes, source/input/target equality and event transition validation",
+    "all inventories are immutable protected referenced objects, raw paths+file type+mode+link text+SHA bytes; digests alone do not authenticate journal",
+    "journal is filesystem repair evidence only: contains no install/build grant; current independent trust/policy always separately required",
+    "Enforceevery transition and operationordinal in state-machine-v1.json; structuralJSONschema alone isinsufficient"
+  ]
+}

@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "status": "declarative-exact-logical-files-before-materialization; no installed-result claim",
+  "rootPathRule": "All roots are disjoint dependency roots, not first-party source directories",
+  "transactions": [
+    {
+      "id": "TX4",
+      "old": {
+        "node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:node_modules\n",
+              "sha256": "c1b1f78110715dc6a54703a8f068852c6619b1ac48d14c1589315463fbbe626d"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:packages/a/node_modules\n",
+              "sha256": "0a1a77062d9f5be54a831794a86c34c3c214edd6e2b0a4c713e505216f2f629f"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:packages/b/node_modules\n",
+              "sha256": "e36ffbd621198b12278e4b4b4e22d0e2cd8c5e34dadca7212d7c0d3a8b8ef1e4"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:tools/c/node_modules\n",
+              "sha256": "4fb8ea5fd0f1ed1a58cd9eab1f47044595fab28d1f9484150348d3138d18bf07"
+            }
+          }
+        }
+      },
+      "new": {
+        "node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"1.0.0\"}\n",
+              "sha256": "520fe2d3cc63915eaf1a39b389454e88c4a75b18e2d86f79b8100172b2a366d7"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 1;\n",
+              "sha256": "6e66e366f0aefb84ad8110afcd9b2245702c643c831edf8316ff048fec739d2e"
+            },
+            "fixture-a": {
+              "type": "symlink",
+              "linkText": "../packages/a",
+              "canonicalProjectTarget": "packages/a",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-b": {
+              "type": "symlink",
+              "linkText": "../packages/b",
+              "canonicalProjectTarget": "packages/b",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-c": {
+              "type": "symlink",
+              "linkText": "../tools/c",
+              "canonicalProjectTarget": "tools/c",
+              "targetType": "bound-first-party-member"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"2.0.0\"}\n",
+              "sha256": "767d72a8377eaee8eb5c88dc9910d4de18979f4590204a2986f370818f6cbebe"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 2;\n",
+              "sha256": "0178ebe33198629bc345d7410d644ab4991518d537db5fd04912d281df792928"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"3.0.0\"}\n",
+              "sha256": "454684d3cf0bc9193d5dc7138ec7718caef1061f9e798583fa8f8f6ec3648a6f"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 3;\n",
+              "sha256": "3da84e03a46649da87a592588cd70e204eee956ff4c1d1b75ddd108b3fe630e4"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"4.0.0\"}\n",
+              "sha256": "9f963cfc7586db4722752afe9609d16081e15f14c10371caa093f0e277f0eb1b"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 4;\n",
+              "sha256": "d74e3b88b75663a07cfa31b1c1a7cef8c6b37b5f289ca5d84037c89e664f363b"
+            }
+          }
+        }
+      },
+      "oldAbsent": [],
+      "newAbsent": []
+    },
+    {
+      "id": "TX-REMOVED-MEMBER",
+      "old": {
+        "node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:node_modules\n",
+              "sha256": "c1b1f78110715dc6a54703a8f068852c6619b1ac48d14c1589315463fbbe626d"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:packages/a/node_modules\n",
+              "sha256": "0a1a77062d9f5be54a831794a86c34c3c214edd6e2b0a4c713e505216f2f629f"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:packages/b/node_modules\n",
+              "sha256": "e36ffbd621198b12278e4b4b4e22d0e2cd8c5e34dadca7212d7c0d3a8b8ef1e4"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:tools/c/node_modules\n",
+              "sha256": "4fb8ea5fd0f1ed1a58cd9eab1f47044595fab28d1f9484150348d3138d18bf07"
+            }
+          }
+        }
+      },
+      "new": {
+        "node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"1.0.0\"}\n",
+              "sha256": "520fe2d3cc63915eaf1a39b389454e88c4a75b18e2d86f79b8100172b2a366d7"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 1;\n",
+              "sha256": "6e66e366f0aefb84ad8110afcd9b2245702c643c831edf8316ff048fec739d2e"
+            },
+            "fixture-a": {
+              "type": "symlink",
+              "linkText": "../packages/a",
+              "canonicalProjectTarget": "packages/a",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-b": {
+              "type": "symlink",
+              "linkText": "../packages/b",
+              "canonicalProjectTarget": "packages/b",
+              "targetType": "bound-first-party-member"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"2.0.0\"}\n",
+              "sha256": "767d72a8377eaee8eb5c88dc9910d4de18979f4590204a2986f370818f6cbebe"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 2;\n",
+              "sha256": "0178ebe33198629bc345d7410d644ab4991518d537db5fd04912d281df792928"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"3.0.0\"}\n",
+              "sha256": "454684d3cf0bc9193d5dc7138ec7718caef1061f9e798583fa8f8f6ec3648a6f"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 3;\n",
+              "sha256": "3da84e03a46649da87a592588cd70e204eee956ff4c1d1b75ddd108b3fe630e4"
+            }
+          }
+        }
+      },
+      "oldAbsent": [],
+      "newAbsent": [
+        "tools/c/node_modules"
+      ],
+      "firstPartySourcesMustRemain": [
+        "tools/c/package.json",
+        "tools/c/index.js"
+      ]
+    },
+    {
+      "id": "TX-HOISTED",
+      "old": {
+        "node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:node_modules\n",
+              "sha256": "c1b1f78110715dc6a54703a8f068852c6619b1ac48d14c1589315463fbbe626d"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:packages/a/node_modules\n",
+              "sha256": "0a1a77062d9f5be54a831794a86c34c3c214edd6e2b0a4c713e505216f2f629f"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:packages/b/node_modules\n",
+              "sha256": "e36ffbd621198b12278e4b4b4e22d0e2cd8c5e34dadca7212d7c0d3a8b8ef1e4"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:tools/c/node_modules\n",
+              "sha256": "4fb8ea5fd0f1ed1a58cd9eab1f47044595fab28d1f9484150348d3138d18bf07"
+            }
+          }
+        }
+      },
+      "new": {
+        "node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"1.0.0\"}\n",
+              "sha256": "520fe2d3cc63915eaf1a39b389454e88c4a75b18e2d86f79b8100172b2a366d7"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 1;\n",
+              "sha256": "6e66e366f0aefb84ad8110afcd9b2245702c643c831edf8316ff048fec739d2e"
+            },
+            "fixture-a": {
+              "type": "symlink",
+              "linkText": "../packages/a",
+              "canonicalProjectTarget": "packages/a",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-b": {
+              "type": "symlink",
+              "linkText": "../packages/b",
+              "canonicalProjectTarget": "packages/b",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-c": {
+              "type": "symlink",
+              "linkText": "../tools/c",
+              "canonicalProjectTarget": "tools/c",
+              "targetType": "bound-first-party-member"
+            },
+            "leaf-v3/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 3;\n",
+              "sha256": "3da84e03a46649da87a592588cd70e204eee956ff4c1d1b75ddd108b3fe630e4"
+            },
+            "leaf-v3/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf-v3\",\"version\":\"3.0.0\"}\n",
+              "sha256": "24b7efcfe04e7c0016ad441098993ec9810342275e31308236802c07156058d6"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"2.0.0\"}\n",
+              "sha256": "767d72a8377eaee8eb5c88dc9910d4de18979f4590204a2986f370818f6cbebe"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 2;\n",
+              "sha256": "0178ebe33198629bc345d7410d644ab4991518d537db5fd04912d281df792928"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"4.0.0\"}\n",
+              "sha256": "9f963cfc7586db4722752afe9609d16081e15f14c10371caa093f0e277f0eb1b"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 4;\n",
+              "sha256": "d74e3b88b75663a07cfa31b1c1a7cef8c6b37b5f289ca5d84037c89e664f363b"
+            }
+          }
+        }
+      },
+      "oldAbsent": [],
+      "newAbsent": [
+        "packages/b/node_modules"
+      ],
+      "rootNewIncludesFormerNested": "node_modules/leaf-v3/index.js",
+      "currentMemberDependencyChange": {
+        "packages/b": {
+          "dependencies": {
+            "leaf-v3": "^3.0.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "TX-ABSENT-OLD",
+      "old": {
+        "node_modules": {
+          "files": {
+            "PREVIOUS.txt": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "previous:node_modules\n",
+              "sha256": "c1b1f78110715dc6a54703a8f068852c6619b1ac48d14c1589315463fbbe626d"
+            }
+          }
+        }
+      },
+      "new": {
+        "node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"1.0.0\"}\n",
+              "sha256": "520fe2d3cc63915eaf1a39b389454e88c4a75b18e2d86f79b8100172b2a366d7"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 1;\n",
+              "sha256": "6e66e366f0aefb84ad8110afcd9b2245702c643c831edf8316ff048fec739d2e"
+            },
+            "fixture-a": {
+              "type": "symlink",
+              "linkText": "../packages/a",
+              "canonicalProjectTarget": "packages/a",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-b": {
+              "type": "symlink",
+              "linkText": "../packages/b",
+              "canonicalProjectTarget": "packages/b",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-c": {
+              "type": "symlink",
+              "linkText": "../tools/c",
+              "canonicalProjectTarget": "tools/c",
+              "targetType": "bound-first-party-member"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"2.0.0\"}\n",
+              "sha256": "767d72a8377eaee8eb5c88dc9910d4de18979f4590204a2986f370818f6cbebe"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 2;\n",
+              "sha256": "0178ebe33198629bc345d7410d644ab4991518d537db5fd04912d281df792928"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"3.0.0\"}\n",
+              "sha256": "454684d3cf0bc9193d5dc7138ec7718caef1061f9e798583fa8f8f6ec3648a6f"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 3;\n",
+              "sha256": "3da84e03a46649da87a592588cd70e204eee956ff4c1d1b75ddd108b3fe630e4"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"4.0.0\"}\n",
+              "sha256": "9f963cfc7586db4722752afe9609d16081e15f14c10371caa093f0e277f0eb1b"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 4;\n",
+              "sha256": "d74e3b88b75663a07cfa31b1c1a7cef8c6b37b5f289ca5d84037c89e664f363b"
+            }
+          }
+        }
+      },
+      "oldAbsent": [
+        "packages/a/node_modules",
+        "packages/b/node_modules",
+        "tools/c/node_modules"
+      ],
+      "newAbsent": []
+    }
+  ],
+  "generationFixtures": {
+    "A": {
+      "projectId": "11111111111111111111111111111111",
+      "selectedInputBytes": {
+        "package.json": "{\"name\":\"inert-project\",\"version\":\"1.0.0\",\"workspaces\":[\"packages/a\",\"packages/b\",\"tools/c\"],\"dependencies\":{\"leaf\":\"^1.0.0\"}}\n",
+        "packages/a/package.json": "{\"name\":\"fixture-a\",\"version\":\"1.0.0\",\"dependencies\":{\"leaf\":\"^2.0.0\"}}\n",
+        "packages/a/index.js": "module.exports = \"A\";\n",
+        "packages/b/package.json": "{\"name\":\"fixture-b\",\"version\":\"1.0.0\",\"dependencies\":{\"leaf\":\"^3.0.0\"}}\n",
+        "packages/b/index.js": "module.exports = \"A\";\n",
+        "tools/c/package.json": "{\"name\":\"fixture-c\",\"version\":\"1.0.0\",\"dependencies\":{\"leaf\":\"^4.0.0\"}}\n",
+        "tools/c/index.js": "module.exports = \"A\";\n"
+      },
+      "selectedInputSha256": {
+        "package.json": "e2b22113fc9ad44dfd07710c3e7905ffd0bb47785880b0ca9c66cd6f1ab07e5c",
+        "packages/a/index.js": "86a55275397247762113efb6b2142519767dc48702b9c3af67615d820af66ecf",
+        "packages/a/package.json": "772cc3533b1bbb8861e20f73e5a6d069a50c1ec330ed0049c386c17667142bfc",
+        "packages/b/index.js": "86a55275397247762113efb6b2142519767dc48702b9c3af67615d820af66ecf",
+        "packages/b/package.json": "8e7a342ac01628408d5a748de55aa177ad56e4a8f215decdcd2eb504aaa1765a",
+        "tools/c/index.js": "86a55275397247762113efb6b2142519767dc48702b9c3af67615d820af66ecf",
+        "tools/c/package.json": "964775cc30989fd60da4f2a5723e9dc72f19c3c41dab2daea540e3772ca220c1"
+      },
+      "firstPartyInputSetSha256": "4e4bc6c95742c319633b8feff9cf01f328f61a6583f58228e3eea9e886ad2c5b",
+      "dependencyPlan": "generationADependencyRoots",
+      "sourceSelectionAuthority": "Independentprotectedcontrollerselection; dependencybundlealone doesnotbindallsource",
+      "generationKeyRule": "actualmaterialized sourceInputSet+bundleDigest+completeDependencyPlan digest; labelA/B isnotauthorization",
+      "dependencyRoots": {
+        "node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"1.0.0\"}\n",
+              "sha256": "520fe2d3cc63915eaf1a39b389454e88c4a75b18e2d86f79b8100172b2a366d7"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 1;\n",
+              "sha256": "6e66e366f0aefb84ad8110afcd9b2245702c643c831edf8316ff048fec739d2e"
+            },
+            "fixture-a": {
+              "type": "symlink",
+              "linkText": "../packages/a",
+              "canonicalProjectTarget": "packages/a",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-b": {
+              "type": "symlink",
+              "linkText": "../packages/b",
+              "canonicalProjectTarget": "packages/b",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-c": {
+              "type": "symlink",
+              "linkText": "../tools/c",
+              "canonicalProjectTarget": "tools/c",
+              "targetType": "bound-first-party-member"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"2.0.0\"}\n",
+              "sha256": "767d72a8377eaee8eb5c88dc9910d4de18979f4590204a2986f370818f6cbebe"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 2;\n",
+              "sha256": "0178ebe33198629bc345d7410d644ab4991518d537db5fd04912d281df792928"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"3.0.0\"}\n",
+              "sha256": "454684d3cf0bc9193d5dc7138ec7718caef1061f9e798583fa8f8f6ec3648a6f"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 3;\n",
+              "sha256": "3da84e03a46649da87a592588cd70e204eee956ff4c1d1b75ddd108b3fe630e4"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"4.0.0\"}\n",
+              "sha256": "9f963cfc7586db4722752afe9609d16081e15f14c10371caa093f0e277f0eb1b"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 4;\n",
+              "sha256": "d74e3b88b75663a07cfa31b1c1a7cef8c6b37b5f289ca5d84037c89e664f363b"
+            }
+          }
+        }
+      },
+      "rootManifest": {
+        "name": "inert-project",
+        "version": "1.0.0",
+        "workspaces": [
+          "packages/a",
+          "packages/b",
+          "tools/c"
+        ],
+        "dependencies": {
+          "leaf": "^1.0.0"
+        }
+      },
+      "memberManifests": {
+        "packages/a": {
+          "name": "fixture-a",
+          "version": "1.0.0",
+          "dependencies": {
+            "leaf": "^2.0.0"
+          }
+        },
+        "packages/b": {
+          "name": "fixture-b",
+          "version": "1.0.0",
+          "dependencies": {
+            "leaf": "^3.0.0"
+          }
+        },
+        "tools/c": {
+          "name": "fixture-c",
+          "version": "1.0.0",
+          "dependencies": {
+            "leaf": "^4.0.0"
+          }
+        }
+      }
+    },
+    "B": {
+      "projectId": "11111111111111111111111111111111",
+      "selectedInputBytes": {
+        "package.json": "{\"name\":\"inert-project\",\"version\":\"1.0.0\",\"workspaces\":[\"packages/a\",\"packages/b\",\"tools/c\"],\"dependencies\":{\"leaf\":\"^5.0.0\"}}\n",
+        "packages/a/package.json": "{\"name\":\"fixture-a\",\"version\":\"1.0.0\",\"dependencies\":{\"leaf\":\"^6.0.0\"}}\n",
+        "packages/a/index.js": "module.exports = \"B\";\n",
+        "packages/b/package.json": "{\"name\":\"fixture-b\",\"version\":\"1.0.0\",\"dependencies\":{\"leaf\":\"^7.0.0\"}}\n",
+        "packages/b/index.js": "module.exports = \"B\";\n",
+        "tools/c/package.json": "{\"name\":\"fixture-c\",\"version\":\"1.0.0\",\"dependencies\":{\"leaf\":\"^8.0.0\"}}\n",
+        "tools/c/index.js": "module.exports = \"B\";\n"
+      },
+      "selectedInputSha256": {
+        "package.json": "644a8ac7fcfaf97fb135adc5de562265462bf81d6ab1f7ca22673960031cfd51",
+        "packages/a/index.js": "62fb461c012899d91548ab91012803620abc02b737e01116a5926766c48033d8",
+        "packages/a/package.json": "5e9ec38bcde97c17d43ee2b463dadf9b44cdc960116fe82b16f638ea6deaf102",
+        "packages/b/index.js": "62fb461c012899d91548ab91012803620abc02b737e01116a5926766c48033d8",
+        "packages/b/package.json": "6c007f938895cf4429dc21799f2c0d505d15b1814cd588ce58b87a279b981139",
+        "tools/c/index.js": "62fb461c012899d91548ab91012803620abc02b737e01116a5926766c48033d8",
+        "tools/c/package.json": "3a5317b10d79a7c53626f4d6a8f48631454f2a5ce2ef190d102a3d4ea995bacb"
+      },
+      "firstPartyInputSetSha256": "83a500a252501f8a235bd719be1d1774b0aae87955d2063f941d505d7e6a7d43",
+      "dependencyPlan": "generationBDependencyRoots",
+      "sourceSelectionAuthority": "Independentprotectedcontrollerselection; dependencybundlealone doesnotbindallsource",
+      "generationKeyRule": "actualmaterialized sourceInputSet+bundleDigest+completeDependencyPlan digest; labelA/B isnotauthorization",
+      "dependencyRoots": {
+        "node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"5.0.0\"}\n",
+              "sha256": "2c2b4a09fbf735765522f64e4e8482c8b4a6f385cbd495091149eed08071a08e"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 5;\n",
+              "sha256": "ea6b5510a1b5191d2b533303eaa73ba4c0cc7801f5810e56d8296f498e3bea8b"
+            },
+            "fixture-a": {
+              "type": "symlink",
+              "linkText": "../packages/a",
+              "canonicalProjectTarget": "packages/a",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-b": {
+              "type": "symlink",
+              "linkText": "../packages/b",
+              "canonicalProjectTarget": "packages/b",
+              "targetType": "bound-first-party-member"
+            },
+            "fixture-c": {
+              "type": "symlink",
+              "linkText": "../tools/c",
+              "canonicalProjectTarget": "tools/c",
+              "targetType": "bound-first-party-member"
+            }
+          }
+        },
+        "packages/a/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"6.0.0\"}\n",
+              "sha256": "436453b4bab738d9c7dcfa0fc7c6747faa749f792442252c6b416d2fae859a4d"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 6;\n",
+              "sha256": "f1942e34fe7b067f84540731e04b46aa33c4d3a328dd69e8d6859c3bcf929933"
+            }
+          }
+        },
+        "packages/b/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"7.0.0\"}\n",
+              "sha256": "9f2d173aa2e2ada593be44c29f0427199d97c804464b0cfe38906184c07521b4"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 7;\n",
+              "sha256": "22bbdaab621a68527a72cb13119a5f8a93efe22a05939b5d48aba6a1835e6f5e"
+            }
+          }
+        },
+        "tools/c/node_modules": {
+          "files": {
+            "leaf/package.json": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "{\"name\":\"leaf\",\"version\":\"8.0.0\"}\n",
+              "sha256": "85b4c0d2007249805a4ce3363a141643d5e7fce9ff9853fc1a33bcdc80938839"
+            },
+            "leaf/index.js": {
+              "type": "regular",
+              "mode": "0644",
+              "bytesUtf8": "module.exports = 8;\n",
+              "sha256": "71cb4f79b2be95671b66ecfba9722d8e8e1e44f88662b3ad457c3cff5b1dab2f"
+            }
+          }
+        }
+      },
+      "rootManifest": {
+        "name": "inert-project",
+        "version": "1.0.0",
+        "workspaces": [
+          "packages/a",
+          "packages/b",
+          "tools/c"
+        ],
+        "dependencies": {
+          "leaf": "^5.0.0"
+        }
+      },
+      "memberManifests": {
+        "packages/a": {
+          "name": "fixture-a",
+          "version": "1.0.0",
+          "dependencies": {
+            "leaf": "^6.0.0"
+          }
+        },
+        "packages/b": {
+          "name": "fixture-b",
+          "version": "1.0.0",
+          "dependencies": {
+            "leaf": "^7.0.0"
+          }
+        },
+        "tools/c": {
+          "name": "fixture-c",
+          "version": "1.0.0",
+          "dependencies": {
+            "leaf": "^8.0.0"
+          }
+        }
+      }
+    }
+  },
+  "generationInvariant": "A/B raw inputset hashes and expected complete tree digests must be computed from these bytes during materialization; never aliases/hardlinks. Reader selects immutable ID once and holds trusted controller lease. Generation cleanup onlyafter allleasesreleased.",
+  "baseProjectModel": {
+    "root": {
+      "name": "inert-project",
+      "version": "1.0.0",
+      "workspaces": [
+        "packages/a",
+        "packages/b",
+        "tools/c"
+      ],
+      "dependencies": {
+        "leaf": "^1.0.0"
+      }
+    },
+    "members": {
+      "packages/a": {
+        "name": "fixture-a",
+        "version": "1.0.0",
+        "dependencies": {
+          "leaf": "^2.0.0"
+        }
+      },
+      "packages/b": {
+        "name": "fixture-b",
+        "version": "1.0.0",
+        "dependencies": {
+          "leaf": "^3.0.0"
+        }
+      },
+      "tools/c": {
+        "name": "fixture-c",
+        "version": "1.0.0",
+        "dependencies": {
+          "leaf": "^4.0.0"
+        }
+      }
+    },
+    "previousInventoryAuthority": "Exactpreservationfixture, not proofoldbytes havecurrentapproval. Previousmarkerstatecannotbuildwithoutfreshseparateapproval."
+  },
+  "negativeNewOnlyArtifact": {
+    "generation": "B",
+    "location": "tools/c/node_modules/leaf",
+    "name": "leaf",
+    "version": "8.0.0",
+    "absentFromAllGenerationARegistryVersions": true,
+    "archiveDigest": "derivefromfrozenactualinertarchivebeforerun, neverinventdigest"
+  }
+}

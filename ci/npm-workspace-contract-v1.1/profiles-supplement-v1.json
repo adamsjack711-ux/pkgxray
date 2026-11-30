@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "original24Preserved": true,
+  "profiles": [
+    {
+      "id": "WP25",
+      "description": "Root dev dependency only",
+      "rootManifestFields": {
+        "devDependencies": {
+          "leaf": "^1.0.0"
+        }
+      },
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "devDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [],
+      "allRegistryArchivesAcquiredScannedApproved": true,
+      "roleOracleRule": "derive production/dev/optional pathstates from declared edges seeded at root and every selected workspace; no required installed child excluded through inactive parent if another applicable required path reaches it",
+      "expectedRegistryRoleBooleans": {
+        "node_modules/leaf": {
+          "dev": true,
+          "optional": false,
+          "devOptional": false
+        }
+      },
+      "expectedSelectedInstalledLocations": [
+        "node_modules/leaf"
+      ]
+    },
+    {
+      "id": "WP26",
+      "description": "Root dev + member production shared target",
+      "rootManifestFields": {
+        "devDependencies": {
+          "leaf": "^1.0.0"
+        }
+      },
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "dependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "devDependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [],
+      "allRegistryArchivesAcquiredScannedApproved": true,
+      "roleOracleRule": "derive production/dev/optional pathstates from declared edges seeded at root and every selected workspace; no required installed child excluded through inactive parent if another applicable required path reaches it",
+      "expectedRegistryRoleBooleans": {
+        "node_modules/leaf": {
+          "dev": false,
+          "optional": false,
+          "devOptional": false
+        }
+      },
+      "expectedSelectedInstalledLocations": [
+        "node_modules/leaf"
+      ]
+    },
+    {
+      "id": "WP27",
+      "description": "Root production + member dev shared target",
+      "rootManifestFields": {
+        "dependencies": {
+          "leaf": "^1.0.0"
+        }
+      },
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "devDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "devDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [],
+      "allRegistryArchivesAcquiredScannedApproved": true,
+      "roleOracleRule": "derive production/dev/optional pathstates from declared edges seeded at root and every selected workspace; no required installed child excluded through inactive parent if another applicable required path reaches it",
+      "expectedRegistryRoleBooleans": {
+        "node_modules/leaf": {
+          "dev": false,
+          "optional": false,
+          "devOptional": false
+        }
+      },
+      "expectedSelectedInstalledLocations": [
+        "node_modules/leaf"
+      ]
+    },
+    {
+      "id": "WP28",
+      "description": "Root dev + member optional shared target",
+      "rootManifestFields": {
+        "devDependencies": {
+          "leaf": "^1.0.0"
+        }
+      },
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "leaf": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/leaf",
+          "manifest": {
+            "name": "leaf",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "devDependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app",
+          "to": "node_modules/leaf",
+          "name": "leaf",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [],
+      "allRegistryArchivesAcquiredScannedApproved": true,
+      "roleOracleRule": "derive production/dev/optional pathstates from declared edges seeded at root and every selected workspace; no required installed child excluded through inactive parent if another applicable required path reaches it",
+      "expectedRegistryRoleBooleans": {
+        "node_modules/leaf": {
+          "dev": false,
+          "optional": false,
+          "devOptional": true
+        }
+      },
+      "expectedSelectedInstalledLocations": [
+        "node_modules/leaf"
+      ]
+    },
+    {
+      "id": "WP29",
+      "description": "Inactive optional parent excludes its exclusively reachable required child",
+      "rootManifestFields": {},
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "parent": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "packages/app/node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0",
+            "os": [
+              "darwin"
+            ],
+            "dependencies": {
+              "child": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "packages/app/node_modules/parent/node_modules/child",
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "packages/app/node_modules/parent",
+          "name": "parent",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/app/node_modules/parent",
+          "to": "packages/app/node_modules/parent/node_modules/child",
+          "name": "child",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [
+        "packages/app/node_modules/parent",
+        "packages/app/node_modules/parent/node_modules/child"
+      ],
+      "allRegistryArchivesAcquiredScannedApproved": true,
+      "roleOracleRule": "derive production/dev/optional pathstates from declared edges seeded at root and every selected workspace; no required installed child excluded through inactive parent if another applicable required path reaches it",
+      "expectedRegistryRoleBooleans": {
+        "packages/app/node_modules/parent": {
+          "dev": false,
+          "optional": true,
+          "devOptional": false
+        },
+        "packages/app/node_modules/parent/node_modules/child": {
+          "dev": false,
+          "optional": true,
+          "devOptional": false
+        }
+      },
+      "expectedSelectedInstalledLocations": []
+    },
+    {
+      "id": "WP30",
+      "description": "Inactive optional parent must not exclude child shared by required member",
+      "rootManifestFields": {},
+      "members": [
+        {
+          "path": "packages/app",
+          "manifest": {
+            "name": "fixture-app",
+            "version": "1.0.0",
+            "optionalDependencies": {
+              "parent": "^1.0.0"
+            }
+          }
+        },
+        {
+          "path": "packages/lib",
+          "manifest": {
+            "name": "fixture-lib",
+            "version": "1.0.0",
+            "dependencies": {
+              "child": "^1.0.0"
+            }
+          }
+        }
+      ],
+      "registryNodes": [
+        {
+          "location": "node_modules/parent",
+          "manifest": {
+            "name": "parent",
+            "version": "1.0.0",
+            "os": [
+              "darwin"
+            ],
+            "dependencies": {
+              "child": "^1.0.0"
+            }
+          }
+        },
+        {
+          "location": "node_modules/child",
+          "manifest": {
+            "name": "child",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "workspaceLinks": {
+        "node_modules/fixture-app": "packages/app",
+        "node_modules/fixture-lib": "packages/lib"
+      },
+      "edgeOracle": [
+        {
+          "from": "packages/app",
+          "to": "node_modules/parent",
+          "name": "parent",
+          "kind": "optionalDependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "node_modules/parent",
+          "to": "node_modules/child",
+          "name": "child",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        },
+        {
+          "from": "packages/lib",
+          "to": "node_modules/child",
+          "name": "child",
+          "kind": "dependencies",
+          "spec": "^1.0.0"
+        }
+      ],
+      "excludedInstalledLocations": [
+        "node_modules/parent"
+      ],
+      "allRegistryArchivesAcquiredScannedApproved": true,
+      "roleOracleRule": "derive production/dev/optional pathstates from declared edges seeded at root and every selected workspace; no required installed child excluded through inactive parent if another applicable required path reaches it",
+      "expectedRegistryRoleBooleans": {
+        "node_modules/parent": {
+          "dev": false,
+          "optional": true,
+          "devOptional": false
+        },
+        "node_modules/child": {
+          "dev": false,
+          "optional": false,
+          "devOptional": false
+        }
+      },
+      "expectedSelectedInstalledLocations": [
+        "node_modules/child"
+      ]
+    }
+  ]
+}

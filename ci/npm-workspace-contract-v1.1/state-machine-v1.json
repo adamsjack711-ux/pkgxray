@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "status": "normative proposed transition predicates; implementations must enforce semantics beyond structural JSON schema",
+  "stateIs": "Derived onlyfromvalidatedrecordprefix+operatorregistry+exactphysicalobjects, never a submittedstateflag",
+  "common": [
+    "Validate strictschema/canonicalselfhash/contiguoussequence/previoushash/project/transaction/plan first",
+    "Atmostonepending mutation; nextrecordmustfinishit orbeginvalidatedrollback/block",
+    "Forward install events require plan authorityepoch stillcurrent, no deadlines passed and all boundinputs remain sealed/identical",
+    "Rootordering is exact sortedplan root list, each root processedonce perphase; reverse orderforrollback",
+    "UTC fields strictcanonical millisecondsZ, finite realdate; wallclockfreshness checked independently, time isnot journal authority",
+    "Unknown event/phase/op/root, duplicate completion, skippedordinals or forwardeventafterrollback/block invalid"
+  ],
+  "transitions": [
+    {
+      "event": "PLAN_DURABLE",
+      "from": [
+        "none"
+      ],
+      "to": "PLANNED",
+      "predicates": [
+        "sequence0/previousnull",
+        "validated immutableplan+old/newledger objects durablypublished",
+        "actualrootidentities+absences equal oldledger; staging equals newledger"
+      ]
+    },
+    {
+      "event": "RENAME_INTENT",
+      "operation": "backup",
+      "from": [
+        "PLANNED",
+        "BACKING_UP"
+      ],
+      "to": "BACKING_UP_PENDING",
+      "predicates": [
+        "no pendingoperation",
+        "rootId isnextold-present root inexactsortedlist",
+        "newbackupderiveddestinationabsent; oldidentityatvalidatedtarget",
+        "allcurrentlyavailableauthoritychecks pass"
+      ]
+    },
+    {
+      "event": "RENAME_DURABLE",
+      "operation": "backup",
+      "from": [
+        "BACKING_UP_PENDING"
+      ],
+      "to": "BACKING_UP",
+      "predicates": [
+        "exact pendingroot/op",
+        "oldidentity nowatderivedbackup; targetabsent",
+        "bothparentfsyncs returnedbeforecompletionpublication"
+      ]
+    },
+    {
+      "event": "RENAME_INTENT",
+      "operation": "publish",
+      "from": [
+        "PLANNED",
+        "BACKING_UP",
+        "PUBLISHING"
+      ],
+      "to": "PUBLISHING_PENDING",
+      "predicates": [
+        "allbackup-required roots completed, includingzero-backupcase",
+        "rootId isnextnew-present root; targetabsent; exactnewidentityatstage",
+        "no pendingoperation and allcurrentauthoritychecks pass"
+      ]
+    },
+    {
+      "event": "RENAME_DURABLE",
+      "operation": "publish",
+      "from": [
+        "PUBLISHING_PENDING"
+      ],
+      "to": "PUBLISHING",
+      "predicates": [
+        "exactpendingroot/op",
+        "exactnewidentityat target; stageabsent",
+        "bothparentfsyncs returnedbeforecompletionpublication"
+      ]
+    },
+    {
+      "event": "COMMIT_INTENT",
+      "operation": null,
+      "from": [
+        "PLANNED",
+        "BACKING_UP",
+        "PUBLISHING"
+      ],
+      "to": "COMMITTING",
+      "predicates": [
+        "no pendingoperation; allrequiredbackups+publications complete",
+        "everynewabsent root actuallyabsent; completeNEWunion verified",
+        "sealedinput/target/currentauthority revalidation succeededundercontrollercommitlock"
+      ]
+    },
+    {
+      "event": "COMMIT_DURABLE",
+      "operation": null,
+      "from": [
+        "COMMITTING"
+      ],
+      "to": "COMMITTED",
+      "predicates": [
+        "completevalidrecord atomicallypublished, logicalrecoverydecisionNEW",
+        "currentcontroller acknowledgesdurabilityonlyafterparentfsync; validrecordpresenceonprocessrestart resolvesNEW",
+        "no successfromtemporary/partial record; malformedprefixblocks"
+      ]
+    },
+    {
+      "event": "SELECTION_DURABLE",
+      "operation": "select-generation",
+      "from": [
+        "COMMITTED"
+      ],
+      "to": "SELECTED",
+      "predicates": [
+        "completeverifiedNEW generation/ledger pointer published+parentfsynced",
+        "expectedpreviousselection compareandswap undertrustedauthoritylock",
+        "workerhasno writeability toselectionnamespace"
+      ]
+    },
+    {
+      "event": "CLEANUP_INTENT",
+      "operation": "cleanup-backup",
+      "from": [
+        "SELECTED",
+        "CLEANING"
+      ],
+      "to": "CLEANUP_PENDING",
+      "predicates": [
+        "onlyobjectderivedfromvalidatedcommittedplan",
+        "objectnot currentselected norleasedbyanyreader",
+        "no otherpendingmutation"
+      ]
+    },
+    {
+      "event": "CLEANUP_DURABLE",
+      "operation": "cleanup-backup",
+      "from": [
+        "CLEANUP_PENDING"
+      ],
+      "to": "CLEANING",
+      "predicates": [
+        "exactpendingobjectremoved; parentfsyncreturned",
+        "activeNEWrootbytesunchanged"
+      ]
+    },
+    {
+      "event": "ROLLBACK_INTENT",
+      "operation": [
+        "remove-new",
+        "restore"
+      ],
+      "from": [
+        "PLANNED",
+        "BACKING_UP_PENDING",
+        "BACKING_UP",
+        "PUBLISHING_PENDING",
+        "PUBLISHING",
+        "COMMITTING",
+        "ROLLING_BACK"
+      ],
+      "to": "ROLLBACK_PENDING",
+      "predicates": [
+        "no valid publishedcommitrecord",
+        "independentlyclassifyambiguouspendingphysicaloperation byexactidentities/inventories",
+        "nextreverse-orderrepairstep derivedfromvalidatedplan; neverarbitraryjournalpath",
+        "storage-only permission; no requirementcurrentoldapprovalstillvalid"
+      ]
+    },
+    {
+      "event": "ROLLBACK_DURABLE",
+      "operation": [
+        "remove-new",
+        "restore"
+      ],
+      "from": [
+        "ROLLBACK_PENDING"
+      ],
+      "to": "ROLLING_BACK",
+      "predicates": [
+        "exactpendingrepair physicallyverified and bothparentfsyncs returned",
+        "allpreviousoldbytes preserved; oldabsencesrestoredasabsent"
+      ]
+    },
+    {
+      "event": "RECOVERY_REQUIRED",
+      "operation": null,
+      "from": [
+        "any-nonterminal"
+      ],
+      "to": "RECOVERY_REQUIRED",
+      "predicates": [
+        "retainremainingobjects; noforwardpromotion/cleanup/build",
+        "ifjournalchainitselfinvalid/unwritable, authoritativecontrollerregistryblocks separatelyinstead ofpretendingappend succeeded"
+      ]
+    },
+    {
+      "event": "RECOVERY_DURABLE",
+      "operation": null,
+      "from": [
+        "ROLLING_BACK",
+        "RECOVERY_REQUIRED",
+        "COMMITTED",
+        "SELECTED",
+        "CLEANING"
+      ],
+      "to": [
+        "RECOVERED_OLD",
+        "RECOVERED_NEW"
+      ],
+      "predicates": [
+        "strictoperatorvalidatedrecovery; exactcompleteOLDifnopublishedcommit or exactcompleteNEWifvalidpublishedcommit",
+        "allneededrepairandselectionfsyncs complete",
+        "storageOnlytrue/buildAuthorizedfalse interminalaudit",
+        "futurebuildalwaysnewindependentauthorization; noforwardbuildgrantfromjournal"
+      ]
+    }
+  ],
+  "completionRule": "COMPLETE meansvalidatedSELECTED/CLEANINGwithallcleanupeligibleobjectssettled; leasedoldobjects canremainexplicitlypendingcleanup. Terminalnew/oldselectionandretainedpaths are recorded separately; missingcleanup isnotmissinginstall."
+}
