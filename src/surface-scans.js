@@ -12,6 +12,7 @@ async function canonicalInput(value, expected) {
 async function scanLocalSurface(surface, targetPath, options = {}) {
   options.signal?.throwIfAborted();
   if (!SURFACES.includes(surface)) throw new Error("surface must be actions, skills, rust-go or vsix");
+  if ((options.expectedGitRevision !== undefined || options.gitObjectProof !== undefined) && surface !== "actions") throw new Error("Git object source verification is supported only for actions");
   if (options.verifyArtifacts !== undefined && typeof options.verifyArtifacts !== "boolean") throw new Error("verifyArtifacts must be a boolean");
   if (options.verifyArtifacts === true && surface !== "rust-go") throw new Error("verifyArtifacts is supported only for rust-go");
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
@@ -48,6 +49,11 @@ function publicSurfaceResult(result) {
     return {...rest,...(Object.hasOwn(coverage,"sensitivePathsExcluded")?{sensitivePathsExcluded:Number.isSafeInteger(coverage.sensitivePathsExcluded)&&coverage.sensitivePathsExcluded>=0?coverage.sensitivePathsExcluded:null}:{}),...(projected?{cargoBuildReferences:projected}:{})};
   };
   safe.sourceCoverage=projectCargo(safe.sourceCoverage);
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"gitObjectIntegrity")) {
+    const {gitObjectIntegrity,...coverage}=safe.sourceCoverage;
+    const projected=require("./git-object-proof").publicGitObjectIntegrity(gitObjectIntegrity);
+    safe.sourceCoverage={...coverage,...(projected?{gitObjectIntegrity:projected}:{})};
+  }
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"shellStages")) {
     const {shellStages,...coverage}=safe.sourceCoverage;
     const projected=require("./shell-stage-signals").publicShellStageCoverage(shellStages);
