@@ -190,6 +190,45 @@ are added to model state. Preview/full static-report/actual authorization parity
 must hold, and mocked advisory extremes must not change the static result.
 No private/reserved corpus source or live Jev request is needed for development.
 
+## Resource and isolation contract before parser integration
+
+Keep captured import candidates in a separate collector-owned module map/role
+ledger. Candidate capture never promotes generic runtime proof. Every selected
+metadata/runtime/import byte must pass the actual requested Git proof before a
+verified caller origin can be attached. Private registered identity records are
+immutable copies; mutating/spreading the public verifier result cannot change
+that authority. New analysis facts retain only original file/line citations and
+fixed enums/hashes, with no derived input/key/path/expression values.
+
+The new pass is capped at 32 action metadata profiles, 64 input declarations per
+profile, 128 invocation profiles, 100 selected source files, 1 MiB per AST-parsed
+file and 8 MiB selected analysis source total. Existing smaller normal collector
+caps still apply; these ceilings never enlarge them. Import traversal depth is
+8, with no node_modules crawl. Files above the AST cap remain acquired-but-
+unmodeled gaps, including larger optional bundles.
+
+Per analysis run, cap visited AST nodes at 200,000 (50,000 per parsed file),
+abstract evaluation operations at 250,000, expression depth at 128, local call
+depth at 8 and contextual local invocations at 128. At most 32 branch snapshots,
+64 origins per value and 128 reported facts are retained. Unsupported/cycle/work/
+report overflows retain explicit gaps rather than a complete or clean result.
+Individual budget values can be lowered by trusted implementation options only;
+no audited-project input can raise a ceiling.
+
+Parsing/import discovery and source interpretation run as trusted scanner code
+in a separate worker with a 256 MiB old-generation/32 MiB young-generation heap,
+a shared 15-second deadline for the new analysis phase and a 1 MiB result bound.
+At most two new analysis workers are admitted; the existing large-entrypoint
+pool remains separately capped at two, so aggregate admission is bounded at four
+workers across both pools, never unbounded. Parent cancellation/deadline paths
+terminate and await the worker before releasing admission. Worker external-effect
+guards remain active; only provided source strings and trusted scanner modules
+are used. No target import/eval, source filesystem access or network is permitted
+inside the analysis worker. Parent-side source acquisition retains canonical,
+no-link/stable-read guards, the same phase deadline and caller cancellation.
+Synchronous filesystem syscalls are not claimed to be preemptible. No descendant
+process-containment claim is introduced.
+
 ## Implementation and assessment gates
 
 Freeze the full declared scope before implementation, then review the binding
