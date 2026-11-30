@@ -56,6 +56,11 @@ function publicSurfaceResult(result) {
     const projected=require("./actions-artifact").publicPinnedActionArtifact(pinnedActionArtifact);
     safe.sourceCoverage={...coverage,...(projected?{pinnedActionArtifact:projected}:{})};
   }
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"workflowFlows")) {
+    const {workflowFlows,...coverage}=safe.sourceCoverage;
+    const projected=require("./actions-workflow-flows").publicWorkflowFlowCoverage(workflowFlows);
+    safe.sourceCoverage={...coverage,...(projected?{workflowFlows:projected}:{})};
+  }
   const actionsContext=safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(safe.sourceCoverage,key))?require("./actions-scan").publicActionsContextCoverage(safe.sourceCoverage):undefined;
   if(actionsContext)safe.sourceCoverage={...safe.sourceCoverage,...actionsContext};
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"gitObjectIntegrity")) {

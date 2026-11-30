@@ -172,7 +172,7 @@ function inspectWorkflowPermissions(file, declarations, findings, reasons) {
 function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
   const findings = [], reasons = new Set(suppliedCoverage.reasons || []);
   reasons.add("Workflow execution, remote action code, imports, container contents and downloaded scripts are not fully modeled");
-  let references = 0, runSteps = 0;
+  let references = 0, runSteps = 0; const flowWorkflowFiles = [];
   const actionFiles=Array.isArray(suppliedCoverage.actionFiles)?new Set(suppliedCoverage.actionFiles):null;
   const workflowFiles=Array.isArray(suppliedCoverage.workflowFiles)?new Set(suppliedCoverage.workflowFiles):null;
   for (const [file, content] of Object.entries(sourceFiles)) {
@@ -183,7 +183,7 @@ function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
     const declarations = yamlDeclarations(file, content, reasons);
     const using=runtimeDeclarations(declarations).filter(ref=>ref.key==="using");
     const runtime=using.length===1?using[0].value:null;
-    if(role==="workflow")inspectWorkflowPermissions(file, declarations, findings, reasons);
+    if(role==="workflow") { flowWorkflowFiles.push(file); inspectWorkflowPermissions(file, declarations, findings, reasons); }
     for (const { key, value, ancestors, line, multiline } of declarations) {
       const job = role==="workflow"&&isJob(ancestors), step = executableStep(ancestors,runtime,role);
       if (key === "uses" && (job || step) && !multiline) { references++; inspectUses(file, line, value, findings); }
@@ -197,6 +197,11 @@ function inspectGithubActions(sourceFiles, suppliedCoverage = {}) {
   const runtimeFiles = Array.isArray(suppliedCoverage.runtimeFiles) ? suppliedCoverage.runtimeFiles.filter(file => Object.hasOwn(sourceFiles,file)) : Object.keys(sourceFiles).filter(file=>/\.(?:[cm]?js)$/i.test(file));
   const javascript = Object.fromEntries(Object.entries(sourceFiles).filter(([file]) => runtimeFiles.includes(file)));
   const sourceCoverage = { ...suppliedCoverage, complete: false, behavioralScope: "github-actions-block-mapping-subset-and-local-entrypoints", runtimeFiles, reasons: [...reasons] };
+  const workflowFlows = require("./actions-workflow-flows").inspectWorkflowFlows(sourceFiles, { workflowFiles: flowWorkflowFiles, sourceContext: suppliedCoverage.sourceContext });
+  sourceCoverage.workflowFlows = workflowFlows.coverage;
+  for (const match of workflowFlows.matches) findings.push(finding(match.file, match.line, "actions-checkout-execution-request",
+    "This supported workflow job declares pull_request_target, requests a pull-request head checkout and next requests a workspace script under the same lexical checkout path. This is conditional configuration request linkage under ordinary checkout/shell/runtime bindings. Configured token requests are not actual grants; conditions, checkout success, requested-revision source bytes, filesystem identity, script behavior and execution are unverified. Review this trust boundary; this is not evidence of malware or completed execution.",
+    `Event line ${match.eventLine}; job line ${match.jobLine}; checkout line ${match.checkoutLine}; execution request line ${match.line}; configured token ${match.configuredPermissions} (${match.permissionScope}); OIDC requested ${match.oidcRequested}; interpreter ${match.interpreter}; checkout path SHA-256 ${match.checkoutPathSha256}; script path SHA-256 ${match.scriptPathSha256}`));
   const shellStages = require("./shell-stage-signals").inspectShellStages(sourceFiles, suppliedCoverage.localReferences);
   sourceCoverage.shellStages = shellStages.coverage;
   for (const match of shellStages.matches) {

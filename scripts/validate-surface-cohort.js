@@ -123,6 +123,7 @@ function summarize(result) {
   for(const finding of result.report.findings||[]){const category=/^[a-z0-9-]{1,100}$/.test(finding.category||"")?finding.category:"unknown";const severity=["critical","high","medium","low","info"].includes(finding.severity)?finding.severity:"unknown";const key=`${severity}:${category}`;counts[key]=(counts[key]||0)+1;}
   const coverage=result.sourceCoverage||{},count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
   const actionsContext=["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(coverage,key))?require("../src/actions-scan").publicActionsContextCoverage(coverage):undefined;
+  const workflowFlows=require("../src/actions-workflow-flows").publicWorkflowFlowCoverage(coverage.workflowFlows);
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
   const rustSourceSignals=require("../src/rust-source-signals").publicRustSourceCoverage(coverage.rustSourceSignals);
   const cargoBuildReferences=require("../src/cargo-source-references").publicCargoBuildReferences(coverage.cargoBuildReferences);
@@ -139,6 +140,7 @@ function summarize(result) {
   return {verdict:result.report.verdict,decision:["review","block","allow"].includes(result.decision)?result.decision:"unknown",findingCounts:counts,
     coverage:{complete:coverage.complete===true,scannedFiles:count(coverage.scannedFiles),skippedFiles:count(coverage.skippedFiles),truncatedFiles:count(coverage.truncatedFiles),
       ...(actionsContext||{}),
+      ...(workflowFlows?{workflowFlows}:{}),
       ...(shellStages?{shellStages}:{}),
       ...(gitObjectIntegrity?{gitObjectIntegrity}:{}),
       ...(pinnedActionArtifact?{pinnedActionArtifact}:{}),
