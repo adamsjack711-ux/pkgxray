@@ -20,11 +20,11 @@ any release. A green synthetic unit fixture is never real project readiness.
 Run from a trusted checkout:
 
 ```sh
-node scripts/v2-readiness.mjs validation/v2-engineering-reviewed-release-v1/evidence.json
+node scripts/v2-readiness.mjs validation/v2-engineering-reviewed-release-v2/evidence.json
 ```
 
 Eight reviewed internal measurements are submitted for the current candidate in
-`validation/v2-engineering-reviewed-release-v1/evidence.json` (8/34 gates, not release ready).
+`validation/v2-engineering-reviewed-release-v2/evidence.json` (8/34 gates, not release ready).
 They cover six Linux bundle safety measurements, complete supported inventory186/186 and offline trust refusal120/120. The latter populations retain the full146-case exclusion ledger and do not establish all preparation/trust/layout coverage. Missing records
 remain `MISSING_EVIDENCE`, not zero or success. Exit0 means every submitted metric
 meets the frozen numerical/format gates; exit3 means readiness is unmet or input
