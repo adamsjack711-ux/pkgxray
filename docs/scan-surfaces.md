@@ -4,6 +4,9 @@ These development scanners inspect local artifacts and report cited findings.
 They never execute project code or authorize installation. All new surfaces
 retain mandatory behavioral REVIEW holds; existing blocking evidence stays BLOCK.
 They are not included in the published 1.5.1 archive until a future release.
+The [Actions/Cargo operator runbook](experimental/actions-cargo-operations.md)
+records safe configuration, platform evidence and update/rollback requirements;
+it is a preparation plan, not a release receipt.
 
 ## Python wheels
 
