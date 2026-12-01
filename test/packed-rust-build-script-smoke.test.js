@@ -10,7 +10,7 @@ const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 const decision = (report, coverage) => guardDecision(report, { policy: 'allow-review', config: DEFAULTS, sourceCoverage: coverage });
 function publicResult(preview = false) {
   const result = { report: { verdict: 'review', findings: [{ category: 'rust-source-command-argument-launch-request', severity: 'medium',
-    declaredSourceRole: 'cargo-build-main', sourceOriginKind: 'stdlib-environment-value', environmentNameSha256: hash(helper.ARGUMENT_NAME),
+    declaredSourceRole: 'cargo-build-main', sourceSHA256: hash(helper.SOURCE), manifestSHA256: hash(helper.MANIFEST), sourceOriginKind: 'stdlib-environment-value', environmentNameSha256: hash(helper.ARGUMENT_NAME),
     launchKind: 'status', programIdentityResolved: false, snippet: '<redacted>' }] },
     sourceCoverage: { complete: false, rustSourceSignals: { controlFlow: { statusCounts: { matched: 1 } }, nativeBehaviorModeled: false, graphResolved: false }, cargoSourceRoles: { flowCounts: { linked: 1 } } },
     sourceEvidence: { contentReturned: false, fileCount: 2 }, allowed: false, installationApproval: false, assessment: { installationAuthorized: false } };
@@ -33,6 +33,7 @@ test('public Rust assertions reject missing semantics, resolved-program overclai
   for (const mutate of [
     row => row.report.findings = [], row => row.report.findings[0].sourceOriginKind = 'stdlib-whole-environment',
     row => row.report.findings[0].environmentNameSha256 = hash(helper.PROGRAM_NAME), row => row.report.findings[0].programIdentityResolved = true,
+    row => row.report.findings[0].sourceSHA256 = hash('wrong source'), row => row.report.findings[0].manifestSHA256 = hash('wrong manifest'),
     row => row.report.findings[0].programSha256 = hash('invented-program'), row => row.report.findings[0].declaredSourceRole = 'cargo-proc-macro-function',
     row => row.sourceCoverage.rustSourceSignals.controlFlow.statusCounts.matched = 0,
     row => row.sourceCoverage.rustSourceSignals.nativeBehaviorModeled = true, row => row.sourceCoverage.rustSourceSignals.graphResolved = true,

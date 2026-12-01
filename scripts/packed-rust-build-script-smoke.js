@@ -15,7 +15,7 @@ function assertRustSourceState(result, authorizationFor) {
   const findings = result?.report?.findings?.filter(row => row.category === 'rust-source-command-argument-launch-request');
   const fact = findings?.[0], coverage = result?.sourceCoverage, authorization = result?.assessment?.authorization;
   if (result?.report?.verdict !== 'review' || !Array.isArray(findings) || findings.length !== 1 || fact.severity !== 'medium' ||
-      fact.declaredSourceRole !== 'cargo-build-main' || fact.sourceOriginKind !== 'stdlib-environment-value' ||
+      fact.declaredSourceRole !== 'cargo-build-main' || fact.sourceSHA256 !== hash(SOURCE) || fact.manifestSHA256 !== hash(MANIFEST) || fact.sourceOriginKind !== 'stdlib-environment-value' ||
       fact.environmentNameSha256 !== hash(ARGUMENT_NAME) || fact.launchKind !== 'status' ||
       fact.programIdentityResolved !== false || Object.hasOwn(fact, 'programSha256') ||
       coverage?.complete !== false || coverage.rustSourceSignals?.controlFlow?.statusCounts?.matched !== 1 ||
