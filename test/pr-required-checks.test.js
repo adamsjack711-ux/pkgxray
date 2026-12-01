@@ -16,15 +16,25 @@ function job(text, id) {
   assert.ok(match, `missing ${id}`); return match[1];
 }
 function workflow(d) { return fs.readFileSync(path.join(__dirname, "../.github/workflows", d.file), "utf8"); }
-function execute(body, results) {
+function shellScript(body) {
   const match = /        run: \|\n([\s\S]*)/.exec(body); assert.ok(match);
-  const script = match[1].split("\n").map(line => line.replace(/^          /, "")).join("\n");
-  return spawnSync("/bin/bash", ["-e", "-o", "pipefail", "-c", script], {
+  return match[1].split("\n").map(line => line.replace(/^          /, "")).join("\n");
+}
+function execute(body, results, shell = false) {
+  const script = shellScript(body);
+  // Require the complete shell block to be exactly this quoted Node heredoc,
+  // then execute its actual body on every supported platform.
+  const heredoc = /^node <<'NODE'\n([\s\S]*?)\nNODE\n?$/.exec(script);
+  assert.ok(heredoc, "unexpected aggregate shell wrapper");
+  const command = shell ? "/bin/bash" : process.execPath;
+  const args = shell ? ["-e", "-o", "pipefail", "-c", script] : ["-e", heredoc[1]];
+  return spawnSync(command, args, {
     env: { PATH: path.dirname(process.execPath) + path.delimiter + process.env.PATH,
       REQUIRED_JOB_RESULTS: typeof results === "string" ? results : JSON.stringify(results) },
     encoding: "utf8", timeout: 10000, maxBuffer: 16384
   });
 }
+
 for (const d of definitions) {
   test(`${d.name}: unconditional PR trigger and exact fail-closed needs wiring`, () => {
     const text = workflow(d), body = job(text, d.id);
@@ -51,7 +61,16 @@ for (const d of definitions) {
       assert.match(job(text, "expanded-surface-packed"), /node: \["18", "22", "26"\]/);
     }
   });
-  test(`${d.name}: execute actual YAML shell for success and every failed/skip/missing/extra path`, () => {
+  test(`${d.name}: POSIX shell integration preserves success and skipped failure`, {
+    skip: process.platform === "win32" ? "Only the POSIX bash wrapper is skipped on native Windows" : false
+  }, () => {
+    assert.ok(fs.existsSync("/bin/bash"), "POSIX host must provide the workflow bash integration shell");
+    const body = job(workflow(d), d.id);
+    const good = Object.fromEntries(d.needs.map(name => [name, { result: "success" }]));
+    assert.equal(execute(body, good, true).status, 0);
+    assert.equal(execute(body, { ...good, [d.needs[0]]: { result: "skipped" } }, true).status, 1);
+  });
+  test(`${d.name}: execute actual YAML Node body portably for success and every failed/skip/missing/extra path`, () => {
     const body = job(workflow(d), d.id);
     const good = Object.fromEntries(d.needs.map(name => [name, { result: "success", outputs: {} }]));
     assert.equal(execute(body, good).status, 0);
