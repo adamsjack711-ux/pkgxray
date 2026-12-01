@@ -129,6 +129,44 @@ test('sixth Rust MCP mode rejects wrong surfaces and any credential variables be
     await assert.rejects(mcpSmoke('inert-never-spawned', [], env, '/inert', 'inert', 100, 'rust-go', [], 0, { mode: 'rust-build-script' }), { code: 'mcp-mode-env' });
   }
 });
+function parseLinuxProcessStat(raw, expectedPid) {
+  // comm may contain spaces and parentheses; fields after the final ") " start with state.
+  const end = raw.lastIndexOf(') ');
+  assert.ok(end > 0 && raw.startsWith(`${expectedPid} (`), 'valid proc PID and comm envelope');
+  const fields = raw.slice(end + 2).trim().split(/\s+/);
+  assert.ok(fields.length >= 3 && /^[A-Za-z]$/.test(fields[0]), 'valid proc process state');
+  const ppid = Number(fields[1]), pgid = Number(fields[2]);
+  assert.ok(Number.isSafeInteger(ppid) && ppid >= 0 && Number.isSafeInteger(pgid) && pgid > 0, 'valid proc parent and group');
+  return { pid: expectedPid, ppid, pgid, state: fields[0] };
+}
+test('Linux process stat parsing preserves comm parentheses and rejects malformed identities', () => {
+  assert.deepEqual(parseLinuxProcessStat('123 (owned (child) name)) Z 1 122 0 0\n', 123), { pid: 123, ppid: 1, pgid: 122, state: 'Z' });
+  assert.throws(() => parseLinuxProcessStat('124 (child) S 1 122', 123));
+  assert.throws(() => parseLinuxProcessStat('123 (child) S invalid 122', 123));
+  assert.throws(() => parseLinuxProcessStat('123 (child) S 1 0', 123));
+});
+async function teardownProcessSnapshot(execFile) {
+  if (process.platform === 'linux') {
+    const deadline = Date.now() + 3000, rows = [];
+    for (const name of await fs.readdir('/proc')) {
+      assert.ok(Date.now() < deadline, 'bounded proc process observation');
+      if (!/^[1-9][0-9]*$/.test(name)) continue;
+      try {
+        const raw = await fs.readFile(`/proc/${name}/stat`, 'utf8');
+        assert.ok(Buffer.byteLength(raw) <= 65536, 'bounded proc stat record');
+        rows.push(parseLinuxProcessStat(raw, Number(name)));
+      } catch (error) {
+        // A process may exit between enumeration and read; permission/parser errors are failures.
+        if (!['ENOENT', 'ESRCH'].includes(error.code)) throw error;
+      }
+    }
+    return rows;
+  }
+  const { stdout } = await execFile('/bin/ps', ['-eo', 'pid=,ppid=,pgid=,stat='], { timeout: 3000, maxBuffer: 1024 * 1024 });
+  return stdout.trim().split('\n').filter(Boolean).map(line => {
+    const [pid, ppid, pgid, state] = line.trim().split(/\s+/); return { pid: Number(pid), ppid: Number(ppid), pgid: Number(pgid), state };
+  });
+}
 test('sixth keyless Rust MCP timeout terminates an acknowledged long-lived descendant group', { timeout: 20000 }, async t => {
   if (process.platform === 'win32') return t.skip();
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-rust-mcp-close-'));
@@ -163,10 +201,7 @@ test('sixth keyless Rust MCP timeout terminates an acknowledged long-lived desce
     await expectedTimeout;
     assert.equal(closed, true); assert.equal(child.signalCode, 'SIGKILL');
     assert.throws(() => process.kill(child.pid, 0), { code: 'ESRCH' });
-    const { stdout } = await execFile('/bin/ps', ['-eo', 'pid=,ppid=,pgid=,stat='], { timeout: 3000, maxBuffer: 1024 * 1024 });
-    const processes = stdout.trim().split('\n').filter(Boolean).map(line => {
-      const [pid, ppid, pgid, state] = line.trim().split(/\s+/); return { pid: Number(pid), ppid: Number(ppid), pgid: Number(pgid), state };
-    });
+    const processes = await teardownProcessSnapshot(execFile);
     const group = processes.filter(row => row.pgid === child.pid);
     const remaining = processes.find(row => row.pid === acknowledged.descendant);
     if (remaining) {
