@@ -152,4 +152,3 @@ def capture(name,command,env,maxSeconds=60):
  try:js(name+'-receipt-private.json',result,retention)
  except Exception as exc:result['partialOutputRetentionConfirmed']=False;result['retentionErrors'].append('receipt:'+type(exc).__name__)
  return result,output
-
