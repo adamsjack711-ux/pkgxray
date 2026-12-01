@@ -549,7 +549,7 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
   const evidence = { packageName: path.basename(root), ecosystem: "Rust/Go", sourceFiles, sourceCoverage };
   const report = auditEvidence(evidence,{textOnlySourceFiles:cargoTargets});
   for (const match of rustSourceSignals.matches) {
-    const fileText=match.sourceKind==="stdlib-file-text";
+    const fileText=match.sourceKind==="stdlib-file-text",environmentValue=match.sourceKind==="stdlib-environment-value";
     if(match.sinkKind){
       const sink=match.sinkKind;
       const category=sink==="stdout"?(fileText?"rust-file-stdout":"rust-environment-stdout"):sink==="file-write-request"?"rust-source-file-write-request":"rust-source-command-argument-launch-request";
@@ -557,10 +557,11 @@ async function scanRustGo(projectPathOrManifest, options = {}) {
       report.findings.push({severity:"medium",category,file:match.file,line:match.line,index:match.index,
         sourceOriginKind:match.sourceKind,sinkKind:sink,
         ...(fileText?{pathnameSha256:match.pathnameSha256}:{}),
+        ...(environmentValue?{environmentNameSha256:match.environmentNameSha256}:{}),
         ...(match.destinationPathnameSha256?{destinationPathnameSha256:match.destinationPathnameSha256}:{}),
-        ...(match.programSha256?{programSha256:match.programSha256,launchKind:match.launchKind}:{}),
+        ...(match.launchKind?{launchKind:match.launchKind,programIdentityResolved:match.programIdentityResolved,...(match.programSha256?{programSha256:match.programSha256}:{})}:{}),
         ...(match.declaredSourceRole?{declaredSourceRole:match.declaredSourceRole,sourceSHA256:match.sourceSHA256,manifestSHA256:match.manifestSHA256}:{}),
-        snippet:(fileText?"Standard-library file text":"Whole environment snapshot")+" linked through supported typed control/call flow to "+description,
+        snippet:(fileText?"Standard-library file text":environmentValue?"One standard-library environment value":"Whole environment snapshot")+" linked through supported typed control/call flow to "+description,
         rationale:"The supported bounded whole-file Rust subset conditionally links a source value to "+description+" under ordinary standard-library bindings. All supported syntactic arms and local bodies are type/ownership checked; only feasible abstract entrypoint paths emit facts. This does not establish valid compilation, build/feature selection, actual invocation, physical file identity, IO success, executable resolution, shell interpretation, network delivery, sensitivity or malicious intent. String clear/overwrite kills the output relationship without certifying memory erasure. Native behavior and the full dependency graph remain unmodeled."+(match.declaredSourceRole?" Exact original manifest/source hashes bind the declared source-role candidate; declaration does not certify selection or execution.":"")});
       continue;
     }

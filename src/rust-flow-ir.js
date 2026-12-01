@@ -9,8 +9,16 @@ function tokenize(text){
  const emit=(kind,value,index=at,startLine=line)=>{if(out.length>=LIMITS.maxTokens)fail("token-budget");out.push({kind,value,index,line:startLine});};
  while(at<text.length){const c=text[at];
   if(/[ \t\r\n]/.test(c)){if(c==="\n")line++;at++;continue;}
-  if(text.startsWith("//",at)){if(["/","!"].includes(text[at+2]))fail("documentation-comment");at+=2;while(at<text.length&&text[at]!=="\n")at++;continue;}
-  if(text.startsWith("/*",at)){if(["*","!"].includes(text[at+2]))fail("documentation-comment");at+=2;let depth=1;while(at<text.length&&depth){if(text.startsWith("/*",at)){if(++depth>LIMITS.maxCommentDepth)fail("comment-budget");at+=2;}else if(text.startsWith("*/",at)){depth--;at+=2;}else{if(text[at]==="\n")line++;at++;}}if(depth)fail("unsupported-comment");continue;}
+  if(text.startsWith("//",at)){
+   const start=at,startLine=line,doc=text[at+2]==="!"?"inner":text.startsWith("///",at)&&text[at+3]!=="/"?"outer":null;
+   at+=2;while(at<text.length&&text[at]!=="\n"){if(doc&&text[at]==="\r"&&text[at+1]!=="\n")fail("unsupported-doc-comment");at++;}
+   if(doc)emit("doc",doc,start,startLine);continue;
+  }
+  if(text.startsWith("/*",at)){
+   const start=at,startLine=line,doc=text[at+2]==="!"?"inner":text[at+2]==="*"&&!["*","/"].includes(text[at+3])?"outer":null;
+   at+=2;let depth=1;while(at<text.length&&depth){if(text.startsWith("/*",at)){if(++depth>LIMITS.maxCommentDepth)fail("comment-budget");at+=2;}else if(text.startsWith("*/",at)){depth--;at+=2;}else{if(doc&&text[at]==="\r"&&text[at+1]!=="\n")fail("unsupported-doc-comment");if(text[at]==="\n")line++;at++;}}
+   if(depth)fail("unsupported-comment");if(doc)emit("doc",doc,start,startLine);continue;
+  }
   if(c==='"'){const start=at++,startLine=line;let value="",closed=false;while(at<text.length){const ch=text[at++];if(ch==='"'){closed=true;break;}if(ch==="\\"){const escape=text[at++],map={'"':'"',"\\":"\\",n:"\n",r:"\r",t:"\t"};if(!Object.hasOwn(map,escape))fail("unsupported-string");value+=map[escape];}else{if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)fail("unsupported-string");value+=ch;}}if(!closed)fail("unsupported-string");emit("string",value,start,startLine);continue;}
   if(/[A-Za-z_]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!"))at++;emit("id",text.slice(start,at),start);continue;}
   const two=text.slice(at,at+2);if(["::","->","==","!=","&&","||"].includes(two)){emit("punct",two);at+=2;continue;}
@@ -20,7 +28,7 @@ function tokenize(text){
  return out;
 }
 function parseRustUnit(text,{allowProcMacro=false}={}){
- const tokens=tokenize(text),functions=new Map();let at=0,nextBinding=0,statements=0,externProc=false,currentMacroInput,blockDepth=0;
+ const tokens=tokenize(text),functions=new Map(),imports=new Map();let at=0,nextBinding=0,statements=0,externProc=false,currentMacroInput,blockDepth=0;
  const scopes=[],scopeBindings=[];
  const peek=()=>tokens[at],take=value=>{if(symbol()!==value||peek()?.kind==="string")fail("unsupported-syntax");return tokens[at++];};
  const symbol=()=>peek()?.kind==="string"?undefined:peek()?.value;
@@ -29,8 +37,39 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
  const location=t=>({index:t.index,line:t.line});
  const statement=()=>{if(++statements>LIMITS.maxStatements)fail("statement-budget");};
  const lookup=n=>{for(let k=scopes.length-1;k>=0;k--)if(scopes[k].has(n))return scopes[k].get(n);return null;};
- const declare=(n,type,mutable=false)=>{if(currentMacroInput===n)fail("macro-input-shadow");const binding={id:++nextBinding,name:n,type,mutable};scopes.at(-1).set(n,binding);scopeBindings.at(-1).push(binding);return binding;};
- function type(){if(symbol()==="bool"&&peek()?.kind==="id"){at++;return "bool";}if(symbol()==="("){seq(["(",")"]);return "unit";}seq(["::"]);const first=name();take("::");const second=name();if(first==="proc_macro"&&second==="TokenStream")return "macro-input";if(first==="std"&&second==="string"){seq(["::","String"]);return "String";}fail("unsupported-type");}
+ const declare=(n,type,mutable=false)=>{if(imports.has(n))fail("shadowed-import");if(currentMacroInput===n)fail("macro-input-shadow");const binding={id:++nextBinding,name:n,type,mutable};scopes.at(-1).set(n,binding);scopeBindings.at(-1).push(binding);return binding;};
+ const importable=new Set(["std","std::env","std::fs","std::process","std::ffi","std::string","std::vec","std::env::vars","std::env::vars_os","std::env::var_os","std::fs::read_to_string","std::fs::write","std::process::Command","std::ffi::OsString","std::string::String","std::vec::Vec","std::println","std::format"]);
+ function pathNames(){const parts=[name()];while(symbol()==="::"&&tokens[at+1]?.value!=="<"){at++;parts.push(name());}return parts;}
+ function canonicalPath(){const absolute=symbol()==="::";if(absolute)at++;const parts=pathNames();if(absolute)return parts.join("::");const root=imports.get(parts[0]);if(!root)fail("unresolved-import-path");return [root,...parts.slice(1)].join("::");}
+ function useTree(prefix=[],depth=0){
+  if(depth>LIMITS.maxExpressionDepth)fail("import-budget");
+  if(symbol()==="{"){at++;while(symbol()!=="}"){useTree(prefix,depth+1);if(symbol()!==",")break;at++;}take("}");return;}
+  let parts=[...prefix];
+  if(symbol()==="self"){at++;if(!parts.length)fail("unsupported-import");}
+  else {parts.push(name());while(symbol()==="::"){at++;if(symbol()==="{"){useTree(parts,depth+1);return;}parts.push(name());}}
+  let alias=parts.at(-1);if(symbol()==="as"){at++;alias=name();}
+  const target=parts.join("::");statement();
+  if(!importable.has(target)||alias==="std"||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
+ }
+ function importItem(){take("use");if(symbol()==="::")at++;useTree();take(";");}
+ function inertAttributes(innerAllowed=false){
+  let outerSeen=false;
+  while(symbol()==="#"||peek()?.kind==="doc"){
+   if(peek()?.kind==="doc"){if(peek().value==="inner"&&(!innerAllowed||outerSeen))fail("unsupported-attribute-position");if(peek().value==="outer")outerSeen=true;at++;statement();continue;}
+   // Preserve exact procedural macro handling below.
+   if(tokens[at+2]?.value==="proc_macro")return;
+   take("#");if(symbol()==="!"){if(!innerAllowed||outerSeen)fail("unsupported-attribute-position");at++;}else outerSeen=true;take("[");const attribute=name();
+   if(["allow","warn","deny","forbid"].includes(attribute)){
+    take("(");if(symbol()===")")fail("unsupported-lint-attribute");
+    while(true){pathNames();if(symbol()!==",")break;at++;if(symbol()===")")break;}take(")");
+   }else if(attribute==="doc"){
+    if(symbol()==="="){at++;if(peek()?.kind!=="string")fail("unsupported-doc-attribute");at++;}
+    else {seq(["(","hidden",")"]);}
+   }else fail("unsupported-attribute");
+   take("]");statement();
+  }
+ }
+ function type(){if(symbol()==="bool"&&peek()?.kind==="id"){at++;return "bool";}if(symbol()==="("){seq(["(",")"]);return "unit";}const path=canonicalPath();if(path==="proc_macro::TokenStream")return "macro-input";if(path==="std::string::String")return "String";if(path==="std::ffi::OsString")return "OsString";fail("unsupported-type");}
  function args(depth){take("(");const values=[];if(symbol()!==")")while(true){values.push(expression(depth+1));if(symbol()!==",")break;at++;if(symbol()===")")break;}take(")");return values;}
  function prefix(depth){
   if(depth>LIMITS.maxExpressionDepth)fail("expression-budget");const t=peek();if(!t)fail("unsupported-expression");
@@ -40,8 +79,8 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   if(t.value==="("){at++;if(symbol()===")"){at++;return{kind:"literal",type:"unit",value:null,...location(t)};}const value=expression(depth+1);take(")");value.parenthesized=true;return value;}
   if(t.value==="if"){at++;const condition=expression(depth+1),then=block(depth+1);let otherwise=null;if(symbol()==="else"){at++;otherwise=symbol()==="if"?{statements:[],tail:prefix(depth+1),bindings:[]}:block(depth+1);}return{kind:"if",condition,then,otherwise,...location(t)};}
   if(t.value==="{")return{kind:"block",block:block(depth+1),...location(t)};
-  if(t.value==="::"){
-   at++;const path=[name()];while(symbol()==="::"){at++;path.push(name());}
+  if(t.value==="::"||imports.has(t.value)){
+   const canonical=canonicalPath(),path=canonical.split("::");
    if(path[0]!=="std")fail("unsupported-path-call");
    if(symbol()==="!"){at++;if(path.length!==2||!["println","format"].includes(path[1]))fail("unsupported-macro");take("(");if(peek()?.kind!=="string")fail("unsupported-format");const format=tokens[at++].value;take(",");const value=expression(depth+1);if(symbol()===",")at++;take(")");return{kind:"format",output:path[1]==="println",format,value,...location(t)};}
    return{kind:"stdcall",path:path.join("::"),args:args(depth),...location(t)};
@@ -50,7 +89,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   if(symbol()==="("){if(binding)fail("unsupported-function-pointer");return{kind:"call",name:n,args:args(depth),...location(t)};}
   if(!binding)fail("unresolved-binding");return{kind:"var",binding,...location(t)};
  }
- function postfix(depth){let value=prefix(depth);while(symbol()==="."){take(".");const t=peek(),method=name();let generic=false;if(symbol()==="::"){seq(["::","<","::","std","::","vec","::","Vec","<","_",">",">"]);generic=true;}value={kind:"method",receiver:value,method,generic,args:args(depth),...location(t)};}return value;}
+ function postfix(depth){let value=prefix(depth);while(symbol()==="."){take(".");const t=peek(),method=name();let generic=false;if(symbol()==="::"){seq(["::","<"]);if(canonicalPath()!=="std::vec::Vec")fail("unsupported-generics");seq(["<","_",">",">"]);generic=true;}value={kind:"method",receiver:value,method,generic,args:args(depth),...location(t)};}return value;}
  function expression(depth=0,min=0){let left=postfix(depth);const precedence={"||":1,"&&":2,"==":3,"!=":3};while(precedence[symbol()]>min){const t=tokens[at++];if(["==","!="].includes(t.value)&&left.kind==="binary"&&["==","!="].includes(left.op)&&!left.parenthesized)fail("chained-comparison");const right=expression(depth+1,precedence[t.value]);left={kind:"binary",op:t.value,left,right,...location(t)};}return left;}
  function block(depth=0){
   if(++blockDepth>LIMITS.maxBlockDepth)fail("block-budget");take("{");scopes.push(new Map());scopeBindings.push([]);const items=[];let tail=null;
@@ -63,16 +102,19 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   }
   take("}");scopes.pop();const bindings=scopeBindings.pop();blockDepth--;return{statements:items,tail,bindings};
  }
+ inertAttributes(true);
  if(symbol()==="extern"){if(!allowProcMacro)fail("unsupported-extern");seq(["extern","crate","proc_macro",";"]);externProc=true;}
  while(at<tokens.length){
+  inertAttributes(false);
+  if(symbol()==="use"){if(functions.size)fail("unsupported-import-position");importItem();continue;}
   if(functions.size>=LIMITS.maxFunctions)fail("function-budget");let macro=false;
   if(symbol()==="#"){if(!allowProcMacro||!externProc)fail("unsupported-attribute");seq(["#","[","proc_macro","]","pub"]);macro=true;}
-  seq(["fn"]);const n=name();if(functions.has(n)||["std","proc_macro"].includes(n))fail("duplicate-function");
+  seq(["fn"]);const n=name();if(functions.has(n)||imports.has(n)||["std","proc_macro"].includes(n))fail("duplicate-function");
   take("(");scopes.push(new Map());scopeBindings.push([]);const parameters=[];currentMacroInput=null;
   if(symbol()!==")")while(true){const p=name();if(scopes.at(-1).has(p))fail("duplicate-parameter");take(":");const annotated=type();parameters.push(declare(p,annotated));if(symbol()!==",")break;at++;if(symbol()===")")break;}
   take(")");let returns="unit";if(symbol()==="->"){at++;returns=type();}
   if(macro){if(parameters.length!==1||["std","proc_macro",n].includes(parameters[0]?.name)||parameters[0].type!=="macro-input"||returns!=="macro-input")fail("unsupported-macro-signature");currentMacroInput=parameters[0].name;}
-  else if(parameters.some(p=>!["String","bool","unit"].includes(p.type))||!["String","bool","unit"].includes(returns))fail("unsupported-helper-type");
+  else if(parameters.some(p=>!["String","OsString","bool","unit"].includes(p.type))||!["String","OsString","bool","unit"].includes(returns))fail("unsupported-helper-type");
   if(n==="main"&&(parameters.length||returns!=="unit"||macro))fail("unsupported-main");
   const body=block();currentMacroInput=null;scopes.pop();scopeBindings.pop();functions.set(n,{name:n,parameters,returns,body,macro});
  }

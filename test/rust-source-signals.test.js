@@ -31,8 +31,8 @@ test("whole-file syntax, control flow, shadowing and mutations abstain",()=>{
 bound.replace("::std::println", "drop(snapshot); ::std::println"),
  direct.replace("::std::println", "macro_rules! println { () => {} } ::std::println")])assert.ok(!matched(source),source);
 });
-test("strings, documentation, dormant examples and malformed comments do not manufacture linkage",()=>{
- for(const source of ["// "+direct,"/* "+direct+" */",`fn main() { let example = ${JSON.stringify(direct)}; }`,"/// documented example\n"+direct,"//! example\n"+direct,"/** documented */\n"+direct,"/*! crate docs */\n"+direct,"/* unterminated "+direct,
+test("strings, dormant documented examples and malformed comments do not manufacture linkage",()=>{
+ for(const source of ["// "+direct,"/* "+direct+" */",`fn main() { let example = ${JSON.stringify(direct)}; }`,"/* unterminated "+direct,
  direct.replace('"{:?}"', 'r"{:?}"'),direct.replace('"{:?}"','"\\x7b:?}"'),"\ufeff"+direct,direct+"\0"]){assert.ok(!matched(source),source);}
  for(const file of ["docs/main.rs","examples/main.rs","test/main.rs","testdata/main.rs",".hidden/main.rs","readme.md"]){
   assert.equal(inspectRustSource(file,direct).status,"excluded",file);

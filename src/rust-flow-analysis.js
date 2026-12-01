@@ -64,7 +64,7 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
   if(node.kind==="format"){
    if(!["{}","{:?}"].includes(node.format))fail("unsupported-format");const rows=[];
    for(const row of expr(node.value,state,"borrow",depth+1)){
-    if(row.exit)fail("unsupported-format-return");const v=row.value;if(!["str","String","env-vector-os","env-vector-text"].includes(v.type)||(v.type.startsWith("env-vector-")&&node.format!=="{:?}"))fail("unsupported-format-type");
+    if(row.exit)fail("unsupported-format-return");const v=row.value;if(!["str","String","OsString","env-vector-os","env-vector-text"].includes(v.type)||((v.type.startsWith("env-vector-")||v.type==="OsString")&&node.format!=="{:?}"))fail("unsupported-format-type");
     if(node.output){emit(v,node,"stdout");rows.push({state:row.state,value:unit()});}
     else rows.push({state:row.state,value:val("String",{origins:v.origins,...(typeof v.text==="string"&&node.format==="{}"?{text:v.text}:{})})});
    }return rows;
@@ -73,11 +73,12 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
    const rows=[];for(const row of evaluateArgs(node.args,state,depth+1)){
     const args=row.values;let value;
     if(["std::env::vars_os","std::env::vars"].includes(node.path)){if(args.length)fail("invalid-arguments");value=val(node.path.endsWith("vars_os")?"env-iterator-os":"env-iterator-text",{origins:[{sourceKind:"stdlib-whole-environment"}]});}
-    else if(node.path==="std::env::var_os"){if(args.length!==1)fail("invalid-arguments");pathLiteral(args[0]);value=val("env-option",{atom:++nextAtom});}
+    else if(node.path==="std::env::var_os"){if(args.length!==1)fail("invalid-arguments");pathLiteral(args[0]);if(args[0].text.includes("="))fail("invalid-environment-key");value=val("env-option",{atom:++nextAtom,origins:[{sourceKind:"stdlib-environment-value",environmentNameSha256:hash(args[0].text)}]});}
     else if(node.path==="std::fs::read_to_string"){if(args.length!==1)fail("invalid-arguments");value=val("file-result",{origins:[{sourceKind:"stdlib-file-text",pathnameSha256:pathLiteral(args[0])}]});}
     else if(node.path==="std::string::String::from"){if(args.length!==1||!["str","String"].includes(args[0].type))fail("invalid-string-conversion");value={...copy(args[0]),type:"String"};}
+    else if(node.path==="std::ffi::OsString::from"){if(args.length!==1||!["str","String","OsString"].includes(args[0].type))fail("invalid-os-string-conversion");value={...copy(args[0]),type:"OsString"};}
     else if(node.path==="std::fs::write"){if(args.length!==2||!["str","String"].includes(args[1].type))fail("invalid-write-arguments");emit(args[1],node,"file-write-request",{destinationPathnameSha256:pathLiteral(args[0])});value=val("result-unit");}
-    else if(node.path==="std::process::Command::new"){if(args.length!==1)fail("invalid-command-arguments");value=val("command",{programSha256:pathLiteral(args[0]),arguments:[]});}
+    else if(node.path==="std::process::Command::new"){if(args.length!==1||!["str","String","OsString"].includes(args[0].type))fail("invalid-command-arguments");const literal=args[0].type==="str";value=val("command",{programIdentityResolved:false,...(literal?{programSha256:pathLiteral(args[0])}:{}),arguments:[]});}
     else fail("unknown-stdlib-call");rows.push({state:row.state,value});
    }return cap(rows);
   }
@@ -101,7 +102,7 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
  function receiverRoot(node){return node.kind==="var"?node.binding.id:node.kind==="method"?receiverRoot(node.receiver):undefined;}
  function method(node,state,depth){
   const mutate=["clear","push_str","arg","status","spawn","output"].includes(node.method),rows=[];
-  for(const receiver of expr(node.receiver,state,mutate?"mutable":node.method==="is_some"?"borrow":"move",depth+1)){
+  for(const receiver of expr(node.receiver,state,mutate?"mutable":["is_some","is_none"].includes(node.method)?"borrow":"move",depth+1)){
    if(receiver.exit)fail("unsupported-receiver-return");const v=receiver.value;
    const rootId=receiverRoot(node.receiver);if(mutate&&rootId!==undefined&&node.args.some(arg=>references(arg,rootId)))fail("overlapping-mutable-receiver");
    if(node.generic&&!(node.method==="collect"&&["env-iterator-os","env-iterator-text"].includes(v.type)))fail("unsupported-generics");
@@ -110,7 +111,11 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
     if(node.method==="collect"&&node.generic&&["env-iterator-os","env-iterator-text"].includes(v.type)&&!args.length)value=val(v.type.replace("iterator","vector"),{origins:v.origins});
     else if(["unwrap","expect"].includes(node.method)&&["file-result","result-unit","result-process-status","result-process-spawn","result-process-output"].includes(v.type)){
      if(args.length!==(node.method==="expect"?1:0)||(args.length&&args[0].type!=="str"))fail("invalid-result-arguments");value=v.type==="file-result"?val("String",{origins:v.origins}):v.type==="result-unit"?unit():val(v.type.replace("result-",""));
-    }else if(node.method==="is_some"&&v.type==="env-option"&&!args.length)value=val("bool",{atom:v.atom});
+    }else if(["unwrap","expect"].includes(node.method)&&v.type==="env-option"){
+     if(args.length!==(node.method==="expect"?1:0)||(args.length&&args[0].type!=="str"))fail("invalid-option-arguments");
+     if(!validation){if(row.state.guards.get(v.atom)===false)continue;row.state.guards.set(v.atom,true);}
+     value=val("OsString",{origins:v.origins});
+    }else if(["is_some","is_none"].includes(node.method)&&v.type==="env-option"&&!args.length)value=val("bool",{atom:v.atom,negated:node.method==="is_none"});
     else if(["clear","push_str"].includes(node.method)&&v.type==="String"){
      const target=mutableTarget(node.receiver,row.state,"String");if(node.method==="clear"){if(args.length)fail("invalid-clear-arguments");target.value=val("String",{text:""});}
      else{if(args.length!==1||args[0].type!=="str")fail("invalid-append-arguments");target.value=copy(v);if(typeof v.text==="string")target.value.text=v.text+args[0].text;}
@@ -119,8 +124,8 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
      let root=node.receiver.kind==="var"?node.receiver.binding.id:v.root;let command;
      if(root!==undefined){const target=row.state.vars.get(root);if(!target||!target.binding.mutable||target.moved||!target.initialized||target.value.type!=="command")fail("invalid-mutable-receiver");command=target.value;}
      else command=v;
-     if(node.method==="arg"){if(args.length!==1||!["str","String"].includes(args[0].type))fail("invalid-command-argument");command.arguments.push(...args[0].origins);value={...copy(command),type:"command-ref",...(root!==undefined?{root}:{})};}
-     else{if(args.length)fail("invalid-launch-arguments");emit({origins:command.arguments},node,"command-argument-launch-request",{programSha256:command.programSha256,launchKind:node.method});value=val("result-process-"+node.method);}
+     if(node.method==="arg"){if(args.length!==1||!["str","String","OsString"].includes(args[0].type))fail("invalid-command-argument");command.arguments.push(...args[0].origins);value={...copy(command),type:"command-ref",...(root!==undefined?{root}:{})};}
+     else{if(args.length)fail("invalid-launch-arguments");emit({origins:command.arguments},node,"command-argument-launch-request",{programIdentityResolved:command.programIdentityResolved,...(command.programSha256?{programSha256:command.programSha256}:{}),launchKind:node.method});value=val("result-process-"+node.method);}
     }else fail("unknown-method");rows.push({state:row.state,value});
    }
   }return cap(rows);

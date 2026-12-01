@@ -454,6 +454,11 @@ physical path identity, read/panic outcomes, valid compilation, selected builds,
 reachability, execution, successful output and secret presence remain unverified.
 All native/full-graph holds and installation restrictions remain.
 
+The following paragraph describes the retained immutable recognizer. The broader
+[typed control/call flow](rust-cfg-flow.md) and its
+[common build-script syntax slice](rust-common-build-script-subset.md) are separate
+additive supported subsets, with their own explicit gaps.
+
 The complete file must contain only the supported `main` and comments. Imports,
 attributes, modules, other functions, mutation, references/borrowing syntax,
 control flow, unknown calls/macros, other types and format strings abstain.

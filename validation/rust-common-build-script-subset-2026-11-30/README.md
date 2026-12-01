@@ -1,0 +1,7 @@
+# Bounded common Rust build-script support
+
+The typed reader now recognizes explicit whitelisted std imports and aliases, inert documentation/lint attributes, Option<OsString> success values, and typed String/OsString program operands. Program origins remain separate from explicit argument origins and child output/control dependence. Program identity is unresolved; literal program hashes identify only operands. Unknown bindings, cfg/derive/macros/types, moves and unsupported whole-file bodies still abstain. All parser/work caps are unchanged.
+
+The six related test files passed88/88 with zero skips; lint and diff checks passed. All committed fixtures are handwritten inert programs, including Option None/panic neighbors, import shadowing and unknown types, dormant code, dynamic program-only origins, unmodeled child stdout, no target IO, exact source-role hashes and keyless original-source Jev/static-policy parity. Installation remains held. Earlier test histories are retained privately.
+
+This changes runtime BUILD and requires a new frozen artifact/platform checks before reserved original controls. The private diagnosis of previously exposed source is development evidence only: no original-case SDK replay, new independent case, accuracy, score, family, release or publication claim follows. Original frozen results are unchanged. Original source, identifiers, archive hashes, routes and labels remain outside Git; reserved original controls remain unopened. This first slice does not make arbitrary complex real build scripts supported.

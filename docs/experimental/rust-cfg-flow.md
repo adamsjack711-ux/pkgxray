@@ -4,8 +4,11 @@ This implementation follows the [prospective frozen design](rust-cfg-design.md).
 It adds connected configuration/source analysis to the existing immutable Rust
 reader. It does not establish a new maturity score, real-world accuracy,
 malicious intent, valid compilation or installation authority. Tests use inert
-source fixtures; no Rust compiler, target code, host credential reads, package
-acquisition, private/reserved corpus or live Jev request is used.
+source fixtures; no Rust compiler, target code, host credential reads or live Jev
+request is used. The later [common build-script slice](rust-common-build-script-subset.md)
+adds explicit std imports, inert attributes and OsString values. Its private
+observations of previously exposed source are development evidence only; committed
+tests remain handwritten inert inputs and new reserved controls remain unopened.
 
 ## Source and role authority
 
@@ -17,8 +20,9 @@ profile. A custom suffix is eligible only with that collector-owned profile.
 Generic `fn main` facts remain untagged even when an unrelated proc-macro role
 exists. The exact supported function-like macro still requires `extern crate
 proc_macro`, its one attribute, the explicit TokenStream signature and input
-passthrough. Other attributes/cfg, macro forms, imports and external crates are
-unmodeled. Declaration does not prove selected build or macro invocation.
+passthrough. Cfg, derive, unknown attributes, other macro forms and external crates are
+unmodeled. The common build-script slice permits only its explicit inert
+attribute and std-import whitelist. Declaration does not prove selected build or macro invocation.
 
 ## Supported language and transfer
 
@@ -32,21 +36,23 @@ for that source unit. Other files' independent static findings remain intact.
 
 Supported statements are immutable/mutable `let`, initialization/assignment,
 blocks, `if`/`else`, explicit return and expressions. Helpers are same-file,
-acyclic, monomorphic functions with explicit owned String, bool or unit parameter
+acyclic, monomorphic functions with explicit owned String/OsString, bool or unit parameter
 and return types. There are no loops, escaping references, generics, closures,
-traits/impls, unsafe, imported aliases or external-library models. Literal string
-references and booleans copy; owned String, file Result, environment iterators,
+traits/impls, unsafe, arbitrary type/import aliases or external-library models. Literal string
+references and booleans copy; owned String/OsString, file Result, environment iterators,
 vectors and Command builders move. Formatting borrows. Runtime/API variants with
 different Rust types remain distinct, including Vars versus VarsOs vectors and
 Command launch result types. Syntactically chained comparison operators and
 quoted tokens pretending to be keywords/punctuation are rejected.
 
-Known sources are absolute standard-library `env::vars`/`vars_os` collected into
+Known sources are exactly resolved standard-library `env::vars`/`vars_os` collected into
 an explicit standard Vec and literal-path `fs::read_to_string`, with exact
 unwrap/expect success handling. Ordinary std bindings are assumed, not compiled
 or authenticated. `env::var_os(literal).is_some()` supplies an unknown guard
 without a host lookup. Repeated tests of the same immutable Option/bool retain
-correlation. Guard copies, negation, boolean-literal equality, lazy `&&`/`||` and
+correlation. Its successful unwrap/expect yields a distinct OsString source value
+and records the Some constraint. Unknown environment contents and availability
+are never read. Guard copies, negation, boolean-literal equality, lazy `&&`/`||` and
 known literal comparisons preserve separate feasible states. Unsupported
 comparisons abstain. There is no taint union after losing branch correlation.
 All syntactic arms still validate even when their flow is pruned as dead.
@@ -63,12 +69,13 @@ into locals/helper arguments.
 Three medium-severity REVIEW-only sink families are supported:
 
 - Standard stdout formatting of source-derived text or debug-formatted complete
-  environment vectors.
+  environment vectors or debug-formatted individual OsString environment values.
 - `fs::write(literal destination, text)` requests with source-derived String or
   literal-reference text. Destination identity is a pathname hash only.
 - Source-derived text passed as an explicit Command `.arg`, then carried into
-  `.status`, `.spawn` or `.output`. Program identity is a literal hash and the
-  launch method is a fixed enum. Unlaunched or reset builders emit no launch
+  `.status`, `.spawn` or `.output`. A literal program operand can have a hash;
+  typed dynamic String/OsString programs have no guessed hash. Executable identity
+  remains unresolved in both cases, and the launch method is a fixed enum. Unlaunched or reset builders emit no launch
   relationship. No executable lookup, shell interpretation, HTTP/network model,
   actual execution or successful delivery is inferred.
 
