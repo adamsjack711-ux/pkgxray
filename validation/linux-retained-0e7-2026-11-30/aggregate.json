@@ -161,7 +161,7 @@
     }
   ],
   "controls": {
-    "unchangedCommand": "node scripts/run-tests.js",
+    "unchangedCommand": "node scripts/validate-retained-scanner-package.js --run --archive <same retained417baa archive> --archive-sha256 417baa524729688a8bf8d220414b0443973a23f0090b421e9cf3abd239ff4416 --source-root <private writable2912 clone> --source-revision 2912fba66cba0b9807ed2899ede1e7c51b8093a3 --source-build-id 0e7ac66419aaef0950e3290244c5ba3aaaf20a480c947e45055ebdbc313c6346 --output <private retained-smoke receipt>",
     "outerSourceReadOnly": true,
     "containerRootReadOnly": true,
     "workspace": "private writable standalone genuine Git clone in executable tmpfs",
@@ -178,11 +178,12 @@
     "minimalEnvironment": true,
     "hostDeadlineSeconds": 180,
     "childWrapperDeadlineSeconds": 140,
-    "unchangedRunnerDeadlineSeconds": 240,
     "combinedPipeCapBytes": 16777216,
     "cleanupDeadlineSeconds": 10,
-    "trustedOfflineIgnoreScriptsFixturesIncluded": true,
-    "trustedLoopbackFixtureServersAllowed": true
+    "retainedHarnessDeadlineSeconds": 120,
+    "actualNpmInstallationFixturesExecuted": false,
+    "actualLoopbackFixtureServersExecuted": false,
+    "retainedFixtureScope": "Inert archives and mocked transports; no installs or network. Bounded trusted tar/permission commands are separately described in limitations."
   },
   "limitations": [
     "The archive was packed once from original18ace. The newer2912 external trusted harness is separate; all209 archived members match both tracked sources.",
