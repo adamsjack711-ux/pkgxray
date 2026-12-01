@@ -8,8 +8,8 @@ const { spawnSync } = require("node:child_process");
 const definitions = [
   { file: "pkgxray-test.yml", id: "pr-core-required", name: "pkgxray PR core required",
     needs: ["provenance-verification", "test", "test-cross-platform", "expanded-surface-packed", "sandbox-linux"] },
-  { file: "release.yml", id: "pr-release-required", name: "pkgxray PR release required",
-    needs: ["validate", "verify-transfer"] }
+  { file: "release-pr.yml", id: "pr-release-required", name: "pkgxray PR release required",
+    needs: ["validate"], outputs: { validation_complete: "true", publish_allowed: "false" } }
 ];
 function job(text, id) {
   const match = new RegExp(`^  ${id}:\\n([\\s\\S]*?)(?=^  [a-z][a-z-]*:|$(?![\\s\\S]))`, "m").exec(text);
@@ -49,9 +49,12 @@ for (const d of definitions) {
     for (const id of needs) {
       const prerequisite = job(text, id);
       assert.doesNotMatch(prerequisite, /continue-on-error:/);
-      if (d.id === "pr-release-required" && id === "validate") {
-        assert.match(prerequisite, /^    if: github.event_name != 'release' \|\| !startsWith\(github.event.release.tag_name, 'action-'\)$/m);
-      } else assert.doesNotMatch(prerequisite, /^    if:/m);
+      assert.doesNotMatch(prerequisite, /^    if:/m);
+      if (d.id === "pr-release-required") {
+        assert.match(prerequisite, /^    uses: \.\/\.github\/workflows\/release-validation\.yml$/m);
+        assert.match(prerequisite, /^      dry_run: true$/m);
+        assert.doesNotMatch(prerequisite, /secrets:|ref:|environment:|steps:/);
+      }
     }
     // Existing fixed matrix dimensions cannot silently become conditional or empty.
     if (d.id === "pr-core-required") {
@@ -66,13 +69,13 @@ for (const d of definitions) {
   }, () => {
     assert.ok(fs.existsSync("/bin/bash"), "POSIX host must provide the workflow bash integration shell");
     const body = job(workflow(d), d.id);
-    const good = Object.fromEntries(d.needs.map(name => [name, { result: "success" }]));
+    const good = Object.fromEntries(d.needs.map(name => [name, { result: "success", outputs: d.outputs || {} }]));
     assert.equal(execute(body, good, true).status, 0);
     assert.equal(execute(body, { ...good, [d.needs[0]]: { result: "skipped" } }, true).status, 1);
   });
   test(`${d.name}: execute actual YAML Node body portably for success and every failed/skip/missing/extra path`, () => {
     const body = job(workflow(d), d.id);
-    const good = Object.fromEntries(d.needs.map(name => [name, { result: "success", outputs: {} }]));
+    const good = Object.fromEntries(d.needs.map(name => [name, { result: "success", outputs: d.outputs || {} }]));
     assert.equal(execute(body, good).status, 0);
     for (const name of d.needs) {
       for (const result of ["skipped", "failure", "cancelled", "pending", "", "SUCCESS", null]) {
@@ -85,21 +88,28 @@ for (const d of definitions) {
     for (const invalid of [null, [], {}, "{", { ...good, unexpected: { result: "success" } }]) {
       assert.equal(execute(body, invalid).status, 1);
     }
+    if (d.outputs) for (const outputs of [{}, { ...d.outputs, validation_complete: "false" },
+      { ...d.outputs, publish_allowed: "true" }, { validation_complete: "true" }]) {
+      assert.equal(execute(body, { validate: { result: "success", outputs } }).status, 1);
+    }
   });
 }
 test("unique gate names and expected-skipped publication jobs stay outside PR release requirements", () => {
   const workflows = fs.readdirSync(path.join(__dirname, "../.github/workflows"))
     .filter(name => name.endsWith(".yml")).map(name => fs.readFileSync(path.join(__dirname, "../.github/workflows", name), "utf8"));
   for (const d of definitions) assert.equal(workflows.join("\n").split(`name: ${d.name}\n`).length - 1, 1);
-  const release = workflow(definitions[1]);
-  assert.doesNotMatch(job(release, "pr-release-required"), /needs:.*\bpublish\b|needs:.*\bverify\b(?!-)/);
+  const pr = workflow(definitions[1]);
+  const release = fs.readFileSync(path.join(__dirname, "../.github/workflows/release.yml"), "utf8");
+  assert.doesNotMatch(release, /^  pull_request:|pr-release-required|name: pkgxray PR release required/m);
+  assert.doesNotMatch(job(pr, "pr-release-required"), /needs:.*\bpublish\b|needs:.*\bverify\b(?!-)/);
   assert.match(job(release, "publish"), /if: github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected/);
   assert.doesNotMatch(job(release, "publish"), /environment:/);
   assert.match(release, /workflow_dispatch:\n    inputs:\n      dry_run:/);
 });
 
 test("required release validation includes website interactions, engine parity and generated-file checks", () => {
-  const validate = job(workflow(definitions[1]), "validate");
+  const shared = fs.readFileSync(path.join(__dirname, "../.github/workflows/release-validation.yml"), "utf8");
+  const validate = job(shared, "validate");
   const step = /      - name: Documentation and website checks\n        run: \|\n([\s\S]*?)(?=      - )/.exec(validate);
   assert.ok(step, "website checks must be an unconditional validation step");
   assert.deepEqual(step[1].trim().split("\n").map(line => line.trim()), [

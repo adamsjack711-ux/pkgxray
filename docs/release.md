@@ -93,7 +93,7 @@ provenance, or review of a protected environment.
 
 ## Release privilege and artifact boundaries
 
-The `validate` job has read-only repository access and no npm credentials or
+The shared `release-validation.yml` pipeline has read-only repository access and no npm credentials or
 OIDC permission. It runs tests and both adversarial baseline gates, packs with
 `--ignore-scripts`, checks the archive, and records its SHA-256. The separate
 `publish` job has no checkout and executes no package scripts. It downloads the
@@ -121,6 +121,15 @@ The verifier also rejects a GitHub release tag that differs from the package
 version, missing or unprotected release-ref context, and an MCP npm descriptor
 pointing at another package version. Lint and
 the packed-runtime smoke check run in the unprivileged validation job.
+
+The PR-only `release-pr.yml` entrypoint and the separate `release.yml` publishing
+entrypoint call the same uncredentialed validation and transfer definition. This
+lets the old publishing workflow ID remain disabled while the PR release check
+runs; the publishing file no longer triggers on PRs. The unique required context
+remains `pkgxray PR release required`. Completion and identity outputs are
+exported only after the shared transfer check. No arbitrary refs/artifacts or
+secrets are accepted by that workflow. This separation is not permission to
+enable publishing or a claim that a hosted run has passed.
 
 The workflow records the digest immediately after its single pack. Before
 uploading, it passes that same archive, digest and checkout revision/build to

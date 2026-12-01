@@ -82,7 +82,9 @@ function job(text, name) {
 
 test("workflow publication requires all independent grants and keeps credentials out of validation", async () => {
   const workflow = await fs.readFile(path.resolve(__dirname, "../.github/workflows/release.yml"), "utf8");
-  const validate = job(workflow, "validate"), publish = job(workflow, "publish");
+  const shared = await fs.readFile(path.resolve(__dirname, "../.github/workflows/release-validation.yml"), "utf8");
+  const validate = job(shared, "validate"), publish = job(workflow, "publish");
+  assert.match(job(workflow, "validate"), /uses: \.\/\.github\/workflows\/release-validation\.yml/);
   const condition = /^    if: (.*)$/m.exec(publish)[1];
   assert.match(condition, /github\.event_name == 'release'/);
   assert.match(condition, /github\.ref_type == 'tag'/);
@@ -98,7 +100,8 @@ test("workflow publication requires all independent grants and keeps credentials
 
 test("the workflow tests the one packed archive before uploading and reuses its digest", async () => {
   const workflow = await fs.readFile(path.resolve(__dirname, "../.github/workflows/release.yml"), "utf8");
-  const validate = job(workflow, "validate"), transfer = job(workflow, "verify-transfer"), publish = job(workflow, "publish");
+  const shared = await fs.readFile(path.resolve(__dirname, "../.github/workflows/release-validation.yml"), "utf8");
+  const validate = job(shared, "validate"), transfer = job(shared, "verify-transfer"), publish = job(workflow, "publish");
   assert.equal((validate.match(/npm pack\b/g) || []).length, 1);
   assert.equal((validate.match(/id: digest\b/g) || []).length, 1);
   const packed = validate.indexOf("npm pack"), pinned = validate.indexOf("id: digest");
