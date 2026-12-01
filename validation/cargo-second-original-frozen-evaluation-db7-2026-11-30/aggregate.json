@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "kind": "frozen-second-original-body-source-fact-sdk-observation",
+  "candidate": {
+    "revision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+    "runtimeBuildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+    "trackedFiles": 1436,
+    "cleanAndUnchangedBeforeAfter": true
+  },
+  "evaluationInfrastructure": {
+    "revision": "5c23bc02694047528943aa330d12978ade3269af",
+    "evaluatorCodeSHA256": "e07b5bb6e1df749dd8a22f46381b5c80b199412901c79e5be830b0b50046a61c",
+    "trackedFiles": 1442,
+    "cleanAndUnchangedBeforeAfter": true,
+    "separatelyReviewedAndPinnedAfterBodyAcquisitionAndPreparation": true,
+    "originalPreparationPayloadUnmodified": true,
+    "explicitIndependentPreparationFreezeAndOrderedContractLinks": true,
+    "runtimeFileParityBeforeAfter": {
+      "files": 186,
+      "byteEqual": true
+    },
+    "doesNotRetroactivelyFreezeHarnessBeforeAcquisition": true
+  },
+  "stageHistory": {
+    "initialAvailability": {
+      "selectedHeadAttempts": 2,
+      "http404": 1,
+      "deadlineWithUnknownHttpStatus": 1,
+      "bodyGets": 0,
+      "redirects": 0,
+      "retries": 0,
+      "deadlineDoesNotEstablishAbsence": true,
+      "candidateRevision": "0fd79953b768d51320ffe11d093fcaee82a19373",
+      "runtimeBuildId": "65c64e2a72028368a6146e563840d717d4225a61f12093ff316eae24bf3b8d01"
+    },
+    "derivedCacheAvailability": {
+      "headAttempts": 1,
+      "http200": 1,
+      "bodyGets": 0,
+      "notCurrentCaseAttestation": true
+    },
+    "opaqueAcquisition": {
+      "bodyGets": 1,
+      "http200": 1,
+      "expectedSHA256Matched": true,
+      "completeUntransformedBody": true,
+      "redirects": 0,
+      "retries": 0,
+      "noBodyParsingOrSDKAtAcquisition": true,
+      "derivedRouteAndHistoricalIdentityLimitationsRetained": true
+    },
+    "preparation": {
+      "controllerLaunches": 2,
+      "v2HelperNotRun": 1,
+      "v2EnvironmentPreflightFailure": true,
+      "v3ActualHelperInvocations": 1,
+      "v3Prepared": 1,
+      "selectedOriginalFiles": 26,
+      "explicitOmissions": 3,
+      "inventoryEntries": 32,
+      "SDKInvocations": 0,
+      "labelReads": 0,
+      "scratchCleaned": true
+    },
+    "sourceAnnotation": {
+      "freshSourceOnlyAIAnnotations": true,
+      "humanAuditClaim": false,
+      "separateLabelAwareDetectorBlindAISemanticReview": true,
+      "bothSealedBeforeSDK": true,
+      "rootLabelsAndSemanticReviewOpaqueDuringSDK": true,
+      "rootExplicitUnsealBoundToAllValidSelectedTerminals": true,
+      "labelsRewrittenAfterSDK": false
+    }
+  },
+  "sdk": {
+    "selected": 1,
+    "results": 1,
+    "validResults": 1,
+    "errors": 0,
+    "notRun": 0,
+    "invoked": 1,
+    "returned": 1,
+    "invocationUnknown": 0,
+    "returnUnknown": 0,
+    "checksumVerified": 1,
+    "packageManifestIdentityMatched": 1,
+    "originalBodyCaptured": 1,
+    "originalFilesCaptured": 26,
+    "overlapFiles": 26,
+    "missingPreparedFiles": 0,
+    "unannotatedFiles": 0,
+    "preparedOmissions": 3,
+    "returnedReportVerdicts": {
+      "block": 0,
+      "review": 1,
+      "safe": 0,
+      "unknown": 0
+    },
+    "validEvaluationVerdicts": {
+      "block": 0,
+      "review": 1,
+      "safe": 0,
+      "unknown": 0
+    },
+    "runIntegrityVerified": true,
+    "retentionComplete": true,
+    "rawResultRetained": true,
+    "workerDirectChildClosed": true,
+    "workerProcessGroupGone": true,
+    "workerExitCode": 0,
+    "scratchEmpty": true,
+    "outerExitCode": 0,
+    "outerTimedOut": false,
+    "outerElapsedSeconds": 3.091
+  },
+  "rootPostTerminalComparison": {
+    "selectedOriginalFilesMechanicallyVerified": 26,
+    "wholeFileHashesAndUTF8RoundtripVerified": true,
+    "citationRecordsVerified": 46,
+    "uniqueCitationSpans": 34,
+    "citationChecksEstablishSupportLocationsNotSemanticTruth": true,
+    "annotationStatusCounts": {
+      "present": 7,
+      "absent": 5,
+      "unresolved": 4
+    },
+    "findingsByCategory": {
+      "unsupported-behavior": 2,
+      "missing-metadata": 2,
+      "native-build-hook": 2,
+      "incomplete-dependency-scan": 1
+    },
+    "buildScriptConfigurationDeclarationAndPresenceReported": true,
+    "rustSourceSignalStatusCounts": {
+      "matched": 0,
+      "analyzed": 0,
+      "abstained": 16,
+      "excluded": 11,
+      "budget": 0
+    },
+    "rustFlowFactsEmitted": 0,
+    "annotatedEnvironmentValueToProcessArgumentRelationshipRecovered": false,
+    "doesNotInferAbsenceFromAbstention": true
+  },
+  "sdkControls": {
+    "networkRequests": 0,
+    "modelRequests": 0,
+    "targetExecution": false,
+    "compilerInvoked": false,
+    "installs": 0,
+    "trustedTarCommands": 2,
+    "trustedPermissionCommands": 1,
+    "deniedAttempts": 0,
+    "unknownBoundaryCounts": 0,
+    "freshPolicyDeniesInstallation": true,
+    "runtimeTuning": false,
+    "newSDKInvocationsDuringCheckpointReview": 0,
+    "newProbesDuringCheckpointReview": 0
+  },
+  "checkpointVerification": {
+    "allowedMetadataReceiptsChecked": 13,
+    "controllerBeforeAndAfterInputPinsOpaqueRehashed": 27,
+    "rawSDKPreparedLabelsAndSemanticReviewOnlyOpaqueHashed": true,
+    "originalSourceDecoded": false,
+    "labelsDecoded": false,
+    "semanticReviewDecoded": false,
+    "preparedPayloadDecoded": false,
+    "rawSDKDecoded": false,
+    "originalCitationAndSourceFactChecksAttributedToRootComparison": true
+  },
+  "exposure": {
+    "reportQuotedCodeExposure": true,
+    "strictUnseen": false,
+    "sourceFactComparisonNowExposedToRoot": true,
+    "newIndependentFamilies": 0,
+    "untouchedHoldoutClaim": false
+  },
+  "claims": {
+    "reviewIsNotTruePositive": true,
+    "maliciousnessEstablished": false,
+    "accuracyComputed": false,
+    "familyCreditAdded": false,
+    "scoresChanged": false,
+    "maturityChanged": false,
+    "published": false,
+    "releaseApproval": false
+  },
+  "privateEvidence": {
+    "independentVerificationReceiptSHA256": "4e74d069a50f1213cca00a218ec900a9c939f105f001c784822a83e3046eac01",
+    "independentVerificationManifestSHA256": "e4aba7e22f78f14d5c25c84d75afa6b26560bd1ab237aafecbf63f3a801861b8",
+    "independentVerificationFiles": 3,
+    "sdkControllerReceiptSHA256": "918ed56b3c4cb597cdb5481df59bdd8afe065bb64f79286579f0ae650feaa98a",
+    "sdkHelperReceiptSHA256": "3416953741f1d36873c385ad910a73e463515a74f8214534eb3b01b46c2f35ea",
+    "postValidUnsealAuthorityReceiptSHA256": "d9f05b08635732c079f5a5fe7faf721a184dd1937b8e8fb7709c58d8f7ce1b2d",
+    "rootMechanicalComparisonReceiptSHA256": "362f5f453b7de5168cd6db3e4874bae3d4f7e591765e8e9e3b8ccbc74a2e888a"
+  },
+  "limitations": [
+    "One selected report-associated original body, with prior quoted-report-code exposure; not a representative or untouched corpus.",
+    "Checksum and manifest identity checks bind this evaluation input; they do not independently establish incident-original provenance or a whole-program maliciousness judgment.",
+    "Fresh AI annotations and a separate label-aware detector-blind AI semantic review were sealed before SDK. Citation hash/range checks establish support locations, not semantic truth or a human audit.",
+    "REVIEW is an operational report verdict, not a true positive. Configuration/build-script findings do not establish recovered Rust flow behavior.",
+    "All 16 Rust files explicitly abstained; zero matched/analyzed Rust facts were emitted, including the annotated environment-value to process-argument relationship. Abstention does not prove absence or harmlessness.",
+    "The scanner candidate was pinned separately from the later reviewed evaluation harness/provenance-link stage. No claim retroactively moves that harness freeze before acquisition or preparation.",
+    "Original identities, URLs, original artifact/file/payload hashes, source text, labels, raw SDK reports and private paths are omitted from public metadata.",
+    "No accuracy, independent family, maturity/score, publisher authentication, OS sandbox certification or complete-release approval follows."
+  ]
+}
