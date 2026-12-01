@@ -178,6 +178,13 @@ async function groupGone(pid, deadline) {
     await new Promise(resolve => setTimeout(resolve, 20));
   }
 }
+async function terminateOwnedGroup(pid) {
+  if (!Number.isSafeInteger(pid) || pid <= 0) return true;
+  // close can occur while a descendant with ignored stdio remains in our group.
+  try { process.kill(-pid, 0); } catch (error) { return error.code === 'ESRCH'; }
+  try { process.kill(-pid, 'SIGKILL'); } catch (error) { return error.code === 'ESRCH'; }
+  return groupGone(pid, Date.now() + 5000);
+}
 async function runWorker(args, env, deadline) {
   left(deadline); return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -193,7 +200,7 @@ async function runWorker(args, env, deadline) {
     child.on('error', () => stop('EVAL_CHILD'));
     child.on('close', async (code, signal) => {
       clearTimeout(timer);
-      const capture = { stdout: Buffer.concat(chunks.stdout), stderr: Buffer.concat(chunks.stderr), code, signal, directChildClosed: true, processGroupGone: await groupGone(child.pid, Date.now() + 5000) };
+      const capture = { stdout: Buffer.concat(chunks.stdout), stderr: Buffer.concat(chunks.stderr), code, signal, directChildClosed: true, processGroupGone: await terminateOwnedGroup(child.pid) };
       if (!capture.processGroupGone) failure ||= 'EVAL_TEARDOWN';
       try {
         if (failure || code !== 0) throw Object.assign(new Error('EVAL_CHILD'), { code: failure || (/^EVAL_[A-Z_]+\n$/.test(capture.stderr.toString()) ? capture.stderr.toString().trim() : 'EVAL_CHILD') });

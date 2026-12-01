@@ -176,3 +176,19 @@ test('failed raw-output publication preserves complete scratch report and marks 
   let result; try { result = await evaluate(await f.options()); } finally { mocked.mock.restore(); }
   const receipt = JSON.parse(await fs.readFile(f.contract.receiptPath)), row = receipt.rows[0]; assert.equal(result.validResults, 0); assert.equal(result.sdkReturned, 1); assert.equal(row.workspacePreserved, true); assert.equal(row.retentionComplete, false); assert.equal(row.rawRetentionStatus, 'failed-or-unknown'); assert.equal(JSON.parse(await fs.readFile(path.join(row.preservedWorkspace, 'raw-result.json'))).report.verdict, 'review'); assert.equal((await fs.stat(path.join(row.preservedWorkspace, 'raw-ready.json'))).isFile(), true); await assert.rejects(fs.lstat(f.cases[0].resultPath), { code: 'ENOENT' });
 });
+test('a closed worker with an ignored-stdio descendant actively kills its owned group or reports fatal teardown uncertainty', { skip: !posix }, async t => {
+  const f = await fixture(t), driver = path.join(f.directory, 'closed-owner.cjs'), marker = path.join(f.directory, 'owned-pids.json');
+  const row = { status: 'result', error: null, sdkInvoked: false, sdkReturned: false, originalArchiveVerified: false, identityMatched: false, originalSourceFilesCaptured: 0, overlapFiles: 0, missingPreparedFiles: 0, unannotatedFiles: 0, preparedOmissions: 0, rustMatched: null, rustAnalyzed: null, rustAbstained: null, rustBudget: null, verdict: 'unknown', rawResultReady: false };
+  await fs.writeFile(driver, `const child=require('node:child_process').spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'});child.unref();require('node:fs').writeFileSync(${JSON.stringify(marker)},JSON.stringify({owner:process.pid,descendant:child.pid}));process.stdout.write(${JSON.stringify(JSON.stringify(row))});`, { mode: 0o600 });
+  const original = process.kill, signals = [], mocked = t.mock.method(process, 'kill', (pid, signal) => { signals.push({ pid, signal }); return original(pid, signal); }); let result, failure;
+  try { result = await runWorker([driver], { PATH: '/usr/bin:/bin' }, Date.now() + 2000); } catch (error) { failure = error; } finally { mocked.mock.restore(); }
+  const pids = JSON.parse(await fs.readFile(marker));
+  try {
+    assert.ok(signals.some(s => s.pid === -pids.owner && s.signal === 'SIGKILL'));
+    if (failure) { assert.equal(failure.code, 'EVAL_TEARDOWN'); assert.equal(failure.workerCapture.processGroupGone, false); }
+    else { assert.equal(result.workerCapture.processGroupGone, true); assert.throws(() => process.kill(pids.descendant, 0), e => e.code === 'ESRCH'); }
+    // Some hosts leave a killed orphan as a zombie until PID1 reaps it: this is
+    // an honest fatal-unknown terminal, never a successful teardown claim.
+    try { process.kill(pids.descendant, 0); const state = (await execFile('/bin/ps', ['-o', 'stat=', '-p', String(pids.descendant)])).stdout.trim(); assert.ok(failure && state.startsWith('Z'), state); } catch (error) { if (error.code !== 'ESRCH' && error.code !== 1) throw error; }
+  } finally { try { process.kill(pids.descendant, 'SIGKILL'); } catch {} }
+});

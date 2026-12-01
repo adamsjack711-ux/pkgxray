@@ -130,7 +130,9 @@ freeze. The caller must separately approve all metadata hashes; this API does no
 supply approval or publisher authentication.
 
 Worker shutdown now retains capped partial stdout/stderr after child close and
-checks disappearance of its owned process group within five seconds. Case raw
+checks disappearance of its owned process group within five seconds. After a
+closed worker, a still-live owned group is explicitly killed before that wait;
+already-gone groups are never signaled again. Case raw
 report recovery uses a fresh 30-second retention window after reap, separate from
 the execution deadline. Complete returned reports are saved before parsing or
 subsequent validation. Retention or teardown uncertainty preserves the owned

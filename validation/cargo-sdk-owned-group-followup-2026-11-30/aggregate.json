@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "generic-evaluator-owned-group-followup",
+  "parentInfrastructureCommit": "72fa9b8c88c184892ddbb9dc1f3811e357c52e2d",
+  "runtimeBuildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "runtimeChanged": false,
+  "focusedTests": 23,
+  "passed": 23,
+  "failed": 0,
+  "skipped": 0,
+  "lintExitCode": 0,
+  "diffCheckExitCode": 0,
+  "newRegression": "An owned inert worker spawns a same-group ignored-stdio descendant and exits normally; parent explicitly signals only a still-live group and confirms disappearance, or returns fatal unknown without claiming success.",
+  "priorInheritedPipeTimeoutTestRetained": true,
+  "sourcePins": [
+    {
+      "path": "scripts/evaluate-labelled-cargo-input.js",
+      "sha256": "e07b5bb6e1df749dd8a22f46381b5c80b199412901c79e5be830b0b50046a61c"
+    },
+    {
+      "path": "test/evaluate-labelled-cargo-input.test.js",
+      "sha256": "42ce42671953e979d4e49977c1efc8eb717369bf69db5ba78cfd815029b4dc75"
+    },
+    {
+      "path": "docs/experimental/labelled-cargo-sdk-evaluation.md",
+      "sha256": "e4f80b60a62d217f41f5a78c70ddbf8faf741c0dd0e0854054011ab8b5ce0cd7"
+    }
+  ],
+  "originalSourcesOpened": false,
+  "originalLabelsRead": false,
+  "originalSDKRuns": 0,
+  "scoresChanged": false,
+  "accuracyClaim": false,
+  "priorCheckpointUnchanged": true,
+  "privateEvidence": {
+    "receiptSHA256": "f48323dc9f96b2a1396dffed4fb6fcf612453fa70a60a1b1de3ed45233d9921f",
+    "manifestSHA256": "0a50c7585eb197d6d8697688bdfafd1bccf69d63c6a48afbd73fbf035067524a",
+    "retainedFiles": 3
+  }
+}
