@@ -39,6 +39,36 @@ function stdioTarget(mode) {
   return { command: process.execPath, args: [FIXTURE, ...(mode ? [mode] : [])] };
 }
 
+// libuv deliberately does not close Windows fd 0-2 via fs.closeSync, and
+// net.Socket's pipe handle duplicates those standard handles. Use a real fd 3
+// input pipe to test broken writes on every OS, without mocking I/O or errors.
+// The unchanged client implementation sees its normal child.stdin interface.
+// https://github.com/nodejs/node/blob/v22.23.5/deps/uv/src/win/fs.c#L633-L636
+// https://github.com/nodejs/node/blob/v22.23.5/deps/uv/src/win/pipe.c#L2263-L2280
+function clientWithClosableInputPipe() {
+  const filename = path.resolve(__dirname, "../src/mcp-client.js");
+  const load = require("node:module").createRequire(filename);
+  const childProcess = require("node:child_process");
+  const module = { exports: {} };
+  const compile = require("node:vm").compileFunction;
+  const entry = compile(fs.readFileSync(filename, "utf8"),
+    ["exports", "require", "module", "__filename", "__dirname"], { filename });
+  const spawn = (command, args, options) => {
+    assert.equal(command, process.execPath);
+    assert.deepEqual(args.slice(0, 2), [FIXTURE, "close-stdin"]);
+    assert.equal(args.length, 3);
+    assert.deepEqual(options.stdio, ["pipe", "pipe", "pipe"]);
+    const child = childProcess.spawn(command, [...args, "3"], {
+      ...options, stdio: ["ignore", "pipe", "pipe", "pipe"]
+    });
+    child.stdin = child.stdio[3];
+    return child;
+  };
+  entry(module.exports, name => name === "node:child_process"
+    ? { ...childProcess, spawn } : load(name), module, filename, path.dirname(filename));
+  return module.exports.enumerateMcpServer;
+}
+
 // ---------------------------------------------------------------------------
 // stdio transport
 // ---------------------------------------------------------------------------
@@ -122,18 +152,24 @@ test("stdio: early exit rejects with the stderr excerpt", async () => {
 test("stdio: closed stdin after initialize rejects with stderr and reaps the child", async t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-closed-stdin-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
-  const pidFile = path.join(directory, "child.pid");
-  await assert.rejects(
-    enumerateMcpServer({ command: process.execPath, args: [FIXTURE, "close-stdin", pidFile] }, { timeoutMs: 2000 }),
-    error => {
-      assert.equal(error.phase, "transport");
-      assert.match(error.message, /exited before enumeration.*fixture: stdin closed on purpose/s);
-      return true;
-    }
-  );
-  const pid = Number(fs.readFileSync(pidFile, "utf8"));
-  assert.ok(Number.isSafeInteger(pid) && pid > 0);
-  assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+  const variants = [["fd3", clientWithClosableInputPipe()]];
+  // POSIX really closes the standard read descriptor; Windows intentionally
+  // keeps it open. Do not call the fd3 case proof of Windows fd0 closure.
+  if (process.platform !== "win32") variants.push(["fd0", enumerateMcpServer]);
+  for (const [label, enumerate] of variants) {
+    const pidFile = path.join(directory, `child-${label}.pid`);
+    await assert.rejects(
+      enumerate({ command: process.execPath, args: [FIXTURE, "close-stdin", pidFile] }, { timeoutMs: 2000 }),
+      error => {
+        assert.equal(error.phase, "transport");
+        assert.match(error.message, /exited before enumeration.*fixture: stdin closed on purpose/s);
+        return true;
+      }
+    );
+    const pid = Number(fs.readFileSync(pidFile, "utf8"));
+    assert.ok(Number.isSafeInteger(pid) && pid > 0);
+    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+  }
 });
 
 test("stdio: output past the cap fails enumeration instead of OOMing", async () => {

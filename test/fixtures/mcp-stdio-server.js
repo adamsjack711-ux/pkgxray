@@ -63,20 +63,23 @@ if (mode === "banner") {
   process.stdout.write("mcp-fixture starting up...\n");
 }
 
-// Use the numeric read descriptor without first opening process.stdin's
-// libuv stream. Destroying managed standard input need not emit close on
-// Windows; close the actual descriptor before opening any managed reader.
+// Only this authored mode accepts fd 3 from the test's real-pipe adapter.
+// libuv Windows fs__close deliberately leaves standard fd 0-2 open; fd 3 is
+// actually closable. POSIX additionally exercises the genuine fd 0 route.
+// Read numerically before creating any managed stream/duplicate pipe handle.
 if (mode === "close-stdin") {
+  const inputFd = process.argv[4] === "3" ? 3 : 0;
+  if (process.argv[4] !== undefined && process.argv[4] !== "3") throw new Error("fixture: unsupported input fd");
   const fs = require("node:fs"), byte = Buffer.alloc(1), chunks = [];
   while (chunks.length < 65536) {
-    const count = fs.readSync(0, byte, 0, 1, null);
+    const count = fs.readSync(inputFd, byte, 0, 1, null);
     if (!count) throw new Error("fixture: initialize missing");
     if (byte[0] === 10) break;
     chunks.push(byte[0]);
   }
   const message = JSON.parse(Buffer.from(chunks).toString("utf8"));
   if (message.method !== "initialize") throw new Error("fixture: expected initialize");
-  fs.closeSync(0);
+  fs.closeSync(inputFd);
   process.stderr.write("fixture: stdin closed on purpose\n");
   send({ jsonrpc: "2.0", id: message.id, result: {
     protocolVersion: "2025-06-18", capabilities: { tools: {} },
