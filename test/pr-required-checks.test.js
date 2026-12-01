@@ -1,0 +1,80 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const definitions = [
+  { file: "pkgxray-test.yml", id: "pr-core-required", name: "pkgxray PR core required",
+    needs: ["provenance-verification", "test", "test-cross-platform", "expanded-surface-packed", "sandbox-linux"] },
+  { file: "release.yml", id: "pr-release-required", name: "pkgxray PR release required",
+    needs: ["validate", "verify-transfer"] }
+];
+function job(text, id) {
+  const match = new RegExp(`^  ${id}:\\n([\\s\\S]*?)(?=^  [a-z][a-z-]*:|$(?![\\s\\S]))`, "m").exec(text);
+  assert.ok(match, `missing ${id}`); return match[1];
+}
+function workflow(d) { return fs.readFileSync(path.join(__dirname, "../.github/workflows", d.file), "utf8"); }
+function execute(body, results) {
+  const match = /        run: \|\n([\s\S]*)/.exec(body); assert.ok(match);
+  const script = match[1].split("\n").map(line => line.replace(/^          /, "")).join("\n");
+  return spawnSync("/bin/bash", ["-e", "-o", "pipefail", "-c", script], {
+    env: { PATH: path.dirname(process.execPath) + path.delimiter + process.env.PATH,
+      REQUIRED_JOB_RESULTS: typeof results === "string" ? results : JSON.stringify(results) },
+    encoding: "utf8", timeout: 10000, maxBuffer: 16384
+  });
+}
+for (const d of definitions) {
+  test(`${d.name}: unconditional PR trigger and exact fail-closed needs wiring`, () => {
+    const text = workflow(d), body = job(text, d.id);
+    assert.match(text, /^  pull_request:\n(?:\n)*(?=\S|  \S)/m); // no branch/path/type filters
+    assert.match(body, new RegExp(`^    name: ${d.name}$`, "m"));
+    assert.match(body, /^    if: \$\{\{ always\(\) && github.event_name == 'pull_request' \}\}$/m);
+    const needs = /^    needs: \[(.*)\]$/m.exec(body)[1].split(", ");
+    assert.deepEqual(needs, d.needs);
+    assert.match(body, /REQUIRED_JOB_RESULTS: \$\{\{ toJSON\(needs\) \}\}/);
+    assert.match(body, /^    permissions: \{\}$/m);
+    assert.doesNotMatch(body, /uses:|secrets\.|continue-on-error|environment:/);
+    for (const id of needs) {
+      const prerequisite = job(text, id);
+      assert.doesNotMatch(prerequisite, /continue-on-error:/);
+      if (d.id === "pr-release-required" && id === "validate") {
+        assert.match(prerequisite, /^    if: github.event_name != 'release' \|\| !startsWith\(github.event.release.tag_name, 'action-'\)$/m);
+      } else assert.doesNotMatch(prerequisite, /^    if:/m);
+    }
+    // Existing fixed matrix dimensions cannot silently become conditional or empty.
+    if (d.id === "pr-core-required") {
+      assert.match(job(text, "test"), /node: \["18", "20", "22", "24", "26"\]/);
+      assert.match(job(text, "test-cross-platform"), /os: \[windows-latest, macos-latest\]/);
+      assert.match(job(text, "expanded-surface-packed"), /os: \[ubuntu-latest, macos-latest\]/);
+      assert.match(job(text, "expanded-surface-packed"), /node: \["18", "22", "26"\]/);
+    }
+  });
+  test(`${d.name}: execute actual YAML shell for success and every failed/skip/missing/extra path`, () => {
+    const body = job(workflow(d), d.id);
+    const good = Object.fromEntries(d.needs.map(name => [name, { result: "success", outputs: {} }]));
+    assert.equal(execute(body, good).status, 0);
+    for (const name of d.needs) {
+      for (const result of ["skipped", "failure", "cancelled", "pending", "", "SUCCESS", null]) {
+        assert.equal(execute(body, { ...good, [name]: { result } }).status, 1, `${name}: ${result}`);
+      }
+      const missing = { ...good }; delete missing[name];
+      assert.equal(execute(body, missing).status, 1, `missing ${name}`);
+      assert.equal(execute(body, { ...good, [name]: {} }).status, 1);
+    }
+    for (const invalid of [null, [], {}, "{", { ...good, unexpected: { result: "success" } }]) {
+      assert.equal(execute(body, invalid).status, 1);
+    }
+  });
+}
+test("unique gate names and expected-skipped publication jobs stay outside PR release requirements", () => {
+  const workflows = fs.readdirSync(path.join(__dirname, "../.github/workflows"))
+    .filter(name => name.endsWith(".yml")).map(name => fs.readFileSync(path.join(__dirname, "../.github/workflows", name), "utf8"));
+  for (const d of definitions) assert.equal(workflows.join("\n").split(`name: ${d.name}\n`).length - 1, 1);
+  const release = workflow(definitions[1]);
+  assert.doesNotMatch(job(release, "pr-release-required"), /needs:.*\bpublish\b|needs:.*\bverify\b(?!-)/);
+  assert.match(job(release, "publish"), /if: github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected/);
+  assert.doesNotMatch(job(release, "publish"), /environment:/);
+  assert.match(release, /workflow_dispatch:\n    inputs:\n      dry_run:/);
+});

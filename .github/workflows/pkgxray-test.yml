@@ -1,9 +1,8 @@
 name: pkgxray test
 
-# Runs the zero-dep Node test suite (`node --test`) on every push / PR that
-# touches the engine, CLI, or tests. This is the unit-test gate the repo was
-# missing — the other workflows only fire on lockfile or hookshot-example
-# changes, so pure src/ + test/ PRs had no CI.
+# Runs the zero-dep Node test suite on every PR without path filters. Push
+# runs retain their existing path selection. The final PR aggregate requires
+# every mandatory job, including every fixed matrix, to succeed.
 
 on:
   push:
@@ -22,20 +21,6 @@ on:
       - "package-lock.json"
       - ".github/workflows/pkgxray-test.yml"
   pull_request:
-    paths:
-      - "src/**"
-      - "components/compose/**"
-      - "bin/**"
-      - "test/**"
-      - "services/local-vm/**"
-      - "services/resolver-worker/container/**"
-      - "services/resolver-worker/test/**"
-      - "scripts/**"
-      - ".gitattributes"
-      - "examples/pkgxray-proxy/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/pkgxray-test.yml"
 
 permissions:
   contents: read
@@ -192,3 +177,31 @@ jobs:
         # sequential namespace startup probes. Individual executions retain
         # their shorter command deadlines inside the test suite.
         run: node --test --test-timeout=120000 test/sandbox.test.js test/mcp-sandbox.test.js test/mcp-proxy.test.js
+
+  # This is a prospective required check context. Configure it only after a
+  # reviewed hosted run; a skipped prerequisite must never satisfy this gate.
+  pr-core-required:
+    name: pkgxray PR core required
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: [provenance-verification, test, test-cross-platform, expanded-surface-packed, sandbox-linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require every mandatory job to succeed
+        env:
+          REQUIRED_JOB_RESULTS: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          "use strict";
+          const expected = ["provenance-verification", "test", "test-cross-platform", "expanded-surface-packed", "sandbox-linux"];
+          const results = JSON.parse(process.env.REQUIRED_JOB_RESULTS || "null");
+          if (!results || typeof results !== "object" || Array.isArray(results) ||
+              Object.keys(results).length !== expected.length ||
+              !expected.every(name => Object.hasOwn(results, name) && results[name]?.result === "success")) {
+            console.error("Mandatory PR jobs did not all succeed (missing, skipped, cancelled or failed).");
+            process.exit(1);
+          }
+          console.log("All mandatory PR jobs succeeded.");
+          NODE
