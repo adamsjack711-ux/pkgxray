@@ -122,9 +122,8 @@ async function guardExtension(reference, options = {}) {
   );
   await fsp.mkdir(quarantineRoot, { recursive: true, mode: 0o700 });
 
-  const workspace = await fsp.mkdtemp(path.join(quarantineRoot, "stage-"));
-  await fsp.chmod(workspace, 0o700);
-  const stagedPath = path.join(workspace, "package");
+  const createdWorkspace = await fsp.mkdtemp(path.join(quarantineRoot, "stage-"));
+  let workspace = createdWorkspace, workspaceIdentity;
   const timings = {};
 
   // The per-audit staging tree is scratch space — extract, scan, decide, done.
@@ -135,6 +134,22 @@ async function guardExtension(reference, options = {}) {
   // out to promoteTo, so removing the workspace never destroys a kept artifact.
   const keepStaging = options.keepStaging === true;
   try {
+  // mkdtemp may retain a Windows 8.3 parent spelling. Bind its newly-created
+  // directory identity before deriving any archive/output paths. Canonicalizing
+  // is not permission to follow a replacement, link or different staging tree.
+  const created = await fsp.lstat(createdWorkspace);
+  if (!created.isDirectory() || created.isSymbolicLink()) throw new Error("Quarantine workspace is not an owned directory");
+  workspaceIdentity = {dev:created.dev,ino:created.ino};
+  const canonical = await fsp.realpath(createdWorkspace);
+  const named = await fsp.lstat(createdWorkspace), canonicalStat = await fsp.lstat(canonical);
+  const owned = stat => stat.isDirectory() && !stat.isSymbolicLink() && stat.dev===created.dev && stat.ino===created.ino;
+  if (!owned(named) || !owned(canonicalStat) || await fsp.realpath(canonical)!==canonical || await fsp.realpath(createdWorkspace)!==canonical) {
+    throw new Error("Quarantine workspace changed during canonicalization");
+  }
+  workspace = canonical;
+  await fsp.chmod(workspace, 0o700);
+  if (!owned(await fsp.lstat(workspace)) || await fsp.realpath(workspace)!==workspace) throw new Error("Quarantine workspace changed before staging");
+  const stagedPath = path.join(workspace, "package");
 
   const stageStart = now();
   const resolved = await stageReference(reference, stagedPath, options);
@@ -414,8 +429,14 @@ async function guardExtension(reference, options = {}) {
 
   return result;
   } finally {
-    if (!keepStaging) {
-      await fsp.rm(workspace, { recursive: true, force: true }).catch(() => {});
+    if (!keepStaging && workspaceIdentity) {
+      // Never remove a replacement directory or link after setup/scan failure.
+      await (async()=>{
+        const current=await fsp.lstat(workspace);
+        if(current.isDirectory() && !current.isSymbolicLink() && current.dev===workspaceIdentity.dev && current.ino===workspaceIdentity.ino) {
+          await fsp.rm(workspace, { recursive: true, force: true });
+        }
+      })().catch(() => {});
     }
   }
 }
