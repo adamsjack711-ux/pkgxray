@@ -473,8 +473,15 @@ test("workspace workflow replacement after the final fd snapshot is rejected bef
   const marker = "INERT_REPLACED_WORKFLOW_MARKER_f6d92c";
   await fs.writeFile(selected, `# ${marker}\n${workflow("      - run: echo before")}`);
   await fs.writeFile(replacement, workflow("      - run: echo replacement"));
-  const originalOpen = fs.open;
+  const originalOpen = fs.open, originalLstat = fs.lstat;
+  const replacementStat = await fs.lstat(replacement);
   let injected = false;
+  // Windows prevents replacing this open descriptor's named file. Model the
+  // differing named-path observation there; POSIX retains the real rename race.
+  fs.lstat = async function (file, ...args) {
+    if (process.platform === "win32" && injected && file === selected) return replacementStat;
+    return originalLstat.call(this, file, ...args);
+  };
   fs.open = async function (file, ...args) {
     const handle = await originalOpen.call(this, file, ...args);
     if (file === selected) {
@@ -485,7 +492,7 @@ test("workspace workflow replacement after the final fd snapshot is rejected bef
         if (++calls === 2) {
           // Keep the returned fd snapshot from before replacement. The final
           // named-path check must reject the different inode at the same path.
-          await fs.rename(replacement, selected);
+          if (process.platform !== "win32") await fs.rename(replacement, selected);
           injected = true;
         }
         return snapshot;
@@ -498,7 +505,7 @@ test("workspace workflow replacement after the final fd snapshot is rejected bef
     result = await scanGithubActions(root, { jevReview: "preview", jevOptions: {
       apiKey: "", request: () => assert.fail("preview must not make a model request")
     } });
-  } finally { fs.open = originalOpen; }
+  } finally { fs.open = originalOpen; fs.lstat = originalLstat; }
   assert.equal(injected, true);
   assert.equal(Object.hasOwn(result.sourceFiles, ".github/workflows/swapped.yml"), false);
   assert.equal(Object.hasOwn(result.sourceFiles, ".github/workflows/ci.yml"), true);

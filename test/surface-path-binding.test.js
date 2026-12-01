@@ -85,25 +85,29 @@ test("VSIX target and separate-parent baseline cannot retarget ancestors between
   }
 });
 test("VSIX descriptor post-read canonical check detects persistent ancestor changes while binding already-open bytes",async t=>{
-  const f=await fixture(t),target=path.join(f.inside,"after.vsix"),held=path.join(f.base,"held"),original=fs.open;
+  const f=await fixture(t),target=path.join(f.inside,"after.vsix"),held=path.join(f.base,"held"),original=fs.open,originalRealpath=fs.realpath;
   // Keep both path observations on the same inode so the new canonical check,
   // rather than the preexisting inode guard, detects this parent replacement.
   await fs.unlink(path.join(f.other,"after.vsix"));await fs.link(target,path.join(f.other,"after.vsix"));
   let swapped=false;
+  // Windows denies renaming a directory containing this open file. Model the
+  // changed canonical observation while retaining the same inode instead.
+  fs.realpath=async(file,...args)=>process.platform==="win32"&&swapped&&path.resolve(file)===target
+    ? path.join(f.other,"after.vsix") : originalRealpath.call(fs,file,...args);
   fs.open=async(file,...args)=>{
     const handle=await original.call(fs,file,...args);
     if(path.resolve(file)===target) {
       const read=handle.read.bind(handle);
       handle.read=async(...values)=>{
         const result=await read(...values);
-        if(!swapped){swapped=true;await fs.rename(f.inside,held);await fs.symlink(f.other,f.inside,process.platform==="win32"?"junction":"dir");}
+        if(!swapped){swapped=true;if(process.platform!=="win32"){await fs.rename(f.inside,held);await fs.symlink(f.other,f.inside,"dir");}}
         return result;
       };
     }
     return handle;
   };
   try {await assert.rejects(readVsixBytes(target,{expectedPath:target}),/VSIX changed while reading/);}
-  finally {fs.open=original;}
+  finally {fs.open=original;fs.realpath=originalRealpath;}
   assert.equal(swapped,true);
 });
 test("capture's selected canonical path survives the reader's own initial normalization",async t=>{

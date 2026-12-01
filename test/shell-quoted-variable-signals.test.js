@@ -95,9 +95,17 @@ test("quoted-variable path metadata never uses host expansion, target I/O or pro
   }
   process.env = new Proxy(oldEnv, { get(object, key) { if (key === name) assert.fail("host variable was expanded"); return Reflect.get(object, key); } });
   try {
-    const result = inspect("source.sh", make({ target, name }), "shell");
-    assert.equal(result.status, "matched"); assert.equal(result.matches[0].pathnameSha256, sha(target));
-    for (const value of [name, target, encoded, decoded]) assert.ok(!JSON.stringify(result).includes(value));
+    // A native Windows pathname is outside the declared POSIX shell subset;
+    // both supported lexical paths and refused host paths must remain inert.
+    for (const pathname of [destination, target]) {
+      const result = inspect("source.sh", make({ target: pathname, name }), "shell");
+      if (process.platform === "win32" && pathname === target) {
+        assert.equal(result.status, "abstained"); assert.deepEqual(result.matches, []);
+      } else {
+        assert.equal(result.status, "matched"); assert.equal(result.matches[0].pathnameSha256, sha(pathname));
+      }
+      for (const value of [name, pathname, encoded, decoded]) assert.ok(!JSON.stringify(result).includes(value));
+    }
   } finally { process.env = oldEnv; for (const [module, key, value] of saved) module[key] = value; }
   assert.equal(await fsp.readFile(sentinel, "utf8"), "inert unchanged sentinel"); assert.equal((await fsp.lstat(target)).isSymbolicLink(), true);
 });

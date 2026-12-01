@@ -69,9 +69,17 @@ test("analysis never opens, stats or executes the quoted target, including an ex
     for (const key of keys) { saved.push([module, key, module[key]]); module[key] = () => assert.fail("source-envelope analysis attempted filesystem/process effects"); }
   }
   try {
-    const result = inspect("source.sh", make(target), "shell");
-    assert.equal(result.status, "matched"); assert.equal(result.matches[0].pathnameSha256, sha(target));
-    assert.ok(!JSON.stringify(result).includes(target));
+    // The recognizer accepts POSIX shell path syntax, independently of the
+    // host filesystem. Native Windows drive/backslash paths are not that syntax.
+    for (const pathname of [stagePath, target]) {
+      const result = inspect("source.sh", make(pathname), "shell");
+      if (process.platform === "win32" && pathname === target) {
+        assert.equal(result.status, "abstained"); assert.deepEqual(result.matches, []);
+      } else {
+        assert.equal(result.status, "matched"); assert.equal(result.matches[0].pathnameSha256, sha(pathname));
+      }
+      assert.ok(!JSON.stringify(result).includes(pathname));
+    }
   } finally { for (const [module, key, value] of saved) module[key] = value; }
   assert.equal(await fsp.readFile(outside, "utf8"), "inert unchanged sentinel");
   assert.equal((await fsp.lstat(target)).isSymbolicLink(), true);
