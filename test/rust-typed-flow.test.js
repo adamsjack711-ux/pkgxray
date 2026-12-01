@@ -71,7 +71,7 @@ test("typed read recognition never opens the referenced file or expands host env
  const saved=[],oldEnv=process.env;
  for(const[module,keys]of[[fs,["openSync","readFileSync","statSync","lstatSync","realpathSync"]],[fsp,["open","readFile","stat","lstat","realpath"]],[require("node:child_process"),["spawn","spawnSync","exec","execSync","execFile","execFileSync"]]])for(const key of keys){saved.push([module,key,module[key]]);module[key]=()=>assert.fail("typed source inspection attempted target I/O");}
  process.env=new Proxy(oldEnv,{get(object,key){if(key==="INERT_FILE_PATH")assert.fail("host environment expanded");return Reflect.get(object,key);}});
- try{assert.equal(check(fileSource).status,"matched");assert.equal(check(source('::std::println!("{}", ::std::env::var("INERT_FILE_PATH").unwrap());')).status,"abstained");}finally{process.env=oldEnv;for(const[module,key,value]of saved)module[key]=value;}
+ try{assert.equal(check(fileSource).status,"matched");assert.equal(check(source('::std::println!("{}", ::std::env::var("INERT_FILE_PATH").unwrap());')).matches[0].environmentNameSha256,sha("INERT_FILE_PATH"));}finally{process.env=oldEnv;for(const[module,key,value]of saved)module[key]=value;}
 });
 test("local file stdout facts and constant replacement preserve REVIEW, Jev original-only selection and authorization",async t=>{
  const root=await fsp.mkdtemp(path.join(os.tmpdir(),"pkgxray-rust-typed-flow-"));t.after(()=>fsp.rm(root,{recursive:true,force:true}));

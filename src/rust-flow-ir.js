@@ -22,7 +22,7 @@ function tokenize(text){
   if(c==='"'){const start=at++,startLine=line;let value="",closed=false;while(at<text.length){const ch=text[at++];if(ch==='"'){closed=true;break;}if(ch==="\\"){const escape=text[at++],map={'"':'"',"\\":"\\",n:"\n",r:"\r",t:"\t"};if(!Object.hasOwn(map,escape))fail("unsupported-string");value+=map[escape];}else{if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)fail("unsupported-string");value+=ch;}}if(!closed)fail("unsupported-string");emit("string",value,start,startLine);continue;}
   if(/[A-Za-z_]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!"))at++;emit("id",text.slice(start,at),start);continue;}
   const two=text.slice(at,at+2);if(["::","->","==","!=","&&","||"].includes(two)){emit("punct",two);at+=2;continue;}
-  if("(){}<>_.,;=!#[]:".includes(c)){emit("punct",c);at++;continue;}
+  if("(){}<>_.,;=!#[]:&".includes(c)){emit("punct",c);at++;continue;}
   fail("unsupported-token");
  }
  return out;
@@ -38,7 +38,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
  const statement=()=>{if(++statements>LIMITS.maxStatements)fail("statement-budget");};
  const lookup=n=>{for(let k=scopes.length-1;k>=0;k--)if(scopes[k].has(n))return scopes[k].get(n);return null;};
  const declare=(n,type,mutable=false)=>{if(imports.has(n))fail("shadowed-import");if(currentMacroInput===n)fail("macro-input-shadow");const binding={id:++nextBinding,name:n,type,mutable};scopes.at(-1).set(n,binding);scopeBindings.at(-1).push(binding);return binding;};
- const importable=new Set(["std","std::env","std::fs","std::process","std::ffi","std::string","std::vec","std::env::vars","std::env::vars_os","std::env::var_os","std::fs::read_to_string","std::fs::write","std::process::Command","std::ffi::OsString","std::string::String","std::vec::Vec","std::println","std::format"]);
+ const importable=new Set(["std","std::env","std::fs","std::process","std::ffi","std::string","std::vec","std::env::vars","std::env::vars_os","std::env::var_os","std::env::var","std::fs::read_to_string","std::fs::write","std::process::Command","std::ffi::OsString","std::string::String","std::vec::Vec","std::println","std::format"]);
  function pathNames(){const parts=[name()];while(symbol()==="::"&&tokens[at+1]?.value!=="<"){at++;parts.push(name());}return parts;}
  function canonicalPath(){const absolute=symbol()==="::";if(absolute)at++;const parts=pathNames();if(absolute)return parts.join("::");const root=imports.get(parts[0]);if(!root)fail("unresolved-import-path");return [root,...parts.slice(1)].join("::");}
  function useTree(prefix=[],depth=0){
@@ -49,7 +49,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   else {parts.push(name());while(symbol()==="::"){at++;if(symbol()==="{"){useTree(parts,depth+1);return;}parts.push(name());}}
   let alias=parts.at(-1);if(symbol()==="as"){at++;alias=name();}
   const target=parts.join("::");statement();
-  if(!importable.has(target)||["std","proc_macro","bool"].includes(alias)||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
+  if(!importable.has(target)||["std","proc_macro","bool","str"].includes(alias)||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
  }
  function importItem(){take("use");if(symbol()==="::")at++;useTree();take(";");}
  function inertAttributes(innerAllowed=false){
@@ -69,12 +69,19 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
    take("]");statement();
   }
  }
- function type(){if(symbol()==="bool"&&peek()?.kind==="id"){at++;return "bool";}if(symbol()==="("){seq(["(",")"]);return "unit";}const path=canonicalPath();if(path==="proc_macro::TokenStream")return "macro-input";if(path==="std::string::String")return "String";if(path==="std::ffi::OsString")return "OsString";fail("unsupported-type");}
+ function type(){
+  if(symbol()==="&"){
+   at++;if(symbol()==="str"&&peek()?.kind==="id"){at++;return "ref-str";}
+   const path=canonicalPath();if(path==="std::string::String")return "ref-String";if(path==="std::ffi::OsString")return "ref-OsString";fail("unsupported-reference-type");
+  }
+  if(symbol()==="bool"&&peek()?.kind==="id"){at++;return "bool";}if(symbol()==="("){seq(["(",")"]);return "unit";}const path=canonicalPath();if(path==="proc_macro::TokenStream")return "macro-input";if(path==="std::string::String")return "String";if(path==="std::ffi::OsString")return "OsString";fail("unsupported-type");
+ }
  function args(depth){take("(");const values=[];if(symbol()!==")")while(true){values.push(expression(depth+1));if(symbol()!==",")break;at++;if(symbol()===")")break;}take(")");return values;}
  function prefix(depth){
   if(depth>LIMITS.maxExpressionDepth)fail("expression-budget");const t=peek();if(!t)fail("unsupported-expression");
   if(t.kind==="string"){at++;return{kind:"literal",type:"str",value:t.value,...location(t)};}
   if(["true","false"].includes(t.value)){at++;return{kind:"literal",type:"bool",value:t.value==="true",...location(t)};}
+  if(t.value==="&"){at++;const n=name(),binding=lookup(n);if(!binding)fail("unresolved-binding");return{kind:"borrow",binding,...location(t)};}
   if(t.value==="!"){at++;return{kind:"not",value:prefix(depth+1),...location(t)};}
   if(t.value==="("){at++;if(symbol()===")"){at++;return{kind:"literal",type:"unit",value:null,...location(t)};}const value=expression(depth+1);take(")");value.parenthesized=true;return value;}
   if(t.value==="if"){at++;const condition=expression(depth+1),then=block(depth+1);let otherwise=null;if(symbol()==="else"){at++;otherwise=symbol()==="if"?{statements:[],tail:prefix(depth+1),bindings:[]}:block(depth+1);}return{kind:"if",condition,then,otherwise,...location(t)};}
@@ -114,7 +121,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   if(symbol()!==")")while(true){const p=name();if(scopes.at(-1).has(p))fail("duplicate-parameter");take(":");const annotated=type();parameters.push(declare(p,annotated));if(symbol()!==",")break;at++;if(symbol()===")")break;}
   take(")");let returns="unit";if(symbol()==="->"){at++;returns=type();}
   if(macro){if(parameters.length!==1||["std","proc_macro",n].includes(parameters[0]?.name)||parameters[0].type!=="macro-input"||returns!=="macro-input")fail("unsupported-macro-signature");currentMacroInput=parameters[0].name;}
-  else if(parameters.some(p=>!["String","OsString","bool","unit"].includes(p.type))||!["String","OsString","bool","unit"].includes(returns))fail("unsupported-helper-type");
+  else if(parameters.some(p=>!["String","OsString","bool","unit","ref-str","ref-String","ref-OsString"].includes(p.type))||!["String","OsString","bool","unit"].includes(returns))fail("unsupported-helper-type");
   if(n==="main"&&(parameters.length||returns!=="unit"||macro))fail("unsupported-main");
   const body=block();currentMacroInput=null;scopes.pop();scopeBindings.pop();functions.set(n,{name:n,parameters,returns,body,macro});
  }
