@@ -1473,7 +1473,59 @@ async function validateExtractedTree(root) {
 // it recurses, so a non-traversable dir gets fixed then descended into), so the
 // file-mode signals we derive from the tar listing are unaffected.
 async function normalizeTreePermissions(root,{timeoutMs=30000,signal}={}) {
+  if (process.platform === "win32") return validateWindowsTreeAccess(root,{timeoutMs,signal});
   await runCapture("chmod", ["-R", "u+rX", root],{timeoutMs,...(signal?{spawnOptions:{signal}}:{})});
+}
+
+// Windows has no POSIX owner read/traverse normalization. Do not invoke a PATH
+// chmod or broaden ACLs: actually enumerate directories and open regular files
+// for reading, failing on denied access. fs.access is insufficient for Windows
+// ACLs. This validates this private copy; it is not process-tree containment or
+// an ACL/private-mode certificate. Filesystem deadlines are cooperative between
+// native operations, unlike the hard child deadline on the POSIX chmod route.
+async function validateWindowsTreeAccess(root,{timeoutMs,signal}) {
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000) throw new Error("Invalid archive access deadline");
+  const deadline=Date.now()+timeoutMs;
+  const check=()=>{signal?.throwIfAborted();if(Date.now()>=deadline)throw new Error("Archive access validation timed out");};
+  const same=(a,b)=>["dev","ino","mode","nlink","size","mtimeMs","ctimeMs"].every(key=>a[key]===b[key]);
+  const inspect=async full=>{
+    check();const value=await fsp.lstat(full);check();
+    if ((!value.isDirectory() && (!value.isFile() || value.nlink!==1)) || value.isSymbolicLink() || await fsp.realpath(full)!==full) {
+      throw new Error("Tarball rejected: extracted links, aliases and special files are unsupported");
+    }
+    check();return value;
+  };
+  if (typeof root!=="string" || path.resolve(root)!==root) throw new Error("Archive access root must be canonical and absolute");
+  const initial=await inspect(root);
+  if(!initial.isDirectory())throw new Error("Archive access root is not a directory");
+  const pending=[{full:root,before:initial}];let entries=0;
+  for(let cursor=0;cursor<pending.length;cursor++) {
+    const {full,before}=pending[cursor];
+    if(!same(before,await inspect(full)))throw new Error("Archive directory changed before access validation");
+    check();const directory=await fsp.opendir(full);
+    // The async iterator closes its handle on normal, error and bounded exits.
+    for await(const entry of directory) {
+      check();if(++entries>DEFAULT_TARBALL_MAX_ENTRIES)throw new Error("Tarball rejected: extracted entry limit exceeded");
+      assertNoControlChars(entry.name,"extracted entry name");
+      if(entry.name==="."||entry.name===".."||/[\\/]/.test(entry.name))throw new Error("Tarball rejected: invalid extracted entry name");
+      const child=path.join(full,entry.name),stat=await inspect(child);
+      if(stat.isDirectory())pending.push({full:child,before:stat});
+      else {
+        check();const handle=await fsp.open(child,fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW||0) | (fs.constants.O_NONBLOCK||0));
+        try {
+          check();const opened=await handle.stat();
+          if(!opened.isFile()||!same(stat,opened)||!same(opened,await inspect(child)))throw new Error("Archive file changed during access validation");
+          // Opening is an actual ACL check. A bounded read also retains read
+          // failures rather than relying on Windows' advisory access flags.
+          const {bytesRead}=await handle.read(Buffer.alloc(1),0,1,0);check();
+          if(bytesRead!==Math.min(1,opened.size))throw new Error("Archive file changed during access validation");
+          if(!same(opened,await handle.stat())||!same(opened,await inspect(child)))throw new Error("Archive file changed during access validation");
+        } finally {await handle.close();}
+      }
+    }
+    if(!same(before,await inspect(full)))throw new Error("Archive directory changed during access validation");
+  }
+  check();
 }
 
 // Validate a `tar -tvzf` listing (array of non-empty lines). Throws

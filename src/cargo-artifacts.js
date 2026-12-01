@@ -71,15 +71,9 @@ async function digestFile(file, maxBytes, deadline, signal) {
   } finally { await handle.close(); }
 }
 async function tarCapture(args,options) {
-  if (process.platform !== "win32") return runCapture("tar",args,options);
-  // Avoid a project-prepended PATH on Windows too. The existing POSIX helper
-  // already pins /usr/bin/tar and sanitizes loader/tar environment options.
-  const root = process.env.SystemRoot;
-  if (typeof root !== "string" || !/^[A-Za-z]:[\\/]/.test(root)) throw new Error("Trusted Windows tar path is unavailable");
-  const executable = path.win32.join(root,"System32","tar.exe");
-  if (!(await fs.lstat(executable)).isFile()) throw new Error("Trusted Windows tar path is unavailable");
-  return runCapture(executable,args,{...options,spawnOptions:{...options.spawnOptions,
-    env:{SystemRoot:root,WINDIR:root,PATH:path.win32.join(root,"System32"),LANG:"C",LC_ALL:"C"}}});
+  // The common bounded launcher pins the platform's trusted system tar and
+  // removes project PATH and loader/tool environment options on both platforms.
+  return runCapture("tar",args,options);
 }
 
 function assertPortableMemberPath(value, maxDepth = LIMITS.maxPathDepth) {

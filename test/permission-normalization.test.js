@@ -5,7 +5,7 @@ const {EventEmitter}=require("node:events"),{PassThrough}=require("node:stream")
 const {normalizeTreePermissions}=require("../src/quarantine");
 const {runCapture}=require("../src/bounded-process");
 async function workspace(t){const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),"pkgxray-permissions-")));t.after(()=>fs.rm(root,{recursive:true,force:true}));return root;}
-function capturedModule(source,platform,spawn){const module={exports:{}};vm.runInNewContext(source,{module,exports:module.exports,require:name=>{assert.equal(name,"node:child_process");return {spawn};},process:{platform},setTimeout,clearTimeout,Buffer});return module.exports;}
+function capturedModule(source,platform,spawn){const module={exports:{}};vm.runInNewContext(source,{module,exports:module.exports,require:name=>name==="node:child_process"?{spawn}:require(name),process:{platform,env:{}},setTimeout,clearTimeout,Buffer});return module.exports;}
 test("chmod uses a fixed POSIX executable and minimal environment while preserving bounds signal",async()=>{
  const source=await fs.readFile(path.resolve(__dirname,"../src/bounded-process.js"),"utf8");let observed;
  const signal=new AbortController().signal;
@@ -32,7 +32,7 @@ test("permission normalization ignores malicious PATH chmod and preserves owner 
   assert.equal((await fs.stat(executable)).mode&0o500,0o500);
  } finally {if(previous===undefined)delete process.env.PATH;else process.env.PATH=previous;await fs.chmod(root,0o700);await fs.chmod(nested,0o700);}
 });
-test("normalization forwards the caller's deadline budget and cancellation signal",async()=>{
+test("normalization forwards the POSIX caller's deadline budget and cancellation signal",{skip:process.platform==="win32"},async()=>{
  const bounded=require("../src/bounded-process"),original=bounded.runCapture,signal=new AbortController().signal;let call;
  bounded.runCapture=async(...args)=>{call=args;return "";};
  try {await normalizeTreePermissions("/inert/source",{timeoutMs:37,signal});

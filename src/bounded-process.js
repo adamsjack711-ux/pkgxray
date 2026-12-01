@@ -1,6 +1,8 @@
 "use strict";
 
 const { spawn } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
 
 // Archive listing validation must not require buffering unlimited output first.
 function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 1024, maxLines = 20000, spawnOptions = {} } = {}) {
@@ -8,6 +10,21 @@ function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 10
   // Archive inspection and permission normalization must not execute a project
   // binary or inherit loader/tool environment options.
   if(command==="chmod"&&process.platform==="win32")return Promise.reject(new Error("Trusted POSIX permission normalization is unavailable"));
+  if (command === "tar" && process.platform === "win32") {
+    const root=process.env.SystemRoot;
+    if(typeof root!=="string" || !/^[A-Za-z]:[\\/]/.test(root) || path.win32.normalize(root)!==root || path.win32.resolve(root)!==root) {
+      return Promise.reject(new Error("Trusted Windows tar path is unavailable"));
+    }
+    const executable=path.win32.join(root,"System32","tar.exe");
+    try {
+      if(fs.realpathSync(root)!==root || !fs.lstatSync(root).isDirectory() || fs.lstatSync(root).isSymbolicLink() ||
+        !fs.lstatSync(executable).isFile() || fs.lstatSync(executable).isSymbolicLink() || fs.realpathSync(executable)!==executable) {
+        throw new Error("noncanonical Windows tar");
+      }
+    } catch {return Promise.reject(new Error("Trusted Windows tar path is unavailable"));}
+    command=executable;
+    spawnOptions={...spawnOptions,env:{SystemRoot:root,WINDIR:root,PATH:path.win32.join(root,"System32"),LANG:"C",LC_ALL:"C"}};
+  }
   if ((command === "tar"||command==="chmod") && process.platform !== "win32") {
     command = command==="tar"?"/usr/bin/tar":"/bin/chmod";
     spawnOptions = { ...spawnOptions, env: { PATH: "/usr/bin:/bin", LANG: "C", LC_ALL: "C" } };
