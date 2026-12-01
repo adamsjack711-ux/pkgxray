@@ -58,6 +58,16 @@ test('SDK preview assertion requires full unchanged report, coverage, original b
     const changed = structuredClone(preview); mutate(changed); assert.throws(() => helper.assertSdkPreviewInvariant(plain, changed));
   }
 });
+test('Rust MCP preview rejects unrelated coverage-gap drift even with unchanged selected facts and authority', () => {
+  const plain = publicResult(), preview = publicResult(true);
+  assert.equal(helper.assertRustMcpCoverageInvariant(plain, preview), true);
+  preview.sourceCoverage.unmodeledGapCount = 1;
+  assert.deepEqual(preview.assessment.authorization, plain.assessment.authorization);
+  assert.equal(helper.assertPublicRustSource(plain, authorizationFor, decision), true);
+  assert.equal(helper.assertPublicRustSource(preview, authorizationFor, decision), true);
+  assert.throws(() => helper.assertRustMcpCoverageInvariant(plain, preview), { code: 'packed-rust-build-script' });
+  assert.throws(() => helper.assertRustMcpCoverageInvariant({}, {}), { code: 'packed-rust-build-script' });
+});
 test('sixth Rust MCP mode rejects wrong surfaces and any credential variables before child creation', async () => {
   assert.equal(mcpSmokeMode('rust-go', { mode: 'rust-build-script' }), 'rust-build-script');
   for (const surface of ['actions', 'skills', 'unknown']) assert.throws(() => mcpSmokeMode(surface, { mode: 'rust-build-script' }), { code: 'mcp-mode' });

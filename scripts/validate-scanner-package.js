@@ -151,6 +151,7 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     const preview = await request('tools/call', { name: TOOL, arguments: { surface, targetPath: cwd, outputFormat: 'json', vulnerabilityCheck: false, jevReview: 'preview' } });
     const previewResult = checkedRedaction(preview);
     assertPreviewInvariant(result, previewResult);
+    if (mode === 'rust-build-script') require('./packed-rust-build-script-smoke').assertRustMcpCoverageInvariant(result, previewResult);
     if (mode === 'workflow-secret') assertWorkflowSecretMcp(previewResult, authorizationFor);
     if (mode === 'workflow-source-boundary') require('./packed-actions-source-boundary-smoke').assertPublicSourceBoundary(previewResult, authorizationFor);
     if (mode === 'rust-build-script') require('./packed-rust-build-script-smoke').assertPublicRustSource(previewResult, authorizationFor, rustDecision);

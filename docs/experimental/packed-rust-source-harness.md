@@ -17,7 +17,8 @@ unknown dynamic-program identity with no invented program hash, original capture
 manifest/source bytes, full unchanged static reports and coverage through advisory
 Jev preview, fresh actual authorization and mandatory false installation holds.
 SDK checks also exercise the actual allow-review decision. MCP checks require the
-same policy, source/marker redaction, hashed original preview references and
+same policy, complete plain/preview source-coverage equality, source/marker
+redaction, hashed original preview references and
 operator-disabled live rejection before model access. The existing bounded MCP
 process-group teardown primitive is reused and has a dedicated sixth-child timeout
 regression with inherited descendant pipes.

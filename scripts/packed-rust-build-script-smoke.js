@@ -51,6 +51,11 @@ function assertPublicRustSource(result, authorizationFor, actualDecision) {
   }
   return true;
 }
+function assertRustMcpCoverageInvariant(plain, preview) {
+  if (!plain?.sourceCoverage || !preview?.sourceCoverage ||
+      !require('node:util').isDeepStrictEqual(preview.sourceCoverage, plain.sourceCoverage)) fail();
+  return true;
+}
 function assertSdkPreviewInvariant(plain, preview) {
   const assert = require('node:assert/strict');
   assertOriginalSource(plain); assertOriginalSource(preview);
@@ -96,4 +101,4 @@ async function runRustSourceSdk({ candidate, selected }) {
     targetCodeExecution: false, liveJev: false };
 }
 module.exports = { MARKER, ARGUMENT_NAME, PROGRAM_NAME, MANIFEST, SOURCE, ORIGINALS, assertRustSourceState,
-  assertOriginalSource, assertPublicRustSource, assertSdkPreviewInvariant, createRustSourceFixture, runRustSourceSdk };
+  assertOriginalSource, assertPublicRustSource, assertRustMcpCoverageInvariant, assertSdkPreviewInvariant, createRustSourceFixture, runRustSourceSdk };
