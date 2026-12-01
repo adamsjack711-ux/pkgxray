@@ -49,7 +49,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   else {parts.push(name());while(symbol()==="::"){at++;if(symbol()==="{"){useTree(parts,depth+1);return;}parts.push(name());}}
   let alias=parts.at(-1);if(symbol()==="as"){at++;alias=name();}
   const target=parts.join("::");statement();
-  if(!importable.has(target)||alias==="std"||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
+  if(!importable.has(target)||["std","proc_macro","bool"].includes(alias)||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
  }
  function importItem(){take("use");if(symbol()==="::")at++;useTree();take(";");}
  function inertAttributes(innerAllowed=false){

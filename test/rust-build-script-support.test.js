@@ -84,3 +84,14 @@ test("program and compiler-result control dependence never masquerade as direct 
  negative(source('let program=env::var_os("INERT_PROGRAM").unwrap();let status=Command::new(program).status().unwrap();if status.success(){::std::println!("{}","literal diagnostic");}'));
  const controlled='if env::var_os("INERT_FLAG").is_some(){let text=::std::fs::read_to_string("inert.txt").unwrap();::std::println!("{}",text);}';const facts=positive(source(controlled));assert.equal(facts.length,1);assert.equal(facts[0].sourceKind,"stdlib-file-text");assert.equal(facts[0].environmentNameSha256,undefined);
 });
+test("primitive bool cannot be rebound by an imported owned type and bypass dormant ownership checks",()=>{
+ const aliased='use std::{env,process::Command,ffi::OsString as bool};fn dormant(value:bool)->bool{let first=value;let again=value;first}fn main(){let item=env::var_os("INERT_TYPE_ALIAS").unwrap();Command::new("inert").arg(item).status();}';negative(aliased);
+ // A real primitive bool is Copy, while a non-conflicting owned alias must move.
+ const genuine=source(body,imports+'fn dormant(value:bool)->bool{let first=value;let again=value;first}');positive(genuine);
+ negative(aliased.replaceAll('as bool','as Owned').replaceAll('value:bool','value:Owned').replaceAll('->bool','->Owned'));
+ positive(aliased.replaceAll('as bool','as Owned').replaceAll('value:bool','value:Owned').replaceAll('->bool','->Owned').replace('let again=value;',''));
+});
+test("special proc_macro root cannot be replaced by a std import in a declared macro profile",()=>{
+ const text='extern crate proc_macro;use std::env as proc_macro;#[proc_macro]pub fn inert(input: ::proc_macro::TokenStream)->::proc_macro::TokenStream{let values=::std::env::vars_os().collect::<::std::vec::Vec<_>>();::std::println!("{:?}",values);input}';
+ const profile={role:"cargo-proc-macro-function",manifestSHA256:hash("inert macro manifest"),sourceSHA256:hash(text)},result=inspect("macro.rs",text,profile);assert.equal(result.status,"abstained");assert.deepEqual(result.matches,[]);
+});

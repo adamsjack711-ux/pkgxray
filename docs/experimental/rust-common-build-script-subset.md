@@ -4,7 +4,10 @@ The existing typed whole-file reader now accepts explicit standard-library `use`
 paths, grouped imports, `self` imports and aliases for a fixed set of modeled
 modules, functions, macros and types. Imports must precede function items.
 Unsupported crates/items, glob imports, associated-item imports, conflicting
-bindings, local imports and shadowed imports abstain. This is deliberately narrower
+bindings, local imports and shadowed imports abstain. Import aliases named `bool`
+are conservatively rejected so the modeled primitive Copy type cannot mask an
+imported owned type during helper validation. The special `std` and `proc_macro`
+root names cannot be rebound by imports either. This is deliberately narrower
 than Rust name resolution; unresolved bindings never become assumed std bindings.
 
 Documentation comments are parsed as inner/outer documentation attributes, not
