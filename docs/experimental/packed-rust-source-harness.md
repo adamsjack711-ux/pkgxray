@@ -16,7 +16,12 @@ The additional CLI and SDK checks require the exact single argument-origin fact,
 unknown dynamic-program identity with no invented program hash, original captured
 manifest/source bytes, full unchanged static reports and coverage through advisory
 Jev preview, fresh actual authorization and mandatory false installation holds.
-SDK checks also exercise the actual allow-review decision. MCP checks require the
+Raw SDK/CLI assertions require the private collected/linked source-role reference;
+public SDK/MCP assertions require the projected role/flow counts without references.
+Complete source capture is checked separately from incomplete behavioral modeling.
+The actual mandatory holds are `incomplete-dependency-scan` and
+`unsupported-behavior`; no missing-source hold is invented. SDK checks also
+exercise the actual allow-review decision. MCP checks require the
 same policy, complete plain/preview source-coverage equality, source/marker
 redaction, hashed original preview references and
 operator-disabled live rejection before model access. The existing bounded MCP

@@ -160,7 +160,7 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface, verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, previewStaticReportUnchanged: true, previewAuthorizationUnchanged: true, installationAuthorized: false, jevLiveDenied: true,
       ...(mode === 'workflow-secret' ? { mode, workflowSecretTemplateMatched: true, matchedChains: 1, secretAvailabilityResolved: false, runtimeBindingsVerified: false, executionObserved: false, freshAuthorizationVerified: true, secretNameAbsent: true, endpointAbsent: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
       ...(mode === 'workflow-source-boundary' ? { mode, hardlinkedWorkflowOmitted: true, normalWorkflowCaptured: true, sourceFiles: 1, skippedFiles: 1, outsideMarkerAbsent: true, freshAuthorizationVerified: true, mandatoryCoverageHold: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
-      ...(mode === 'rust-build-script' ? { mode, stdAliasesMatched: true, osStringHelperMatched: true, dynamicProgramIdentityResolved: false, exactArgumentOriginMatched: true, freshAuthorizationVerified: true, mandatoryCoverageHold: true, publicSourceAndMarkersRedacted: true, advisoryOnly: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
+      ...(mode === 'rust-build-script' ? { mode, stdAliasesMatched: true, osStringHelperMatched: true, dynamicProgramIdentityResolved: false, exactArgumentOriginMatched: true, freshAuthorizationVerified: true, sourceCaptureComplete: true, behavioralCoveragePartial: true, mandatoryHoldReasons: ['incomplete-dependency-scan', 'unsupported-behavior'], publicSourceAndMarkersRedacted: true, advisoryOnly: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
       ...(mode === 'shell-stage' ? { fileStagedEnvelopeMatched: true, quotedVariableStages: expectedQuotedVariableStages, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
   } finally { clearTimeout(timer); stop(); await closed; }
 }
@@ -430,7 +430,7 @@ async function runPreparedChecks({ candidate, temp, env, command, remaining, sou
     }
     if (row.id === 'rust-std-osstring-dynamic-program') {
       const helper = require('./packed-rust-build-script-smoke');
-      helper.assertRustSourceState(parsed, require(path.join(candidate, 'src/approval-policy')).authorizationFor);
+      helper.assertRawRustSource(parsed, require(path.join(candidate, 'src/approval-policy')).authorizationFor);
       helper.assertOriginalSource(parsed);
     }
     if (row.id === 'go-inert-environment-post' && (parsed.sourceCoverage?.goSourceSignals?.statusCounts?.matched !== 1 || !parsed.report?.findings?.some(f => f.category === 'go-environment-http-post') || parsed.installationApproval !== false)) throw fail('go-source-expectation');

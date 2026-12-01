@@ -18,13 +18,25 @@ function assertRustSourceState(result, authorizationFor) {
       fact.declaredSourceRole !== 'cargo-build-main' || fact.sourceSHA256 !== hash(SOURCE) || fact.manifestSHA256 !== hash(MANIFEST) || fact.sourceOriginKind !== 'stdlib-environment-value' ||
       fact.environmentNameSha256 !== hash(ARGUMENT_NAME) || fact.launchKind !== 'status' ||
       fact.programIdentityResolved !== false || Object.hasOwn(fact, 'programSha256') ||
-      coverage?.complete !== false || coverage.rustSourceSignals?.controlFlow?.statusCounts?.matched !== 1 ||
+      coverage?.complete !== true || coverage.scannedFiles !== 2 || coverage.skippedFiles !== 0 || coverage.truncatedFiles !== 0 ||
+      coverage.scannedBytes !== Buffer.byteLength(SOURCE) + Buffer.byteLength(MANIFEST) || coverage.rustSourceSignals?.complete !== false ||
+      coverage.rustSourceSignals?.controlFlow?.statusCounts?.matched !== 1 ||
       coverage.rustSourceSignals.nativeBehaviorModeled !== false || coverage.rustSourceSignals.graphResolved !== false ||
-      coverage.cargoSourceRoles?.flowCounts?.linked !== 1 || result.allowed !== false ||
+      result.allowed !== false ||
       result.installationApproval !== false || result.assessment?.installationAuthorized !== false ||
       authorization?.explicitOverride !== false || authorization.behavioralCoverage !== 'partial' ||
-      !authorization.mandatoryHoldReasons?.includes('incomplete-source-scan') ||
+      JSON.stringify(authorization.mandatoryHoldReasons) !== JSON.stringify(['incomplete-dependency-scan', 'unsupported-behavior']) ||
       JSON.stringify(authorization) !== JSON.stringify(authorizationFor(result.report, { sourceCoverage: coverage }))) fail();
+  return true;
+}
+function assertRawRustSource(result, authorizationFor) {
+  assertRustSourceState(result, authorizationFor);
+  const roles = result.sourceCoverage.cargoSourceRoles, refs = roles?.references;
+  if (!Array.isArray(refs) || refs.length !== 1 || roles.manifestSHA256 !== hash(MANIFEST) ||
+      roles.manifestTextSHA256 !== hash(MANIFEST) || roles.nativeBehaviorModeled !== false || roles.graphResolved !== false) fail();
+  const ref = refs[0];
+  if (ref.role !== 'cargo-build-main' || ref.target !== 'build.rs' || ref.status !== 'collected' || ref.flowStatus !== 'linked' ||
+      ref.capturedSHA256 !== hash(SOURCE) || ref.capturedBytes !== Buffer.byteLength(SOURCE) || ref.manifestSHA256 !== hash(MANIFEST)) fail();
   return true;
 }
 function assertOriginalSource(result) {
@@ -35,6 +47,9 @@ function assertOriginalSource(result) {
 function assertPublicRustSource(result, authorizationFor, actualDecision) {
   assertRustSourceState(result, authorizationFor);
   if (typeof actualDecision !== 'function' || actualDecision(result.report, result.sourceCoverage) !== 'review') fail();
+  const roles = result.sourceCoverage.cargoSourceRoles;
+  if (roles?.referenceCount !== 1 || roles.statusCounts?.collected !== 1 || roles.roleCounts?.['cargo-build-main'] !== 1 ||
+      roles.flowCounts?.linked !== 1 || roles.nativeBehaviorModeled !== false || roles.graphResolved !== false || roles.buildSelectionVerified !== false) fail();
   const wire = JSON.stringify(result);
   if (Object.hasOwn(result, 'sourceFiles') || result.sourceEvidence?.contentReturned !== false || result.sourceEvidence.fileCount !== 2 ||
       [MARKER, ARGUMENT_NAME, PROGRAM_NAME].some(value => wire.includes(value)) || Object.hasOwn(result.sourceCoverage.cargoSourceRoles, 'references')) fail();
@@ -85,7 +100,7 @@ async function runRustSourceSdk({ candidate, selected }) {
   const plain = await scanLocalSurface('rust-go', selected, options);
   const preview = await scanLocalSurface('rust-go', selected, { ...options, jevReview: 'preview' });
   for (const result of [plain, preview]) {
-    assertRustSourceState(result, authorizationFor); assertOriginalSource(result);
+    assertRawRustSource(result, authorizationFor); assertOriginalSource(result);
     assertPublicRustSource(publicSurfaceResult(result), authorizationFor, (report, coverage) => guardDecision(report, { policy: 'allow-review', config: DEFAULTS, sourceCoverage: coverage }));
     assert.equal(guardDecision(result.report, { policy: 'allow-review', config: DEFAULTS, sourceCoverage: result.sourceCoverage }), 'review');
   }
@@ -96,9 +111,9 @@ async function runRustSourceSdk({ candidate, selected }) {
     osStringHelperMatched: true, dynamicProgramIdentityResolved: false, exactArgumentOriginMatched: true,
     originalSourceUnchanged: true, originalOnlyPreview: true, advisoryOnly: true, fullStaticReportUnchanged: true,
     sourceCoverageUnchanged: true, freshAuthorizationVerified: true, allowReviewDecision: 'review',
-    installationAuthorized: false, explicitOverride: false, mandatoryCoverageHold: true,
+    installationAuthorized: false, explicitOverride: false, sourceCaptureComplete: true, behavioralCoveragePartial: true, mandatoryHoldReasons: ['incomplete-dependency-scan', 'unsupported-behavior'],
     publicSourceAndMarkersRedacted: true, credentialEnvironmentAbsent: true, modelRequests: requests,
     targetCodeExecution: false, liveJev: false };
 }
 module.exports = { MARKER, ARGUMENT_NAME, PROGRAM_NAME, MANIFEST, SOURCE, ORIGINALS, assertRustSourceState,
-  assertOriginalSource, assertPublicRustSource, assertRustMcpCoverageInvariant, assertSdkPreviewInvariant, createRustSourceFixture, runRustSourceSdk };
+  assertRawRustSource, assertOriginalSource, assertPublicRustSource, assertRustMcpCoverageInvariant, assertSdkPreviewInvariant, createRustSourceFixture, runRustSourceSdk };

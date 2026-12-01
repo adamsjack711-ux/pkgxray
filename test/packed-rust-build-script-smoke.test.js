@@ -8,13 +8,31 @@ const { guardDecision, DEFAULTS } = require('../src/config');
 const { mcpSmokeMode, mcpSmoke } = require('../scripts/validate-scanner-package');
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 const decision = (report, coverage) => guardDecision(report, { policy: 'allow-review', config: DEFAULTS, sourceCoverage: coverage });
-function publicResult(preview = false) {
+function rawResult() {
+  // Build the real private ledger shape through the collector's pure role primitive.
+  // The source-analysis fact below is contract data; no Rust analysis executes.
+  const { createSourceRoleReferences, finishSourceRoleReferences } = require('../src/cargo-source-roles');
+  const roles = createSourceRoleReferences(helper.MANIFEST, { manifestRead: { sha256: hash(helper.MANIFEST) },
+    buildReferences: { references: [{ status: 'pending', target: 'build.rs' }] } });
+  finishSourceRoleReferences(roles, new Map(Object.entries(helper.ORIGINALS).map(([file, text]) =>
+    [file, { status: 'collected', sha256: hash(text), bytes: Buffer.byteLength(text) }])), helper.ORIGINALS);
+  roles.references[0].flowStatus = 'linked';
   const result = { report: { verdict: 'review', findings: [{ category: 'rust-source-command-argument-launch-request', severity: 'medium',
     declaredSourceRole: 'cargo-build-main', sourceSHA256: hash(helper.SOURCE), manifestSHA256: hash(helper.MANIFEST), sourceOriginKind: 'stdlib-environment-value', environmentNameSha256: hash(helper.ARGUMENT_NAME),
-    launchKind: 'status', programIdentityResolved: false, snippet: '<redacted>' }] },
-    sourceCoverage: { complete: false, rustSourceSignals: { controlFlow: { statusCounts: { matched: 1 } }, nativeBehaviorModeled: false, graphResolved: false }, cargoSourceRoles: { flowCounts: { linked: 1 } } },
-    sourceEvidence: { contentReturned: false, fileCount: 2 }, allowed: false, installationApproval: false, assessment: { installationAuthorized: false } };
+    launchKind: 'status', programIdentityResolved: false, snippet: 'One standard-library environment value' },
+    { category: 'incomplete-dependency-scan', severity: 'medium' }, { category: 'unsupported-behavior', severity: 'medium' }] },
+    sourceFiles: { ...helper.ORIGINALS }, sourceCoverage: { complete: true, scannedFiles: 2, skippedFiles: 0, truncatedFiles: 0,
+      scannedBytes: Buffer.byteLength(helper.SOURCE) + Buffer.byteLength(helper.MANIFEST),
+      rustSourceSignals: { complete: false, controlFlow: { statusCounts: { matched: 1 } }, nativeBehaviorModeled: false, graphResolved: false }, cargoSourceRoles: roles },
+    allowed: false, installationApproval: false, assessment: { installationAuthorized: false } };
   result.assessment.authorization = authorizationFor(result.report, { sourceCoverage: result.sourceCoverage });
+  return result;
+}
+function publicResult(preview = false) {
+  const { sourceFiles, ...result } = rawResult();
+  result.sourceCoverage.cargoSourceRoles = require('../src/cargo-source-roles').publicCargoSourceRoles(result.sourceCoverage.cargoSourceRoles);
+  result.report.findings[0].snippet = '<redacted>';
+  result.sourceEvidence = { contentReturned: false, fileCount: 2 };
   if (preview) result.jevReview = { status: 'preview', advisoryOnly: true, contentReturned: false,
     excerptReferences: [{ file: 'build.rs', startOffset: 0, endOffset: helper.SOURCE.length, sha256: hash(helper.SOURCE) }] };
   return result;
@@ -26,6 +44,42 @@ test('inert fixture retains exact std aliases, OsString helper and unresolved pr
   assert.equal(await fs.readFile(path.join(fixture.selected, 'Cargo.toml'), 'utf8'), helper.MANIFEST);
   assert.match(helper.SOURCE, /env as config/); assert.match(helper.SOURCE, /Command as Launch/);
   assert.match(helper.SOURCE, /relay\(value: OsString\)->OsString/); assert.match(helper.SOURCE, /Launch::new\(program\)\.arg\(item\)\.status\(\)/);
+});
+test('raw Rust assertions require private collected linked references and reject projected or incomplete shapes', () => {
+  const raw = rawResult();
+  assert.equal(Object.hasOwn(raw.sourceCoverage.cargoSourceRoles, 'flowCounts'), false);
+  assert.equal(helper.assertRawRustSource(raw, authorizationFor), true);
+  assert.throws(() => helper.assertRawRustSource(publicResult(), authorizationFor));
+  assert.throws(() => helper.assertPublicRustSource(raw, authorizationFor, decision));
+  for (const mutate of [row => delete row.sourceCoverage.cargoSourceRoles.references,
+    row => row.sourceCoverage.cargoSourceRoles.references = [], row => row.sourceCoverage.cargoSourceRoles.references.push({}),
+    row => row.sourceCoverage.cargoSourceRoles.references[0].flowStatus = 'no-link',
+    row => row.sourceCoverage.cargoSourceRoles.references[0].status = 'partial',
+    row => row.sourceCoverage.cargoSourceRoles.references[0].target = 'other.rs',
+    row => row.sourceCoverage.cargoSourceRoles.references[0].role = 'cargo-proc-macro-function',
+    row => row.sourceCoverage.cargoSourceRoles.references[0].capturedSHA256 = hash('different source'),
+    row => row.sourceCoverage.cargoSourceRoles.references[0].capturedBytes++,
+    row => row.sourceCoverage.cargoSourceRoles.references[0].manifestSHA256 = hash('different manifest'),
+    row => row.sourceCoverage.cargoSourceRoles.manifestTextSHA256 = hash('different manifest')]) {
+    const changed = rawResult(); mutate(changed); assert.throws(() => helper.assertRawRustSource(changed, authorizationFor));
+  }
+});
+test('complete source capture remains distinct from partial behavior and both actual mandatory holds', () => {
+  for (const make of [rawResult, publicResult]) {
+    const row = make();
+    assert.equal(row.sourceCoverage.complete, true); assert.equal(row.sourceCoverage.rustSourceSignals.complete, false);
+    assert.deepEqual(row.assessment.authorization.mandatoryHoldReasons, ['incomplete-dependency-scan', 'unsupported-behavior']);
+    for (const mutate of [x => x.sourceCoverage.complete = false, x => x.sourceCoverage.scannedFiles = 1,
+      x => x.sourceCoverage.skippedFiles = 1, x => x.sourceCoverage.truncatedFiles = 1,
+      x => x.sourceCoverage.rustSourceSignals.complete = true,
+      x => { x.report.findings = x.report.findings.filter(f => f.category !== 'unsupported-behavior'); },
+      x => { x.report.findings = x.report.findings.filter(f => f.category !== 'incomplete-dependency-scan'); },
+      x => { x.report.findings.find(f => f.category === 'unsupported-behavior').category = 'incomplete-source-scan'; }]) {
+      const changed = make(); mutate(changed);
+      changed.assessment.authorization = authorizationFor(changed.report, { sourceCoverage: changed.sourceCoverage });
+      assert.throws(() => helper.assertRustSourceState(changed, authorizationFor));
+    }
+  }
 });
 test('public Rust assertions reject missing semantics, resolved-program overclaims, stale policy and source leakage', () => {
   assert.equal(helper.assertPublicRustSource(publicResult(), authorizationFor, decision), true);
@@ -48,7 +102,7 @@ test('public Rust assertions reject missing semantics, resolved-program overclai
   assert.throws(() => helper.assertPublicRustSource(publicResult(), authorizationFor, () => 'allow'));
 });
 test('SDK preview assertion requires full unchanged report, coverage, original bytes and exact original excerpts', () => {
-  const plain = publicResult(); plain.sourceFiles = { ...helper.ORIGINALS };
+  const plain = rawResult();
   const preview = structuredClone(plain); preview.jevReview = { status: 'preview', advisoryOnly: true, request: { state: { excerpts: [{ file: 'build.rs', text: helper.SOURCE }] } } };
   assert.equal(helper.assertSdkPreviewInvariant(plain, preview), true);
   for (const mutate of [row => row.report.findings[0].severity = 'high', row => row.report.extra = 'changed without verdict change',
