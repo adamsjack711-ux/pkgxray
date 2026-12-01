@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
+const coreNameExpression = "${{ github.event_name == 'pull_request' && 'pkgxray PR core required' || 'pkgxray non-PR core' }}";
 const definitions = [
   { file: "pkgxray-test.yml", id: "pr-core-required", name: "pkgxray PR core required",
     needs: ["provenance-verification", "test", "test-cross-platform", "expanded-surface-packed", "sandbox-linux"] },
@@ -39,7 +40,7 @@ for (const d of definitions) {
   test(`${d.name}: unconditional PR trigger and exact fail-closed needs wiring`, () => {
     const text = workflow(d), body = job(text, d.id);
     assert.match(text, /^  pull_request:\n(?:\n)*(?=\S|  \S)/m); // no branch/path/type filters
-    assert.match(body, new RegExp(`^    name: ${d.name}$`, "m"));
+    assert.equal(/^    name: (.+)$/m.exec(body)?.[1], d.id === "pr-core-required" ? coreNameExpression : d.name);
     assert.match(body, /^    if: \$\{\{ always\(\) && github.event_name == 'pull_request' \}\}$/m);
     const needs = /^    needs: \[(.*)\]$/m.exec(body)[1].split(", ");
     assert.deepEqual(needs, d.needs);
@@ -97,7 +98,14 @@ for (const d of definitions) {
 test("unique gate names and expected-skipped publication jobs stay outside PR release requirements", () => {
   const workflows = fs.readdirSync(path.join(__dirname, "../.github/workflows"))
     .filter(name => name.endsWith(".yml")).map(name => fs.readFileSync(path.join(__dirname, "../.github/workflows", name), "utf8"));
-  for (const d of definitions) assert.equal(workflows.join("\n").split(`name: ${d.name}\n`).length - 1, 1);
+  // Count all workflow/step/job name fields, including expression branches:
+  // another check must not emit either exact required name in any workflow.
+  const names = workflows.flatMap(text => [...text.matchAll(/^\s*name: (.+)$/gm)].map(match => match[1]));
+  for (const d of definitions) assert.equal(names.filter(name => name.includes(d.name)).length, 1, `unique ${d.name}`);
+  assert.equal(names.filter(name => name.includes("pkgxray non-PR core")).length, 1);
+  const coreName = /^    name: (.+)$/m.exec(job(workflow(definitions[0]), "pr-core-required"))?.[1];
+  assert.equal(coreName, coreNameExpression, "only PR events emit the required core name");
+  assert.doesNotMatch(coreName, /push.*pkgxray PR core required/);
   const pr = workflow(definitions[1]);
   const release = fs.readFileSync(path.join(__dirname, "../.github/workflows/release.yml"), "utf8");
   assert.doesNotMatch(release, /^  pull_request:|pr-release-required|name: pkgxray PR release required/m);
