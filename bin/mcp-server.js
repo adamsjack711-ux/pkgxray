@@ -99,6 +99,7 @@ const ALLOWED_ROOTS_ENV = "PKGXRAY_MCP_ALLOWED_ROOTS";
 // Filesystem-capable MCP tools are limited by the operator, never by a tool
 // argument an LLM can set. The default is the server's startup directory.
 // Multiple roots use the platform path delimiter (`:` on Unix, `;` on Windows).
+// Match fs.promises.realpath used by scanners, including Windows 8.3 aliases.
 function loadAllowedRoots() {
   const configured = process.env[ALLOWED_ROOTS_ENV];
   const values = configured === undefined
@@ -107,7 +108,7 @@ function loadAllowedRoots() {
   const roots = [];
   for (const value of values) {
     try {
-      roots.push(fs.realpathSync(path.resolve(value)));
+      roots.push(fs.realpathSync.native(path.resolve(value)));
     } catch {
       process.stderr.write(
         `pkgxray: ignoring unreadable ${ALLOWED_ROOTS_ENV} entry\n`
@@ -464,7 +465,7 @@ function isWithinAllowedRoot(candidate) {
 // do not exist yet without letting a symlinked parent escape an approved root.
 function canonicalPath(candidate, mustExist) {
   const absolute = path.resolve(candidate);
-  if (mustExist) return fs.realpathSync(absolute);
+  if (mustExist) return fs.realpathSync.native(absolute);
 
   let existing = absolute;
   while (!fs.existsSync(existing)) {
@@ -472,7 +473,7 @@ function canonicalPath(candidate, mustExist) {
     if (parent === existing) throw new Error("no readable parent");
     existing = parent;
   }
-  const resolvedParent = fs.realpathSync(existing);
+  const resolvedParent = fs.realpathSync.native(existing);
   return path.resolve(resolvedParent, path.relative(existing, absolute));
 }
 

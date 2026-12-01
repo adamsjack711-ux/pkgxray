@@ -63,18 +63,41 @@ if (mode === "banner") {
   process.stdout.write("mcp-fixture starting up...\n");
 }
 
-let buffer = "";
-process.stdin.setEncoding("utf8");
-process.stdin.on("data", (chunk) => {
-  buffer += chunk;
-  let newline;
-  while ((newline = buffer.indexOf("\n")) !== -1) {
-    const line = buffer.slice(0, newline);
-    buffer = buffer.slice(newline + 1);
-    if (!line.trim()) continue;
-    handle(JSON.parse(line));
+// Use the numeric read descriptor without first opening process.stdin's
+// libuv stream. Destroying managed standard input need not emit close on
+// Windows; close the actual descriptor before opening any managed reader.
+if (mode === "close-stdin") {
+  const fs = require("node:fs"), byte = Buffer.alloc(1), chunks = [];
+  while (chunks.length < 65536) {
+    const count = fs.readSync(0, byte, 0, 1, null);
+    if (!count) throw new Error("fixture: initialize missing");
+    if (byte[0] === 10) break;
+    chunks.push(byte[0]);
   }
-});
+  const message = JSON.parse(Buffer.from(chunks).toString("utf8"));
+  if (message.method !== "initialize") throw new Error("fixture: expected initialize");
+  fs.closeSync(0);
+  process.stderr.write("fixture: stdin closed on purpose\n");
+  send({ jsonrpc: "2.0", id: message.id, result: {
+    protocolVersion: "2025-06-18", capabilities: { tools: {} },
+    serverInfo: { name: "fixture-server", version: "1.2.3" }
+  } });
+  setInterval(() => {}, 1000);
+} else {
+  let buffer = "";
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (chunk) => {
+    buffer += chunk;
+    let newline;
+    while ((newline = buffer.indexOf("\n")) !== -1) {
+      const line = buffer.slice(0, newline);
+      buffer = buffer.slice(newline + 1);
+      if (!line.trim()) continue;
+      handle(JSON.parse(line));
+    }
+  });
+
+}
 
 function handle(message) {
   if (message.method === "initialize") {
@@ -87,22 +110,6 @@ function handle(message) {
         serverInfo: { name: "fixture-server", version: "1.2.3" }
       }
     };
-    if (mode === "close-stdin") {
-      // Close the reader before acknowledging initialize, so the client's
-      // initialized notification deterministically writes to a closed pipe.
-      const input = process.stdin;
-      input.once("close", () => {
-        // destroy unregisters libuv's reader first. Node can leave the standard
-        // descriptor open; close it only after the managed stream has closed.
-        try { require("node:fs").closeSync(0); }
-        catch (error) { if (error.code !== "EBADF") throw error; }
-        process.stderr.write("fixture: stdin closed on purpose\n");
-        send(response);
-      });
-      input.destroy();
-      setInterval(() => {}, 1000);
-      return;
-    }
     send(response);
     if (mode === "exit-early") {
       process.stderr.write("fixture: crashing on purpose\n");

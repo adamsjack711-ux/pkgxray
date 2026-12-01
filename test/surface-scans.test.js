@@ -370,3 +370,49 @@ test("MCP manifest file approval cannot authorize collection of sibling Rust/Go 
     } finally {await client.close();}
   }
 });
+
+// Windows' JS realpathSync can preserve an 8.3 spelling that native realpath
+// expands. Exercise the production IPC server with deliberately distinct
+// backends on every host, and ensure the native recheck still detects drift.
+test("surface MCP uses native canonical roots and rejects native handoff drift", async t => {
+  const f = await fixture(t);
+  for (const drift of [false, true]) {
+    const preload = path.join(f.root, `canonical-${drift}.cjs`);
+    const calls = path.join(f.root, `canonical-${drift}.json`);
+    fs.writeFileSync(preload, `
+      const fs = require('node:fs'), path = require('node:path');
+      const original = fs.realpathSync, native = original.native;
+      const root = native(${JSON.stringify(f.root)});
+      let calls = 0;
+      function legacy(...args) {
+        const result = original(...args);
+        return result === root ? result + path.sep + '.' : result;
+      }
+      legacy.native = function(...args) {
+        const result = native(...args);
+        if (result !== root) return result;
+        calls++;
+        fs.writeFileSync(${JSON.stringify(calls)}, JSON.stringify({calls}));
+        return ${drift} && calls >= 3 ? root + '-changed' : root;
+      };
+      fs.realpathSync = legacy;
+    `);
+    const client = start("static", { cwd: f.root, execArgv: ["--require", preload], env: f.env });
+    let closed = false;
+    client.child.once("close", () => { closed = true; });
+    try {
+      await client.init();
+      const response = await client.request("tools/call", { name: "audit_local_supply_chain_surface",
+        arguments: { surface: "skills", targetPath: f.root, outputFormat: "json" } });
+      if (drift) {
+        assert.equal(response.error?.code, -32602, JSON.stringify(response));
+        assert.match(response.error.message, /Source root changed/);
+      } else {
+        assert.ok(response.result?.structuredContent, JSON.stringify(response));
+        assert.equal(response.result.structuredContent.installationApproval, false);
+      }
+      assert.ok(JSON.parse(fs.readFileSync(calls, "utf8")).calls >= 3);
+    } finally { await client.close(); }
+    assert.equal(closed, true, "close waits for the child and all stdio handles");
+  }
+});

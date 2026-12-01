@@ -98,26 +98,27 @@ test("wheel rejects wrong metadata identities, missing requested artifact and ba
 test("wheel MCP integrates Jev without source leakage or approval changes", async t => {
   const f = await fixture(t, [{ name: "wheel_demo/__init__.py", content: `# ${marker}\nVALUE = 1\n` }]);
   const client = start("static", { cwd: f.root, execArgv: ["--require", f.preload], env: f.env });
-  t.after(() => client.close());
-  const listed = await client.init();
-  const tool = listed.result.tools.find(x => x.name === "guard_agent_extension_install");
-  assert.deepEqual(tool.inputSchema.properties.pypiArtifact.enum, ["auto", "sdist", "wheel"]);
-  const args = { reference: "pypi:wheel-demo@1.0.0", pypiArtifact: "wheel", githubMetadata: false, githubDiff: false, outputFormat: "json" };
-  const scan = async extra => (await client.request("tools/call", { name: tool.name, arguments: { ...args, ...extra } })).result.structuredContent;
-  const plain = await scan({});
-  for (const mode of ["preview", "live"]) {
-    const result = await scan({ jevReview: mode });
-    assert.equal(result.assessment.checks.wheelRecord, "verified");
-    assert.equal(result.jevReview.status, mode === "preview" ? "preview" : "completed");
-    assert.equal(result.jevReview.contentReturned, false);
-    assert.equal(result.decision, plain.decision);
-    assert.deepEqual(result.assessment.authorization, plain.assessment.authorization);
-    assert.ok(!JSON.stringify(result).includes(marker));
-  }
-  const markdown = await client.request("tools/call", { name: tool.name, arguments: { ...args, outputFormat: "markdown" } });
-  assert.match(markdown.result.content[0].text, /wheel RECORD verified/);
-  const invalid = await client.request("tools/call", { name: tool.name, arguments: { ...args, reference: "npm:ms@2.1.3" } });
-  assert.equal(invalid.error.code, -32602);
+  try {
+    const listed = await client.init();
+    const tool = listed.result.tools.find(x => x.name === "guard_agent_extension_install");
+    assert.deepEqual(tool.inputSchema.properties.pypiArtifact.enum, ["auto", "sdist", "wheel"]);
+    const args = { reference: "pypi:wheel-demo@1.0.0", pypiArtifact: "wheel", githubMetadata: false, githubDiff: false, outputFormat: "json" };
+    const scan = async extra => (await client.request("tools/call", { name: tool.name, arguments: { ...args, ...extra } })).result.structuredContent;
+    const plain = await scan({});
+    for (const mode of ["preview", "live"]) {
+      const result = await scan({ jevReview: mode });
+      assert.equal(result.assessment.checks.wheelRecord, "verified");
+      assert.equal(result.jevReview.status, mode === "preview" ? "preview" : "completed");
+      assert.equal(result.jevReview.contentReturned, false);
+      assert.equal(result.decision, plain.decision);
+      assert.deepEqual(result.assessment.authorization, plain.assessment.authorization);
+      assert.ok(!JSON.stringify(result).includes(marker));
+    }
+    const markdown = await client.request("tools/call", { name: tool.name, arguments: { ...args, outputFormat: "markdown" } });
+    assert.match(markdown.result.content[0].text, /wheel RECORD verified/);
+    const invalid = await client.request("tools/call", { name: tool.name, arguments: { ...args, reference: "npm:ms@2.1.3" } });
+    assert.equal(invalid.error.code, -32602);
+  } finally { await client.close(); }
 });
 
 
