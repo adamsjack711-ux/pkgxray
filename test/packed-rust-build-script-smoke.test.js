@@ -129,17 +129,61 @@ test('sixth Rust MCP mode rejects wrong surfaces and any credential variables be
     await assert.rejects(mcpSmoke('inert-never-spawned', [], env, '/inert', 'inert', 100, 'rust-go', [], 0, { mode: 'rust-build-script' }), { code: 'mcp-mode-env' });
   }
 });
-test('sixth keyless Rust MCP timeout closes the owned group including inherited descendant pipes', async t => {
+test('sixth keyless Rust MCP timeout terminates an acknowledged long-lived descendant group', { timeout: 20000 }, async t => {
   if (process.platform === 'win32') return t.skip();
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-rust-mcp-close-')); t.after(() => fs.rm(root, { recursive: true, force: true }));
-  const cp = require('node:child_process'), original = cp.ChildProcess.prototype.spawn; let child, closed = false;
-  cp.ChildProcess.prototype.spawn = function (...args) { const result = original.apply(this, args); child = this; child.once('close', () => { closed = true; }); return result; };
-  const start = Date.now();
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-rust-mcp-close-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const cp = require('node:child_process'), execFile = require('node:util').promisify(cp.execFile);
+  const original = cp.ChildProcess.prototype.spawn;
+  const nonce = crypto.randomBytes(16).toString('hex'), ready = path.join(root, 'descendant-ready.json');
+  let child, closed = false, acknowledged, expectedTimeout, terminationVerified = false;
+  cp.ChildProcess.prototype.spawn = function (...args) {
+    const result = original.apply(this, args); child = this; child.once('close', () => { closed = true; }); return result;
+  };
   try {
-    const script = "require('node:child_process').spawn(process.execPath,['-e','setTimeout(()=>{},500)'],{stdio:['ignore',1,2]});setInterval(()=>{},1000);";
-    await assert.rejects(mcpSmoke(path.resolve(__dirname, '../bin/mcp-server.js'), ['-e', script, '--'],
-      { PATH: '/usr/bin:/bin', PKGXRAY_JEV_REVIEW: '0' }, root, 'inert-rust', 100, 'rust-go', [], 0, { mode: 'rust-build-script' }), { code: 'mcp-timeout' });
-    assert.equal(closed, true); assert.equal(child.signalCode, 'SIGKILL'); assert.ok(Date.now() - start < 450);
+    const descendant = `const fs=require('node:fs');fs.writeFileSync(${JSON.stringify(ready + '.pending')},JSON.stringify({nonce:${JSON.stringify(nonce)},direct:process.ppid,descendant:process.pid}),{flag:'wx',mode:0o600});fs.renameSync(${JSON.stringify(ready + '.pending')},${JSON.stringify(ready)});setInterval(()=>{},1000);`;
+    const script = `require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(descendant)}],{stdio:['ignore',1,2]});setInterval(()=>{},1000);`;
+    try {
+      expectedTimeout = assert.rejects(mcpSmoke(path.resolve(__dirname, '../bin/mcp-server.js'), ['-e', script, '--'],
+        { PATH: '/usr/bin:/bin', PKGXRAY_JEV_REVIEW: '0' }, root, 'inert-rust', 5000, 'rust-go', [], 0, { mode: 'rust-build-script' }), { code: 'mcp-timeout' });
+      // Attach a handler now; a startup failure must not become an unhandled rejection during readiness polling.
+      expectedTimeout.catch(() => {});
+    } finally { cp.ChildProcess.prototype.spawn = original; }
+    const readyDeadline = Date.now() + 4000;
+    while (Date.now() < readyDeadline) {
+      try { acknowledged = JSON.parse(await fs.readFile(ready, 'utf8')); break; }
+      catch (error) { if (error.code !== 'ENOENT') throw error; }
+      await new Promise(resolve => setTimeout(resolve, 10));
+    }
+    assert.ok(acknowledged, 'the actual descendant must acknowledge startup before timeout');
+    assert.equal(acknowledged.nonce, nonce); assert.equal(acknowledged.direct, child.pid);
+    assert.equal(closed, false); assert.equal(child.signalCode, null);
+    assert.ok(Number.isSafeInteger(acknowledged.descendant) && acknowledged.descendant > 1 && acknowledged.descendant !== child.pid);
+    assert.doesNotThrow(() => process.kill(acknowledged.descendant, 0), 'acknowledged descendant is alive before owned teardown');
+    await expectedTimeout;
+    assert.equal(closed, true); assert.equal(child.signalCode, 'SIGKILL');
     assert.throws(() => process.kill(child.pid, 0), { code: 'ESRCH' });
-  } finally { cp.ChildProcess.prototype.spawn = original; if (child?.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch {} }
+    const { stdout } = await execFile('/bin/ps', ['-eo', 'pid=,ppid=,pgid=,stat='], { timeout: 3000, maxBuffer: 1024 * 1024 });
+    const processes = stdout.trim().split('\n').filter(Boolean).map(line => {
+      const [pid, ppid, pgid, state] = line.trim().split(/\s+/); return { pid: Number(pid), ppid: Number(ppid), pgid: Number(pgid), state };
+    });
+    const group = processes.filter(row => row.pgid === child.pid);
+    const remaining = processes.find(row => row.pid === acknowledged.descendant);
+    if (remaining) {
+      assert.equal(remaining.pgid, child.pid);
+      assert.ok(remaining.state.startsWith('Z'), 'a retained orphan PID must be a killed zombie, never a live descendant');
+      assert.ok(group.every(row => row.pid === acknowledged.descendant && row.state.startsWith('Z')));
+      t.diagnostic('Owned descendant killed; orphan zombie still awaits host PID1 reaping. Group absence is not claimed.');
+    } else {
+      assert.throws(() => process.kill(acknowledged.descendant, 0), { code: 'ESRCH' });
+      assert.equal(group.length, 0);
+      assert.throws(() => process.kill(-child.pid, 0), { code: 'ESRCH' });
+      t.diagnostic('Acknowledged descendant and owned process group are absent after teardown.');
+    }
+    terminationVerified = true;
+  } finally {
+    cp.ChildProcess.prototype.spawn = original;
+    if (!terminationVerified && child?.pid) try { process.kill(-child.pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
+    if (expectedTimeout) await expectedTimeout.catch(() => {});
+  }
 });

@@ -26,7 +26,10 @@ same policy, complete plain/preview source-coverage equality, source/marker
 redaction, hashed original preview references and
 operator-disabled live rejection before model access. The existing bounded MCP
 process-group teardown primitive is reused and has a dedicated sixth-child timeout
-regression with inherited descendant pipes.
+regression with inherited descendant pipes. The actual long-lived descendant
+acknowledges its nonce/PID before timeout; no short-lived process or performance
+threshold substitutes for startup. A host-retained killed orphan zombie is
+reported explicitly and is not claimed as complete process-group reaping.
 
 This extension has assertion/transport contract tests; those tests do not run the
 Rust scanner. A successful contract test is not a successful packed candidate run.
