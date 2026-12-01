@@ -136,14 +136,16 @@ function parseLinuxProcessStat(raw, expectedPid) {
   const fields = raw.slice(end + 2).trim().split(/\s+/);
   assert.ok(fields.length >= 3 && /^[A-Za-z]$/.test(fields[0]), 'valid proc process state');
   const ppid = Number(fields[1]), pgid = Number(fields[2]);
-  assert.ok(Number.isSafeInteger(ppid) && ppid >= 0 && Number.isSafeInteger(pgid) && pgid > 0, 'valid proc parent and group');
+  assert.ok(Number.isSafeInteger(ppid) && ppid >= 0 && Number.isSafeInteger(pgid) && pgid >= 0, 'valid proc parent and group');
   return { pid: expectedPid, ppid, pgid, state: fields[0] };
 }
 test('Linux process stat parsing preserves comm parentheses and rejects malformed identities', () => {
   assert.deepEqual(parseLinuxProcessStat('123 (owned (child) name)) Z 1 122 0 0\n', 123), { pid: 123, ppid: 1, pgid: 122, state: 'Z' });
   assert.throws(() => parseLinuxProcessStat('124 (child) S 1 122', 123));
   assert.throws(() => parseLinuxProcessStat('123 (child) S invalid 122', 123));
-  assert.throws(() => parseLinuxProcessStat('123 (child) S 1 0', 123));
+  assert.deepEqual(parseLinuxProcessStat('123 (kernel thread) S 0 0', 123), { pid: 123, ppid: 0, pgid: 0, state: 'S' });
+  assert.throws(() => parseLinuxProcessStat('123 (child) S 1 -1', 123));
+  assert.throws(() => parseLinuxProcessStat('123 (child) S 1 invalid', 123));
 });
 async function teardownProcessSnapshot(execFile) {
   if (process.platform === 'linux') {
