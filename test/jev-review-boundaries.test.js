@@ -133,7 +133,7 @@ test("existing request/token/deadline limits and fixed-corpus-only routing still
   assert.ok(tokens.rows[0].staticStateUnchanged && timed.rows[0].staticStateUnchanged);
 });
 
-test("preview redaction uses explicit trusted keys and mocked live mode retains operator key loading", async t => {
+test("operator key-file loading preserves POSIX privacy and refuses unsupported Windows modes", async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-jev-boundary-key-test-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const keyFile = path.join(root, "synthetic-key"), operatorKey = "synthetic-operator-mock-39610";
@@ -146,15 +146,22 @@ test("preview redaction uses explicit trusted keys and mocked live mode retains 
       calls++; assert.equal(options.headers.Authorization, `Bearer ${operatorKey}`); assert.ok(!options.body.includes(operatorKey));
       return answer(options);
     } });
-    assert.equal(calls, 1); assert.equal(live.rows[0].status, "completed");
-    // This trusted test key intentionally matches the neutral target marker.
-    // Redaction must still occur when a caller explicitly supplies that key.
-    const redacted = await evaluate({ corpus: "review-boundaries", limit: 1 }, { apiKey: cases[0].marker, request: noRequest });
-    assert.equal(redacted.rows[0].targetMarkerSampled, false);
-    assert.equal(redacted.rows[0].targetSamplingStatus, "sensitive-material-excluded");
-    assert.ok(!JSON.stringify(redacted).includes(cases[0].marker));
+    if (process.platform === "win32") {
+      assert.equal(calls, 0); assert.equal(live.rows[0].status, "unavailable");
+      assert.equal(live.rows[0].reason, "missing-or-invalid-api-key");
+    } else {
+      assert.equal(calls, 1); assert.equal(live.rows[0].status, "completed");
+    }
   } finally {
     if (oldKey === undefined) delete process.env.TYPESAFE_API_KEY; else process.env.TYPESAFE_API_KEY = oldKey;
     if (oldFile === undefined) delete process.env.PKGXRAY_JEV_KEY_FILE; else process.env.PKGXRAY_JEV_KEY_FILE = oldFile;
   }
+});
+
+test("preview redaction uses explicitly supplied trusted keys on every platform", async () => {
+  // This trusted test key intentionally matches the neutral target marker.
+  const redacted = await evaluate({ corpus: "review-boundaries", limit: 1 }, { apiKey: cases[0].marker, request: noRequest });
+  assert.equal(redacted.rows[0].targetMarkerSampled, false);
+  assert.equal(redacted.rows[0].targetSamplingStatus, "sensitive-material-excluded");
+  assert.ok(!JSON.stringify(redacted).includes(cases[0].marker));
 });

@@ -87,8 +87,13 @@ test('reserved acquisition causes remain visible and imprecise counter sums beco
 test('metadata reads require external exact hashes, private regular files and bounded no-clobber CLI inputs', async t => {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'pkgxray-labelled-meta-'))); t.after(() => fs.rm(root, { recursive: true, force: true }));
   const file = path.join(root, 'metadata.json'), bytes = Buffer.from('{"inert":true}\n'); await fs.writeFile(file, bytes, { mode: 0o600 });
-  const digest = crypto.createHash('sha256').update(bytes).digest('hex'); assert.deepEqual(await readPinned(file, digest), { inert: true });
-  await assert.rejects(readPinned(file, h('0')), /metadata-pin-mismatch/);
+  const digest = crypto.createHash('sha256').update(bytes).digest('hex');
+  if (process.platform === 'win32') {
+    await assert.rejects(readPinned(file, digest), /private-metadata-read-failed/);
+  } else {
+    assert.deepEqual(await readPinned(file, digest), { inert: true });
+    await assert.rejects(readPinned(file, h('0')), /metadata-pin-mismatch/);
+  }
   await fs.chmod(file, 0o644); await assert.rejects(readPinned(file, digest), /private-metadata-read-failed/);
   const basic = ['--selection', file, '--selection-sha256', digest, '--acquisitions', file, '--acquisitions-sha256', digest];
   assert.ok(parseArgs(basic)); assert.throws(() => parseArgs([...basic, '--baseline', file]), /evaluation-inputs-incomplete/);
@@ -109,6 +114,13 @@ test('actual metadata CLI runs with network and subprocess APIs denied and separ
   const script = path.resolve(__dirname, '../scripts/summarize-labelled-corpus.js'), full = path.join(root, 'private.json');
   const { spawnSync } = require('node:child_process');
   const child = spawnSync(process.execPath, ['--require', guard, script, ...args, '--private-output', full], { encoding: 'utf8', timeout: 5000, env: { PATH: '/usr/bin:/bin', HOME: root } });
+  if (process.platform === 'win32') {
+    assert.equal(child.status, 1, child.stderr);
+    assert.deepEqual(JSON.parse(child.stderr), { error: 'private-output-directory-required' });
+    assert.equal(child.stdout, '');
+    await assert.rejects(fs.access(full));
+    return; // The owned 0700/0600 operator output profile is POSIX.
+  }
   assert.equal(child.status, 0, child.stderr); const report = JSON.parse(child.stdout);
   assert.equal(report.summary.selected, 5); assert.ok(!child.stdout.includes('example/action')); assert.equal(Object.hasOwn(report, 'privateRows'), false);
   assert.equal(JSON.parse(await fs.readFile(full, 'utf8')).privateRows.length, 5); assert.equal((await fs.stat(full)).mode & 0o777, 0o600);

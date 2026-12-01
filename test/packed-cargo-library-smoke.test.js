@@ -16,6 +16,14 @@ async function fixture(t, profile) {
 }
 test('packed Cargo guard permits only a bound listing, extraction and permission normalization', async t => {
   const f = await fixture(t), state = {};
+  if (process.platform === 'win32') {
+    assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, f.config, state), false);
+    assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', f.extraction, f.options, f.config, state), false);
+    assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, f.config, state), false);
+    assert.deepEqual(state, {});
+    assert.doesNotThrow(() => new (require('node:vm').Script)(guardSource(f.config)));
+    return; // POSIX private utility profile remains fail-closed on Windows.
+  }
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', f.extraction, f.options, f.config, state), false);
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, f.config, state), 'list');
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, f.config, state), false);
@@ -34,7 +42,7 @@ test('packed Cargo guard rejects executable, shell, environment, hash and path s
   for (const options of [{ ...f.options, shell: true }, { ...f.options, detached: true }, { ...f.options, env: { ...f.options.env, TAR_OPTIONS: '--checkpoint-action=exec=inert' } }]) assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, options, f.config, {}), false);
   for (const config of [{ ...f.config, archiveSha256: '0'.repeat(64) }, { ...f.config, archiveBytes: f.config.archiveBytes + 1 }, { ...f.config, tempRoot: path.dirname(f.root) }]) assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, config, {}), false);
   assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, f.config, {}), false);
-  const state = {}; assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, f.config, state), 'list');
+  const state = {}; assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, f.config, state), process.platform === 'win32' ? false : 'list');
   const changed = [...f.extraction]; changed[3] = f.root;
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', changed, f.options, f.config, state), false);
   await fs.writeFile(f.archive, 'changed inert bytes');
@@ -45,6 +53,11 @@ test('only an explicit fixed Actions fixture profile admits its own archive sequ
   const { profile, ...cargoDefault } = f.config;
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, cargoDefault, {}), false);
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, { ...f.config, profile: 'arbitrary' }, {}), false);
+  if (process.platform === 'win32') {
+    assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, f.config, state), false);
+    assert.deepEqual(state, {});
+    return;
+  }
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', listing, f.options, f.config, state), 'list');
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', f.extraction, f.options, f.config, state), 'extract');
   assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, f.config, state), 'permissions');
@@ -53,7 +66,7 @@ test('only an explicit fixed Actions fixture profile admits its own archive sequ
 
 test('Cargo listing-only namespace fixture cannot authorize extraction or permission commands', async t => {
   const f = await fixture(t), config = { ...f.config, listingOnly: true }, state = {};
-  assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, config, state), 'list');
+  assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, config, state), process.platform === 'win32' ? false : 'list');
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', f.extraction, f.options, config, state), false);
   assert.equal(allowFixtureArchiveCommand('/bin/chmod', ['-R', 'u+rX', f.destination], f.options, config, state), false);
   assert.equal(allowFixtureArchiveCommand('/usr/bin/tar', ['-tvzf', f.archive], f.options, config, state), false);

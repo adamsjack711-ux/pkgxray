@@ -35,6 +35,7 @@ async function captureFixture(t, directory, data) {
   return capture.finish();
 }
 test("private capture and real scanner offline replay preserve all five exact byte inputs without DNS or network", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const directory = path.join(await workspace(t), "capture"), data = await assets(t);
   const captured = await runValidation({ runNetwork: true, captureDir: directory }, {
     fixtureArchivePins: fixturePins(data),
@@ -84,6 +85,7 @@ test("capture rejects existing, linked and noncanonical directory roots without 
   assert.equal(await fs.readFile(path.join(existing, "sentinel"), "utf8"), "unchanged");
 });
 test("capture rejects checksum mismatches, oversized receipts/archives and incomplete manifests", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const parent = await workspace(t), capture = await createCapture(path.join(parent, "capture"), CONTROLS, dummyPins);
   const pin = indexPin(CONTROLS[0], JSON.stringify({ name: "itoa", vers: "1.0.14", cksum: "a".repeat(64) }));
   await assert.rejects(capture.index(pin, "x".repeat(INDEX_LIMIT + 1)));
@@ -97,6 +99,7 @@ test("capture rejects checksum mismatches, oversized receipts/archives and incom
   assert.deepEqual(await fs.readdir(path.join(parent, "capture")), ["itoa-1.0.14.index"]);
 });
 test("capture file creation is no-clobber and directory replacement is detected", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const parent = await workspace(t), directory = path.join(parent, "capture");
   const capture = await createCapture(directory, CONTROLS, dummyPins);
   const body = JSON.stringify({ name: "itoa", vers: "1.0.14", cksum: "a".repeat(64) }), pin = indexPin(CONTROLS[0], body);
@@ -107,6 +110,7 @@ test("capture file creation is no-clobber and directory replacement is detected"
   await assert.rejects(capture.index(pin, body));
 });
 test("replay refuses manifest/index/archive tampering, missing controls, links and public permissions", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const parent = await workspace(t), data = await assets(t), directory = path.join(parent, "capture");
   const receipt = await captureFixture(t, directory, data);
   const replay = () => openReplay(directory, CONTROLS, indexPin, receipt.manifestSha256, fixturePins(data));
@@ -136,6 +140,11 @@ test("stable read rejects hardlinks, special files, canonical aliases and growth
   await fs.link(file, path.join(parent, "hardlink")); await assert.rejects(readStable(file, 10)); await fs.unlink(path.join(parent, "hardlink"));
   await fs.symlink(file, path.join(parent, "link")); await assert.rejects(readStable(path.join(parent, "link"), 10));
   await assert.rejects(readStable(parent, 10));
+  // Windows rejects the private mode before descriptor reads; race injection is POSIX-only.
+  if (process.platform === "win32") {
+    await assert.rejects(readStable(file, 10), /Nonprivate capture path/);
+    return;
+  }
   const originalOpen = fs.open;
   fs.open = async (...args) => {
     const fd = await originalOpen(...args);
@@ -159,6 +168,7 @@ test("valid replay mode preserves five not-run errors on preflight failure and n
   assert.equal(existing.summary.errors, 5); assert.equal(existing.summary.attempted, 0);
 });
 test("production capture pins remain the original exact archive checksums despite coherent replacement receipts", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const parent = await workspace(t), data = await assets(t), directory = path.join(parent, "capture");
   const receipt = await captureFixture(t, directory, data);
   // Even an explicitly supplied hash of a coherent replacement fixture manifest
@@ -171,6 +181,7 @@ test("production capture pins remain the original exact archive checksums despit
   assert.deepEqual(await fs.readdir(path.join(parent, "production")), []);
 });
 test("replay rejects reordered/missing controls and malformed oversized manifests even when externally repinned", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const parent = await workspace(t), data = await assets(t), directory = path.join(parent, "capture");
   await captureFixture(t, directory, data);
   const file = path.join(directory, "manifest.json"), original = JSON.parse(await fs.readFile(file, "utf8"));
@@ -186,6 +197,7 @@ test("capture production constants match the historical five archive pins", asyn
   assert.deepEqual(ORIGINAL_ARCHIVE_PINS, Object.fromEntries(historical.rows.map(row => [row.name, row.expectedArchiveSha256])));
 });
 test("capture finalization refuses archives changed after initial verified retention", async t => {
+  if (process.platform === "win32") return t.skip("Private capture profile requires POSIX ownership and exact permission modes");
   const parent = await workspace(t), data = await assets(t), directory = path.join(parent, "capture");
   const capture = await createCapture(directory, CONTROLS, fixturePins(data));
   for (const control of CONTROLS) {
@@ -195,4 +207,12 @@ test("capture finalization refuses archives changed after initial verified reten
   await fs.writeFile(path.join(directory, "itoa-1.0.14.crate"), "changed");
   await assert.rejects(capture.finish());
   await assert.rejects(fs.access(path.join(directory, "manifest.json")));
+});
+
+test("Windows private capture refuses unsupported permission semantics before retention", { skip: process.platform !== "win32" }, async t => {
+  const parent = await workspace(t), directory = path.join(parent, "capture"), file = path.join(parent, "inert.json");
+  await fs.writeFile(file, "{}", { mode: 0o600 });
+  await assert.rejects(readStable(file, 10), /Nonprivate capture path/);
+  await assert.rejects(createCapture(directory, CONTROLS, dummyPins), /Nonprivate capture path/);
+  await assert.rejects(openReplay(directory, CONTROLS, indexPin, "a".repeat(64), dummyPins), /Nonprivate capture path/);
 });
