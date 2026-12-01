@@ -46,7 +46,9 @@ test("Windows access detects real POSIX named replacement after open and closes 
 });
 test("Windows access detects modeled named identity replacement after read on every host",async t=>{
  const root=await fixture(t);let changed=false,closed=false;
- const normalize=await windowsNormalizer({lstat:async value=>{const stat=await fs.lstat(value);if(changed&&value.endsWith("inert.txt"))stat.ino++;return stat;},open:async(...args)=>{const h=await fs.open(...args);return {stat:()=>h.stat(),read:async(...a)=>{const result=await h.read(...a);changed=true;return result;},close:async()=>{closed=true;await h.close();}};}});
+ // Windows file IDs can exceed Number's exact integer range: adding one may
+ // leave the observed value unchanged. Guarantee a distinct modeled identity.
+ const normalize=await windowsNormalizer({lstat:async value=>{const stat=await fs.lstat(value);if(changed&&value.endsWith("inert.txt")){const before=stat.ino;stat.ino=before===0?1:0;assert.notEqual(stat.ino,before);}return stat;},open:async(...args)=>{const h=await fs.open(...args);return {stat:()=>h.stat(),read:async(...a)=>{const result=await h.read(...a);changed=true;return result;},close:async()=>{closed=true;await h.close();}};}});
  await assert.rejects(normalize(root,{timeoutMs:2000}),/changed/);assert.equal(closed,true);
 });
 test("Windows access enforces cancellation, cooperative deadline and entry budget",async t=>{
