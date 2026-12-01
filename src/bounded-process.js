@@ -3,6 +3,7 @@
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
+const { TextDecoder } = require("node:util");
 
 // Archive listing validation must not require buffering unlimited output first.
 function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 1024, maxLines = 20000, strictUtf8 = false, spawnOptions = {} } = {}) {
@@ -68,8 +69,16 @@ function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 10
         const output = Buffer.concat(chunks);
         // Callers validating archive names must not certify a namespace after
         // malformed bytes have silently become replacement characters.
-        if (strictUtf8 && !require("node:buffer").isUtf8(output)) reject(new Error(`${command} output is not valid UTF-8`));
-        else resolve(output.toString("utf8"));
+        if (!strictUtf8) resolve(output.toString("utf8"));
+        else {
+          try {
+            // ignoreBOM retains an initial BOM, matching Buffer.toString. This
+            // fatal decoder is available throughout the supported Node 18 line.
+            resolve(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(output));
+          } catch {
+            reject(new Error(`${command} output is not valid UTF-8`));
+          }
+        }
       }
     });
   });

@@ -333,3 +333,20 @@ test('bounded capture strict UTF-8 is opt-in and preserves valid Unicode bytes',
   const valid = Buffer.from('\ufeffe\u0301/\u00e9/\ufffd\r\n');
   assert.equal(await runCapture(process.execPath, command(valid), { strictUtf8: true }), valid.toString('utf8'));
 });
+
+
+test('strict capture does not require the later Node 18 buffer.isUtf8 API', async () => {
+  const buffer = require('node:buffer'), descriptor = Object.getOwnPropertyDescriptor(buffer, 'isUtf8');
+  const { runCapture } = require('../src/bounded-process');
+  const command = bytes => ['-e', `process.stdout.write(Buffer.from(${JSON.stringify(bytes.toString('base64'))},'base64'))`];
+  delete buffer.isUtf8;
+  try {
+    assert.equal(buffer.isUtf8, undefined);
+    const valid = Buffer.from('\ufeffe\u0301/\u00e9/\ufffd\r\n');
+    assert.equal(await runCapture(process.execPath, command(valid), { strictUtf8: true }), valid.toString('utf8'));
+    await assert.rejects(runCapture(process.execPath, command(Buffer.from([0xe9])), { strictUtf8: true }), /output is not valid UTF-8/);
+  } finally {
+    if (descriptor) Object.defineProperty(buffer, 'isUtf8', descriptor);
+    else delete buffer.isUtf8;
+  }
+});
