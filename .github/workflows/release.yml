@@ -59,6 +59,9 @@ jobs:
         run: |
           npm run test:docs
           npm run validate:website
+          node --test website/check-home.mjs website/test/*.test.mjs
+          node scripts/build-website-scanner.mjs --check
+          git diff --exit-code -- website/stats
       - name: Calibration and adversarial regression gates
         run: |
           node benchmark/run.js

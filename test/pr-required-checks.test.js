@@ -97,3 +97,15 @@ test("unique gate names and expected-skipped publication jobs stay outside PR re
   assert.doesNotMatch(job(release, "publish"), /environment:/);
   assert.match(release, /workflow_dispatch:\n    inputs:\n      dry_run:/);
 });
+
+test("required release validation includes website interactions, engine parity and generated-file checks", () => {
+  const validate = job(workflow(definitions[1]), "validate");
+  const step = /      - name: Documentation and website checks\n        run: \|\n([\s\S]*?)(?=      - )/.exec(validate);
+  assert.ok(step, "website checks must be an unconditional validation step");
+  assert.deepEqual(step[1].trim().split("\n").map(line => line.trim()), [
+    "npm run test:docs", "npm run validate:website",
+    "node --test website/check-home.mjs website/test/*.test.mjs",
+    "node scripts/build-website-scanner.mjs --check",
+    "git diff --exit-code -- website/stats"
+  ]);
+});

@@ -3,7 +3,7 @@
 The local workflows expose two distinct check names on every pull request, including documentation-only changes:
 
 - `pkgxray PR core required` waits for provenance verification, all five Linux Node versions, both cross-platform jobs, all six packed-platform combinations and Linux sandbox tests.
-- `pkgxray PR release required` waits for release validation and the digest-checked artifact transfer. Publication and published-artifact verification are excluded because PRs must skip publication.
+- `pkgxray PR release required` waits for release validation and the digest-checked artifact transfer. Validation includes docs, website generation/validation, homepage interactions, scanner-engine parity, generated calibration parity and all regression gates. Publication and published-artifact verification are excluded because PRs must skip publication.
 
 Each aggregate uses `always()` and accepts only the exact mandatory dependency set with every result equal to `success`. Missing, skipped, cancelled, failed or unexpected dependencies fail the check. Core prerequisite jobs have no job-level condition or allowed-failure setting. Release validation retains its existing action-tag exclusion, which always admits pull requests; any future skip still fails the aggregate. Matrix fail-fast remains disabled. Cancellation or a workflow that never starts does not produce a passing aggregate.
 
