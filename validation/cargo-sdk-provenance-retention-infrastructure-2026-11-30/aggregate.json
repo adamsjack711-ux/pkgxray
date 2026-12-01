@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "inert-only-evaluation-infrastructure-validation",
+  "baseRevision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+  "runtimeBuildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "runtimeUnchanged": true,
+  "productSrcBinChanged": false,
+  "codePins": [
+    {
+      "path": "scripts/evaluate-labelled-cargo-input.js",
+      "sha256": "9aacd999dc0c6fda93ed295cbe92561c8341c6c345118551ef864f69b5125661",
+      "bytes": 42473
+    },
+    {
+      "path": "test/evaluate-labelled-cargo-input.test.js",
+      "sha256": "558865204018089b7770d1a6602424188e2cfc7ac91167d7fcf0bee519ba2153",
+      "bytes": 32663
+    },
+    {
+      "path": "docs/experimental/labelled-cargo-sdk-evaluation.md",
+      "sha256": "2ac48893e845ad6728c0eeda4a4b58f530c1ddf9e42fbbec63256be368f9681f",
+      "bytes": 9453
+    }
+  ],
+  "finalFocused": {
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "includesOutputReadback": true
+  },
+  "relatedFourFiles": {
+    "tests": 62,
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0,
+    "beforeFinalOutputReadbackRefinement": true
+  },
+  "lintFinalExitCode": 0,
+  "diffCheckExitCode": 0,
+  "history": [
+    {
+      "phase": "initialFocused",
+      "passed": 19,
+      "failed": 1,
+      "reason": "New inert test wrote a contract with default non-private mode; corrected fixture mode."
+    },
+    {
+      "phase": "focusedAfterFixtureCorrection",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "phase": "relatedBeforeExtraRetentionFailureTest",
+      "passed": 61,
+      "failed": 0
+    },
+    {
+      "phase": "relatedAfterRetentionFailureTest",
+      "passed": 62,
+      "failed": 0
+    },
+    {
+      "phase": "finalFocusedAfterReadback",
+      "passed": 22,
+      "failed": 0
+    }
+  ],
+  "originalCorpusOpened": false,
+  "originalPayloadRead": false,
+  "originalLabelsRead": false,
+  "caseSDKExecuted": false,
+  "parallelSourceJudgeLabelContentAccessed": false,
+  "runtimeTuned": false,
+  "scoresChanged": false,
+  "accuracyClaim": false,
+  "newEmpiricalCases": 0,
+  "privateEvidence": {
+    "receiptSHA256": "34c512a026dcee04ef0dccc435a5c8a273d4da8578bb85ac6363b50fb278082a",
+    "manifestSHA256": "33c336f5909a1e634dc70055ad139b6534367820ab1839d5c7682aeadd21a1d4",
+    "retainedFiles": 8
+  },
+  "limitations": [
+    "Owned inert fixtures and engineering tests only; no original-case SDK evaluation or accuracy claim.",
+    "Legacy single-freeze API retained; derived metadata requires an explicit independently pinned preparation link.",
+    "Execution/retention deadlines and guards are trusted-tool bounds, not an OS sandbox or filesystem timeout guarantee.",
+    "Original preparation freeze and payload are never rewritten by this adapter."
+  ]
+}

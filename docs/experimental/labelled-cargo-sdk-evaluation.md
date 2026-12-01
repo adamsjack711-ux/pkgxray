@@ -108,3 +108,35 @@ fixed counts/hashes/booleans, a categorical global error and `runIntegrityVerifi
 `validResults`/`validEvaluationVerdicts` are separate from returned-report verdicts.
 An invalidated run cannot imply successful valid evaluations. No source, paths,
 case IDs, label contents, accuracy estimates or maturity scores enter stdout.
+
+## Explicit preparation provenance links
+
+The legacy single-freeze contract remains unchanged and strict. A derived SDK
+freeze can instead use the optional contract field `preparation`, containing
+exactly `freezePath`, `freezeSha256`, and ordered `contracts` entries with
+`caseId`, `path`, and `sha256`. The SDK freeze must carry the matching
+`preparationFreeze: {path, sha256}`. Each independently pinned preparation
+contract must bind that original freeze, the same selection, original archive,
+name/version, and prepared output path. Both freezes must bind the same candidate
+root/revision/build and ordered archive set. Derived case records additionally
+bind name/version and the prepared payload path/hash. Any optional identity fields
+in the original preparation freeze must agree too.
+
+This link preserves the original preparation freeze and payload without rewriting
+their provenance. The worker requires the payload's actual preparation-freeze
+hash, original archive byte count, and all other identity fields to agree before
+SDK invocation. Missing or conflicting links never silently fall back to another
+freeze. The caller must separately approve all metadata hashes; this API does not
+supply approval or publisher authentication.
+
+Worker shutdown now retains capped partial stdout/stderr after child close and
+checks disappearance of its owned process group within five seconds. Case raw
+report recovery uses a fresh 30-second retention window after reap, separate from
+the execution deadline. Complete returned reports are saved before parsing or
+subsequent validation. Retention or teardown uncertainty preserves the owned
+case workspace instead of deleting its remaining evidence. Cleanup failures are
+recorded with the preserved private workspace. Successful cases still clean up.
+Labels remain raw-hash-only, and global integrity failures invalidate evaluation
+without rewriting returned reports or verdicts. Metadata/source/output caps and
+the frozen detector are unchanged. Filesystem calls are bounded by byte/work caps
+and deadline checks, not an OS-level filesystem timeout or sandbox guarantee.

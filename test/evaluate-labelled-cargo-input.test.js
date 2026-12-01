@@ -103,3 +103,76 @@ test('pure contract schema rejects callback/module/options injection and unknown
   for (const bad of [{ ...c, callback: 'target' }, { ...c, cases: [{ ...c.cases[0], module: 'target' }] }, { ...c, cases: [c.cases[0], c.cases[0]] }, { ...c, cases: [{ ...c.cases[0], resultPath: c.labelFilePath }] }]) assert.throws(() => validateContract(bad));
   const result = aggregate([{ status: 'error', sdkInvoked: null, sdkReturned: null, verdict: 'unknown', deniedAttemptCount: null, trustedTarCommands: null, trustedPermissionCommands: null }], 'a'.repeat(64), null, true); assert.equal(result.sdkInvocationUnknown, 1); assert.equal(result.sdkReturnUnknown, 1); assert.equal(result.boundaryCountsUnknownCases, 1); assert.equal(result.deniedAttemptCount, null); assert.equal(result.trustedTarCommands, null); assert.equal(result.trustedPermissionCommands, null); assert.equal(result.validResults, 0);
 });
+
+async function linkedFixture(f) {
+  const prepFreeze = { ...f.freeze, cases: f.cases.map(c => ({ archivePath: c.archivePath, archiveSha256: c.archiveSha256, sourceBodiesOpened: false, labelsPending: true })) };
+  const freezePath = path.join(f.directory, 'preparation-freeze.json'), pb = Buffer.from(JSON.stringify(prepFreeze)); await fs.writeFile(freezePath, pb, { mode: 0o600 });
+  const contracts = [];
+  for (const item of f.cases) {
+    const c = { schemaVersion: 1, kind: 'approved-source-preparation-only', archivePath: item.archivePath, archiveSha256: item.archiveSha256, name: item.name, version: item.version, outputPath: item.preparedPayloadPath, workspaceParent: f.directory, selectionReceiptSha256: f.contract.selectionReceiptSha256, candidateFreezeSha256: hash(pb) };
+    const file = path.join(f.directory, item.caseId + '-preparation-contract.json'), bytes = Buffer.from(JSON.stringify(c)); await fs.writeFile(file, bytes, { mode: 0o600 }); contracts.push({ caseId: item.caseId, path: file, sha256: hash(bytes) });
+    const payload = JSON.parse(await fs.readFile(item.preparedPayloadPath)); payload.provenance.candidateFreezeSha256 = hash(pb); const raw = Buffer.from(JSON.stringify(payload)); await fs.writeFile(item.preparedPayloadPath, raw); item.preparedPayloadSha256 = hash(raw);
+  }
+  f.contract.preparation = { freezePath, freezeSha256: hash(pb), contracts };
+  f.freeze.preparationFreeze = { path: freezePath, sha256: hash(pb) };
+  f.freeze.cases = f.cases.map(c => ({ ...c }));
+  const fb = Buffer.from(JSON.stringify(f.freeze)), candidateFreezePath = path.join(f.directory, 'freeze.json'); await fs.writeFile(candidateFreezePath, fb); f.contract.candidateFreezeSha256 = hash(fb);
+  f.options = async () => { const bytes = Buffer.from(JSON.stringify(f.contract)), contractPath = path.join(f.directory, 'contract.json'); await fs.writeFile(contractPath, bytes, { mode: 0o600 }); return { contractPath, contractSha256: hash(bytes), candidateFreezePath, candidateFreezeSha256: hash(fb), candidateRoot }; };
+  return { prepFreeze, contracts, freezePath };
+}
+test('explicit dual-freeze link preserves original preparation provenance and legacy path remains separate', { skip: !posix }, async t => {
+  const f = await fixture(t); await linkedFixture(f); const result = await evaluate(await f.options()); assert.equal(result.validResults, 1); assert.equal(result.sdkReturned, 1);
+  const receipt = JSON.parse(await fs.readFile(f.contract.receiptPath)); assert.equal(receipt.rows[0].retentionComplete, true); assert.equal(receipt.rows[0].rawRetentionStatus, 'retained'); assert.equal(receipt.rows[0].workspacePreserved, false);
+});
+test('dual-freeze mismatches fail closed before SDK and missing link never silently falls back', { skip: !posix }, async t => {
+  const { preparationMetadata } = require('../scripts/evaluate-labelled-cargo-input');
+  const f = await fixture(t); const { prepFreeze, freezePath, contracts } = await linkedFixture(f);
+  for (const field of ['candidateRevision', 'candidateBuildId', 'selectionReceiptSha256', 'candidateRoot']) {
+    const bad = { ...prepFreeze, [field]: 'wrong' }, bytes = Buffer.from(JSON.stringify(bad)); await fs.writeFile(freezePath, bytes); const c = { ...f.contract, preparation: { ...f.contract.preparation, freezeSha256: hash(bytes) } }, freeze = { ...f.freeze, preparationFreeze: { path: freezePath, sha256: hash(bytes) } };
+    await assert.rejects(preparationMetadata(c, freeze, Date.now() + 2000), e => e.code === 'EVAL_PREPARATION_LINK');
+  }
+  await fs.writeFile(freezePath, JSON.stringify(prepFreeze));
+  for (const field of ['name', 'version', 'archiveSha256', 'archivePath', 'archiveBytes', 'preparedPayloadPath', 'preparedPayloadSha256']) {
+    const c = { ...f.contract, cases: [{ ...f.cases[0], [field]: field === 'archiveBytes' ? 999 : 'wrong' }] };
+    // archiveBytes is checked by the SDK freeze comparison in metadata, before any worker.
+    if (field === 'archiveBytes') { const bytes = Buffer.from(JSON.stringify(c)), contractPath = path.join(f.directory, 'bad-contract.json'); await fs.writeFile(contractPath, bytes, { mode: 0o600 }); const options = await f.options(); await assert.rejects(evaluate({ ...options, contractPath, contractSha256: hash(bytes) }), e => e.code === 'EVAL_FREEZE'); }
+    else await assert.rejects(preparationMetadata(c, f.freeze, Date.now() + 2000));
+  }
+  const without = { ...f.contract }; delete without.preparation; await assert.rejects(preparationMetadata(without, f.freeze, Date.now() + 2000), e => e.code === 'EVAL_PREPARATION_LINK');
+  const badPin = { ...f.contract, preparation: { ...f.contract.preparation, contracts: [{ ...contracts[0], sha256: '0'.repeat(64) }] } }; await assert.rejects(preparationMetadata(badPin, f.freeze, Date.now() + 2000), e => e.code === 'EVAL_PREPARATION_PIN');
+  await assert.rejects(fs.lstat(f.cases[0].resultPath), { code: 'ENOENT' });
+});
+test('actual payload must retain its original preparation-freeze digest, not the derived SDK freeze', { skip: !posix }, async t => {
+  const f = await fixture(t); await linkedFixture(f); const item = f.cases[0], payload = JSON.parse(await fs.readFile(item.preparedPayloadPath)); payload.provenance.candidateFreezeSha256 = f.contract.candidateFreezeSha256; const bytes = Buffer.from(JSON.stringify(payload)); await fs.writeFile(item.preparedPayloadPath, bytes); item.preparedPayloadSha256 = hash(bytes);
+  f.freeze.cases[0].preparedPayloadSha256 = item.preparedPayloadSha256;
+  const fb = Buffer.from(JSON.stringify(f.freeze)), candidateFreezePath = path.join(f.directory, 'freeze.json'); await fs.writeFile(candidateFreezePath, fb); f.contract.candidateFreezeSha256 = hash(fb); const cb = Buffer.from(JSON.stringify(f.contract)), contractPath = path.join(f.directory, 'contract.json'); await fs.writeFile(contractPath, cb, { mode: 0o600 });
+  const result = await evaluate({ contractPath, contractSha256: hash(cb), candidateFreezePath, candidateFreezeSha256: hash(fb), candidateRoot }); assert.equal(result.sdkInvoked, 0); assert.equal(result.errors, 1);
+});
+test('post-reap raw retention works after execution deadline and teardown uncertainty preserves evidence', { skip: !posix }, async t => {
+  const { retainCase } = require('../scripts/evaluate-labelled-cargo-input'); const f = await fixture(t), item = f.cases[0];
+  const raw = Buffer.from(JSON.stringify({ report: { verdict: 'review' }, sourceFiles: {} })), root = path.join(f.directory, 'owned-case'); await fs.mkdir(root, { mode: 0o700 });
+  await fs.writeFile(path.join(root, 'raw-result.json'), raw, { mode: 0o600 }); await fs.writeFile(path.join(root, 'raw-ready.json'), JSON.stringify({ sha256: hash(raw), bytes: raw.length }), { mode: 0o600 });
+  const capture = { stdout: Buffer.from('partial counters'), stderr: Buffer.from('deadline'), directChildClosed: true, processGroupGone: true, code: null, signal: 'SIGKILL' }, row = { status: 'error', error: 'EVAL_DEADLINE', sdkInvoked: null, sdkReturned: null };
+  await retainCase(root, item, row, capture, Date.now() + 30000); assert.equal(row.rawRetentionStatus, 'retained'); assert.equal(row.sdkReturned, true); assert.equal(row.verdict, 'review'); assert.deepEqual(await fs.readFile(item.resultPath), raw);
+  const g = await fixture(t), uncertain = { ...capture, processGroupGone: false }; await assert.rejects(retainCase(root, g.cases[0], {}, uncertain, Date.now() + 30000), e => e.code === 'EVAL_TEARDOWN'); assert.deepEqual(await fs.readFile(path.join(root, 'raw-result.json')), raw); assert.equal(await fs.readFile(g.cases[0].resultPath + '.worker-stderr', 'utf8'), 'deadline');
+});
+test('cleanup failure preserves owned workspace and invalidates the row without discarding returned report', { skip: !posix }, async t => {
+  const f = await fixture(t), original = fs.rm;
+  const mocked = t.mock.method(fs, 'rm', async (file, options) => { if (path.basename(file).startsWith('pkgxray-cargo-evaluation-')) throw Object.assign(new Error('owned inert cleanup failure'), { code: 'EACCES' }); return original(file, options); });
+  let result; try { result = await evaluate(await f.options()); } finally { mocked.mock.restore(); }
+  const receipt = JSON.parse(await fs.readFile(f.contract.receiptPath)), row = receipt.rows[0]; assert.equal(result.validResults, 0); assert.equal(result.sdkReturned, 1); assert.equal(row.error, 'EVAL_CLEANUP'); assert.equal(row.workspacePreserved, true); assert.equal((await fs.stat(row.preservedWorkspace)).isDirectory(), true); assert.ok(row.resultSha256); assert.equal(JSON.parse(await fs.readFile(f.cases[0].resultPath)).report.verdict, 'review');
+});
+test('actual timed-out inert worker retains capped pipes and completed raw result under a fresh retention window', { skip: !posix }, async t => {
+  const { retainCase } = require('../scripts/evaluate-labelled-cargo-input'), f = await fixture(t), item = f.cases[0], root = path.join(f.directory, 'timeout-owned'); await fs.mkdir(root, { mode: 0o700 });
+  const raw = JSON.stringify({ report: { verdict: 'review' }, sourceFiles: {} }), driver = path.join(root, 'inert.cjs');
+  await fs.writeFile(driver, `const fs=require('node:fs');fs.writeFileSync(${JSON.stringify(path.join(root, 'raw-result.json'))},${JSON.stringify(raw)},{mode:0o600});fs.writeFileSync(${JSON.stringify(path.join(root, 'raw-ready.json'))},${JSON.stringify(JSON.stringify({ sha256: hash(Buffer.from(raw)), bytes: Buffer.byteLength(raw) }))},{mode:0o600});process.stdout.write('inert-progress');setInterval(()=>{},1000);`, { mode: 0o600 });
+  let failure; try { await runWorker([driver], { PATH: '/usr/bin:/bin' }, Date.now() + 350); } catch (error) { failure = error; }
+  assert.equal(failure.code, 'EVAL_DEADLINE'); assert.equal(failure.workerCapture.processGroupGone, true); assert.equal(failure.workerCapture.stdout.toString(), 'inert-progress');
+  const row = { status: 'error', error: failure.code, sdkReturned: null }; await retainCase(root, item, row, failure.workerCapture, Date.now() + 30000); assert.equal(row.sdkReturned, true); assert.equal(row.rawRetentionStatus, 'retained'); assert.equal(row.verdict, 'review'); assert.equal(await fs.readFile(item.resultPath, 'utf8'), raw);
+});
+test('failed raw-output publication preserves complete scratch report and marks retention invalid', { skip: !posix }, async t => {
+  const f = await fixture(t), original = fs.open;
+  const mocked = t.mock.method(fs, 'open', async (file, ...args) => { if (file === f.cases[0].resultPath) throw Object.assign(new Error('inert publication failure'), { code: 'EACCES' }); return original(file, ...args); });
+  let result; try { result = await evaluate(await f.options()); } finally { mocked.mock.restore(); }
+  const receipt = JSON.parse(await fs.readFile(f.contract.receiptPath)), row = receipt.rows[0]; assert.equal(result.validResults, 0); assert.equal(result.sdkReturned, 1); assert.equal(row.workspacePreserved, true); assert.equal(row.retentionComplete, false); assert.equal(row.rawRetentionStatus, 'failed-or-unknown'); assert.equal(JSON.parse(await fs.readFile(path.join(row.preservedWorkspace, 'raw-result.json'))).report.verdict, 'review'); assert.equal((await fs.stat(path.join(row.preservedWorkspace, 'raw-ready.json'))).isFile(), true); await assert.rejects(fs.lstat(f.cases[0].resultPath), { code: 'ENOENT' });
+});
