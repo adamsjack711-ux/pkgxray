@@ -93,7 +93,7 @@ test("a root manifest that cannot be fully read never authorizes an artifact bui
 test("post-extraction hardlinks are rejected before any custom target bytes are read",async t=>{
  const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/custom.payload"'),"tools/custom.payload":"fn main() {}\n"}}),original=fs.open;
  let reads=0,linked=false;const outside=path.join(f.parent,"inert-hardlink");
- fs.open=async(file,...args)=>{const fd=await original(file,...args);if(String(file).endsWith("/source/tools/custom.payload")){
+ fs.open=async(file,...args)=>{const fd=await original(file,...args);if(String(file).endsWith(path.join("source","tools","custom.payload"))){
   await fs.link(file,outside);linked=true;const read=fd.read.bind(fd);fd.read=(...input)=>{reads++;return read(...input);};
  }return fd;};
  try {const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});assert.equal(linked,true);assert.equal(reads,0);
@@ -103,8 +103,8 @@ test("post-extraction hardlinks are rejected before any custom target bytes are 
 test("an intermediate path swapped before open cannot supply outside custom target source",async t=>{
  const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/custom.payload"'),"tools/custom.payload":"fn main() {}\n"}}),original=fs.open;
  const outside=path.join(f.parent,"outside");await fs.mkdir(outside);await fs.writeFile(path.join(outside,"custom.payload"),"inert outside bytes");let reads=0,swapped=false;
- fs.open=async(file,...args)=>{if(String(file).endsWith("/source/tools/custom.payload")){
-  const directory=path.dirname(file);await fs.rename(directory,directory+"-saved");await fs.symlink(outside,directory);swapped=true;
+ fs.open=async(file,...args)=>{if(String(file).endsWith(path.join("source","tools","custom.payload"))){
+  const directory=path.dirname(file);await fs.rename(directory,directory+"-saved");await fs.symlink(outside,directory,process.platform === "win32" ? "junction" : "dir");swapped=true;
   const fd=await original(file,...args),read=fd.read.bind(fd);fd.read=(...input)=>{reads++;return read(...input);};return fd;
  }return original(file,...args);};
  try {const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});assert.equal(swapped,true);assert.equal(reads,0);

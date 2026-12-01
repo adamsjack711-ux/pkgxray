@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 // Archive listing validation must not require buffering unlimited output first.
-function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 1024, maxLines = 20000, spawnOptions = {} } = {}) {
+function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 1024, maxLines = 20000, strictUtf8 = false, spawnOptions = {} } = {}) {
   // Package-manager scripts can prepend project node_modules/.bin to PATH.
   // Archive inspection and permission normalization must not execute a project
   // binary or inherit loader/tool environment options.
@@ -64,7 +64,13 @@ function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 10
       clearTimeout(timer);
       if (failure) reject(failure);
       else if (code !== 0) reject(new Error(`${command} exited with ${code}: ${stderr.trim()}`));
-      else resolve(Buffer.concat(chunks).toString("utf8"));
+      else {
+        const output = Buffer.concat(chunks);
+        // Callers validating archive names must not certify a namespace after
+        // malformed bytes have silently become replacement characters.
+        if (strictUtf8 && !require("node:buffer").isUtf8(output)) reject(new Error(`${command} output is not valid UTF-8`));
+        else resolve(output.toString("utf8"));
+      }
     });
   });
 }

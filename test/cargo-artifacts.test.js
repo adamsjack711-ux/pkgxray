@@ -188,13 +188,28 @@ test("verified crate with multiline description reaches identity inspection and 
   assert.equal(result.sourceFiles["cargo/sample@1.2.3/Cargo.toml"],manifest);
 });
 
-async function inspectRawCargoLayout(entries, options = {}) {
+async function inspectRawCargoLayout(entries, options = {}, listingBytes) {
   const bytes = tarBytes(entries), cp = require('node:child_process');
   const original = cp.ChildProcess.prototype.spawn;
-  let extractionCommands = 0;
+  let extractionCommands = 0, listingByteCount = 0, retainedListingBytes = 0;
+  const listingChunks = [], listingDiagnosticLimit = 4096;
   cp.ChildProcess.prototype.spawn = function (settings) {
     if (settings.args.includes('-xzf')) extractionCommands++;
-    return original.call(this, settings);
+    if (listingBytes && settings.args.includes('-tvzf')) {
+      // Exercise the actual bounded stdout decoder with authored bytes, without
+      // depending on the host tar locale or permitting an extraction override.
+      settings = { ...settings, file: process.execPath, args: [process.execPath, '-e',
+        `process.stdout.write(Buffer.from(${JSON.stringify(listingBytes.toString('base64'))},'base64'))`] };
+    }
+    const spawned = original.call(this, settings);
+    if (settings.args.includes('-tvzf') || listingBytes && settings.file === process.execPath) {
+      this.stdout.on('data', chunk => {
+        listingByteCount += chunk.length;
+        const retained = chunk.subarray(0, listingDiagnosticLimit - retainedListingBytes);
+        listingChunks.push(Buffer.from(retained)); retainedListingBytes += retained.length;
+      });
+    }
+    return spawned;
   };
   try {
     const dep = { ecosystem: 'crates.io', name: 'sample', version: '1.2.3', source: 'sparse+https://index.crates.io/',
@@ -202,7 +217,9 @@ async function inspectRawCargoLayout(entries, options = {}) {
     const result = await verifyCargoArtifacts([dep], { ...options, downloadFile: async (url, destination, config) => {
       config.validate(url); await fs.writeFile(destination, bytes, { flag: 'wx', mode: 0o600 });
     } });
-    return { result, extractionCommands };
+    const listing = Buffer.concat(listingChunks);
+    return { result, extractionCommands, listingDiagnostic: JSON.stringify({ byteCount: listingByteCount,
+      retainedBytes: listing.length, truncated: listingByteCount > listing.length, hex: listing.toString('hex'), decodedUtf8: listing.toString('utf8') }) };
   } finally { cp.ChildProcess.prototype.spawn = original; }
 }
 
@@ -256,11 +273,11 @@ test('Cargo implicit and explicit namespace aliases and file parents fail before
 
 test('Cargo Unicode parent aliases or escaped listings are refused before extraction', async () => {
   const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
-  const { result, extractionCommands } = await inspectRawCargoLayout([[prefix + '/Cargo.toml', manifest],
+  const { result, extractionCommands, listingDiagnostic } = await inspectRawCargoLayout([[prefix + '/Cargo.toml', manifest],
     [prefix + '/e\u0301/x.rs', '// inert'], [prefix + '/\u00e9/y.rs', '// inert']]);
   // The trusted tar may escape Unicode under its pinned C locale. An
   // unsupported listing or a raw NFC alias must both fail before extraction.
-  assert.equal(extractionCommands, 0);
+  assert.equal(extractionCommands, 0, listingDiagnostic);
   assert.equal(result.artifacts[0].status, 'review');
   assert.equal(result.artifacts[0].sourceStatus, 'not-inspected');
   assert.equal(result.coverage.complete, false);
@@ -278,4 +295,41 @@ test('Cargo ordinary nested namespace and matching explicit parents share one en
     assert.equal(result.artifacts[0].sourceCoverage.inventoryEntries, 4);
     assert.equal(result.sourceFiles['cargo/sample@1.2.3/a/b/payload.rs'], '// inert\n');
   }
+});
+
+
+test('Cargo raw Unicode aliases and unsupported decoded listing bytes fail before extraction', async () => {
+  const prefix = 'sample-1.2.3', manifest = '[package]\nname="sample"\nversion="1.2.3"\n';
+  const entries = [[prefix + '/Cargo.toml', manifest], [prefix + '/e\u0301/x.rs', '// inert'], [prefix + '/\u00e9/y.rs', '// inert']];
+  const line = name => `-rw-r--r-- 0 inert inert 1 Jan 1 2000 ${prefix}/${name}\n`;
+  const manifestLine = Buffer.from(line('Cargo.toml'));
+  const listings = [
+    Buffer.from(line('e\u0301/x.rs') + line('\u00e9/y.rs')),
+    // A legacy single-byte pathname is invalid UTF-8: Buffer.toString replaces
+    // it, so the resulting display cannot certify the raw archive namespace.
+    Buffer.concat([Buffer.from(line('e/x.rs')), Buffer.from(line('é/y.rs'), 'latin1')]),
+    Buffer.from(line('e\\314\\201/x.rs') + line('\\303\\251/y.rs'))
+  ];
+  for (const [index, listing] of listings.entries()) {
+    const { result, extractionCommands, listingDiagnostic } = await inspectRawCargoLayout(entries, {}, Buffer.concat([manifestLine, listing]));
+    assert.equal(extractionCommands, 0, listingDiagnostic);
+    assert.equal(result.artifacts[0].checksumStatus, 'verified');
+    assert.equal(result.artifacts[0].status, 'review');
+    assert.equal(result.artifacts[0].sourceStatus, 'not-inspected');
+    if (index === 0) assert.match(result.artifacts[0].reason, /aliases or file\/parent conflicts/, listingDiagnostic);
+    else assert.equal(result.artifacts[0].reason, "Crate download, archive validation or source inspection did not complete safely", listingDiagnostic);
+    assert.equal(result.coverage.complete, false);
+    assert.deepEqual(Object.keys(result.sourceFiles), []);
+  }
+});
+
+
+test('bounded capture strict UTF-8 is opt-in and preserves valid Unicode bytes', async () => {
+  const { runCapture } = require('../src/bounded-process');
+  const command = bytes => ['-e', `process.stdout.write(Buffer.from(${JSON.stringify(bytes.toString('base64'))},'base64'))`];
+  const invalid = Buffer.from([0x65, 0xe9, 0x0a]);
+  await assert.rejects(runCapture(process.execPath, command(invalid), { strictUtf8: true }), /output is not valid UTF-8/);
+  assert.equal(await runCapture(process.execPath, command(invalid)), invalid.toString('utf8'));
+  const valid = Buffer.from('\ufeffe\u0301/\u00e9/\ufffd\r\n');
+  assert.equal(await runCapture(process.execPath, command(valid), { strictUtf8: true }), valid.toString('utf8'));
 });

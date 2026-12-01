@@ -73,7 +73,7 @@ async function digestFile(file, maxBytes, deadline, signal) {
 async function tarCapture(args,options) {
   // The common bounded launcher pins the platform's trusted system tar and
   // removes project PATH and loader/tool environment options on both platforms.
-  return runCapture("tar",args,options);
+  return runCapture("tar",args,{...options,strictUtf8:true});
 }
 
 function assertPortableMemberPath(value, maxDepth = LIMITS.maxPathDepth) {
