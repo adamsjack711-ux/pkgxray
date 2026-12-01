@@ -90,24 +90,65 @@ test("a root manifest that cannot be fully read never authorizes an artifact bui
  assert.deepEqual(Object.keys(result.sourceFiles),[]);assert.equal(result.coverage.complete,false);
  }
 });
-test("post-extraction hardlinks are rejected before any custom target bytes are read",async t=>{
- const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/custom.payload"'),"tools/custom.payload":"fn main() {}\n"}}),original=fs.open;
- let reads=0,linked=false;const outside=path.join(f.parent,"inert-hardlink");
- fs.open=async(file,...args)=>{const fd=await original(file,...args);if(String(file).endsWith(path.join("source","tools","custom.payload"))){
-  await fs.link(file,outside);linked=true;const read=fd.read.bind(fd);fd.read=(...input)=>{reads++;return read(...input);};
- }return fd;};
- try {const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});assert.equal(linked,true);assert.equal(reads,0);
-  assert.equal(reference(result).status,"unreadable");assert.equal(result.sourceFiles[prefix+"tools/custom.payload"],undefined);assert.equal(result.coverage.complete,false);
- } finally {fs.open=original;await fs.rm(outside,{force:true});}
+// Windows first opens each extracted file for its one-byte readability probe.
+// The collector opens the custom target only after that probe and identity read.
+const customTargetFaultPhases = process.platform === "win32"
+ ? [{name:"readability",visit:1},{name:"collection",visit:2}]
+ : [{name:"collection",visit:1}];
+function assertCustomTargetFault(result,phase){
+ assert.equal(result.artifacts[0].checksumStatus,"verified");
+ assert.equal(result.sourceFiles[prefix+"tools/custom.payload"],undefined);
+ assert.equal(result.coverage.complete,false);
+ if(phase.name==="readability"){
+  assert.equal(result.artifacts[0].status,"review");
+  assert.equal(result.artifacts[0].sourceStatus,"not-inspected");
+  assert.equal(result.artifacts[0].sourceCoverage,undefined);
+  assert.equal(result.artifacts[0].identityStatus,undefined);
+  assert.deepEqual(Object.keys(result.sourceFiles),[]);
+  assert.equal(result.coverage.sourceFiles,0);assert.equal(result.coverage.sourceBytes,0);
+ }else{
+  assert.equal(result.artifacts[0].identityStatus,"matched");
+  assert.equal(result.artifacts[0].sourceStatus,"partial");
+  assert.equal(reference(result).status,"unreadable");
+ }
+}
+test("post-extraction hardlink faults prevent target reads at each applicable inspection phase",async t=>{
+ for(const phase of customTargetFaultPhases)await t.test(phase.name,async t=>{
+  const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/custom.payload"'),"tools/custom.payload":"fn main() {}\n"}}),original=fs.open;
+  let visits=0,readsAfterFault=0,priorReads=0,priorBytes=0,linked=false;const outside=path.join(f.parent,"inert-hardlink");
+  fs.open=async(file,...args)=>{const fd=await original(file,...args);if(String(file).endsWith(path.join("source","tools","custom.payload"))){
+   visits++;const inject=visits===phase.visit;
+   if(inject){await fs.link(file,outside);linked=true;}
+   const read=fd.read.bind(fd);fd.read=async(...input)=>{
+    if(inject)readsAfterFault++;else priorReads++;
+    const result=await read(...input);if(!inject)priorBytes+=result.bytesRead;return result;
+   };
+  }return fd;};
+  try {const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+   assert.equal(linked,true);assert.equal(visits,phase.visit);assert.equal(readsAfterFault,0);
+   // A later Windows collection fault follows exactly one successful original-byte probe.
+   assert.equal(priorReads,phase.visit-1);assert.equal(priorBytes,phase.visit-1);
+   assertCustomTargetFault(result,phase);
+  }finally{fs.open=original;await fs.rm(outside,{force:true});}
+ });
 });
-test("an intermediate path swapped before open cannot supply outside custom target source",async t=>{
- const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/custom.payload"'),"tools/custom.payload":"fn main() {}\n"}}),original=fs.open;
- const outside=path.join(f.parent,"outside");await fs.mkdir(outside);await fs.writeFile(path.join(outside,"custom.payload"),"inert outside bytes");let reads=0,swapped=false;
- fs.open=async(file,...args)=>{if(String(file).endsWith(path.join("source","tools","custom.payload"))){
-  const directory=path.dirname(file);await fs.rename(directory,directory+"-saved");await fs.symlink(outside,directory,process.platform === "win32" ? "junction" : "dir");swapped=true;
-  const fd=await original(file,...args),read=fd.read.bind(fd);fd.read=(...input)=>{reads++;return read(...input);};return fd;
- }return original(file,...args);};
- try {const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});assert.equal(swapped,true);assert.equal(reads,0);
-  assert.equal(reference(result).status,"unreadable");assert.equal(result.sourceFiles[prefix+"tools/custom.payload"],undefined);assert.equal(result.coverage.complete,false);
- } finally {fs.open=original;}
+test("intermediate path swaps prevent outside target reads at each applicable inspection phase",async t=>{
+ for(const phase of customTargetFaultPhases)await t.test(phase.name,async t=>{
+  const f=await crate(t,{files:{"Cargo.toml":manifest('build="tools/custom.payload"'),"tools/custom.payload":"fn main() {}\n"}}),original=fs.open;
+  const outside=path.join(f.parent,"outside");await fs.mkdir(outside);await fs.writeFile(path.join(outside,"custom.payload"),"inert outside bytes");
+  let visits=0,readsAfterFault=0,priorReads=0,priorBytes=0,swapped=false;
+  fs.open=async(file,...args)=>{if(String(file).endsWith(path.join("source","tools","custom.payload"))){
+   visits++;const inject=visits===phase.visit;
+   if(inject){const directory=path.dirname(file);await fs.rename(directory,directory+"-saved");await fs.symlink(outside,directory,process.platform === "win32" ? "junction" : "dir");swapped=true;}
+   const fd=await original(file,...args),read=fd.read.bind(fd);fd.read=async(...input)=>{
+    if(inject)readsAfterFault++;else priorReads++;
+    const result=await read(...input);if(!inject)priorBytes+=result.bytesRead;return result;
+   };return fd;
+  }return original(file,...args);};
+  try {const result=await verifyCargoArtifacts([f.dep],{downloadFile:f.downloadFile});
+   assert.equal(swapped,true);assert.equal(visits,phase.visit);assert.equal(readsAfterFault,0);
+   assert.equal(priorReads,phase.visit-1);assert.equal(priorBytes,phase.visit-1);
+   assertCustomTargetFault(result,phase);
+  }finally{fs.open=original;}
+ });
 });
