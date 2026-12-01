@@ -3,6 +3,14 @@
 The maintainer-only retained smoke harness adds one inert Cargo build-script
 fixture for grouped standard-library aliases, an owned `OsString` helper, and a
 `var_os`-derived dynamic program with a separate environment-derived argument.
+The same fixture also includes a UTF-8 `env::var` Result, an immediate shared
+`&str` helper borrow, a borrowed dynamic program and a separately borrowed
+argument. It requires two argument-launch facts and one file-content write fact,
+with the literal destination kept separate from the content's environment origin.
+Program-only and Result-control-only requests, and a known-Err unwrap path, must
+not add payload facts. The SDK child additionally checks two separate authored
+negative fixtures: a dynamic destination with literal content and a moved owner;
+both must abstain for the entire unit without partial Rust facts.
 The Rust text is data: no compiler, executable lookup, program launch, environment
 lookup, model transport or source-file IO described by that text is performed.
 
@@ -12,7 +20,7 @@ the sixth has only the selected inert Rust root and omits both credential variab
 The existing declared-flow, Rust control-flow, Action input-flow, positive Cargo,
 Cargo namespace rejection and pinned-Action groups remain in place.
 
-The additional CLI and SDK checks require the exact single argument-origin fact,
+The additional CLI and SDK checks require the exact three source-origin facts,
 unknown dynamic-program identity with no invented program hash, original captured
 manifest/source bytes, full unchanged static reports and coverage through advisory
 Jev preview, fresh actual authorization and mandatory false installation holds.
@@ -31,8 +39,10 @@ acknowledges its nonce/PID before timeout; no short-lived process or performance
 threshold substitutes for startup. A host-retained killed orphan zombie is
 reported explicitly and is not claimed as complete process-group reaping.
 
-This extension has assertion/transport contract tests; those tests do not run the
-Rust scanner. A successful contract test is not a successful packed candidate run.
+This extension has pure mutation/transport contract tests that do not run the
+Rust scanner. Separate direct checkout SDK/CLI/MCP checks validate the authored
+inert fixture without packing. Neither a successful contract test nor a direct
+checkout check is a successful packed candidate run.
 Any actual future archive must be created from the final approved integrated
 source, independently pinned and source-matched before imports. Historical db7
 archive `5bbd530aa09bbcc1107c857d908dd457ac4c2d701ad6bba8c8f716a955e38cd3`

@@ -160,7 +160,12 @@ async function mcpSmoke(entrypoint, args, env, cwd, marker, timeoutMs = 20000, s
     return { entrypoint: 'bin/mcp-server.js', listedTool: TOOL, surface, verdict: 'review', contentReturned: false, markerAbsent: true, jevPreview: 'preview', previewVerdictUnchanged: true, previewStaticReportUnchanged: true, previewAuthorizationUnchanged: true, installationAuthorized: false, jevLiveDenied: true,
       ...(mode === 'workflow-secret' ? { mode, workflowSecretTemplateMatched: true, matchedChains: 1, secretAvailabilityResolved: false, runtimeBindingsVerified: false, executionObserved: false, freshAuthorizationVerified: true, secretNameAbsent: true, endpointAbsent: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
       ...(mode === 'workflow-source-boundary' ? { mode, hardlinkedWorkflowOmitted: true, normalWorkflowCaptured: true, sourceFiles: 1, skippedFiles: 1, outsideMarkerAbsent: true, freshAuthorizationVerified: true, mandatoryCoverageHold: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
-      ...(mode === 'rust-build-script' ? { mode, stdAliasesMatched: true, osStringHelperMatched: true, dynamicProgramIdentityResolved: false, exactArgumentOriginMatched: true, freshAuthorizationVerified: true, sourceCaptureComplete: true, behavioralCoveragePartial: true, mandatoryHoldReasons: ['incomplete-dependency-scan', 'unsupported-behavior'], publicSourceAndMarkersRedacted: true, advisoryOnly: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
+      ...(mode === 'rust-build-script' ? { mode, stdAliasesMatched: true, osStringHelperMatched: true, stringResultAndSharedHelperMatched: true,
+        resultSuccessAndErrorControlSeparated: true, programAndArgumentOriginsSeparated: true, literalDestinationAndContentSeparated: true,
+        commandArgumentFacts: 2, fileContentWriteFacts: 1, dynamicProgramIdentityResolved: false, exactArgumentOriginMatched: true,
+        freshAuthorizationVerified: true, sourceCaptureComplete: true, behavioralCoveragePartial: true,
+        mandatoryHoldReasons: ['incomplete-dependency-scan', 'unsupported-behavior'], publicSourceAndMarkersRedacted: true,
+        advisoryOnly: true, operatorReviewEnabled: false, jevCredentialEnvironmentAbsent: credentialEnvironmentAbsent, jevLiveDeniedBeforeModel: true } : {}),
       ...(mode === 'shell-stage' ? { fileStagedEnvelopeMatched: true, quotedVariableStages: expectedQuotedVariableStages, decodedMarkerAbsent: true, stagedPathAbsent: true } : {}) };
   } finally { clearTimeout(timer); stop(); await closed; }
 }
@@ -472,10 +477,16 @@ async function runPreparedChecks({ candidate, temp, env, command, remaining, sou
   if (rustRun.code !== 0) throw fail('packed-rust-build-script');
   let rustBuildScript;
   try { rustBuildScript = JSON.parse(rustRun.stdout); } catch { throw fail('packed-rust-build-script-json'); }
-  if (rustBuildScript.passed !== true || rustBuildScript.installationAuthorized !== false || rustBuildScript.modelRequests !== 0 || rustBuildScript.dynamicProgramIdentityResolved !== false) throw fail('packed-rust-build-script-result');
+  if (rustBuildScript.passed !== true || rustBuildScript.installationAuthorized !== false || rustBuildScript.modelRequests !== 0 || rustBuildScript.dynamicProgramIdentityResolved !== false ||
+      rustBuildScript.stringResultAndSharedHelperMatched !== true || rustBuildScript.resultSuccessAndErrorControlSeparated !== true ||
+      rustBuildScript.programAndArgumentOriginsSeparated !== true ||
+      rustBuildScript.literalDestinationAndContentSeparated !== true || rustBuildScript.commandArgumentFacts !== 2 || rustBuildScript.fileContentWriteFacts !== 1 ||
+      !Array.isArray(rustBuildScript.negativeCases) ||
+      JSON.stringify(rustBuildScript.negativeCases.map(row => row.id).sort()) !== JSON.stringify(Object.keys(rustHelper.NEGATIVE_SOURCES).sort()) ||
+      rustBuildScript.negativeCases.some(row => row.passed !== true || row.payloadFacts !== 0 || row.wholeUnitAbstained !== true || row.originalSourceUnchanged !== true || row.installationAuthorized !== false)) throw fail('packed-rust-build-script-result');
   const mcpRustBuildScript = await mcpSmoke(path.join(candidate, 'bin/mcp-server.js'), nodeArgs,
     rustEnv, sample.rustSourceFixture.selected, rustHelper.MARKER, Math.min(20000, remaining()), 'rust-go',
-    [rustHelper.ARGUMENT_NAME, rustHelper.PROGRAM_NAME], 0, { mode: 'rust-build-script' });
+    rustHelper.PRIVATE_MARKERS, 0, { mode: 'rust-build-script' });
   const proofDriver = path.join(temp, 'actions-proof-driver.cjs');
   await fs.writeFile(proofDriver, `(${actionsProofCase.toString()})(${JSON.stringify({ candidate, root: path.join(snapshot, 'actions-proof'), ...sample.gitProofFixture, marker: sample.marker })}).then(result => process.stdout.write(JSON.stringify(result))).catch(() => { process.stderr.write('packed-actions-proof-failed'); process.exitCode = 1; });\n`, { mode: 0o600 });
   const proofRun = await command(process.execPath, [...nodeArgs, proofDriver], { cwd: temp });

@@ -8,22 +8,25 @@ const { guardDecision, DEFAULTS } = require('../src/config');
 const { mcpSmokeMode, mcpSmoke } = require('../scripts/validate-scanner-package');
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 const decision = (report, coverage) => guardDecision(report, { policy: 'allow-review', config: DEFAULTS, sourceCoverage: coverage });
-function rawResult() {
+function rawResult(source = helper.SOURCE, negative = false) {
+  const originals = { 'Cargo.toml': helper.MANIFEST, 'build.rs': source };
   // Build the real private ledger shape through the collector's pure role primitive.
   // The source-analysis fact below is contract data; no Rust analysis executes.
   const { createSourceRoleReferences, finishSourceRoleReferences } = require('../src/cargo-source-roles');
   const roles = createSourceRoleReferences(helper.MANIFEST, { manifestRead: { sha256: hash(helper.MANIFEST) },
     buildReferences: { references: [{ status: 'pending', target: 'build.rs' }] } });
-  finishSourceRoleReferences(roles, new Map(Object.entries(helper.ORIGINALS).map(([file, text]) =>
-    [file, { status: 'collected', sha256: hash(text), bytes: Buffer.byteLength(text) }])), helper.ORIGINALS);
-  roles.references[0].flowStatus = 'linked';
-  const result = { report: { verdict: 'review', findings: [{ category: 'rust-source-command-argument-launch-request', severity: 'medium',
-    declaredSourceRole: 'cargo-build-main', sourceSHA256: hash(helper.SOURCE), manifestSHA256: hash(helper.MANIFEST), sourceOriginKind: 'stdlib-environment-value', environmentNameSha256: hash(helper.ARGUMENT_NAME),
-    launchKind: 'status', programIdentityResolved: false, snippet: 'One standard-library environment value' },
+  finishSourceRoleReferences(roles, new Map(Object.entries(originals).map(([file, text]) =>
+    [file, { status: 'collected', sha256: hash(text), bytes: Buffer.byteLength(text) }])), originals);
+  roles.references[0].flowStatus = negative ? 'abstained' : 'linked';
+  const common = { severity: 'medium', declaredSourceRole: 'cargo-build-main', sourceSHA256: hash(source), manifestSHA256: hash(helper.MANIFEST), sourceOriginKind: 'stdlib-environment-value', snippet: 'One standard-library environment value' };
+  const command = (name, launchKind) => ({ ...common, category: 'rust-source-command-argument-launch-request', sinkKind: 'command-argument-launch-request', environmentNameSha256: hash(name), launchKind, programIdentityResolved: false });
+  const facts = negative ? [] : [command(helper.ARGUMENT_NAME, 'status'), command(helper.RESULT_ARGUMENT_NAME, 'output'),
+    { ...common, category: 'rust-source-file-write-request', sinkKind: 'file-write-request', environmentNameSha256: hash(helper.RESULT_ARGUMENT_NAME), destinationPathnameSha256: hash(helper.DESTINATION) }];
+  const result = { report: { verdict: 'review', findings: [...facts,
     { category: 'incomplete-dependency-scan', severity: 'medium' }, { category: 'unsupported-behavior', severity: 'medium' }] },
-    sourceFiles: { ...helper.ORIGINALS }, sourceCoverage: { complete: true, scannedFiles: 2, skippedFiles: 0, truncatedFiles: 0,
-      scannedBytes: Buffer.byteLength(helper.SOURCE) + Buffer.byteLength(helper.MANIFEST),
-      rustSourceSignals: { complete: false, controlFlow: { statusCounts: { matched: 1 } }, nativeBehaviorModeled: false, graphResolved: false }, cargoSourceRoles: roles },
+    sourceFiles: originals, sourceCoverage: { complete: true, scannedFiles: 2, skippedFiles: 0, truncatedFiles: 0,
+      scannedBytes: Buffer.byteLength(source) + Buffer.byteLength(helper.MANIFEST),
+      rustSourceSignals: { complete: false, statusCounts: { [negative ? 'abstained' : 'matched']: 1 }, controlFlow: { statusCounts: { [negative ? 'abstained' : 'matched']: 1 } }, nativeBehaviorModeled: false, graphResolved: false }, cargoSourceRoles: roles },
     allowed: false, installationApproval: false, assessment: { installationAuthorized: false } };
   result.assessment.authorization = authorizationFor(result.report, { sourceCoverage: result.sourceCoverage });
   return result;
@@ -43,6 +46,9 @@ test('inert fixture retains exact std aliases, OsString helper and unresolved pr
   assert.equal(await fs.readFile(path.join(fixture.selected, 'build.rs'), 'utf8'), helper.SOURCE);
   assert.equal(await fs.readFile(path.join(fixture.selected, 'Cargo.toml'), 'utf8'), helper.MANIFEST);
   assert.match(helper.SOURCE, /env as config/); assert.match(helper.SOURCE, /Command as Launch/);
+  assert.match(helper.SOURCE, /config::var\(/); assert.match(helper.SOURCE, /borrow_text\(value: &str\)->String/);
+  assert.match(helper.SOURCE, /pending\.is_ok\(\)/); assert.match(helper.SOURCE, /error\.is_err\(\)/);
+  assert.match(helper.SOURCE, /Launch::new\(&text_program\)\.arg\(\"inert-fixed-argument\"\)\.spawn\(\)/);
   assert.match(helper.SOURCE, /relay\(value: OsString\)->OsString/); assert.match(helper.SOURCE, /Launch::new\(program\)\.arg\(item\)\.status\(\)/);
 });
 test('raw Rust assertions require private collected linked references and reject projected or incomplete shapes', () => {
@@ -81,6 +87,34 @@ test('complete source capture remains distinct from partial behavior and both ac
     }
   }
 });
+test('both argument facts and the separate content-write fact are mandatory without program/control/destination taint', () => {
+  for (const make of [rawResult, publicResult]) for (const mutate of [
+    row => row.report.findings.splice(1, 1), row => row.report.findings.splice(2, 1),
+    row => row.report.findings.push({ ...row.report.findings[1] }),
+    row => row.report.findings[1].environmentNameSha256 = hash(helper.RESULT_PROGRAM_NAME),
+    row => row.report.findings[1].environmentNameSha256 = hash(helper.CONTROL_NAME),
+    row => row.report.findings[1].environmentNameSha256 = hash(helper.ERROR_ARGUMENT_NAME),
+    row => row.report.findings[1].launchKind = 'spawn',
+    row => row.report.findings[2].environmentNameSha256 = hash(helper.DESTINATION_NAME),
+    row => row.report.findings[2].destinationPathnameSha256 = hash(helper.RESULT_ARGUMENT_NAME),
+    row => row.report.findings[2].programIdentityResolved = false,
+    row => row.report.findings[2].sinkKind = 'command-argument-launch-request',
+    row => row.report.findings[2].sourceOriginKind = 'stdlib-whole-environment'
+  ]) { const changed = make(); mutate(changed); assert.throws(() => helper.assertRustSourceState(changed, authorizationFor)); }
+});
+test('negative whole-unit abstentions bind actual source/role and reject fabricated payload or authorization', () => {
+  for (const source of Object.values(helper.NEGATIVE_SOURCES)) {
+    assert.equal(helper.assertNegativeRustSource(rawResult(source, true), source, authorizationFor), true);
+    for (const mutate of [
+      row => row.report.findings.push(rawResult().report.findings[0]),
+      row => row.sourceCoverage.cargoSourceRoles.references[0].flowStatus = 'linked',
+      row => row.sourceCoverage.cargoSourceRoles.references[0].capturedSHA256 = hash('other'),
+      row => row.sourceCoverage.rustSourceSignals.controlFlow.statusCounts.abstained = 0,
+      row => row.sourceFiles['build.rs'] = source + '// changed',
+      row => row.sourceCoverage.complete = false, row => row.installationApproval = true
+    ]) { const changed = rawResult(source, true); mutate(changed); assert.throws(() => helper.assertNegativeRustSource(changed, source, authorizationFor)); }
+  }
+});
 test('public Rust assertions reject missing semantics, resolved-program overclaims, stale policy and source leakage', () => {
   assert.equal(helper.assertPublicRustSource(publicResult(), authorizationFor, decision), true);
   assert.equal(helper.assertPublicRustSource(publicResult(true), authorizationFor, decision), true);
@@ -100,6 +134,9 @@ test('public Rust assertions reject missing semantics, resolved-program overclai
     row => row.jevReview.excerptReferences[0].sha256 = '0'.repeat(64), row => row.jevReview.excerptReferences[0].file = 'invented.rs'
   ]) { const row = publicResult(true); mutate(row); assert.throws(() => helper.assertPublicRustSource(row, authorizationFor, decision)); }
   assert.throws(() => helper.assertPublicRustSource(publicResult(), authorizationFor, () => 'allow'));
+  for (const marker of helper.PRIVATE_MARKERS) {
+    const row = publicResult(); row.extra = marker; assert.throws(() => helper.assertPublicRustSource(row, authorizationFor, decision));
+  }
 });
 test('SDK preview assertion requires full unchanged report, coverage, original bytes and exact original excerpts', () => {
   const plain = rawResult();
