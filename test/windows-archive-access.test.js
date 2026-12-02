@@ -78,6 +78,14 @@ test("Windows tar fails closed for missing, relative, traversal, aliased and sym
  const root="C:\\Windows";
  for(const mock of [{realpathSync:{native:()=>"C:\\elsewhere"}},{realpathSync:{native:x=>x},lstatSync:()=>({isDirectory:()=>true,isFile:()=>true,isSymbolicLink:()=>true})}])await assert.rejects(launcher({SystemRoot:root},mock,spawn).runCapture("tar",[]),/unavailable/);
 });
+test("Windows tar accepts a SystemRoot whose case differs from the on-disk path (C:\\WINDOWS vs C:\\Windows)",async()=>{
+ const root="C:\\WINDOWS",exe="C:\\WINDOWS\\System32\\tar.exe";let observed;
+ const canonical=x=>x.replace(/^C:\\WINDOWS/i,"C:\\Windows");
+ const fsMock={realpathSync:{native:canonical},lstatSync:x=>({isDirectory:()=>x===root,isFile:()=>x===exe,isSymbolicLink:()=>false})};
+ const bounded=launcher({SystemRoot:root},fsMock,(command,args,options)=>{observed={command,options};const c=new EventEmitter();c.stdout=new PassThrough();c.stderr=new PassThrough();c.kill=()=>true;process.nextTick(()=>c.emit("close",0));return c;});
+ await bounded.runCapture("tar",["-tvzf","inert.tgz"]);
+ assert.equal(observed.command,exe);
+});
 const {guardExtension}=require("../src/quarantine");
 const offline={vulnerabilityCheck:false,githubMetadata:false,githubDiff:false,provenance:false};
 test("guard staging canonicalizes an owned temp parent alias before archive normalization",async t=>{

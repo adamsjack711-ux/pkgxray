@@ -232,6 +232,15 @@ async function installProject(project = ".", options = {}, deps = {}) {
   await fs.mkdir(mutex, { mode: 0o700 }); // Exclusive; concurrent installs must fail.
   let workspace;
   let npmRoot;
+  // Cleanup never replaces the outcome: a promoted install stays reported as
+  // installed (with its backup path), and a failed one keeps its real error.
+  const cleanup = async () => {
+    const results = await Promise.allSettled([npmRoot, workspace].filter(Boolean).map(root => fs.rm(root, { recursive: true, force: true })));
+    try { await fs.rmdir(mutex); } catch (error) { results.push({ status: "rejected", reason: error }); }
+    return results.filter(result => result.status === "rejected").map(result => result.reason);
+  };
+  const cleanupMessage = "Installation cleanup incomplete; private staging directories or the install lock may remain";
+  let result;
   try {
     for (const name of ["npm-shrinkwrap.json"]) {
       try { await fs.lstat(path.join(project, name)); }
@@ -341,15 +350,18 @@ async function installProject(project = ".", options = {}, deps = {}) {
     } catch (error) { if (error.code !== "ENOENT") throw error; }
     try { await fs.rename(path.join(promotionStage, "node_modules"), target); }
     catch (error) { if (backupPath) await fs.rename(backupPath, target); throw error; }
-    return { decision: "allow", installed: checked.installed.length, skipped: checked.skipped, project,
+    result = { decision: "allow", installed: checked.installed.length, skipped: checked.skipped, project,
       receiptPath: path.join(target, ".pkgxray-install.json"), backupPath, lifecycleScripts: "disabled" };
-  } finally {
-    const roots = [npmRoot, workspace].filter(Boolean);
-    const cleanup = await Promise.allSettled(roots.map(root => fs.rm(root, { recursive: true, force: true })));
-    try { await fs.rmdir(mutex); } catch (error) { cleanup.push({ status: "rejected", reason: error }); }
-    const failures = cleanup.filter(result => result.status === "rejected").map(result => result.reason);
-    if (failures.length) throw new AggregateError(failures, "Installation cleanup incomplete; private staging directories or the install lock may remain");
+  } catch (error) {
+    const failures = await cleanup();
+    if (failures.length && error && typeof error === "object") error.cleanupErrors = failures;
+    throw error;
   }
+  const failures = await cleanup();
+  if (failures.length) {
+    result.cleanupIncomplete = { message: cleanupMessage, errors: failures.map(error => error.message), lockPath: mutex };
+  }
+  return result;
 }
 
 module.exports = { installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };

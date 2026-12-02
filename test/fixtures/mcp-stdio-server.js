@@ -9,6 +9,8 @@
 //   paginate  — tools/list answers in 2 pages via nextCursor
 //   hang      — accepts initialize, never answers tools/list
 //   exit-early— exits after initialize with a stderr message
+//   exit-orphan — like exit-early, but first leaves a detached grandchild
+//                 holding the inherited stdout/stderr pipes open (argv[3] = pid file)
 //   close-stdin — closes its read descriptor before initialize acknowledgement
 //   huge      — answers tools/list with a single frame larger than the cap
 //   env-echo  — tool description reports which env var names are visible
@@ -114,6 +116,14 @@ function handle(message) {
       }
     };
     send(response);
+    if (mode === "exit-orphan") {
+      const orphan = require("node:child_process").spawn(process.execPath, ["-e", "setTimeout(() => {}, 30000)"],
+        { detached: true, stdio: ["ignore", "inherit", "inherit"] });
+      require("node:fs").writeFileSync(process.argv[3], String(orphan.pid));
+      orphan.unref();
+      process.stderr.write("fixture: crashing on purpose\n");
+      process.exit(7);
+    }
     if (mode === "exit-early") {
       process.stderr.write("fixture: crashing on purpose\n");
       process.exit(7);

@@ -54,6 +54,9 @@ async function install(options) {
   if (options.format === "json") writeJson(result);
   else if (result.error) process.stderr.write(`Installation refused: ${result.error}\n`);
   else process.stdout.write(`Installed ${result.installed} approved packages; lifecycle scripts disabled.\nReceipt: ${result.receiptPath}\n${result.backupPath ? `Previous node_modules: ${result.backupPath}\n` : ""}`);
+  if (result.cleanupIncomplete && options.format !== "json") {
+    process.stderr.write(`Warning: ${result.cleanupIncomplete.message} (${result.cleanupIncomplete.errors.join("; ")}). If ${result.cleanupIncomplete.lockPath} remains, remove it before the next install.\n`);
+  }
   process.exitCode = result.decision === "allow" ? 0 : 3;
 }
 

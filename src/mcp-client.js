@@ -41,6 +41,11 @@ const CLIENT_INFO = {
 // than any realistic JSON-RPC frame or tool manifest.
 const MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 15_000;
+// After the server exits, wait this long for its pipes to close (so stderr is
+// drained into the error) before failing pending requests anyway. A grandchild
+// that inherited stdio can hold the pipes open indefinitely, so `close` alone
+// would turn an early exit into a full-timeout hang.
+const EXIT_DRAIN_GRACE_MS = 250;
 // A manifest with more pages than this is not a manifest, it's a tarpit.
 const MAX_LIST_PAGES = 50;
 
@@ -480,12 +485,17 @@ async function enumerateStdio(command, args, options = {}) {
         : "";
     failAll(rpcError(`failed to spawn server: ${error.message}${hint}`, "spawn"));
   });
-  child.on("close", () => {
+  let exitDrainTimer = null;
+  const failClosedTransport = () => {
     transportClosed = true;
-    if (!settled) {
-      failAll(closedTransportError());
-    }
+    if (exitDrainTimer) { clearTimeout(exitDrainTimer); exitDrainTimer = null; }
+    if (!settled) failAll(closedTransportError());
+  };
+  child.on("exit", () => {
+    if (settled || transportClosed || exitDrainTimer) return;
+    exitDrainTimer = setTimeout(failClosedTransport, EXIT_DRAIN_GRACE_MS);
   });
+  child.on("close", failClosedTransport);
 
   const request = (message) =>
     new Promise((resolve, reject) => {

@@ -17,9 +17,13 @@ function runCapture(command, args, { timeoutMs = 30000, maxBytes = 8 * 1024 * 10
       return Promise.reject(new Error("Trusted Windows tar path is unavailable"));
     }
     const executable=path.win32.join(root,"System32","tar.exe");
+    // Windows paths are case-insensitive: SystemRoot is often `C:\WINDOWS`
+    // while realpath reports the on-disk `C:\Windows`. Compare without case;
+    // the link checks below still reject redirection.
+    const samePath=(a,b)=>a.toLowerCase()===b.toLowerCase();
     try {
-      if(fs.realpathSync.native(root)!==root || !fs.lstatSync(root).isDirectory() || fs.lstatSync(root).isSymbolicLink() ||
-        !fs.lstatSync(executable).isFile() || fs.lstatSync(executable).isSymbolicLink() || fs.realpathSync.native(executable)!==executable) {
+      if(!samePath(fs.realpathSync.native(root),root) || !fs.lstatSync(root).isDirectory() || fs.lstatSync(root).isSymbolicLink() ||
+        !fs.lstatSync(executable).isFile() || fs.lstatSync(executable).isSymbolicLink() || !samePath(fs.realpathSync.native(executable),executable)) {
         throw new Error("noncanonical Windows tar");
       }
     } catch {return Promise.reject(new Error("Trusted Windows tar path is unavailable"));}

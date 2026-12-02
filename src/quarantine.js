@@ -99,13 +99,17 @@ const TEXT_FILE_PATTERNS = [
   // at install, `gem install` runs extconf.rb, an agent runs .claude hooks,
   // and VS Code runs a folderOpen task — so they must reach the auditor.
   ".gyp",
-  ".gypi",
-  ".pth",
-  ".start",
-  "/metadata",
-  "/wheel",
-  "/record"
+  ".gypi"
 ];
+
+// Python-only surfaces. Matched by exact suffix/basename and only for PyPI
+// artifacts: a substring match let `src/recorder/icon.png`,
+// `metadata/logo.png` and PyTorch `model.pth` weights in npm packages be read
+// as text source.
+function looksPythonTextLike(normalized) {
+  if (/\.(?:pth|start)$/.test(normalized)) return true;
+  return /(?:^|\/)[^/]+\.dist-info\/(?:metadata|wheel|record)$/.test(normalized);
+}
 
 async function guardExtension(reference, options = {}) {
   require("./jev-integration").reviewOptions(options);
@@ -1776,7 +1780,7 @@ async function collectSourceEvidence(root, options = {}) {
     if (!relative || visited.has(relative)) continue;
     const full = inventory.get(relative);
     if (options.pythonArtifact && /\.(?:so|pyd|dll|dylib|pyc|pyo|exe|wasm)$/i.test(relative)) { visited.add(relative); continue; }
-    const eligible = Boolean(runtime) || looksTextLike(relative) ||
+    const eligible = Boolean(runtime) || looksTextLike(relative, options) ||
       (options.pythonArtifact && /\.data\/scripts\//i.test(relative)) ||
       (!path.basename(relative).includes(".") && await startsWithShebang(full));
     // Optional non-source files remain available if a later import requires them.
@@ -1811,8 +1815,9 @@ async function collectSourceEvidence(root, options = {}) {
   return { sourceFiles, coverage };
 }
 
-function looksTextLike(filePath) {
+function looksTextLike(filePath, options = {}) {
   const normalized = filePath.replace(/\\/g, "/").toLowerCase();
+  if (options.pythonArtifact && looksPythonTextLike(normalized)) return true;
   return TEXT_FILE_PATTERNS.some((pattern) => normalized.endsWith(pattern) || normalized.includes(pattern));
 }
 

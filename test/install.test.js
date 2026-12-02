@@ -319,7 +319,7 @@ test("non-sticky temporary parents and ancestors are not used for npm execution"
   }
 });
 
-test("cleanup failures are explicit after promotion and other owned resources are removed", async t => {
+test("cleanup failures after promotion are reported without hiding the completed install", async t => {
   const f = await fixture(t);
   await fs.mkdir(path.join(f.project, "node_modules"));
   await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "original");
@@ -329,19 +329,18 @@ test("cleanup failures are explicit after promotion and other owned resources ar
     fs.rm = originalRemove;
     if (npmRoot) await originalRemove(npmRoot, { recursive: true, force: true });
   });
-  await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+  const result = await installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
     npmRoot = path.dirname(opts.spawnOptions.cwd);
     await runCapture(cmd, args, opts);
     fs.rm = async (target, options) => {
       if (target === npmRoot) throw Object.assign(new Error("test cleanup failure"), { code: "EACCES" });
       return originalRemove(target, options);
     };
-  } }), error => {
-    assert.ok(error instanceof AggregateError);
-    assert.match(error.message, /cleanup incomplete/);
-    assert.equal(error.errors[0].code, "EACCES");
-    return true;
-  });
+  } });
+  assert.equal(result.decision, "allow");
+  assert.ok(result.backupPath, "the caller must still learn where the previous node_modules went");
+  assert.match(result.cleanupIncomplete.message, /cleanup incomplete/);
+  assert.deepEqual(result.cleanupIncomplete.errors, ["test cleanup failure"]);
   fs.rm = originalRemove;
   assert.equal(await fs.readFile(path.join(f.project, "node_modules/demo/index.js"), "utf8"), "module.exports = 42;\n");
   const names = await fs.readdir(f.project);
@@ -349,6 +348,28 @@ test("cleanup failures are explicit after promotion and other owned resources ar
   await assert.rejects(fs.stat(path.join(f.project, ".pkgxray-install.lock")), { code: "ENOENT" });
   const backup = names.find(name => name.startsWith(".pkgxray-previous-node_modules-"));
   assert.equal(await fs.readFile(path.join(f.project, backup, "old.txt"), "utf8"), "original");
+});
+
+test("a cleanup failure never replaces the real installation error", async t => {
+  const f = await fixture(t);
+  const originalRemove = fs.rm;
+  let npmRoot;
+  t.after(async () => {
+    fs.rm = originalRemove;
+    if (npmRoot) await originalRemove(npmRoot, { recursive: true, force: true });
+  });
+  await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+    npmRoot = path.dirname(opts.spawnOptions.cwd);
+    fs.rm = async (target, options) => {
+      if (target === npmRoot) throw Object.assign(new Error("test cleanup failure"), { code: "EACCES" });
+      return originalRemove(target, options);
+    };
+    throw new Error("npm ci failed for the real reason");
+  } }), error => {
+    assert.match(error.message, /npm ci failed for the real reason/);
+    assert.equal(error.cleanupErrors[0].code, "EACCES");
+    return true;
+  });
 });
 
 test("inconsistent dependency locks cannot install an unapproved missing package", async t => {

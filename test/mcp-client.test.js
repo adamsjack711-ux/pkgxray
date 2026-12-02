@@ -149,6 +149,25 @@ test("stdio: early exit rejects with the stderr excerpt", async () => {
   );
 });
 
+test("stdio: early exit fails fast even when an escaped grandchild holds the pipes open", { skip: process.platform === "win32" }, async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-orphan-"));
+  const pidFile = path.join(directory, "orphan.pid");
+  t.after(() => {
+    try { process.kill(Number(fs.readFileSync(pidFile, "utf8")), "SIGKILL"); } catch { /* already gone */ }
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const started = Date.now();
+  await assert.rejects(
+    enumerateMcpServer({ command: process.execPath, args: [FIXTURE, "exit-orphan", pidFile] }, { timeoutMs: 10_000 }),
+    error => {
+      assert.equal(error.phase, "transport");
+      assert.match(error.message, /exited before enumeration/);
+      return true;
+    }
+  );
+  assert.ok(Date.now() - started < 5_000, `early exit waited ${Date.now() - started}ms instead of failing fast`);
+});
+
 test("stdio: closed stdin after initialize rejects with stderr and reaps the child", async t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-closed-stdin-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
