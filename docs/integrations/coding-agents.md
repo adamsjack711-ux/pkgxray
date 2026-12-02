@@ -403,7 +403,7 @@ step-by-step test plan covering:
 1. **MCP connection** — Streamable HTTP setup, version-specific config shape
 2. **Tool discovery** — Verifying `check_npm_package_metadata` and `audit_agent_extension_supply_chain` appear
 3. **Read-only metadata query** — Testing `ms@2.1.3` with exact tool arguments
-4. **REVIEW verdict inspection** — Confirming `installationApproved: false`, source coverage, and agent's explanation
+4. **REVIEW verdict inspection** — Confirming `installationApproved: false`, the per-check statuses, and the agent's explanation
 5. **Install interception check** — Verifying remote MCP does NOT intercept `npm install` (advisory only)
 6. **Troubleshooting guide** — Common issues and version-specific notes table
 

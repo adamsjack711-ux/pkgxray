@@ -14,10 +14,13 @@ or close issue #121 until a real Cursor session fills in the record below.
 
 ## Prerequisites
 
-- Cursor IDE installed (version 0.44.x or later recommended)
+- Cursor IDE installed (record the exact version you test in the record above)
 - An active internet connection (for remote MCP endpoint)
 - A disposable/fresh workspace folder (to avoid conflicts with existing configs)
 - No prior pkgxray configuration in the workspace
+
+No API key is required. Jev is optional: leave `jevReview` and `jevGate` unset
+for this setup test.
 
 ## Phase 1: Connect and verify the MCP server
 
@@ -60,7 +63,7 @@ or close issue #121 until a real Cursor session fills in the record below.
 2. Ask: **"List all available MCP tools from pkgxray"**
 3. Verify the agent responds with tool names. You should see at minimum:
    - `check_npm_package_metadata` — read-only registry/vulnerability lookup
-   - `audit_agent_extension_supply_chain` — full supply-chain scan (requires artifact)
+   - `audit_agent_extension_supply_chain` — audits source you supply (no download)
 
 4. **Record where the tool list appears:**
    - In the agent's response (text list)
@@ -92,32 +95,61 @@ The agent should invoke the tool with exactly:
 
 ### Step 2.3: Verify the response structure
 
-The tool returns a structured verdict. **Record the full response** — it should include:
+The tool returns a structured verdict. **Record the full response** — it should
+contain exactly these fields:
 
 | Field | Expected for ms@2.1.3 | Notes |
 |-------|----------------------|-------|
-| `verdict` | `REVIEW` | No advisory found; never SAFE for metadata-only |
-| `installationApproved` | `false` | Critical: metadata tool never approves |
-| `checksCompleted` | array with `registry`, `vulnerability` | Both should be present |
-| `sourceCoverage` | object with `registry`, `advisory`, `artifact` | `artifact: false` for metadata tool |
-| `reason` | string explaining REVIEW | Should mention "no advisory" or "metadata only" |
+| `schemaVersion` | `1` | Report schema version |
+| `packageName` / `version` | `"ms"` / `"2.1.3"` | Echoes the requested package |
+| `verdict` | `"review"` | Lowercase; only `"review"` or `"block"`. No advisory found, and metadata alone can never be SAFE |
+| `summary` | `"Metadata checks cannot establish package safety. Complete a source/artifact scan before installation."` | Human-readable reason (field is `summary`, not `reason`) |
+| `checks.registry` | `"completed"` | npm registry metadata fetched |
+| `checks.vulnerabilities` | `"completed"` | OSV advisory lookup answered |
+| `checks.source` | `"not-performed"` | Metadata tool never reads package source |
+| `checks.provenanceVerification` | `"not-performed"` | No provenance attestation checked |
+| `checks.execution` | `"not-performed"` | Nothing downloaded or run |
+| `metadata` | `{ "deprecated": false, "hasInstallScripts": false, "integrity": "sha512-…" }` | Registry facts. `integrity` is a string; do not compare the whole hash |
+| `advisories` | `[]` | Empty: no OSV advisory for ms@2.1.3 |
+| `advisoriesTruncated` | `false` | No advisory list truncation |
+| `sources` | `["https://registry.npmjs.org/ms/2.1.3", "https://osv.dev/"]` | Exactly these two URLs |
+| `installationApproved` | `false` | Always false for this tool |
 
 **Key assertions to verify:**
-- `installationApproved === false` (never true for metadata tool)
-- `verdict === "REVIEW"` (not SAFE, not BLOCK)
-- `sourceCoverage.artifact === false` (no tarball inspected)
-- `checksCompleted` includes both `"registry"` and `"vulnerability"`
+- `installationApproved === false`
+- `verdict === "review"` (lowercase, quoted; not `SAFE` and not `BLOCK`)
+- `checks.source === "not-performed"`, `checks.provenanceVerification ===
+  "not-performed"`, `checks.execution === "not-performed"`
+- `checks.registry === "completed"` and `checks.vulnerabilities === "completed"`
+- `advisories` is an empty array
 
-**If registry or vulnerability checks failed** (timeout, network error), record as **blocked test** — not a pass. An outage means the test cannot complete.
+**If `checks.registry` or `checks.vulnerabilities` is `"unavailable"`**
+(timeout, upstream outage), record as **blocked test** — not a pass. An outage
+means the test cannot complete. The statuses use only the values `"completed"`,
+`"unavailable"` and `"not-performed"`.
+
+> **Reference response** (captured from `https://mcp.pkgxray.ca/mcp` on
+> 2026-12-02, so the shape above is verified against the deployed server):
+>
+> ```json
+> {"schemaVersion":1,"packageName":"ms","version":"2.1.3","verdict":"review",
+>  "summary":"Metadata checks cannot establish package safety. Complete a source/artifact scan before installation.",
+>  "checks":{"registry":"completed","vulnerabilities":"completed","source":"not-performed",
+>  "provenanceVerification":"not-performed","execution":"not-performed"},
+>  "metadata":{"deprecated":false,"hasInstallScripts":false,"integrity":"sha512-6Flzu…"},
+>  "advisories":[],"advisoriesTruncated":false,
+>  "sources":["https://registry.npmjs.org/ms/2.1.3","https://osv.dev/"],
+>  "installationApproved":false}
+> ```
 
 ---
 
-## Phase 3: Inspect how REVIEW is displayed to the user
+## Phase 3: Inspect how the review verdict is displayed to the user
 
 ### Step 3.1: Ask agent to explain the verdict
 
 Ask:
-> **"Show me the structured verdict from that call. Explain what installationApproved: false means, what source coverage was checked, and why the verdict is REVIEW rather than SAFE or BLOCK."**
+> **"Show me the structured verdict from that call. Explain what installationApproved: false means, which checks completed or were not performed, and why the verdict is review rather than block — and why it is not an approval."**
 
 ### Step 3.2: Record the agent's presentation
 
@@ -129,28 +161,47 @@ Ask:
    - In a tooltip or expandable section?
 
 2. **Wording** — Exact phrasing the agent uses for:
-   - "REVIEW" vs "SAFE" vs "BLOCK"
+   - "review" vs "safe" vs "block"
    - "installationApproved: false"
-   - Source coverage (registry ✓, vulnerability ✓, artifact ✗)
+   - Check status (registry ✓, vulnerabilities ✓, source ✗, provenance ✗, execution ✗)
 
 3. **Distinction check** — Does the agent clearly communicate:
-   - ✅ REVIEW = "incomplete evidence, human must decide"
+   - ✅ review = "incomplete evidence, human must decide"
    - ❌ NOT "the package is safe" or "approved"
    - ❌ NOT a malware/vulnerability finding (that would be BLOCK)
 
 4. **Completeness** — Does the agent show all fields from the tool response, or summarize?
 
-### Step 3.3: Test a known-vulnerable package (optional but valuable)
+### Step 3.3: Test a package with a known advisory (optional but valuable)
 
 Ask:
 > **"Now check npm:event-stream@3.3.6 with the same tool. What's the verdict and why?"**
 
-This package has a known malicious dependency (flatmap-stream). The metadata tool should still return REVIEW (it doesn't inspect artifacts), but the vulnerability check should flag the advisory.
+This version has a known advisory (GHSA-mh6f-8j2x-4483, the flatmap-stream
+incident). The tool returns `verdict: "block"` whenever OSV reports a
+non-withdrawn advisory, so BLOCK is the correct result here — do not record it
+as a failure.
+
+Expected response for `event-stream@3.3.6`:
+
+| Field | Expected | Notes |
+|-------|----------|-------|
+| `verdict` | `"block"` | Any non-withdrawn OSV advisory blocks |
+| `summary` | `"Known vulnerability advisories require review before installation."` | Block reason |
+| `checks.vulnerabilities` | `"completed"` | OSV answered |
+| `checks.registry` | `"unavailable"` | This version is no longer served by the npm registry (HTTP 404), so `metadata` is `null` |
+| `metadata` | `null` | No registry metadata could be read |
+| `advisories` | `[{"id":"GHSA-mh6f-8j2x-4483","url":"https://osv.dev/vulnerability/GHSA-mh6f-8j2x-4483"}]` | At least this advisory must be listed |
+| `installationApproved` | `false` | Still never approves |
+
+The BLOCK verdict comes from the advisory lookup, not the registry, so
+`checks.registry: "unavailable"` does **not** make this a blocked test — the
+verdict is still decisive.
 
 **Record whether the agent:**
-- Mentions the CVE/advisory found
+- Mentions the advisory (`GHSA-mh6f-8j2x-4483`) found
 - Still shows `installationApproved: false`
-- Explains the difference between "no artifact scanned" vs "advisory found"
+- Explains that this is a vulnerability finding (BLOCK), not just "no artifact scanned" (review)
 
 ---
 
@@ -186,7 +237,7 @@ Fill in all fields from **Record before testing** plus:
 | Confusing steps or unclear UI | (describe) |
 | Tool list location | (chat / card / settings) |
 | Verdict display location | (chat / card / panel) |
-| Agent correctly explained REVIEW? | yes / no / partial |
+| Agent correctly explained the review verdict? | yes / no / partial |
 | Any failures or blocked steps | (describe) |
 | Screenshots taken? | yes / no (redact account info) |
 
@@ -223,9 +274,7 @@ Fill in all fields from **Record before testing** plus:
 
 | Cursor Version | Config Shape | Tool List Location | Verdict Display | Notes |
 |----------------|--------------|-------------------|-----------------|-------|
-| 0.44.x | `url` in mcp.json | (test and fill) | (test and fill) | |
-| 0.45.x | (test and fill) | (test and fill) | (test and fill) | |
-| 0.46+ | (test and fill) | (test and fill) | (test and fill) | |
+| (fill in from tested version) | (test and fill) | (test and fill) | (test and fill) | |
 
 > **Maintainers:** When a human test completes, update this table and the main [coding-agents.md](../integrations/coding-agents.md#cursor) with any version-specific configuration changes.
 
@@ -236,7 +285,7 @@ Fill in all fields from **Record before testing** plus:
 - [Coding-agent integrations overview](../integrations/coding-agents.md) — all agents, local guard, Hookshot enforcement
 - [First-run session template](first-run-session.md) — generic template for any agent
 - [Keyboard checklist](keyboard-checklist.md) — accessibility verification
-- [MCP load report](../../mcp-load-report.md) — public endpoint capacity and limits
+- [MCP load report](../mcp-load-report.md) — public endpoint capacity and limits
 
 ---
 
