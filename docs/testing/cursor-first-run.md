@@ -47,13 +47,31 @@ for this setup test.
 ### Step 1.2: Open workspace in Cursor and verify connection
 
 1. Open the folder in Cursor: `File → Open Folder` → select `cursor-pkgxray-test`
-2. Open MCP settings: `Ctrl/Cmd + Shift + P` → type "MCP" → select "MCP: Open MCP Settings"  
-   (Alternatively: Cursor menu → Settings → MCP Servers)
-3. **Record the exact settings path/label** in the version under test (e.g., "Settings → Extensions → MCP Servers" or "Settings → Features → MCP")
-4. Verify pkgxray appears in the list with status "Connected" or "Running"
-   - If it shows "Disconnected" or "Error", click to see details
-   - Common issues: network blocking the domain, firewall, or Cursor version mismatch
-   - Check [official Cursor MCP docs](https://cursor.com/docs/mcp) for your version's configuration shape
+2. Open the MCP list. In the 3.29.x builds this is the **Customize** page in the
+   sidebar; the Command Palette also has it as **Grok Build Settings: Tools &
+   MCPs** (older builds: `Cursor Settings → MCP`).
+3. **Record the exact settings path/label** in the version under test. Do not
+   assume one — the label has moved between releases, which is why this table is
+   filled in from the version actually tested.
+4. **Enable the server.** A server that exists only in `.cursor/mcp.json` is
+   discovered but starts **Disconnected**. Select **Configure pkgxray**, check
+   that the source row names your folder and `.cursor/mcp.json`, then press
+   **Enable pkgxray for <folder> source**. It connects on the next poll — no
+   window reload needed.
+   - Verified on Cursor 3.29.9: the entry was listed as disconnected until that
+     button was pressed, then it turned Connected and the **Tools** section
+     showed `audit_agent_extension_supply_chain` and
+     `check_npm_package_metadata` under a `Reads / Allow all` group.
+   - While it is disconnected the agent does not see the namespace at all. It
+     answers with something like: "pkgxray is configured in `.cursor/mcp.json`
+     but is not connected in this session, so its tools are not available to
+     list."
+   - If it stays disconnected, open the Output panel
+     (`Ctrl/Cmd + Shift + U`) and pick **MCP Logs** to see the connection error.
+   - Common issues: network blocking the domain, firewall, or the server left
+     disabled on the Customize page.
+   - Check the [official Cursor MCP docs](https://cursor.com/docs/mcp) for your
+     version's configuration shape.
 
 **Expected UI:** pkgxray should show as a remote/Streamable HTTP server with the URL `https://mcp.pkgxray.ca/mcp`
 
@@ -67,8 +85,15 @@ for this setup test.
 
 4. **Record where the tool list appears:**
    - In the agent's response (text list)
-   - In a tool-call UI card (if Cursor shows tool invocations)
-   - Any permission/approval prompt that appears before tool use
+   - In the tool-call UI card (if Cursor shows tool invocations)
+   - Any permission/approval prompt that appears before tool use. Cursor asks
+     for approval before running an MCP tool by default, so record whether the
+     prompt appeared, what it said, and whether the arrow next to the tool name
+     showed the arguments.
+
+You can also read the same list without spending a prompt: **Customize →
+Configure pkgxray → Tools**. On 3.29.9 the agent answered the question with
+exactly `audit_agent_extension_supply_chain check_npm_package_metadata`.
 
 **Expected behavior:** The agent should call `tools/list` on the pkgxray MCP server and return the tool definitions. No installation should occur.
 
@@ -262,8 +287,9 @@ Fill in all fields from **Record before testing** plus:
 | Symptom | Likely Cause | Resolution |
 |---------|--------------|------------|
 | pkgxray shows "Disconnected" in MCP settings | Network blocks `pkgxray.ca` | Check firewall/corporate proxy; test the endpoint from a terminal with `curl -sS https://mcp.pkgxray.ca/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'` (a bare GET returns 405 by design) |
-| Tool list empty or error | Cursor version mismatch | Check Cursor MCP docs for your version; some use `command` not `url` |
-| Agent says "tool not found" | MCP not fully initialized | Restart Cursor; wait for "Connected" status; try `tools/list` manually |
+| Tool list empty or error | Cursor version mismatch, or the server is disabled | Enable it on the Customize page; check the [Cursor MCP docs](https://cursor.com/docs/mcp) for the config shape. A remote server uses `url`; `command` + `args` is the stdio shape |
+| Agent says "tool not found" | MCP not fully initialized | Restart Cursor; wait for the connected status; try the `tools/list` request below |
+| Need the connection detail | — | Open the Output panel (`Ctrl/Cmd + Shift + U`) and choose **MCP Logs**; it shows initialization errors and tool calls |
 | Metadata query times out | Upstream registry/advisory API slow | Retry once; if persistent, mark test blocked |
 | Agent claims package is "SAFE" | Agent hallucination / misreading | This is a test failure — record the exact wording |
 | No tool invocation visible | Cursor UI hides tool calls | Check agent settings for "show tool calls" or similar |
@@ -274,7 +300,7 @@ Fill in all fields from **Record before testing** plus:
 
 | Cursor Version | Config Shape | Tool List Location | Verdict Display | Notes |
 |----------------|--------------|-------------------|-----------------|-------|
-| (fill in from tested version) | (test and fill) | (test and fill) | (test and fill) | |
+| 3.29.9 (Windows; the build Cursor now ships as "Grok Build") | `.cursor/mcp.json` with `url` only — no `command`/`args`, no API key | Customize → Configure pkgxray → Tools; the agent also returns both names | not tested yet | Phase 1 verified only. Project-scope servers are discovered but start **Disconnected**; they connect after "Enable pkgxray for <folder> source". Phases 2–4 still need a run. |
 
 > **Maintainers:** When a human test completes, update this table and the main [coding-agents.md](../integrations/coding-agents.md#cursor) with any version-specific configuration changes.
 
