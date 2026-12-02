@@ -261,7 +261,7 @@ Fill in all fields from **Record before testing** plus:
 
 | Symptom | Likely Cause | Resolution |
 |---------|--------------|------------|
-| pkgxray shows "Disconnected" in MCP settings | Network blocks `pkgxray.ca` | Check firewall/corporate proxy; try `curl https://mcp.pkgxray.ca/mcp` |
+| pkgxray shows "Disconnected" in MCP settings | Network blocks `pkgxray.ca` | Check firewall/corporate proxy; test the endpoint from a terminal with `curl -sS https://mcp.pkgxray.ca/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'` (a bare GET returns 405 by design) |
 | Tool list empty or error | Cursor version mismatch | Check Cursor MCP docs for your version; some use `command` not `url` |
 | Agent says "tool not found" | MCP not fully initialized | Restart Cursor; wait for "Connected" status; try `tools/list` manually |
 | Metadata query times out | Upstream registry/advisory API slow | Retry once; if persistent, mark test blocked |
