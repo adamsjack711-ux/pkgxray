@@ -3,7 +3,7 @@ export const ROUTE = "/v1/resolve";
 export const MAX_ARTIFACT_BYTES = 64 * 1024 * 1024;
 export const MAX_RESPONSE_BYTES = 1024 * 1024;
 export const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
-export const SCENARIOS = new Set(["npm-install-v1"]);
+export const SCENARIOS = new Set(["npm-install-v2"]);
 
 const encoder = new TextEncoder();
 

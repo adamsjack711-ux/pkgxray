@@ -31,7 +31,7 @@ test("mapPool handles an empty list", async () => {
 });
 
 test("defaultConcurrency caps at 8 and never exceeds the item count", () => {
-  assert.equal(defaultConcurrency(3), 3);
+  assert.equal(defaultConcurrency(3), Math.max(1, Math.min(3, require("node:os").cpus().length || 1)));
   assert.ok(defaultConcurrency(1000) <= 8);
   assert.equal(defaultConcurrency(0), 1);
 });

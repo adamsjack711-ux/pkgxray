@@ -145,6 +145,12 @@ export default {
     }
 
     try {
+      // Bound authenticated execution requests before allocating a container.
+      // Cloudflare counters are per location, not a global spending quota.
+      const admission = await env.RESOLVER_RATE_LIMITER.limit({ key: "resolver-executions" });
+      if (!admission.success) return signedJson(env.RESOLVER_AUTH_TOKEN, binding.requestId, 429, {
+        schemaVersion: 1, requestId: binding.requestId, error: "Resolver capacity exceeded"
+      });
       // The authenticated random UUID becomes the Durable Object identity.
       // Replays reach the same object and are atomically rejected there.
       const stub = env.RESOLVER_SANDBOX.getByName(binding.requestId);

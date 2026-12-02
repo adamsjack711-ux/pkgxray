@@ -27,7 +27,15 @@ jobs:
 
       - name: Install pinned service dependencies
         working-directory: services/resolver-worker
-        run: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: Audit production dependencies
+        working-directory: services/resolver-worker
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Audit development tools
+        working-directory: services/resolver-worker
+        run: npm audit --audit-level=high
 
       - name: Test protocol and validate Worker deployment bundle
         working-directory: services/resolver-worker
@@ -37,6 +45,16 @@ jobs:
         working-directory: services/resolver-worker
         run: docker build -t pkgxray-resolver:local .
 
-      - name: Exercise quiet and credential-access scenarios
+      - name: Validate the isolated staging configuration
+        working-directory: services/resolver-worker
+        run: npm run dry-run:staging
+
+      - name: Exercise sandbox security and resource limits
         working-directory: services/resolver-worker
         run: npm run test:container
+
+      - name: Build and exercise the local-only CLI sandbox
+        working-directory: services/resolver-worker
+        run: |
+          npm run build:local
+          npm run test:local

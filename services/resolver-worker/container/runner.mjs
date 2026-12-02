@@ -189,24 +189,29 @@ function phaseEnvironment() {
   };
 }
 
-function runPhase(name, command) {
+function runPhase(name, command, vmEnv) {
   const tracePrefix = `${TRACES}/${name}`;
   const startedAt = Date.now();
   const result = spawnSync("/usr/bin/timeout", [
     "--signal=TERM",
     "--kill-after=1s",
     `${PHASE_TIMEOUT_SECONDS}s`,
+    "/usr/bin/prlimit", "--fsize=8388608:8388608", "--core=0:0", "--",
     "strace",
     "-ff",
     "-qq",
     "-s", "512",
-    "-e", "trace=%file,%network",
+    ...(vmEnv ? ["-yy"] : []),
+    "-e", vmEnv ? "trace=%file,%network,%process" : "trace=%file,%network",
     "-o", tracePrefix,
     "/usr/sbin/runuser", "--user", PACKAGE_USER, "--preserve-environment", "--",
+    "/usr/bin/prlimit", "--nproc=64:64", "--nofile=128:128",
+    "--fsize=8388608:8388608", "--core=0:0", "--cpu=12:12", "--",
+    ...(vmEnv ? ["/usr/bin/setpriv", "--no-new-privs", "--"] : []),
     ...command
   ], {
     cwd: PACKAGE,
-    env: phaseEnvironment(),
+    env: vmEnv ? { ...phaseEnvironment(), CI: "", ...vmEnv } : phaseEnvironment(),
     encoding: "utf8",
     maxBuffer: MAX_PHASE_OUTPUT_BYTES,
     timeout: (PHASE_TIMEOUT_SECONDS + 3) * 1000,
@@ -235,7 +240,7 @@ function setPackageOwnership() {
 
 async function traceText() {
   const names = await fsp.readdir(TRACES).catch(() => []);
-  const allTraceFiles = names.filter(name => !name.startsWith("."));
+  const allTraceFiles = names.filter(name => !name.startsWith(".") && name !== "dns.jsonl");
   const traceFiles = allTraceFiles.slice(0, 500);
   const chunks = [];
   let total = 0;
@@ -254,7 +259,16 @@ async function traceText() {
   return { text: chunks.join("\n"), files: traceFiles.length, bytes: total, truncated };
 }
 
-function analyzeTrace(trace, canaries) {
+export function executionFindings(phases) {
+  return phases.filter(phase => !phase.monitorStarted || phase.exitCode !== 0 || phase.timedOut).map(phase => ({
+    severity: "medium",
+    category: "behavioral-execution-incomplete",
+    target: phase.hook,
+    evidence: "A scenario phase failed, was interrupted, or exceeded a limit; its behavior was not fully observed."
+  }));
+}
+
+export function analyzeTrace(trace, canaries) {
   const findings = [];
   const keys = new Set();
   const lines = trace.text.split("\n");
@@ -272,12 +286,13 @@ function analyzeTrace(trace, canaries) {
     }
   }
   for (const line of lines) {
-    if (/connect\(/.test(line) && /AF_INET6?/.test(line) &&
-        !/(?:127\.0\.0\.1|::1|0\.0\.0\.0)/.test(line)) {
-      const target = line.match(/inet_(?:addr|pton)\([^,]+,\s*"([^"]+)"/)?.[1] ||
-        line.match(/sin6?_port=htons\((\d+)\)/)?.[1] || "external-address";
+    if (/\b(?:connect|sendto|sendmsg|sendmmsg)\(/.test(line) && /AF_INET6?/.test(line)) {
+      const address = line.match(/inet_addr\("([^"\n]+)"\)/)?.[1] ||
+        line.match(/inet_pton\(AF_INET6, "([^"\n]+)"/)?.[1];
+      if (address && (/^127\./.test(address) || address === "::1" || address === "0.0.0.0" || address === "::")) continue;
+      const target = address || "external-address";
       add({ severity: "medium", category: "network-attempt", target,
-        evidence: "sandbox syscall monitor observed a blocked external connection attempt" });
+        evidence: "sandbox syscall monitor observed an external network attempt" });
     }
     if (/openat\(|open\(/.test(line) && /O_(?:WRONLY|RDWR|CREAT|TRUNC)/.test(line)) {
       const target = line.match(/"([^"]+)"/)?.[1];
@@ -295,7 +310,10 @@ function analyzeTrace(trace, canaries) {
 
 async function main() {
   const args = argsOf(process.argv);
-  if (args["--scenario"] !== "npm-install-v1") throw new Error("Unsupported scenario");
+  const vm = args["--scenario"] === "npm-vm-v1";
+  if (!vm && args["--scenario"] !== "npm-install-v2") throw new Error("Unsupported scenario");
+  if (vm && !["developer", "ci"].includes(args["--profile"])) throw new Error("Unsupported VM profile");
+  const probes = vm ? await import("./vm-probes.mjs") : null;
   if (!/^[a-f0-9]{64}$/.test(args["--expected-sha256"] || "")) throw new Error("Invalid expected digest");
   if (await sha256File(args["--artifact"]) !== args["--expected-sha256"]) throw new Error("Artifact digest mismatch");
 
@@ -305,13 +323,15 @@ async function main() {
   const manifest = JSON.parse(manifestBytes.toString("utf8"));
   const scripts = manifest.scripts && typeof manifest.scripts === "object" ? manifest.scripts : {};
   await fsp.mkdir(TRACES, { recursive: true, mode: 0o700 });
-  const canaries = await seedCanaries();
+  const canaries = vm ? probes.seedVmCanaries() : await seedCanaries();
   setPackageOwnership();
+  const vmEnv = vm ? probes.vmEnvironment(args["--profile"]) : null;
+  const dns = vm ? await probes.startDnsHoneypot() : null;
 
   const ran = [];
   for (const hook of INSTALL_HOOKS) {
     if (typeof scripts[hook] !== "string" || !scripts[hook].trim()) continue;
-    ran.push(runPhase(hook, ["/bin/sh", "-c", scripts[hook]]));
+    ran.push(runPhase(hook, ["/bin/sh", "-c", scripts[hook]], vmEnv));
   }
 
   const importRunner = `${WORK}/import-runner.mjs`;
@@ -329,12 +349,20 @@ async function main() {
     "if (pkg.type === 'module' || /\\.mjs$/i.test(entry)) await import(pathToFileURL(entry).href);",
     "else createRequire(import.meta.url)(entry);"
   ].join("\n"), { mode: 0o555 });
-  const importPhase = runPhase("import", ["node", importRunner]);
+  // The package owns node_modules/.bin, which is deliberately on lifecycle
+  // scripts' PATH. Never let it replace the trusted runtime for our import probe.
+  const importPhase = runPhase("import", [process.execPath, importRunner], vmEnv);
+
+  if (dns) {
+    dns.kill("SIGTERM");
+    await new Promise(resolve => dns.once("exit", resolve));
+  }
 
   const trace = await traceText();
-  let findings = analyzeTrace(trace, canaries);
+  const vmAnalysis = vm ? probes.analyzeVmTrace(trace, canaries) : null;
+  let findings = analyzeTrace(trace, vm ? [] : canaries).concat(vmAnalysis?.findings || [], executionFindings([...ran, importPhase]));
   const phaseCount = ran.length + 1;
-  const monitorComplete = [...ran, importPhase].every(outcome => outcome.monitorStarted) &&
+  const monitorComplete = (!vm || vmAnalysis.dnsComplete) && [...ran, importPhase].every(outcome => outcome.monitorStarted) &&
     trace.files >= phaseCount && trace.bytes > 0 && trace.truncated !== true;
   if (!monitorComplete) findings = findings.concat({
     severity: "medium",
@@ -349,13 +377,19 @@ async function main() {
     behavioral: {
       verdict,
       findings,
+      ...(vm ? { profile: args["--profile"], telemetry: vmAnalysis.telemetry } : {}),
       executed: { ran, importPhase },
       monitoring: { syscallTrace: monitorComplete, traceFiles: trace.files, traceBytes: trace.bytes, truncated: trace.truncated },
       limits: {
         internet: "disabled",
         phaseTimeoutSeconds: PHASE_TIMEOUT_SECONDS,
         phaseOutputBytes: MAX_PHASE_OUTPUT_BYTES,
-        traceBytes: MAX_TRACE_BYTES
+        traceBytes: MAX_TRACE_BYTES,
+        processes: 64,
+        openFiles: 128,
+        fileBytes: 8388608,
+        coreBytes: 0,
+        cpuSeconds: 12
       }
     }
   }));

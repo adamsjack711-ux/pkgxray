@@ -108,7 +108,7 @@ test("1.3 resolver fails closed when automatic execution is not authorized", asy
   assert.equal(executed, false);
 });
 
-test("1.3 resolver allows a fully covered, quiet install-hook-only package", async t => {
+test("1.3 resolver denies even a fully covered, quiet install-hook-only package", async t => {
   const { root, result } = await fixture();
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const out = await resolveGuardResult(result, {
@@ -116,9 +116,9 @@ test("1.3 resolver allows a fully covered, quiet install-hook-only package", asy
     backend: "test-remote-vm",
     runSandbox: async () => quietBehavior()
   });
-  assert.equal(out.decision, "allow");
+  assert.equal(out.decision, "deny");
   assert.equal(out.staticDecision, "review");
-  assert.equal(out.automaticResolution.code, "install-hook-resolved");
+  assert.equal(out.automaticResolution.code, "unresolved-static-risk");
   assert.equal(out.automaticResolution.sandbox.coverage.complete, true);
 });
 
@@ -244,4 +244,56 @@ test("resolve is a first-class CLI command with terminal-decision options", () =
   assert.equal(options.tlsMitm, true);
   assert.throws(() => parseArgs(["resolve", "./local-package"]), /exact npm package version/);
   assert.throws(() => parseArgs(["resolve", "npm:demo@latest"]), /exact npm package version/);
+});
+
+test("risk acceptance cannot authorize missing, truncated or invalid sandbox evidence", async t => {
+  const { root, result } = await fixture();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  result.assessment.engine = { buildId: "b".repeat(64) };
+  result.assessment.policySha256 = "c".repeat(64);
+  result.report.configEffects = { allowlisted: { pkg: "fixture@1.0.0", reason: "isolated build" } };
+  const valid = quietBehavior({
+    monitoring: { syscallTrace: true, truncated: false },
+    remoteEvidence: { authenticated: true, artifactSha256: "a".repeat(64),
+      scannerBuildId: "b".repeat(64), policySha256: "c".repeat(64),
+      scenarioVersion: "npm-install-v2", sandboxImage: "fixture-image" }
+  });
+  for (const change of [
+    { monitoring: undefined },
+    { monitoring: { syscallTrace: false, truncated: false } },
+    { monitoring: { syscallTrace: true, truncated: true } },
+    { verdict: "unknown" },
+    { findings: [{ severity: "high", category: "credential-access" }] },
+    { findings: [{ severity: "medium", category: "behavioral-monitor-unavailable" }] }
+  ]) {
+    const out = await resolveGuardResult(result, { allowExecution: true, backend: "cloudflare-sandbox",
+      runSandbox: async () => ({ ...valid, ...change }) });
+    assert.equal(out.decision, "deny", JSON.stringify(change));
+  }
+  const out = await resolveGuardResult(result, { allowExecution: true, backend: "cloudflare-sandbox",
+    runSandbox: async () => valid });
+  assert.equal(out.decision, "allow", "complete evidence still permits explicit risk acceptance");
+});
+
+test("local container approval requires matching artifact evidence and complete syscall monitoring", async t => {
+  const { root, result } = await fixture();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  result.assessment.engine = { buildId: "b".repeat(64) };
+  result.assessment.policySha256 = "c".repeat(64);
+  result.report.configEffects = { allowlisted: { pkg: "fixture@1.0.0", reason: "isolated build" } };
+  const valid = quietBehavior({ isolation: "local-container", monitoring: { syscallTrace: true, truncated: false },
+    localEvidence: { artifactSha256: "a".repeat(64), scannerBuildId: "b".repeat(64), policySha256: "c".repeat(64),
+      scenarioVersion: "npm-install-v2", sandboxImage: `sha256:${"d".repeat(64)}` } });
+  for (const change of [{ localEvidence: undefined },
+    { localEvidence: { ...valid.localEvidence, artifactSha256: "e".repeat(64) } },
+    { monitoring: undefined }, { monitoring: { syscallTrace: true, truncated: true } }]) {
+    const out = await resolveGuardResult(result, { allowExecution: true, backend: "local-container",
+      runSandbox: async () => ({ ...valid, ...change }) });
+    assert.equal(out.decision, "deny");
+  }
+  const out = await resolveGuardResult(result, { allowExecution: true, backend: "local-container", runSandbox: async () => valid });
+  assert.equal(out.decision, "allow");
+  delete result.report.configEffects;
+  const unaccepted = await resolveGuardResult(result, { allowExecution: true, backend: "local-container", runSandbox: async () => valid });
+  assert.equal(unaccepted.decision, "deny", "quiet local execution cannot clear a static review");
 });

@@ -5,7 +5,7 @@ RUN apt-get update \
     && useradd --uid 10001 --create-home --home-dir /home/pkgxray --shell /usr/sbin/nologin pkgxray \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=docker.io/cloudflare/sandbox:1.0.1@sha256:e796e813de8213fb062bba279ddeddbf61277389a2cc7b3e4620075a9188843b /usr/local/bin/sandbox-shim /usr/local/bin/sandbox-shim
+COPY --from=docker.io/cloudflare/sandbox:1.0.3@sha256:fc1740c3cba26461f0ab1771287c84018ab2cca43a70ebb823087c85d780aaec /usr/local/bin/sandbox-shim /usr/local/bin/sandbox-shim
 COPY container/runner.mjs /opt/pkgxray/runner.mjs
 
 RUN chmod 0555 /opt/pkgxray/runner.mjs /usr/local/bin/sandbox-shim \

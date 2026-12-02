@@ -6,7 +6,7 @@ const https = require("node:https");
 const { createUpstreamPolicy } = require("./cache-upstream-policy");
 
 const PROTOCOL = "pkgxray-resolver-v1";
-const DEFAULT_SCENARIO_VERSION = "npm-install-v1";
+const DEFAULT_SCENARIO_VERSION = "npm-install-v2";
 const DEFAULT_TIMEOUT_MS = 90_000;
 const MAX_ARTIFACT_BYTES = 64 * 1024 * 1024;
 const MAX_RESPONSE_BYTES = 1024 * 1024;

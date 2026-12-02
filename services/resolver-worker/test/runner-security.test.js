@@ -1,10 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseTarListingLine, runtimeEntryOf, validateTarListing } from "../container/runner.mjs";
+import { parseTarListingLine, runtimeEntryOf, validateTarListing, executionFindings, analyzeTrace } from "../container/runner.mjs";
 
 const file = (size, name = "package/index.js") =>
   `-rw-r--r-- 0/0 ${size} 2026-10-30 00:00:00 ${name}`;
 const dir = name => `drwxr-xr-x 0/0 0 2026-10-30 00:00:00 ${name}`;
+
+test("failed, timed out and unmonitored phases produce incomplete-execution findings", () => {
+  const complete = { hook: "postinstall", monitorStarted: true, exitCode: 0, timedOut: false };
+  assert.deepEqual(executionFindings([complete]), []);
+  for (const change of [{ exitCode: 137 }, { exitCode: 7 }, { timedOut: true }, { monitorStarted: false }]) {
+    const findings = executionFindings([{ ...complete, ...change }]);
+    assert.equal(findings[0].category, "behavioral-execution-incomplete");
+    assert.equal(findings[0].severity, "medium");
+  }
+});
+
+test("network findings cover TCP, UDP and IPv6 without substring-based loopback exclusions", () => {
+  for (const syscall of ["connect", "sendto", "sendmsg", "sendmmsg"]) {
+    for (const address of ['sin_addr=inet_addr("192.0.2.1")', 'sin_addr=inet_addr("100.0.0.0")',
+      'inet_pton(AF_INET6, "2001:db8::1", &sin6_addr)']) {
+      const findings = analyzeTrace({ text: `${syscall}(3, {sa_family=AF_INET6, ${address}}, 16) = -1 ENETUNREACH` }, []);
+      assert.equal(findings[0].category, "network-attempt");
+    }
+  }
+  assert.deepEqual(analyzeTrace({ text: 'connect(3, {sa_family=AF_INET, sin_addr=inet_addr("127.0.0.53")}, 16) = 0' }, []), []);
+});
 
 test("runner accepts a bounded archive containing only regular files and directories", () => {
   assert.deepEqual(parseTarListingLine(file(42)), {

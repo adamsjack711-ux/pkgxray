@@ -60,6 +60,11 @@ code does, before anything installs.
 
 ## Quick start
 
+**Trying the development checkout?** Run `node bin/audit.js setup` for guided
+CLI/MCP setup, an offline demo, and reversible client configuration. Run
+`node bin/audit.js doctor` to check the scanner and local MCP transport.
+These commands are not yet in the published npm release. See the [setup guide](docs/setup.md).
+
 **1. Scan a known-benign package** (no install of pkgxray needed):
 
 ```bash
@@ -116,6 +121,10 @@ that scan exits `2`.
 **4. Add it to your workflow** — [rechecks & CI](docs/reference.md#monitoring-pkgxray-recheck),
 [MCP](docs/mcp.md#the-pkgxray-mcp-server), [Hookshot install gate](examples/hookshot/).
 
+**Public MCP:** connect to `https://mcp.pkgxray.ca/mcp` using Streamable HTTP
+(no API key) for bounded source-evidence and npm advisory checks. The local MCP
+provides the full artifact-scanning tools. [Connection options and limits](docs/mcp.md#the-pkgxray-mcp-server).
+
 > **Two execution models.** Default `guard` and `audit` scans are **static**, so
 > package code is never executed. Three surfaces are different: listing an MCP
 > server's tools may spawn it, `mcp-proxy` runs it behind a gate, and the opt-in
@@ -162,7 +171,7 @@ behavior found in the shipped bytes.
 | Installation/proxy | Offline script-disabled lockfile installation, installed-file verification, or pull-through release of the exact approved snapshot | Direct registries, existing caches and other package managers require separate routing controls. |
 | MCP | Package-scan-first connect checks, manifest pins, bounded state, per-call verdicts, relist holds and model-visible result screening | Cross-call dataflow, unchanged-manifest implementation changes and opaque binary content remain outside complete coverage. |
 | Canary | Install and first-import behavior under mandatory filesystem/network confinement, decoys, egress capture and resource limits | Positive evidence can confirm malice; a quiet run can never clear a package. |
-| Automatic resolver (1.3 development) | Combines complete static, CVE and repository/provenance evidence with an exact-artifact sandbox run, then returns only ALLOW or DENY | The first allow rule is limited to install-hook-only reviews. Quiet behavior is supporting evidence, not proof of safety. |
+| Automatic resolver (1.3 development) | Combines static evidence with an exact-artifact sandbox run, then returns only ALLOW or DENY | Quiet execution never automatically clears a review. Exact-artifact owner risk acceptance remains explicit. |
 
 ## Verdicts
 
@@ -189,8 +198,17 @@ pkgxray audit requirements.txt [--deep]                # PyPI: also poetry.lock,
 pkgxray recheck package-lock.json                      # scheduled: non-zero only on a regression
 pkgxray canary npm:some-package@1.2.3 --yes-run-untrusted-code # disposable host only
 pkgxray resolve npm:some-package@1.2.3 --yes-run-untrusted-code # local 1.3 resolver; terminal ALLOW or DENY
+pkgxray resolve npm:some-package@1.2.3 --local-container --yes-run-untrusted-code # local Docker sandbox; build image first
 PKGXRAY_RESOLVER_URL=https://resolver.example/v1/resolve PKGXRAY_RESOLVER_TOKEN='<secret>' pkgxray resolve npm:some-package@1.2.3 # hosted disposable resolver
 ```
+
+The optional local container backend requires a running local Linux-container
+engine, such as Docker with Colima on macOS. From this repository, build its
+image once with `npm --prefix services/resolver-worker run build:local`.
+Package execution then stays on your machine with networking disabled and no
+Cloudflare account or subscription. Registry and vulnerability lookups still
+use the network during the static scan. See
+[local container setup and boundaries](docs/automatic-resolution.md#local-container-execution).
 
 `audit` checks resolved dependencies against OSV. `--deep` adds source scans for
 blocked dependencies; `--deep-all` requests source scans for all resolved dependencies.
@@ -247,9 +265,9 @@ guide, not a vendor-endorsed integration.
 - Canary runs only lifecycle hooks and first import without installing package
   dependencies. Dormant, sandbox-aware, delayed and interaction-gated payloads
   may remain quiet; run it only on disposable infrastructure.
-- Automatic resolution currently clears only install-hook-only reviews, and
-  only after source, CVE, repository/provenance, artifact identity and sandbox
-  coverage are complete. Every other unresolved category remains denied.
+- Automatic resolution keeps reviews denied even after quiet execution.
+  Explicit owner risk acceptance requires complete source, CVE,
+  repository/provenance, artifact identity and sandbox coverage.
 - MCP result screening is bounded and does not track information flow across
   multiple allowed calls. `mcp-proxy` wraps stdio children, not remote HTTP MCP
   servers, and does not interpret opaque binary media.

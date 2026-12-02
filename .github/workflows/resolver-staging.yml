@@ -1,0 +1,54 @@
+name: resolver staging security
+
+# Run only against the separately deployed staging Worker. This workflow does
+# not deploy code or expose staging credentials to pull-request triggers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resolver-staging-security
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: resolver-staging
+    defaults:
+      run:
+        working-directory: services/resolver-worker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+      - name: Prepare staging-only credential
+        env:
+          STAGING_TOKEN: ${{ secrets.PKGXRAY_STAGING_TOKEN }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const token = process.env.STAGING_TOKEN;
+          if (!token || Buffer.byteLength(token) < 32) throw Error('Configure PKGXRAY_STAGING_TOKEN in the resolver-staging environment');
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'pkgxray-staging-token'), token, { mode: 0o600, flag: 'wx' });
+          NODE
+      - name: Verify the live staging sandbox
+        env:
+          PKGXRAY_STAGING_TOKEN_FILE: ${{ runner.temp }}/pkgxray-staging-token
+        run: npm run test:staging
+      - name: Remove local credential
+        if: always()
+        run: node -e "require('node:fs').rmSync(require('node:path').join(process.env.RUNNER_TEMP, 'pkgxray-staging-token'), { force:true })"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: resolver-staging-results
+          path: services/resolver-worker/staging-results.json
+          if-no-files-found: warn
+          retention-days: 14

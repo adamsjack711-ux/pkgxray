@@ -25,7 +25,7 @@ function requestValue(overrides = {}) {
     artifactSha256: "a".repeat(64),
     scannerBuildId: "b".repeat(64),
     policySha256: "c".repeat(64),
-    scenarioVersion: "npm-install-v1",
+    scenarioVersion: "npm-install-v2",
     ...overrides
   };
 }

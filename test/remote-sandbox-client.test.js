@@ -52,7 +52,7 @@ function payloadFor(request, overrides = {}) {
       artifactSha256: request.headers.get("x-pkgxray-artifact-sha256"),
       scannerBuildId: BUILD,
       policySha256: POLICY,
-      scenarioVersion: "npm-install-v1",
+      scenarioVersion: "npm-install-v2",
       sandboxImage: "pkgxray-resolver@sha256:fixture"
     },
     behavioral: {

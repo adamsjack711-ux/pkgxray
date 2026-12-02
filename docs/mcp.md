@@ -14,6 +14,16 @@ directions:
 
 ## The pkgxray MCP server
 
+The public hosted endpoint is `https://mcp.pkgxray.ca/mcp` (Streamable HTTP;
+no API key). Add it as a remote MCP server in your client. It offers bounded
+source-evidence analysis and npm metadata/OSV checks. It does not expose local
+files, complete artifact scans, installation approval, or VM execution. Source
+you submit is processed on Cloudflare; do not submit secrets. See the
+[hosted service guide](../services/public-mcp/README.md) for limits and privacy.
+
+For the full local MCP, use the configuration below. The official Registry
+descriptor advertises both the hosted URL and the local npm package.
+
 Use an exact npm version from any MCP-capable agent:
 
 ```json

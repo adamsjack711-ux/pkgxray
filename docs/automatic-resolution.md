@@ -32,8 +32,73 @@ The token is accepted only through the environment, never a command-line flag,
 and is not passed to package code. Configuring the authenticated remote backend
 is the execution authorization; `--yes-run-untrusted-code` remains unnecessary
 there. The resolver never silently falls back from remote to local execution.
-If either sandbox is missing, fails to start, times out, or provides incomplete
+If the selected sandbox is missing, fails to start, times out, or provides incomplete
 coverage, the result is `DENY`.
+
+## Local container execution
+
+The container scenario can run entirely on your own Docker engine. It needs no
+Cloudflare account, remote resolver, subscription, or Cloudflare SDK. A local
+Linux-container engine must already be running; on macOS this can be Colima.
+From the repository root:
+
+```sh
+npm --prefix services/resolver-worker run build:local
+npm --prefix services/resolver-worker run test:local
+node bin/audit.js resolve npm:package@1.2.3 --local-container --yes-run-untrusted-code
+```
+
+The image build downloads its pinned Node base and Debian system packages.
+Subsequent execution uses the already-built `pkgxray-sandbox:local` image without
+pulling images. Rebuild and rerun the local tests after runner or image changes.
+The equivalent Docker build is:
+
+```sh
+docker build -f services/resolver-worker/Dockerfile.local -t pkgxray-sandbox:local services/resolver-worker
+```
+
+`--local-container` overrides `PKGXRAY_RESOLVER_URL` and never uploads the
+artifact to a hosted resolver. It cannot be combined with `--resolver-url`,
+`--tls-mitm`, or `--keep-sandbox`. Local execution still requires
+`--yes-run-untrusted-code` or `PKGXRAY_ALLOW_EXECUTION=1`. Without this flag,
+the existing local OS backend remains the default when no remote URL is set.
+There is no automatic fallback between backends.
+
+The local backend copies and verifies the exact artifact in a private temporary
+directory, pins the image by its immutable local ID, and starts a fresh
+container with:
+
+- no network, published ports, host directories, or Docker socket; only the
+  copied archive is bind-mounted, read-only;
+- a read-only root filesystem and bounded temporary filesystems;
+- Docker's seccomp protection, no new privileges, and restricted capabilities;
+- a 256 MiB memory limit, one CPU, and 128 total processes, plus the runner's
+  tighter per-user process/file limits and phase deadlines;
+- package code running as an unprivileged user, separate from the root-owned
+  monitor and evidence files; and
+- a hard container scenario deadline and removal on completion, failure, or
+  client timeout. Failed cleanup denies resolution and reports the container
+  name for manual removal.
+
+The client refuses TCP/SSH Docker contexts and engines without Linux seccomp,
+memory limits, or process limits. It inspects the container's applied settings
+before starting package code. Copied archives are removed after the run. An
+uncatchable host crash can interrupt cleanup; the in-container deadline still
+bounds execution while the engine is running, but stopped containers may need
+manual removal.
+
+This trusts your Docker daemon and locally built image. On Linux, containers
+share the host kernel; on macOS the Linux container runs in the engine's VM.
+Neither arrangement proves protection against a kernel or engine vulnerability.
+Use a dedicated disposable VM for high-risk samples and keep the engine patched.
+Quiet execution still cannot clear an unresolved static review. Local evidence
+must match the artifact, scanner, policy, scenario and image, and syscall
+monitoring must be complete before explicit risk acceptance can apply.
+
+Execution is local, but normal package acquisition, OSV checks and repository
+checks can still contact their respective services. Supplying `--archive` with
+its `--integrity` avoids downloading the package; disabling online checks leaves
+documented coverage gaps and does not authorize an incomplete review.
 
 ## Hosted execution boundary
 
@@ -67,29 +132,15 @@ credentials, or arbitrary host environment variables. A blocked network attempt,
 decoy credential read, write outside the workspace, missing syscall monitor, or
 incomplete phase prevents an automatic allow.
 
-## First resolution rule
+## Quiet execution remains denied
 
-The initial 1.3 rule resolves the narrowest common case: a package whose only
-review-grade finding is the existence of an npm install hook. It may become
-`ALLOW` only when all of the following are true:
-
-- source and vulnerability checks completed;
-- the published artifact was compared with its declared repository, or its
-  build provenance was cryptographically verified;
-- the artifact has a SHA-256 identity;
-- no mandatory static-analysis gap remains;
-- every declared install lifecycle hook completed in a qualified sandbox;
-- the public import phase completed;
-- filesystem, network and resource confinement were active; and
-- no behavioral finding or egress was observed.
-
-This is a policy decision over combined static and behavioral evidence. The
-sandbox result itself remains `not-observed`, never `safe`: quiet execution is
-not proof that sandbox-aware malware is harmless.
-
-All other unresolved categories currently terminate at `DENY`. They will move
-to category-specific resolvers rather than being blanket-cleared by a quiet
-sandbox.
+Automatic clearance of install-hook reviews is disabled. Every unresolved
+static review terminates at `DENY` after detonation unless the owner explicitly
+accepts the exact artifact risk as described below. A quiet run cannot establish
+equivalence with npm lifecycle execution or exclude dormant behavior. The
+runner uses a reduced environment and does not install dependencies; its result
+remains supporting evidence, never a proof of safety. This restriction applies
+to both local and hosted backends.
 
 ## Accepted risk
 

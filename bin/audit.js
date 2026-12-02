@@ -13,6 +13,8 @@ const { runMcpProxy } = require("../src/mcp-proxy");
 const { runCanarySandbox } = require("../src/sandbox");
 const { resolveGuardResult } = require("../src/automatic-resolution");
 const { createRemoteSandboxRunner } = require("../src/remote-sandbox-client");
+const { createLocalContainerRunner } = require("../src/local-container-sandbox");
+const { scanInVm, exactVmReference } = require("../src/vm-scan");
 const cfg = require("../src/config");
 const { version: PACKAGE_VERSION } = require("../package.json");
 
@@ -33,6 +35,10 @@ function printUsage() {
       "Usage: pkgxray <command> [options]",
       "",
       "Try it offline:",
+      "  pkgxray setup                # guided setup, demo and optional reversible MCP configuration",
+      "  pkgxray doctor [--format json] # read-only scanner and local MCP checks",
+      "  pkgxray setup --undo --client <cursor|vscode|claude|claude-code> [--project <dir>]",
+      "  pkgxray setup --mode <cli|mcp|both> --client <cursor|vscode|claude|claude-code|manual> --connection <local|hosted> --project <dir> [--dry-run|--yes]",
       "  pkgxray demo [--format json]  # explain SAFE, REVIEW and BLOCK using bundled inert examples; exits 0",
       "",
       "Common commands — vet before you install or connect:",
@@ -43,10 +49,11 @@ function printUsage() {
       "                     # --no-vulnerability-check skips the OSV lookup entirely (offline / air-gapped use).",
       "                     #   If OSV is merely unreachable you don't need this: the static scan still runs and",
       "                     #   the report cites the missing CVE check.",
-      "  pkgxray resolve npm:<name>@<exact-version> [--resolver-url https://host/v1/resolve] [--yes-run-untrusted-code] [--timeout ms] [--tls-mitm]",
+      "  pkgxray resolve npm:<name>@<exact-version> [--local-container | --resolver-url https://host/v1/resolve] [--yes-run-untrusted-code] [--timeout ms] [--tls-mitm]",
       "                     # 1.3 automatic pipeline: static REVIEW triggers sandbox execution, then returns only ALLOW or DENY.",
       "                     # A configured remote resolver is disposable and automatic; local execution requires explicit acknowledgement.",
       "                     # Set PKGXRAY_RESOLVER_TOKEN in the environment; tokens are never accepted as CLI arguments or sent to package code.",
+      "                     # --local-container uses a disposable local Docker sandbox with no network; requires a prebuilt image and explicit execution acknowledgement.",
       "  pkgxray install [project-dir] [--format json]  # install approved npm lockfile archives offline; lifecycle scripts disabled",
       "  pkgxray audit <package-lock.json|yarn.lock|pnpm-lock.yaml|package.json> [--deep|--deep-all]  # OSV; --deep scans blocked deps, --deep-all scans all resolved deps",
       "  pkgxray mcp [flags] <https-url | command [args...]>                       # enumerate an MCP server's tool manifest (read-only handshake)",
@@ -65,6 +72,9 @@ function printUsage() {
       "  pkgxray --file evidence.json --format markdown",
       "",
       "Advanced:",
+      "  pkgxray vm-setup                       # build trusted VM assets locally; requires Docker for setup and QEMU for scans",
+      "  pkgxray vm-scan npm:<name>@<exact-version> --yes-run-untrusted-code [--vm-profile developer|ci] [--format json]",
+      "                     # fresh hardware-accelerated VM; no network device or host mounts; evidence only, never installation approval.",
       "  pkgxray canary <ref> --yes-run-untrusted-code [--timeout ms] [--keep-sandbox] [--require-sandbox] [--tls-mitm] [--no-import-phase]",
       "                     # OPT-IN: EXECUTES untrusted package code (install + import) inside the sandbox — the one path that",
       "                     # runs the package. Decoy-credential HOME behind a capture proxy that never forwards egress; confirms",
@@ -93,6 +103,7 @@ function printUsage() {
 }
 
 function parseArgs(argv) {
+  if (argv[0] === "setup" || argv[0] === "doctor") return require("../src/setup").parseSetupArgs(argv);
   const options = { command: "audit", format: "markdown", file: null };
   if (argv[0] === "demo") {
     options.command = "demo";
@@ -124,6 +135,14 @@ function parseArgs(argv) {
   } else if (argv[0] === "serve-mcp") {
     options.command = "serveMcp";
     argv = argv.slice(1);
+  } else if (argv[0] === "vm-setup") {
+    if (argv.length !== 1) throw new Error("vm-setup takes no arguments");
+    options.command = "vm-setup";
+    argv = [];
+  } else if (argv[0] === "vm-scan") {
+    options.command = "vm-scan";
+    options.reference = argv[1];
+    argv = argv.slice(2);
   } else if (argv[0] === "guard") {
     options.command = "guard";
     options.reference = argv[1];
@@ -292,6 +311,12 @@ function parseArgs(argv) {
       options.scanDependencies = true;
     } else if (arg === "--yes-run-untrusted-code") {
       options.allowExecution = true;
+    } else if (arg === "--vm-profile") {
+      if (options.command !== "vm-scan" || !["developer", "ci"].includes(argv[i + 1])) throw new Error("--vm-profile requires vm-scan and developer or ci");
+      options.vmProfile = argv[++i];
+    } else if (arg === "--local-container") {
+      if (options.command !== "resolve") throw new Error("--local-container is only valid with resolve");
+      options.localContainer = true;
     } else if (arg === "--resolver-url") {
       if (options.command !== "resolve") throw new Error("--resolver-url is only valid with resolve");
       options.resolverUrl = argv[++i];
@@ -350,7 +375,16 @@ function parseArgs(argv) {
   if (!["json", "markdown"].includes(options.format)) {
     throw new Error("--format must be json or markdown");
   }
+  if (options.command === "vm-scan") {
+    exactVmReference(options.reference);
+    if (options.keepSandbox || options.tlsMitm || options.promoteTo || options.importPhase === false || options.policy || options.force) {
+      throw new Error("vm-scan uses a fixed disposable scenario and cannot promote packages or accept policy overrides");
+    }
+  }
   if (options.command === "resolve" && options.reference) {
+    if (options.localContainer && (options.resolverUrl || options.keepSandbox || options.tlsMitm)) {
+      throw new Error("--local-container cannot be combined with --resolver-url, --keep-sandbox or --tls-mitm");
+    }
     const parsed = parseReference(options.reference);
     const identity = parsed.type === "npm" ? parseNpmSpecifier(parsed.specifier) : null;
     if (!identity?.version || !/^\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$/.test(identity.version)) {
@@ -395,6 +429,29 @@ async function main() {
   }
   if (options.help) {
     printUsage();
+    return;
+  }
+  if (options.command === "setup" || options.command === "doctor") {
+    const { runSetup, doctor, renderSetup } = require("../src/setup");
+    const result = await (options.command === "doctor" ? doctor(options) : runSetup(options));
+    process.stdout.write(`${options.format === "json" ? JSON.stringify(result, null, 2) : renderSetup(result)}\n`);
+    if (result.ok === false || result.status === "failed") process.exitCode = 1;
+    return;
+  }
+  if (options.command === "vm-setup") {
+    await require("../services/local-vm/build.cjs").buildVm();
+    return;
+  }
+  if (options.command === "vm-scan") {
+    const result = await scanInVm(options.reference, {
+      ...options, profile: options.vmProfile,
+      allowExecution: options.allowExecution === true || process.env.PKGXRAY_ALLOW_EXECUTION === "1"
+    });
+    if (options.format === "json") process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+    else process.stdout.write(`VM scan: ${result.verdict.toUpperCase()}\n${result.summary}\n` +
+      `${result.behavioral.findings.map(f => `${f.severity}: ${f.category}${f.target ? ` — ${sanitizeForTerminal(f.target)}` : ""}`).join("\n")}\n` +
+      `Timing: ${JSON.stringify(result.behavioral.timings)}\n`);
+    process.exitCode = result.verdict === "block" ? 2 : 3;
     return;
   }
   if (options.command === "demo") {
@@ -499,7 +556,8 @@ async function main() {
 
   if (options.command === "resolve") {
     if (!options.reference) throw new Error("resolve requires a package reference");
-    const resolverUrl = options.resolverUrl || process.env.PKGXRAY_RESOLVER_URL || null;
+    // Explicit local selection overrides hosted resolver environment settings.
+    const resolverUrl = options.localContainer ? null : options.resolverUrl || process.env.PKGXRAY_RESOLVER_URL || null;
     if (resolverUrl && options.tlsMitm) throw new Error("--tls-mitm applies to the local sandbox only");
     if (resolverUrl && options.keepSandbox) throw new Error("--keep-sandbox applies to the local sandbox only");
     const allowExecution = Boolean(resolverUrl) || options.allowExecution === true || process.env.PKGXRAY_ALLOW_EXECUTION === "1";
@@ -508,6 +566,7 @@ async function main() {
       token: process.env.PKGXRAY_RESOLVER_TOKEN,
       timeoutMs: options.timeoutMs
     }) : null;
+    const containerRunner = options.localContainer ? createLocalContainerRunner() : null;
     let staged;
     let resolved;
     try {
@@ -519,8 +578,8 @@ async function main() {
       });
       resolved = await resolveGuardResult(staged, {
         allowExecution,
-        backend: remoteRunner ? "cloudflare-sandbox" : "local-os",
-        runSandbox: remoteRunner || undefined,
+        backend: containerRunner ? "local-container" : remoteRunner ? "cloudflare-sandbox" : "local-os",
+        runSandbox: containerRunner || remoteRunner || undefined,
         timeoutMs: options.timeoutMs,
         keepSandbox: options.keepSandbox,
         tlsMitm: options.tlsMitm

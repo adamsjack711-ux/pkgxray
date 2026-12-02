@@ -4,11 +4,9 @@
 //
 // Static REVIEW is an internal escalation state here, never the result exposed
 // by this pipeline. A review is routed through a qualified sandbox and then a
-// deterministic policy returns ALLOW or DENY. The behavioral result remains
-// asymmetric evidence: a quiet run is not renamed "safe". Policy may accept a
-// narrowly-scoped capability only when the static scan is complete and the
-// sandbox demonstrably exercised that capability without observing anything
-// outside the accepted boundary.
+// deterministic policy returns ALLOW or DENY. Quiet execution never clears a
+// review automatically. Only explicit, exact-artifact owner risk acceptance
+// may authorize a reviewed artifact after complete static and sandbox checks.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -16,7 +14,6 @@ const { runCanarySandbox } = require("./sandbox");
 const { DEFAULT_SCENARIO_VERSION } = require("./remote-sandbox-client");
 
 const INSTALL_HOOKS = Object.freeze(["preinstall", "install", "postinstall"]);
-const FIRST_AUTO_RESOLVABLE_CATEGORIES = Object.freeze(new Set(["install-hook"]));
 
 function staticDecisionOf(result) {
   // Use the unmodified evidence verdict when available. A pinned allow is an
@@ -55,6 +52,14 @@ function outcomeCompleted(outcome) {
 }
 
 function remoteEvidenceComplete(behavioral, expected = {}) {
+  if (expected.backend === "local-container") {
+    const evidence = behavioral?.localEvidence;
+    return evidence?.artifactSha256 === expected.artifactSha256 &&
+      evidence?.scannerBuildId === expected.scannerBuildId &&
+      evidence?.policySha256 === expected.policySha256 &&
+      evidence?.scenarioVersion === expected.scenarioVersion &&
+      /^sha256:[a-f0-9]{64}$/.test(evidence?.sandboxImage || "");
+  }
   if (expected.backend !== "cloudflare-sandbox") return true;
   const evidence = behavioral?.remoteEvidence;
   return evidence?.authenticated === true &&
@@ -72,15 +77,26 @@ function sandboxCoverage(behavioral, stagedPath, expected = {}) {
   const install = hooks.length > 0 && hooks.every(hook => outcomeCompleted(byHook.get(hook)));
   const imported = behavioral?.executed?.importPhase;
   const importSurface = Boolean(imported?.attempted) && outcomeCompleted(imported);
-  const isolation = ["sandbox-exec", "bwrap+netns", "remote-vm"].includes(behavioral?.isolation) &&
+  const isolation = (["sandbox-exec", "bwrap+netns", "remote-vm"].includes(behavioral?.isolation) ||
+    (expected.backend === "local-container" && behavioral?.isolation === "local-container")) &&
     behavioral?.netConfined === true && behavioral?.resourceLimited === true;
   const evidenceBinding = remoteEvidenceComplete(behavioral, expected);
+  const findings = behavioral?.findings;
+  const validEvidence = ["block", "review", "not-observed"].includes(behavioral?.verdict) &&
+    Array.isArray(findings) && findings.every(finding => finding &&
+      ["info", "low", "medium", "high"].includes(finding.severity) && typeof finding.category === "string");
+  const monitoring = validEvidence &&
+    !findings.some(finding => finding.category === "behavioral-monitor-unavailable") &&
+    (!["cloudflare-sandbox", "local-container"].includes(expected.backend) ||
+      (behavioral?.monitoring?.syscallTrace === true && behavioral?.monitoring?.truncated === false));
   return {
     isolation,
     install,
     import: importSurface,
     evidenceBinding,
-    complete: isolation && install && importSurface && evidenceBinding,
+    monitoring,
+    validEvidence,
+    complete: isolation && install && importSurface && evidenceBinding && monitoring,
     lifecycleHooks: hooks,
     completedLifecycleHooks: hooks.filter(hook => outcomeCompleted(byHook.get(hook)))
   };
@@ -178,18 +194,6 @@ function directResolution(result) {
   return null;
 }
 
-function canAcceptQuietInstallHook(result, behavioral, coverage) {
-  const categories = activeRiskCategories(result);
-  const mandatory = result?.assessment?.authorization?.mandatoryHoldReasons || [];
-  return categories.length > 0 &&
-    categories.every(category => FIRST_AUTO_RESOLVABLE_CATEGORIES.has(category)) &&
-    mandatory.length === 0 &&
-    staticCoverageComplete(result) &&
-    coverage.complete === true &&
-    behavioral?.verdict === "not-observed" &&
-    (behavioral?.findings || []).length === 0;
-}
-
 async function resolveGuardResult(result, options = {}) {
   const direct = directResolution(result);
   if (direct) return direct;
@@ -253,15 +257,12 @@ async function resolveGuardResult(result, options = {}) {
   };
 
   let assessmentCode;
-  if (behavioral.verdict === "block") {
+  const hardBehavior = behavioral?.verdict === "block" ||
+    (Array.isArray(behavioral?.findings) && behavioral.findings.some(finding => finding?.severity === "high"));
+  if (hardBehavior) {
     assessmentCode = "sandbox-confirmed-malicious-behavior";
-  } else if (behavioral.verdict === "review") {
+  } else if (behavioral?.verdict === "review") {
     assessmentCode = "sandbox-observed-undeclared-behavior";
-  } else if (canAcceptQuietInstallHook(result, behavioral, coverage)) {
-    return terminal(result, "allow", "install-hook-resolved", {
-      sandbox,
-      authorization: { basis: "automatic-policy" }
-    });
   } else {
     assessmentCode = coverage.complete ? "unresolved-static-risk" : "sandbox-coverage-incomplete";
   }
@@ -269,7 +270,7 @@ async function resolveGuardResult(result, options = {}) {
   // The owner remains in control. A reviewed, exact-artifact allow entry with
   // a written reason may authorize use after detonation, even when the security
   // assessment remains DENY. Keep those two facts separate and conspicuous.
-  if (acceptedRisk && staticDecisionOf(result) === "review" && behavioral.verdict !== "block" &&
+  if (acceptedRisk && staticDecisionOf(result) === "review" && !hardBehavior &&
       coverage.complete === true && evidenceCoverage(result).complete === true) {
     return terminal(result, "allow", "risk-accepted-after-sandbox", {
       sandbox,
@@ -290,7 +291,5 @@ module.exports = {
   repositoryCoverage,
   evidenceCoverage,
   remoteEvidenceComplete,
-  canAcceptQuietInstallHook,
-  explicitRiskAcceptance,
-  FIRST_AUTO_RESOLVABLE_CATEGORIES
+  explicitRiskAcceptance
 };

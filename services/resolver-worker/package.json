@@ -10,15 +10,20 @@
     "check": "npm run test && npm run types && npm run dry-run",
     "test": "node --test test/*.test.js",
     "test:container": "node test/container-smoke.mjs",
+    "build:local": "docker build -f Dockerfile.local -t pkgxray-sandbox:local .",
+    "test:local": "node test/local-container-smoke.mjs",
+    "test:staging": "node test/staging-smoke.mjs",
+    "dry-run:staging": "wrangler deploy --env staging --dry-run --outdir dist/staging",
+    "deploy:staging": "wrangler deploy --env staging",
     "types": "wrangler types",
     "dry-run": "wrangler deploy --dry-run --outdir dist",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@cloudflare/sandbox": "1.0.1"
+    "@cloudflare/sandbox": "1.0.3"
   },
   "devDependencies": {
-    "wrangler": "4.150.0"
+    "wrangler": "4.159.0"
   }
 }

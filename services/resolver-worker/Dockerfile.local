@@ -1,0 +1,13 @@
+FROM node:24-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends coreutils passwd strace tar util-linux \
+    && useradd --uid 10001 --create-home --home-dir /home/pkgxray --shell /usr/sbin/nologin pkgxray \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY container/runner.mjs /opt/pkgxray/runner.mjs
+RUN chmod 0555 /opt/pkgxray/runner.mjs \
+    && mkdir -p /work \
+    && chmod 0755 /work
+LABEL org.pkgxray.scenario="npm-install-v2"
+ENTRYPOINT ["node", "/opt/pkgxray/runner.mjs"]
