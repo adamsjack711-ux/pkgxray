@@ -139,6 +139,29 @@ test("Python artifact hold survives bundled npm manifest and normally skipped di
 });
 
 
+test("equivalent PEP 440 spellings resolve one wheel; a different version is still rejected", async t => {
+  const f = await fixture(t, []);
+  const run = (reference, metadataVersion, registryVersion) => {
+    const bytes = wheel([{ name: "wheel_demo/__init__.py", content: "VALUE = 1\n" }], "wheel_demo", metadataVersion);
+    fs.writeFileSync(f.archive, bytes);
+    f.metadata.info.version = registryVersion;
+    f.metadata.urls[0].filename = `wheel_demo-${registryVersion}-py3-none-any.whl`;
+    f.metadata.urls[0].digests.sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+    fs.writeFileSync(f.meta, JSON.stringify(f.metadata));
+    const result = spawnSync(process.execPath, ["--require", f.preload, path.resolve(__dirname, "../bin/audit.js"), "guard", reference,
+      "--no-github", "--pypi-artifact", "wheel", "--quarantine-root", path.join(f.root, "quarantine"), "--format", "json"],
+      { env: f.env, cwd: f.root, encoding: "utf8", timeout: 15000 });
+    assert.ok(result.stdout, result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const spelled = run("pypi:wheel-demo@1.0.0-rc1", "1.0.0rc1", "1.0.0rc1");
+  assert.ok(!/identity/.test(spelled.scanError || ""), `equivalent spelling must not fail identity: ${spelled.scanError}`);
+  assert.ok(Object.keys(spelled.sourceFiles || {}).some(file => file.endsWith("wheel_demo/__init__.py")), "the wheel must actually be scanned");
+  const different = run("pypi:wheel-demo@1.0.0rc1", "1.0.0rc2", "1.0.0rc1");
+  assert.equal(different.decision, "review");
+  assert.match(different.scanError, /identity/);
+});
+
 test("wheel identities reject mixed-case duplicates and folded email headers", async t => {
   for (const [metadata, wheelHeader] of [
     ["name:wrong\nName: wheel_demo\nVersion: 1.0.0", "Wheel-Version: 1.0"],

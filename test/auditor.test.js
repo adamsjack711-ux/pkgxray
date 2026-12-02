@@ -417,6 +417,19 @@ test("hidden-unicode: bidi-override control in source is review", () => {
   );
 });
 
+// XML is documentation-like (no code heuristics) but still machine-read data:
+// a bidi control smuggled into it must still surface, while plain XML stays clean.
+test("hidden-unicode: a bidi control in an .xml file is still review", () => {
+  const manifest = JSON.stringify({ name: "xml-bidi", repository: "https://github.com/example/x" });
+  const flagged = auditEvidence({ packageName: "xml-bidi", sourceFiles: { "package.json": manifest,
+    "data/config.xml": "<config><role>user\u202e</role></config>\n" } });
+  assert.ok(flagged.findings.some((f) => f.category === "hidden-unicode" && f.file === "data/config.xml"),
+    "bidi control in XML must raise a hidden-unicode finding");
+  const clean = auditEvidence({ packageName: "xml-bidi", sourceFiles: { "package.json": manifest,
+    "data/config.xml": "<config><token>process.env.SECRET</token><url>https://example.com</url></config>\n" } });
+  assert.ok(!clean.findings.some((f) => f.file === "data/config.xml"), "plain XML must not trip code heuristics");
+});
+
 // #8 — a zero-width character hidden inside an identifier is review.
 test("hidden-unicode: zero-width char inside an identifier is review", () => {
   const report = auditEvidence({

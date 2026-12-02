@@ -12182,8 +12182,12 @@ function scanFiles(files, evidence, surface, findings, parse, textOnlySourceFile
     // still catch a payload smuggled into a `.py` module or any other source.
     inspectInjectionAttempt(scan, findings);
     inspectConcealedInjection(scan, findings);
-    if (inertDocument) continue;
+    // XML/XSD is treated as documentation so code heuristics don't misfire
+    // on it, but unlike prose it is machine-read data: a bidi or zero-width
+    // payload there is still worth surfacing, so hidden-unicode keeps running.
+    if (inertDocument && !/\.(?:xml|xsd)$/i.test(file.path)) continue;
     inspectHiddenUnicode(scan, findings);
+    if (inertDocument) continue;
     if (textOnlySourceFiles.has(file.path)) continue;
     if (/\.(?:py|pth|start)$/i.test(file.path) && !/(?:^|\/)setup\.py$/.test(file.path)) {
       const python = inspectPythonBehavior(file.path, scan.content); findings.push(...python.findings);

@@ -922,10 +922,13 @@ async function resolvePyPIPackage(specifier, options) {
   }
 
   const info = (json && json.info) || {};
-  const resolvedVersion = version || info.version || null;
-  if ((info.name && require("./lockfile").normalizePypiName(info.name) !== name) || (version && info.version && info.version !== version)) {
+  const { samePep440Version } = require("./pep440");
+  if ((info.name && require("./lockfile").normalizePypiName(info.name) !== name) || (version && info.version && !samePep440Version(info.version, version))) {
     throw new Error("PyPI metadata identity does not match requested name/version");
   }
+  // Equivalent PEP 440 spellings (`2.0.0-rc1` vs `2.0.0rc1`) are one release;
+  // continue with PyPI's own spelling so release-file and METADATA lookups match.
+  const resolvedVersion = info.version || version || null;
   const evidenceMeta = pypi.pypiMetadataForEvidence(json);
   const file = pypi.releaseFileForVersion(json, resolvedVersion, options.pypiArtifact);
 
@@ -1122,7 +1125,7 @@ async function verifyWheelIdentity(resolved, stagedPath) {
   };
   const names = values(header, "Name"), versions = values(header, "Version");
   const normalize = require("./lockfile").normalizePypiName;
-  if (names.length !== 1 || versions.length !== 1 || normalize(names[0]) !== normalize(resolved.packageName) || versions[0] !== resolved.version) {
+  if (names.length !== 1 || versions.length !== 1 || normalize(names[0]) !== normalize(resolved.packageName) || !require("./pep440").samePep440Version(versions[0], resolved.version)) {
     throw new Error("Wheel metadata identity does not match requested name/version");
   }
   const wheel = await safeReadFile(path.join(root, "WHEEL"));

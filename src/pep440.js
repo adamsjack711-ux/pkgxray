@@ -198,4 +198,28 @@ function newerPypiCandidates(pinned, versions) {
   return { latest, latestInMajor };
 }
 
-module.exports = { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates };
+// Canonical PEP 440 spelling (as `packaging` normalizes it), or null when the
+// string is not a PEP 440 version. Release segments keep their length (1.0 and
+// 1.0.0 stay distinct release strings), so this is an identity check for one
+// version written two ways (`2.0.0-rc1` / `2.0.0rc1`, `1.0-1` / `1.0.post1`),
+// not an ordering comparison.
+function canonicalPep440(version) {
+  const p = parsePep440(version);
+  if (!p) return null;
+  let out = `${p.epoch ? `${p.epoch}!` : ""}${p.release.join(".")}`;
+  if (p.pre) out += `${p.pre[0]}${p.pre[1]}`;
+  if (p.post !== null) out += `.post${p.post}`;
+  if (p.dev !== null) out += `.dev${p.dev}`;
+  if (p.local) out += `+${p.local.toLowerCase().replace(/[-_]/g, ".")}`;
+  return out;
+}
+
+// True when two strings name the same PEP 440 version. Unparseable strings
+// only match themselves exactly.
+function samePep440Version(a, b) {
+  if (a === b) return true;
+  const ca = canonicalPep440(a);
+  return ca !== null && ca === canonicalPep440(b);
+}
+
+module.exports = { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates, canonicalPep440, samePep440Version };

@@ -7,7 +7,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates } = require("../src/pep440");
+const { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates, canonicalPep440, samePep440Version } = require("../src/pep440");
 
 test("parses the core release + epoch", () => {
   assert.deepEqual(parsePep440("2.31.0").release, [2, 31, 0]);
@@ -122,4 +122,15 @@ test("newerPypiCandidates respects epochs when grouping latestInMajor", () => {
   const picked = newerPypiCandidates("1.0.0", ["1.0.0", "1.4.0", "1!1.0.0"]);
   assert.equal(picked.latest, "1!1.0.0", "the epoch-1 release is newest overall");
   assert.equal(picked.latestInMajor, "1.4.0", "in-major stays within the pinned epoch+major");
+});
+
+test("canonicalPep440 normalizes equivalent spellings and keeps distinct versions distinct", () => {
+  for (const [input, canonical] of [["2.0.0-rc1", "2.0.0rc1"], ["2.0.0.RC1", "2.0.0rc1"], ["1.0-1", "1.0.post1"],
+    ["1.0.post1", "1.0.post1"], ["v1.0", "1.0"], ["1.0alpha2", "1.0a2"], ["1!2.0", "1!2.0"], ["1.0.dev", "1.0.dev0"],
+    ["1.0+Ubuntu-1", "1.0+ubuntu.1"], ["01.02", "1.2"]]) assert.equal(canonicalPep440(input), canonical, input);
+  assert.equal(canonicalPep440("not a version"), null);
+  assert.ok(samePep440Version("2.0.0-rc1", "2.0.0rc1"));
+  assert.ok(!samePep440Version("1.0", "1.0.0"), "release length is part of the published identity");
+  assert.ok(!samePep440Version("1.0rc1", "1.0rc2"));
+  assert.ok(!samePep440Version("weird", "WEIRD"), "unparseable strings only match exactly");
 });
