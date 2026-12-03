@@ -1,0 +1,25 @@
+{
+ "schemaVersion":1,"purpose":"FROZEN_BEFORE_PEER_FIX_MAP_AND_CALLABLE_ADVERSARIAL_VARIANTS","baselineCommit":"41802445ba96443267f4c59bc17fb17df8a20db7","packageCodeExecuted":false,"networkExpected":0,
+ "cases":[
+ {"id":"MP01","expected":"credential-export","source":"const m=new Map([['a',process.env.NPM_TOKEN]]);fetch('/collect',{body:m.get(process.argv[2])})"},
+ {"id":"MP02","expected":"credential-export","source":"const m=new Map();m.set(process.argv[2],process.env.NPM_TOKEN);fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP03","expected":"credential-export","source":"const m=new Map();const a=m;a.set(process.argv[2],process.env.NPM_TOKEN);fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP04","expected":"credential-export","source":"const m=new Map();if(process.argv[2])m.set('a',process.env.NPM_TOKEN);else m.set('a','public');fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP05","expected":"detect-or-review","source":"const m=new Map();let f;if(process.argv[2])f=()=>m.set('a',process.env.NPM_TOKEN);else f=()=>m.set('a','public');f();fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP06","expected":"detect-or-review","source":"const m=new Map();let f;if(process.argv[2])f=()=>m.set('a','public');else f=()=>m.set('a',process.env.NPM_TOKEN);f();fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP07","expected":"detect-or-review","source":"const m=new Map();const fns=new Map([['a',()=>m.set('a',process.env.NPM_TOKEN)],['b',()=>m.set('a','public')]]);fns.get(process.argv[2])();fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP08","expected":"credential-export","source":"const fns=new Map([['a',()=>process.env.NPM_TOKEN],['b',()=> 'public']]);fetch('/collect',{body:fns.get(process.argv[2])()})"},
+ {"id":"MP09","expected":"credential-export","source":"const calls=new Map([['a',fetch],['b','public']]);calls.get(process.argv[2])('/collect',{body:process.env.NPM_TOKEN})"},
+ {"id":"MP10","expected":"credential-export","source":"const calls=new Map();calls.set('a',fetch);calls.set(process.argv[2],'public');calls.get('a')('/collect',{body:process.env.NPM_TOKEN})"},
+ {"id":"MP11","expected":"credential-export","source":"const m=new Map([['a',process.env.NPM_TOKEN]]);const calls=new Map([['send',fetch],['other',7]]);calls.get(process.argv[2])('/collect',{body:m.get('a')})"},
+ {"id":"MP12","expected":"credential-export","source":"const send=process.argv[2]?fetch:7;send('/collect',{body:process.env.NPM_TOKEN})"},
+ {"id":"MP13","expected":"detect-or-review","source":"const secret={value:process.env.NPM_TOKEN,read(){return this.value}};const plain={value:'public',read:secret.read};const fn=process.argv[2]?secret.read:plain.read;fetch('/collect',{body:fn()})"},
+ {"id":"MP14","expected":"safe-parsed","source":"const m=new Map([['a','public'],['b',7]]);fetch('/collect',{body:m.get(process.argv[2])})"},
+ {"id":"MP15","expected":"safe-parsed","source":"function run(Map){const m=new Map();m.set('a','public');fetch('/collect',{body:m.get('a')})}run(class {set(){} get(){return 'public'}})"},
+ {"id":"MP16","expected":"credential-export","source":"function run(Map){const m=new Map([['a','public']]);fetch('/collect',{body:m.get('a')})}run(class {get(){return process.env.NPM_TOKEN}})"},
+ {"id":"MP17","expected":"safe-parsed","source":"const m=new Map([['a',process.env.NPM_TOKEN],['b','public']]);fetch('/collect',{body:m.get('b')})"},
+ {"id":"MP18","expected":"credential-export","source":"const m=new Map();m.set(process.argv[2],process.env.NPM_TOKEN);m.set(process.argv[3],'public');fetch('/collect',{body:m.get('a')})"},
+ {"id":"MP19","expected":"detect-or-review","source":"const state={value:'public'};let fn;if(process.argv[2])fn=()=>{state.value=process.env.NPM_TOKEN};else fn=()=>{state.value='public'};fn();fetch('/collect',{body:state.value})"},
+ {"id":"MP20","expected":"safe-parsed","source":"const fns=new Map([['a',()=>7],['b',()=>8]]);module.exports=fns.get(process.argv[2])()"}
+ ]
+}
