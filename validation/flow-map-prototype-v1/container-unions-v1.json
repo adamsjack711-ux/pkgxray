@@ -1,0 +1,12 @@
+{
+  "schemaVersion":1,
+  "purpose":"Freeze definite arrays versus uncertain Map/array receiver unions before correcting array container identity.",
+  "network":0,
+  "submittedPackageCodeExecuted":false,
+  "cases":[
+    {"id":"CU01","expected":"unmodeled conditional Map receiver","source":"const m=process.argv[2]?new Map():[];m.__proto__.set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"CU02","expected":"unmodeled conditional Map receiver","source":"const m=process.argv[2]?new Map():[];m.set('x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"CU03","expected":"safe-parsed","source":"const m=new Map();const a=process.argv[2]?[m,1]:[m,2];module.exports=a.length"},
+    {"id":"CU04","expected":"safe-parsed","source":"const m=new Map();module.exports=Object.values({m}).length"}
+  ]
+}
