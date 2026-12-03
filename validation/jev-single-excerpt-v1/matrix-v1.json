@@ -1,0 +1,42 @@
+{
+  "baselineCommit": "41802445ba96443267f4c59bc17fb17df8a20db7",
+  "purpose": "FROZEN_BEFORE_IMPLEMENTATION_SINGLE_EXCERPT_AND_SHARED_DEADLINE",
+  "command": "node --test test/jev-single-excerpt-contract.test.js",
+  "fixtures": "inert local strings with synthetic key marker; mock transport only",
+  "networkRequests": 0,
+  "paidRequests": 0,
+  "rows": [
+    {
+      "id": "JSE01",
+      "expected": "off: zero requests; static report unchanged"
+    },
+    {
+      "id": "JSE02",
+      "expected": "on: every selected excerpt exactly once, in order, singleton redacted payload and one matching question, shared15000deadline; static report unchanged"
+    },
+    {
+      "id": "JSE03",
+      "expected": "unavailable: zero requests and explicit unavailable; static report unchanged"
+    },
+    {
+      "id": "JSE04",
+      "expected": "timeout: request failure is advisory unavailable, no raw error or key disclosure"
+    },
+    {
+      "id": "JSE05",
+      "expected": "malformed: invalid probability is unavailable"
+    },
+    {
+      "id": "JSE06",
+      "expected": "bad citation/unsupported claim: invented answer ID rejected"
+    },
+    {
+      "id": "JSE07",
+      "expected": "shared budget exhausted: after first mock advances clock15001ms, no second dispatch and unavailable"
+    },
+    {
+      "id": "JSE08",
+      "expected": "late final response: mock returns after shared deadline, unavailable rather than completed"
+    }
+  ]
+}
