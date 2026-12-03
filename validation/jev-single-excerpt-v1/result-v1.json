@@ -1,0 +1,43 @@
+{
+  "status": "PASS_FOCUSED_ADVISORY_DEADLINE_CANDIDATE",
+  "baselineSourceCommit": "41802445ba96443267f4c59bc17fb17df8a20db7",
+  "preImplementationFixtureCommit": "f04ad4d52",
+  "frozenMatrixCommit": "5a6b897d7",
+  "fixtureCorrection": "README initially contained operator-key marker, so correct secret exclusion left one public excerpt; moved marker to .env before production edits, retaining expected two public excerpts. Initial probe5/8 included fixture failure; corrected baseline6/8. No expected outcomes weakened.",
+  "correctedBaseline": {
+    "passed": 6,
+    "total": 8,
+    "failed": [
+      "JSE07",
+      "JSE08"
+    ],
+    "skipped": 0
+  },
+  "candidate": {
+    "passed": 8,
+    "total": 8,
+    "skipped": 0
+  },
+  "allJevTests": {
+    "passed": 66,
+    "total": 66,
+    "failed": 0,
+    "skipped": 0
+  },
+  "independentRootFocusedTests": {
+    "passed": 61,
+    "total": 61,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sourceSha256": "191a51336a2217869bf5dbd2a9f64c0acbfae3f42c748d9e2f97f7c48c2f5227",
+  "change": "Check original shared15s deadline before each request and after each response; existing isolated one-excerpt wire format unchanged.",
+  "singleExcerptBaseline": "PASS already at418; local prepareReview selection manifest is not a batched wire request",
+  "focusedCommand": "node --test test/jev-single-excerpt-contract.test.js",
+  "allJevCommand": "node --test test/jev-single-excerpt-contract.test.js test/jev-review.test.js test/jev-privacy-regression.test.js test/jev-mcp.test.js test/jev-selection.test.js test/jev-redaction.test.js test/jev-coverage.test.js test/jev-eval.test.js",
+  "network": 0,
+  "paidCalls": 0,
+  "actualPackageSourceExecution": 0,
+  "readinessCredit": false,
+  "captured418Evidence": "Preserved unchanged; this candidate needs any source-scoped acceptance recheck before migrating existing claims."
+}

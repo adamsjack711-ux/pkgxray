@@ -57,18 +57,23 @@ async function reviewWithJev(input, report, options = {}) {
   const results = [], usage = { inputTokens: 0, outputTokens: 0 };
   let apiRequests = 0;
   const started = Date.now();
+  const deadline = started + TIMEOUT_MS;
   if (options.signal?.aborted) return { ...base, status: "unavailable", reason: "cancelled" };
   if (activeRequests >= 2) return { ...base, status: "unavailable", reason: "busy" };
   activeRequests++;
   try {
     for (const excerpt of prepared.request.state.excerpts) {
+      // The transport also enforces this deadline. Check at this boundary so
+      // a late response cannot complete a review or dispatch another excerpt.
+      if (Date.now() >= deadline) throw new Error("Advisory deadline exhausted");
       const body = { model: MODEL, state: { excerpts: [excerpt] }, questions: { [excerpt.id]: prepared.request.questions[excerpt.id] } };
       apiRequests++;
       const response = await (options.request || requestJson)(ENDPOINT, {
         method: "POST", headers: { Authorization: `Bearer ${key.trim()}`, "Content-Type": "application/json" },
-        body: JSON.stringify(body), timeoutMs: TIMEOUT_MS, deadline: started + TIMEOUT_MS,
+        body: JSON.stringify(body), timeoutMs: TIMEOUT_MS, deadline,
         maxBytes: 64 * 1024, signal: options.signal
       });
+      if (Date.now() >= deadline) throw new Error("Advisory deadline exhausted");
       const probability = response?.answers?.[excerpt.id]?.noul;
       if (response?.model !== MODEL || response.answers?.[excerpt.id]?.type !== "noul" ||
           typeof probability !== "number" || !Number.isFinite(probability) || probability < 0 || probability > 1 ||
