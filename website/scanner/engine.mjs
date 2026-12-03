@@ -6523,6 +6523,8 @@ function joinValues(values, context, depth = 0) {
     const keys = new Set(present.flatMap(v => v[field] ? [...v[field].keys()] : []));
     if (keys.size || present.some(v => v[field])) out[field] = new Map([...keys].map(k => [k, joinValues(present.map(v => v[field]?.get(k) || clean()), context, depth + 1)]));
   }
+  if (present.some(v => v.props || v.elements || v.mapEntries)) out.joinedHeapRefs = true;
+  if (present.some(v => v.mapEntries)) out.joinedMapState = true;
   if (present.some(v => v.elements)) {
     const length = Math.max(...present.map(v => v.elements?.length || 0));
     out.elements = Array.from({ length }, (_, i) => joinValues(present.map(v => v.elements?.[i] || clean()), context, depth + 1));
@@ -6689,9 +6691,9 @@ function createFlowAnalysis(files) {
       else if (pattern.type === 'AssignmentPattern') bind(pattern.left, merge(value, expr(pattern.right, scope)), scope, declare);
       else if (pattern.type === 'ObjectPattern') for (const p of pattern.properties) {
         if (p.type === 'RestElement') bind(p.argument, value, scope, declare);
-        else bind(p.value, property(value, p.computed ? expr(p.key, scope).value : p.key.name ?? p.key.value), scope, declare);
+        else bind(p.value, checkedProperty(value, p.computed ? expr(p.key, scope).value : p.key.name ?? p.key.value), scope, declare);
       }
-      else if (pattern.type === 'ArrayPattern') pattern.elements.forEach((p, i) => bind(p, property(value, i), scope, declare));
+      else if (pattern.type === 'ArrayPattern') pattern.elements.forEach((p, i) => bind(p, checkedProperty(value, i), scope, declare));
     }
     function invoke(fn, args, isolated = false, thisValue = null) {
       const signature = args.map(v => `${v.bits}:${v.kind || ''}`).join('|');
@@ -6721,6 +6723,25 @@ function createFlowAnalysis(files) {
         result.gaps.length = Math.min(result.gaps.length, 8);
       }
     }
+    function mayBeMapConstructor(value, seen = new Set()) {
+      if (!value || seen.has(value)) return false;
+      seen.add(value);
+      return value.kind === 'Map' || (value.kind === 'alternatives' &&
+        value.alternatives.some(item => mayBeMapConstructor(item, seen)));
+    }
+    function checkedProperty(object, key) {
+      // Prototype methods and prototype mutation need receiver/heap semantics
+      // beyond the supported instance get/set operations. Keep that access
+      // unresolved, including reflection, destructuring and possible aliases.
+      if (key === 'prototype' || key === undefined) {
+        if (object.kind === 'alternatives' && object.overflow) gap('callable alternatives limit');
+        if (mayBeMapConstructor(object)) gap('unmodeled Map prototype access');
+      }
+      if (object.mapEntries && object.kind !== 'map') gap('unmodeled conditional Map receiver');
+      const value = property(object, key);
+      if (value.kind === 'unmodeled-map-member') gap('unmodeled Map member access');
+      return value;
+    }
     function joinedCallMayWrite(value, seen = new Set()) {
       if (!value || seen.has(value)) return false;
       seen.add(value);
@@ -6736,6 +6757,30 @@ function createFlowAnalysis(files) {
       if (['map-get', 'map-set'].includes(value.kind)) return true;
       if (value.kind === 'alternatives') return value.alternatives.some(v => mapMethod(v, seen));
       return ['bound', 'invoke-call', 'invoke-apply', 'invoke-bind'].includes(value.kind) && mapMethod(value.target, seen);
+    }
+    function containsMapState(value) {
+      const pending = [value], seen = new Set();
+      while (pending.length) {
+        const item = pending.pop();
+        if (!item || typeof item !== 'object' || seen.has(item)) continue;
+        seen.add(item); tick();
+        if (item.kind === 'Map' || item.kind === 'map' || item.mapEntries) return true;
+        if (item instanceof Scope) {
+          pending.push(item.parent, ...item.vars.values());
+          continue;
+        }
+        for (const field of ['props', 'mapEntries']) {
+          if (item[field]) pending.push(...item[field].values());
+        }
+        for (const field of ['elements', 'alternatives']) {
+          if (item[field]) pending.push(...item[field]);
+        }
+        pending.push(item.target, item.boundThis);
+        // An unmodeled callback can expose or mutate its captured Map state.
+        // Read-only scalar callbacks do not need a whole enclosing-heap walk.
+        if (item.kind === 'function' && joinedCallMayWrite(item)) pending.push(item.scope);
+      }
+      return false;
     }
     function callValue(node, callee, args) {
       tick();
@@ -6759,7 +6804,7 @@ function createFlowAnalysis(files) {
         return load(args[0]?.value);
       }
       if (callee.kind === 'require-factory') return tagged('require');
-      if (callee.kind === 'reflect-get') return property(args[0] || clean(), args[1]?.value);
+      if (callee.kind === 'reflect-get') return checkedProperty(args[0] || clean(), args[1]?.value);
       if (['reflect-apply', 'reflect-construct'].includes(callee.kind)) {
         if (mapMethod(args[0])) gap('unmodeled Map receiver rebound', node);
         const list = args[callee.kind === 'reflect-apply' ? 2 : 1];
@@ -6803,10 +6848,12 @@ function createFlowAnalysis(files) {
         // A structural union would detach possible object values from their
         // original aliases. Until those heap effects can be joined, an
         // ambiguous reference-valued lookup cannot establish complete coverage.
-        if (values.length > 1 && values.some(v => v.props || v.elements || v.mapEntries)) gap('joined Map value aliases', node);
+        if ((values.length > 1 || values.some(v => v.joinedHeapRefs)) &&
+            values.some(v => v.props || v.elements || v.mapEntries)) gap('joined Map value aliases', node);
         return merge(...values);
       }
       if (callee.kind === 'map-set') {
+        if (callee.target.joinedMapState) gap('joined Map mutation aliases', node);
         const entries = callee.target.mapEntries;
         if (args[0]?.value === undefined) entries.set(UNKNOWN_MAP_KEY,
           merge(entries.get(UNKNOWN_MAP_KEY), args[1] || clean()));
@@ -6832,14 +6879,14 @@ function createFlowAnalysis(files) {
         const entries = [...(args[0]?.props || new Map()).entries()];
         const elements = callee.kind === 'object-values'
           ? entries.map(([, entry]) => entry)
-          : entries.map(([key, entry]) => ({ ...merge(literal(key), entry), elements: [literal(key), entry] }));
-        return { ...merge(args[0] || clean(), ...elements), elements };
+          : entries.map(([key, entry]) => ({ bits: entry.bits, kind: 'array', elements: [literal(key), entry] }));
+        return { bits: merge(args[0] || clean(), ...elements).bits, kind: 'array', elements };
       }
-      if (callee.kind === 'array-of') return { ...merge(...args), elements: args };
-      if (callee.kind === 'Array') return { bits: value.bits, elements: [] };
+      if (callee.kind === 'array-of') return { bits: value.bits, kind: 'array', elements: args };
+      if (callee.kind === 'Array') return { bits: value.bits, kind: 'array', elements: [] };
       if (callee.kind === 'array-from') {
         if (!args[0]?.elements) { gap(); return value; }
-        return { ...args[0], elements: [...args[0].elements] };
+        return { bits: args[0].bits, kind: 'array', elements: [...args[0].elements] };
       }
       if (callee.kind === 'array-method') {
         const elements = callee.target.elements;
@@ -6949,6 +6996,7 @@ function createFlowAnalysis(files) {
       // body contains an outbound sink. Pretending the callback receives a
       // clean value creates a generic library-wrapper bypass. Keep the verdict
       // honest until that API's callback contract is modeled explicitly.
+      if (args.some(containsMapState)) gap('unmodeled Map handoff', node);
       if (value.bits & (SECRET | ENV) && args.some(arg => arg.kind === 'function')) {
         gap('unmodeled sensitive callback handoff', node);
       }
@@ -7038,7 +7086,7 @@ function createFlowAnalysis(files) {
             const awaited = expr(node.argument, scope);
             return awaited.kind === 'promise-chain' && awaited.target ? awaited.target : awaited;
           }
-          case 'MemberExpression': return property(expr(node.object, scope), node.computed ? expr(node.property, scope).value : node.property.name);
+          case 'MemberExpression': return checkedProperty(expr(node.object, scope), node.computed ? expr(node.property, scope).value : node.property.name);
           case 'ObjectExpression': {
             const props = new Map(); let bits = 0, env = false;
             for (const p of node.properties) {
@@ -7047,7 +7095,9 @@ function createFlowAnalysis(files) {
             }
             return { bits, props, kind: env ? 'env' : undefined };
           }
-          case 'ArrayExpression': { const elements = node.elements.map(n => expr(n, scope)); return { ...merge(...elements), elements }; }
+          // A fresh array owns its container identity. Element taint must not
+          // turn it into a Map, callable, or an alias of an element's heap.
+          case 'ArrayExpression': { const elements = node.elements.map(n => expr(n, scope)); return { bits: elements.reduce((bits, value) => bits | value.bits, 0), kind: 'array', elements }; }
           case 'SpreadElement': return expr(node.argument, scope);
           case 'UnaryExpression': case 'UpdateExpression': return expr(node.argument, scope);
           case 'LogicalExpression': {
@@ -7220,8 +7270,8 @@ function createFlowAnalysis(files) {
           case 'ImportDeclaration': {
             const value = load(node.source.value);
             for (const s of node.specifiers) scope.set(s.local.name,
-              s.type === 'ImportSpecifier' ? property(value, s.imported.name ?? s.imported.value) :
-              s.type === 'ImportDefaultSpecifier' && value.kind === 'module-namespace' ? property(value, 'default') : value, true);
+              s.type === 'ImportSpecifier' ? checkedProperty(value, s.imported.name ?? s.imported.value) :
+              s.type === 'ImportDefaultSpecifier' && value.kind === 'module-namespace' ? checkedProperty(value, 'default') : value, true);
             break;
           }
           case 'ExportDefaultDeclaration': {
@@ -7237,7 +7287,7 @@ function createFlowAnalysis(files) {
             const props = result.exports.props || new Map();
             let bits = result.exports.bits || 0;
             for (const s of node.specifiers) {
-              const exported = value ? property(value, s.local.name ?? s.local.value) : scope.get(s.local.name) || clean();
+              const exported = value ? checkedProperty(value, s.local.name ?? s.local.value) : scope.get(s.local.name) || clean();
               props.set(s.exported.name ?? s.exported.value, exported);
               bits |= exported.bits || 0;
             }
