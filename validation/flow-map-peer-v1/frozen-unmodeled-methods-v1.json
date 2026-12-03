@@ -1,0 +1,11 @@
+{"schemaVersion":1,"purpose":"FROZEN_BEFORE_UNSUPPORTED_MAP_METHOD_AND_RECEIVER_GAPS","candidate":"8ab6eefa7","cases":[
+{"id":"RMP17","expected":"credential-or-gap","source":"new Map([['x',process.env.NPM_TOKEN]]).forEach(v=>fetch('/collect',{body:v}))"},
+{"id":"RMP18","expected":"credential-or-gap","source":"const a=new Map([['x','public']]);const b=new Map([['x',process.env.NPM_TOKEN]]);fetch('/collect',{body:a.get.call(b,'x')})"},
+{"id":"RMP19","expected":"credential-or-gap","source":"const a=new Map([['x','public']]);const b=new Map([['x',process.env.NPM_TOKEN]]);fetch('/collect',{body:a.get.apply(b,['x'])})"},
+{"id":"RMP20","expected":"credential-or-gap","source":"const a=new Map([['x','public']]);const b=new Map([['x',process.env.NPM_TOKEN]]);const get=a.get.bind(b);fetch('/collect',{body:get('x')})"},
+{"id":"RMP21","expected":"credential-or-gap","source":"const a=new Map([['x','public']]);const b=new Map([['x',process.env.NPM_TOKEN]]);fetch('/collect',{body:Reflect.apply(a.get,b,['x'])})"},
+{"id":"RMP22","expected":"credential-or-gap","source":"const a=new Map();const b=new Map();a.set.call(b,'x',process.env.NPM_TOKEN);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP23","expected":"credential-or-gap","source":"const a=new Map([['x',process.env.NPM_TOKEN]]);for(const value of a.values())fetch('/collect',{body:value})"},
+{"id":"RMP24","expected":"unmodeled","source":"new Map([['x','public']]).forEach(v=>v)"},
+{"id":"RMP25","expected":"unmodeled","source":"const a=new Map([['x','public']]);a.clear()"}
+]}
