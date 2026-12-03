@@ -61,3 +61,41 @@ remote request, target execution or live Jev request. A future pinned archive
 adapter can explicitly request repository context, but must separately verify
 its archive, identity and source handoff. REVIEW/native/source holds remain.
 No new empirical accuracy, score increase or release is established here.
+
+Workspace scans can also capture a **possible workflow script context** from a
+supported workflow step using `actions/github-script@<literal-ref>`. The bounded
+`with.script` AST must contain an unshadowed CommonJS `require` with exactly one
+literal string argument, for example:
+
+```yaml
+jobs:
+  example:
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            require('${{ github.workspace }}/sample-tools/inert-unit.cjs')
+```
+
+Only the exact `${{ github.workspace }}/` prefix anchors this source candidate
+to the scan workspace. A template literal with no JavaScript substitutions is
+also supported. The remainder must be a portable relative `.js`, `.cjs` or
+`.mjs` path; sensitive paths, `node_modules`, traversal, links, hardlinks,
+unsafe reads and shared file/byte/reference limits prevent collection. Duplicate
+or unsupported YAML, unknown expressions, dynamic arguments, package imports,
+other adapters/fields and shadowed or reassigned `require` do not establish this
+context. Shadow checks conservatively reject bindings anywhere in the inline
+script, including unrelated nested scopes. Comments and ordinary string data
+cannot invent `require` calls. These are authored grammar boundaries, not a
+complete adapter interpreter or import graph.
+
+The `workflow-context-script` collection edge admits original text for bounded
+static text inspection and ordinary original-source Jev selection. It does not
+add `runtimeFiles`, typed-input authority, shell-stage guarantees, maliciousness
+or execution proof. An independent supported explicit edge preserves its
+stronger existing role regardless of discovery order. No helper is executed,
+remote adapter code is fetched, or workspace reference inside an action
+repository resolved. Preview keeps the static report and installation holds
+unchanged and makes no live model request. Inert fixtures establish grammar and
+safety behavior only; they establish no family accuracy, maturity credit or
+improvement on a frozen evaluation case. Frozen SDK evaluation remains unchanged.

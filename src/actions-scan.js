@@ -396,6 +396,12 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
       }
       if (await collect(ref, target, job ? "workflow" : "action", item)) queue.push({ file: target, role:job?"workflow":"action", depth: item.depth + 1, ancestors: [...item.ancestors, item.file] });
     }
+    if (item.role === "workflow" && state.sourceContext === "workspace") {
+      for (const helper of require("./actions-workspace-scripts").workflowWorkspaceHelpers(sourceFiles[item.file])) {
+        await collect(helper, helper.target, "workflow-context-script", item);
+        reasons.add(`${item.file}:${helper.line}: Possible workflow workspace script context only; adapter execution, checkout identity, conditions, imports and runtime bytes are unresolved. This is not an executable edge or typed-input/shell-stage guarantee`);
+      }
+    }
     if (!metadata) continue;
     if (using.length !== 1) { reasons.add(`${item.file}: action runtime is missing or ambiguous`); continue; }
     if (/^node(?:12|16|20|24)$/.test(using[0].value)) {
@@ -616,10 +622,10 @@ async function scanGithubActions(projectPath, options = {}) {
     actionInputIntegrity=inputBindings.publicActionInputIntegrity({requested:true,...verifiedActionGitResult,metadataFiles:metadata.size,runtimeFiles:runtime.size,importFiles:Object.keys(selectedSources).length-metadata.size-runtime.size});
   }
   const textOnlySourceFiles=new Set([...capture.moduleSources.keys()].filter(file=>!Object.hasOwn(capture.sourceFiles,file)));
-  const contextOnlyTargets=new Set(localReferences.filter(ref=>ref.kind==="composite-context-script"&&ref.status==="collected").map(ref=>ref.target));
+  const contextOnlyTargets=new Set(localReferences.filter(ref=>["composite-context-script","workflow-context-script"].includes(ref.kind)&&ref.status==="collected").map(ref=>ref.target));
   // Decide from the complete edge set, not traversal order. An independently
   // supported explicit reference retains its existing analysis role.
-  for(const ref of localReferences)if(ref.status==="collected"&&ref.kind!=="composite-context-script")contextOnlyTargets.delete(ref.target);
+  for(const ref of localReferences)if(ref.status==="collected"&&!["composite-context-script","workflow-context-script"].includes(ref.kind))contextOnlyTargets.delete(ref.target);
   for(const file of contextOnlyTargets)textOnlySourceFiles.add(file);
   for (const [file,text] of capture.moduleSources) if (!Object.hasOwn(sourceFiles,file)&&!Object.hasOwn(state.largeSourceFiles,file)) { sourceFiles[file]=text;state.totalBytes+=Buffer.byteLength(text); }
   let actionInputContext;
