@@ -134,3 +134,21 @@ UTF-8 re-encoding keep source hashes, Git selections and Jev excerpt offsets
 bound to the bytes read. This does not relax semantic parsers: BOM-bearing YAML
 remains outside the strict mapping subset, while JavaScript follows its existing
 parser whitespace rules. Source capture alone adds no runtime or input role.
+
+The context-only mapping reader also accepts literal block headers `|-` and
+`|+` alongside bare `|`, with an optional separated header comment. It removes
+inferred YAML indentation, normalizes CRLF to LF, and applies strip, clip or keep
+chomping to the semantic scalar. `github-script` discovery parses that cooked
+JavaScript text, including accurate multiline string and line-continuation
+contents. The original workflow bytes remain the captured source and Jev input;
+the cooked scalar is never substituted into source evidence.
+
+Folded blocks, explicit indentation indicators, tags, anchors, malformed header
+suffixes, invalid indentation and duplicate mappings remain unsupported. Block
+scalars cannot provide structural mapping/step ownership, and comments or quoted
+examples cannot invent helper calls. Both the original block representation and
+its cooked script retain the existing 16 KiB inline-script ceiling; source files,
+ASTs and helper reads keep their existing shared budgets. Strict workflow,
+secret-flow and typed-input readers retain their previous grammar and bare-`|`
+representation; `|-` and `|+` do not gain authority in those readers. Authored
+fixtures for this context exception establish no accuracy, family or score credit.

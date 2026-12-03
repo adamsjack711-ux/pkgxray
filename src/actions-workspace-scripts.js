@@ -7,9 +7,10 @@ const { sensitivePath } = require("./cargo-source-references");
 const AST_LIMITS = require("./actions-input-discovery").LIMITS;
 const scalar = node => node?.kind === "scalar" ? node.value : null;
 const mapping = node => node?.kind === "map" && node.children instanceof Map ? node.children : null;
+const MAX_SCRIPT_BYTES = 16384;
 const PREFIX = "PKGXRAY_WORKSPACE_LITERAL/";
 function helperCalls(text) {
-  if (Buffer.byteLength(text) > 16384) return [];
+  if (Buffer.byteLength(text) > MAX_SCRIPT_BYTES) return [];
   // This exact expression is the only recognized anchor. Replacing it also
   // permits a template literal whose sole apparent substitution is Actions
   // syntax; any remaining JavaScript template expression stays dynamic.
@@ -76,7 +77,7 @@ function workflowWorkspaceHelpers(text) {
       const fields = step.fields, uses = scalar(fields.get("uses"));
       if (!/^actions\/github-script@[A-Za-z0-9_.-]+$/.test(uses || "") || fields.has("run") || fields.has("shell")) continue;
       const script = mapping(fields.get("with"))?.get("script");
-      if (!["scalar", "block"].includes(script?.kind)) continue;
+      if (!["scalar", "block"].includes(script?.kind) || script.sourceBytes > MAX_SCRIPT_BYTES) continue;
       for (const candidate of helperCalls(script.value)) result.push({ ...candidate, line: script.line });
     }
   }

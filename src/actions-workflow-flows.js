@@ -54,9 +54,12 @@ function parse(text, contextOnly = false) {
     if (!m || ++count > LIMITS.maxNodes) stop(m ? "budget" : "yaml-subset");
     const token = { indent: m[1].length, sequence: Boolean(m[2]), key: m[3] || m[4] || m[5], line: at + 1, kind: "map" }, raw = m[6];
     if (raw && !/^#/.test(raw)) {
-      if (/^\|(?:\s+#.*)?$/.test(raw)) {
-        const body = [], ownerIndent = token.indent + (token.sequence ? 2 : 0);
-        while (at + 1 < lines.length && (!lines[at + 1].trim() || /^ */.exec(lines[at + 1])[0].length > ownerIndent)) body.push(lines[++at]);
+      const literal = contextOnly ? /^\|([+-])?(?:[ \t]+#.*)?$/.exec(raw) : /^\|(?:\s+#.*)?$/.exec(raw);
+      if (literal) {
+        const body = [], lineBreaks = [], ownerIndent = token.indent + (token.sequence ? 2 : 0);
+        while (at + 1 < lines.length && (!lines[at + 1].trim() || /^ */.exec(lines[at + 1])[0].length > ownerIndent)) {
+          body.push(lines[++at]); lineBreaks.push(at < lines.length - 1);
+        }
         let contentIndent = null, leadingEmptyIndent = 0;
         for (const bodyLine of body) {
           const spaces = /^ */.exec(bodyLine)[0].length;
@@ -64,7 +67,16 @@ function parse(text, contextOnly = false) {
           if (contentIndent === null) { if (spaces <= ownerIndent || leadingEmptyIndent > spaces) stop("yaml-subset"); contentIndent = spaces; }
           else if (spaces < contentIndent) stop("yaml-subset");
         }
-        token.kind = "block"; token.value = body.join("\n");
+        token.kind = "block";
+        if (contextOnly) {
+          token.sourceBytes = Buffer.byteLength(body.join("\n"));
+          // Cook only the supported literal subset: remove inferred YAML
+          // indentation, normalize source line breaks and apply chomping.
+          // In particular, github-script must see this exact JavaScript text.
+          const cooked = body.map((line, index) => (contentIndent === null ? "" : line.slice(contentIndent)) + (lineBreaks[index] ? "\n" : "")).join("");
+          const stripped = cooked.replace(/\n+$/, "");
+          token.value = literal[1] === "+" ? cooked : literal[1] === "-" ? stripped : stripped + (contentIndent !== null && cooked.endsWith("\n") ? "\n" : "");
+        } else token.value = body.join("\n");
       } else if (contextOnly && raw.trimStart().startsWith("[")) {
         count += opaqueSequenceAtoms(raw.trimStart());
         if (count > LIMITS.maxNodes) stop("budget");

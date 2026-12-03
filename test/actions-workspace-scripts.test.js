@@ -53,3 +53,12 @@ test("unrelated opaque flow sequence admits original helper context without runt
  assert.ok(plain.sourceCoverage.localReferences.some(ref=>ref.kind==="workflow-context-script"&&ref.status==="collected"));
  assert.deepEqual(preview.report,plain.report);assert.deepEqual(preview.assessment,plain.assessment);assert.equal(preview.allowed,false);assert.ok(preview.jevReview.request.state.excerpts.some(excerpt=>excerpt.file===helper&&excerpt.text===original));
 });
+
+test("literal chomping context preserves original Jev source, static policy and shared source budgets",async t=>{
+ const original="// inert original helper for literal chomping context\nmodule.exports=1;\n",text="envelope:\n  marker: |-\n    sample_text\n"+workflow(`require('${anchor}${helper}')`).replace("script: |\n","script: |-\n"),root=await fixture(t,{".github/workflows/inert.yml":text,[helper]:original});
+ const plain=await scanGithubActions(root),preview=await scanGithubActions(root,{jevReview:"preview",jevOptions:{apiKey:"",request:()=>assert.fail("no live model transport")}});
+ assert.equal(plain.sourceFiles[".github/workflows/inert.yml"],text);assert.equal(plain.sourceFiles[helper],original);assert.deepEqual(plain.sourceCoverage.runtimeFiles,[]);assert.equal(plain.sourceCoverage.actionInputFlows.factCount,0);assert.equal(plain.sourceCoverage.shellStages.filesReadForSignals,0);
+ assert.deepEqual(preview.report,plain.report);assert.deepEqual(preview.sourceCoverage,plain.sourceCoverage);assert.deepEqual(preview.assessment,plain.assessment);assert.equal(preview.allowed,false);
+ for(const [file,source]of [[".github/workflows/inert.yml",text],[helper,original]])assert.ok(preview.jevReview.request.state.excerpts.some(excerpt=>excerpt.file===file&&excerpt.text===source),file);
+ for(const options of [{maxFiles:1},{maxTotalBytes:Buffer.byteLength(text)}]){const bounded=await scanGithubActions(root,options);assert.ok(!Object.hasOwn(bounded.sourceFiles,helper));assert.ok(bounded.sourceCoverage.localReferences.some(ref=>ref.kind==="workflow-context-script"&&ref.status==="omitted"));assert.deepEqual(bounded.sourceCoverage.runtimeFiles,[]);assert.equal(bounded.allowed,false);}
+});
