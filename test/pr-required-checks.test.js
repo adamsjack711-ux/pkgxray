@@ -111,7 +111,7 @@ test("unique gate names and expected-skipped publication jobs stay outside PR re
   assert.doesNotMatch(release, /^  pull_request:|pr-release-required|name: pkgxray PR release required/m);
   assert.doesNotMatch(job(pr, "pr-release-required"), /needs:.*\bpublish\b|needs:.*\bverify\b(?!-)/);
   assert.match(job(release, "publish"), /if: github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected/);
-  assert.doesNotMatch(job(release, "publish"), /environment:/);
+  assert.match(job(release, "publish"), /^    environment: npm-release$/m);
   assert.match(release, /workflow_dispatch:\n    inputs:\n      dry_run:/);
 });
 
