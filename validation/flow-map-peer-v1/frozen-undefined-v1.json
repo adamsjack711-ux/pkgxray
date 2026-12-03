@@ -1,0 +1,8 @@
+{"schemaVersion":1,"purpose":"FROZEN_BEFORE_PRECISE_GLOBAL_UNDEFINED_EMPTY_MAP_FIX","failingCandidate":"a8e60fb50","cases":[
+{"id":"RMP26","expected":"safe-parsed","source":"const m=new Map(undefined);fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP27","expected":"unmodeled","source":"const m=new Map(unknownIterable);fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP28","expected":"unmodeled","source":"function read(undefined){const m=new Map(undefined);return m.get('x')}read(unknownIterable)"},
+{"id":"RMP29","expected":"unmodeled","source":"const undefined=unknownIterable;const m=new Map(undefined);fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP30","expected":"credential-export","source":"const m=new Map();m.set(undefined,process.env.NPM_TOKEN);fetch('/collect',{body:m.get(undefined)})"},
+{"id":"RMP31","expected":"safe-parsed","source":"const nothing=undefined;const m=new Map(nothing);fetch('/collect',{body:m.get('x')})"}
+]}
