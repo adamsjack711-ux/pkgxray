@@ -6428,6 +6428,21 @@ const SECRET = 1, REMOTE = 2, ENV = 4;
 const clean = () => ({ bits: 0 });
 const tagged = kind => ({ bits: 0, kind });
 const literal = value => ({ bits: 0, value });
+// An abstract unknown key may alias any concrete Map key. Keep its values in
+// the same heap map so branch snapshots and joins preserve the summary.
+const UNKNOWN_MAP_KEY = Symbol('unknown Map key');
+// Intrinsic callables have no AST node or receiver. Preserve their identity
+// when joined with another value, including a literal or a different sink.
+const CALLABLE_KINDS = new Set([
+  'require', 'builtin-loader', 'require-factory', 'reflect-get', 'reflect-apply',
+  'reflect-construct', 'Map', 'Array', 'Object', 'fetch', 'request', 'sink',
+  'shell', 'socket-create', 'outbound-call', 'outbound-client-constructor',
+  'http2-connect', 'WebSocket', 'ws', 'node-fetch', 'axios', 'got', 'ky',
+  'superagent', 'promise-static', 'Promise', 'events', 'event-emitter-constructor',
+  'vm', 'class', 'Proxy', 'Function', 'compiled-function', 'global-factory',
+  'setTimeout', 'setInterval', 'setImmediate', 'object-values', 'object-entries',
+  'array-of', 'array-from'
+]);
 // Existing credential spellings remain recognized. Additional credential names
 // use a terminal component boundary: API_KEY_ID / AUTHORIZATION_MODE describe
 // metadata, while provider prefixes and camelCase API keys remain detectable.
@@ -6488,19 +6503,26 @@ function joinValues(values, context, depth = 0) {
   if (seen) return out;
   if (present.length && present.every(v => v.kind === 'function' && v.node === present[0].node)) {
     out.kind = 'function'; out.node = present[0].node;
-    out.scope = joinStates(null, present.map(v => v.scope), context, depth + 1);
+    const sharedScope = present.every(v => v.scope === present[0].scope);
+    out.scope = sharedScope ? present[0].scope : joinStates(null, present.map(v => v.scope), context, depth + 1);
+    if (!sharedScope || present.some(v => v.joinedScope)) out.joinedScope = true;
+    if (present.some(v => v.boundThis)) out.boundThis = joinValues(present.map(v => v.boundThis || clean()), context, depth + 1);
   }
   // A callable is more than its kind: dropping node/scope/target at a branch
   // join produced malformed functions and TypeErrors on ordinary TS helpers.
-  else if (present.some(v => v.node || v.target || v.kind === 'alternatives')) {
+  else if (present.some(v => v.node || v.target || v.kind === 'alternatives' || CALLABLE_KINDS.has(v.kind))) {
     const alternatives = [...new Set(present.flatMap(v => v.alternatives || [v]))];
     Object.assign(out, { kind: 'alternatives', alternatives: alternatives.slice(0, 16), overflow: alternatives.length > 16 || present.some(v => v.overflow) });
     return out;
   }
   if (present.length && present.every(v => v.kind === present[0].kind)) out.kind = present[0].kind;
   if (present.length && present.every(v => Object.hasOwn(v, 'value') && v.value === present[0].value)) out.value = present[0].value;
-  const keys = new Set(present.flatMap(v => v.props ? [...v.props.keys()] : []));
-  if (keys.size || present.some(v => v.props)) out.props = new Map([...keys].map(k => [k, joinValues(present.map(v => v.props?.get(k) || clean()), context, depth + 1)]));
+  // Map entries and ordinary own properties are distinct JavaScript namespaces.
+  // Both heap tables must survive snapshots and control-flow joins independently.
+  for (const field of ['props', 'mapEntries']) {
+    const keys = new Set(present.flatMap(v => v[field] ? [...v[field].keys()] : []));
+    if (keys.size || present.some(v => v[field])) out[field] = new Map([...keys].map(k => [k, joinValues(present.map(v => v[field]?.get(k) || clean()), context, depth + 1)]));
+  }
   if (present.some(v => v.elements)) {
     const length = Math.max(...present.map(v => v.elements?.length || 0));
     out.elements = Array.from({ length }, (_, i) => joinValues(present.map(v => v.elements?.[i] || clean()), context, depth + 1));
@@ -6520,6 +6542,12 @@ function joinStates(dest, scopes, context = stateContext(), depth = 0) {
   return out;
 }
 function property(object, key) {
+  // Array constructors may aggregate callable elements. Their explicit array
+  // shape takes precedence over that aggregate's callable alternative tag.
+  if (object.elements && /^\d+$/.test(String(key)) && Number(key) < object.elements.length) return object.elements[Number(key)] || clean();
+  if (object.elements && ['at', 'pop', 'shift', 'push', 'unshift', 'slice', 'filter', 'map', 'forEach', 'find', 'join', 'reverse'].includes(key)) {
+    return { bits: object.bits, kind: 'array-method', method: key, target: object };
+  }
   if (object.kind === 'alternatives') return merge(...object.alternatives.map(v => property(v, key)));
   if (object.kind === 'function' && key === 'prototype') {
     object.props ||= new Map();
@@ -6539,10 +6567,6 @@ function property(object, key) {
     // be analyzed against a fresh empty object instead of that instance.
     return value?.kind === 'function' ? { ...value, boundThis: object } : value;
   }
-  if (object.elements && /^\d+$/.test(String(key)) && Number(key) < object.elements.length) return object.elements[Number(key)] || clean();
-  if (object.elements && ['at', 'pop', 'shift', 'push', 'unshift', 'slice', 'filter', 'map', 'forEach', 'find', 'join', 'reverse'].includes(key)) {
-    return { bits: object.bits, kind: 'array-method', method: key, target: object };
-  }
   if (typeof object.value === 'string' && key === 'concat') {
     return { bits: object.bits, kind: 'string-concat', target: object };
   }
@@ -6551,6 +6575,7 @@ function property(object, key) {
   }
   if (object.kind === 'env') return key === undefined || isSensitiveEnvironmentKey(key) ? { bits: SECRET } : clean();
   if (object.kind === 'map' && ['get', 'set'].includes(key)) return { bits: object.bits, kind: `map-${key}`, target: object };
+  if (object.kind === 'map') return { bits: object.bits, kind: 'unmodeled-map-member', target: object };
   if (object.kind === 'Object' && ['values', 'entries'].includes(key)) return tagged(`object-${key}`);
   if (object.kind === 'Array' && ['of', 'from'].includes(key)) return tagged(`array-${key}`);
   if ((object.kind === 'promise-chain' || object.bits) && ['then', 'catch', 'finally'].includes(key)) return { bits: object.bits, kind: 'promise-chain', target: object.target || object };
@@ -6696,6 +6721,22 @@ function createFlowAnalysis(files) {
         result.gaps.length = Math.min(result.gaps.length, 8);
       }
     }
+    function joinedCallMayWrite(value, seen = new Set()) {
+      if (!value || seen.has(value)) return false;
+      seen.add(value);
+      if (value.kind === 'function') return value.node.params.some(p => mayWrite(p)) || mayWrite(value.node.body, true);
+      if (value.kind === 'alternatives') return value.alternatives.some(v => joinedCallMayWrite(v, seen));
+      if (['bound', 'invoke-call', 'invoke-apply', 'invoke-bind'].includes(value.kind)) return joinedCallMayWrite(value.target, seen);
+      return ['map-set', 'array-method', 'event-on', 'event-emit', 'promise-resolve',
+        'promise-chain', 'Promise', 'class', 'setTimeout', 'setInterval', 'setImmediate'].includes(value.kind);
+    }
+    function mapMethod(value, seen = new Set()) {
+      if (!value || seen.has(value)) return false;
+      seen.add(value);
+      if (['map-get', 'map-set'].includes(value.kind)) return true;
+      if (value.kind === 'alternatives') return value.alternatives.some(v => mapMethod(v, seen));
+      return ['bound', 'invoke-call', 'invoke-apply', 'invoke-bind'].includes(value.kind) && mapMethod(value.target, seen);
+    }
     function callValue(node, callee, args) {
       tick();
       // Calls generally need the union of taint bits, not a structural join of
@@ -6704,8 +6745,13 @@ function createFlowAnalysis(files) {
       // application-sized graph before we even classify the callee.
       const value = { bits: args.reduce((bits, arg) => bits | (arg?.bits || 0), 0) };
       if (callee.kind === 'alternatives') {
-        if (callee.overflow) gap('callable alternatives limit', node,
-          Boolean((callee.bits | value.bits) & (SECRET | ENV | REMOTE)));
+        // Each alternative is a possible call, not a sequence of calls. Their
+        // captured heaps may be different branch snapshots; executing those
+        // writes consecutively cannot establish the caller's resulting heap.
+        // Keep coverage unresolved until an effect join can preserve aliases.
+        if (callee.alternatives.some(v => joinedCallMayWrite(v))) gap('joined callable heap effects', node);
+        // Truncated callables can close over secrets even with clean arguments.
+        if (callee.overflow) gap('callable alternatives limit', node);
         return merge(...callee.alternatives.map(fn => callValue(node, fn, args)));
       }
       if (['require', 'builtin-loader'].includes(callee.kind)) {
@@ -6715,10 +6761,12 @@ function createFlowAnalysis(files) {
       if (callee.kind === 'require-factory') return tagged('require');
       if (callee.kind === 'reflect-get') return property(args[0] || clean(), args[1]?.value);
       if (['reflect-apply', 'reflect-construct'].includes(callee.kind)) {
+        if (mapMethod(args[0])) gap('unmodeled Map receiver rebound', node);
         const list = args[callee.kind === 'reflect-apply' ? 2 : 1];
         if (!list?.elements) { gap('unresolved reflected argument list', node, Boolean(value.bits & (SECRET | ENV | REMOTE))); return value; }
         return callValue(node, args[0] || clean(), list.elements);
       }
+      if (['invoke-call', 'invoke-apply', 'invoke-bind'].includes(callee.kind) && mapMethod(callee.target)) gap('unmodeled Map receiver rebound', node);
       if (callee.kind === 'invoke-call') return callValue(node, callee.target, args.slice(1));
       if (callee.kind === 'invoke-apply') {
         if (!args[1]?.elements) { gap('unresolved apply argument list', node, Boolean(value.bits & (SECRET | ENV | REMOTE))); return value; }
@@ -6746,20 +6794,39 @@ function createFlowAnalysis(files) {
         }
         return combined;
       }
-      if (callee.kind === 'map-get') return callee.target.props?.get(args[0]?.value) || clean();
+      if (callee.kind === 'unmodeled-map-member') { gap('unmodeled Map method', node); return value; }
+      if (callee.kind === 'map-get') {
+        const entries = callee.target.mapEntries;
+        const values = [...new Set((args[0]?.value === undefined
+          ? [...(entries?.values() || [])]
+          : [entries?.get(args[0].value), entries?.get(UNKNOWN_MAP_KEY)]).filter(Boolean))];
+        // A structural union would detach possible object values from their
+        // original aliases. Until those heap effects can be joined, an
+        // ambiguous reference-valued lookup cannot establish complete coverage.
+        if (values.length > 1 && values.some(v => v.props || v.elements || v.mapEntries)) gap('joined Map value aliases', node);
+        return merge(...values);
+      }
       if (callee.kind === 'map-set') {
-        if (args[0]?.value === undefined) { gap(); return callee.target; }
-        callee.target.props.set(args[0].value, args[1] || clean());
+        const entries = callee.target.mapEntries;
+        if (args[0]?.value === undefined) entries.set(UNKNOWN_MAP_KEY,
+          merge(entries.get(UNKNOWN_MAP_KEY), args[1] || clean()));
+        else entries.set(args[0].value, args[1] || clean());
         callee.target.bits |= (args[1]?.bits || 0);
         return callee.target;
       }
       if (callee.kind === 'Map') {
-        const props = new Map();
-        for (const pair of args[0]?.elements || []) {
-          if (pair?.elements?.length >= 2 && pair.elements[0]?.value !== undefined) props.set(pair.elements[0].value, pair.elements[1]);
-          else gap();
+        const iterable = args[0];
+        // Copy entries shallowly, independently of ordinary own properties.
+        const entries = iterable?.kind === 'map' ? new Map(iterable.mapEntries || []) : new Map();
+        const knownEmpty = iterable && Object.hasOwn(iterable, 'value') && (iterable.value === null || iterable.value === undefined);
+        if (args.length && !knownEmpty && !iterable?.elements && iterable?.kind !== 'map') gap('unresolved Map iterable', node);
+        for (const pair of iterable?.elements || []) {
+          if (pair?.elements?.length >= 2) {
+            if (pair.elements[0]?.value !== undefined) entries.set(pair.elements[0].value, pair.elements[1]);
+            else entries.set(UNKNOWN_MAP_KEY, merge(entries.get(UNKNOWN_MAP_KEY), pair.elements[1]));
+          } else gap();
         }
-        return { bits: merge(...props.values()).bits, kind: 'map', props };
+        return { bits: merge(...entries.values()).bits, kind: 'map', mapEntries: entries };
       }
       if (callee.kind === 'object-values' || callee.kind === 'object-entries') {
         const entries = [...(args[0]?.props || new Map()).entries()];
@@ -6852,7 +6919,10 @@ function createFlowAnalysis(files) {
       }
       if (['events', 'event-emitter-constructor'].includes(callee.kind)) return { bits: 0, kind: 'event-emitter', listeners: new Map() };
       if (callee.kind === 'vm' && value.bits & REMOTE) hint(node, 'remote-vm-code');
-      if (callee.kind === 'function') return invoke(callee, args, false, callee.boundThis);
+      if (callee.kind === 'function') {
+        if (callee.joinedScope && joinedCallMayWrite(callee)) gap('joined callable heap effects', node);
+        return invoke(callee, args, false, callee.boundThis);
+      }
       if (callee.kind === 'class') {
         const instance = { bits: callee.bits, kind: 'instance', props: new Map(callee.props || []) };
         const constructor = callee.props?.get('constructor');
@@ -6939,7 +7009,14 @@ function createFlowAnalysis(files) {
       try {
         switch (node.type) {
           case 'Literal': return literal(node.value);
-          case 'Identifier': return scope.get(node.name) || tagged(({ process: 'process', module: 'module', Bun: 'Bun', fetch: 'fetch', WebSocket: 'WebSocket', require: 'require', Reflect: 'Reflect', Proxy: 'Proxy', Function: 'Function', Map: 'Map', Object: 'Object', Array: 'Array', Promise: 'Promise', setTimeout: 'setTimeout', setInterval: 'setInterval', setImmediate: 'setImmediate', globalThis: 'global', global: 'global' })[node.name]);
+          case 'Identifier': {
+            const bound = scope.get(node.name);
+            if (bound) return bound;
+            // Only the unshadowed global is known undefined. Unknown abstract
+            // values also lack .value, so the constructor must check ownership.
+            if (node.name === 'undefined') return literal(undefined);
+            return tagged(({ process: 'process', module: 'module', Bun: 'Bun', fetch: 'fetch', WebSocket: 'WebSocket', require: 'require', Reflect: 'Reflect', Proxy: 'Proxy', Function: 'Function', Map: 'Map', Object: 'Object', Array: 'Array', Promise: 'Promise', setTimeout: 'setTimeout', setInterval: 'setInterval', setImmediate: 'setImmediate', globalThis: 'global', global: 'global' })[node.name]);
+          }
           case 'ThisExpression': return scope.get('this') || clean();
           case 'MetaProperty': return clean();
           case 'ClassExpression': case 'ClassDeclaration': return classValue(node, scope);
