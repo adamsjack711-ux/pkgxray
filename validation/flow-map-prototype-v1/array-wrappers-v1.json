@@ -1,0 +1,12 @@
+{
+  "schemaVersion":1,
+  "purpose":"Freeze benign array wrappers that carry aggregate Map taint but are not Map receivers.",
+  "network":0,
+  "submittedPackageCodeExecuted":false,
+  "cases":[
+    {"id":"AW01","source":"const m=new Map();module.exports=[m].length"},
+    {"id":"AW02","source":"const m=new Map();module.exports=[m,7].length"},
+    {"id":"AW03","source":"const m=new Map();module.exports=Array.of(m,7).length"}
+  ],
+  "expected":"safe-parsed"
+}
