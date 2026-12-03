@@ -71,7 +71,7 @@ function inspectRun(file, line, script, findings) {
 
 // A shared conservative YAML view drives both findings and literal traversal.
 // Block scalar bodies are data here and can never invent metadata references.
-function yamlDeclarations(file, content, reasons) {
+function yamlDeclarations(file, content, reasons, mappingHeaders = []) {
   const declarations = [], lines = content.split(/\r?\n/), stack = [], stepLines = new Map();
   let block = null;
   const flush = () => {
@@ -99,6 +99,7 @@ function yamlDeclarations(file, content, reasons) {
     if (entry[2] && stepScope && stepIndex === ancestors.length - 1) stepLines.set(stepScope, index + 1);
     const context = { file, line: index + 1, key, ancestors, indent: effectiveIndent,
       ...(stepScope && stepLines.has(stepScope) ? { stepLine: stepLines.get(stepScope) } : {}) };
+    if (!raw.trim()) mappingHeaders.push(context);
     if (/^[>|][1-9+-]*(?:\s+#.*)?$/.test(raw)) {
       block = { ...context, multiline: true, blockStyle: raw.trim()[0], lines: [] };
       if (["uses", "permissions", "using", "main", "pre", "post", "image"].includes(key)) reasons.add(`${file}:${index + 1}: multiline ${key} scalar is unsupported`);
@@ -354,7 +355,8 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
     if (visited.has(item.file)) continue;
     visited.add(item.file);
     const parseReasons = new Set();
-    const declarations = yamlDeclarations(item.file, sourceFiles[item.file], parseReasons);
+    const mappingHeaders = [];
+    const declarations = yamlDeclarations(item.file, sourceFiles[item.file], parseReasons, mappingHeaders);
     for (const reason of parseReasons) reasons.add(reason);
     const metadata=item.role==="action",fields=metadata?runtimeDeclarations(declarations):[];
     const using=fields.filter(ref=>ref.key==="using"),runtime=using.length===1?using[0].value:null;
@@ -419,6 +421,11 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
       await collect(ref, target, "dockerfile", item);
       reasons.add(`${item.file}: Docker build context, base images and Dockerfile commands were not resolved or executed`);
     } else if (using[0].value === "composite") {
+      const compositeGrammar = require("./actions-composite-scripts");
+      const pathSteps = compositeGrammar.classifyCompositePathSteps(declarations, mappingHeaders, {
+        mappingComplete: parseReasons.size === 0,
+        safeActionDirectory: /^[A-Za-z0-9._/-]+$/.test(path.posix.dirname(item.file))
+      });
       const stepFields=new Map();
       for(const field of declarations)if(field.stepLine!==undefined&&field.ancestors[0]==="runs"&&
           (isStep(field.ancestors)||(field.ancestors.length===3&&field.ancestors[1]==="steps"&&field.ancestors[2]==="env"))) {
@@ -434,7 +441,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
         const safeActionDirectory=/^[A-Za-z0-9._/-]+$/.test(path.posix.dirname(item.file));
         const overrides=step.filter(field=>field.ancestors.includes("env")&&["GITHUB_ACTION_PATH","BASH_ENV","ENV","PATH"].includes(field.key));
         const anchorOverride=overrides.some(field=>field.key!=="GITHUB_ACTION_PATH"||field.multiline||!/^\$\{\{[ \t]*github\.action_path[ \t]*\}\}$/.test(field.value));
-        const parsed=require("./actions-composite-scripts").classifyCompositeScripts(ref.value,shells.length===1?shells[0].value:null,{mappingComplete:parseReasons.size===0&&uniqueRun&&!dynamicEnv&&safeActionDirectory&&(!ref.multiline||ref.blockStyle==="|"),anchorOverride});
+        const parsed=pathSteps.get(ref.line)||compositeGrammar.classifyCompositeScripts(ref.value,shells.length===1?shells[0].value:null,{mappingComplete:parseReasons.size===0&&uniqueRun&&!dynamicEnv&&safeActionDirectory&&(!ref.multiline||ref.blockStyle==="|"),anchorOverride});
         if(parsed.status==="not-referenced")continue;
         if(parsed.status!=="resolved") {
           work++; references.push({file:item.file,line:ref.line,kind:"composite-script",status:"omitted",reason:parsed.reason,
@@ -447,6 +454,11 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
           const collected=await collect(ref,target,script.runtimeJavaScript?"composite-node":"composite-script",item);
           const edge=references[references.length-1];
           if(edge&&edge.target===target)edge.interpreter=script.interpreter;
+          if(edge&&script.conditionalPath) {
+            edge.sourceDiscovery = "conditional-next-step-action-path";
+            edge.pathSetupLine = script.pathSetupLine;
+            reasons.add(`${item.file}:${ref.line}: Conditional next-step GITHUB_PATH source candidate only; PATH availability, command selection, step success and execution are not established`);
+          }
           if(collected)reasons.add(`${item.file}: Composite script imports, interpreter behavior and runtime effects are not fully resolved`);
         }
       }

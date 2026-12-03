@@ -80,4 +80,56 @@ function classifyCompositeScripts(script, shell, context = {}) {
   }
   return { status: "resolved", references };
 }
-module.exports = { classifyCompositeScripts };
+// This is source discovery under ordinary runner/builtin semantics, not PATH
+// evaluation. Only the first two steps can form a pair: an earlier opaque step
+// could have changed future shell/PATH state. The alias belongs to the writer
+// step; only the action-relative directory candidate crosses the step boundary.
+function classifyCompositePathSteps(declarations, headers, context = {}) {
+  const results = new Map(), direct = x => x.ancestors.length === 2 && x.ancestors[0] === "runs" && x.ancestors[1] === "steps";
+  const runs = declarations.filter(x => direct(x) && x.key === "run");
+  const writers = runs.filter(x => /\bGITHUB_PATH\b/.test(x.value));
+  if (!writers.length) return results;
+  const reason = "Composite GITHUB_PATH propagation is outside the supported first-step append and immediate next-step literal shell-command subset";
+  for (const writer of writers) results.set(writer.line, {status:"unresolved", reason, references:[]});
+  if (!context.mappingComplete || !context.safeActionDirectory) return results;
+  // Empty mapping containers must also be counted: scalar-only YAML views
+  // cannot distinguish duplicate runs/steps/env mappings on their own.
+  if (headers.filter(x => x.key === "runs" && !x.ancestors.length).length !== 1 ||
+      headers.filter(x => x.key === "steps" && x.ancestors.length === 1 && x.ancestors[0] === "runs").length !== 1 ||
+      declarations.some(x => (x.key === "runs" && !x.ancestors.length) || (x.key === "steps" && x.ancestors.length === 1 && x.ancestors[0] === "runs"))) return results;
+  const all = [...declarations, ...headers];
+  // Unsupported outer env mappings cannot supply trustworthy shell state.
+  if (all.some(x => x.key === "env" && (x.ancestors.length === 0 || (x.ancestors.length === 1 && x.ancestors[0] === "runs")))) return results;
+  const steps = [...new Set(all.filter(direct).map(x => x.stepLine))].sort((a,b) => a-b);
+  if (steps.length < 2 || steps.some(x => !Number.isSafeInteger(x))) return results;
+  const fields = step => all.filter(x => x.stepLine === step && x.ancestors[0] === "runs");
+  function clean(step, writer) {
+    const rows=fields(step), keys=writer ? ["run","shell","env","name","id"] : ["run","shell","name","id"];
+    if (rows.some(x => direct(x) ? !keys.includes(x.key) : !(writer && x.ancestors.length === 3 && x.ancestors[1] === "steps" && x.ancestors[2] === "env"))) return null;
+    const own=rows.filter(direct);
+    if (new Set(own.map(x=>x.key)).size !== own.length) return null;
+    const run=own.find(x=>x.key==="run"), shell=own.find(x=>x.key==="shell");
+    if (!run || !shell || shell.multiline || !["bash","sh"].includes(shell.value) || (run.multiline && run.blockStyle!=="|")) return null;
+    if (typeof run.value !== "string" || run.value.length>8192 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]|\r(?!\n)/.test(run.value)) return null;
+    return {rows,own,run};
+  }
+  const first=clean(steps[0],true), next=clean(steps[1],false);
+  if (!first || !next || !writers.includes(first.run)) return results;
+  const envHeader=first.own.filter(x=>x.key==="env"), env=first.rows.filter(x=>!direct(x));
+  if (envHeader.length!==1 || Object.hasOwn(envHeader[0],"value") || env.length!==1) return results;
+  const alias=env[0];
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(alias.key) || /^(?:GITHUB_|RUNNER_)/.test(alias.key) || ["PATH","BASH_ENV","ENV","SHELLOPTS","BASHOPTS"].includes(alias.key) || alias.multiline || !/^\$\{\{[ \t]*github\.action_path[ \t]*\}\}$/.test(alias.value)) return results;
+  const append=first.run.value.trim();
+  const echo=/^echo[ \t]+"\$(?:([A-Za-z_][A-Za-z0-9_]*)|\{([A-Za-z_][A-Za-z0-9_]*)\})"[ \t]+>>[ \t]+(?:"\$(?:GITHUB_PATH|\{GITHUB_PATH\})"|\$(?:GITHUB_PATH|\{GITHUB_PATH\}))$/.exec(append);
+  if (!echo || (echo[1]||echo[2])!==alias.key) return results;
+  // No same-step use, function definitions, shell assignments, redirections,
+  // interpolation, concatenation, branches or additional commands/lines.
+  const command=next.run.value.trim();
+  if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*\.sh(?:[ \t]+[A-Za-z0-9_./:-]+)*$/.test(command) || command.length>4096) return results;
+  const words=command.split(/[ \t]+/), target=words[0];
+  if (words.length>64 || /^(?:\.env|credentials)(?:\.|$)/i.test(target)) return results;
+  results.set(first.run.line,{status:"resolved",references:[]});
+  results.set(next.run.line,{status:"resolved",references:[{target,interpreter:"direct",runtimeJavaScript:false,conditionalPath:true,pathSetupLine:first.run.line}]});
+  return results;
+}
+module.exports = { classifyCompositeScripts, classifyCompositePathSteps };

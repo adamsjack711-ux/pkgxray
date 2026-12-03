@@ -151,6 +151,29 @@ script. At most 32 simple command lines, 64 words per line
 and 8,192 characters are considered. The helper does no shell parsing beyond
 this subset and never invokes an interpreter, command or target code.
 
+A separate source-discovery subset recognizes a composite action's first step
+when its sole Bash/sh command is `echo "$ACTION_DIRECTORY" >> "$GITHUB_PATH"`
+and its sole step environment entry binds `ACTION_DIRECTORY` exactly to
+`${{ github.action_path }}`. Other valid variable names and braced variable
+spellings are accepted, as is an unquoted `$GITHUB_PATH` redirect target.
+Declaration order does not matter. The immediately following Bash/sh step may
+name one bare literal `.sh` command with optional simple literal arguments.
+Only that action-relative file becomes a conditional source candidate, sharing
+the same guarded collector. The alias itself is step-local. No PATH state is
+carried between actions or workflows, or past an intervening step.
+
+This subset abstains on earlier opaque steps, duplicate mapping containers,
+dynamic or additional environment entries, `GITHUB_PATH`/PATH/startup overrides,
+conditions, extra commands, trailing shell comments, functions, assignments,
+concatenation, unsupported shells and shell expansion. The reference ledger marks
+the candidate `conditional-next-step-action-path`; coverage reasons state that
+PATH availability, command selection, step success and execution are unverified.
+This is a may-reference under ordinary runner/builtin semantics, not a runtime
+edge, proof of successful PATH modification or unique executable resolution.
+Shell startup overrides and runtime writes remain unknown. JavaScript runtime
+provenance, incomplete-source holds and installation authority are unchanged;
+Jev can receive only the original captured text under its existing selection rules.
+
 Collected composite source shares the unchanged 256-KiB/file, 100-file and
 4-MiB limits. It does not inherit the opt-in large Node main/pre/post allowance.
 Sensitive composite script paths, links/hard links, binary text and changed
