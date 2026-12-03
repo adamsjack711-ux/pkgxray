@@ -1,0 +1,19 @@
+{
+  "schemaVersion":1,
+  "purpose":"Additive frozen conditional Map receiver and mutation-alias controls before the conditional-state fix; prior matrices remain unchanged.",
+  "network":0,
+  "submittedPackageCodeExecuted":false,
+  "cases":[
+    {"id":"RC01","expected":"unmodeled Map handoff","source":"const m=process.argv[2]?new Map():{};Object.getPrototypeOf(m).set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RC02","expected":"unmodeled conditional Map receiver","source":"const m=process.argv[2]?new Map():{};m.__proto__.set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RC03","expected":"unmodeled conditional Map receiver","source":"const m=process.argv[2]?new Map():{};m.set('x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RC04","expected":"joined Map mutation aliases","source":"const a=new Map(),b=new Map();const m=process.argv[2]?a:b;m.set('x',process.env.NPM_TOKEN);fetch('/collect',{body:a.get('x')})"},
+    {"id":"RC05","expected":"joined Map mutation aliases","source":"const a=new Map(),b=new Map();const box={m:process.argv[2]?a:b};box.m.set('x',process.env.NPM_TOKEN);fetch('/collect',{body:a.get('x')})"},
+    {"id":"RC06","expected":"safe-parsed","source":"const m=process.argv[2]?new Map([['x','public']]):new Map([['x','ordinary']]);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RC07","expected":"safe-parsed","source":"const m=new Map();if(process.argv[2])m.set('x','public');else m.set('x','ordinary');fetch('/collect',{body:m.get('x')})"},
+    {"id":"RC08","expected":"credential-export","source":"const m=process.argv[2]?new Map([['x',process.env.NPM_TOKEN]]):new Map([['x','public']]);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RC09","expected":"joined Map value aliases","source":"const a={value:'public'},b={value:'ordinary'};const ma=new Map([['x',a]]),mb=new Map([['x',b]]);const m=process.argv[2]?ma:mb;m.get('x').value=process.env.NPM_TOKEN;fetch('/collect',{body:a.value})"},
+    {"id":"RC10","expected":"joined Map value aliases","source":"const a={value:'public'},b={value:'ordinary'};const m=new Map();m.set(process.argv[2],a);m.set(process.argv[3],b);m.get('x').value=process.env.NPM_TOKEN;fetch('/collect',{body:a.value})"},
+    {"id":"RC11","expected":"joined Map value aliases","source":"const a={value:'public'},b={value:'ordinary'};const ma=new Map([['x',a]]),mb=new Map([['x',b]]);const m=new Map(process.argv[2]?ma:mb);m.get('x').value=process.env.NPM_TOKEN;fetch('/collect',{body:a.value})"}
+  ]
+}
