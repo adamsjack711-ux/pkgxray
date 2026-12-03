@@ -1,0 +1,896 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "41802445ba96443267f4c59bc17fb17df8a20db7",
+  "baselineSourceSha256": "770d3373c4b077c4a4b9d71b984678798e49d8939e32fab4900b7800e0fd177e",
+  "candidateSourceSha256": "3a09dfda8383c58615ea5eea0bb53b8af90e4d6e191665b6c4a7d178296c81ba",
+  "groups": {
+    "original6": {
+      "baselinePassed": 1,
+      "candidatePassed": 6,
+      "total": 6,
+      "skipped": 0
+    },
+    "peer20": {
+      "baselinePassed": 7,
+      "candidatePassed": 20,
+      "total": 20,
+      "skipped": 0
+    },
+    "overflow1": {
+      "baselinePassed": 0,
+      "candidatePassed": 1,
+      "total": 1,
+      "skipped": 0
+    },
+    "constructor10": {
+      "baselinePassed": 4,
+      "candidatePassed": 10,
+      "total": 10,
+      "skipped": 0
+    },
+    "namespace6": {
+      "baselinePassed": 3,
+      "candidatePassed": 6,
+      "total": 6,
+      "skipped": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "MAP01",
+      "expected": {
+        "status": "parsed",
+        "credentialExport": false
+      },
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 43,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MAP02",
+      "expected": {
+        "status": "parsed",
+        "credentialExport": true
+      },
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 36,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MAP03",
+      "expected": {
+        "status": "parsed",
+        "credentialExport": true
+      },
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MAP04",
+      "expected": {
+        "status": "parsed",
+        "credentialExport": true
+      },
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 8,
+            "nodeType": "NewExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MAP05",
+      "expected": {
+        "status": "parsed",
+        "credentialExport": true
+      },
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 29,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MAP06",
+      "expected": {
+        "status": "unmodeled",
+        "credentialExport": false
+      },
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 0,
+            "nodeType": "ClassDeclaration",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 0,
+            "nodeType": "ClassDeclaration",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP01",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP02",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 18,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP03",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 28,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP04",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP05",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 113,
+            "nodeType": "CallExpression",
+            "reason": "joined callable heap effects",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP06",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 113,
+            "nodeType": "CallExpression",
+            "reason": "joined callable heap effects",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP07",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 112,
+            "nodeType": "CallExpression",
+            "reason": "joined callable heap effects",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP08",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP09",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP10",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": true,
+        "gaps": [
+          {
+            "index": 43,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP11",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP12",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP13",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP14",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP15",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP16",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP17",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP18",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 18,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          },
+          {
+            "index": 63,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP19",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 133,
+            "nodeType": "CallExpression",
+            "reason": "joined callable heap effects",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP20",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "MP21",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 404,
+            "nodeType": "CallExpression",
+            "reason": "callable alternatives limit",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP01",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP02",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 18,
+            "nodeType": "CallExpression",
+            "reason": "unmodeled executable semantics",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP03",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP04",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP05",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 80,
+            "nodeType": "AssignmentExpression",
+            "reason": "unresolved object assignment",
+            "relevant": true
+          }
+        ],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP06",
+      "expected": "unmodeled",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 8,
+            "nodeType": "NewExpression",
+            "reason": "unresolved Map iterable",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP07",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP08",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP09",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP10",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP11",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP12",
+      "expected": "safe-parsed",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP13",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP14",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP15",
+      "expected": "credential-export",
+      "baseline": {
+        "status": "parsed",
+        "credentialExport": false,
+        "gaps": [],
+        "passed": false
+      },
+      "candidate": {
+        "status": "parsed",
+        "credentialExport": true,
+        "gaps": [],
+        "passed": true
+      }
+    },
+    {
+      "id": "RMP16",
+      "expected": "detect-or-review",
+      "baseline": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 77,
+            "nodeType": "AssignmentExpression",
+            "reason": "unresolved object assignment",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      },
+      "candidate": {
+        "status": "unmodeled",
+        "credentialExport": false,
+        "gaps": [
+          {
+            "index": 77,
+            "nodeType": "CallExpression",
+            "reason": "joined Map value aliases",
+            "relevant": true
+          }
+        ],
+        "passed": true
+      }
+    }
+  ],
+  "packageCodeExecution": 0,
+  "network": 0,
+  "providerCalls": 0,
+  "readinessCredit": false
+}

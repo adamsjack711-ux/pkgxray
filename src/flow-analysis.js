@@ -97,8 +97,12 @@ function joinValues(values, context, depth = 0) {
   }
   if (present.length && present.every(v => v.kind === present[0].kind)) out.kind = present[0].kind;
   if (present.length && present.every(v => Object.hasOwn(v, 'value') && v.value === present[0].value)) out.value = present[0].value;
-  const keys = new Set(present.flatMap(v => v.props ? [...v.props.keys()] : []));
-  if (keys.size || present.some(v => v.props)) out.props = new Map([...keys].map(k => [k, joinValues(present.map(v => v.props?.get(k) || clean()), context, depth + 1)]));
+  // Map entries and ordinary own properties are distinct JavaScript namespaces.
+  // Both heap tables must survive snapshots and control-flow joins independently.
+  for (const field of ['props', 'mapEntries']) {
+    const keys = new Set(present.flatMap(v => v[field] ? [...v[field].keys()] : []));
+    if (keys.size || present.some(v => v[field])) out[field] = new Map([...keys].map(k => [k, joinValues(present.map(v => v[field]?.get(k) || clean()), context, depth + 1)]));
+  }
   if (present.some(v => v.elements)) {
     const length = Math.max(...present.map(v => v.elements?.length || 0));
     out.elements = Array.from({ length }, (_, i) => joinValues(present.map(v => v.elements?.[i] || clean()), context, depth + 1));
@@ -361,27 +365,36 @@ function createFlowAnalysis(files) {
         return combined;
       }
       if (callee.kind === 'map-get') {
-        const props = callee.target.props;
-        return args[0]?.value === undefined
-          ? merge(...(props?.values() || []))
-          : merge(props?.get(args[0].value), props?.get(UNKNOWN_MAP_KEY));
+        const entries = callee.target.mapEntries;
+        const values = [...new Set((args[0]?.value === undefined
+          ? [...(entries?.values() || [])]
+          : [entries?.get(args[0].value), entries?.get(UNKNOWN_MAP_KEY)]).filter(Boolean))];
+        // A structural union would detach possible object values from their
+        // original aliases. Until those heap effects can be joined, an
+        // ambiguous reference-valued lookup cannot establish complete coverage.
+        if (values.length > 1 && values.some(v => v.props || v.elements || v.mapEntries)) gap('joined Map value aliases', node);
+        return merge(...values);
       }
       if (callee.kind === 'map-set') {
-        if (args[0]?.value === undefined) callee.target.props.set(UNKNOWN_MAP_KEY,
-          merge(callee.target.props.get(UNKNOWN_MAP_KEY), args[1] || clean()));
-        else callee.target.props.set(args[0].value, args[1] || clean());
+        const entries = callee.target.mapEntries;
+        if (args[0]?.value === undefined) entries.set(UNKNOWN_MAP_KEY,
+          merge(entries.get(UNKNOWN_MAP_KEY), args[1] || clean()));
+        else entries.set(args[0].value, args[1] || clean());
         callee.target.bits |= (args[1]?.bits || 0);
         return callee.target;
       }
       if (callee.kind === 'Map') {
-        const props = new Map();
-        for (const pair of args[0]?.elements || []) {
+        const iterable = args[0];
+        // Copy entries shallowly, independently of ordinary own properties.
+        const entries = iterable?.kind === 'map' ? new Map(iterable.mapEntries || []) : new Map();
+        if (args.length && iterable?.value !== null && !iterable?.elements && iterable?.kind !== 'map') gap('unresolved Map iterable', node);
+        for (const pair of iterable?.elements || []) {
           if (pair?.elements?.length >= 2) {
-            if (pair.elements[0]?.value !== undefined) props.set(pair.elements[0].value, pair.elements[1]);
-            else props.set(UNKNOWN_MAP_KEY, merge(props.get(UNKNOWN_MAP_KEY), pair.elements[1]));
+            if (pair.elements[0]?.value !== undefined) entries.set(pair.elements[0].value, pair.elements[1]);
+            else entries.set(UNKNOWN_MAP_KEY, merge(entries.get(UNKNOWN_MAP_KEY), pair.elements[1]));
           } else gap();
         }
-        return { bits: merge(...props.values()).bits, kind: 'map', props };
+        return { bits: merge(...entries.values()).bits, kind: 'map', mapEntries: entries };
       }
       if (callee.kind === 'object-values' || callee.kind === 'object-entries') {
         const entries = [...(args[0]?.props || new Map()).entries()];
