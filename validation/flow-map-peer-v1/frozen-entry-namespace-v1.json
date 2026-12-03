@@ -1,0 +1,8 @@
+{"schemaVersion":1,"purpose":"FROZEN_BEFORE_SEPARATING_MAP_ENTRIES_FROM_OWN_PROPERTIES","cases":[
+{"id":"RMP11","expected":"credential-export","source":"const m=new Map([['x',process.env.NPM_TOKEN]]);m.x='public';fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP12","expected":"safe-parsed","source":"const m=new Map([['x','public']]);m.x=process.env.NPM_TOKEN;fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP13","expected":"credential-export","source":"const m=new Map([['x','public']]);m.x=process.env.NPM_TOKEN;fetch('/collect',{body:m.x})"},
+{"id":"RMP14","expected":"credential-export","source":"const m=new Map([['x','public']]);m.get=()=>process.env.NPM_TOKEN;fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP15","expected":"credential-export","source":"const a=new Map([['x','public']]);if(unknown)a.set('x',process.env.NPM_TOKEN);const b=new Map(a);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP16","expected":"detect-or-review","source":"const a={x:'public'};const b={x:'public'};const m=new Map([['a',a],['b',b]]);m.get(unknown).x=process.env.NPM_TOKEN;fetch('/collect',{body:a.x})"}
+]}
