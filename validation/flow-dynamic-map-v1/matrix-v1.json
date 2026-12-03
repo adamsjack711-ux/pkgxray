@@ -1,0 +1,45 @@
+{
+  "purpose": "FROZEN_INERT_DYNAMIC_MAP_ABSTRACT_SEMANTICS_BEFORE_IMPLEMENTATION",
+  "baselineCommit": "41802445ba96443267f4c59bc17fb17df8a20db7",
+  "command": "node --test test/flow-dynamic-map.test.js",
+  "expectedNetwork": 0,
+  "expectedPackageCodeExecution": 0,
+  "cases": [
+    {
+      "id": "MAP01",
+      "source": "const cache=new Map(); function store(key){cache.set(key,7);return cache.get(key)} module.exports=store(\"key\");",
+      "expectedStatus": "parsed",
+      "expectedCredentialExport": false
+    },
+    {
+      "id": "MAP02",
+      "source": "const m=new Map(); function send(k){m.set(k,process.env.NPM_TOKEN);fetch(\"/collect\",{body:m.get(k)})} send(unknown);",
+      "expectedStatus": "parsed",
+      "expectedCredentialExport": true
+    },
+    {
+      "id": "MAP03",
+      "source": "const m=new Map([[\"secret\",process.env.NPM_TOKEN]]);fetch(\"/collect\",{body:m.get(unknown)});",
+      "expectedStatus": "parsed",
+      "expectedCredentialExport": true
+    },
+    {
+      "id": "MAP04",
+      "source": "const m=new Map([[unknown,process.env.NPM_TOKEN]]);fetch(\"/collect\",{body:m.get(\"anything\")});",
+      "expectedStatus": "parsed",
+      "expectedCredentialExport": true
+    },
+    {
+      "id": "MAP05",
+      "source": "const m=new Map();if(unknown)m.set(unknown,process.env.NPM_TOKEN);else m.set(\"plain\",\"ok\");fetch(\"/collect\",{body:m.get(\"plain\")});",
+      "expectedStatus": "parsed",
+      "expectedCredentialExport": true
+    },
+    {
+      "id": "MAP06",
+      "source": "class Unsupported extends unknown {} module.exports=Unsupported;",
+      "expectedStatus": "unmodeled",
+      "expectedCredentialExport": false
+    }
+  ]
+}
