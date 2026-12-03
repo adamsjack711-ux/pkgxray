@@ -49,13 +49,21 @@ async function vmScan(options) {
 
 async function install(options) {
   let result;
-  try { result = await require("../../src/install").installProject(options.project, { reviewScope: "local-user", reviewDecisions: localReviewDecisions() }); }
-  catch (error) { result = { decision: "review", installed: false, error: error.message }; }
+  const installer = require("../../src/install");
+  try { result = await installer.installProject(options.project, { reviewScope: "local-user", reviewDecisions: localReviewDecisions() }); }
+  catch (error) {
+    result = { decision: "review", installed: false, error: installer.installationErrorMessage(error) };
+    const cleanupIncomplete = installer.cleanupFailureSummary(error);
+    if (cleanupIncomplete) result.cleanupIncomplete = cleanupIncomplete;
+  }
   if (options.format === "json") writeJson(result);
   else if (result.error) process.stderr.write(`Installation refused: ${result.error}\n`);
   else process.stdout.write(`Installed ${result.installed} approved packages; lifecycle scripts disabled.\nReceipt: ${result.receiptPath}\n${result.backupPath ? `Previous node_modules: ${result.backupPath}\n` : ""}`);
   if (result.cleanupIncomplete && options.format !== "json") {
-    process.stderr.write(`Warning: ${result.cleanupIncomplete.message} (${result.cleanupIncomplete.errors.join("; ")}). If ${result.cleanupIncomplete.lockPath} remains, remove it before the next install.\n`);
+    const lockHint = result.cleanupIncomplete.lockPath
+      ? `If ${result.cleanupIncomplete.lockPath} remains, remove it before the next install.`
+      : "Check the project install lock before the next install.";
+    process.stderr.write(`Warning: ${result.cleanupIncomplete.message} (${result.cleanupIncomplete.errors.join("; ")}). ${lockHint}\n`);
   }
   process.exitCode = result.decision === "allow" ? 0 : 3;
 }

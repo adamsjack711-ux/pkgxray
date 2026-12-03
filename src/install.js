@@ -9,11 +9,69 @@ const cfg = require("./config");
 const npmRange = require("./npm-range");
 const { guardExtension } = require("./quarantine");
 const { runCapture } = require("./bounded-process");
+const { isProxy } = require("node:util").types;
 
 const NAME = /^(?:@[a-zA-Z0-9][a-zA-Z0-9._-]*\/)?[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const object = value => value && typeof value === "object" && !Array.isArray(value);
+const CLEANUP_MESSAGE = "Installation cleanup incomplete; private staging directories or the install lock may remain";
+
+// Thrown values can be primitive, frozen, or have accessor properties. Keep
+// diagnostics useful without invoking a caller's getters or coercion hooks.
+function installationErrorMessage(error) {
+  if (typeof error === "string") return error;
+  if (error && ["object", "function"].includes(typeof error) && !isProxy(error)) {
+    try {
+      const message = Object.getOwnPropertyDescriptor(error, "message");
+      if (message && Object.hasOwn(message, "value") && typeof message.value === "string") return message.value;
+    } catch { /* retain a generic message and the original cause */ }
+  }
+  return "Installation failed";
+}
+
+function summarizeCleanupFailures(failures) {
+  const errors = [];
+  for (let index = 0; index < failures.length; index++) {
+    const item = Object.getOwnPropertyDescriptor(failures, String(index));
+    const failure = item && Object.hasOwn(item, "value") ? item.value : null;
+    let code;
+    if (failure && ["object", "function"].includes(typeof failure) && !isProxy(failure)) {
+      const field = Object.getOwnPropertyDescriptor(failure, "code");
+      if (field && Object.hasOwn(field, "value")) code = field.value;
+    }
+    errors.push(typeof code === "string" && /^[A-Z][A-Z0-9_]{0,31}$/.test(code) ? code : "UNKNOWN");
+  }
+  return { message: CLEANUP_MESSAGE, errors, failedOperations: failures.length };
+}
+
+// The cleanup routine has only three operations. CLI diagnostics expose their
+// bounded error codes, never arbitrary filesystem messages, paths or stacks.
+function cleanupFailureSummary(error) {
+  if (!error || !["object", "function"].includes(typeof error) || isProxy(error)) return null;
+  try {
+    const field = Object.getOwnPropertyDescriptor(error, "cleanupErrors");
+    const failures = field && Object.hasOwn(field, "value") ? field.value : null;
+    if (!Array.isArray(failures) || isProxy(failures) || failures.length < 1 || failures.length > 3) return null;
+    return summarizeCleanupFailures(failures);
+  } catch { return null; }
+}
+
+function retainCleanupErrors(primary, failures) {
+  if (primary && ["object", "function"].includes(typeof primary) && !isProxy(primary)) {
+    try {
+      if (Object.isExtensible(primary) && !Object.getOwnPropertyDescriptor(primary, "cleanupErrors")) {
+        Object.defineProperty(primary, "cleanupErrors", { value: failures, configurable: true, writable: true });
+        return primary;
+      }
+    } catch { /* wrapper below preserves both the original value and cleanup */ }
+  }
+  // Never overwrite existing metadata or fail while decorating an immutable
+  // error. This rare wrapper contract retains the exact thrown value as cause.
+  const wrapped = new AggregateError(failures, installationErrorMessage(primary), { cause: primary });
+  Object.defineProperty(wrapped, "cleanupErrors", { value: failures });
+  return wrapped;
+}
 
 function validateBin(manifest) {
   if (manifest.directories?.bin !== undefined) throw new Error("Directory-based bin declarations are not supported");
@@ -239,7 +297,6 @@ async function installProject(project = ".", options = {}, deps = {}) {
     try { await fs.rmdir(mutex); } catch (error) { results.push({ status: "rejected", reason: error }); }
     return results.filter(result => result.status === "rejected").map(result => result.reason);
   };
-  const cleanupMessage = "Installation cleanup incomplete; private staging directories or the install lock may remain";
   let result;
   try {
     for (const name of ["npm-shrinkwrap.json"]) {
@@ -354,14 +411,14 @@ async function installProject(project = ".", options = {}, deps = {}) {
       receiptPath: path.join(target, ".pkgxray-install.json"), backupPath, lifecycleScripts: "disabled" };
   } catch (error) {
     const failures = await cleanup();
-    if (failures.length && error && typeof error === "object") error.cleanupErrors = failures;
-    throw error;
+    throw failures.length ? retainCleanupErrors(error, failures) : error;
   }
   const failures = await cleanup();
   if (failures.length) {
-    result.cleanupIncomplete = { message: cleanupMessage, errors: failures.map(error => error.message), lockPath: mutex };
+    result.cleanupIncomplete = { ...summarizeCleanupFailures(failures), lockPath: mutex };
   }
   return result;
 }
 
-module.exports = { installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli };
+module.exports = { installProject, validateLock, installEnvironment, verifyInstalled, resolveTrustedNpmCli,
+  cleanupFailureSummary, installationErrorMessage };

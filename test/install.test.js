@@ -340,7 +340,8 @@ test("cleanup failures after promotion are reported without hiding the completed
   assert.equal(result.decision, "allow");
   assert.ok(result.backupPath, "the caller must still learn where the previous node_modules went");
   assert.match(result.cleanupIncomplete.message, /cleanup incomplete/);
-  assert.deepEqual(result.cleanupIncomplete.errors, ["test cleanup failure"]);
+  assert.deepEqual(result.cleanupIncomplete.errors, ["EACCES"]);
+  assert.equal(result.cleanupIncomplete.failedOperations, 1);
   fs.rm = originalRemove;
   assert.equal(await fs.readFile(path.join(f.project, "node_modules/demo/index.js"), "utf8"), "module.exports = 42;\n");
   const names = await fs.readdir(f.project);
@@ -353,6 +354,7 @@ test("cleanup failures after promotion are reported without hiding the completed
 test("a cleanup failure never replaces the real installation error", async t => {
   const f = await fixture(t);
   const originalRemove = fs.rm;
+  const primary = new Error("npm ci failed for the real reason");
   let npmRoot;
   t.after(async () => {
     fs.rm = originalRemove;
@@ -364,12 +366,89 @@ test("a cleanup failure never replaces the real installation error", async t => 
       if (target === npmRoot) throw Object.assign(new Error("test cleanup failure"), { code: "EACCES" });
       return originalRemove(target, options);
     };
-    throw new Error("npm ci failed for the real reason");
+    throw primary;
   } }), error => {
+    assert.equal(error, primary);
     assert.match(error.message, /npm ci failed for the real reason/);
     assert.equal(error.cleanupErrors[0].code, "EACCES");
     return true;
   });
+});
+
+test("immutable, predecorated and primitive installation failures retain their cause and cleanup errors", async t => {
+  const oldMetadata = ["earlier cleanup context"];
+  const readOnly = new Error("read-only primary reason");
+  Object.defineProperty(readOnly, "cleanupErrors", { value: oldMetadata });
+  for (const [name, primary] of [
+    ["frozen", Object.freeze(new Error("frozen primary reason"))],
+    ["sealed", Object.seal(new Error("sealed primary reason"))],
+    ["read-only metadata", readOnly],
+    ["string", "primitive primary reason"],
+    ["number", 17], ["null", null], ["undefined", undefined]
+  ]) await t.test(name, async t => {
+    const f = await fixture(t), originalRemove = fs.rm;
+    const cleanupError = Object.assign(new Error("PRIVATE_CLEANUP_PATH/stack-marker"), { code: "EACCES" });
+    let npmRoot;
+    t.after(async () => {
+      fs.rm = originalRemove;
+      if (npmRoot) await originalRemove(npmRoot, { recursive: true, force: true });
+    });
+    await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+      npmRoot = path.dirname(opts.spawnOptions.cwd);
+      fs.rm = async (target, options) => {
+        if (target === npmRoot) throw cleanupError;
+        return originalRemove(target, options);
+      };
+      throw primary;
+    } }), error => {
+      assert.ok(error instanceof AggregateError);
+      assert.equal(error.cause, primary);
+      assert.equal(Object.hasOwn(error, "cause"), true);
+      assert.deepEqual(error.cleanupErrors, [cleanupError]);
+      assert.deepEqual(error.errors, [cleanupError]);
+      const summary = require("../src/install").cleanupFailureSummary(error);
+      assert.deepEqual(summary.errors, ["EACCES"]);
+      assert.equal(summary.failedOperations, 1);
+      assert.ok(!JSON.stringify(summary).includes("PRIVATE_CLEANUP_PATH"));
+      return true;
+    });
+  });
+  assert.equal(readOnly.cleanupErrors, oldMetadata, "existing metadata is never replaced");
+});
+
+nodeTest("cleanup diagnostics are bounded codes and never invoke error getters", () => {
+  const { cleanupFailureSummary, installationErrorMessage } = require("../src/install");
+  let touched = false;
+  const accessor = Object.defineProperty({}, "message", { get() { touched = true; throw Error("PRIVATE"); } });
+  Object.defineProperty(accessor, "cleanupErrors", { get() { touched = true; throw Error("PRIVATE"); } });
+  assert.equal(installationErrorMessage(accessor), "Installation failed");
+  assert.equal(cleanupFailureSummary(accessor), null);
+  assert.equal(touched, false);
+  const failures = [Object.assign(new Error("PRIVATE_PATH"), { code: "EIO" }), { code: "PRIVATE/path" }];
+  assert.deepEqual(cleanupFailureSummary({ cleanupErrors: failures }).errors, ["EIO", "UNKNOWN"]);
+  assert.equal(cleanupFailureSummary({ cleanupErrors: Array(1000) }), null);
+  assert.ok(!JSON.stringify(cleanupFailureSummary({ cleanupErrors: failures })).includes("PRIVATE"));
+});
+
+nodeTest("install CLI reports primary failure and source-free cleanup warning together", async () => {
+  const installer = require("../src/install"), commands = require("../bin/cli/commands");
+  const originalInstall = installer.installProject, originalWrite = process.stderr.write, oldExitCode = process.exitCode;
+  const error = new Error("real install failure");
+  Object.defineProperty(error, "cleanupErrors", { value: [Object.assign(new Error("PRIVATE_PATH/secret"), { code: "EACCES" })] });
+  let output = "";
+  installer.installProject = async () => { throw error; };
+  process.stderr.write = chunk => { output += chunk; return true; };
+  try {
+    await commands.CONFIGURED_COMMANDS.get("install")({ project: ".", format: "text" });
+    assert.equal(process.exitCode, 3);
+    assert.match(output, /Installation refused: real install failure/);
+    assert.match(output, /Warning: Installation cleanup incomplete/);
+    assert.match(output, /EACCES/);
+    assert.ok(!output.includes("PRIVATE_PATH"));
+    assert.ok(!output.includes(error.stack));
+  } finally {
+    installer.installProject = originalInstall; process.stderr.write = originalWrite; process.exitCode = oldExitCode;
+  }
 });
 
 test("inconsistent dependency locks cannot install an unapproved missing package", async t => {
