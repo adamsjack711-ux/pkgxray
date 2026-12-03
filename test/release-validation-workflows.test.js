@@ -2,6 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
+const crypto = require("node:crypto");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
@@ -36,7 +38,7 @@ test("PR release validation has an independent entrypoint and only shared code o
   }
   assert.match(job(release, "validate"), /dry_run: \$\{\{ github.event_name != 'workflow_dispatch' \|\| inputs.dry_run \}\}/);
   assert.match(job(pr, "validate"), /dry_run: true/);
-  assert.doesNotMatch(shared + pr, /secrets:|secrets\.|NPM_TOKEN|NODE_AUTH_TOKEN|id-token:|environment:|continue-on-error:/);
+  assert.doesNotMatch(shared + pr, /secrets:|secrets\.|PKGXRAY_NPM_PUBLISH_TOKEN|NPM_TOKEN|NODE_AUTH_TOKEN|id-token:|environment:|continue-on-error:/);
   assert.match(shared, /^permissions:\n  contents: read\n/m);
   assert.doesNotMatch(shared, /inputs\.(?!dry_run\b)|run-id:|github-token:|artifact-ids:|repository:/);
 });
@@ -98,9 +100,52 @@ test("publishing remains isolated behind protected matching release grant and co
   const release = workflow("release.yml"), publish = job(release, "publish");
   assert.match(publish, /^    needs: \[validate\]$/m);
   assert.match(publish, /if: github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected && needs.validate.outputs.publish_allowed == 'true' && needs.validate.outputs.validation_complete == 'true'/);
-  assert.doesNotMatch(publish, /actions\/checkout@|npm (?:ci|install|run)|^    environment:/m);
-  assert.match(publish, /NODE_AUTH_TOKEN: \$\{\{ secrets.NPM_TOKEN \}\}/);
+  assert.doesNotMatch(publish, /actions\/checkout@|npm (?:ci|install|run)/);
+  assert.match(publish, /^    environment: npm-release$/m);
+  assert.match(publish, /NODE_AUTH_TOKEN: \$\{\{ secrets.PKGXRAY_NPM_PUBLISH_TOKEN \}\}/);
   assert.match(publish, /EXPECTED_SHA256: \$\{\{ needs.validate.outputs.archive-sha256 \}\}/);
   assert.match(publish, /npm publish .*--ignore-scripts --provenance --access public/);
   assert.match(job(release, "verify"), /needs: \[validate, publish\]/);
+});
+
+test("only the protected publisher references its dedicated environment credential", () => {
+  const release=workflow("release.yml"),publish=job(release,"publish");
+  assert.deepEqual([...release.matchAll(/\$\{\{\s*secrets\.([A-Z0-9_]+)\s*\}\}/g)].map(x=>x[1]),["PKGXRAY_NPM_PUBLISH_TOKEN"]);
+  assert.doesNotMatch(release,/secrets\.NPM_TOKEN\b|secrets:\s*inherit|secrets\[|secrets\s*\|\||toJSON\(secrets\)/);
+  for(const text of [job(release,"validate"),job(release,"verify"),workflow("release-validation.yml"),workflow("release-pr.yml")]) {
+    assert.doesNotMatch(text,/secrets\.|secrets:|NODE_AUTH_TOKEN|NPM_TOKEN|PKGXRAY_NPM_PUBLISH_TOKEN|id-token:\s*write|environment:/);
+  }
+  assert.match(publish,/id-token: write/); // Provenance permission is retained, not an authentication fallback.
+  const body=/        run: \|\n([\s\S]*?)\n\s*$/.exec(publish)?.[1];assert.ok(body);
+  const guard=body.indexOf('if [[ -z "${NODE_AUTH_TOKEN:-}" ]]');
+  assert.ok(guard>=0&&guard<body.indexOf("npm publish"));
+  assert.doesNotMatch(body,/set -[^\n]*x|printenv|env\s*$|npm (?:login|adduser|config)|ACTIONS_ID_TOKEN|\$NPM_TOKEN|\$PKGXRAY_NPM_PUBLISH_TOKEN|echo[^\n]*NODE_AUTH_TOKEN|printf[^\n]*NODE_AUTH_TOKEN/m);
+});
+
+test("the actual publish shell refuses missing credentials even with legacy token/OIDC variables", {skip:process.platform==="win32"}, t => {
+  if(process.platform!=="darwin"&&spawnSync("sha256sum",["--version"],{encoding:"utf8",timeout:1000,maxBuffer:16384}).error?.code==="ENOENT")return t.skip("workflow shell check requires sha256sum");
+  const publish=job(workflow("release.yml"),"publish");
+  const block=/        run: \|\n([\s\S]*?)\n\s*$/.exec(publish);assert.ok(block);
+  const script=block[1].split("\n").map(line=>line.replace(/^          /,"")).join("\n");
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"pkgxray-publish-credential-test-"));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  fs.mkdirSync(path.join(dir,"bin"));fs.mkdirSync(path.join(dir,"release"));
+  // The production job uses GNU sha256sum on Ubuntu. Darwin's native command
+  // lacks --strict; this owned test-only adapter keeps real checksum checking.
+  if(process.platform==="darwin")fs.writeFileSync(path.join(dir,"bin/sha256sum"),'#!/bin/sh\n[ "$#" -eq 2 ] && [ "$1" = "--check" ] && [ "$2" = "--strict" ] || exit 2\nexec /usr/bin/shasum -a 256 -c\n',{mode:0o700});
+  const archive=Buffer.from("authored inert archive bytes; npm is a local test stub\n");fs.writeFileSync(path.join(dir,"release/package.tgz"),archive);
+  const log=path.join(dir,"npm-called");
+  fs.writeFileSync(path.join(dir,"bin/npm"),'#!/bin/sh\nprintf "%s\\n" "$@" > "$PUBLISH_TEST_CALL_LOG"\n',{mode:0o700});
+  const env={PATH:path.join(dir,"bin")+path.delimiter+(process.env.PATH||"/usr/bin:/bin"),HOME:dir,
+    EXPECTED_SHA256:crypto.createHash("sha256").update(archive).digest("hex"),PUBLISH_TEST_CALL_LOG:log,
+    NPM_TOKEN:"inert-legacy-variable",PKGXRAY_NPM_PUBLISH_TOKEN:"inert-unmapped-variable",
+    ACTIONS_ID_TOKEN_REQUEST_URL:"https://inert.invalid/",ACTIONS_ID_TOKEN_REQUEST_TOKEN:"inert-oidc-variable"};
+  function execute(patch={}) {return spawnSync("bash",["-c",script],{cwd:dir,env:{...env,...patch},encoding:"utf8",timeout:10000,maxBuffer:16384});}
+  for(const patch of [{},{NODE_AUTH_TOKEN:""}]) {
+    const r=execute(patch);assert.equal(r.status,1);assert.match(r.stderr,/Protected environment publishing credential is unavailable/);
+    assert.equal(fs.existsSync(log),false);assert.doesNotMatch(r.stdout+r.stderr,/inert-(?:legacy|unmapped|oidc)-variable/);
+  }
+  const marker="inert-auth-redaction-marker";
+  const mismatch=execute({NODE_AUTH_TOKEN:marker,EXPECTED_SHA256:"0".repeat(64)});assert.notEqual(mismatch.status,0);assert.equal(fs.existsSync(log),false);assert.ok(!(mismatch.stdout+mismatch.stderr).includes(marker));
+  const checked=execute({NODE_AUTH_TOKEN:marker});assert.equal(checked.status,0,checked.stderr);assert.ok(!(checked.stdout+checked.stderr).includes(marker));
+  assert.deepEqual(fs.readFileSync(log,"utf8").trim().split("\n"),["publish","./release/package.tgz","--ignore-scripts","--provenance","--access","public","--registry=https://registry.npmjs.org"]);
 });

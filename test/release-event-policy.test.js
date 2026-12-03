@@ -93,8 +93,9 @@ test("workflow publication requires all independent grants and keeps credentials
   assert.equal(condition.includes("||"), false); assert.equal(condition.includes("workflow_dispatch"), false);
   assert.match(validate, /publish_allowed: \$\{\{ steps\.release-policy\.outputs\.publish_allowed \}\}/);
   assert.ok(validate.indexOf("verify-release.js policy") < validate.indexOf("npm test"));
-  assert.doesNotMatch(validate, /NPM_TOKEN|NODE_AUTH_TOKEN|id-token: write/);
-  assert.doesNotMatch(publish, /actions\/checkout|npm (?:ci|install|run)\b|environment:/);
+  assert.doesNotMatch(validate, /secrets\.|secrets:|PKGXRAY_NPM_PUBLISH_TOKEN|NPM_TOKEN|NODE_AUTH_TOKEN|id-token: write/);
+  assert.doesNotMatch(publish, /actions\/checkout|npm (?:ci|install|run)\b/);
+  assert.match(publish, /^    environment: npm-release$/m);
   assert.match(publish, /npm publish .*--ignore-scripts --provenance/);
 });
 

@@ -106,8 +106,15 @@ its SHA-256 before the publish job can run.
 GitHub actions are pinned to commit IDs. Artifact transfer uses the immutable
 [GitHub artifact mechanism](https://github.com/actions/upload-artifact), and
 [npm accepts a tarball directly](https://docs.npmjs.com/cli/commands/npm-publish/).
-The existing `NPM_TOKEN` is retained only on the publish step; configuring npm
-trusted publishing and removing the stored token remains an account-level task.
+The publish job is bound to the protected `npm-release` environment and maps only
+`secrets.PKGXRAY_NPM_PUBLISH_TOKEN` to npm's `NODE_AUTH_TOKEN` transport variable.
+Provision that distinct secret **only in the environment**, never at repository
+or organization scope; do not create a same-named fallback. The legacy repository
+`NPM_TOKEN` remains unchanged and is not referenced by this publisher. Validation
+and post-publish verification receive neither credential nor secret inheritance.
+An absent/empty publishing token fails before `npm publish`, even when provenance
+OIDC permission is available; there is no automatic authentication fallback.
+Never commit, print or copy private credential values into release evidence.
 Protect release refs and workflow changes: job isolation cannot make a malicious
 maintainer-approved archive safe. `scripts/verify-release.js` requires a completed
 clean OSV check and permits only the deliberately disabled source scan of the
@@ -145,13 +152,19 @@ member of the actual workflow artifact must satisfy the source-parity checks.
 An actual protected dry run and review of its artifact remain pending; local
 workflow-policy tests do not establish that a hosted workflow ran.
 
-### Protection configuration is still pending
+### Protected publication environment
 
 The 2026-11-30 read-only inventory found no repository rulesets, no environments,
-and an unprotected `main`. These local workflow guards do not configure any of
-those settings. Real publication therefore fails closed while the release tag
-has no configured protection. Manual runs and pull requests cannot publish,
-even when their ref happens to be protected.
+and an unprotected `main`; that remains a historical snapshot. The 2026-12-03
+configuration readback confirmed active main/release-tag protections and the
+`npm-release` environment with required owner review, administrator bypass
+disabled, and an exact `v1.6.0` deployment-tag policy. Self-review remains allowed
+by that owner-review configuration; this is not independent approval evidence.
+The source now binds the publish job to that environment. The publishing workflow
+remains held/disabled, and the dedicated environment credential still requires
+operator provisioning. These source changes neither enable publication nor
+provision credentials. Manual runs and pull requests cannot publish, even when
+their ref happens to be protected.
 
 GitHub defines [`github.ref_protected`](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context)
 as a boolean indicating configured protections/rulesets for the triggering ref;
@@ -160,14 +173,14 @@ for a release event that ref is the release tag. The verifier checks the matchin
 That signal is necessary, but does not prove a tag signature, review of the
 commit/archive, a required reviewer, an approval, or adequate bypass restrictions.
 
-Before enabling publication, separately configure and read back appropriate
-main/release-ref protections and an actual required-review/deployment policy.
-Scope credentials to the verified protected environment, removing any
-repository-wide duplicate token, or review a workflow/environment-bound trusted
-publisher setup. Only then bind a publishing job to that verified configuration.
-Adding an environment label by itself is not evidence of protection. Signed-tag
-verification, final artifact approval and a protected dry run remain separate
-pending steps; no account settings or credentials were changed here.
+Before enabling publication, re-read the main/release-ref protections and actual
+required-review/deployment policy, and provision only the dedicated environment
+secret. Confirm that no repository/organization secret shares its name. Secret
+placement is an operator requirement: a GitHub secret expression does not attest
+its storage origin. Adding an environment label alone is not protection evidence.
+Signed-tag verification, final artifact approval and a protected dry run remain
+separate pending steps. This workflow change does not alter account settings,
+remove the unrelated legacy repository token or configure a new auth provider.
 
 ## Coordinate the publication surfaces
 
