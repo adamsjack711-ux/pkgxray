@@ -127,3 +127,10 @@ characters per atom; atom counts also consume the existing 2,000-node mapping
 budget. Existing depth and file-byte ceilings apply, with no caller override.
 Original source bytes alone enter ordinary Jev selection. Authored fixtures for
 this exception provide no detection, family, score or evaluation credit.
+
+Local Actions workflow, metadata, helper and imported-module snapshots retain an
+initial UTF-8 BOM as part of the original source text. Fatal decoding and exact
+UTF-8 re-encoding keep source hashes, Git selections and Jev excerpt offsets
+bound to the bytes read. This does not relax semantic parsers: BOM-bearing YAML
+remains outside the strict mapping subset, while JavaScript follows its existing
+parser whitespace rules. Source capture alone adds no runtime or input role.

@@ -2,7 +2,8 @@
 // Private literal-module/config acquisition. Candidates remain text-only for the
 // generic auditor; only the contextual evaluator may follow a collected edge.
 const fs = require("node:fs/promises"), path = require("node:path");
-const { constants } = require("node:fs"), { TextDecoder } = require("node:util");
+const { constants } = require("node:fs");
+const { decodeOriginalSourceUtf8 } = require("./original-source-utf8");
 const { getVerifiedGitDirectoryEntries } = require("./git-object-proof");
 const { sensitivePath } = require("./cargo-source-references");
 const { discoverActionInputImports } = require("./actions-input-flows");
@@ -54,7 +55,7 @@ async function readWholeStable(root, file, cap, deadline, signal) {
     while (bytes < buffer.length) { remaining(deadline, signal); const read = await handle.read(buffer, bytes, Math.min(65536, buffer.length - bytes), bytes); if (!read.bytesRead) break; bytes += read.bytesRead; }
     const after = await handle.stat(), current = await fs.lstat(absolute);
     if (bytes !== before.size || after.size !== before.size || after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs || current.dev !== before.dev || current.ino !== before.ino || current.nlink !== 1 || current.size !== after.size || current.mtimeMs !== after.mtimeMs || current.ctimeMs !== after.ctimeMs || await fs.realpath(absolute) !== absolute || buffer.subarray(0, bytes).includes(0)) return null;
-    try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, bytes)), bytes }; } catch { return null; }
+    try { return { text: decodeOriginalSourceUtf8(buffer.subarray(0, bytes)), bytes }; } catch { return null; }
   } finally { await handle.close(); }
 }
 // Top-level duplicate fields are ambiguous package scopes. JSON is data only.

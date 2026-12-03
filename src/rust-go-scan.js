@@ -6,12 +6,11 @@
 const fs = require("node:fs/promises");
 const constants = require("node:fs").constants;
 const path = require("node:path");
-const { TextDecoder } = require("node:util");
+const { decodeOriginalSourceUtf8 } = require("./original-source-utf8");
 const crypto = require("node:crypto");
 const cargoSources = require("./cargo-source-references");
 const cargoRoles = require("./cargo-source-roles");
 const { auditEvidence, decideVerdict, gradeEvidence, computeRiskBands, normalizeEvidence } = require("./auditor");
-const utf8 = new TextDecoder("utf-8", { fatal: true });
 const LIMITS = Object.freeze({ maxFiles: 256, maxFileBytes: 256 * 1024, maxTotalBytes: 8 * 1024 * 1024, maxEntries: 5000, maxDependencies: 500, timeoutMs: 15000 });
 const CRATES_SOURCES = new Set(["registry+https://github.com/rust-lang/crates.io-index", "sparse+https://index.crates.io/"]);
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
@@ -268,7 +267,7 @@ async function readBounded(root, relative, cap) {
     const truncated = count > cap || before.size > cap;
     const bytes = buffer.subarray(0, Math.min(count, cap));
     if (bytes.includes(0)) throw new Error("Binary content is not inspected as source text");
-    return { text: utf8.decode(bytes), bytes: bytes.length, truncated, nlink:after.nlink, sha256:crypto.createHash("sha256").update(bytes).digest("hex") };
+    return { text: decodeOriginalSourceUtf8(bytes), bytes: bytes.length, truncated, nlink:after.nlink, sha256:crypto.createHash("sha256").update(bytes).digest("hex") };
   } finally { await handle.close(); }
 }
 

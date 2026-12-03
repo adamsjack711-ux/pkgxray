@@ -5,7 +5,7 @@
 const fs = require("node:fs/promises");
 const constants = require("node:fs").constants;
 const path = require("node:path");
-const { TextDecoder } = require("node:util");
+const { decodeOriginalSourceUtf8 } = require("./original-source-utf8");
 const { auditEvidence, decideVerdict, normalizeEvidence, computeRiskBands } = require("./auditor");
 const { authorizationFor } = require("./approval-policy");
 const DEFAULT_LIMITS = Object.freeze({ maxFiles: 100, maxFileBytes: 256 * 1024, maxTotalBytes: 4 * 1024 * 1024, maxLocalReferences: 200, maxDepth: 8 });
@@ -292,7 +292,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
       if (count !== before.size || before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs || now.dev !== before.dev || now.ino !== before.ino || await fs.realpath(absolute) !== absolute) throw new Error("local source changed during read");
       const bytes = buffer.subarray(0, count);
       if (bytes.includes(0)) throw new Error("binary local source is unsupported");
-      const content = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      const content = decodeOriginalSourceUtf8(bytes);
       if (large) {
         state.largeSourceFiles[relative] = content; state.completeSourceFiles.add(relative);
         state.largeBytes += count;
@@ -572,7 +572,7 @@ async function scanGithubActions(projectPath, options = {}) {
               final.dev !== after.dev || final.ino !== after.ino || final.size !== after.size || final.mtimeMs !== after.mtimeMs || final.ctimeMs !== after.ctimeMs ||
               await fs.realpath(absolute) !== absolute) { reasons.push(`${file}: workflow changed during collection`); skippedFiles++; continue; }
           if (read > cap || read !== stat.size) { reasons.push(`${file}: workflow changed or exceeded budget while reading`); skippedFiles++; continue; }
-          try { sourceFiles[file] = new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, read)); }
+          try { sourceFiles[file] = decodeOriginalSourceUtf8(buffer.subarray(0, read)); }
           catch { reasons.push(`${file}: workflow is not valid UTF-8`); skippedFiles++; continue; }
           totalBytes += read;
         } finally { await handle.close(); }

@@ -499,3 +499,11 @@ Primary references: Rust's [environment snapshot iterator](https://doc.rust-lang
 ```sh
 node --test test/rust-source-signals.test.js test/rust-typed-flow.test.js test/rust-go-scan.test.js
 ```
+
+Local source snapshots preserve an initial UTF-8 BOM and require an exact UTF-8
+roundtrip. Captured manifest/source hashes and original-only Jev slices therefore
+refer to the bytes read, including the BOM. This source-fidelity guarantee does
+not expand semantic support: the existing strict Cargo identity and Rust flow
+parsers still abstain on unsupported BOM-bearing input. Registry artifact and
+other payload decoder policies are unchanged. Authored codec fixtures establish
+no detection, accuracy or maturity credit.
