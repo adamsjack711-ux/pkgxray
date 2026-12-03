@@ -51,9 +51,21 @@ test("unprovided unselected subtrees remain incomplete and missing selected blob
   const missing = gitProofFixture({ "action.yml": metadata });
   await assert.rejects(scanGithubActions(f.root, { expectedGitRevision: missing.expectedRevision, gitObjectProof: missing.proof }), error => /^GIT_PROOF_/.test(error.code));
 });
-test("BOM-normalized captured text does not falsely verify exact original bytes", async t => {
+test("BOM-inclusive original sources verify exactly and stripped-byte proofs still reject", async t => {
   const f = await fixture(t, { "action.yml": metadata, "index.js": "\ufeff" + source });
-  await assert.rejects(scanGithubActions(f.root, { expectedGitRevision: f.expectedRevision, gitObjectProof: f.proof }), error => /^GIT_PROOF_/.test(error.code));
+  const result = await scanGithubActions(f.root, { expectedGitRevision: f.expectedRevision, gitObjectProof: f.proof });
+  assert.equal(result.sourceFiles["index.js"], f.files["index.js"]);
+  const raw = Buffer.from(f.files["index.js"]), captured = Buffer.from(result.sourceFiles["index.js"]);
+  assert.deepEqual(captured, raw);
+  const sha = value => require("node:crypto").createHash("sha256").update(value).digest("hex");
+  assert.equal(sha(captured), sha(raw));
+  assert.equal(result.sourceCoverage.gitObjectIntegrity.selectedPathsVerified, true);
+  assert.equal(result.sourceCoverage.gitObjectIntegrity.selectedBytes, Buffer.byteLength(metadata) + raw.length);
+  assert.equal(result.allowed, false);
+  const stripped = gitProofFixture({ ...f.files, "index.js": source });
+  await assert.rejects(scanGithubActions(f.root, { expectedGitRevision: stripped.expectedRevision, gitObjectProof: stripped.proof }), { code: "GIT_PROOF_BLOB_HASH" });
+  await fs.writeFile(path.join(f.root, "index.js"), source);
+  await assert.rejects(scanGithubActions(f.root, { expectedGitRevision: f.expectedRevision, gitObjectProof: f.proof }), { code: "GIT_PROOF_BLOB_HASH" });
 });
 test("proof arguments are explicit paired library inputs and reject unrelated surface routing", async () => {
   for (const options of [{ expectedGitRevision: "a".repeat(40) }, { gitObjectProof: {} }, { expectedGitRevision: "main", gitObjectProof: {} }])

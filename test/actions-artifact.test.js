@@ -41,13 +41,22 @@ test("bad archive SHA, layout, links, duplicate/case aliases and metadata ambigu
     const wire = transport(fixture); await failure(scan(fixture.input, {}, wire.download), "ARCHIVE_LAYOUT"); await assert.rejects(fs.access(path.dirname(wire.calls[0].destination)));
   }
 });
-test("all archive budgets and exact source Git hash/BOM mismatches remain categorical", { skip: process.platform === "win32" ? "Pinned Action artifact trusted tools currently support POSIX only" : false }, async () => {
+test("archive budgets and wrong Git source proofs remain categorical while original BOM bytes verify", { skip: process.platform === "win32" ? "Pinned Action artifact trusted tools currently support POSIX only" : false }, async () => {
   const f = actionFixture();
   for (const options of [{ maxArchiveBytes: 32 }, { maxExpandedBytes: 32 }, { maxEntries: 1 }]) await assert.rejects(scan(f.input, options, transport(f).download), error => /^ACTIONS_ARTIFACT_/.test(error.code));
   const changed = actionFixture({ proofFiles: { ...f.files, "dist/main.js": "const different = 2;\n" } });
   await failure(scan(changed.input, {}, transport(changed).download), "PROOF", "BLOB_HASH");
   const bom = actionFixture({ files: { "dist/main.js": "\ufeffconst inert = 1;\n" } });
-  await failure(scan(bom.input, {}, transport(bom).download), "PROOF", "BLOB_HASH");
+  const verified = await scan(bom.input, {}, transport(bom).download);
+  assert.equal(verified.sourceFiles["dist/main.js"], bom.files["dist/main.js"]);
+  assert.deepEqual(Buffer.from(verified.sourceFiles["dist/main.js"]), Buffer.from(bom.files["dist/main.js"]));
+  const sha = value => require("node:crypto").createHash("sha256").update(value).digest("hex");
+  assert.equal(sha(verified.sourceFiles["dist/main.js"]), sha(Buffer.from(bom.files["dist/main.js"])));
+  assert.equal(verified.sourceCoverage.gitObjectIntegrity.selectedPathsVerified, true);
+  assert.equal(verified.sourceCoverage.gitObjectIntegrity.selectedBytes, Object.values(bom.files).reduce((sum, text) => sum + Buffer.byteLength(text), 0));
+  assert.equal(verified.allowed, false);
+  const strippedProof = actionFixture({ files: bom.files, proofFiles: { ...bom.files, "dist/main.js": bom.files["dist/main.js"].slice(1) } });
+  await failure(scan(strippedProof.input, {}, transport(strippedProof).download), "PROOF", "BLOB_HASH");
 });
 test("abort and timeout stop acquisition and retain only categorical failures", { skip: process.platform === "win32" ? "Pinned Action artifact trusted tools currently support POSIX only" : false }, async () => {
   const f = actionFixture(), controller = new AbortController(); controller.abort(); await failure(scan(f.input, { signal: controller.signal }, () => assert.fail("download")), "ABORTED");
