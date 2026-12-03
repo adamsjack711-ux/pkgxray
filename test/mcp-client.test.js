@@ -168,6 +168,53 @@ test("stdio: early exit fails fast even when an escaped grandchild holds the pip
   assert.ok(Date.now() - started < 5_000, `early exit waited ${Date.now() - started}ms instead of failing fast`);
 });
 
+test("stdio: the enclosing client exits while an escaped pipe holder remains alive", async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-client-exit-"));
+  const pidFile = path.join(directory, "orphan.pid");
+  const clientFile = path.resolve(__dirname, "../src/mcp-client.js");
+  const code = `require(${JSON.stringify(clientFile)}).enumerateMcpServer({
+    command: process.execPath, args: [${JSON.stringify(FIXTURE)}, "exit-orphan", ${JSON.stringify(pidFile)}]
+  }, { timeoutMs: 10000 }).then(() => { process.exitCode = 1; }, error => {
+    process.stdout.write(JSON.stringify({phase:error.phase,message:error.message}) + "\\n");
+  });`;
+  const child = require("node:child_process").spawn(process.execPath, ["-e", code], {
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  let output = "", stderr = "", timer;
+  child.stdout.on("data", chunk => { output += chunk; });
+  child.stderr.on("data", chunk => { stderr += chunk; });
+  const closed = new Promise(resolve => {
+    child.once("error", error => resolve({error}));
+    child.once("close", (exitCode, signal) => resolve({exitCode, signal}));
+  });
+  try {
+    const outcome = await Promise.race([closed, new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), 5000);
+    })]);
+    assert.ok(outcome, "the failed client remained alive on inherited stdio pipes");
+    assert.equal(outcome.error, undefined);
+    assert.equal(outcome.exitCode, 0, stderr);
+    assert.equal(outcome.signal, null, stderr);
+    const failure = JSON.parse(output);
+    assert.equal(failure.phase, "transport");
+    assert.match(failure.message, /exited before enumeration.*crashing on purpose/s);
+    const orphan = Number(fs.readFileSync(pidFile, "utf8"));
+    assert.ok(Number.isSafeInteger(orphan) && orphan > 0);
+    // The independent harness has not killed it yet: process exit above must
+    // come from releasing the client's own handles, not killing this writer.
+    assert.doesNotThrow(() => process.kill(orphan, 0));
+  } finally {
+    clearTimeout(timer);
+    if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
+    await closed;
+    try {
+      const orphan = Number(fs.readFileSync(pidFile, "utf8"));
+      if (Number.isSafeInteger(orphan) && orphan > 0) process.kill(orphan, "SIGKILL");
+    } catch (error) { if (!["ENOENT", "ESRCH"].includes(error.code)) throw error; }
+    fs.rmSync(directory, {recursive:true, force:true});
+  }
+});
+
 test("stdio: closed stdin after initialize rejects with stderr and reaps the child", async t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-closed-stdin-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));

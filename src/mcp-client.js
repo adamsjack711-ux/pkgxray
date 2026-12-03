@@ -560,12 +560,26 @@ async function enumerateStdio(command, args, options = {}) {
     return await Promise.race([enumeration, timeout]);
   } finally {
     clearTimeout(timeoutHandle);
+    if (exitDrainTimer) { clearTimeout(exitDrainTimer); exitDrainTimer = null; }
     settled = true;
+    transportClosed = true;
+    // Release a pending handshake even when the wall-clock timeout won the
+    // race, so no continuation can issue another request during teardown.
+    failAll(closedTransportError());
     // Await the kill on every exit path (success, rpc failure, TIMEOUT). The
     // old code fire-and-forgot an unref'd SIGKILL timer, so on the timeout path
     // the process could exit before SIGKILL was delivered and leak the child.
-    await killChildAndWait();
-    launch.cleanup();
+    try {
+      await killChildAndWait();
+    } finally {
+      // Reaping the leader does not close pipes inherited by an escaped
+      // descendant. These are our stream handles: close them after the bounded
+      // stderr drain/kill wait, without claiming to contain or reap an escapee.
+      child.stdin.destroy();
+      child.stdout.destroy();
+      child.stderr.destroy();
+      launch.cleanup();
+    }
   }
 }
 
