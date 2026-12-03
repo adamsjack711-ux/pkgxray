@@ -81,18 +81,16 @@ function classifyCompositeScripts(script, shell, context = {}) {
   return { status: "resolved", references };
 }
 // This is source discovery under ordinary runner/builtin semantics, not PATH
-// evaluation. The stronger route uses only the first two steps. The weaker
-// context-only route can retain a syntactic source-directory association across
-// opaque bodies, without resolving PATH/shell/filesystem effects. Both require
-// a first-step seed and a bounded, unambiguous same-action metadata sequence.
+// evaluation. The stronger route uses only the first two steps. Source-context
+// collection is deliberately separate and never strengthens this grammar.
 function classifyCompositePathSteps(declarations, headers, context = {}) {
-  const contextOnly=context.sourceContextOnly===true;
+  if (context.sourceContextOnly===true) return classifyCompositeSourceContextSteps(declarations,headers,context);
   const results = new Map(), direct = x => x.ancestors.length === 2 && x.ancestors[0] === "runs" && x.ancestors[1] === "steps";
   const runs = declarations.filter(x => direct(x) && x.key === "run");
   const writers = runs.filter(x => /\bGITHUB_PATH\b/.test(x.value));
   if (!writers.length) return results;
   const reason = "Composite GITHUB_PATH propagation is outside the supported first-step append and immediate next-step literal shell-command subset";
-  if (!contextOnly) for (const writer of writers) results.set(writer.line, {status:"unresolved", reason, references:[]});
+  for (const writer of writers) results.set(writer.line, {status:"unresolved", reason, references:[]});
   if (!context.mappingComplete || !context.safeActionDirectory) return results;
   // Empty mapping containers must also be counted: scalar-only YAML views
   // cannot distinguish duplicate runs/steps/env mappings on their own.
@@ -103,7 +101,7 @@ function classifyCompositePathSteps(declarations, headers, context = {}) {
   // Unsupported outer env mappings cannot supply trustworthy shell state.
   if (all.some(x => x.key === "env" && (x.ancestors.length === 0 || (x.ancestors.length === 1 && x.ancestors[0] === "runs")))) return results;
   const steps = [...new Set(all.filter(direct).map(x => x.stepLine))].sort((a,b) => a-b);
-  if (steps.length < 2 || (contextOnly && steps.length > 32) || steps.some(x => !Number.isSafeInteger(x))) return results;
+  if (steps.length < 2 || steps.some(x => !Number.isSafeInteger(x))) return results;
   const fields = step => all.filter(x => x.stepLine === step && x.ancestors[0] === "runs");
   function clean(step, writer) {
     const rows=fields(step), keys=writer ? ["run","shell","env","name","id"] : ["run","shell","name","id"];
@@ -115,7 +113,7 @@ function classifyCompositePathSteps(declarations, headers, context = {}) {
     if (typeof run.value !== "string" || run.value.length>8192 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]|\r(?!\n)/.test(run.value)) return null;
     return {rows,own,run};
   }
-  const first=clean(steps[0],true), nextSteps=(contextOnly?steps.slice(1):[steps[1]]).map(step=>clean(step,false));
+  const first=clean(steps[0],true), nextSteps=[clean(steps[1],false)];
   if (!first || nextSteps.some(x=>!x) || !writers.includes(first.run)) return results;
   const envHeader=first.own.filter(x=>x.key==="env"), env=first.rows.filter(x=>!direct(x));
   if (envHeader.length!==1 || Object.hasOwn(envHeader[0],"value") || env.length!==1) return results;
@@ -124,10 +122,7 @@ function classifyCompositePathSteps(declarations, headers, context = {}) {
   // or LINENO. Admit only this custom namespace, excluding shell/platform
   // special/control variables by construction rather than an open-ended denylist.
   if (!/^ACTION_[A-Z][A-Z0-9_]{0,63}$/.test(alias.key) || alias.multiline || !/^\$\{\{[ \t]*github\.action_path[ \t]*\}\}$/.test(alias.value)) return results;
-  // Expression substitution precedes comment stripping. In the weaker context
-  // route only, a trailing literal comment may accompany the one append line.
-  if (contextOnly && first.run.value.includes("${{")) return results;
-  const append=contextOnly?first.run.value.split(/\r?\n/).map(stripComment).filter(x=>x.trim()).join("\n").trim():first.run.value.trim();
+  const append=first.run.value.trim();
   const echo=/^echo[ \t]+"\$(?:([A-Za-z_][A-Za-z0-9_]*)|\{([A-Za-z_][A-Za-z0-9_]*)\})"[ \t]+>>[ \t]+(?:"\$(?:GITHUB_PATH|\{GITHUB_PATH\})"|\$(?:GITHUB_PATH|\{GITHUB_PATH\}))$/.exec(append);
   if (!echo || (echo[1]||echo[2])!==alias.key) return results;
   // No same-step use, function definitions, shell assignments, redirections,
@@ -139,7 +134,57 @@ function classifyCompositePathSteps(declarations, headers, context = {}) {
     if (words.length>64 || target.length>1024 || /^(?:\.env|credentials)(?:\.|$)/i.test(target)) continue;
     results.set(first.run.line,{status:"resolved",references:[]});
     results.set(next.run.line,{status:"resolved",references:[{target,interpreter:"direct",runtimeJavaScript:false,
-      ...(contextOnly?{possibleSourceContext:true}:{conditionalPath:true}),pathSetupLine:first.run.line}]});
+      conditionalPath:true,pathSetupLine:first.run.line}]});
+  }
+  return results;
+}
+// A lexical association with a captured action directory, not carried PATH
+// state. Earlier/later external actions, env, conditions and opaque run bodies
+// do not establish which bytes would be present or execute at runtime.
+function classifyCompositeSourceContextSteps(declarations,headers,context) {
+  const results=new Map(),direct=x=>x.ancestors.length===2&&x.ancestors[0]==="runs"&&x.ancestors[1]==="steps";
+  if (!context.mappingComplete || !context.safeActionDirectory) return results;
+  if (headers.filter(x=>x.key==="runs"&&!x.ancestors.length).length!==1 ||
+      headers.filter(x=>x.key==="steps"&&x.ancestors.length===1&&x.ancestors[0]==="runs").length!==1 ||
+      declarations.some(x=>(x.key==="runs"&&!x.ancestors.length)||(x.key==="steps"&&x.ancestors.length===1&&x.ancestors[0]==="runs"))) return results;
+  const all=[...declarations,...headers],seen=new Map();
+  if (all.some(x=>x.key==="env"&&(x.ancestors.length===0||(x.ancestors.length===1&&x.ancestors[0]==="runs")))) return results;
+  // Include empty containers; identical declarations of one physical mapping
+  // header are deduplicated, while distinct duplicate keys remain ambiguous.
+  for (const field of all) {
+    const scope=JSON.stringify([field.ancestors,field.stepLine??null,field.key]);
+    if (seen.has(scope)&&seen.get(scope)!==field.line) return results;
+    seen.set(scope,field.line);
+  }
+  const steps=[...new Set(all.filter(direct).map(x=>x.stepLine))].sort((a,b)=>a-b);
+  if (steps.length<2||steps.length>32||steps.some(x=>!Number.isSafeInteger(x))) return results;
+  const safeText=text=>typeof text==="string"&&text.length<=8192&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]|\r(?!\n)/.test(text);
+  let priorSeed=null;
+  for (const step of steps) {
+    const rows=all.filter(x=>x.stepLine===step&&x.ancestors[0]==="runs"),own=rows.filter(direct);
+    const run=own.find(x=>x.key==="run"),shell=own.find(x=>x.key==="shell");
+    if (!run||!shell||own.some(x=>x.key==="uses")||shell.multiline||!["bash","sh"].includes(shell.value)||
+        (run.multiline&&run.blockStyle!=="|")||!safeText(run.value)) continue;
+    // Consumer metadata is opaque. Only its own run/shell establish a lexical
+    // bare-command name; env keys named run/shell cannot supply those fields.
+    const command=run.value.trim();
+    if (priorSeed&&command.length<=4096&&/^[A-Za-z0-9_][A-Za-z0-9_.-]*\.sh(?:[ \t]+[A-Za-z0-9_./:-]+)*$/.test(command)) {
+      const words=command.split(/[ \t]+/),target=words[0];
+      if (words.length<=64&&target.length<=1024&&!/^(?:\.env|credentials)(?:\.|$)/i.test(target)) {
+        results.set(priorSeed.line,{status:"resolved",references:[]});
+        results.set(run.line,{status:"resolved",references:[{target,interpreter:"direct",runtimeJavaScript:false,possibleSourceContext:true,pathSetupLine:priorSeed.line}]});
+      }
+    }
+    // Seed metadata remains strict. It binds exactly one nonmagic custom alias
+    // or the predefined platform action-dir variable to the exact expression.
+    if (own.some(x=>!["run","shell","env","name","id"].includes(x.key))||rows.some(x=>!direct(x)&&!(x.ancestors.length===3&&x.ancestors[1]==="steps"&&x.ancestors[2]==="env"))) continue;
+    const envHeader=own.filter(x=>x.key==="env"),env=rows.filter(x=>!direct(x));
+    if (envHeader.length!==1||Object.hasOwn(envHeader[0],"value")||env.length!==1) continue;
+    const alias=env[0];
+    if (!(alias.key==="GITHUB_ACTION_PATH"||/^ACTION_[A-Z][A-Z0-9_]{0,63}$/.test(alias.key))||alias.multiline||!/^\$\{\{[ \t]*github\.action_path[ \t]*\}\}$/.test(alias.value)||run.value.includes("${{")) continue;
+    const append=run.value.split(/\r?\n/).map(stripComment).filter(x=>x.trim()).join("\n").trim();
+    const echo=/^echo[ \t]+"\$(?:([A-Za-z_][A-Za-z0-9_]*)|\{([A-Za-z_][A-Za-z0-9_]*)\})"[ \t]+>>[ \t]+(?:"\$(?:GITHUB_PATH|\{GITHUB_PATH\})"|\$(?:GITHUB_PATH|\{GITHUB_PATH\}))$/.exec(append);
+    if (echo&&(echo[1]||echo[2])===alias.key) priorSeed=run;
   }
   return results;
 }

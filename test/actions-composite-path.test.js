@@ -47,7 +47,6 @@ test("unbound, shadowed, reassigned or ambiguous env and containers do not disco
   metadata.replace('      env:\n        ACTION_DIRECTORY: ${{ github.action_path }}','      env: {ACTION_DIRECTORY: "${{ github.action_path }}"}'),
   metadata.replace('      env:\n        ACTION_DIRECTORY: ${{ github.action_path }}','      env: ${{ inputs.environment }}'),
   ...["GITHUB_PATH","GITHUB_ACTION_PATH","PATH","BASH_ENV","ENV"].map(key=>metadata.replace('        ACTION_DIRECTORY: ${{ github.action_path }}','        ACTION_DIRECTORY: ${{ github.action_path }}\n        '+key+': /outside')),
-  ...["GITHUB_PATH","PATH","BASH_ENV","ENV"].map(key=>metadata.replace(consumer,consumer+'      env:\n        '+key+': /outside\n')),
   metadata.replace('runs:\n','env:\n  GITHUB_PATH: /outside\nruns:\n'),
   metadata.replace('  steps:\n','  env:\n    GITHUB_PATH: /outside\n  steps:\n'),
   metadata.replace('  steps:\n','  steps:\n  steps:\n'),
@@ -58,7 +57,7 @@ test("unbound, shadowed, reassigned or ambiguous env and containers do not disco
  ];
  for(const [i,text]of variants.entries()){const r=await scanGithubActions(await fixture(t,text));assert.equal(r.sourceFiles["authored-candidate.sh"],undefined,"variant "+i);assert.deepEqual(r.sourceCoverage.runtimeFiles,[]);assert.equal(r.allowed,false);}
 });
-test("unsupported shells, syntax, branching, same-step use and opaque preceding steps abstain",async t=>{
+test("unsupported seed/consumer shells, syntax, branching and same-step commands abstain",async t=>{
  const variants=[
   metadata.replace('shell: bash','shell: pwsh'),
   metadata.replace('      run: echo','      if: ${{ inputs.enabled }}\n      run: echo'),
@@ -71,8 +70,6 @@ test("unsupported shells, syntax, branching, same-step use and opaque preceding 
   metadata.replace('run: authored-candidate.sh','run: |\n        PATH=/outside\n        authored-candidate.sh'),
   metadata.replace('run: authored-candidate.sh','run: |\n        authored-candidate.sh() { echo other; }\n        authored-candidate.sh'),
   ...['${{ inputs.command }}',"'\"authored-candidate.sh\"'",'./authored-candidate.sh','../authored-candidate.sh','authored-candidate.sh "$UNKNOWN"','authored-candidate.sh; echo done','authored-candidate.sh && echo done',"'authored-candidate.sh # ${{ inputs.command }}'",'bash authored-candidate.sh'].map(command=>metadata.replace('run: authored-candidate.sh','run: '+command)),
-  prefix+'    - shell: bash\n      run: echo opaque\n'+writer+consumer,
-  prefix+writer+'    - uses: example/opaque@'+'a'.repeat(40)+'\n'+consumer,
   prefix+writer.replace('run: echo "$ACTION_DIRECTORY" >> "$GITHUB_PATH"','run: |\n        echo "$ACTION_DIRECTORY" >> "$GITHUB_PATH"\n        authored-candidate.sh')+consumer,
   metadata.replace('run: echo "$ACTION_DIRECTORY" >> "$GITHUB_PATH"','run: >\n        echo "$ACTION_DIRECTORY" >> "$GITHUB_PATH"')
  ];
@@ -139,8 +136,6 @@ test("context route remains bounded by exact metadata bindings, shell and litera
   contextMetadata.replace('ACTION_DIRECTORY: ${{ github.action_path }}','ACTION_DIRECTORY: ${{ inputs.directory }}'),
   contextMetadata.replace('ACTION_DIRECTORY: ${{ github.action_path }}','ACTION_DIRECTORY: ${{ github.action_path }}/outside'),
   contextMetadata.replace('        ACTION_DIRECTORY: ${{ github.action_path }}','        ACTION_DIRECTORY: ${{ github.action_path }}\n        GITHUB_PATH: /outside'),
-  contextMetadata.replace('    - shell: bash\n      run: |','    - shell: bash\n      env:\n        PATH: /outside\n      run: |'),
-  contextMetadata.replace(consumer,consumer+'      env:\n        BASH_ENV: /outside\n'),
   contextMetadata.replace('  steps:\n','  steps:\n  steps:\n'),
   contextMetadata.replace('      env:\n','      env:\n      env:\n'),
   contextMetadata.replace('authored literal comment','${{ inputs.unknown }}'),
@@ -152,8 +147,6 @@ test("context route remains bounded by exact metadata bindings, shell and litera
   contextMetadata.replace('run: authored-candidate.sh','run: authored-candidate.sh "$ACTION_DIRECTORY"'),
   contextMetadata.replace('run: authored-candidate.sh','run: |\n        PATH=/outside\n        authored-candidate.sh'),
   contextMetadata.replace('shell: bash','shell: pwsh'),
-  contextMetadata.replace(consumer,'    - if: ${{ inputs.enabled }}\n      shell: bash\n      run: authored-candidate.sh\n'),
-  contextMetadata.replace(consumer,'    - uses: ./other\n'+consumer),
   prefix+contextWriter+('    - shell: bash\n      run: echo opaque\n').repeat(31)+consumer
  ];
  for(const [i,text]of variants.entries()){const r=await scanGithubActions(await fixture(t,text));assert.equal(r.sourceFiles["authored-candidate.sh"],undefined,"context variant "+i);assert.equal(r.allowed,false);}
@@ -180,4 +173,74 @@ test("context-only neutral text checks retain hidden Unicode without interpretin
  const text="# authored bidi marker \u202e\n",r=await scanGithubActions(await fixture(t,contextMetadata,{"authored-candidate.sh":text}));
  assert.equal(r.sourceFiles["authored-candidate.sh"],text);assert.ok(r.report.findings.some(f=>f.file==="authored-candidate.sh"&&f.category==="hidden-unicode"));
  assert.equal(r.sourceCoverage.shellStages.filesReadForSignals,0);assert.deepEqual(r.sourceCoverage.runtimeFiles,[]);assert.equal(r.allowed,false);
+});
+const beforeSeed='    - uses: authored/setup@'+'a'.repeat(40)+'\n    - shell: bash\n      run: echo "authored preparation"\n    - uses: authored/second@'+'b'.repeat(40)+'\n';
+const platformSeed=contextWriter.replaceAll("ACTION_DIRECTORY","GITHUB_ACTION_PATH");
+const opaqueConsumer=consumer+'      env:\n        AUTHORED_MODE: ${{ inputs.opaque }}\n';
+const cleanup='    - if: ${{ always() }}\n      shell: bash\n      run: echo "authored conditional cleanup"\n';
+const eightSteps=prefix+beforeSeed+platformSeed+opaqueSteps+opaqueConsumer+cleanup;
+test("later exact platform-alias seed associates an eight-step opaque composite with original text only",async t=>{
+ let calls=0;
+ const root=await fixture(t,eightSteps,{"authored-candidate.sh":contextSource});
+ const r=await scanGithubActions(root,{sourceContext:"action-repository",jevReview:"preview",jevOptions:{apiKey:"",request:()=>{calls++;throw Error("request denied");}}});
+ assert.equal(calls,0);assert.equal(r.sourceFiles["authored-candidate.sh"],contextSource);
+ const edges=r.sourceCoverage.localReferences.filter(x=>x.target==="authored-candidate.sh");assert.equal(edges.length,1);
+ const edge=edges[0];assert.equal(edge.kind,"composite-context-script");assert.equal(edge.sourceDiscovery,"possible-action-path-context");assert.equal(edge.interveningEffectsUnresolved,true);assert.ok(edge.pathSetupLine>8);assert.ok(edge.pathSetupLine<edge.consumerLine);
+ assert.deepEqual(r.sourceCoverage.runtimeFiles,[]);assert.equal(r.sourceCoverage.shellStages.filesReadForSignals,0);assert.equal(r.sourceCoverage.shellStages.statusCounts.matched,0);
+ assert.ok(!r.report.findings.some(f=>["actions-encoded-interpreter-stage","actions-declared-input-flow"].includes(f.category)));
+ assert.ok(r.report.findings.some(f=>f.file==="SOURCE_CONTEXT"&&f.category==="unsupported-behavior"));assert.ok(r.report.findings.some(f=>f.file==="authored-candidate.sh"&&f.category==="injection-attempt"));
+ assert.equal(r.sourceCoverage.complete,false);assert.equal(r.allowed,false);assert.ok(r.assessment.authorization.mandatoryHoldReasons.includes("incomplete-source-scan"));
+ const excerpts=r.jevReview.request.state.excerpts.filter(e=>e.file==="authored-candidate.sh");assert.ok(excerpts.length);
+ for(const e of excerpts){assert.equal(contextSource.slice(e.startOffset,e.endOffset),e.text);assert.equal(hash(e.text),e.sha256);assert.equal(hash(e.file),e.filePathSha256);assert.ok(!e.text.includes(decodedStage));}
+});
+test("consumer and intervening env/conditions are opaque context, never stronger PATH references",async t=>{
+ const adjacentPlatform=await scanGithubActions(await fixture(t,metadata.replaceAll("ACTION_DIRECTORY","GITHUB_ACTION_PATH")));
+ assert.ok(adjacentPlatform.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-context-script"));
+ assert.ok(!adjacentPlatform.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-script"));
+ assert.equal(adjacentPlatform.sourceCoverage.shellStages.filesReadForSignals,0);
+ for(const key of ["GITHUB_PATH","GITHUB_ACTION_PATH","PATH","BASH_ENV","ENV"]){
+  const text=prefix+beforeSeed+platformSeed+opaqueSteps+consumer+'      if: ${{ inputs.opaque }}\n      env:\n        '+key+': /authored-opaque-value\n'+cleanup;
+  const r=await scanGithubActions(await fixture(t,text));assert.equal(r.sourceFiles["authored-candidate.sh"],source);
+  assert.ok(r.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-context-script"));assert.ok(!r.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-script"));
+  assert.equal(r.sourceCoverage.shellStages.filesReadForSignals,0);assert.ok(r.report.findings.some(f=>f.file==="SOURCE_CONTEXT"));assert.equal(r.allowed,false);
+ }
+ const texts=[prefix+'    - shell: bash\n      run: echo opaque\n'+writer+consumer,
+  prefix+writer+'    - uses: authored/opaque@'+'a'.repeat(40)+'\n'+consumer,
+  contextMetadata.replace('    - shell: bash\n      run: |','    - shell: bash\n      env:\n        PATH: /authored-opaque-value\n      run: |')];
+ for(const text of texts){const r=await scanGithubActions(await fixture(t,text));assert.equal(r.sourceFiles["authored-candidate.sh"],source);assert.ok(r.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-context-script"));}
+});
+test("arbitrary-position seed still needs exact own env/run/shell and a strictly later unambiguous consumer",async t=>{
+ const variants=[
+  eightSteps.replace('        GITHUB_ACTION_PATH: ${{ github.action_path }}\n',''),
+  eightSteps.replace('GITHUB_ACTION_PATH: ${{ github.action_path }}','GITHUB_ACTION_PATH: /authored-other-root'),
+  eightSteps.replace('GITHUB_ACTION_PATH: ${{ github.action_path }}','GITHUB_ACTION_PATH: ${{ inputs.directory }}'),
+  eightSteps.replace('GITHUB_ACTION_PATH: ${{ github.action_path }}','GITHUB_ACTION_PATH: ${{ github.action_path }}/subdirectory'),
+  eightSteps.replace('        GITHUB_ACTION_PATH: ${{ github.action_path }}','        GITHUB_ACTION_PATH: ${{ github.action_path }}\n        GITHUB_PATH: /authored-shadow'),
+  eightSteps.replace('        GITHUB_ACTION_PATH: ${{ github.action_path }}','        GITHUB_ACTION_PATH: ${{ github.action_path }}\n        BASH_ENV: /authored-shadow'),
+  eightSteps.replaceAll('GITHUB_ACTION_PATH','RANDOM'),
+  eightSteps.replace('      env:\n        GITHUB_ACTION_PATH: ${{ github.action_path }}','      env: ${{ inputs.environment }}'),
+  eightSteps.replace('        GITHUB_ACTION_PATH: ${{ github.action_path }}','        GITHUB_ACTION_PATH: ${{ github.action_path }}\n        GITHUB_ACTION_PATH: ${{ github.action_path }}'),
+  eightSteps.replace('run: authored-candidate.sh','run: authored-candidate.sh\n      run: authored-candidate.sh'),
+  eightSteps.replace('run: authored-candidate.sh','run: authored-candidate.sh\n      uses: authored/invalid@'+'a'.repeat(40)),
+  eightSteps.replace('run: authored-candidate.sh','run: authored-candidate.sh\n      shell: sh'),
+  eightSteps.replace('        AUTHORED_MODE: ${{ inputs.opaque }}','        AUTHORED_MODE: ${{ inputs.opaque }}\n        AUTHORED_MODE: other'),
+  eightSteps.replace('  steps:\n','  steps:\n  steps:\n'),
+  eightSteps.replace('runs:\n','runs:\nruns:\n'),
+  prefix+beforeSeed+consumer+platformSeed+cleanup,
+  prefix+beforeSeed+platformSeed.replace('>> "$GITHUB_PATH" # authored literal comment','>> "$GITHUB_PATH"\n        authored-candidate.sh')+cleanup,
+  eightSteps.replace('      run: authored-candidate.sh','      env:\n        run: authored-candidate.sh\n        shell: bash'),
+  eightSteps.replace('      run: authored-candidate.sh','      metadata:\n        steps:\n          - run: authored-candidate.sh\n            shell: bash'),
+  prefix+beforeSeed+platformSeed+('    - uses: authored/opaque@'+'a'.repeat(40)+'\n').repeat(28)+consumer
+ ];
+ for(const [i,text]of variants.entries()){const r=await scanGithubActions(await fixture(t,text));assert.equal(r.sourceFiles["authored-candidate.sh"],undefined,"later-seed variant "+i);assert.deepEqual(r.sourceCoverage.runtimeFiles,[]);assert.equal(r.allowed,false);}
+});
+test("later-seed context does not cross metadata roots or change independently explicit roles in either order",async t=>{
+ const explicit='    - shell: bash\n      run: bash "$GITHUB_ACTION_PATH/authored-candidate.sh"\n';
+ for(const steps of [beforeSeed+platformSeed+opaqueSteps+opaqueConsumer+explicit+cleanup,beforeSeed+platformSeed+explicit+opaqueSteps+opaqueConsumer+cleanup]){
+  const r=await scanGithubActions(await fixture(t,prefix+steps,{"authored-candidate.sh":contextSource}));
+  assert.ok(r.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-context-script"));assert.ok(r.sourceCoverage.localReferences.some(x=>x.target==="authored-candidate.sh"&&x.kind==="composite-script"));
+  assert.equal(r.sourceCoverage.shellStages.filesReadForSignals,1);assert.equal(r.sourceCoverage.shellStages.statusCounts.matched,1);assert.ok(!r.report.findings.some(f=>f.file==="SOURCE_CONTEXT"));assert.deepEqual(r.sourceCoverage.runtimeFiles,[]);assert.equal(r.allowed,false);
+ }
+ const root=await fixture(t,prefix+beforeSeed+platformSeed+'    - uses: ./other\n',{"other/action.yml":prefix+beforeSeed+opaqueConsumer+cleanup,"other/authored-candidate.sh":source});
+ const r=await scanGithubActions(root);assert.equal(r.sourceFiles["authored-candidate.sh"],undefined);assert.equal(r.sourceFiles["other/authored-candidate.sh"],undefined);
 });

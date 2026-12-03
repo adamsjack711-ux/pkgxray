@@ -471,7 +471,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
             edge.pathSetupLine = script.pathSetupLine;
             edge.consumerLine = ref.line;
             edge.interveningEffectsUnresolved = true;
-            reasons.add(`${item.file}:${ref.line}: Possible action-path source context only; intervening shell, PATH, environment and filesystem effects are unresolved. This file is not a resolved executable, runtime edge or verified command selection`);
+            reasons.add(`${item.file}:${ref.line}: Possible action-path source context only; intervening shell, PATH, environment and filesystem effects are unresolved. Surrounding actions, conditions and consumer metadata are unmodeled; captured bytes are a local snapshot, not verified runtime bytes. This file is not a resolved executable, runtime edge or verified command selection`);
           }
           if(collected)reasons.add(`${item.file}: Composite script imports, interpreter behavior and runtime effects are not fully resolved`);
         }

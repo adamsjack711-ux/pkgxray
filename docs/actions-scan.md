@@ -176,14 +176,29 @@ Shell startup overrides and runtime writes remain unknown. JavaScript runtime
 provenance, incomplete-source holds and installation authority are unchanged;
 Jev can receive only the original captured text under its existing selection rules.
 
-A weaker, separate route captures **possible source context** across opaque
-Bash/sh bodies. The same exact first-step alias/append seed may have a trailing
-literal shell comment, and a later step may contain the sole bare literal `.sh`
-command. The metadata sequence must remain unambiguous, contain at most 32
-Bash/sh steps, and have no additional environment mappings, conditions, nested
-metadata or `uses` steps. Unknown expressions in the append are rejected before
-comment stripping. Opaque bodies may contain functions or multiple commands;
-their shell, PATH, environment and filesystem effects remain unresolved.
+A weaker, separate route captures **possible source context** in a composite
+sequence of at most 32 steps. An exact alias/append seed may occur at any step
+and may have a trailing literal shell comment. Its own metadata must have one
+Bash/sh run, one shell and exactly one environment binding. In this route only,
+the predefined `GITHUB_ACTION_PATH` is also accepted as an alias when its explicit
+step environment value is exactly `${{ github.action_path }}`. Other platform
+variables and shell magic/control variables remain unsupported. A candidate
+consumer must occur strictly after a valid seed and have its own unique Bash/sh
+run containing the sole bare literal `.sh` command. No same-step or future-seed
+lookup is performed; multiple seeds only repeat a syntactic association with the
+same action directory, not an inferred PATH order.
+
+Other steps may use external actions, environment mappings, conditions, functions,
+multiple commands or other opaque metadata. The consumer's additional metadata
+is also opaque, including environment overrides and conditions; its own run/shell
+must still be unambiguous and cannot coexist with `uses`. These fields do not
+establish command bindings, branch outcomes or execution. Duplicate mapping
+keys/containers and unsupported YAML syntax abstain; nested env or metadata keys
+named run/shell cannot supply executable fields. Seed environment overrides or
+dynamic bindings remain unsupported, and unknown expressions in the append are
+rejected before comment stripping. Shell, PATH, environment and filesystem
+effects remain unresolved throughout; captured bytes are the current local source
+snapshot, not verified bytes that would be present or execute at runtime.
 
 This route records `composite-context-script` with
 `sourceDiscovery=possible-action-path-context`, setup/consumer lines and
