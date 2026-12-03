@@ -20,7 +20,31 @@ function scalar(raw, key) {
   if (/^(?:[&*!]|---$|\.\.\.$)/.test(value) || /:\s/.test(value)) stop("yaml-subset");
   return value;
 }
-function parse(text) {
+// The context reader may skip a small flow sequence as opaque data. It never
+// returns array elements as scalars, events, bindings or structural ownership.
+function opaqueSequenceAtoms(raw) {
+  if (raw.length > 2048) stop("budget");
+  let at = 1, atoms = 0;
+  const whitespace = () => { while (/[ \t]/.test(raw[at] || "\n")) at++; };
+  whitespace();
+  if (raw[at] !== "]") {
+    while (at < raw.length) {
+      const rest = raw.slice(at);
+      const match = rest[0] === '"' ? /^"(?:[^"\\]|\\.)*"/.exec(rest) : rest[0] === "'" ? /^'(?:[^']|'')*'/.exec(rest) : /^[A-Za-z0-9_./-]+/.exec(rest);
+      if (!match || match[0].length > 256 || ["---", "..."].includes(match[0])) stop("yaml-subset");
+      if (rest[0] === '"' || rest[0] === "'") scalar(match[0], "");
+      if (++atoms > 64) stop("budget");
+      at += match[0].length; whitespace();
+      if (raw[at] === "]") break;
+      if (raw[at++] !== ",") stop("yaml-subset");
+      whitespace();
+      if (raw[at] === "]") stop("yaml-subset");
+    }
+  }
+  if (raw[at++] !== "]" || !/^(?:[ \t]+#.*|[ \t]*)$/.test(raw.slice(at))) stop("yaml-subset");
+  return atoms;
+}
+function parse(text, contextOnly = false) {
   if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u2028\u2029\ufeff]|\r(?!\n)|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(text)) stop("yaml-subset");
   const lines = text.split(/\r?\n/), tokens = []; let count = 0;
   for (let at = 0; at < lines.length; at++) {
@@ -41,6 +65,10 @@ function parse(text) {
           else if (spaces < contentIndent) stop("yaml-subset");
         }
         token.kind = "block"; token.value = body.join("\n");
+      } else if (contextOnly && raw.trimStart().startsWith("[")) {
+        count += opaqueSequenceAtoms(raw.trimStart());
+        if (count > LIMITS.maxNodes) stop("budget");
+        token.kind = "opaque";
       } else { token.kind = "scalar"; token.value = scalar(raw, token.key); }
     }
     tokens.push(token);
@@ -213,4 +241,7 @@ function publicWorkflowFlowCoverage(value) {
   return { complete: false, scope: "workflow-checkout-execution-request-graph", filesRead: count(value.filesRead, LIMITS.maxFiles), bytesRead: count(value.bytesRead, LIMITS.maxTotalBytes), jobsExamined: count(value.jobsExamined, LIMITS.maxFiles * LIMITS.maxJobs), stepsExamined: count(value.stepsExamined, LIMITS.maxFiles * LIMITS.maxSteps), matchedChains: count(value.matchedChains, LIMITS.maxFacts),
     statusCounts: Object.fromEntries(["matched", "analyzed", "abstained", "excluded", "budget"].map(key => [key, count(value.statusCounts?.[key], key === "excluded" || key === "budget" ? Number.MAX_SAFE_INTEGER : LIMITS.maxFiles)])), gapCounts: Object.fromEntries(GAPS.map(key => [key, count(value.gapCounts?.[key], Number.MAX_SAFE_INTEGER)])), limits: { ...LIMITS }, actualGrantsResolved: false, requestedSourceBytesVerified: false, conditionsResolved: false, executionObserved: false };
 }
-module.exports = { inspectWorkflowFlow, inspectWorkflowFlows, publicWorkflowFlowCoverage, readActionsMappingSubset: parse, readConfiguredPermissionRequest: permissions, validWorkflowIdentifier, validWorkflowStepIds, validWorkflowDescription, LIMITS };
+module.exports = { inspectWorkflowFlow, inspectWorkflowFlows, publicWorkflowFlowCoverage, readActionsMappingSubset: text => parse(text), readActionsContextMappingSubset: text => {
+  if (typeof text !== "string" || Buffer.byteLength(text) > LIMITS.maxFileBytes) stop("budget");
+  return parse(text, true);
+}, readConfiguredPermissionRequest: permissions, validWorkflowIdentifier, validWorkflowStepIds, validWorkflowDescription, LIMITS };

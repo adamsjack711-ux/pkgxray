@@ -82,7 +82,7 @@ to the scan workspace. A template literal with no JavaScript substitutions is
 also supported. The remainder must be a portable relative `.js`, `.cjs` or
 `.mjs` path; sensitive paths, `node_modules`, traversal, links, hardlinks,
 unsafe reads and shared file/byte/reference limits prevent collection. Duplicate
-or unsupported YAML, unknown expressions, dynamic arguments, package imports,
+or otherwise unsupported YAML, unknown expressions, dynamic arguments, package imports,
 other adapters/fields and shadowed or reassigned `require` do not establish this
 context. Shadow checks conservatively reject bindings anywhere in the inline
 script, including unrelated nested scopes. Comments and ordinary string data
@@ -107,3 +107,23 @@ adapter context edge. Cached bytes are not reread or charged twice against the
 shared source budget; the expanded selected-action source set must still pass
 any requested original-byte Git proof before parser or contextual use. Runtime
 roots and imported paths remain deduplicated in source selection.
+
+Only the weak workflow helper reader has a context-only YAML entrypoint that
+admits single-line simple flow sequences such as an unrelated
+`marker: [sample_flag]` under an unrelated `envelope` mapping as **opaque** nodes. It discards their elements
+and scalar values. Such nodes cannot own `jobs`, a job, `steps`, `with`, `script`
+or `uses`, and cannot supply event, binding, runtime or typed-input authority.
+The ordinary workflow, secret-flow and typed-input readers still use the strict
+mapping subset and reject these sequences; their default grammar is unchanged.
+This exception does not add general flow-style YAML support.
+
+The opaque grammar permits an empty sequence or comma-separated plain atoms
+(`A-Z`, `a-z`, digits, `_`, `.`, `/`, `-`) and valid single/double-quoted scalar
+atoms, followed only by whitespace or a separated comment. Nested collections,
+unquoted colons, tags, anchors, document markers, empty/trailing elements,
+malformed quotes, multiline sequences and duplicate mappings remain unsupported.
+Each sequence is limited to 2,048 source characters, 64 atoms and 256 source
+characters per atom; atom counts also consume the existing 2,000-node mapping
+budget. Existing depth and file-byte ceilings apply, with no caller override.
+Original source bytes alone enter ordinary Jev selection. Authored fixtures for
+this exception provide no detection, family, score or evaluation credit.

@@ -45,3 +45,11 @@ test("independent runtime role survives helper discovery in either workflow orde
   const result=await scanGithubActions(root);assert.ok(result.sourceCoverage.runtimeFiles.includes(helper));
  }
 });
+
+test("unrelated opaque flow sequence admits original helper context without runtime or input authority",async t=>{
+ const original="// inert original helper behind unrelated flow-sequence metadata\nmodule.exports=1;\n",text="envelope:\n  marker: [sample_flag]\n"+workflow(`require('${anchor}${helper}')`),root=await fixture(t,{".github/workflows/inert.yml":text,[helper]:original});
+ const plain=await scanGithubActions(root),preview=await scanGithubActions(root,{jevReview:"preview",jevOptions:{apiKey:"",request:()=>assert.fail("no live transport")}});
+ assert.equal(plain.sourceFiles[helper],original);assert.deepEqual(plain.sourceCoverage.runtimeFiles,[]);assert.equal(plain.sourceCoverage.actionInputFlows.factCount,0);assert.equal(plain.sourceCoverage.actionInputFlows.capturedImportFiles,0);assert.equal(plain.sourceCoverage.shellStages.filesReadForSignals,0);
+ assert.ok(plain.sourceCoverage.localReferences.some(ref=>ref.kind==="workflow-context-script"&&ref.status==="collected"));
+ assert.deepEqual(preview.report,plain.report);assert.deepEqual(preview.assessment,plain.assessment);assert.equal(preview.allowed,false);assert.ok(preview.jevReview.request.state.excerpts.some(excerpt=>excerpt.file===helper&&excerpt.text===original));
+});

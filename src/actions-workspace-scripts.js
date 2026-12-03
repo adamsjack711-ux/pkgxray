@@ -1,7 +1,7 @@
 "use strict";
 
 // Source candidates only. Neither Actions expressions nor helper code execute.
-const { readActionsMappingSubset, LIMITS } = require("./actions-workflow-flows");
+const { readActionsContextMappingSubset, LIMITS } = require("./actions-workflow-flows");
 const { parseModule } = require("./js-parse");
 const { sensitivePath } = require("./cargo-source-references");
 const AST_LIMITS = require("./actions-input-discovery").LIMITS;
@@ -65,7 +65,7 @@ function workflowWorkspaceHelpers(text) {
   // An authored sentinel cannot stand in for a recognized workspace anchor.
   if (text.includes(PREFIX)) return [];
   let root;
-  try { root = readActionsMappingSubset(text); } catch { return []; }
+  try { root = readActionsContextMappingSubset(text); } catch { return []; }
   const jobs = mapping(root.get("jobs")); if (!jobs || jobs.size > LIMITS.maxJobs) return [];
   const result = []; let steps = 0;
   for (const job of jobs.values()) {
