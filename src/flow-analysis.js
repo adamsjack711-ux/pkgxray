@@ -155,6 +155,7 @@ function property(object, key) {
   }
   if (object.kind === 'env') return key === undefined || isSensitiveEnvironmentKey(key) ? { bits: SECRET } : clean();
   if (object.kind === 'map' && ['get', 'set'].includes(key)) return { bits: object.bits, kind: `map-${key}`, target: object };
+  if (object.kind === 'map') return { bits: object.bits, kind: 'unmodeled-map-member', target: object };
   if (object.kind === 'Object' && ['values', 'entries'].includes(key)) return tagged(`object-${key}`);
   if (object.kind === 'Array' && ['of', 'from'].includes(key)) return tagged(`array-${key}`);
   if ((object.kind === 'promise-chain' || object.bits) && ['then', 'catch', 'finally'].includes(key)) return { bits: object.bits, kind: 'promise-chain', target: object.target || object };
@@ -309,6 +310,13 @@ function createFlowAnalysis(files) {
       return ['map-set', 'array-method', 'event-on', 'event-emit', 'promise-resolve',
         'promise-chain', 'Promise', 'class', 'setTimeout', 'setInterval', 'setImmediate'].includes(value.kind);
     }
+    function mapMethod(value, seen = new Set()) {
+      if (!value || seen.has(value)) return false;
+      seen.add(value);
+      if (['map-get', 'map-set'].includes(value.kind)) return true;
+      if (value.kind === 'alternatives') return value.alternatives.some(v => mapMethod(v, seen));
+      return ['bound', 'invoke-call', 'invoke-apply', 'invoke-bind'].includes(value.kind) && mapMethod(value.target, seen);
+    }
     function callValue(node, callee, args) {
       tick();
       // Calls generally need the union of taint bits, not a structural join of
@@ -333,10 +341,12 @@ function createFlowAnalysis(files) {
       if (callee.kind === 'require-factory') return tagged('require');
       if (callee.kind === 'reflect-get') return property(args[0] || clean(), args[1]?.value);
       if (['reflect-apply', 'reflect-construct'].includes(callee.kind)) {
+        if (mapMethod(args[0])) gap('unmodeled Map receiver rebound', node);
         const list = args[callee.kind === 'reflect-apply' ? 2 : 1];
         if (!list?.elements) { gap('unresolved reflected argument list', node, Boolean(value.bits & (SECRET | ENV | REMOTE))); return value; }
         return callValue(node, args[0] || clean(), list.elements);
       }
+      if (['invoke-call', 'invoke-apply', 'invoke-bind'].includes(callee.kind) && mapMethod(callee.target)) gap('unmodeled Map receiver rebound', node);
       if (callee.kind === 'invoke-call') return callValue(node, callee.target, args.slice(1));
       if (callee.kind === 'invoke-apply') {
         if (!args[1]?.elements) { gap('unresolved apply argument list', node, Boolean(value.bits & (SECRET | ENV | REMOTE))); return value; }
@@ -364,6 +374,7 @@ function createFlowAnalysis(files) {
         }
         return combined;
       }
+      if (callee.kind === 'unmodeled-map-member') { gap('unmodeled Map method', node); return value; }
       if (callee.kind === 'map-get') {
         const entries = callee.target.mapEntries;
         const values = [...new Set((args[0]?.value === undefined

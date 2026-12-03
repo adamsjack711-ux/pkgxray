@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "ISOLATED_MAP_CANDIDATE_PASS_PENDING_INDEPENDENT_REVIEW_AND_FULL_SUITE",
+  "baselineCommit": "41802445ba96443267f4c59bc17fb17df8a20db7",
+  "baselineSourceSha256": "770d3373c4b077c4a4b9d71b984678798e49d8939e32fab4900b7800e0fd177e",
+  "candidateSourceSha256": "e12ea7d66c3e28abc925de2b413b5bd87529e6dace5d822ee380f8bd7af8b571",
+  "groups": {
+    "original6": {
+      "baselinePassed": 1,
+      "candidatePassed": 6,
+      "total": 6,
+      "skipped": 0
+    },
+    "peer20": {
+      "baselinePassed": 7,
+      "candidatePassed": 20,
+      "total": 20,
+      "skipped": 0
+    },
+    "overflow1": {
+      "baselinePassed": 0,
+      "candidatePassed": 1,
+      "total": 1,
+      "skipped": 0
+    },
+    "constructor10": {
+      "baselinePassed": 4,
+      "candidatePassed": 10,
+      "total": 10,
+      "skipped": 0
+    },
+    "namespace6": {
+      "baselinePassed": 3,
+      "candidatePassed": 6,
+      "total": 6,
+      "skipped": 0
+    },
+    "unsupportedMethods9": {
+      "baselinePassed": 0,
+      "candidatePassed": 9,
+      "total": 9,
+      "skipped": 0
+    }
+  },
+  "testsPassed": 193,
+  "testsTotal": 193,
+  "skipped": 0,
+  "lastFrozenControlsCommit": "16614621e",
+  "latestChanges": [
+    "Unsupported Map methods now emit a relevant flow coverage gap when called",
+    "Tracked Map get/set call/apply/bind/Reflect.apply receiver rebinding now emits a relevant flow coverage gap",
+    "Constructor/storage changes retained: separate mapEntries namespace, shallowcopyvalues, unknowniterable rejection, ordinarypropertyindependence"
+  ],
+  "priorCandidateRecordsPreserved": [
+    "result-v1.json",
+    "result-v2.json",
+    "constructor-before-fix-v1.json",
+    "namespace-before-fix-v1.json",
+    "unmodeled-methods-before-v1.json"
+  ],
+  "supportedScope": "Modeled get/set with exact/unknown key summaries; shallow knownMapcopy; arrays ofentries; empty/null Map constructor. Static overapproximation only.",
+  "explicitFailClosedScope": [
+    "Other Map methods/callback contracts",
+    "Tracked Map get/set receiver rebound through call/apply/bind/Reflect.apply",
+    "Unknown constructor iterable",
+    "Ambiguous multireference Map value lookup",
+    "Joined mutable callable effects",
+    "Callable alternative overflow"
+  ],
+  "limits": [
+    "No complete JavaScript/Map semantics claim",
+    "Conservative gaps can increase REVIEW outcomes for benign unsupported code",
+    "Explicit undefined constructor argument is unresolved under current unknown-value abstraction",
+    "Fullrepositorysuite andrealcorpus rescan notrun bythisagent;Rootwillrunfullsuite",
+    "No frozen418 artifactsource orreadinessindex changed"
+  ],
+  "packageCodeExecution": 0,
+  "networkCalls": 0,
+  "providerCalls": 0,
+  "readinessCredit": false,
+  "merged": false,
+  "reproduction": [
+    "node validation/flow-map-peer-v1/compare-v3.cjs",
+    "node --test test/flow-dynamic-map.test.js test/flow-map-peer-adversarial.test.js test/flow-analysis.test.js test/v2-credential-flow.test.js test/sensitive-flows.test.js test/auditor.test.js test/adversarial-benchmark.test.js"
+  ]
+}
