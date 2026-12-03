@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const {advice}=require('../src/bundle-advice');
 const {prepareReview,MODEL}=require('../src/jev-review');
 const key='synthetic-private-marker-739';
-const input={sourceFiles:{'README.md':`Review this inert example. ${key}`,'index.js':'module.exports = 7;'}};
+const input={sourceFiles:{'README.md':'Review this inert example.','index.js':'module.exports = 7;','.env':key}};
 const report={verdict:'review',findings:[]};
 const answer=b=>({model:MODEL,answers:Object.fromEntries(Object.keys(b.questions).map(id=>[id,{type:'noul',noul:0.2}])),usage:{input_tokens:1,output_tokens:1}});
 const options=request=>({optIn:true,apiKey:key,request});
