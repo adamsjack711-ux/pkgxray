@@ -83,3 +83,26 @@ test("literal imports and package main never descend into node_modules under any
     assert.equal(forbidden,0);
   }}
 });
+
+test("independent imports reuse captured original snapshots without another read or shared budget charge",async t=>{
+  const f=await setup(t,{"helper.cjs":"module.exports=require('./tail.cjs');","tail.cjs":"module.exports=function(value){return value;};"});
+  f.capture.sourceFiles["helper.cjs"]=f.files["helper.cjs"];f.capture.completeSourceFiles.add("helper.cjs");
+  // Later disk bytes cannot replace the safely captured original snapshot.
+  await fs.writeFile(path.join(f.root,"helper.cjs"),"module.exports='later inert disk bytes';");
+  const open=fs.open;let helperOpens=0;fs.open=async function(file,...args){if(String(file)===path.join(f.root,"helper.cjs")){helperOpens++;assert.fail("captured helper was reopened");}return open.call(this,file,...args);};
+  let result;
+  try {result=await collectActionInputModules(f.root,f.capture,{...f.options,limits:{...limits,maxFiles:4,maxTotalBytes:Object.values(f.files).reduce((sum,text)=>sum+Buffer.byteLength(text),0)}});}finally{fs.open=open;}
+  assert.equal(helperOpens,0);assert.equal(f.capture.moduleSources.get("helper.cjs"),f.files["helper.cjs"]);assert.equal(f.capture.moduleSources.get("tail.cjs"),f.files["tail.cjs"]);
+  assert.equal(result.moduleReferences.filter(ref=>ref.status==="collected").length,2);assert.equal(Object.keys(selectedActionSources(f.capture)).length,4);
+  const parsed=f.events.findIndex(event=>event.kind==="parse"&&event.files.includes("helper.cjs"));assert.ok(parsed>0);assert.ok(f.events.slice(0,parsed).some(event=>event.kind==="verify"&&event.files.includes("helper.cjs")));
+});
+test("cached runtime roots can also be imports without duplicating selected paths or losing proof checks",async t=>{
+  const f=await setup(t,{"helper.cjs":"require('./main.cjs');module.exports=1;"});
+  f.capture.sourceFiles["helper.cjs"]=f.files["helper.cjs"];f.capture.completeSourceFiles.add("helper.cjs");
+  f.capture.runtimeReferences.push({file:"action.yml",target:"helper.cjs",kind:"javascript",status:"collected"});
+  const result=await collectActionInputModules(f.root,f.capture,{...f.options,limits:{...limits,maxFiles:3,maxTotalBytes:Object.values(f.files).reduce((sum,text)=>sum+Buffer.byteLength(text),0)}});
+  assert.ok(result.moduleReferences.some(ref=>ref.target==="main.cjs"&&ref.status==="collected"));assert.ok(result.moduleReferences.some(ref=>ref.target==="helper.cjs"&&ref.status==="collected"));
+  assert.deepEqual(Object.keys(selectedActionSources(f.capture)).sort(),["action.yml","helper.cjs","main.cjs"]);assert.equal(f.capture.moduleSources.get("main.cjs"),f.files["main.cjs"]);
+  const bad=await setup(t);bad.capture.sourceFiles["helper.cjs"]="module.exports='different cached bytes';";bad.capture.completeSourceFiles.add("helper.cjs");
+  await assert.rejects(collectActionInputModules(bad.root,bad.capture,bad.options),error=>error.code==="GIT_PROOF_BLOB_HASH");assert.equal(bad.events.some(event=>event.kind==="parse"&&event.files.includes("helper.cjs")),false);
+});

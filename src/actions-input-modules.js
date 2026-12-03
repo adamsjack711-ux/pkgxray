@@ -80,7 +80,15 @@ async function collectActionInputModules(root, capture, { limits, signal, deadli
   const verify = async () => { remaining(deadline, signal); if (verifyBatch) latestIdentity = await verifyBatch(); remaining(deadline, signal); };
   await verify();
   async function captureFile(file, config = false) {
-    if (Object.hasOwn(sources, file)) return sources[file]; if (modules.has(file)) return modules.get(file);
+    if (Object.hasOwn(sources, file)) {
+      // Independently resolved imports/configs retain their role even when a
+      // weaker context edge already captured these exact bytes. Reuse the
+      // snapshot without charging its file/byte budget or reading it again.
+      if (modules.has(file) && modules.get(file) !== sources[file]) fail("SOURCE_COLLISION");
+      if (!modules.has(file)) { modules.set(file, sources[file]); await verify(); }
+      return sources[file];
+    }
+    if (modules.has(file)) return modules.get(file);
     if (count >= limits.maxFiles || bytes >= limits.maxTotalBytes) { gaps.push({ file, kind: "source-budget" }); return null; }
     const record = await readWhole(root, file, Math.min(limits.maxFileBytes, limits.maxTotalBytes - bytes, config ? LIMITS.maxPackageBytes : limits.maxFileBytes), deadline, signal);
     if (!record) { gaps.push({ file, kind: "source-unavailable" }); return null; }

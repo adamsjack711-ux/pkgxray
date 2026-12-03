@@ -99,3 +99,11 @@ repository resolved. Preview keeps the static report and installation holds
 unchanged and makes no live model request. Inert fixtures establish grammar and
 safety behavior only; they establish no family accuracy, maturity credit or
 improvement on a frozen evaluation case. Frozen SDK evaluation remains unchanged.
+
+If normal supported action-runtime import discovery independently resolves a
+previously captured context helper, its original snapshot also becomes a module
+source for the contextual input model. This role comes from that import, not the
+adapter context edge. Cached bytes are not reread or charged twice against the
+shared source budget; the expanded selected-action source set must still pass
+any requested original-byte Git proof before parser or contextual use. Runtime
+roots and imported paths remain deduplicated in source selection.
