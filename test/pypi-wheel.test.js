@@ -160,6 +160,26 @@ test("equivalent PEP 440 spellings resolve one wheel; a different version is sti
   const different = run("pypi:wheel-demo@1.0.0rc1", "1.0.0rc2", "1.0.0rc1");
   assert.equal(different.decision, "review");
   assert.match(different.scanError, /identity/);
+
+  const zeroPadded = run("pypi:wheel-demo@01.0.0", "1.0.0", "1.0");
+  assert.ok(Object.keys(zeroPadded.sourceFiles || {}).some(file => file.endsWith("wheel_demo/__init__.py")));
+  assert.equal(zeroPadded.resolved.version, "1.0", "retain the registry's actual version spelling in evidence");
+  const exactLarge = run("pypi:wheel-demo@9007199254740993", "9007199254740993", "9007199254740993");
+  assert.ok(Object.keys(exactLarge.sourceFiles || {}).some(file => file.endsWith("wheel_demo/__init__.py")));
+  assert.equal(exactLarge.resolved.version, "9007199254740993");
+  const formats = [n => n, n => `${n}!1`, n => `1rc${n}`, n => `1.post${n}`, n => `1.dev${n}`];
+  for (const format of formats) {
+    const requested = format("9007199254740992"), other = format("9007199254740993");
+    const metadataMismatch = run(`pypi:wheel-demo@${requested}`, other, other);
+    assert.equal(metadataMismatch.decision, "review");
+    assert.match(metadataMismatch.scanError, /PyPI metadata identity/, `${requested} must not resolve to ${other}`);
+    assert.deepEqual(Object.keys(metadataMismatch.sourceFiles || {}), []);
+    const wheelMismatch = run(`pypi:wheel-demo@${requested}`, other, requested);
+    assert.equal(wheelMismatch.decision, "review");
+    assert.match(wheelMismatch.scanError, /Wheel metadata identity/, `${other} must not satisfy ${requested}`);
+    assert.deepEqual(Object.keys(wheelMismatch.sourceFiles || {}), []);
+  }
+  assert.equal(fs.existsSync(path.join(f.root, "jev-calls")), false);
 });
 
 test("wheel identities reject mixed-case duplicates and folded email headers", async t => {

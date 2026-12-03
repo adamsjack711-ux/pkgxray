@@ -198,28 +198,54 @@ function newerPypiCandidates(pinned, versions) {
   return { latest, latestInMajor };
 }
 
-// Canonical PEP 440 spelling (as `packaging` normalizes it), or null when the
-// string is not a PEP 440 version. Release segments keep their length (1.0 and
-// 1.0.0 stay distinct release strings), so this is an identity check for one
-// version written two ways (`2.0.0-rc1` / `2.0.0rc1`, `1.0-1` / `1.0.post1`),
-// not an ordering comparison.
-function canonicalPep440(version) {
-  const p = parsePep440(version);
-  if (!p) return null;
-  let out = `${p.epoch ? `${p.epoch}!` : ""}${p.release.join(".")}`;
+// Identity parsing is separate from the legacy numeric drift comparator.
+// PEP 440 integers have no Number.MAX_SAFE_INTEGER limit: converting them to
+// Number can make two different versions equal, including overflow to Infinity.
+// Bound text and component counts, but preserve each accepted integer exactly.
+const PEP440_IDENTITY_MAX_CHARACTERS = 8192;
+const PEP440_IDENTITY_MAX_SEGMENTS = 128;
+const decimalIdentity = value => value.replace(/^0+(?=\d)/, "");
+function pep440IdentityParts(version) {
+  if (typeof version !== "string" || version.length > PEP440_IDENTITY_MAX_CHARACTERS) return null;
+  const m = version.match(PEP440_RE);
+  if (!m) return null;
+  const release = m[2].split(".");
+  const local = m[10] ? m[10].toLowerCase().split(/[-_.]/) : null;
+  if (release.length > PEP440_IDENTITY_MAX_SEGMENTS || local && local.length > PEP440_IDENTITY_MAX_SEGMENTS) return null;
+  return {
+    epoch: decimalIdentity(m[1] || "0"), release: release.map(decimalIdentity),
+    pre: m[3] ? [normalizePreLabel(m[3]), decimalIdentity(m[4] || "0")] : null,
+    post: m[5] !== undefined ? decimalIdentity(m[5]) : m[6] ? decimalIdentity(m[7] || "0") : null,
+    dev: m[8] ? decimalIdentity(m[9] || "0") : null,
+    local: local ? local.map(part => /^\d+$/.test(part) ? decimalIdentity(part) : part).join(".") : null
+  };
+}
+function spellPep440Identity(p, trimReleaseZeros = false) {
+  const release = [...p.release];
+  if (trimReleaseZeros) while (release.length > 1 && release.at(-1) === "0") release.pop();
+  let out = `${p.epoch !== "0" ? `${p.epoch}!` : ""}${release.join(".")}`;
   if (p.pre) out += `${p.pre[0]}${p.pre[1]}`;
   if (p.post !== null) out += `.post${p.post}`;
   if (p.dev !== null) out += `.dev${p.dev}`;
-  if (p.local) out += `+${p.local.toLowerCase().replace(/[-_]/g, ".")}`;
+  if (p.local) out += `+${p.local}`;
   return out;
 }
 
-// True when two strings name the same PEP 440 version. Unparseable strings
-// only match themselves exactly.
+// Canonical spelling retains release length, like packaging.Version.__str__.
+// Return null for invalid or over-budget text; no numeric component is rounded.
+function canonicalPep440(version) {
+  const p = pep440IdentityParts(version);
+  return p ? spellPep440Identity(p) : null;
+}
+
+// PEP 440 identity zero-pads release tuples (1.0 and 1.0.0 are one version),
+// while retaining pre/post/dev/epoch/local distinctions. Invalid or over-budget
+// strings only match themselves exactly; non-string values never match.
 function samePep440Version(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
   if (a === b) return true;
-  const ca = canonicalPep440(a);
-  return ca !== null && ca === canonicalPep440(b);
+  const pa = pep440IdentityParts(a), pb = pep440IdentityParts(b);
+  return Boolean(pa && pb && spellPep440Identity(pa, true) === spellPep440Identity(pb, true));
 }
 
 module.exports = { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates, canonicalPep440, samePep440Version };
