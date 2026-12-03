@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "status": "NARROW_UNDEFINED_CONSTRUCTOR_FIX_TARGETED_PASS",
+  "frozenControlsCommit": "4e2c435c4",
+  "sourceSha256": "feb6f1a040c0e2f501dc38d8558839a954bdb4c554e61f79ebadd52e9b328b14",
+  "newControlsPassed": 6,
+  "newControlsTotal": 6,
+  "relevantTestsPassed": 199,
+  "relevantTestsTotal": 199,
+  "skipped": 0,
+  "semantics": [
+    "Unshadowed global undefined is represented as a literal with its own value property",
+    "Only an explicitly owned null/undefined literal is an empty Map constructor input",
+    "Unknown iterable and shadowed undefined values still emit a relevant unresolved-iterable gap"
+  ],
+  "unchangedLimits": [
+    "void0 constructor remains unresolved; its operand/effects are not newly normalized",
+    "No regenerated browser engine, fullsuite, realcorpus orcaptured418 changes"
+  ],
+  "networkCalls": 0,
+  "providerCalls": 0,
+  "packageCodeExecution": 0,
+  "readinessCredit": false,
+  "reproduction": "node --test test/flow-dynamic-map.test.js test/flow-map-peer-adversarial.test.js test/flow-analysis.test.js test/v2-credential-flow.test.js test/sensitive-flows.test.js test/auditor.test.js test/adversarial-benchmark.test.js"
+}

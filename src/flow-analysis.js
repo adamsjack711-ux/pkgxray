@@ -398,7 +398,8 @@ function createFlowAnalysis(files) {
         const iterable = args[0];
         // Copy entries shallowly, independently of ordinary own properties.
         const entries = iterable?.kind === 'map' ? new Map(iterable.mapEntries || []) : new Map();
-        if (args.length && iterable?.value !== null && !iterable?.elements && iterable?.kind !== 'map') gap('unresolved Map iterable', node);
+        const knownEmpty = iterable && Object.hasOwn(iterable, 'value') && (iterable.value === null || iterable.value === undefined);
+        if (args.length && !knownEmpty && !iterable?.elements && iterable?.kind !== 'map') gap('unresolved Map iterable', node);
         for (const pair of iterable?.elements || []) {
           if (pair?.elements?.length >= 2) {
             if (pair.elements[0]?.value !== undefined) entries.set(pair.elements[0].value, pair.elements[1]);
@@ -588,7 +589,14 @@ function createFlowAnalysis(files) {
       try {
         switch (node.type) {
           case 'Literal': return literal(node.value);
-          case 'Identifier': return scope.get(node.name) || tagged(({ process: 'process', module: 'module', Bun: 'Bun', fetch: 'fetch', WebSocket: 'WebSocket', require: 'require', Reflect: 'Reflect', Proxy: 'Proxy', Function: 'Function', Map: 'Map', Object: 'Object', Array: 'Array', Promise: 'Promise', setTimeout: 'setTimeout', setInterval: 'setInterval', setImmediate: 'setImmediate', globalThis: 'global', global: 'global' })[node.name]);
+          case 'Identifier': {
+            const bound = scope.get(node.name);
+            if (bound) return bound;
+            // Only the unshadowed global is known undefined. Unknown abstract
+            // values also lack .value, so the constructor must check ownership.
+            if (node.name === 'undefined') return literal(undefined);
+            return tagged(({ process: 'process', module: 'module', Bun: 'Bun', fetch: 'fetch', WebSocket: 'WebSocket', require: 'require', Reflect: 'Reflect', Proxy: 'Proxy', Function: 'Function', Map: 'Map', Object: 'Object', Array: 'Array', Promise: 'Promise', setTimeout: 'setTimeout', setInterval: 'setInterval', setImmediate: 'setImmediate', globalThis: 'global', global: 'global' })[node.name]);
+          }
           case 'ThisExpression': return scope.get('this') || clean();
           case 'MetaProperty': return clean();
           case 'ClassExpression': case 'ClassDeclaration': return classValue(node, scope);
