@@ -154,8 +154,10 @@ this subset and never invokes an interpreter, command or target code.
 A separate source-discovery subset recognizes a composite action's first step
 when its sole Bash/sh command is `echo "$ACTION_DIRECTORY" >> "$GITHUB_PATH"`
 and its sole step environment entry binds `ACTION_DIRECTORY` exactly to
-`${{ github.action_path }}`. Other valid variable names and braced variable
-spellings are accepted, as is an unquoted `$GITHUB_PATH` redirect target.
+`${{ github.action_path }}`. Aliases must use the bounded custom namespace
+`ACTION_[A-Z][A-Z0-9_]{0,63}`; Bash magic/control names such as `RANDOM`, `LINENO`
+and `BASH_ENV` cannot establish this binding through an environment declaration.
+Braced variable spellings and an unquoted `$GITHUB_PATH` target are accepted.
 Declaration order does not matter. The immediately following Bash/sh step may
 name one bare literal `.sh` command with optional simple literal arguments.
 Only that action-relative file becomes a conditional source candidate, sharing
@@ -173,6 +175,27 @@ edge, proof of successful PATH modification or unique executable resolution.
 Shell startup overrides and runtime writes remain unknown. JavaScript runtime
 provenance, incomplete-source holds and installation authority are unchanged;
 Jev can receive only the original captured text under its existing selection rules.
+
+A weaker, separate route captures **possible source context** across opaque
+Bash/sh bodies. The same exact first-step alias/append seed may have a trailing
+literal shell comment, and a later step may contain the sole bare literal `.sh`
+command. The metadata sequence must remain unambiguous, contain at most 32
+Bash/sh steps, and have no additional environment mappings, conditions, nested
+metadata or `uses` steps. Unknown expressions in the append are rejected before
+comment stripping. Opaque bodies may contain functions or multiple commands;
+their shell, PATH, environment and filesystem effects remain unresolved.
+
+This route records `composite-context-script` with
+`sourceDiscovery=possible-action-path-context`, setup/consumer lines and
+`interveningEffectsUnresolved=true`. It retains only a syntactic action-directory
+association; it does not carry or resolve runtime PATH state, establish a
+consumer-to-file execution edge or prove executable availability. Context-only
+files receive language-neutral text checks and original-text Jev selection,
+with an unsupported-behavior hold. They are excluded from JavaScript runtime
+provenance, typed input flows and shell-stage decoding/signals. If an independent
+supported explicit reference also collects the same file, its existing analysis
+role is preserved regardless of collection order. Findings in captured source
+text may affect the verdict; collection still grants no installation authority.
 
 Collected composite source shares the unchanged 256-KiB/file, 100-file and
 4-MiB limits. It does not inherit the opt-in large Node main/pre/post allowance.

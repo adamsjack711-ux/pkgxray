@@ -426,6 +426,11 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
         mappingComplete: parseReasons.size === 0,
         safeActionDirectory: /^[A-Za-z0-9._/-]+$/.test(path.posix.dirname(item.file))
       });
+      const contextSteps = compositeGrammar.classifyCompositePathSteps(declarations, mappingHeaders, {
+        mappingComplete: parseReasons.size === 0,
+        safeActionDirectory: /^[A-Za-z0-9._/-]+$/.test(path.posix.dirname(item.file)),
+        sourceContextOnly: true
+      });
       const stepFields=new Map();
       for(const field of declarations)if(field.stepLine!==undefined&&field.ancestors[0]==="runs"&&
           (isStep(field.ancestors)||(field.ancestors.length===3&&field.ancestors[1]==="steps"&&field.ancestors[2]==="env"))) {
@@ -441,7 +446,9 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
         const safeActionDirectory=/^[A-Za-z0-9._/-]+$/.test(path.posix.dirname(item.file));
         const overrides=step.filter(field=>field.ancestors.includes("env")&&["GITHUB_ACTION_PATH","BASH_ENV","ENV","PATH"].includes(field.key));
         const anchorOverride=overrides.some(field=>field.key!=="GITHUB_ACTION_PATH"||field.multiline||!/^\$\{\{[ \t]*github\.action_path[ \t]*\}\}$/.test(field.value));
-        const parsed=pathSteps.get(ref.line)||compositeGrammar.classifyCompositeScripts(ref.value,shells.length===1?shells[0].value:null,{mappingComplete:parseReasons.size===0&&uniqueRun&&!dynamicEnv&&safeActionDirectory&&(!ref.multiline||ref.blockStyle==="|"),anchorOverride});
+        const pathStep=pathSteps.get(ref.line);
+        const explicit=compositeGrammar.classifyCompositeScripts(ref.value,shells.length===1?shells[0].value:null,{mappingComplete:parseReasons.size===0&&uniqueRun&&!dynamicEnv&&safeActionDirectory&&(!ref.multiline||ref.blockStyle==="|"),anchorOverride});
+        const parsed=pathStep?.status==="resolved"?pathStep:explicit.status==="resolved"?explicit:contextSteps.get(ref.line)||pathStep||explicit;
         if(parsed.status==="not-referenced")continue;
         if(parsed.status!=="resolved") {
           work++; references.push({file:item.file,line:ref.line,kind:"composite-script",status:"omitted",reason:parsed.reason,
@@ -451,13 +458,20 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
         for(const script of parsed.references) {
           if(work>=limits.maxLocalReferences){reasons.add("local reference limit reached");break;}
           const target=resolveLiteral(path.posix.dirname(item.file),script.target);
-          const collected=await collect(ref,target,script.runtimeJavaScript?"composite-node":"composite-script",item);
+          const collected=await collect(ref,target,script.possibleSourceContext?"composite-context-script":script.runtimeJavaScript?"composite-node":"composite-script",item);
           const edge=references[references.length-1];
           if(edge&&edge.target===target)edge.interpreter=script.interpreter;
           if(edge&&script.conditionalPath) {
             edge.sourceDiscovery = "conditional-next-step-action-path";
             edge.pathSetupLine = script.pathSetupLine;
             reasons.add(`${item.file}:${ref.line}: Conditional next-step GITHUB_PATH source candidate only; PATH availability, command selection, step success and execution are not established`);
+          }
+          if(edge&&script.possibleSourceContext) {
+            edge.sourceDiscovery = "possible-action-path-context";
+            edge.pathSetupLine = script.pathSetupLine;
+            edge.consumerLine = ref.line;
+            edge.interveningEffectsUnresolved = true;
+            reasons.add(`${item.file}:${ref.line}: Possible action-path source context only; intervening shell, PATH, environment and filesystem effects are unresolved. This file is not a resolved executable, runtime edge or verified command selection`);
           }
           if(collected)reasons.add(`${item.file}: Composite script imports, interpreter behavior and runtime effects are not fully resolved`);
         }
@@ -602,6 +616,11 @@ async function scanGithubActions(projectPath, options = {}) {
     actionInputIntegrity=inputBindings.publicActionInputIntegrity({requested:true,...verifiedActionGitResult,metadataFiles:metadata.size,runtimeFiles:runtime.size,importFiles:Object.keys(selectedSources).length-metadata.size-runtime.size});
   }
   const textOnlySourceFiles=new Set([...capture.moduleSources.keys()].filter(file=>!Object.hasOwn(capture.sourceFiles,file)));
+  const contextOnlyTargets=new Set(localReferences.filter(ref=>ref.kind==="composite-context-script"&&ref.status==="collected").map(ref=>ref.target));
+  // Decide from the complete edge set, not traversal order. An independently
+  // supported explicit reference retains its existing analysis role.
+  for(const ref of localReferences)if(ref.status==="collected"&&ref.kind!=="composite-context-script")contextOnlyTargets.delete(ref.target);
+  for(const file of contextOnlyTargets)textOnlySourceFiles.add(file);
   for (const [file,text] of capture.moduleSources) if (!Object.hasOwn(sourceFiles,file)&&!Object.hasOwn(state.largeSourceFiles,file)) { sourceFiles[file]=text;state.totalBytes+=Buffer.byteLength(text); }
   let actionInputContext;
   try { actionInputContext=inputBindings.createCollectedActionContext({...capture,verifiedActionGitResult,moduleReferences:modules.moduleReferences,moduleFormats:modules.moduleFormats,collectionGaps:modules.gaps,discoveryAstNodes:modules.discoveryAstNodes}); }
