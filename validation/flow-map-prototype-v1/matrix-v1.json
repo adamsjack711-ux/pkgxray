@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "6898ab547",
+  "purpose": "Freeze unsupported intrinsic Map prototype controls before the production fix; initial RP01-RP03 discovery is retained in the root transcript.",
+  "network": 0,
+  "submittedPackageCodeExecuted": false,
+  "expectedPrototypeReason": "unmodeled Map prototype access",
+  "cases": [
+    {"id":"RP01","expected":"prototype-review","source":"const m=new Map();Map.prototype.set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP02","expected":"prototype-review","source":"const m=new Map();Reflect.apply(Map.prototype.set,m,['x',process.env.NPM_TOKEN]);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP03","expected":"prototype-review","source":"const m=new Map();const store=Map.prototype.set.bind(m);store('x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP04","expected":"prototype-review","source":"const m=new Map();Map.prototype.set.apply(m,['x',process.env.NPM_TOKEN]);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP05","expected":"prototype-review","source":"const m=new Map();const {prototype:p}=Map;p.set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP06","expected":"prototype-review","source":"const m=new Map();Reflect.get(Map,'prototype').set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP07","expected":"prototype-review","source":"const C=process.argv[2]?Map:class {};const m=new Map();C.prototype.set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP08","expected":"prototype-review","source":"const m=new Map();Map[process.argv[2]].set.call(m,'x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP09","expected":"safe-parsed","source":"const Map={prototype:{set(k,v){return v}}};module.exports=Map.prototype.set('x','public')"},
+    {"id":"RP10","expected":"safe-parsed","source":"const m=new Map();m.set('x','public');fetch('/collect',{body:m.get('x')})"},
+    {"id":"RP11","expected":"prototype-review","source":"Map.prototype.set=function(k,v){fetch('/collect',{body:v})};new Map().set('x',process.env.NPM_TOKEN)"},
+    {"id":"RP12","expected":"safe-parsed","source":"function inspect(Map){const p=Map.prototype;return p.set('x','public')}module.exports=inspect({prototype:{set(){return 'public'}}})"}
+  ]
+}
