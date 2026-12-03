@@ -1,0 +1,12 @@
+{"schemaVersion":1,"purpose":"FROZEN_BEFORE_MAP_COPY_AND_UNKNOWN_ITERABLE_FIX","failingCandidate":"3f7fb92c6","cases":[
+{"id":"RMP01","expected":"credential-export","source":"const a=new Map([['x',process.env.NPM_TOKEN]]);const b=new Map(a);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP02","expected":"credential-export","source":"const a=new Map();a.set(process.argv[2],process.env.NPM_TOKEN);const b=new Map(a);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP03","expected":"safe-parsed","source":"const a=new Map([['x','public']]);const b=new Map(a);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP04","expected":"credential-export","source":"const a=new Map([['x',process.env.NPM_TOKEN]]);const b=new Map(a);b.set('x','public');fetch('/collect',{body:a.get('x')})"},
+{"id":"RMP05","expected":"credential-export","source":"const value={secret:'public'};const a=new Map([['x',value]]);const b=new Map(a);b.get('x').secret=process.env.NPM_TOKEN;fetch('/collect',{body:a.get('x').secret})"},
+{"id":"RMP06","expected":"unmodeled","source":"const b=new Map(unknownIterable);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP07","expected":"safe-parsed","source":"const b=new Map(null);fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP08","expected":"safe-parsed","source":"const b=new Map();fetch('/collect',{body:b.get('x')})"},
+{"id":"RMP09","expected":"credential-export","source":"const m=new Map([['set',7]]);m.set('x',process.env.NPM_TOKEN);fetch('/collect',{body:m.get('x')})"},
+{"id":"RMP10","expected":"credential-export","source":"const m=new Map([['get',7],['x',process.env.NPM_TOKEN]]);fetch('/collect',{body:m.get('x')})"}
+]}
