@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "status": "LOCAL_FLOW_CANDIDATE_TARGETED_TESTS_PASS_PENDING_INDEPENDENT_REVIEW",
+  "baselineCommit": "41802445ba96443267f4c59bc17fb17df8a20db7",
+  "baselineSourceSha256": "770d3373c4b077c4a4b9d71b984678798e49d8939e32fab4900b7800e0fd177e",
+  "candidateSourceSha256": "91ca1a03079634fd3f7ae7f25f04bbb50838828967126d145606f831f33a2f88",
+  "frozen6Commit": "4b0dc6158",
+  "frozenPeer20Commit": "cf4d03517",
+  "frozenOverflowCommit": "7d8798f7b",
+  "groups": {
+    "original6": {
+      "baselinePassed": 1,
+      "candidatePassed": 6,
+      "total": 6,
+      "skipped": 0
+    },
+    "peer20": {
+      "baselinePassed": 7,
+      "candidatePassed": 20,
+      "total": 20,
+      "skipped": 0
+    },
+    "overflow1": {
+      "baselinePassed": 0,
+      "candidatePassed": 1,
+      "total": 1,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "targetedPassed": 62,
+    "targetedTotal": 62,
+    "auditorAdversarialPassed": 106,
+    "auditorAdversarialTotal": 106,
+    "skipped": 0
+  },
+  "changes": [
+    "Retain unknown Map key summaries and union possible Map values for unknown reads",
+    "Keep modeled builtin callable identity through joins with literals and other callees",
+    "Preserve bound receivers on same-node callable joins",
+    "Explicitly mark joined callable heap effects unsupported where captured aliases cannot be joined soundly",
+    "Treat callable overflow as relevant even when arguments are clean because discarded functions may close over secrets",
+    "Give explicit array element/method shape precedence over aggregate callable tags"
+  ],
+  "iterations": [
+    "Original Map-only draft passed11/20 new adversarial cases;9failed",
+    "First peer fix had an Array.some callback argument bug;fixed rather than accepting budget status",
+    "Builtin callable retention exposed Object.values array wrapper regression;fixed without weakening existing test",
+    "Frozen17alternative case demonstrated captured-secret overflow was marked irrelevant;made overflow failclosed",
+    "Final original6andpeer21 all pass;existing targeted41 and106auditor/adversarial tests pass"
+  ],
+  "limits": [
+    "Joined functions with mutating bodies remain unsupported and produce a flow coverage review; this is not complete effect/alias analysis",
+    "Static overapproximation of unknown Map keys may conservatively flag a value that a concrete key would not select",
+    "No full repository test suite or real corpus rescan was run",
+    "No change to frozen readiness evidence or runtime418 captured artifacts",
+    "No independent accuracy, explanation-quality, performance, Socket parity or readiness claim",
+    "Source remains in isolated worktree; no merge,push,publish,deployment"
+  ],
+  "packageCodeExecuted": 0,
+  "networkCalls": 0,
+  "providerCalls": 0,
+  "readinessCredit": false,
+  "reproduction": [
+    "node --test test/flow-dynamic-map.test.js test/flow-map-peer-adversarial.test.js test/flow-analysis.test.js test/v2-credential-flow.test.js test/sensitive-flows.test.js",
+    "node --test test/auditor.test.js test/adversarial-benchmark.test.js"
+  ]
+}

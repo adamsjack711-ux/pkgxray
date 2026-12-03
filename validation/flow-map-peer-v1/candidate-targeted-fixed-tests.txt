@@ -1,0 +1,89 @@
+✔ ES module function declarations retain callable summaries through imports (8.554459ms)
+✔ ES default exports survive named re-exports and CommonJS interop stays intact (0.51175ms)
+✔ benign registry URL reader no longer receives an ESM coverage review (25.669583ms)
+✔ ES default and named exports coexist without overwriting each other (0.581834ms)
+✔ exported function bodies are inspected without applying dormant writes (0.903209ms)
+✔ class bodies and alternate APIs retain sensitive-flow warnings without executing source (2.549167ms)
+✔ class constructors are modeled with arguments and their instance receiver (0.559833ms)
+✔ runtime-read data and TypeScript declarations do not claim executable flow gaps (0.1ms)
+✔ unmodeled executable syntax and string timers remain visible coverage gaps (0.304708ms)
+✔ switch branches preserve sensitive values and benign state machines stay modeled (0.818333ms)
+✔ branch-joined functions retain callable metadata and sensitive return values (1.516666ms)
+✔ located assignment gaps distinguish inert writes from lost sensitive values (0.277ms)
+✔ AST follows assignments in order and merges branches conservatively (0.999375ms)
+✖ AST preserves sensitive sources and sinks through arrays, Maps and promise callbacks (0.930541ms)
+✔ AST resolves named/default CommonJS and ES module flows through local chains (0.450542ms)
+✔ AST catches remote imports and aliased/chained request sinks (0.394833ms)
+✔ AST treats established HTTP clients, WebSockets and promise handoffs as credential sinks (1.918041ms)
+✔ constant-folded property and module names cannot hide credential sinks (0.658417ms)
+✔ cycles, missing modules and resource limits cannot silently clear flow analysis (64.52475ms)
+✔ framework object graphs stay bounded while unknown calls preserve taint bits (0.731625ms)
+✔ large generated export barrels aggregate taint without quadratic namespace joins (105.298417ms)
+✔ unknown higher-order APIs cannot silently clear a sensitive callback handoff (0.361917ms)
+✔ shell upload detection distinguishes executable curl arguments from quoted documentation and public keys (0.384542ms)
+✔ read-only branch results retain sensitive values and callable captures (0.459625ms)
+✔ dormant read-only bodies still isolate writes in parameter defaults and nested declarations (0.4955ms)
+✔ large read-only API declarations remain modeled with private local bindings (18.787625ms)
+✔ dormant control-flow joins preserve exported aliases to captured state (1.722042ms)
+✔ MAP01 (4.505875ms)
+✔ MAP02 (1.1155ms)
+✔ MAP03 (0.34525ms)
+✔ MAP04 (0.20675ms)
+✔ MAP05 (0.50175ms)
+✔ MAP06 (0.314583ms)
+✔ MP01 (4.759584ms)
+✔ MP02 (0.416666ms)
+✔ MP03 (0.238084ms)
+✔ MP04 (0.616625ms)
+✔ MP05 (0.898417ms)
+✔ MP06 (0.391042ms)
+✔ MP07 (0.311584ms)
+✔ MP08 (0.22325ms)
+✔ MP09 (0.268292ms)
+✔ MP10 (0.291292ms)
+✔ MP11 (0.21875ms)
+✔ MP12 (0.171042ms)
+✔ MP13 (1.115834ms)
+✔ MP14 (0.321708ms)
+✔ MP15 (0.887167ms)
+✔ MP16 (0.31125ms)
+✔ MP17 (0.157292ms)
+✔ MP18 (0.121083ms)
+✔ MP19 (0.278792ms)
+✔ MP20 (0.123875ms)
+✔ credential export is a review signal rather than proof of malware (17.573292ms)
+✔ comments, quoted examples, regex patterns and unrelated health calls are not flows (2.759958ms)
+✔ bracket properties, aliases and request streams preserve sensitive-flow hints (0.5185ms)
+✔ nested and oversized input stays bounded and never executes supplied code (88.5075ms)
+✔ literal destructuring and reflection retain credentials without treating public properties as secrets (1.112875ms)
+✔ credential-flow-v1 frozen source and exact security/coverage outcomes remain intact (34.759625ms)
+✔ new environment credential spellings require a terminal credential component (0.098375ms)
+✔ terminal credential classification stays bounded for long source literals (4.257208ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 60
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.974
+
+✖ failing tests:
+
+test at test/flow-analysis.test.js:188:1
+✖ AST preserves sensitive sources and sinks through arrays, Maps and promise callbacks (0.930541ms)
+  AssertionError [ERR_ASSERTION]: const calls=Object.values({send:fetch}); calls[0]('/collect',{body:process.env.NPM_TOKEN})
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-analysis.test.js:200:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

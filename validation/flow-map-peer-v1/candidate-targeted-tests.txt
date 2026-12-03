@@ -1,0 +1,263 @@
+✔ ES module function declarations retain callable summaries through imports (7.843583ms)
+✔ ES default exports survive named re-exports and CommonJS interop stays intact (0.440209ms)
+✔ benign registry URL reader no longer receives an ESM coverage review (25.573709ms)
+✔ ES default and named exports coexist without overwriting each other (0.623042ms)
+✔ exported function bodies are inspected without applying dormant writes (0.97725ms)
+✔ class bodies and alternate APIs retain sensitive-flow warnings without executing source (2.396375ms)
+✔ class constructors are modeled with arguments and their instance receiver (0.53525ms)
+✔ runtime-read data and TypeScript declarations do not claim executable flow gaps (0.09475ms)
+✔ unmodeled executable syntax and string timers remain visible coverage gaps (0.283709ms)
+✔ switch branches preserve sensitive values and benign state machines stay modeled (0.812709ms)
+✖ branch-joined functions retain callable metadata and sensitive return values (1.199667ms)
+✔ located assignment gaps distinguish inert writes from lost sensitive values (0.222583ms)
+✔ AST follows assignments in order and merges branches conservatively (1.425084ms)
+✖ AST preserves sensitive sources and sinks through arrays, Maps and promise callbacks (0.764458ms)
+✔ AST resolves named/default CommonJS and ES module flows through local chains (0.412709ms)
+✔ AST catches remote imports and aliased/chained request sinks (0.3665ms)
+✔ AST treats established HTTP clients, WebSockets and promise handoffs as credential sinks (1.709667ms)
+✔ constant-folded property and module names cannot hide credential sinks (1.041833ms)
+✔ cycles, missing modules and resource limits cannot silently clear flow analysis (75.9165ms)
+✔ framework object graphs stay bounded while unknown calls preserve taint bits (0.70075ms)
+✔ large generated export barrels aggregate taint without quadratic namespace joins (107.39525ms)
+✔ unknown higher-order APIs cannot silently clear a sensitive callback handoff (0.457125ms)
+✔ shell upload detection distinguishes executable curl arguments from quoted documentation and public keys (0.422666ms)
+✖ read-only branch results retain sensitive values and callable captures (1.173208ms)
+✔ dormant read-only bodies still isolate writes in parameter defaults and nested declarations (0.582666ms)
+✔ large read-only API declarations remain modeled with private local bindings (18.905667ms)
+✔ dormant control-flow joins preserve exported aliases to captured state (1.3525ms)
+✔ MAP01 (4.588375ms)
+✔ MAP02 (1.398875ms)
+✔ MAP03 (0.302ms)
+✔ MAP04 (0.202542ms)
+✔ MAP05 (0.47425ms)
+✔ MAP06 (0.302375ms)
+✔ MP01 (4.816083ms)
+✔ MP02 (0.427791ms)
+✔ MP03 (0.257292ms)
+✔ MP04 (0.592333ms)
+✔ MP05 (0.899417ms)
+✔ MP06 (0.424ms)
+✔ MP07 (0.401375ms)
+✖ MP08 (0.822083ms)
+✖ MP09 (0.387125ms)
+✖ MP10 (0.451708ms)
+✖ MP11 (0.413834ms)
+✖ MP12 (0.373792ms)
+✔ MP13 (0.495291ms)
+✔ MP14 (0.169042ms)
+✔ MP15 (0.648875ms)
+✔ MP16 (0.197458ms)
+✔ MP17 (0.165375ms)
+✔ MP18 (0.117958ms)
+✔ MP19 (0.368208ms)
+✖ MP20 (0.348375ms)
+✔ credential export is a review signal rather than proof of malware (17.575625ms)
+✔ comments, quoted examples, regex patterns and unrelated health calls are not flows (2.61075ms)
+✔ bracket properties, aliases and request streams preserve sensitive-flow hints (0.545667ms)
+✔ nested and oversized input stays bounded and never executes supplied code (92.198958ms)
+✔ literal destructuring and reflection retain credentials without treating public properties as secrets (1.435ms)
+✔ credential-flow-v1 frozen source and exact security/coverage outcomes remain intact (33.833417ms)
+✔ new environment credential spellings require a terminal credential component (0.116958ms)
+✔ terminal credential classification stays bounded for long source literals (4.098291ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 52
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.888875
+
+✖ failing tests:
+
+test at test/flow-analysis.test.js:153:1
+✖ branch-joined functions retain callable metadata and sensitive return values (1.199667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     index: 76,
+  +     kind: 'flow-analysis-gap',
+  +     nodeType: 'CallExpression',
+  +     reason: 'flow evaluator could not complete: TypeError: seen.has is not a function'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-analysis.test.js:155:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { index: 76, kind: 'flow-analysis-gap', reason: 'flow evaluator could not complete: TypeError: seen.has is not a function', nodeType: 'CallExpression' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow-analysis.test.js:188:1
+✖ AST preserves sensitive sources and sinks through arrays, Maps and promise callbacks (0.764458ms)
+  AssertionError [ERR_ASSERTION]: const calls=Object.values({send:fetch}); calls[0]('/collect',{body:process.env.NPM_TOKEN})
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-analysis.test.js:200:13)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/flow-analysis.test.js:337:1
+✖ read-only branch results retain sensitive values and callable captures (1.173208ms)
+  AssertionError [ERR_ASSERTION]: const secret=process.env.TEST_TOKEN; function select(flag){return flag ? (() => secret) : (() => "public");} fetch('/api',{body:select()()});
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-analysis.test.js:345:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/flow-map-peer-adversarial.test.js:5:29
+✖ MP08 (0.822083ms)
+  AssertionError [ERR_ASSERTION]: {"status":"budget","gaps":[{"index":96,"nodeType":"CallExpression","reason":"flow evaluator could not complete: TypeError: seen.has is not a function"}]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-map-peer-adversarial.test.js:9:50)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow-map-peer-adversarial.test.js:5:29
+✖ MP09 (0.387125ms)
+  AssertionError [ERR_ASSERTION]: {"status":"budget","gaps":[{"index":50,"nodeType":"CallExpression","reason":"flow evaluator could not complete: TypeError: seen.has is not a function"}]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-map-peer-adversarial.test.js:9:50)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow-map-peer-adversarial.test.js:5:29
+✖ MP10 (0.451708ms)
+  AssertionError [ERR_ASSERTION]: {"status":"budget","gaps":[{"index":79,"nodeType":"CallExpression","reason":"flow evaluator could not complete: TypeError: seen.has is not a function"}]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-map-peer-adversarial.test.js:9:50)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow-map-peer-adversarial.test.js:5:29
+✖ MP11 (0.413834ms)
+  AssertionError [ERR_ASSERTION]: {"status":"budget","gaps":[{"index":97,"nodeType":"CallExpression","reason":"flow evaluator could not complete: TypeError: seen.has is not a function"}]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-map-peer-adversarial.test.js:9:50)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow-map-peer-adversarial.test.js:5:29
+✖ MP12 (0.373792ms)
+  AssertionError [ERR_ASSERTION]: {"status":"budget","gaps":[{"index":35,"nodeType":"CallExpression","reason":"flow evaluator could not complete: TypeError: seen.has is not a function"}]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-map-peer-adversarial.test.js:9:50)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/flow-map-peer-adversarial.test.js:5:29
+✖ MP20 (0.348375ms)
+  AssertionError [ERR_ASSERTION]: [{"index":60,"nodeType":"CallExpression","reason":"flow evaluator could not complete: TypeError: seen.has is not a function"}]
+  
+  'budget' !== 'parsed'
+  
+      at TestContext.<anonymous> (/Users/jackadamslovell/Documents/pkgxray-2.0-flow-map/test/flow-map-peer-adversarial.test.js:8:40)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'budget',
+    expected: 'parsed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
