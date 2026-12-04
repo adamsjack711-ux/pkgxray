@@ -4,17 +4,18 @@ The target is a defensible **10/10 under the existing engineering rubric** for
 both Actions and Cargo/Rust. It is not a detection-accuracy percentage, a claim
 that arbitrary packages are safe, or permission to reinterpret missing evidence
 as success. The existing five equally weighted 0–2 components remain unchanged.
-The [current assessment](../../validation/rust-shell-source-followup-2026-11-30/scorecard.json)
-and historical evidence remain snapshots, not rewritten results.
+The [current maturity pointer](../../validation/current-maturity.json) identifies
+the latest assessment. Historical scorecards remain unchanged snapshots; the
+5/6 starting assessment is separate from the current 7/7 assessment.
 
 | Component | Actions now | Cargo/Rust now | Required evidence for 2 |
 | --- | ---: | ---: | --- |
-| Supported-input identity/integrity | 1 | 2 | Verified expected bytes and exact selected identity through the actual supported acquisition/collection path, with mismatches, omitted data and origin assertions separate. No publisher-trust claim. |
-| Behavior coverage | 1 | 1 | Substantial connected configuration/source analysis across a prospectively declared meaningful scope: triggers, bindings, value flow, mutation/control contexts and source/sink relationships. Explicit abstention outside that scope. |
+| Supported-input identity/integrity | 2 | 2 | Verified expected bytes and exact selected identity through the actual supported acquisition/collection path, with mismatches, omitted data and origin assertions separate. No publisher-trust claim. |
+| Behavior coverage | 2 | 2 | Substantial connected configuration/source analysis across a prospectively declared meaningful scope: triggers, bindings, value flow, mutation/control contexts and source/sink relationships. Explicit abstention outside that scope. |
 | Empirical evidence | 1 | 1 | Substantially broader independently adjudicated original benign/malicious cases across independent families and relevant strata, frozen labels/candidate before untouched evaluation, with errors and coverage uncertainty retained. |
 | Bounded engineering/integration | 2 | 2 | Preserve bounds, errors, privacy, cancellation, CLI/MCP and shipped-artifact parity as capabilities grow. Existing 2 is scoped engineering judgment, not an independent security audit. |
 | Published/operational maturity | 0 | 0 | A reviewed published adapter with documented supported platforms, safe operator configuration, compatibility/update/rollback checks and operational evidence. Reference npm release history does not transfer. |
-| Total | **5** | **6** | **10**, only after all components are supported. |
+| Total | **7** | **7** | **10**, only after all components are supported. |
 
 No component increases solely for more parser shapes, synthetic pass counts,
 repeated compatibility controls, REVIEW holds, advisory matches or live toy Jev
