@@ -21,10 +21,10 @@ files, complete artifact scans, installation approval, or VM execution. Source
 you submit is processed on Cloudflare; do not submit secrets. See the
 [hosted service guide](../services/public-mcp/README.md) for limits and privacy.
 
-For the full local MCP, use the configuration below. The official Registry
-descriptor advertises both the hosted URL and the local npm package.
+For the full local MCP, use the configuration below. Publishing the candidate
+and updating its Registry descriptor are separate release steps.
 
-The configuration below pins CLI 1.5.1, verified on npm on 2026-11-29.
+The configuration below targets the unpublished local CLI 2.0.0 candidate. Use npm-based configuration only after publication; test this checkout locally until then.
 The hosted endpoint is deployed separately; publishing the CLI does not upgrade that service.
 
 Use an exact npm version from any MCP-capable agent:
@@ -37,7 +37,7 @@ Use an exact npm version from any MCP-capable agent:
       "args": [
         "--yes",
         "--package",
-        "pkgxray@1.5.1",
+        "pkgxray@2.0.0",
         "pkgxray-mcp"
       ],
       "env": {
@@ -49,7 +49,7 @@ Use an exact npm version from any MCP-capable agent:
 ```
 
 If pkgxray is already installed, `"command": "pkgxray-mcp"` also works. The
-`pkgxray@1.5.1` package also exposes `pkgxray mcp-server` — the same
+local 2.0.0 candidate also exposes `pkgxray mcp-server` — the same
 stdio server, launched as a subcommand — which is the entry point the MCP
 Registry entry uses.
 

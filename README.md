@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/pkgxray-readme-hero.png" alt="pkg x-ray, written in static ASCII lettering over a dim character field" width="820"></p>
 
+> Local release preparation: this checkout is versioned 2.0.0 and is not published. The published 1.5.1 commands and captured evidence below remain historical release references. Use `node ./bin/audit.js --version` to inspect this local candidate.
+
 <h1 align="center">A pre-install firewall for AI coding agents.</h1>
 
 Check packages before your agent installs them. Get a SAFE, REVIEW, or BLOCK
