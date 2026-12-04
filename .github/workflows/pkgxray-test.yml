@@ -1,11 +1,13 @@
 name: pkgxray test
 
-# Runs the zero-dep Node test suite on every PR without path filters. Push
-# runs retain their existing path selection. The final PR aggregate requires
-# every mandatory job, including every fixed matrix, to succeed.
+# Runs the complete matrix on every PR without path filters. Main pushes and
+# tags retain post-merge/release coverage; feature pushes use their PR run
+# instead of duplicating the same hosted matrix. Every required PR job must pass.
 
 on:
   push:
+    branches: [main]
+    tags: ["**"]
     paths:
       - "src/**"
       - "components/compose/**"
