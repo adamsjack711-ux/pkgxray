@@ -21,6 +21,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/pkgxray-test.yml"
+      - ".github/workflows/pkgxray-audit.yml"
+      - "ci/audit-discovery-v1/**"
   pull_request:
     paths:
       - "src/**"
@@ -36,6 +38,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/pkgxray-test.yml"
+      - ".github/workflows/pkgxray-audit.yml"
+      - "ci/audit-discovery-v1/**"
 
 permissions:
   contents: read
@@ -80,6 +84,10 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Verify audit workflow target discovery
+        if: matrix.node == '22'
+        run: node ci/audit-discovery-v1/acceptance.cjs
 
       - name: Verify VM host boundaries and guest evidence analysis
         if: matrix.node == '22'

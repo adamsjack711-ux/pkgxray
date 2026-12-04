@@ -164,13 +164,22 @@ jobs:
             if [ -n "${LOCKFILE}" ]; then
               printf '%s\n' "${LOCKFILE}" > /tmp/pkgxray-targets
             else
-              find . -type d -name node_modules -prune -o \
+              discovery_prunes=(-name node_modules)
+              if [[ "$GITHUB_REPOSITORY" == "adamsjack711-ux/pkgxray" ]]; then
+                # These roots contain deliberately invalid dependency fixtures,
+                # not this repository's application dependency manifests. Their
+                # suites still test them, and explicit LOCKFILE always wins.
+                # Reusable workflow consumers retain full automatic discovery.
+                discovery_prunes+=(-o -path ./ci -o -path ./validation \
+                  -o -path ./benchmark -o -path ./test)
+              fi
+              find . -type d \( "${discovery_prunes[@]}" \) -prune -o \
                 \( -name package-lock.json -o -name npm-shrinkwrap.json \
                    -o -name yarn.lock -o -name pnpm-lock.yaml \
                    -o -name pnpm-lock.yml \) -print \
                 | sort > /tmp/pkgxray-targets
               if [ ! -s /tmp/pkgxray-targets ]; then
-                find . -type d -name node_modules -prune -o \
+                find . -type d \( "${discovery_prunes[@]}" \) -prune -o \
                   -name package.json -print | sort > /tmp/pkgxray-targets
               fi
             fi
