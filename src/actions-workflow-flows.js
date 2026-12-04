@@ -51,6 +51,16 @@ function parse(text, contextOnly = false) {
     const line = lines[at]; if (/^\s*(?:#.*)?$/.test(line)) continue;
     if (/^ *\t/.test(line)) stop("yaml-subset");
     const m = /^( *)(- )?(?:([A-Za-z_][A-Za-z0-9_-]*)|'([^']+)'|"([^"\\]+)")\s*:\s*(.*)$/.exec(line);
+    if (!m && contextOnly) {
+      const item = /^( *)- (.+)$/.exec(line);
+      if (!item) stop("yaml-subset");
+      if (++count > LIMITS.maxNodes || item[2].length > 256) stop("budget");
+      scalar(item[2], "");
+      // A scalar list item is opaque context, never a mapping field or value
+      // that can establish a job, step, script or source binding.
+      tokens.push({ indent: item[1].length, sequence: true, scalarItem: true, kind: "opaque", line: at + 1 });
+      continue;
+    }
     if (!m || ++count > LIMITS.maxNodes) stop(m ? "budget" : "yaml-subset");
     const token = { indent: m[1].length, sequence: Boolean(m[2]), key: m[3] || m[4] || m[5], line: at + 1, kind: "map" }, raw = m[6];
     if (raw && !/^#/.test(raw)) {
@@ -104,6 +114,13 @@ function parse(text, contextOnly = false) {
   function sequence(indent, depth) {
     const items = [];
     while (at < tokens.length && tokens[at].indent === indent && tokens[at].sequence) {
+      if (tokens[at].scalarItem) {
+        if (depth > LIMITS.maxDepth) stop("budget");
+        const token = tokens[at++];
+        if (tokens[at]?.indent > indent) stop("yaml-subset");
+        items.push({ line: token.line, kind: "opaque", fields: new Map() });
+        continue;
+      }
       const token = tokens[at], fields = new Map(), first = pair(token, indent + 2, depth);
       fields.set(token.key, first);
       if (tokens[at]?.indent === indent + 2 && !tokens[at].sequence) for (const [key, value] of mapping(indent + 2, depth + 1)) { if (fields.has(key)) stop("yaml-subset"); fields.set(key, value); }

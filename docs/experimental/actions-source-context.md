@@ -152,3 +152,12 @@ ASTs and helper reads keep their existing shared budgets. Strict workflow,
 secret-flow and typed-input readers retain their previous grammar and bare-`|`
 representation; `|-` and `|+` do not gain authority in those readers. Authored
 fixtures for this context exception establish no accuracy, family or score credit.
+
+Context discovery accepts single-line scalar items in block sequences as opaque
+data, such as an unrelated list of branch names or dependencies. Each item uses
+the existing supported scalar syntax, has a 256-character ceiling, and counts
+against the shared node and depth limits. Its value is discarded: it cannot
+establish a job, step, script or binding. Indented continuation content, aliases,
+tags and complex sequence items remain unsupported. Strict workflow, secret and
+typed-input readers keep their previous grammar. Captured workflow/helper bytes,
+Jev parity and collector budgets remain unchanged.
