@@ -388,6 +388,7 @@ function surfaceToolDefinition() {
       targetPath: { type: "string", description: "Local source directory, Rust/Go manifest, or AFTER.vsix archive under operator-approved roots" },
       vulnerabilityCheck: { type: "boolean", default: true, description: "For Rust/Go only: query OSV for parsed dependency candidates; this does not resolve the selected or reachable build graph" },
       verifyArtifacts: { type: "boolean", default: false, description: "Rust/Go only: opt-in bounded Cargo SHA-256 or public Go proxy h1 archive verification and static source inspection; no publisher authentication or native execution model" },
+      inspectLargeInputFlows: { type: "boolean", default: false, description: "Actions only: bounded opt-in typed analysis of complete original physical Node roots up to 4 MiB; no bundler-loader semantics or execution authorization" },
       inspectLargeEntrypoints: { type: "boolean", default: false, description: "Actions only: opt-in bounded large literal Node main/pre/post bundle inspection in an offline resource-limited worker; behavior remains incomplete" },
       baselinePath: { type: "string", description: "Required only for vsix: BEFORE.vsix archive under operator-approved roots" },
       jevReview: JEV_SCHEMA,
@@ -548,6 +549,7 @@ function validateToolCall(toolName, args) {
     if (typeof args.targetPath !== "string" || !args.targetPath || args.targetPath.length > 4096 || args.targetPath.includes("\0")) return "targetPath must be a non-empty local path";
     if (!["actions", "skills", "rust-go", "vsix"].includes(args.surface)) return "surface must be actions, skills, rust-go or vsix";
     if (args.verifyArtifacts === true && args.surface !== "rust-go") return "verifyArtifacts requires rust-go";
+    if (args.inspectLargeInputFlows === true && args.surface !== "actions") return "inspectLargeInputFlows requires actions";
     if (args.inspectLargeEntrypoints === true && args.surface !== "actions") return "inspectLargeEntrypoints requires actions";
     if (args.baselinePath !== undefined && args.surface !== "vsix") return "baselinePath requires vsix";
     const resolved = resolveOperatorPath(args.targetPath);
@@ -727,7 +729,7 @@ async function handleRequest(request, signal) {
         const { scanLocalSurface, publicSurfaceResult } = require("../src/surface-scans");
         // Jev is invoked here so operator gating and source redaction match
         // existing MCP tools; trusted review options never come from callers.
-        const scan = await scanLocalSurface(args.surface, args.targetPath, { expectedTargetPath: args.targetPath, vulnerabilityCheck: args.vulnerabilityCheck, ...(args.verifyArtifacts !== undefined ? {verifyArtifacts:args.verifyArtifacts} : {}), ...(args.inspectLargeEntrypoints !== undefined ? {inspectLargeEntrypoints:args.inspectLargeEntrypoints} : {}), ...(args.baselinePath ? {baselinePath:args.baselinePath,expectedBaselinePath:args.baselinePath} : {}), signal });
+        const scan = await scanLocalSurface(args.surface, args.targetPath, { expectedTargetPath: args.targetPath, vulnerabilityCheck: args.vulnerabilityCheck, ...(args.verifyArtifacts !== undefined ? {verifyArtifacts:args.verifyArtifacts} : {}), ...(args.inspectLargeInputFlows !== undefined ? {inspectLargeInputFlows:args.inspectLargeInputFlows} : {}), ...(args.inspectLargeEntrypoints !== undefined ? {inspectLargeEntrypoints:args.inspectLargeEntrypoints} : {}), ...(args.baselinePath ? {baselinePath:args.baselinePath,expectedBaselinePath:args.baselinePath} : {}), signal });
         if (args.jevReview) scan.jevReview = await require("../src/jev-review").reviewWithJev(
           { sourceFiles: scan.sourceFiles, sourceCoverage: scan.sourceCoverage }, scan.report,
           { dryRun: args.jevReview === "preview", signal });

@@ -76,8 +76,10 @@ function packageType(text) {
 }
 async function collectActionInputModules(root, capture, { limits, signal, deadline, verifyBatch, discover = discoverActionInputImports } = {}) {
   const sources = capture.sourceFiles, modules = capture.moduleSources, complete = capture.completeSourceFiles, references = [], formats = [], gaps = [], configs = new Map();
-  let discoveryAstNodes = 0;
-  let count = Object.keys(sources).length, bytes = Object.values(sources).reduce((sum, text) => sum + Buffer.byteLength(text), 0), latestIdentity;
+  let discoveryAstNodes = 0,discoverySyntaxErrors=0;const discoveryParseNotAttempted={size:0,budget:0};
+  const largeFiles=capture.largeInputFlowFiles instanceof Set?capture.largeInputFlowFiles:new Set(),largeMode=capture.inspectLargeInputFlows===true;
+  const preformats=new Map();
+  let count = Object.keys(sources).length, selectedBytes=Object.values(sources).reduce((sum,text)=>sum+Buffer.byteLength(text),0), bytes = Object.entries(sources).reduce((sum,[file,text])=>sum+(largeMode&&largeFiles.has(file)?0:Buffer.byteLength(text)),0), latestIdentity;
   const verify = async () => { remaining(deadline, signal); if (verifyBatch) latestIdentity = await verifyBatch(); remaining(deadline, signal); };
   await verify();
   async function captureFile(file, config = false) {
@@ -90,10 +92,10 @@ async function collectActionInputModules(root, capture, { limits, signal, deadli
       return sources[file];
     }
     if (modules.has(file)) return modules.get(file);
-    if (count >= limits.maxFiles || bytes >= limits.maxTotalBytes) { gaps.push({ file, kind: "source-budget" }); return null; }
-    const record = await readWhole(root, file, Math.min(limits.maxFileBytes, limits.maxTotalBytes - bytes, config ? LIMITS.maxPackageBytes : limits.maxFileBytes), deadline, signal);
+    if (count >= limits.maxFiles || bytes >= limits.maxTotalBytes || (largeMode&&selectedBytes>=8*1024*1024)) { gaps.push({ file, kind: "source-budget" }); return null; }
+    const record = await readWhole(root, file, Math.min(limits.maxFileBytes, limits.maxTotalBytes - bytes, config ? LIMITS.maxPackageBytes : limits.maxFileBytes,largeMode?8*1024*1024-selectedBytes:limits.maxTotalBytes), deadline, signal);
     if (!record) { gaps.push({ file, kind: "source-unavailable" }); return null; }
-    modules.set(file, record.text); complete.add(file); count++; bytes += record.bytes;
+    modules.set(file, record.text); complete.add(file); count++; bytes += record.bytes;selectedBytes+=record.bytes;
     await verify(); // Before JSON/AST parsing this newly acquired batch.
     return record.text;
   }
@@ -124,7 +126,7 @@ async function collectActionInputModules(root, capture, { limits, signal, deadli
       const selected = await config(directory === "." ? "package.json" : `${directory}/package.json`);
       if (selected === null) return { file, format: "unknown", reason: "package-context-unresolved" };
       if (!selected.absent) {
-        const kind = selected.type === "commonjs" ? "cjs" : selected.type === "module" ? "esm" : discovered.cjsCompatible ? "cjs" : "unknown";
+        const kind = selected.type === "commonjs" ? "cjs" : selected.type === "module" ? "esm" : discovered?.cjsCompatible ? "cjs" : "unknown";
         return { file, format: kind, reason: kind === "unknown" ? "ambiguous-module-syntax" : "package-boundary" };
       }
       if (directory === ".") break; directory = path.posix.dirname(directory);
@@ -170,15 +172,16 @@ async function collectActionInputModules(root, capture, { limits, signal, deadli
     return (await index(target)).file || null;
   }
   const roots = capture.runtimeReferences.filter(ref => ["javascript", "composite-node"].includes(ref.kind) && ref.status === "collected" && Object.hasOwn(sources, ref.target)).map(ref => ref.target);
+  if(largeMode)for(const file of [...new Set(roots)].sort())preformats.set(file,await format(file,null));
   let queue = [...new Set(roots)].map(file => ({ file, depth: 0 })), seen = new Set();
   while (queue.length) {
     remaining(deadline, signal); const batch = queue; queue = []; const selected = Object.create(null);
     for (const { file } of batch) if (!seen.has(file)) { seen.add(file); selected[file] = Object.hasOwn(sources, file) ? sources[file] : modules.get(file); }
     if (!Object.keys(selected).length) continue;
     await verify(); const available = LIMITS.maxAstNodes - discoveryAstNodes; if (available <= 0) { gaps.push({kind:"ast-budget"}); break; }
-    const result = await discover(selected, { signal, deadline, limits:{maxNodes:available} });
+    const result = await discover(selected, { signal, deadline, limits:{maxNodes:available},largeRootFiles:largeMode?Object.keys(selected).filter(file=>largeFiles.has(file)):[] });
     if (result.status !== "completed") { gaps.push({ kind: `discovery-${result.status}` }); break; }
-    discoveryAstNodes += result.result.nodes; gaps.push(...result.result.gaps);
+    discoveryAstNodes += result.result.nodes; gaps.push(...result.result.gaps);discoverySyntaxErrors+=result.result.syntaxErrors||0;for(const key of ["size","budget"])discoveryParseNotAttempted[key]+=result.result.parseNotAttempted?.[key]||0;
     for (const item of result.result.formats) {
       formats.push(await format(item.file, item));
     }
@@ -193,7 +196,8 @@ async function collectActionInputModules(root, capture, { limits, signal, deadli
       references.push({ ...ref, target, status: "collected" }); if (!seen.has(target)) queue.push({ file: target, depth: depth + 1 });
     }
   }
+  if(largeMode)for(const[file,value]of preformats)if(!formats.some(row=>row.file===file))formats.push(value);
   await verify();
-  return { moduleReferences: references, moduleFormats: formats, gaps, verifiedActionGitResult: latestIdentity, discoveryAstNodes, capturedFiles: modules.size, capturedBytes: [...modules.values()].reduce((sum, text) => sum + Buffer.byteLength(text), 0) };
+  return { discoveryParseNotAttempted,discoverySyntaxErrors,moduleReferences: references, moduleFormats: formats, gaps, verifiedActionGitResult: latestIdentity, discoveryAstNodes, capturedFiles: modules.size, capturedBytes: [...modules.values()].reduce((sum, text) => sum + Buffer.byteLength(text), 0) };
 }
 module.exports = { collectActionInputModules, LIMITS };

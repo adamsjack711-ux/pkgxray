@@ -150,7 +150,7 @@ function selectedActionSources({ sourceFiles, metadataRoles, runtimeReferences =
   }
   return selected;
 }
-function createCollectedActionContext({ sourceFiles, metadataRoles, runtimeReferences = [], localReferences = [], moduleSources = new Map(), completeSourceFiles, truncatedSourceFiles = new Set(), ambiguousMetadataFiles = new Set(), moduleReferences = [], moduleFormats = [], collectionGaps = [], discoveryAstNodes = 0, sourceContext, verifiedActionGitResult } = {}) {
+function createCollectedActionContext({ sourceFiles, metadataRoles, runtimeReferences = [], localReferences = [], moduleSources = new Map(), completeSourceFiles, truncatedSourceFiles = new Set(), ambiguousMetadataFiles = new Set(), moduleReferences = [], moduleFormats = [], collectionGaps = [], discoveryAstNodes = 0, largeInputFlowFiles = new Set(), sourceContext, verifiedActionGitResult } = {}) {
   if (!sourceFiles || !(metadataRoles instanceof Map) || !(moduleSources instanceof Map) || !(completeSourceFiles instanceof Set) || !(truncatedSourceFiles instanceof Set) || !(ambiguousMetadataFiles instanceof Set) || !["workspace", "action-repository"].includes(sourceContext)) fail("CAPTURE_CONTEXT");
   const sources = Object.create(null), identities = new Map(); let bytes = 0;
   for (const [file, text] of [...Object.entries(sourceFiles), ...moduleSources]) {
@@ -171,12 +171,18 @@ function createCollectedActionContext({ sourceFiles, metadataRoles, runtimeRefer
   const profiles = sourceProfiles(sources, metadataRoles, runtimeReferences, gaps);
   const invocations = sourceContext === "workspace" ? invocationProfiles(sources, metadataRoles, profiles, identities, localReferences, ambiguousMetadataFiles.size > 0, gaps) : [];
   if (sourceContext === "action-repository") gaps.add("caller-unknown");
+  if (!(largeInputFlowFiles instanceof Set)) fail("CAPTURE_CONTEXT");
+  const largeCaps=require("./actions-large-input-flows").LIMITS, largeFiles=[...largeInputFlowFiles].filter(file=>profiles.some(profile=>profile.roots.some(root=>root.file===file)));let largeBytes=0;
+  if (largeFiles.length>largeCaps.maxFiles) fail("CAPTURE_BUDGET");
+  for (const file of largeFiles) {
+    if (!Object.hasOwn(selected,file)||!completeSourceFiles.has(file)||truncatedSourceFiles.has(file)||!runtimeReferences.some(ref=>ref.target===file&&ref.kind==="javascript"&&ref.status==="collected"&&metadataRoles.get(ref.file)==="action")||Buffer.byteLength(selected[file])>largeCaps.maxFileBytes||(largeBytes+=Buffer.byteLength(selected[file]))>largeCaps.maxTotalBytes) fail("CAPTURE_CONTEXT");
+  }
   const context = Object.freeze({}), analysisSources = Object.assign(Object.create(null), selected);
   const workflowSourceIdentities = [...metadataRoles].filter(([file, role]) => role === "workflow" && Object.hasOwn(sources, file)).map(([file]) => Object.freeze({ file, sha256: digest(sources[file]), gitAuthenticatedByActionProof: false }));
   if (!Array.isArray(moduleReferences) || moduleReferences.length > 512 || !Array.isArray(moduleFormats) || moduleFormats.length > LIMITS.maxFiles || !Number.isSafeInteger(discoveryAstNodes) || discoveryAstNodes < 0 || discoveryAstNodes > 200001) fail("CAPTURE_BUDGET");
   const referenceSnapshot = Object.freeze(moduleReferences.map(ref => Object.freeze({ from:ref.from,line:ref.line,request:ref.request,target:ref.target,kind:ref.kind,status:ref.status,reason:ref.reason })));
   const formatSnapshot = Object.freeze(moduleFormats.map(ref => Object.freeze({ file:ref.file,format:ref.format,reason:ref.reason })));
-  CONTEXTS.set(context, Object.freeze({ sources: Object.freeze(analysisSources), moduleReferences:referenceSnapshot,moduleFormats:formatSnapshot,discoveryAstNodes, workflowSourceIdentities: Object.freeze(workflowSourceIdentities), profiles: Object.freeze(profiles), invocations: Object.freeze(invocations), gaps: Object.freeze([...gaps]), sourceContext, sourceBytes: bytes }));
+  CONTEXTS.set(context, Object.freeze({ sources: Object.freeze(analysisSources), largeInputFlowFiles:Object.freeze(largeFiles), moduleReferences:referenceSnapshot,moduleFormats:formatSnapshot,discoveryAstNodes, workflowSourceIdentities: Object.freeze(workflowSourceIdentities), profiles: Object.freeze(profiles), invocations: Object.freeze(invocations), gaps: Object.freeze([...gaps]), sourceContext, sourceBytes: bytes }));
   return context;
 }
 function getCollectedActionContext(context) { return CONTEXTS.get(context); }

@@ -514,6 +514,8 @@ async function scanGithubActions(projectPath, options = {}) {
   const sourceContext=options.sourceContext===undefined?"workspace":options.sourceContext;
   if(!["workspace","action-repository"].includes(sourceContext))throw new Error("Actions sourceContext must be workspace or action-repository");
   if (![undefined, "preview", "live"].includes(options.jevReview)) throw new Error("jevReview must be preview or live");
+  if (options.inspectLargeInputFlows !== undefined && typeof options.inspectLargeInputFlows !== "boolean") throw new Error("inspectLargeInputFlows must be a boolean");
+  const inspectLargeInputFlows=options.inspectLargeInputFlows===true;
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
   if ((options.expectedGitRevision === undefined) !== (options.gitObjectProof === undefined)) throw new Error("Actions Git verification requires both expectedGitRevision and gitObjectProof");
   if (options.expectedGitRevision !== undefined && (typeof options.expectedGitRevision !== "string" || !/^[a-f0-9]{40}$/.test(options.expectedGitRevision))) throw new Error("Actions expectedGitRevision must be a full lowercase Git SHA-1");
@@ -523,7 +525,7 @@ async function scanGithubActions(projectPath, options = {}) {
   const allSourceProof = options.gitObjectProof === undefined ? null : require("./git-object-proof").prepareGitObjectProof({ expectedRevision:expectedGitRevision,proof:options.gitObjectProof }).proof;
   const expectedActionGitRevision = options.expectedActionGitRevision;
   const actionProof = options.actionGitObjectProof === undefined ? null : require("./git-object-proof").prepareGitObjectProof({ expectedRevision: expectedActionGitRevision, proof: options.actionGitObjectProof }).proof;
-  const largeLimits = options.inspectLargeEntrypoints ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
+  const largeLimits = (options.inspectLargeEntrypoints||inspectLargeInputFlows) ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
   const limits = { ...DEFAULT_LIMITS };
   for (const key of Object.keys(limits)) if (options[key] !== undefined) {
     if (!Number.isSafeInteger(options[key]) || options[key] < 1 || options[key] > limits[key]) throw new Error(`${key} must be a positive integer within the scanner limit`);
@@ -591,7 +593,7 @@ async function scanGithubActions(projectPath, options = {}) {
   const inputBindings = require("./actions-input-bindings"), git = require("./git-object-proof");
   const capture = { sourceFiles:Object.assign(Object.create(null),sourceFiles,state.largeSourceFiles), metadataRoles:state.metadataRoles,
     runtimeReferences:localReferences, localReferences, moduleSources:state.inputModuleSources, completeSourceFiles:state.completeSourceFiles,
-    truncatedSourceFiles:state.truncatedSourceFiles, ambiguousMetadataFiles:state.ambiguousMetadataFiles, sourceContext };
+    truncatedSourceFiles:state.truncatedSourceFiles, ambiguousMetadataFiles:state.ambiguousMetadataFiles, sourceContext,inspectLargeInputFlows,largeInputFlowFiles:new Set(inspectLargeInputFlows?Object.keys(state.largeSourceFiles):[]) };
   let verifiedActionGitResult, verifiedAllSourceResult, actionInputIntegrity;
   const verifyBatch = allSourceProof || actionProof ? () => {
     if (allSourceProof) verifiedAllSourceResult = git.verifyGitObjectProof({expectedRevision:expectedGitRevision,proof:allSourceProof,
@@ -629,10 +631,10 @@ async function scanGithubActions(projectPath, options = {}) {
   for(const file of contextOnlyTargets)textOnlySourceFiles.add(file);
   for (const [file,text] of capture.moduleSources) if (!Object.hasOwn(sourceFiles,file)&&!Object.hasOwn(state.largeSourceFiles,file)) { sourceFiles[file]=text;state.totalBytes+=Buffer.byteLength(text); }
   let actionInputContext;
-  try { actionInputContext=inputBindings.createCollectedActionContext({...capture,verifiedActionGitResult,moduleReferences:modules.moduleReferences,moduleFormats:modules.moduleFormats,collectionGaps:modules.gaps,discoveryAstNodes:modules.discoveryAstNodes}); }
+  try { actionInputContext=inputBindings.createCollectedActionContext({...capture,verifiedActionGitResult,moduleReferences:modules.moduleReferences,moduleFormats:modules.moduleFormats,collectionGaps:modules.gaps,discoveryAstNodes:modules.discoveryAstNodes,largeInputFlowFiles:capture.largeInputFlowFiles}); }
   catch(error) { if (typeof error.code!=="string" || !error.code.startsWith("ACTIONS_INPUT_") || actionProof)throw error; state.reasons.push("Actions input context could not be established within supported bounds"); }
   let largeInspection;
-  if (largeLimits) {
+  if (options.inspectLargeEntrypoints) {
     largeInspection = await require("./actions-large-entrypoints").inspectLargeSources(state.largeSourceFiles,{limits:largeLimits,signal:options.signal});
     const completed = largeInspection.status === "completed";
     for (const entry of state.largeEntries) entry.status = completed ? "heuristics-completed" : "not-inspected";
@@ -650,7 +652,7 @@ async function scanGithubActions(projectPath, options = {}) {
     sourceContext,workspaceRelativeReferencesUnresolved:state.workspaceRelativeReferencesUnresolved,sourceLimits:{...limits},
     actionFiles:[...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file),workflowFiles:[...state.metadataRoles].filter(([,role])=>role==="workflow").map(([file])=>file),localReferences,
     ...(gitObjectIntegrity ? { gitObjectIntegrity } : {}), ...(actionInputIntegrity ? { actionInputIntegrity } : {}) }, {textOnlySourceFiles});
-  if (largeLimits) {
+  if (options.inspectLargeEntrypoints) {
     const completed = largeInspection.status === "completed";
     result.sourceCoverage.largeEntrypoints = { requested:true, limits:largeLimits, status:largeInspection.status,
       stagedFiles:state.largeEntries.length, stagedBytes:state.largeBytes, inspectedFiles:completed?state.largeEntries.length:0,
@@ -673,12 +675,17 @@ async function scanGithubActions(projectPath, options = {}) {
     result.report.summary = `Experimental GitHub Actions scan: ${result.report.verdict.toUpperCase()}; large-entrypoint mode ${largeInspection.status}. Runtime behavior and references require review.`;
     result.assessment.authorization = authorizationFor(result.report,{sourceCoverage:result.sourceCoverage});
   }
+  if(inspectLargeInputFlows)for(const[file,text]of Object.entries(state.largeSourceFiles)) {
+    if(!Object.hasOwn(sourceFiles,file)){sourceFiles[file]=text;result.sourceCoverage.scannedFiles++;result.sourceCoverage.scannedBytes+=Buffer.byteLength(text);result.counts.collectedFiles++;}
+    if(!result.sourceCoverage.runtimeFiles.includes(file))result.sourceCoverage.runtimeFiles.push(file);
+  }
   const inputFlowModule=require("./actions-input-flows");
   const inputInspection=actionInputContext?await inputFlowModule.analyzeActionInputFlows(actionInputContext,{signal:options.signal,deadline:inputDeadline}):{status:"context-unavailable"};
   const flowResult=inputInspection.status==="completed"?inputInspection.result:null;
   const flowCoverage=inputFlowModule.publicActionInputFlowCoverage({...flowResult?.coverage,status:inputInspection.status,discoveryAstNodes:modules.discoveryAstNodes,
-    capturedImportFiles:state.inputModuleSources.size,capturedImportBytes:[...state.inputModuleSources.values()].reduce((sum,text)=>sum+Buffer.byteLength(text),0),collectionGapCounts:inputFlowModule.collectionGapCounts(modules.gaps)});
+    discoveryParseNotAttempted:modules.discoveryParseNotAttempted,discoverySyntaxErrors:modules.discoverySyntaxErrors,capturedImportFiles:state.inputModuleSources.size,capturedImportBytes:[...state.inputModuleSources.values()].reduce((sum,text)=>sum+Buffer.byteLength(text),0),collectionGapCounts:inputFlowModule.collectionGapCounts(modules.gaps)});
   result.sourceCoverage.actionInputFlows=flowCoverage;
+  if(inspectLargeInputFlows)result.sourceCoverage.largeInputFlows=require("./actions-large-input-flows").publicLargeInputFlowCoverage({requested:true,stagedFiles:state.largeEntries.length,stagedBytes:state.largeBytes,parsedFiles:flowResult?.coverage.largeFilesParsed,parsedBytes:flowResult?.coverage.largeBytesParsed});
   if (flowResult) for (const fact of flowResult.facts || []) {
     // Only the trusted worker reached through the opaque registered context
     // produces these fixed conditional facts. Serialized coverage is not input.

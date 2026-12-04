@@ -24,8 +24,8 @@ if (!isMainThread && workerData?.actionsInputFlowWorker === true) {
   require("./vsix/offline").denyExternalEffects();
   try {
     boundedRecord(workerData.record);
-    const result = workerData.operation === "discover" ? require("./actions-input-discovery").discoverInputImports(workerData.record.sources, workerData.record.discoveryLimits)
-      : workerData.operation === "analyze" ? require("./actions-input-flows-core").analyzeInputFlowRecord(workerData.record, {limits:{maxNodes:Math.max(1,200000-(workerData.record.discoveryAstNodes||0))}}) : null;
+    const result = workerData.operation === "discover" ? require("./actions-input-discovery").discoverInputImports(workerData.record.sources, workerData.record.discoveryLimits,workerData.record.largeRootFiles)
+      : workerData.operation === "analyze" ? require("./actions-input-flows-core").analyzeInputFlowRecord(workerData.record, {limits:{maxNodes:Math.max(1,200000-(workerData.record.discoveryAstNodes||0))},largeRootFiles:workerData.record.largeInputFlowFiles||[]}) : null;
     if (!result) parentPort.postMessage({ status: "worker-failed" });
     else if (Buffer.byteLength(JSON.stringify(result)) > LIMITS.maxResultBytes) parentPort.postMessage({ status: "report-limit" });
     else parentPort.postMessage({ status: "completed", result });
@@ -58,7 +58,7 @@ async function runInputWorker(operation, record, { signal, deadline = Date.now()
     });
   } finally { active--; }
 }
-async function discoverActionInputImports(sources, options = {}) { return runInputWorker("discover", { sources, discoveryLimits:options.limits }, options); }
+async function discoverActionInputImports(sources, options = {}) { return runInputWorker("discover", { sources, discoveryLimits:options.limits,largeRootFiles:options.largeRootFiles||[] }, options); }
 async function analyzeActionInputFlows(context, options) {
   const record = getCollectedActionContext(context); if (!record) throw fail("CAPTURE_CONTEXT");
   if (record.discoveryAstNodes >= 200000) return {status:"budget"};
@@ -76,6 +76,9 @@ function publicActionInputFlowCoverage(value) {
   const collectionKinds=["source-budget","source-unavailable","unsupported-runtime-extension","package-namespace-unresolved","package-context-unresolved","outside-root-package-context","module-namespace-unresolved","module-depth","module-unresolved","ast-budget","reference-budget","parse-error","dynamic-loader","shadowed-loader","external-module","invalid-literal-path","discovery-worker-failed","discovery-timeout","discovery-busy","discovery-report-limit","discovery-budget","collection-budget","other"];
   return {scope:"actions-declared-input-ast-value-flow",status:["completed","timeout","busy","budget","worker-failed","report-limit","context-unavailable"].includes(value.status)?value.status:null,complete:false,
     ...Object.fromEntries(Object.entries(caps).map(([key,max])=>[key,count(value[key],max)])),
+    parseNotAttempted:Object.fromEntries(["format","size","budget","source"].map(key=>[key,count(value.parseNotAttempted?.[key],250001)])),syntaxErrors:count(value.syntaxErrors,100),
+    discoveryParseNotAttempted:Object.fromEntries(["size","budget"].map(key=>[key,count(value.discoveryParseNotAttempted?.[key],250001)])),discoverySyntaxErrors:count(value.discoverySyntaxErrors,100),
+    bundlerModulesModeled:false,
     discoveryAstNodes:count(value.discoveryAstNodes,200001),capturedImportFiles:count(value.capturedImportFiles,100),capturedImportBytes:count(value.capturedImportBytes,4*1024*1024),
     gapCounts:Object.fromEntries(core.GAP_KINDS.map(kind=>[kind,count(value.gapCounts?.[kind],250001)])),
     collectionGapCounts:Object.fromEntries(collectionKinds.map(kind=>[kind,count(value.collectionGapCounts?.[kind],2048)])),

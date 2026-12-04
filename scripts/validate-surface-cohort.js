@@ -126,6 +126,7 @@ function summarize(result) {
   const actionInputIntegrity=require("../src/actions-input-bindings").publicActionInputIntegrity(coverage.actionInputIntegrity);
   const actionInputFlows=require("../src/actions-input-flows").publicActionInputFlowCoverage(coverage.actionInputFlows);
   const workflowSecretFlows=require("../src/actions-workflow-secret-flows").publicWorkflowSecretFlowCoverage(coverage.workflowSecretFlows);
+  const largeInputFlows=require("../src/actions-large-input-flows").publicLargeInputFlowCoverage(coverage.largeInputFlows);
   const workflowFlows=require("../src/actions-workflow-flows").publicWorkflowFlowCoverage(coverage.workflowFlows);
   const goSourceSignals=require("../src/go-source-signals").publicGoSourceCoverage(coverage.goSourceSignals);
   const rustSourceSignals=require("../src/rust-source-signals").publicRustSourceCoverage(coverage.rustSourceSignals);
@@ -147,6 +148,7 @@ function summarize(result) {
       ...(workflowFlows?{workflowFlows}:{}),
       ...(workflowSecretFlows?{workflowSecretFlows}:{}),
       ...(actionInputFlows?{actionInputFlows}:{}),
+      ...(largeInputFlows?{largeInputFlows}:{}),
       ...(actionInputIntegrity?{actionInputIntegrity}:{}),
       ...(shellStages?{shellStages}:{}),
       ...(gitObjectIntegrity?{gitObjectIntegrity}:{}),

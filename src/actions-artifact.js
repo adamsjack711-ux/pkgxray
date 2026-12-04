@@ -30,7 +30,7 @@ function settings(input, options, testTransport) {
   if (typeof input.owner !== "string" || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(input.owner || "") || typeof input.repository !== "string" || input.repository.length > 100 || !/^[A-Za-z0-9._-]+$/.test(input.repository) || !segment(input.repository) || /\.git$/i.test(input.repository) ||
       typeof input.revision !== "string" || !/^[a-f0-9]{40}$/.test(input.revision) || typeof input.expectedArchiveSHA256 !== "string" || !/^[a-f0-9]{64}$/.test(input.expectedArchiveSHA256) ||
       !input.gitObjectProof || typeof input.gitObjectProof !== "object" || (input.actionSubdirectory !== undefined && input.actionSubdirectory !== "")) stop("INPUT");
-  const allowed = new Set([...Object.keys(LIMITS), ...Object.keys(DEFAULT_LIMITS), "signal", "inspectLargeEntrypoints", "largeEntrypointOptions", "jevReview", "jevOptions"]);
+  const allowed = new Set([...Object.keys(LIMITS), ...Object.keys(DEFAULT_LIMITS), "signal", "inspectLargeEntrypoints", "inspectLargeInputFlows", "largeEntrypointOptions", "jevReview", "jevOptions"]);
   record(options, allowed);
   if (!options || typeof options !== "object" || Array.isArray(options) || Object.keys(options).some(key => !allowed.has(key)) || (testTransport !== undefined && typeof testTransport !== "function") || ![undefined, "preview"].includes(options.jevReview)) stop("INPUT");
   const limits = { ...LIMITS }, scan = {};
@@ -38,6 +38,8 @@ function settings(input, options, testTransport) {
     if (!Number.isSafeInteger(options[key]) || options[key] < 1 || options[key] > cap) stop("INPUT");
     if (Object.hasOwn(LIMITS, key)) limits[key] = options[key]; else scan[key] = options[key];
   }
+  if (options.inspectLargeInputFlows !== undefined && typeof options.inspectLargeInputFlows !== "boolean") stop("INPUT");
+  scan.inspectLargeInputFlows=options.inspectLargeInputFlows;
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") stop("INPUT");
   if (options.largeEntrypointOptions !== undefined && options.inspectLargeEntrypoints !== true) stop("INPUT");
   if (options.largeEntrypointOptions !== undefined) record(options.largeEntrypointOptions, new Set(Object.keys(require("./actions-large-entrypoints").LARGE_LIMITS)));

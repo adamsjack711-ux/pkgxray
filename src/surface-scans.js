@@ -17,6 +17,8 @@ async function scanLocalSurface(surface, targetPath, options = {}) {
   if ((options.expectedGitRevision !== undefined || options.gitObjectProof !== undefined || options.expectedActionGitRevision !== undefined || options.actionGitObjectProof !== undefined) && surface !== "actions") throw new Error("Git object source verification is supported only for actions");
   if (options.verifyArtifacts !== undefined && typeof options.verifyArtifacts !== "boolean") throw new Error("verifyArtifacts must be a boolean");
   if (options.verifyArtifacts === true && surface !== "rust-go") throw new Error("verifyArtifacts is supported only for rust-go");
+  if (options.inspectLargeInputFlows !== undefined && typeof options.inspectLargeInputFlows !== "boolean") throw new Error("inspectLargeInputFlows must be a boolean");
+  if (options.inspectLargeInputFlows === true && surface !== "actions") throw new Error("inspectLargeInputFlows is supported only for actions");
   if (options.inspectLargeEntrypoints !== undefined && typeof options.inspectLargeEntrypoints !== "boolean") throw new Error("inspectLargeEntrypoints must be a boolean");
   if (options.inspectLargeEntrypoints === true && surface !== "actions") throw new Error("inspectLargeEntrypoints is supported only for actions");
   if (options.baselinePath !== undefined && surface !== "vsix") throw new Error("baselinePath is supported only for vsix");
@@ -76,6 +78,11 @@ function publicSurfaceResult(result) {
     const {actionInputFlows,...coverage}=safe.sourceCoverage;
     const projected=require("./actions-input-flows").publicActionInputFlowCoverage(actionInputFlows);
     safe.sourceCoverage={...coverage,...(projected?{actionInputFlows:projected}:{})};
+  }
+  if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"largeInputFlows")) {
+    const {largeInputFlows,...coverage}=safe.sourceCoverage;
+    const projected=require("./actions-large-input-flows").publicLargeInputFlowCoverage(largeInputFlows);
+    safe.sourceCoverage={...coverage,...(projected?{largeInputFlows:projected}:{})};
   }
   const actionsContext=safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(safe.sourceCoverage,key))?require("./actions-scan").publicActionsContextCoverage(safe.sourceCoverage):undefined;
   if(actionsContext)safe.sourceCoverage={...safe.sourceCoverage,...actionsContext};

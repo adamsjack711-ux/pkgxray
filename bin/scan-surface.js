@@ -4,7 +4,7 @@ const { renderMarkdown } = require("../src/auditor");
 const { renderJevReview } = require("../src/jev-review");
 async function main(argv = process.argv.slice(2)) {
   if (argv.includes("--help") || argv.includes("-h")) {
-    process.stdout.write("Usage: pkgxray scan <actions|skills|rust-go|vsix> <local-path> [--format json|markdown] [--no-vulnerability-check] [--verify-artifacts] [--inspect-large-entrypoints] [--baseline before.vsix] [--jev-review-dry-run|--jev-review]\nExperimental static scans; incomplete behavior remains REVIEW. Jev is optional and advisory.\n");
+    process.stdout.write("Usage: pkgxray scan <actions|skills|rust-go|vsix> <local-path> [--format json|markdown] [--no-vulnerability-check] [--verify-artifacts] [--inspect-large-entrypoints] [--inspect-large-input-flows] [--baseline before.vsix] [--jev-review-dry-run|--jev-review]\nExperimental static scans; incomplete behavior remains REVIEW. Jev is optional and advisory.\n");
     return;
   }
   const [surface, targetPath, ...args] = argv;
@@ -22,6 +22,9 @@ async function main(argv = process.argv.slice(2)) {
     } else if (args[i] === "--inspect-large-entrypoints") {
       if (surface !== "actions") throw new Error("--inspect-large-entrypoints requires actions");
       options.inspectLargeEntrypoints = true;
+    } else if (args[i] === "--inspect-large-input-flows") {
+      if (surface !== "actions") throw new Error("--inspect-large-input-flows requires actions");
+      options.inspectLargeInputFlows = true;
     } else if (args[i] === "--baseline") {
       options.baselinePath = args[++i];
       if (surface !== "vsix" || !options.baselinePath || options.baselinePath.startsWith("--")) throw new Error("--baseline requires vsix and a baseline archive path");

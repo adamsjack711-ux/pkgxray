@@ -4,7 +4,10 @@
 const acorn = require("./vendor/acorn/acorn");
 const LIMITS = Object.freeze({ maxFiles: 100, maxFileBytes: 1024 * 1024, maxSourceBytes: 8 * 1024 * 1024, maxNodes: 200000, maxFileNodes: 50000, maxDepth: 128, maxReferences: 512 });
 const BUILTINS = new Set(["child_process", "http", "https", "fs", "path", "util", "url", "os", "crypto", "events", "stream", "buffer", "assert", "module"]);
-function discoverInputImports(sources, overrides = {}) {
+function discoverInputImports(sources, overrides = {}, largeRootFiles = []) {
+  const largeCaps=require("./actions-large-input-flows").LIMITS;
+  if(!Array.isArray(largeRootFiles)||new Set(largeRootFiles).size!==largeRootFiles.length||largeRootFiles.length>largeCaps.maxFiles||largeRootFiles.some(file=>typeof file!=="string"||!Object.hasOwn(sources,file)||typeof sources[file]!=="string"||Buffer.byteLength(sources[file])>largeCaps.maxFileBytes)||largeRootFiles.reduce((sum,file)=>sum+Buffer.byteLength(sources[file]),0)>largeCaps.maxTotalBytes)throw new Error("ACTIONS_INPUT_DISCOVERY_LIMIT");
+  const largeFiles=new Set(largeRootFiles),parseNotAttempted={size:0,budget:0};let syntaxErrors=0;
   const limits = Object.fromEntries(Object.entries(LIMITS).map(([key, maximum]) => {
     const chosen = overrides[key] ?? maximum;
     if (!Number.isSafeInteger(chosen) || chosen < 1 || chosen > maximum) throw new Error("ACTIONS_INPUT_DISCOVERY_LIMIT");
@@ -12,12 +15,12 @@ function discoverInputImports(sources, overrides = {}) {
   }));
   const imports = [], formats = [], gaps = []; let bytes = 0, nodes = 0;
   const entries = Object.entries(sources);
-  if (entries.length > limits.maxFiles) return { imports, formats, gaps: [{ kind: "source-budget" }], nodes, bytes };
+  if (entries.length > limits.maxFiles) return { imports, formats, gaps: [{ kind: "source-budget" }], nodes, bytes,parseNotAttempted:{size:0,budget:entries.length},syntaxErrors };
   for (const [file, text] of entries) {
-    if (typeof text !== "string" || Buffer.byteLength(text) > limits.maxFileBytes || bytes + Buffer.byteLength(text) > limits.maxSourceBytes) { gaps.push({ file, kind: "source-budget" }); continue; }
+    if (typeof text !== "string" || Buffer.byteLength(text) > (largeFiles.has(file)?largeCaps.maxFileBytes:limits.maxFileBytes) || bytes + Buffer.byteLength(text) > limits.maxSourceBytes) { parseNotAttempted[typeof text==="string"&&Buffer.byteLength(text)>(largeFiles.has(file)?largeCaps.maxFileBytes:limits.maxFileBytes)?"size":"budget"]++;gaps.push({ file, kind: "source-budget" }); continue; }
     bytes += Buffer.byteLength(text); let ast;
     try { ast = acorn.parse(text, { ecmaVersion: "latest", sourceType: "module", locations: true, allowReturnOutsideFunction: true, allowHashBang: true }); }
-    catch { gaps.push({ file, kind: "parse-error" }); continue; }
+    catch { syntaxErrors++;gaps.push({ file, kind: "parse-error" }); continue; }
     const candidates = [], localGaps = []; let fileNodes = 0, shadowed = false, esmSyntax = false, overflow = false;
     const stack = [[ast, 0, 0]];
     function bound(pattern, names = new Set(["require"])) {
@@ -70,6 +73,6 @@ function discoverInputImports(sources, overrides = {}) {
       imports.push(candidate);
     }
   }
-  return { imports, formats, gaps, nodes, bytes };
+  return { imports, formats, gaps, nodes, bytes,parseNotAttempted,syntaxErrors };
 }
 module.exports = { discoverInputImports, LIMITS };
