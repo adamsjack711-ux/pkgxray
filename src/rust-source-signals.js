@@ -3,6 +3,7 @@
 // Source data only. This reader recognizes a typed whole-file Rust subset; it never
 // invokes Rust, reads the environment, or evaluates a formatting macro.
 const crypto=require("node:crypto");
+const {isProxy}=require("node:util").types;
 const LIMITS=Object.freeze({maxFiles:128,maxTotalBytes:4*1024*1024,maxFileBytes:128*1024,maxTokens:12000,maxCommentDepth:32,maxStatements:32,maxExpressionDepth:16});
 const TYPED_SCOPE="rust-typed-immutable-stdlib-stdout-subset";
 const SCOPE="rust-typed-cfg-stdlib-flow-subset";
@@ -298,20 +299,20 @@ function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set(),profiles=
   // sourceFacts counts emitted matches, not risk findings or installation grants.
   return{matches,coverage:{complete:false,scope:SCOPE,filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,filesSupportedSemantically:counts.matched+counts.analyzed,sourceFacts:matches.length,reasonCounts,reasonCountsTruncated,diagnosticLimits:{maxReasonFiles:REASON_FILES_LIMIT},statusCounts:counts,controlFlow:{scope:SCOPE,statusCounts:cfgCounts,transferSteps:work.steps,limits:{...IR_LIMITS,...CFG.LIMITS}},limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
 }
-function ownData(value,key){return value&&typeof value==="object"?Object.getOwnPropertyDescriptor(value,key)?.value:undefined;}
+function ownData(value,key){return value&&typeof value==="object"&&!isProxy(value)?Object.getOwnPropertyDescriptor(value,key)?.value:undefined;}
 function publicReasons(value){
   const input=ownData(value,"reasonCounts"),flag=ownData(value,"reasonCountsTruncated");
-  if(!input||typeof input!=="object"||Array.isArray(input))return{reasonCounts:null,reasonCountsTruncated:input===undefined&&flag===undefined?null:true};
-  const descriptors=Object.getOwnPropertyDescriptors(input),counts={};let total=0,invalid=Object.keys(descriptors).some(key=>!REASON_SET.has(key));
+  if(!input||typeof input!=="object"||isProxy(input)||Array.isArray(input))return{reasonCounts:null,reasonCountsTruncated:input===undefined&&flag===undefined?null:true};
+  const counts={};let total=0,invalid=false;
   for(const code of REASON_CODES){
-    const descriptor=descriptors[code];if(!descriptor)continue;const n=descriptor.value;
+    const descriptor=Object.getOwnPropertyDescriptor(input,code);if(!descriptor)continue;const n=descriptor.value;
     if(!Object.hasOwn(descriptor,"value")||!Number.isSafeInteger(n)||n<1||n>REASON_FILES_LIMIT){invalid=true;continue;}
     total+=n;if(total>REASON_FILES_LIMIT)return{reasonCounts:null,reasonCountsTruncated:true};counts[code]=n;
   }
   return{reasonCounts:counts,reasonCountsTruncated:invalid||flag===true?true:flag===false?false:null};
 }
 function publicRustSourceCoverage(value){
-  if(!value||typeof value!=="object"||Array.isArray(value))return undefined;
+  if(!value||typeof value!=="object"||isProxy(value)||Array.isArray(value))return undefined;
   const count=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max?n:null;
   return{complete:false,scope:[LEGACY_SCOPE,TYPED_SCOPE,SCOPE].includes(value.scope)?value.scope:SCOPE,filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),truncatedFilesExcluded:count(value.truncatedFilesExcluded,REASON_FILES_LIMIT),filesSupportedSemantically:count(ownData(value,"filesSupportedSemantically"),LIMITS.maxFiles),sourceFacts:count(ownData(value,"sourceFacts"),CFG.LIMITS.maxFacts),...publicReasons(value),diagnosticLimits:{maxReasonFiles:REASON_FILES_LIMIT},statusCounts:Object.fromEntries(["matched","analyzed","abstained","excluded","budget"].map(k=>[k,count(value.statusCounts?.[k],["matched","analyzed"].includes(k)?LIMITS.maxFiles:REASON_FILES_LIMIT)])),controlFlow:{scope:SCOPE,statusCounts:Object.fromEntries(["matched","analyzed","abstained","budget"].map(k=>[k,count(value.controlFlow?.statusCounts?.[k],LIMITS.maxFiles)])),transferSteps:count(value.controlFlow?.transferSteps,CFG.LIMITS.maxTotalSteps+1),limits:{...IR_LIMITS,...CFG.LIMITS}},limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
 }

@@ -34,6 +34,16 @@ test("public diagnostics drop unknown keys/accessors and bound each count and ag
  for(const reasonCounts of [{"unsupported-source":5001},{"unsupported-source":5000,"unsupported-syntax":1},{"unsupported-source":-1},{"unsupported-source":"5000"},[],marker]){const result=publicRustSourceCoverage({reasonCounts});assert.ok(result.reasonCounts===null||Object.keys(result.reasonCounts).length===0);assert.equal(result.reasonCountsTruncated,true);}
  const capped=inspectRustSources(Object.fromEntries(Array.from({length:5005},(_,i)=>[`examples/${i}.rs`,matched])));assert.deepEqual(capped.coverage.reasonCounts,{"excluded-path":5000});assert.equal(capped.coverage.reasonCountsTruncated,true);assert.deepEqual(publicRustSourceCoverage(capped.coverage).reasonCounts,{"excluded-path":5000});
 });
+test("public diagnostic reflection rejects proxies without traps and probes only fixed code names",()=>{
+ let traps=0;const proxy=new Proxy({}, {get(){traps++;throw Error("PRIVATE_PROXY");},ownKeys(){traps++;throw Error("PRIVATE_PROXY");},getOwnPropertyDescriptor(){traps++;throw Error("PRIVATE_PROXY");},getPrototypeOf(){traps++;throw Error("PRIVATE_PROXY");}});
+ assert.equal(publicRustSourceCoverage(proxy),undefined);
+ const nested=publicRustSourceCoverage({reasonCounts:proxy,reasonCountsTruncated:proxy,filesSupportedSemantically:proxy,sourceFacts:proxy});assert.equal(nested.reasonCounts,null);assert.equal(nested.reasonCountsTruncated,true);assert.equal(nested.filesSupportedSemantically,null);assert.equal(nested.sourceFacts,null);assert.equal(traps,0);assert.ok(!JSON.stringify(nested).includes("PRIVATE_PROXY"));
+ const reasons={"unsupported-syntax":3};for(let i=0;i<20000;i++)Object.defineProperty(reasons,`PRIVATE_UNKNOWN_${i}`,{enumerable:true,get(){traps++;throw Error("PRIVATE_UNKNOWN");}});
+ const descriptor=Object.getOwnPropertyDescriptor,descriptors=Object.getOwnPropertyDescriptors;const probes=[];
+ Object.getOwnPropertyDescriptor=(target,key)=>{if(target===reasons)probes.push(key);return descriptor(target,key);};Object.getOwnPropertyDescriptors=()=>assert.fail("unbounded descriptor enumeration");
+ let safe;try{safe=publicRustSourceCoverage({reasonCounts:reasons,reasonCountsTruncated:false});}finally{Object.getOwnPropertyDescriptor=descriptor;Object.getOwnPropertyDescriptors=descriptors;}
+ assert.deepEqual(safe.reasonCounts,{"unsupported-syntax":3});assert.equal(safe.reasonCountsTruncated,false);assert.equal(traps,0);assert.ok(probes.length>0&&probes.length<=128);assert.equal(new Set(probes).size,probes.length);assert.ok(!probes.some(key=>key.startsWith("PRIVATE_UNKNOWN")));assert.ok(!JSON.stringify(safe).includes("PRIVATE_UNKNOWN"));
+});
 test("unsupported async and cfg sources remain abstentions with no source facts or transfer work",()=>{
  const result=inspectRustSources({"async.rs":"async fn main() {}","cfg.rs":"#[cfg(any())]\n"+matched});assert.equal(result.matches.length,0);assert.equal(result.coverage.sourceFacts,0);assert.equal(result.coverage.filesSupportedSemantically,0);assert.equal(result.coverage.controlFlow.transferSteps,0);assert.equal(result.coverage.statusCounts.abstained,2);assert.deepEqual(result.coverage.reasonCounts,{"unsupported-syntax":1,"unsupported-attribute":1});
 });
