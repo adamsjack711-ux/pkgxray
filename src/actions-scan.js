@@ -315,7 +315,7 @@ async function collectLocalActions(root, sourceFiles, limits, state, signal) {
     try {
       if (item.ancestors.includes(target) || item.file === target) { edge.status = "cycle"; throw new Error("local reference cycle detected"); }
       const readStatus = await read(target,kind); edge.status = "collected";
-      if (readStatus === "large-staged") edge.analysis = "pending-large-worker";
+      if (readStatus === "large-staged") edge.analysis = state.largeHeuristicsRequested ? "pending-large-worker" : "collected-for-large-input-analysis";
       return target;
     } catch (error) {
       signal?.throwIfAborted();
@@ -525,7 +525,8 @@ async function scanGithubActions(projectPath, options = {}) {
   const allSourceProof = options.gitObjectProof === undefined ? null : require("./git-object-proof").prepareGitObjectProof({ expectedRevision:expectedGitRevision,proof:options.gitObjectProof }).proof;
   const expectedActionGitRevision = options.expectedActionGitRevision;
   const actionProof = options.actionGitObjectProof === undefined ? null : require("./git-object-proof").prepareGitObjectProof({ expectedRevision: expectedActionGitRevision, proof: options.actionGitObjectProof }).proof;
-  const largeLimits = (options.inspectLargeEntrypoints||inspectLargeInputFlows) ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
+  const inspectLargeEntrypoints=options.inspectLargeEntrypoints===true;
+  const largeLimits = (inspectLargeEntrypoints||inspectLargeInputFlows) ? require("./actions-large-entrypoints").largeOptions(options.largeEntrypointOptions) : null;
   const limits = { ...DEFAULT_LIMITS };
   for (const key of Object.keys(limits)) if (options[key] !== undefined) {
     if (!Number.isSafeInteger(options[key]) || options[key] < 1 || options[key] > limits[key]) throw new Error(`${key} must be a positive integer within the scanner limit`);
@@ -586,14 +587,14 @@ async function scanGithubActions(projectPath, options = {}) {
     reasons.push(error.code === "ENOENT" ? "No .github/workflows directory found" : "Workflow directory or file could not be read safely");
   }
   if (sourceContext==="workspace"&&!Object.keys(sourceFiles).length) reasons.push("No workflow source files were inspected");
-  const state = { totalBytes, skippedFiles, reasons, sourceContext, workspaceRelativeReferencesUnresolved:0, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [], completeSourceFiles:new Set(Object.keys(sourceFiles)), truncatedSourceFiles:new Set(), ambiguousMetadataFiles:new Set(), inputModuleSources:new Map() };
+  const state = { totalBytes, skippedFiles, reasons, sourceContext, workspaceRelativeReferencesUnresolved:0, runtimeFiles: new Set(), metadataRoles:new Map(Object.keys(sourceFiles).filter(isWorkflow).map(file=>[file,"workflow"])), largeLimits,largeHeuristicsRequested:inspectLargeEntrypoints, largeSourceFiles: Object.create(null), largeBytes: 0, largeEntries: [], completeSourceFiles:new Set(Object.keys(sourceFiles)), truncatedSourceFiles:new Set(), ambiguousMetadataFiles:new Set(), inputModuleSources:new Map() };
   const localReferences = await collectLocalActions(root, sourceFiles, limits, state, options.signal);
   // Each proof has an independent pin/selected set. Intermediate tokens are
   // private and never establish final caller origins or public success.
   const inputBindings = require("./actions-input-bindings"), git = require("./git-object-proof");
   const capture = { sourceFiles:Object.assign(Object.create(null),sourceFiles,state.largeSourceFiles), metadataRoles:state.metadataRoles,
     runtimeReferences:localReferences, localReferences, moduleSources:state.inputModuleSources, completeSourceFiles:state.completeSourceFiles,
-    truncatedSourceFiles:state.truncatedSourceFiles, ambiguousMetadataFiles:state.ambiguousMetadataFiles, sourceContext,inspectLargeInputFlows,largeInputFlowFiles:new Set(inspectLargeInputFlows?Object.keys(state.largeSourceFiles):[]) };
+    truncatedSourceFiles:state.truncatedSourceFiles, ambiguousMetadataFiles:state.ambiguousMetadataFiles, sourceContext,inspectLargeInputFlows,largeInputFlowFiles:new Set(inspectLargeInputFlows?Object.keys(state.largeSourceFiles):[]),capturedLargeFiles:new Set(Object.keys(state.largeSourceFiles)) };
   let verifiedActionGitResult, verifiedAllSourceResult, actionInputIntegrity;
   const verifyBatch = allSourceProof || actionProof ? () => {
     if (allSourceProof) verifiedAllSourceResult = git.verifyGitObjectProof({expectedRevision:expectedGitRevision,proof:allSourceProof,
@@ -615,6 +616,7 @@ async function scanGithubActions(projectPath, options = {}) {
     modules={moduleReferences:[],moduleFormats:[],gaps:[{kind:"collection-budget"}],discoveryAstNodes:200000};
     state.reasons.push("Actions input discovery exceeded its supported resource bounds");
   }
+  Object.assign(modules,require("./actions-input-modules").moduleCaptureMetrics(capture));
   if (verifyBatch) verifyBatch(); // Exact final set, never a reusable prefix token.
   const gitObjectIntegrity=verifiedAllSourceResult?{requested:true,...verifiedAllSourceResult}:null;
   if (verifiedActionGitResult) {
@@ -634,7 +636,7 @@ async function scanGithubActions(projectPath, options = {}) {
   try { actionInputContext=inputBindings.createCollectedActionContext({...capture,verifiedActionGitResult,moduleReferences:modules.moduleReferences,moduleFormats:modules.moduleFormats,collectionGaps:modules.gaps,discoveryAstNodes:modules.discoveryAstNodes,largeInputFlowFiles:capture.largeInputFlowFiles}); }
   catch(error) { if (typeof error.code!=="string" || !error.code.startsWith("ACTIONS_INPUT_") || actionProof)throw error; state.reasons.push("Actions input context could not be established within supported bounds"); }
   let largeInspection;
-  if (options.inspectLargeEntrypoints) {
+  if (inspectLargeEntrypoints) {
     largeInspection = await require("./actions-large-entrypoints").inspectLargeSources(state.largeSourceFiles,{limits:largeLimits,signal:options.signal});
     const completed = largeInspection.status === "completed";
     for (const entry of state.largeEntries) entry.status = completed ? "heuristics-completed" : "not-inspected";
@@ -652,7 +654,7 @@ async function scanGithubActions(projectPath, options = {}) {
     sourceContext,workspaceRelativeReferencesUnresolved:state.workspaceRelativeReferencesUnresolved,sourceLimits:{...limits},
     actionFiles:[...state.metadataRoles].filter(([,role])=>role==="action").map(([file])=>file),workflowFiles:[...state.metadataRoles].filter(([,role])=>role==="workflow").map(([file])=>file),localReferences,
     ...(gitObjectIntegrity ? { gitObjectIntegrity } : {}), ...(actionInputIntegrity ? { actionInputIntegrity } : {}) }, {textOnlySourceFiles});
-  if (options.inspectLargeEntrypoints) {
+  if (inspectLargeEntrypoints) {
     const completed = largeInspection.status === "completed";
     result.sourceCoverage.largeEntrypoints = { requested:true, limits:largeLimits, status:largeInspection.status,
       stagedFiles:state.largeEntries.length, stagedBytes:state.largeBytes, inspectedFiles:completed?state.largeEntries.length:0,
@@ -683,7 +685,7 @@ async function scanGithubActions(projectPath, options = {}) {
   const inputInspection=actionInputContext?await inputFlowModule.analyzeActionInputFlows(actionInputContext,{signal:options.signal,deadline:inputDeadline}):{status:"context-unavailable"};
   const flowResult=inputInspection.status==="completed"?inputInspection.result:null;
   const flowCoverage=inputFlowModule.publicActionInputFlowCoverage({...flowResult?.coverage,status:inputInspection.status,discoveryAstNodes:modules.discoveryAstNodes,
-    discoveryParseNotAttempted:modules.discoveryParseNotAttempted,discoverySyntaxErrors:modules.discoverySyntaxErrors,capturedImportFiles:state.inputModuleSources.size,capturedImportBytes:[...state.inputModuleSources.values()].reduce((sum,text)=>sum+Buffer.byteLength(text),0),collectionGapCounts:inputFlowModule.collectionGapCounts(modules.gaps)});
+    discoveryParseNotAttempted:modules.discoveryParseNotAttempted,discoverySyntaxErrors:modules.discoverySyntaxErrors,capturedImportFiles:state.inputModuleSources.size,capturedImportBytes:modules.capturedBytes,importMembershipScope:modules.importMembershipScope,normalReadFiles:modules.normalReadFiles,normalReadBytes:modules.normalReadBytes,cachedNormalModuleFiles:modules.cachedNormalModuleFiles,cachedNormalModuleBytes:modules.cachedNormalModuleBytes,cachedLargeModuleFiles:modules.cachedLargeModuleFiles,cachedLargeModuleBytes:modules.cachedLargeModuleBytes,collectionGapCounts:inputFlowModule.collectionGapCounts(modules.gaps)});
   result.sourceCoverage.actionInputFlows=flowCoverage;
   if(inspectLargeInputFlows)result.sourceCoverage.largeInputFlows=require("./actions-large-input-flows").publicLargeInputFlowCoverage({requested:true,stagedFiles:state.largeEntries.length,stagedBytes:state.largeBytes,parsedFiles:flowResult?.coverage.largeFilesParsed,parsedBytes:flowResult?.coverage.largeBytesParsed});
   if (flowResult) for (const fact of flowResult.facts || []) {

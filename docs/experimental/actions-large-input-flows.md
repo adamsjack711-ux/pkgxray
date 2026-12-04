@@ -60,7 +60,25 @@ actual `syntaxErrors`. Discovery has its own size/budget and syntax-error fields
 no AST. `filesParsed` and large `parsedFiles` mean Acorn was attempted, including
 syntax/node-budget failures; they do not assert complete behavioral coverage.
 The large counters count unique physical roots; ordinary parser-work counters
-retain their existing attempt accounting. Fixed `bundlerModulesModeled:false`
+retain their existing attempt accounting.
+
+`capturedImportFiles`/`capturedImportBytes` count unique module/config membership,
+not new filesystem reads. That membership is partitioned into `normalRead*`
+(successful newly captured config/import reads), `cachedNormalModule*` (already captured normal files)
+and `cachedLargeModule*` (already staged large physical roots). File and byte
+counters are separate for each group. Reusing a large pre/post file as a module
+adds membership but performs no extra body read and charges no normal acquisition
+bytes. These are retained-source acquisition counters, not a syscall meter of
+failed/discarded read attempts. The normal 4 MiB acquisition allowance is unchanged. A consistent
+`importMembershipScope:"includes-staged-large-roots"` reporting profile permits
+up to the existing joint 8 MiB membership ceiling; malformed or historical group
+metadata remains unknown. This reporting enum grants no private admission.
+
+A reference labeled `collected-for-large-input-analysis` records acquisition
+purpose only. It does not assert successful parsing or behavior coverage. Legacy
+`pending-large-worker` remains reserved for an explicitly requested generic large
+heuristic worker; the typed worker's status/counters are reported separately.
+ Fixed `bundlerModulesModeled:false`
 and false execution/installation flags prevent interpreting successful acquisition
 or parsing as a bundled-runtime model or installation authorization. Missing
 historical counters remain unknown in public projections. Source bodies and

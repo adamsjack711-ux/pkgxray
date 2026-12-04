@@ -74,6 +74,11 @@ function packageType(text) {
   if (!Object.hasOwn(parsed, "type")) return { type: "absent", main: parsed.main };
   return ["commonjs", "module"].includes(parsed.type) ? { type: parsed.type, main: parsed.main } : null;
 }
+function moduleCaptureMetrics(capture) {
+  const largeFiles=capture.capturedLargeFiles instanceof Set?capture.capturedLargeFiles:new Set(),groups={normalReadFiles:0,normalReadBytes:0,cachedNormalModuleFiles:0,cachedNormalModuleBytes:0,cachedLargeModuleFiles:0,cachedLargeModuleBytes:0};
+  for(const[file,text]of capture.moduleSources){const kind=!Object.hasOwn(capture.sourceFiles,file)?"normalRead":largeFiles.has(file)?"cachedLargeModule":"cachedNormalModule";groups[kind+"Files"]++;groups[kind+"Bytes"]+=Buffer.byteLength(text);}
+  return {...groups,importMembershipScope:groups.cachedLargeModuleFiles?"includes-staged-large-roots":"normal",capturedFiles:capture.moduleSources.size,capturedBytes:[...capture.moduleSources.values()].reduce((sum,text)=>sum+Buffer.byteLength(text),0)};
+}
 async function collectActionInputModules(root, capture, { limits, signal, deadline, verifyBatch, discover = discoverActionInputImports } = {}) {
   const sources = capture.sourceFiles, modules = capture.moduleSources, complete = capture.completeSourceFiles, references = [], formats = [], gaps = [], configs = new Map();
   let discoveryAstNodes = 0,discoverySyntaxErrors=0;const discoveryParseNotAttempted={size:0,budget:0};
@@ -198,6 +203,7 @@ async function collectActionInputModules(root, capture, { limits, signal, deadli
   }
   if(largeMode)for(const[file,value]of preformats)if(!formats.some(row=>row.file===file))formats.push(value);
   await verify();
-  return { discoveryParseNotAttempted,discoverySyntaxErrors,moduleReferences: references, moduleFormats: formats, gaps, verifiedActionGitResult: latestIdentity, discoveryAstNodes, capturedFiles: modules.size, capturedBytes: [...modules.values()].reduce((sum, text) => sum + Buffer.byteLength(text), 0) };
+  return { ...moduleCaptureMetrics(capture),discoveryParseNotAttempted,discoverySyntaxErrors,moduleReferences: references, moduleFormats: formats, gaps, verifiedActionGitResult: latestIdentity, discoveryAstNodes };
+
 }
-module.exports = { collectActionInputModules, LIMITS };
+module.exports = { collectActionInputModules, moduleCaptureMetrics, LIMITS };

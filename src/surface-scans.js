@@ -84,6 +84,12 @@ function publicSurfaceResult(result) {
     const projected=require("./actions-large-input-flows").publicLargeInputFlowCoverage(largeInputFlows);
     safe.sourceCoverage={...coverage,...(projected?{largeInputFlows:projected}:{})};
   }
+  if(Array.isArray(safe.sourceCoverage?.localReferences)) {
+    const allowedAnalysis=new Set(["pending-large-worker","large-static-heuristics","collected-for-large-input-analysis"]);
+    safe.sourceCoverage={...safe.sourceCoverage,localReferences:safe.sourceCoverage.localReferences.filter(ref=>ref&&typeof ref==="object"&&!Array.isArray(ref)).map(ref=>{
+      const {analysis,...rest}=ref;return {...rest,...(allowedAnalysis.has(analysis)?{analysis}:{})};
+    })};
+  }
   const actionsContext=safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&["sourceContext","workspaceRelativeReferencesUnresolved","sourceLimits"].some(key=>Object.hasOwn(safe.sourceCoverage,key))?require("./actions-scan").publicActionsContextCoverage(safe.sourceCoverage):undefined;
   if(actionsContext)safe.sourceCoverage={...safe.sourceCoverage,...actionsContext};
   if(safe.sourceCoverage&&typeof safe.sourceCoverage==="object"&&Object.hasOwn(safe.sourceCoverage,"gitObjectIntegrity")) {
