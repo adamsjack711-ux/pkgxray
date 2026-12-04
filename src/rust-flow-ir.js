@@ -2,7 +2,7 @@
 // Private Rust subset IR. Source remains data; no compiler or macro expansion.
 const INTEGERS=require("./rust-integers");
 const COMPARISONS=["==","!=","<","<=",">",">="];
-const LIMITS=Object.freeze({maxTokens:12000,maxFunctions:8,maxStatements:128,maxBlockDepth:8,maxExpressionDepth:16,maxCommentDepth:32,maxIRNodes:4096,maxIRDepth:48,maxIntegerLiteralChars:INTEGERS.MAX_LITERAL_CHARS});
+const LIMITS=Object.freeze({maxTokens:12000,maxFunctions:8,maxDeclarativeMacros:1,maxDeclarativeInvocations:32,maxStatements:128,maxBlockDepth:8,maxExpressionDepth:16,maxCommentDepth:32,maxIRNodes:4096,maxIRDepth:48,maxIntegerLiteralChars:INTEGERS.MAX_LITERAL_CHARS});
 function fail(code){const error=new Error(code);error.rustFlowCode=code;throw error;}
 const RESERVED=new Set("as async await break const continue crate dyn else enum extern false fn for gen if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while yield try abstract become box do final macro override priv typeof unsized virtual".split(" "));
 function tokenize(text){
@@ -24,14 +24,14 @@ function tokenize(text){
   if(c==='"'){const start=at++,startLine=line;let value="",closed=false;while(at<text.length){const ch=text[at++];if(ch==='"'){closed=true;break;}if(ch==="\\"){const escape=text[at++],map={'"':'"',"\\":"\\",n:"\n",r:"\r",t:"\t"};if(!Object.hasOwn(map,escape))fail("unsupported-string");value+=map[escape];}else{if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)fail("unsupported-string");value+=ch;}}if(!closed)fail("unsupported-string");emit("string",value,start,startLine);continue;}
   if(/[0-9]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!")){if(at-start>=INTEGERS.MAX_LITERAL_CHARS)fail("integer-literal-budget");at++;}emit("integer",text.slice(start,at),start);continue;}
   if(/[A-Za-z_]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!"))at++;emit("id",text.slice(start,at),start);continue;}
-  const two=text.slice(at,at+2);if(["::","->","==","!=","<=",">=","&&","||"].includes(two)){emit("punct",two);at+=2;continue;}
-  if("(){}<>_.,;=!#[]:&-".includes(c)){emit("punct",c);at++;continue;}
+  const two=text.slice(at,at+2);if(["::","->","=>","==","!=","<=",">=","&&","||"].includes(two)){emit("punct",two);at+=2;continue;}
+  if("(){}<>_.,;=!#[]:&-$*+?".includes(c)){emit("punct",c);at++;continue;}
   fail("unsupported-token");
  }
  return out;
 }
 function parseRustUnit(text,{allowProcMacro=false}={}){
- const tokens=tokenize(text),functions=new Map(),imports=new Map();let at=0,nextBinding=0,statements=0,externProc=false,currentMacroInput,blockDepth=0;
+ const tokens=tokenize(text),functions=new Map(),imports=new Map();let at=0,nextBinding=0,statements=0,externProc=false,currentMacroInput,blockDepth=0,declarative=null,declarativeInvocations=0,inDeclarativeArgument=false;
  const scopes=[],scopeBindings=[];
  const peek=()=>tokens[at],take=value=>{if(symbol()!==value||peek()?.kind==="string")fail("unsupported-syntax");return tokens[at++];};
  const symbol=()=>peek()?.kind==="string"?undefined:peek()?.value;
@@ -54,7 +54,24 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   const target=parts.join("::");statement();
   if(!importable.has(target)||["std","proc_macro","bool","str",...INTEGERS.TYPES].includes(alias)||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
  }
- function importItem(){take("use");if(symbol()==="::")at++;useTree();take(";");}
+ function importItem(){take("use");if(symbol()==="::")at++;useTree();take(";");
+  if(declarative&&[declarative.name,"println"].some(n=>imports.has(n)))fail("unsupported-declarative-macro");
+ }
+ // Deliberately recognize a template, not general token expansion. There are no
+ // definition-site local names or extra argument roles whose hygiene to infer.
+ function declarativeItem(){
+  if(declarative||functions.size||allowProcMacro)fail("unsupported-declarative-macro");
+  try{
+   seq(["macro_rules","!"]);const n=name();
+   if(["std","println","format","macro_rules"].includes(n)||imports.has(n)||imports.has("println"))fail("unsupported-declarative-macro");
+   seq(["{","(","$"]);const capture=name();seq([":","expr",")","=>","{"]);
+   if(symbol()==="::")seq(["::","std","::"]);
+   seq(["println","!","("]);if(peek()?.kind!=="string"||!["{}","{:?}"].includes(peek().value))fail("unsupported-declarative-macro");
+   const format=tokens[at++].value;seq([",","$"]);if(name()!==capture)fail("unsupported-declarative-macro");
+   take(")");if(symbol()===";")at++;take("}");if(symbol()===";")at++;take("}");
+   declarative={name:n,format};statement();
+  }catch(error){if(error.rustFlowCode&&!error.rustFlowCode.endsWith("budget"))fail("unsupported-declarative-macro");throw error;}
+ }
  function inertAttributes(innerAllowed=false){
   let outerSeen=false;
   while(symbol()==="#"||peek()?.kind==="doc"){
@@ -100,7 +117,14 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
    if(symbol()==="!"){at++;if(path.length!==2||!["println","format"].includes(path[1]))fail("unsupported-macro");take("(");if(peek()?.kind!=="string")fail("unsupported-format");const format=tokens[at++].value;take(",");const value=expression(depth+1);if(symbol()===",")at++;take(")");return{kind:"format",output:path[1]==="println",format,value,...location(t)};}
    return{kind:"stdcall",path:path.join("::"),args:args(depth),...location(t)};
   }
+  if(t.value==="macro_rules")fail("unsupported-declarative-macro");
   const n=name(),binding=lookup(n);
+  if(symbol()==="!"){
+   if(!declarative||n!==declarative.name||inDeclarativeArgument)fail("unsupported-declarative-macro");
+   if(++declarativeInvocations>LIMITS.maxDeclarativeInvocations)fail("declarative-invocation-budget");
+   seq(["!","("]);inDeclarativeArgument=true;const value=expression(depth+1);inDeclarativeArgument=false;take(")");
+   return{kind:"format",output:true,format:declarative.format,value,...location(t)};
+  }
   if(symbol()==="("){if(binding)fail("unsupported-function-pointer");return{kind:"call",name:n,args:args(depth),...location(t)};}
   if(!binding)fail("unresolved-binding");return{kind:"var",binding,...location(t)};
  }
@@ -121,6 +145,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
  if(symbol()==="extern"){if(!allowProcMacro)fail("unsupported-extern");seq(["extern","crate","proc_macro",";"]);externProc=true;}
  while(at<tokens.length){
   inertAttributes(false);
+  if(symbol()==="macro_rules"){declarativeItem();continue;}
   if(symbol()==="use"){if(functions.size)fail("unsupported-import-position");importItem();continue;}
   if(functions.size>=LIMITS.maxFunctions)fail("function-budget");let macro=false;
   if(symbol()==="#"){if(!allowProcMacro||!externProc)fail("unsupported-attribute");seq(["#","[","proc_macro","]","pub"]);macro=true;}

@@ -24,6 +24,8 @@ const REASON_CODES=Object.freeze([
   'comment-budget',
   'comparison-type-mismatch',
   'documentation-comment',
+  'unsupported-declarative-macro',
+  'declarative-invocation-budget',
   'duplicate-function',
   'duplicate-parameter',
   'evaluation-depth-budget',
