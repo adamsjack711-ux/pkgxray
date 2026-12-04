@@ -6,7 +6,7 @@ const {workflowWorkspaceHelpers}=require("../src/actions-workspace-scripts");
 const target="sample-tools/inert-unit.cjs",prefix="$"+"{{ github.workspace }}/";
 const workflow="jobs:\n  sample:\n    steps:\n      - uses: actions/github-script@v7\n        with:\n          script: |-\n            require('"+prefix+target+"');\n";
 test("scalar block lists remain opaque while unrelated helper ownership is retained",()=>{
- for(const item of ["alpha_item","'with: script'",'"uses: actions/github-script@v7"',"false","17","'v*'"]){
+ for(const item of ["alpha_item","'with: script'",'"uses: actions/github-script@v7"',"false","17","'v*'","-alpha","?alpha",":alpha","'- alpha'"]){
   const text="envelope:\n  dependencies:\n    - "+item+"\n    - beta_item\n"+workflow;
   const items=context(text).get("envelope").children.get("dependencies").children;
   assert.equal(items.length,2);for(const node of items){assert.equal(node.kind,"opaque");assert.equal(node.fields.size,0);assert.equal(node.value,undefined);}
@@ -23,7 +23,7 @@ test("scalar list data cannot establish mapping fields, nested script ownership 
   "envelope:\n  dependencies:\n    - alpha_item\n      uses: actions/github-script@v7\n"+workflow,
   "envelope:\n  dependencies:\n    - 'alpha_item'\n      - beta_item\n"+workflow,
  ])assert.deepEqual(workflowWorkspaceHelpers(text),[]);
- for(const item of ["*alias","&anchor value","!tag value","[alpha, beta]","{alpha: beta}","|",">-","---","...","alpha: beta: gamma","'unterminated",'"bad\\q"']){
+ for(const item of ["*alias","&anchor value","!tag value","[alpha, beta]","{alpha: beta}","|",">-","---","...","alpha: beta: gamma","'unterminated",'"bad\\q"',"- alpha","? alpha",": alpha","-","?",":","  - alpha"]){
   const text="envelope:\n  dependencies:\n    - "+item+"\n"+workflow;
   assert.throws(()=>context(text),undefined,item);assert.deepEqual(workflowWorkspaceHelpers(text),[],item);
  }

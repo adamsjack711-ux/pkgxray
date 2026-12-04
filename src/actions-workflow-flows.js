@@ -55,6 +55,7 @@ function parse(text, contextOnly = false) {
       const item = /^( *)- (.+)$/.exec(line);
       if (!item) stop("yaml-subset");
       if (++count > LIMITS.maxNodes || item[2].length > 256) stop("budget");
+      if (/^[-?:](?:$|[ \t])/.test(item[2].trimStart())) stop("yaml-subset");
       scalar(item[2], "");
       // A scalar list item is opaque context, never a mapping field or value
       // that can establish a job, step, script or source binding.
