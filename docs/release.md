@@ -115,6 +115,34 @@ and post-publish verification receive neither credential nor secret inheritance.
 An absent/empty publishing token fails before `npm publish`, even when provenance
 OIDC permission is available; there is no automatic authentication fallback.
 Never commit, print or copy private credential values into release evidence.
+
+### Set up the dedicated publishing credential
+
+For the current reviewed publisher, the package owner completes these steps in
+their own signed-in browser:
+
+1. On npm, open the profile menu, **Access Tokens**, then **Generate New Token**.
+   Name it `pkgxray-release`, select **Read and write (publish and stage)** for
+   **only `pkgxray`**, give it no organization access, and select a short expiry
+   such as seven days. Enable **Bypass two-factor authentication** for this
+   non-interactive publish job. A stage-only token cannot run this publisher.
+2. Generate the token and copy it directly into GitHub's
+   [repository environments](https://github.com/adamsjack711-ux/pkgxray/settings/environments):
+   **npm-release → Environment secrets → Add secret**. Use the exact name
+   `PKGXRAY_NPM_PUBLISH_TOKEN` and save the token as its value.
+3. Keep the value out of chat, shell arguments, files and release receipts.
+   Verify only the secret's name and environment placement. This provisioning
+   step leaves the publishing workflow disabled and does not approve publication.
+
+These steps follow npm's [token creation instructions](https://docs.npmjs.com/creating-and-viewing-access-tokens/)
+and GitHub's [environment-secret instructions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#creating-secrets-for-an-environment).
+This short-lived credential serves the current publisher. npm documents removal
+of direct publishing through granular access tokens in January 2027; review a
+transition to trusted publishing or a staged-release workflow before then.
+See [npm's token compatibility policy](https://docs.npmjs.com/about-access-tokens/#direct-publishing-is-being-deprecated).
+
+### Validation boundaries
+
 Protect release refs and workflow changes: job isolation cannot make a malicious
 maintainer-approved archive safe. `scripts/verify-release.js` requires a completed
 clean OSV check and permits only the deliberately disabled source scan of the
