@@ -1377,7 +1377,6 @@ async function extractTarball(archivePath, destination, options = {}) {
     "--no-same-owner", "--no-same-permissions"
   ]);
   await normalizeTreePermissions(destination);
-  await validateExtractedTree(destination);
 }
 
 function splitTarListing(listing, platform = process.platform) {
@@ -1389,7 +1388,12 @@ function splitTarListing(listing, platform = process.platform) {
 
 // Do not trust an archive listing as the final filesystem inventory. Never
 // follow links while checking what the extractor actually materialized.
-async function validateExtractedTree(root) {
+async function validateExtractedTree(root, { normalizePermissions = false } = {}) {
+  const rootStat = await fsp.lstat(root);
+  if (!rootStat.isDirectory()) {
+    throw new Error("Tarball rejected: extracted links and special files are unsupported");
+  }
+  if (normalizePermissions) await normalizeEntryPermissions(root, rootStat);
   const pending = [root];
   let entries = 0;
   for (let cursor = 0; cursor < pending.length; cursor++) {
@@ -1398,10 +1402,13 @@ async function validateExtractedTree(root) {
       assertNoControlChars(entry.name, "extracted entry name");
       const full = path.join(pending[cursor], entry.name);
       const stat = await fsp.lstat(full);
-      if (stat.isDirectory()) pending.push(full);
-      else if (!stat.isFile() || stat.nlink !== 1) {
+      if (!stat.isDirectory() && (!stat.isFile() || stat.nlink !== 1)) {
         throw new Error("Tarball rejected: extracted links and special files are unsupported");
       }
+      // Validate the inode before changing permissions; never chmod links.
+      // Restore directory traversal before it enters the pending walk.
+      if (normalizePermissions) await normalizeEntryPermissions(full, stat);
+      if (stat.isDirectory()) pending.push(full);
     }
   }
 }
@@ -1412,12 +1419,20 @@ async function validateExtractedTree(root) {
 // 0644) or on purpose, to hide code from the static walk so the scan aborts on
 // EACCES and degrades to review instead of reading (and blocking) the payload.
 // This is our throwaway, never-executed copy, so widening owner read/traverse is
-// safe. `u+rX` adds read to everything and execute to DIRECTORIES only (never
-// makes a regular file executable — `chmod -R` applies +X to a directory before
-// it recurses, so a non-traversable dir gets fixed then descended into), so the
-// file-mode signals we derive from the tar listing are unaffected.
+// safe. Match `u+rX`: add owner read, and owner execute for directories or files
+// that already have an executable bit. Plain files remain non-executable. The
+// same bounded validation walk fixes traversal before descending, avoiding a
+// chmod process and a second filesystem walk for every archive. The original
+// file-mode signals still come from the tar listing.
+async function normalizeEntryPermissions(file, stat) {
+  const current = stat.mode & 0o7777;
+  const executable = stat.isDirectory() || (current & 0o111) !== 0;
+  const wanted = current | 0o400 | (executable ? 0o100 : 0);
+  if (wanted !== current) await fsp.chmod(file, wanted);
+}
+
 async function normalizeTreePermissions(root) {
-  await run("chmod", ["-R", "u+rX", root]);
+  await validateExtractedTree(root, { normalizePermissions: true });
 }
 
 // Validate a `tar -tvzf` listing (array of non-empty lines). Throws
