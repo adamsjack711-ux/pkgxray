@@ -1,6 +1,8 @@
 "use strict";
 // Private Rust subset IR. Source remains data; no compiler or macro expansion.
-const LIMITS=Object.freeze({maxTokens:12000,maxFunctions:8,maxStatements:128,maxBlockDepth:8,maxExpressionDepth:16,maxCommentDepth:32,maxIRNodes:4096,maxIRDepth:48});
+const INTEGERS=require("./rust-integers");
+const COMPARISONS=["==","!=","<","<=",">",">="];
+const LIMITS=Object.freeze({maxTokens:12000,maxFunctions:8,maxStatements:128,maxBlockDepth:8,maxExpressionDepth:16,maxCommentDepth:32,maxIRNodes:4096,maxIRDepth:48,maxIntegerLiteralChars:INTEGERS.MAX_LITERAL_CHARS});
 function fail(code){const error=new Error(code);error.rustFlowCode=code;throw error;}
 const RESERVED=new Set("as async await break const continue crate dyn else enum extern false fn for gen if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while yield try abstract become box do final macro override priv typeof unsized virtual".split(" "));
 function tokenize(text){
@@ -20,9 +22,10 @@ function tokenize(text){
    if(depth)fail("unsupported-comment");if(doc)emit("doc",doc,start,startLine);continue;
   }
   if(c==='"'){const start=at++,startLine=line;let value="",closed=false;while(at<text.length){const ch=text[at++];if(ch==='"'){closed=true;break;}if(ch==="\\"){const escape=text[at++],map={'"':'"',"\\":"\\",n:"\n",r:"\r",t:"\t"};if(!Object.hasOwn(map,escape))fail("unsupported-string");value+=map[escape];}else{if(ch.charCodeAt(0)<32||ch.charCodeAt(0)>126)fail("unsupported-string");value+=ch;}}if(!closed)fail("unsupported-string");emit("string",value,start,startLine);continue;}
+  if(/[0-9]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!")){if(at-start>=INTEGERS.MAX_LITERAL_CHARS)fail("integer-literal-budget");at++;}emit("integer",text.slice(start,at),start);continue;}
   if(/[A-Za-z_]/.test(c)){const start=at++;while(/[A-Za-z0-9_]/.test(text[at]||"!"))at++;emit("id",text.slice(start,at),start);continue;}
-  const two=text.slice(at,at+2);if(["::","->","==","!=","&&","||"].includes(two)){emit("punct",two);at+=2;continue;}
-  if("(){}<>_.,;=!#[]:&".includes(c)){emit("punct",c);at++;continue;}
+  const two=text.slice(at,at+2);if(["::","->","==","!=","<=",">=","&&","||"].includes(two)){emit("punct",two);at+=2;continue;}
+  if("(){}<>_.,;=!#[]:&-".includes(c)){emit("punct",c);at++;continue;}
   fail("unsupported-token");
  }
  return out;
@@ -49,7 +52,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   else {parts.push(name());while(symbol()==="::"){at++;if(symbol()==="{"){useTree(parts,depth+1);return;}parts.push(name());}}
   let alias=parts.at(-1);if(symbol()==="as"){at++;alias=name();}
   const target=parts.join("::");statement();
-  if(!importable.has(target)||["std","proc_macro","bool","str"].includes(alias)||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
+  if(!importable.has(target)||["std","proc_macro","bool","str",...INTEGERS.TYPES].includes(alias)||imports.has(alias))fail("unsupported-import");imports.set(alias,target);
  }
  function importItem(){take("use");if(symbol()==="::")at++;useTree();take(";");}
  function inertAttributes(innerAllowed=false){
@@ -74,11 +77,16 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
    at++;if(symbol()==="str"&&peek()?.kind==="id"){at++;return "ref-str";}
    const path=canonicalPath();if(path==="std::string::String")return "ref-String";if(path==="std::ffi::OsString")return "ref-OsString";fail("unsupported-reference-type");
   }
+  if(INTEGERS.TYPES.includes(symbol())&&peek()?.kind==="id")return tokens[at++].value;
   if(symbol()==="bool"&&peek()?.kind==="id"){at++;return "bool";}if(symbol()==="("){seq(["(",")"]);return "unit";}const path=canonicalPath();if(path==="proc_macro::TokenStream")return "macro-input";if(path==="std::string::String")return "String";if(path==="std::ffi::OsString")return "OsString";fail("unsupported-type");
  }
  function args(depth){take("(");const values=[];if(symbol()!==")")while(true){values.push(expression(depth+1));if(symbol()!==",")break;at++;if(symbol()===")")break;}take(")");return values;}
  function prefix(depth){
   if(depth>LIMITS.maxExpressionDepth)fail("expression-budget");const t=peek();if(!t)fail("unsupported-expression");
+  if(t.kind==="integer"||t.value==="-"){
+   const negative=t.value==="-";if(negative)at++;const literal=peek();if(literal?.kind!=="integer")fail("unsupported-integer-negation");at++;
+   const value=INTEGERS.parseIntegerLiteral(literal.value,negative);return{kind:"literal",type:value.type,value:value.value,...location(t)};
+  }
   if(t.kind==="string"){at++;return{kind:"literal",type:"str",value:t.value,...location(t)};}
   if(["true","false"].includes(t.value)){at++;return{kind:"literal",type:"bool",value:t.value==="true",...location(t)};}
   if(t.value==="&"){at++;const n=name(),binding=lookup(n);if(!binding)fail("unresolved-binding");return{kind:"borrow",binding,...location(t)};}
@@ -97,7 +105,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   if(!binding)fail("unresolved-binding");return{kind:"var",binding,...location(t)};
  }
  function postfix(depth){let value=prefix(depth);while(symbol()==="."){take(".");const t=peek(),method=name();let generic=false;if(symbol()==="::"){seq(["::","<"]);if(canonicalPath()!=="std::vec::Vec")fail("unsupported-generics");seq(["<","_",">",">"]);generic=true;}value={kind:"method",receiver:value,method,generic,args:args(depth),...location(t)};}return value;}
- function expression(depth=0,min=0){let left=postfix(depth);const precedence={"||":1,"&&":2,"==":3,"!=":3};while(precedence[symbol()]>min){const t=tokens[at++];if(["==","!="].includes(t.value)&&left.kind==="binary"&&["==","!="].includes(left.op)&&!left.parenthesized)fail("chained-comparison");const right=expression(depth+1,precedence[t.value]);left={kind:"binary",op:t.value,left,right,...location(t)};}return left;}
+ function expression(depth=0,min=0){let left=postfix(depth);const precedence={"||":1,"&&":2,"==":3,"!=":3,"<":3,"<=":3,">":3,">=":3};while(precedence[symbol()]>min){const t=tokens[at++];if(COMPARISONS.includes(t.value)&&left.kind==="binary"&&COMPARISONS.includes(left.op)&&!left.parenthesized)fail("chained-comparison");const right=expression(depth+1,precedence[t.value]);left={kind:"binary",op:t.value,left,right,...location(t)};}return left;}
  function block(depth=0){
   if(++blockDepth>LIMITS.maxBlockDepth)fail("block-budget");take("{");scopes.push(new Map());scopeBindings.push([]);const items=[];let tail=null;
   while(symbol()!=="}"){
@@ -121,7 +129,7 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
   if(symbol()!==")")while(true){const p=name();if(scopes.at(-1).has(p))fail("duplicate-parameter");take(":");const annotated=type();parameters.push(declare(p,annotated));if(symbol()!==",")break;at++;if(symbol()===")")break;}
   take(")");let returns="unit";if(symbol()==="->"){at++;returns=type();}
   if(macro){if(parameters.length!==1||["std","proc_macro",n].includes(parameters[0]?.name)||parameters[0].type!=="macro-input"||returns!=="macro-input")fail("unsupported-macro-signature");currentMacroInput=parameters[0].name;}
-  else if(parameters.some(p=>!["String","OsString","bool","unit","ref-str","ref-String","ref-OsString"].includes(p.type))||!["String","OsString","bool","unit"].includes(returns))fail("unsupported-helper-type");
+  else if(parameters.some(p=>!["String","OsString","bool","unit","ref-str","ref-String","ref-OsString",...INTEGERS.TYPES].includes(p.type))||!["String","OsString","bool","unit",...INTEGERS.TYPES].includes(returns))fail("unsupported-helper-type");
   if(n==="main"&&(parameters.length||returns!=="unit"||macro))fail("unsupported-main");
   const body=block();currentMacroInput=null;scopes.pop();scopeBindings.pop();functions.set(n,{name:n,parameters,returns,body,macro});
  }

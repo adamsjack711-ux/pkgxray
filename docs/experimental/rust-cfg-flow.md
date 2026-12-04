@@ -129,3 +129,39 @@ Primary semantic references:
 [Command](https://doc.rust-lang.org/std/process/struct.Command.html),
 [file writes](https://doc.rust-lang.org/std/fs/fn.write.html), and
 [the original Cargo role boundary](cargo-declared-source-flow.md).
+
+
+## Exact integer source subset
+
+The typed CFG reader accepts explicitly suffixed `i32`, `u32`, `i64`, `u64`,
+`i128` and `u128` literals, including decimal, `0x`, `0o`, and `0b` spellings
+with Rust underscore separators. It bounds each literal token to 256 characters
+before exact `BigInt` parsing and rejects values outside the declared type.
+Signed unary minus is supported only directly on a literal, including each
+signed minimum. Unsigned negation and grouped or variable negation abstain.
+Canonical decimal strings carry values through the private IR and transfer
+state; no `BigInt` value appears in reports or JSON.
+
+Integer bindings are Copy values. Supported declarations, assignments and
+same-file helper parameters/results preserve the exact type and value. Same-type
+`==`, `!=`, `<`, `<=`, `>` and `>=` comparisons prune feasible paths exactly;
+existing boolean guards preserve branch correlations. Primitive integer `{}` and
+`{:?}` formatting introduces no source origin. Environment-controlled selection
+between integer constants does not become environment payload dataflow. All
+syntactic arms and dormant helper bodies still undergo type and ownership
+validation before facts are emitted.
+
+Unsuffixed literals abstain, even with a type annotation: this subset does not
+implement Rust's whole-program integer inference or defaulting. Other integer
+types, pointer-sized integers, arithmetic, casts, bitwise operations, integer
+references, unknown calls/methods, async syntax and lifetimes remain unsupported.
+Overflowing literals abstain even under a source lint attribute; the reader never
+assumes wrapping or compiler settings. Acceptance establishes a conditional
+source relationship, not compilation, execution, IO success, build selection or
+installation permission.
+
+These restrictions follow the Rust Reference's
+[integer literal](https://doc.rust-lang.org/reference/expressions/literal-expr.html#integer-literal-expressions)
+and [operator overflow](https://doc.rust-lang.org/reference/expressions/operator-expr.html#overflow)
+rules while deliberately covering a smaller subset. Original source alone feeds
+Jev excerpts; canonical analysis values are never substituted into source input.

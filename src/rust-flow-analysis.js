@@ -1,6 +1,7 @@
 "use strict";
 // Private bounded abstract transfer. It never runs Rust or performs target IO.
 const crypto=require("node:crypto");
+const INTEGERS=require("./rust-integers");
 const {parseRustUnit,fail}=require("./rust-flow-ir");
 const LIMITS=Object.freeze({maxPaths:16,maxCallDepth:4,maxCallContexts:32,maxSteps:4096,maxTotalSteps:65536,maxFacts:128,maxEvaluationDepth:32,maxBorrowFrames:32,maxBorrowOwners:128});
 const hash=s=>crypto.createHash("sha256").update(s).digest("hex");
@@ -9,7 +10,7 @@ const unit=()=>val("unit");
 const copy=value=>({...value,origins:value.origins.map(o=>({...o})),...(value.arguments?{arguments:value.arguments.map(o=>({...o}))}:{})});
 const clone=state=>({vars:new Map([...state.vars].map(([id,b])=>[id,{...b,value:b.value&&copy(b.value)}])),guards:new Map(state.guards),borrowFrames:(state.borrowFrames||[]).map(f=>({id:f.id,owners:new Set(f.owners)}))});
 const isReference=t=>["ref-str","ref-String","ref-OsString"].includes(t);
-const isCopy=t=>["str","bool","unit"].includes(t)||isReference(t);
+const isCopy=t=>["str","bool","unit",...INTEGERS.TYPES].includes(t)||isReference(t);
 const view=value=>isReference(value.type)?{...copy(value),type:value.type.slice(4)}:value;
 function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
  const ir=parseRustUnit(text,{allowProcMacro}),facts=[],dedup=new Set();let steps=0,calls=0,nextAtom=0,nextBorrowFrame=0,validation=true,currentFunction;
@@ -45,7 +46,7 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
  }
  function expr(node,state,mode="move",depth=0){
   tick();if(depth>LIMITS.maxEvaluationDepth)fail("evaluation-depth-budget");
-  if(node.kind==="literal")return[{state,value:val(node.type,node.type==="str"?{text:node.value}:node.type==="bool"?{known:node.value}:{})}];
+  if(node.kind==="literal")return[{state,value:val(node.type,node.type==="str"?{text:node.value}:node.type==="bool"?{known:node.value}:INTEGERS.TYPES.includes(node.type)?{integer:node.value}:{})}];
   if(node.kind==="var")return[{state,value:variable(node,state,mode)}];
   if(node.kind==="borrow"){
    const value=variable(node,state,"borrow"),frame=state.borrowFrames?.at(-1);if(!frame||!["String","OsString"].includes(value.type))fail("unsupported-local-borrow");
@@ -61,6 +62,14 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
      const active=choose(left,!short);if(active)for(const right of expr(node.right,active,"move",depth+1)){requireType(right.value,"bool");rows.push(right);}
     }else for(const right of expr(node.right,left.state,"borrow",depth+1)){
      if(right.exit)fail("unsupported-return-in-comparison");let known;if(left.value.type!==right.value.type)fail("comparison-type-mismatch");
+     if(INTEGERS.TYPES.includes(left.value.type)){
+      if(typeof left.value.integer==="string"&&typeof right.value.integer==="string"){
+       const l=BigInt(left.value.integer),r=BigInt(right.value.integer);known=node.op==="=="?l===r:node.op==="!="?l!==r:node.op==="<"?l<r:node.op==="<="?l<=r:node.op===">"?l>r:l>=r;
+       rows.push({state:right.state,value:val("bool",{known})});
+      }else rows.push({state:right.state,value:val("bool",{atom:++nextAtom})});
+      continue;
+     }
+     if(!["==","!="].includes(node.op))fail("unsupported-comparison");
      if(left.value.type==="bool"){
       const l=boolValue(left.value,right.state),r=boolValue(right.value,right.state);if(l!==undefined&&r!==undefined)known=l===r;
       else if(left.value.atom===right.value.atom&&left.value.atom!==undefined)known=!!left.value.negated===!!right.value.negated;
@@ -81,9 +90,9 @@ function analyzeRustFlow(text,{allowProcMacro=false,work={steps:0,facts:0}}={}){
   if(node.kind==="format"){
    if(!["{}","{:?}"].includes(node.format))fail("unsupported-format");const rows=[];
    for(const row of evaluateArgs([node.value],state,depth+1,"borrow")){
-    const v=view(row.values[0]);if(!["str","String","OsString","env-vector-os","env-vector-text"].includes(v.type)||((v.type.startsWith("env-vector-")||v.type==="OsString")&&node.format!=="{:?}"))fail("unsupported-format-type");releaseFrame(row.state,row.frame);
+    const v=view(row.values[0]);if(!["str","String","OsString","env-vector-os","env-vector-text",...INTEGERS.TYPES].includes(v.type)||((v.type.startsWith("env-vector-")||v.type==="OsString")&&node.format!=="{:?}"))fail("unsupported-format-type");releaseFrame(row.state,row.frame);
     if(node.output){emit(v,node,"stdout");rows.push({state:row.state,value:unit()});}
-    else rows.push({state:row.state,value:val("String",{origins:v.origins,...(typeof v.text==="string"&&node.format==="{}"?{text:v.text}:{})})});
+    else rows.push({state:row.state,value:val("String",{origins:v.origins,...(typeof v.integer==="string"?{text:v.integer}:typeof v.text==="string"&&node.format==="{}"?{text:v.text}:{})})});
    }return rows;
   }
   if(node.kind==="stdcall"){
