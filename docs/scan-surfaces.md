@@ -34,6 +34,15 @@ Proofs, SDK transports and source-role authority are not MCP input fields. These
 experimental routes do not become hosted HTTP or browser acquisition endpoints
 merely because the local package includes them.
 
+Human `scan rust-go` and `scan actions` output places compact semantic-coverage
+counters beside the risk grade when valid metrics are available. Rust counters
+distinguish selected files accepted by the source subset from attempted reads and
+source facts. Actions input-flow counters describe files that reached the parser and roots
+attempted, including parser failures. At most three controlled reason types are
+shown. Grades describe reported findings; source coverage and installation holds
+apply separately. Go-only scans with no eligible Rust files omit the Rust line.
+JSON, SDK results, findings, grades and authorization meanings are unchanged.
+
 Local `--format json` and full SDK results contain captured source: keep them
 private. Remote MCP projections remove source-valued detail and retain bounded
 coverage counters. Jev preview is keyless and does not upload; live review needs

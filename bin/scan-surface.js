@@ -1,6 +1,6 @@
 "use strict";
 const { SURFACES, scanLocalSurface } = require("../src/surface-scans");
-const { renderMarkdown } = require("../src/auditor");
+const { renderSurfaceMarkdown } = require("./cli/semantic-coverage");
 const { renderJevReview } = require("../src/jev-review");
 async function main(argv = process.argv.slice(2)) {
   if (argv.includes("--help") || argv.includes("-h")) {
@@ -42,7 +42,7 @@ async function main(argv = process.argv.slice(2)) {
   }
   if (format === "json") process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   else if (result.scanError) process.stderr.write(`Scan requires REVIEW: ${result.scanError}\n`);
-  else process.stdout.write(renderMarkdown(result.report) + (result.jevReview ? renderJevReview(result.jevReview) : "") + "\n");
+  else process.stdout.write(renderSurfaceMarkdown(result) + (result.jevReview ? renderJevReview(result.jevReview) : "") + "\n");
   process.exitCode = result.report.verdict === "block" ? 2 : 3;
 }
 if (require.main === module) main().catch(error => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
