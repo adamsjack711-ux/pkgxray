@@ -62,6 +62,20 @@ partial declaration queries. The scan's separate dependency-query count ceiling
 still applies. Added manifest text reaches the same Jev selector; defaults never
 upload it.
 
+Rust source coverage separately reports `filesReadForSignals` and
+`bytesReadForSignals` (attempted subset reads), `filesSupportedSemantically`
+(files accepted by the legacy or CFG subset), and `sourceFacts` (emitted match
+facts, not risk findings). Sparse `reasonCounts` explain terminal abstentions,
+budget limits and exclusions using fixed codes such as `unsupported-attribute`,
+`unsupported-syntax`, `truncated-source` and `signal-byte-budget`. One terminal
+reason is counted per unsupported file, at most 5,000 total; additional reasons
+set `reasonCountsTruncated`. These aggregates contain no paths or error messages.
+Public projection drops unknown codes and invalid counts; unavailable historical
+diagnostics are `null`. CLI, MCP and cohort reports share these diagnostics, and
+Jev preview preserves the static coverage and authorization. Accepted subset
+syntax, collected bytes, and REVIEW holds do not establish behavioral coverage,
+compilation, execution or installation permission.
+
 The scanner reads bounded local Rust/Go, manifest, build and documentation text.
 It adds review findings for `build.rs`, explicit Cargo build scripts, selected
 Cargo execution customizations, `go:generate`, and cgo. A generation directive

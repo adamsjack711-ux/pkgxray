@@ -7,9 +7,131 @@ const LIMITS=Object.freeze({maxFiles:128,maxTotalBytes:4*1024*1024,maxFileBytes:
 const TYPED_SCOPE="rust-typed-immutable-stdlib-stdout-subset";
 const SCOPE="rust-typed-cfg-stdlib-flow-subset";
 const CFG=require("./rust-flow-analysis"),IR_LIMITS=require("./rust-flow-ir").LIMITS;
+const REASON_FILES_LIMIT=5000;
+// Fixed terminal refusal codes only: never copy source text or Error.message.
+const REASON_CODES=Object.freeze([
+  'aggregate-transfer-budget',
+  'block-budget',
+  'borrow-frame-budget',
+  'borrow-owner-budget',
+  'borrowed-owner-assignment',
+  'borrowed-owner-use',
+  'branch-type-mismatch',
+  'call-context-budget',
+  'call-depth-budget',
+  'chained-comparison',
+  'comment-budget',
+  'comparison-type-mismatch',
+  'documentation-comment',
+  'duplicate-function',
+  'duplicate-parameter',
+  'evaluation-depth-budget',
+  'excluded-extension',
+  'excluded-path',
+  'expression-budget',
+  'fact-budget',
+  'file-byte-budget',
+  'function-budget',
+  'immutable-assignment',
+  'import-budget',
+  'invalid-append-arguments',
+  'invalid-arguments',
+  'invalid-borrow-frame',
+  'invalid-call-arguments',
+  'invalid-clear-arguments',
+  'invalid-command-argument',
+  'invalid-command-arguments',
+  'invalid-environment-key',
+  'invalid-launch-arguments',
+  'invalid-mutable-receiver',
+  'invalid-os-string-conversion',
+  'invalid-result-arguments',
+  'invalid-string-conversion',
+  'invalid-write-arguments',
+  'ir-budget',
+  'macro-input-shadow',
+  'missing-statement-boundary',
+  'overlapping-mutable-receiver',
+  'path-budget',
+  'recursive-call',
+  'shadowed-binding',
+  'shadowed-import',
+  'signal-byte-budget',
+  'signal-file-budget',
+  'statement-budget',
+  'token-budget',
+  'transfer-budget',
+  'truncated-source',
+  'type-mismatch',
+  'unavailable-binding',
+  'unknown-expression',
+  'unknown-local-call',
+  'unknown-method',
+  'unknown-stdlib-call',
+  'unresolved-binding',
+  'unresolved-import-path',
+  'unsupported-assignment-type',
+  'unsupported-attribute',
+  'unsupported-attribute-position',
+  'unsupported-binding',
+  'unsupported-binding-type',
+  'unsupported-block',
+  'unsupported-call',
+  'unsupported-character',
+  'unsupported-comment',
+  'unsupported-comparison',
+  'unsupported-comparison-correlation',
+  'unsupported-doc-attribute',
+  'unsupported-doc-comment',
+  'unsupported-entry-call',
+  'unsupported-entrypoint',
+  'unsupported-expression',
+  'unsupported-extern',
+  'unsupported-format',
+  'unsupported-format-type',
+  'unsupported-function-pointer',
+  'unsupported-generics',
+  'unsupported-helper-type',
+  'unsupported-import',
+  'unsupported-import-position',
+  'unsupported-lint-attribute',
+  'unsupported-literal-path',
+  'unsupported-local-borrow',
+  'unsupported-macro',
+  'unsupported-macro-input-use',
+  'unsupported-macro-signature',
+  'unsupported-main',
+  'unsupported-method',
+  'unsupported-mutation-receiver',
+  'unsupported-name',
+  'unsupported-path',
+  'unsupported-path-call',
+  'unsupported-receiver-return',
+  'unsupported-reference-escape',
+  'unsupported-reference-type',
+  'unsupported-return-in-argument',
+  'unsupported-return-in-assignment',
+  'unsupported-return-in-binding',
+  'unsupported-return-in-comparison',
+  'unsupported-return-in-condition',
+  'unsupported-return-in-not',
+  'unsupported-source',
+  'unsupported-string',
+  'unsupported-syntax',
+  'unsupported-token',
+  'unsupported-type',
+  'unsupported-unreachable-statement',
+  'untyped-binding',
+]);
+const REASON_SET=new Set(REASON_CODES);
+const reasonCode=code=>REASON_SET.has(code)?code:"unsupported-syntax";
 const LEGACY_SCOPE="rust-whole-environment-stdlib-debug-stdout-literal-subset";
 function stop(code){const error=new Error(code);error.sourceCode=code;throw error;}
-function excluded(file,custom=false){return typeof file!=="string"||file.length>4096||(!custom&&!file.endsWith(".rs"))||/(?:^|\/)(?:[._][^/]*|tests?|testdata|examples?|docs?|vendor|node_modules)(?:\/|$)/i.test(file);}
+function exclusionReason(file,custom=false){
+  if(typeof file!=="string"||file.length>4096||/(?:^|\/)(?:[._][^/]*|tests?|testdata|examples?|docs?|vendor|node_modules)(?:\/|$)/i.test(file))return"excluded-path";
+  return !custom&&!file.endsWith(".rs")?"excluded-extension":null;
+}
+function excluded(file,custom=false){return exclusionReason(file,custom)!==null;}
 function lex(text){
   if(/[\0\ufeff]/.test(text))stop("unsupported-character");
   const tokens=[];let at=0,line=1;
@@ -124,11 +246,11 @@ function read(tokens,profile){
 }
 function inspectRustSource(file,content,profile,work,legacyOnly=false){
   const candidate=profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role);
-  if(excluded(file,candidate))return{status:"excluded",matches:[]};
+  if(excluded(file,candidate))return{status:"excluded",reason:exclusionReason(file,candidate),matches:[]};
   if(typeof content!=="string")return{status:"abstained",reason:"unsupported-source",matches:[]};
-  if(content.length>LIMITS.maxFileBytes||Buffer.byteLength(content)>LIMITS.maxFileBytes)return{status:"budget",matches:[]};
+  if(content.length>LIMITS.maxFileBytes||Buffer.byteLength(content)>LIMITS.maxFileBytes)return{status:"budget",reason:"file-byte-budget",matches:[]};
   const verified=candidate&&/^[a-f0-9]{64}$/.test(profile.manifestSHA256||"")&&crypto.createHash("sha256").update(content).digest("hex")===profile.sourceSHA256;
-  if(!verified&&!file.endsWith(".rs"))return{status:"excluded",matches:[]};
+  if(!verified&&!file.endsWith(".rs"))return{status:"excluded",reason:"excluded-extension",matches:[]};
   try{const {matches,entrypointRole}=read(lex(content),verified?profile:null);return{status:matches.length?"matched":"analyzed",matches,...(entrypointRole?{entrypointRole}:{})};}
   catch(error){
     if(!error.sourceCode)throw error;
@@ -145,18 +267,20 @@ function inspectRustSource(file,content,profile,work,legacyOnly=false){
   }
 }
 function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set(),profiles=new Map()){
-  const matches=[],counts={matched:0,analyzed:0,abstained:0,excluded:0,budget:0},cfgCounts={matched:0,analyzed:0,abstained:0,budget:0},work={steps:0,facts:0},selected=[];let files=0,bytes=0,truncatedFilesExcluded=0;
+  const matches=[],counts={matched:0,analyzed:0,abstained:0,excluded:0,budget:0},cfgCounts={matched:0,analyzed:0,abstained:0,budget:0},work={steps:0,facts:0},selected=[];let files=0,bytes=0,truncatedFilesExcluded=0,reasonFiles=0,reasonCountsTruncated=false;
+  const reasonCounts={};
+  const note=code=>{if(reasonFiles>=REASON_FILES_LIMIT){reasonCountsTruncated=true;return;}const key=reasonCode(code);reasonCounts[key]=(reasonCounts[key]||0)+1;reasonFiles++;};
   // Source map enumeration is bounded by the existing collector. These ceilings
   // bound selected signal reads, independently of collection coverage.
   for(const[file,content]of Object.entries(sourceFiles).sort(([a],[b])=>a.localeCompare(b))){
     const profile=profiles instanceof Map?profiles.get(file):null;
     const flow=status=>{if(profile?.reference?.status==="collected")profile.reference.flowStatus=status;};
-    if(excluded(file,profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role))){counts.excluded++;flow("excluded");continue;}
-    if(truncatedSourcePaths.has(file)){counts.budget++;truncatedFilesExcluded++;flow("budget");continue;}
-    if(typeof content!=="string"){counts.abstained++;flow("abstained");continue;}
-    if(content.length>LIMITS.maxFileBytes){counts.budget++;flow("budget");continue;}
+    if(excluded(file,profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role))){counts.excluded++;note(exclusionReason(file,profile&&["cargo-build-main","cargo-proc-macro-function"].includes(profile.role)));flow("excluded");continue;}
+    if(truncatedSourcePaths.has(file)){counts.budget++;truncatedFilesExcluded++;note("truncated-source");flow("budget");continue;}
+    if(typeof content!=="string"){counts.abstained++;note("unsupported-source");flow("abstained");continue;}
+    if(content.length>LIMITS.maxFileBytes){counts.budget++;note("file-byte-budget");flow("budget");continue;}
     const size=Buffer.byteLength(content);
-    if(size>LIMITS.maxFileBytes||files>=LIMITS.maxFiles||bytes+size>LIMITS.maxTotalBytes){counts.budget++;flow("budget");continue;}
+    if(size>LIMITS.maxFileBytes||files>=LIMITS.maxFiles||bytes+size>LIMITS.maxTotalBytes){counts.budget++;note(size>LIMITS.maxFileBytes?"file-byte-budget":files>=LIMITS.maxFiles?"signal-file-budget":"signal-byte-budget");flow("budget");continue;}
     files++;bytes+=size;
     const legacy=inspectRustSource(file,content,profile,undefined,true);
     if(["matched","analyzed"].includes(legacy.status))work.facts+=legacy.matches.length;
@@ -166,15 +290,29 @@ function inspectRustSources(sourceFiles,truncatedSourcePaths=new Set(),profiles=
   // supported result merely by producing many earlier CFG facts.
   for(const {file,content,profile,legacy,flow} of selected){
     const result=["matched","analyzed"].includes(legacy.status)?legacy:inspectRustSource(file,content,profile,work);
-    counts[result.status]++;if(result.controlFlowStatus)cfgCounts[result.controlFlowStatus]++;
+    counts[result.status]++;if(!["matched","analyzed"].includes(result.status))note(result.reason);if(result.controlFlowStatus)cfgCounts[result.controlFlowStatus]++;
     flow(["matched","analyzed"].includes(result.status)?result.entrypointRole?(result.status==="matched"?"linked":"no-link"):"unmodeled-entrypoint":result.status);
     for(const match of result.matches)matches.push({...match,file});
   }
-  return{matches,coverage:{complete:false,scope:SCOPE,filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,statusCounts:counts,controlFlow:{scope:SCOPE,statusCounts:cfgCounts,transferSteps:work.steps,limits:{...IR_LIMITS,...CFG.LIMITS}},limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
+  // Supported means accepted by a bounded source subset, not compiled or run.
+  // sourceFacts counts emitted matches, not risk findings or installation grants.
+  return{matches,coverage:{complete:false,scope:SCOPE,filesReadForSignals:files,bytesReadForSignals:bytes,truncatedFilesExcluded,filesSupportedSemantically:counts.matched+counts.analyzed,sourceFacts:matches.length,reasonCounts,reasonCountsTruncated,diagnosticLimits:{maxReasonFiles:REASON_FILES_LIMIT},statusCounts:counts,controlFlow:{scope:SCOPE,statusCounts:cfgCounts,transferSteps:work.steps,limits:{...IR_LIMITS,...CFG.LIMITS}},limits:LIMITS,nativeBehaviorModeled:false,graphResolved:false}};
+}
+function ownData(value,key){return value&&typeof value==="object"?Object.getOwnPropertyDescriptor(value,key)?.value:undefined;}
+function publicReasons(value){
+  const input=ownData(value,"reasonCounts"),flag=ownData(value,"reasonCountsTruncated");
+  if(!input||typeof input!=="object"||Array.isArray(input))return{reasonCounts:null,reasonCountsTruncated:input===undefined&&flag===undefined?null:true};
+  const descriptors=Object.getOwnPropertyDescriptors(input),counts={};let total=0,invalid=Object.keys(descriptors).some(key=>!REASON_SET.has(key));
+  for(const code of REASON_CODES){
+    const descriptor=descriptors[code];if(!descriptor)continue;const n=descriptor.value;
+    if(!Object.hasOwn(descriptor,"value")||!Number.isSafeInteger(n)||n<1||n>REASON_FILES_LIMIT){invalid=true;continue;}
+    total+=n;if(total>REASON_FILES_LIMIT)return{reasonCounts:null,reasonCountsTruncated:true};counts[code]=n;
+  }
+  return{reasonCounts:counts,reasonCountsTruncated:invalid||flag===true?true:flag===false?false:null};
 }
 function publicRustSourceCoverage(value){
   if(!value||typeof value!=="object"||Array.isArray(value))return undefined;
   const count=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max?n:null;
-  return{complete:false,scope:[LEGACY_SCOPE,TYPED_SCOPE,SCOPE].includes(value.scope)?value.scope:SCOPE,filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),truncatedFilesExcluded:count(value.truncatedFilesExcluded),statusCounts:Object.fromEntries(["matched","analyzed","abstained","excluded","budget"].map(k=>[k,count(value.statusCounts?.[k],["matched","analyzed"].includes(k)?LIMITS.maxFiles:Number.MAX_SAFE_INTEGER)])),controlFlow:{scope:SCOPE,statusCounts:Object.fromEntries(["matched","analyzed","abstained","budget"].map(k=>[k,count(value.controlFlow?.statusCounts?.[k],LIMITS.maxFiles)])),transferSteps:count(value.controlFlow?.transferSteps,CFG.LIMITS.maxTotalSteps+1),limits:{...IR_LIMITS,...CFG.LIMITS}},limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
+  return{complete:false,scope:[LEGACY_SCOPE,TYPED_SCOPE,SCOPE].includes(value.scope)?value.scope:SCOPE,filesReadForSignals:count(value.filesReadForSignals,LIMITS.maxFiles),bytesReadForSignals:count(value.bytesReadForSignals,LIMITS.maxTotalBytes),truncatedFilesExcluded:count(value.truncatedFilesExcluded,REASON_FILES_LIMIT),filesSupportedSemantically:count(ownData(value,"filesSupportedSemantically"),LIMITS.maxFiles),sourceFacts:count(ownData(value,"sourceFacts"),CFG.LIMITS.maxFacts),...publicReasons(value),diagnosticLimits:{maxReasonFiles:REASON_FILES_LIMIT},statusCounts:Object.fromEntries(["matched","analyzed","abstained","excluded","budget"].map(k=>[k,count(value.statusCounts?.[k],["matched","analyzed"].includes(k)?LIMITS.maxFiles:REASON_FILES_LIMIT)])),controlFlow:{scope:SCOPE,statusCounts:Object.fromEntries(["matched","analyzed","abstained","budget"].map(k=>[k,count(value.controlFlow?.statusCounts?.[k],LIMITS.maxFiles)])),transferSteps:count(value.controlFlow?.transferSteps,CFG.LIMITS.maxTotalSteps+1),limits:{...IR_LIMITS,...CFG.LIMITS}},limits:{...LIMITS},nativeBehaviorModeled:false,graphResolved:false};
 }
 module.exports={inspectRustSource,inspectRustSources,publicRustSourceCoverage,LIMITS};
