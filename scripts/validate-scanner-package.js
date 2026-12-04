@@ -509,7 +509,7 @@ async function runPreparedChecks({ candidate, temp, env, command, remaining, sou
   const inputRun = await command(process.execPath, [...nodeArgs, path.join(ROOT, 'scripts/packed-actions-input-flow-smoke.js'), candidate, snapshot], { cwd: temp });
   if (inputRun.code !== 0) throw fail('packed-actions-input-flow');
   let actionInputFlows; try { actionInputFlows = JSON.parse(inputRun.stdout); } catch { throw fail('packed-actions-input-flow-json'); }
-  if (!Array.isArray(actionInputFlows) || actionInputFlows.length !== 6 || actionInputFlows.some(row => row.passed !== true || row.installationAuthorized !== false || row.actualNetworkRequests !== 0) || actionInputFlows.reduce((sum, row) => sum + row.rejectedProofsBeforeJev, 0) !== 3) throw fail('packed-actions-input-flow-result');
+  if (!Array.isArray(actionInputFlows) || actionInputFlows.length !== 7 || actionInputFlows.some(row => row.passed !== true || row.installationAuthorized !== false || row.actualNetworkRequests !== 0) || actionInputFlows.reduce((sum, row) => sum + row.rejectedProofsBeforeJev, 0) !== 3) throw fail('packed-actions-input-flow-result');
   const library = await require('./packed-cargo-library-smoke').runCargoLibraryCases({ candidate, temp, command, deniedPath: deniedOperations });
   const cargoNamespace = await require('./packed-cargo-library-smoke').runCargoNamespaceCase({ candidate, temp, command, deniedPath: deniedOperations });
   const pinnedAction = await require('./packed-actions-artifact-smoke').runActionsArtifactCase({ candidate, temp, command, deniedPath: deniedOperations });

@@ -25,10 +25,11 @@ const Module=require('node:module'),load=Module._load,resolve=Module._resolveFil
 }
 test('Actions SDK harness exercises isolated candidate imports, roles, lifecycle, redaction and mocked advisory boundaries',async t=>{
   const f=await fixture(t),result=await command(['--require',f.guard,helper,f.candidate,f.root],f.root);
-  assert.equal(result.code,0,result.stderr);const rows=JSON.parse(result.stdout);assert.equal(rows.length,6);
-  assert.deepEqual(rows.map(row=>row.id),['cjs-import-roles','esm-import-async','lifecycle-roots','data-and-literal-negative','outside-package-context','repository-caller-unknown']);
+  assert.equal(result.code,0,result.stderr);const rows=JSON.parse(result.stdout);assert.equal(rows.length,7);
+  assert.deepEqual(rows.map(row=>row.id),['cjs-import-roles','esm-import-async','lifecycle-roots','data-and-literal-negative','outside-package-context','repository-caller-unknown','large-physical-cjs']);
   assert.deepEqual(rows[0].sinkRoles,['executable-path','interpreter-code','request-body','shell-command']);assert.equal(rows[0].rejectedProofsBeforeJev,3);
   assert.deepEqual(rows[2].lifecyclePhases,['main','post','pre']);assert.equal(rows[3].factCount,0);assert.equal(rows[4].factCount,0);
+  assert.equal(rows[6].largePhysicalRoot,true);assert.equal(rows[6].largeStagedFiles,1);assert.ok(rows[6].largeStagedBytes>1024*1024);assert.equal(rows[6].largeParsedFiles,1);assert.equal(rows[6].bundlerModulesModeled,false);assert.deepEqual(rows[6].sinkRoles,['interpreter-code']);
   for(const row of rows){assert.equal(row.passed,true);assert.equal(row.staticReportUnchanged,true);assert.equal(row.freshAuthorizationUnchanged,true);assert.equal(row.originalOnlyJev,true);assert.equal(row.publicSourceAndProofRedacted,true);assert.equal(row.installationAuthorized,false);assert.equal(row.targetCodeExecution,false);assert.equal(row.actualNetworkRequests,0);assert.equal(row.outsidePackageReadAttempts,0);assert.ok(row.mockedModelRequests>0&&row.mockedModelRequests<=24);}
   for(const value of ['opaque-packed-source','INPUT_PAYLOAD','OPAQUE_CONTEXT','commitBase64','bindingSha256'])assert.equal(result.stdout.includes(value),false);
   assert.equal(await fs.readFile(f.denied,'utf8'),'');

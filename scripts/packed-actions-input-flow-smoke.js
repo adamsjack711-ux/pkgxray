@@ -31,7 +31,10 @@ async function runActionsInputFlowCases({ candidate, root }) {
     { id: 'outside-package-context', main: 'main.js', source: cp + `cp.exec(${input});`,
       roles: [], phases: [], imports: 0, unknownFormat: true },
     { id: 'repository-caller-unknown', main: 'main.cjs', source: cp + `cp.exec(${input});fetch('https://example.invalid/inert',{method:'POST',body:${input}});`,
-      roles: ['shell-command'], phases: ['main'], imports: 0, repository: true }
+      roles: ['shell-command'], phases: ['main'], imports: 0, repository: true },
+    { id: 'large-physical-cjs', main: 'main.cjs', largePhysical: true,
+      source: '/*' + 'q'.repeat(1280 * 1024) + '*/\n' + `const {execFile}=require('node:child_process');execFile('node',['--eval',${input}]);`,
+      roles: ['interpreter-code'], phases: ['main'], imports: 0 }
   ];
   const rows = [];
   let outsideReads = 0;
@@ -56,7 +59,8 @@ async function runActionsInputFlowCases({ candidate, root }) {
         await fs.writeFile(path.join(directory, file), text, { flag: 'wx', mode: 0o600 });
       }
       const options = { expectedActionGitRevision: proof.expectedRevision, actionGitObjectProof: proof.proof,
-        ...(definition.repository ? { sourceContext: 'action-repository' } : {}) };
+        ...(definition.repository ? { sourceContext: 'action-repository' } : {}),
+        ...(definition.largePhysical ? { inspectLargeInputFlows: true } : {}) };
       const scan = additions => scanLocalSurface('actions', directory, { ...options, ...additions });
       const plain = await scan();
       const flowFindings = plain.report.findings.filter(finding => finding.category === 'actions-declared-input-flow');
@@ -68,6 +72,15 @@ async function runActionsInputFlowCases({ candidate, root }) {
       assert.equal(plain.sourceCoverage.actionInputIntegrity.selectedPathsVerified, true);
       assert.equal(plain.sourceCoverage.actionInputIntegrity.importFiles, definition.imports);
       assert.equal(plain.sourceCoverage.actionInputIntegrity.selectedPathCount, Object.keys(action).length);
+      assert.equal(plain.sourceCoverage.actionInputIntegrity.selectedBytes, Object.values(action).reduce((sum, text) => sum + Buffer.byteLength(text), 0));
+      if (definition.largePhysical) {
+        const physicalBytes = Buffer.byteLength(action[prefix + definition.main]), coverage = plain.sourceCoverage.largeInputFlows;
+        assert.ok(physicalBytes > 1024 * 1024 && physicalBytes <= 4 * 1024 * 1024);
+        assert.equal(coverage.requested, true); assert.equal(coverage.stagedFiles, 1); assert.equal(coverage.stagedBytes, physicalBytes);
+        assert.equal(coverage.parsedFiles, 1); assert.equal(coverage.parsedBytes, physicalBytes); assert.equal(coverage.bundlerModulesModeled, false);
+        assert.equal(plain.sourceCoverage.actionInputFlows.filesParsed, 1); assert.equal(plain.sourceCoverage.actionInputFlows.limits.maxFileBytes, 1024 * 1024);
+        assert.equal(Object.hasOwn(plain.sourceCoverage, 'largeEntrypoints'), false);
+      } else assert.equal(Object.hasOwn(plain.sourceCoverage, 'largeInputFlows'), false);
       for (const key of ['workflowSourceAuthenticated', 'publisherAuthenticated', 'wholeRepositoryVerified']) assert.equal(plain.sourceCoverage.actionInputIntegrity[key], false);
       assert.equal(plain.sourceCoverage.actionInputFlows.factCount, definition.roles.length);
       if (definition.unknownFormat) {
@@ -88,6 +101,12 @@ async function runActionsInputFlowCases({ candidate, root }) {
         assert.equal(result.assessment.installationAuthorized, false);
         assert.deepEqual(result.sourceCoverage.actionInputFlows, plain.sourceCoverage.actionInputFlows);
         assert.deepEqual(result.sourceCoverage.actionInputIntegrity, plain.sourceCoverage.actionInputIntegrity);
+        if (definition.largePhysical) {
+          assert.deepEqual(result.sourceCoverage.largeInputFlows, plain.sourceCoverage.largeInputFlows);
+          const publicCoverage = publicSurfaceResult(result).sourceCoverage.largeInputFlows;
+          assert.equal(publicCoverage.parsedFiles, 1); assert.equal(publicCoverage.bundlerModulesModeled, false);
+          assert.equal(publicCoverage.complete, false); assert.equal(publicCoverage.executionObserved, false); assert.equal(publicCoverage.installationAuthorized, false);
+        }
         assert.deepEqual(Object.keys(result.sourceFiles).sort(), Object.keys(originals).sort());
         for (const [file, text] of Object.entries(originals)) assert.equal(result.sourceFiles[file], text);
         for (const key of ['complete', 'actualValuesResolved', 'executionObserved', 'installationAuthorized']) assert.equal(result.sourceCoverage.actionInputFlows[key], false);
@@ -133,7 +152,7 @@ async function runActionsInputFlowCases({ candidate, root }) {
         await fs.writeFile(path.join(directory, 'local/helper.cjs'), action['local/helper.cjs']);
         assert.equal(forbiddenRequests, 0);
       }
-      rows.push({ id: definition.id, passed: true, factCount: definition.roles.length, sinkRoles: definition.roles,
+      rows.push({ id: definition.id, ...(definition.largePhysical ? { largePhysicalRoot: true, largeStagedFiles: 1, largeStagedBytes: plain.sourceCoverage.largeInputFlows.stagedBytes, largeParsedFiles: 1, bundlerModulesModeled: false } : {}), passed: true, factCount: definition.roles.length, sinkRoles: definition.roles,
         lifecyclePhases: definition.phases, selectedBytesVerified: true, importedFiles: definition.imports,
         staticReportUnchanged: true, freshAuthorizationUnchanged: true, originalOnlyJev: true,
         publicSourceAndProofRedacted: true, mockedModelRequests: mockedRequests, rejectedProofsBeforeJev: proofRejections,
