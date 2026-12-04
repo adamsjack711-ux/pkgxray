@@ -15,3 +15,10 @@ test("large typed mode propagates independently through CLI and source-free root
  }finally{await client.close();}
  for(const surface of["skills","rust-go","vsix"]){const denied=spawnSync(process.execPath,[cli,"scan",surface,root,"--inspect-large-input-flows"],{env,encoding:"utf8",timeout:10000});assert.equal(denied.status,1);assert.match(denied.stderr,/requires actions/);}
 });
+
+test("public module membership rejects a combined normal pool above 4 MiB",()=>{
+ const project=require("../src/actions-input-flows").publicActionInputFlowCoverage,unit=1024*1024;
+ const forged={importMembershipScope:"includes-staged-large-roots",capturedImportFiles:3,capturedImportBytes:7*unit,normalReadFiles:1,normalReadBytes:3*unit,cachedNormalModuleFiles:1,cachedNormalModuleBytes:3*unit,cachedLargeModuleFiles:1,cachedLargeModuleBytes:unit};
+ const safe=project(forged);assert.equal(safe.importMembershipScope,null);assert.equal(safe.capturedImportBytes,null);assert.equal(safe.normalReadBytes,null);
+ const valid=project({...forged,capturedImportBytes:5*unit,normalReadBytes:2*unit,cachedNormalModuleBytes:2*unit});assert.equal(valid.importMembershipScope,"includes-staged-large-roots");assert.equal(valid.capturedImportBytes,5*unit);
+});

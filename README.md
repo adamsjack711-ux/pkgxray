@@ -32,15 +32,7 @@ Published CLI **1.5.3**, Node.js 18+ and network access:
 npx --yes pkgxray@1.5.3 guard npm:ms@2.1.3
 ```
 
-**Unpublished 1.6.0 candidate:** see the [local scan/platform matrix](docs/scan-surfaces.md#candidate-platform-and-interface-matrix) for new interfaces and limits. Published commands remain at 1.5.3; preparation is not release, accuracy or installation authority.
-
-The candidate's Actions `--inspect-large-input-flows` mode separately admits
-original physical roots up to 4 MiB to the bounded typed subset. The default
-1 MiB typed limit stays unchanged; bundler loaders remain unsupported. Coverage
-distinguishes cached module membership from new normal reads, so reusing staged
-large files does not increase the normal read budget.
-[Flags, counters and limits](docs/experimental/actions-large-input-flows.md).
-
+**Unpublished 1.6.0 candidate:** see the [local scan/platform matrix](docs/scan-surfaces.md#candidate-platform-and-interface-matrix) for new interfaces and limits. Published commands remain at 1.5.3; preparation is not release, accuracy or installation authority. Candidate Actions `--inspect-large-input-flows` admits original physical roots up to 4 MiB to the bounded typed subset. Default limits and unsupported bundler loaders remain unchanged. [Flags, counters and limits](docs/experimental/actions-large-input-flows.md).
 
 ## See it catch credential theft
 
