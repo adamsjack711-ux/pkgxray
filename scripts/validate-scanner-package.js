@@ -11,6 +11,7 @@ const MODULES = ['src/vsix-scan.js', 'src/cargo-artifacts.js', 'src/cargo-toml-i
 MODULES.push('src/actions-workflow-secret-flows.js', 'src/actions-workflow-flows.js', 'src/cargo-source-roles.js');
 MODULES.push('src/rust-flow-ir.js', 'src/rust-flow-analysis.js');
 MODULES.push('src/actions-input-bindings.js', 'src/actions-input-discovery.js', 'src/actions-input-modules.js', 'src/actions-input-flows.js', 'src/actions-input-flows-core.js');
+MODULES.push('src/actions-large-input-flows.js', 'src/rust-integers.js', 'src/original-source-utf8.js', 'bin/cli/semantic-coverage.js');
 const TOOL = 'audit_local_supply_chain_surface';
 function fail(code) { const e = new Error(code); e.code = code; return e; }
 function offlineGuardSource(logPath) {
