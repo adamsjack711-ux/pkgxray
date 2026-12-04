@@ -83,8 +83,8 @@ function parseRustUnit(text,{allowProcMacro=false}={}){
  function args(depth){take("(");const values=[];if(symbol()!==")")while(true){values.push(expression(depth+1));if(symbol()!==",")break;at++;if(symbol()===")")break;}take(")");return values;}
  function prefix(depth){
   if(depth>LIMITS.maxExpressionDepth)fail("expression-budget");const t=peek();if(!t)fail("unsupported-expression");
-  if(t.kind==="integer"||t.value==="-"){
-   const negative=t.value==="-";if(negative)at++;const literal=peek();if(literal?.kind!=="integer")fail("unsupported-integer-negation");at++;
+  if(t.kind==="integer"||t.kind==="punct"&&t.value==="-"){
+   const negative=t.kind==="punct"&&t.value==="-";if(negative)at++;const literal=peek();if(literal?.kind!=="integer")fail("unsupported-integer-negation");at++;
    const value=INTEGERS.parseIntegerLiteral(literal.value,negative);return{kind:"literal",type:value.type,value:value.value,...location(t)};
   }
   if(t.kind==="string"){at++;return{kind:"literal",type:"str",value:t.value,...location(t)};}

@@ -25,6 +25,12 @@ test("all six integer comparisons prune exact constants, including neighboring v
  assert.equal(read(`if -170141183460469231731687303715884105728i128<0i128{${sink}}`).matches.length,1);
  assert.equal(read(`if (1u32<2u32)==true{${sink}}`).matches.length,1);
 });
+test("dash strings stay strings and cannot substitute for a numeric negation token",()=>{
+ const valid=read(`let n=1i32;let dash="-";::std::println!("{}",dash);${sink}`);assert.equal(valid.status,"matched");assert.equal(valid.matches.length,1);
+ const bare=read(`let dash="-";let n=1i32;if n>0i32{${sink}}`);assert.equal(bare.status,"matched");assert.equal(bare.matches.length,1);
+ for(const spelling of ['"-" 1i32','"-" 2147483648i32','"-" 1u32','"-" -1i32'])rejects(main(`let n=${spelling};${sink}`));
+ assert.equal(read(`let n=-1i32;if n<0i32{${sink}}`).matches.length,1);
+});
 test("typed helpers and branch-assigned integers preserve correlation without environment-to-integer taint",()=>{
  const helpers='fn identity(n:u64)->u64{n}fn emit(n:u64,s: ::std::string::String){if n>9007199254740992u64{::std::println!("{}",s);}}';
  const file='::std::fs::read_to_string("authored-never-read.txt").unwrap()';
