@@ -382,3 +382,151 @@ test("allow-review promotes an ordinary review with a bound allow receipt and un
   assert.equal(await fs.readFile(path.join(target, 'index.js'), 'utf8'), 'module.exports = 42;\n');
   await assert.rejects(fs.stat(path.join(target, 'SCRIPT-RAN')), { code: 'ENOENT' });
 });
+
+// Signed bundle boundary regressions reuse the real direct/transitive archives,
+// complete local guard receipts, offline npm and installed-byte verifier above.
+async function signedInstallFixture(t, { bundleLifetimeMs = 3600000 } = {}) {
+  const f = await fixture(t, { scripts: true });
+  const bundle = require('../src/bundle');
+  const config = { ...DEFAULTS, policy: 'allow-review' };
+  const directory = path.join(f.root, 'bundle');
+  await fs.mkdir(path.join(directory, 'archives'), { recursive: true });
+  const dependencies = [];
+  for (const [name, archive] of f.archives) {
+    const entry = f.lock.packages[`node_modules/${name}`];
+    const scan = await f.guard(`npm:${name}@1.0.0`, { config, keepStaging: true,
+      quarantineRoot: path.join(f.root, 'approved'), artifact: { integrity: entry.integrity } });
+    assert.equal(scan.decision, 'allow');
+    const digest = scan.approval.artifactSha256;
+    await fs.copyFile(archive, path.join(directory, 'archives', digest + '.tgz'));
+    dependencies.push({ location: `node_modules/${name}`, name, version: '1.0.0',
+      resolved: entry.resolved, integrity: entry.integrity, archiveSha256: digest, approval: scan.approval });
+  }
+  const now = Date.now(), issuedAt = new Date(now - 1000).toISOString();
+  const validUntil = new Date(now + 3600000).toISOString();
+  const policy = { schemaVersion: 1, version: 'audit-await-fixture', issuedAt, validUntil,
+    allowedRegistries: ['https://registry.npmjs.org'], scannerBuilds: [artifact.BUILD_ID],
+    deniedNames: [], revokedArtifacts: [], approvalMaxAgeSeconds: 86400, scannerConfig: config };
+  const policyFile = path.join(f.root, 'policy.json'), trustFile = path.join(f.root, 'trust.json');
+  await fs.writeFile(policyFile, JSON.stringify(policy));
+  const checkedPolicy = await bundle.policyAt(policyFile);
+  const key = crypto.generateKeyPairSync('ed25519');
+  const trust = { schemaVersion: 1, issuedAt, validUntil, revokedBundles: [], signers: { fixture: {
+    status: 'active', issuedAt, validUntil, publicKey: key.publicKey.export({ type: 'spki', format: 'pem' }) } } };
+  await fs.writeFile(trustFile, JSON.stringify(trust));
+  const input = await bundle.inputs(f.project, checkedPolicy);
+  const expiresAt = Date.now() + bundleLifetimeMs;
+  const envelope = bundle.signed({ schemaVersion: 1, issuedAt, validUntil: new Date(expiresAt).toISOString(),
+    manifestSha256: input.manifestSha256, lockfileSha256: input.lockfileSha256,
+    policySha256: checkedPolicy.contentSha256, policyVersion: policy.version,
+    scannerBuildId: artifact.BUILD_ID, dependencies }, 'fixture', key.privateKey);
+  await fs.writeFile(path.join(directory, 'manifest.json'), JSON.stringify(envelope));
+  await fs.mkdir(path.join(f.project, 'node_modules'));
+  await fs.writeFile(path.join(f.project, 'node_modules', 'previous-install'), 'keep previous bytes');
+  return { ...f, bundle, policy, trust, expiresAt,
+    options: { project: f.project, bundle: directory, policy: policyFile, trust: trustFile } };
+}
+async function previousInstallIntact(f) {
+  assert.deepEqual(await fs.readdir(path.join(f.project, 'node_modules')), ['previous-install']);
+  assert.equal(await fs.readFile(path.join(f.project, 'node_modules', 'previous-install'), 'utf8'), 'keep previous bytes');
+  assert.ok(!(await fs.readdir(f.project)).some(n => n === '.pkgxray-install.lock' ||
+    n.startsWith('.pkgxray-install-') || n.startsWith('.pkgxray-previous-node_modules-')));
+}
+
+test('bundle install rechecks authority, raw project inputs and staged bytes after the awaited audit', async t => {
+  const mutations = [
+    ['policy', { reason: 'POLICY_MISMATCH' }, async f => {
+      f.policy.deniedNames.push('demo'); await fs.writeFile(f.options.policy, JSON.stringify(f.policy));
+    }],
+    ['signer', { reason: 'SIGNER_REVOKED' }, async f => {
+      f.trust.signers.fixture.status = 'revoked'; await fs.writeFile(f.options.trust, JSON.stringify(f.trust));
+    }],
+    ['manifest', { reason: 'PROJECT_MANIFEST_MISMATCH' }, async f => {
+      const file = path.join(f.project, 'package.json'); const m = JSON.parse(await fs.readFile(file));
+      m.description = 'changed during audit'; await fs.writeFile(file, JSON.stringify(m));
+    }],
+    ['raw lock', { reason: 'LOCKFILE_MISMATCH' }, f => fs.appendFile(path.join(f.project, 'package-lock.json'), ' ')],
+    ['staged bytes', /Unapproved installed bytes/, async f => {
+      const work = (await fs.readdir(f.project)).find(n => n.startsWith('.pkgxray-install-'));
+      assert.ok(work); await fs.writeFile(path.join(f.project, work, 'project/node_modules/demo/index.js'), 'changed during audit');
+    }]
+  ];
+  for (const [name, expected, mutate] of mutations) await t.test(name, async sub => {
+    const f = await signedInstallFixture(sub); const events = []; let calls = 0;
+    await assert.rejects(f.bundle.install({ ...f.options, onDecision: async event => {
+      events.push(event.reason);
+      if (event.reason === 'INSTALL_AUTHORIZED') { calls++; await mutate(f); }
+    } }), expected);
+    assert.equal(calls, 1); assert.ok(!events.includes('INSTALL_APPROVED'));
+    await previousInstallIntact(f);
+  });
+});
+
+test('verify rechecks signer revocation after its last awaited artifact audit', async t => {
+  const f = await signedInstallFixture(t); let calls = 0;
+  await assert.rejects(f.bundle.verify({ ...f.options, onDecision: async event => {
+    assert.equal(event.reason, 'ARTIFACT_VERIFIED');
+    if (++calls === 2) { f.trust.signers.fixture.status = 'revoked'; await fs.writeFile(f.options.trust, JSON.stringify(f.trust)); }
+  } }), { reason: 'SIGNER_REVOKED' });
+  assert.equal(calls, 2); await previousInstallIntact(f);
+});
+
+test('verify rechecks genuine wall-clock bundle expiry across the audit await', async t => {
+  const f = await signedInstallFixture(t, { bundleLifetimeMs: 5000 }); let calls = 0;
+  await assert.rejects(f.bundle.verify({ ...f.options, onDecision: async () => {
+    if (++calls === 1) {
+      const remaining = f.expiresAt - Date.now(); assert.ok(remaining > 0 && remaining <= 5000);
+      await new Promise(resolve => setTimeout(resolve, remaining + 10));
+      assert.ok(Date.now() >= f.expiresAt);
+    }
+  } }), { reason: 'BUNDLE_EXPIRED' });
+  assert.equal(calls, 2); await previousInstallIntact(f);
+});
+
+test('unchanged awaited audits permit installation without extra callbacks or lifecycle scripts', async t => {
+  const f = await signedInstallFixture(t); const events = [];
+  const result = await f.bundle.install({ ...f.options, onDecision: async event => {
+    await Promise.resolve(); events.push(event.reason);
+  } });
+  assert.equal(result.reason, 'INSTALL_APPROVED'); assert.equal(result.installed, 2);
+  assert.deepEqual(events, ['ARTIFACT_VERIFIED', 'ARTIFACT_VERIFIED', 'ARTIFACT_VERIFIED', 'ARTIFACT_VERIFIED', 'INSTALL_AUTHORIZED']);
+  for (const name of ['demo', 'transitive']) await assert.rejects(fs.stat(path.join(f.project, 'node_modules', name, 'SCRIPT-RAN')), { code: 'ENOENT' });
+  assert.ok(!(await fs.readdir(f.project)).some(n => n.startsWith('.pkgxray-install-')));
+});
+
+test('a throwing final audit preserves the prior install and cleans its transaction', async t => {
+  const f = await signedInstallFixture(t);
+  await assert.rejects(f.bundle.install({ ...f.options, onDecision: async event => {
+    if (event.reason === 'INSTALL_AUTHORIZED') throw new Error('audit unavailable');
+  } }), /audit unavailable/);
+  await previousInstallIntact(f);
+});
+
+test('direct installer rechecks its tree, raw lock and project policy after beforePromote', async t => {
+  for (const kind of ['tree', 'lock', 'config']) await t.test(kind, async sub => {
+    const f = await fixture(sub); await fs.mkdir(path.join(f.project, 'node_modules'));
+    await fs.writeFile(path.join(f.project, 'node_modules', 'previous-install'), 'keep previous bytes');
+    await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, beforePromote: async () => {
+      if (kind === 'tree') {
+        const work = (await fs.readdir(f.project)).find(n => n.startsWith('.pkgxray-install-'));
+        await fs.writeFile(path.join(f.project, work, 'project/node_modules/demo/index.js'), 'late mutation');
+      } else if (kind === 'lock') await fs.appendFile(path.join(f.project, 'package-lock.json'), ' ');
+      else await fs.writeFile(path.join(f.project, '.pkgxray.json'), JSON.stringify({ schemaVersion: 1, typosquat: true }));
+    } }), kind === 'tree' ? /Unapproved installed bytes/ : /changed during installation/);
+    await previousInstallIntact(f);
+  });
+});
+
+test('direct installer freezes an invoked beforePromote callback before it clears itself', async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, 'node_modules'));
+  await fs.writeFile(path.join(f.project, 'node_modules', 'previous-install'), 'keep previous bytes');
+  const deps = { guard: f.guard, beforePromote: async function () {
+    assert.equal(this, deps, 'the trusted callback keeps its API receiver');
+    this.beforePromote = undefined;
+    const work = (await fs.readdir(f.project)).find(n => n.startsWith('.pkgxray-install-'));
+    await fs.writeFile(path.join(f.project, work, 'project/node_modules/transitive/index.js'), 'late mutation');
+  } };
+  await assert.rejects(installProject(f.project, { config: DEFAULTS }, deps), /Unapproved installed bytes/);
+  await previousInstallIntact(f);
+});

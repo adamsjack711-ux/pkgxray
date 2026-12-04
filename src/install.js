@@ -371,13 +371,21 @@ async function installProject(project = ".", options = {}, deps = {}) {
     await fs.mkdir(path.join(stage, "node_modules"), { recursive: true });
     // This tightening is supplied by the trusted bundle caller, never project
     // config or npm flags. The ordinary installer retains optional semantics.
-    const checked = await verifyInstalled(stage, packages, { requireCompleteTree: deps.requireCompleteTree === true });
-    if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
-        !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
-    if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");
+    async function verifyPromotionInputs() {
+      const checked = await verifyInstalled(stage, packages, { requireCompleteTree: deps.requireCompleteTree === true });
+      if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
+          !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
+      if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");
+      return checked;
+    }
+    let checked = await verifyPromotionInputs();
     // A trusted caller may revalidate independently managed trust/policy and
     // durable audit availability immediately before promotion.
-    await deps.beforePromote?.();
+    const beforePromote = deps.beforePromote;
+    if (beforePromote != null) {
+      await Reflect.apply(beforePromote, deps, []);
+      checked = await verifyPromotionInputs();
+    }
     // npm's hidden lock contains temporary file URLs that will no longer exist.
     await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
     const receipt = { schemaVersion: 1, command: "install", manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes),

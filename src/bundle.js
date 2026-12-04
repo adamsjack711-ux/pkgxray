@@ -304,7 +304,7 @@ function assertCompositionBinding(input, body) {
   const tuples = rows => rows.map(p => [p.location,p.name,p.version,p.resolved,p.integrity]).sort();
   if (!Array.isArray(body.dependencies) || canonical(tuples(body.dependencies)) !== canonical(tuples(input.composition.proof.registry))) fail('DEPENDENCY_SET_MISMATCH');
 }
-async function verify(options) {
+async function verifyCurrent(options) {
   const manifestBytes = await regular(path.join(options.bundle, "manifest.json"), "BUNDLE_MISSING");
   const envelope = JSON.parse(manifestBytes);
   const bundleSha256 = bundleIdentity(envelope);
@@ -352,10 +352,26 @@ async function verify(options) {
     let verified;
     try { verified = await artifact.verifyFile(file, d.integrity); } catch { fail("ARCHIVE_DIGEST_MISMATCH"); }
     if (verified.sha256 !== d.archiveSha256) fail("ARCHIVE_DIGEST_MISMATCH");
-    await options.onDecision?.({ decision: "allow", reason: "ARTIFACT_VERIFIED", artifactSha256: d.archiveSha256 });
     } catch (e) { e.artifactDigest = d.archiveSha256; throw e; }
   }
+  // Archive I/O can cross a validity boundary even without an audit callback.
+  fresh(trust, "TRUST_STALE"); fresh(signer, "SIGNER_REVOKED");
+  fresh(body, "BUNDLE_EXPIRED"); fresh(policy, "POLICY_STALE");
+  for (const d of body.dependencies) approvalCheck(d, policy, body.scannerBuildId);
   return { reason: "VERIFY_APPROVED", inputSha256: input.lockfileSha256, bundleSha256, bundleFileSha256: hash(manifestBytes), body, policy };
+}
+async function verify(options) {
+  const checked = await verifyCurrent(options);
+  if (!options.onDecision) return checked;
+  for (const d of checked.body.dependencies) {
+    try { await options.onDecision({ decision: "allow", reason: "ARTIFACT_VERIFIED", artifactSha256: d.archiveSha256 }); }
+    catch (e) { e.artifactDigest = d.archiveSha256; throw e; }
+  }
+  // The operator's audit callback is awaited code. Its return does not preserve
+  // the policy, trust, inputs, bytes or clock that authorized the earlier check.
+  const current = await verifyCurrent(options);
+  if (current.bundleFileSha256 !== checked.bundleFileSha256) fail("BUNDLE_CHANGED");
+  return current;
 }
 async function stageComposition(options, detailed = false) {
   const checked = await verify(options);
@@ -406,6 +422,8 @@ async function install(options) {
     beforePromote: async () => {
       const current = await verify(options);
       await options.onDecision?.({ decision: "allow", reason: "INSTALL_AUTHORIZED", artifactSha256: current.bundleSha256, inputSha256: current.inputSha256 });
+      const final = await verifyCurrent(options);
+      if (final.bundleFileSha256 !== checked.bundleFileSha256) fail("BUNDLE_CHANGED");
     },
     guard: async (ref, opts) => {
       const d = checked.body.dependencies.find(p => ref === `npm:${p.name}@${p.version}` && p.integrity === opts.artifact.integrity && p.resolved === opts.artifact.resolved);
