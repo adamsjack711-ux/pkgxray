@@ -1,0 +1,15 @@
+# Three original workflows: frozen evaluation and coverage gap
+
+A fresh source-only AI adjudicator sealed labels for all three exact original workflow files before the fixed SDK evaluator ran. The original source/proof, candidate and label pins matched before and after. **Three selected, three valid results, zero errors, zero not-run: REVIEW 3, BLOCK 0, SAFE 0.** Git proof and exact original capture passed for all three files (92,776 bytes). No denied external attempt, target execution, compiler, installation or live Jev occurred.
+
+The candidate remained frozen at `73656012e60643163a165fcee72db68b636d95a3`, build `00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b`. Labels were raw-hashed, not decoded, until all three SDK runs had valid terminal receipts. Only then did a separate contract permit label unsealing and comparison. Full SDK results, source, identities, per-case outcomes and labels remain private.
+
+## Independent labels and actual coverage
+
+The independent model described credential-related outbound requests in the three selected outer sources. It retained **unknown whole-program maliciousness in all three**, no expected scanner verdict and unresolved execution/exfiltration. It did not decode embedded stages or fetch remote programs; it is not a human security audit. The 28 source-relationship annotations were 13 present, nine absent, three unresolved and three not applicable. All **49 citation byte identities and LF line bounds** matched original files; that mechanical check does not establish semantic correctness of the judgments. Absence is limited to selected outer source, never repository safety.
+
+The scanner did **not** produce a connected workflow credential-flow fact. Its existing workflow request graph returned three analyzed records but stopped at `unsupported-event` in all three: **zero jobs, steps or matched chains**. The shell-stage reader read zero signal files, and the Action runtime input-flow reader had zero roots/facts with three capture gaps. These are distinct scoped readers, not full workflow execution analysis.
+
+Actual findings were three incomplete-source holds, two unpinned references, one OIDC permission request and one write permission request, all medium. Those REVIEW outcomes and incidental reference/permission findings are **not credential-flow detections, true positives, recall or accuracy**. The evidence identifies a substantive workflow behavior gap for future development. A later implementation cannot relabel these cases as an untouched test or transfer this frozen result to a new build.
+
+The research denominator remains five, including two raw-commit-unverified not-run leads. Prior report-code exposure is explicit, and no strict source-unseen operator or established independent-family claim is made. These cases are permanently exposed after this stage. [Aggregate](aggregate.json) binds private stage receipts and fixed counters without individual identities or per-case results. Historical snapshots remain unchanged. Actions and Cargo remain **7/10**.

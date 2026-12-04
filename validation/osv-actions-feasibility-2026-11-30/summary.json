@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "assessmentType": "read-only-external-advisory-query-feasibility",
+  "runtimeChanges": false,
+  "featureImplemented": false,
+  "sourceContentReturned": false,
+  "targetCodeExecuted": false,
+  "jevRequested": false,
+  "tagOrGitResolutionPerformedLocally": false,
+  "authenticatedRequests": false,
+  "startedAt": "2026-11-30T00:32:35.597Z",
+  "completedAt": "2026-11-30T00:35:57.424Z",
+  "directGetRecords": 2,
+  "postQueries": 22,
+  "outcomes": {
+    "http200": 24,
+    "httpErrors": 0,
+    "unavailable": 0,
+    "notRun": 0,
+    "paginationPresent": 0
+  },
+  "bounds": {
+    "maxResponseBytes": 1048576,
+    "recordGetTimeoutMs": 12000,
+    "queryGroups": [
+      {
+        "selected": 12,
+        "perRequestTimeoutMs": 12000,
+        "overallMs": 45000
+      },
+      {
+        "selected": 6,
+        "perRequestTimeoutMs": 8000,
+        "overallMs": 20000
+      },
+      {
+        "selected": 4,
+        "perRequestTimeoutMs": 8000,
+        "overallMs": 20000
+      }
+    ],
+    "retries": 0
+  },
+  "advisoryMetadata": [
+    {
+      "id": "GHSA-qmg3-hpqr-gqvc",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-qmg3-hpqr-gqvc",
+      "httpStatus": 200,
+      "bodySha256": "63cd9661b6217bc28fa874feb1d42450ad67b8a17083b22dc5b5f8eeda33f583",
+      "recordId": "GHSA-qmg3-hpqr-gqvc",
+      "aliases": [
+        "CVE-2025-30154"
+      ],
+      "published": "2025-03-19T15:19:12Z",
+      "modified": "2025-10-22T19:29:23Z",
+      "withdrawn": null,
+      "affected": [
+        {
+          "package": {
+            "name": "reviewdog/action-setup",
+            "ecosystem": "GitHub Actions"
+          },
+          "versions": [
+            "1"
+          ],
+          "database_specific": {
+            "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/03/GHSA-qmg3-hpqr-gqvc/GHSA-qmg3-hpqr-gqvc.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mrrh-fwg8-r2c3",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-mrrh-fwg8-r2c3",
+      "httpStatus": 200,
+      "bodySha256": "2eba575f469e788383868d1332dea349377a77036a0b36e30ad26b5c6ada4de7",
+      "recordId": "GHSA-mrrh-fwg8-r2c3",
+      "aliases": [
+        "CVE-2025-30066"
+      ],
+      "published": "2025-03-15T06:30:34Z",
+      "modified": "2025-10-22T19:29:00Z",
+      "withdrawn": null,
+      "affected": [
+        {
+          "package": {
+            "name": "tj-actions/changed-files",
+            "ecosystem": "GitHub Actions"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "46.0.1"
+                }
+              ]
+            }
+          ],
+          "database_specific": {
+            "last_known_affected_version_range": "<= 45.0.7",
+            "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2025/03/GHSA-mrrh-fwg8-r2c3/GHSA-mrrh-fwg8-r2c3.json"
+          }
+        }
+      ]
+    }
+  ],
+  "aggregatedProbes": {
+    "reportedIncidentCommits": {
+      "distinctDeclaredCommits": 2,
+      "queries": 8,
+      "nonemptyMatches": 0,
+      "emptyResponses": 8,
+      "includesShaAsVersionExploratoryProbes": true,
+      "interpretation": "No-known-match response; not an authoritative safe result or absence of compromise."
+    },
+    "githubActionsPackageVersionQueries": {
+      "queries": 8,
+      "nonemptyMatches": 2,
+      "emptyResponses": 6,
+      "interpretation": "Some explicit version-list matching worked; ECOSYSTEM-range inputs did not yield corresponding matches in this small probe. No general mapping claim."
+    },
+    "packageCatalogQueries": {
+      "queries": 1,
+      "nonemptyMatches": 1,
+      "interpretation": "Catalog association only; no exact-ref applicability."
+    },
+    "gitRepositoryTagQueries": {
+      "queries": 2,
+      "nonemptyMatches": 2,
+      "interpretation": "Documented OSV route, exploratory for mapping Action refs. A tag described as fixed by the GHSA also returned its CVE alias; applicability was not adjudicated."
+    },
+    "structuredGitRangeBoundaryCommitQueries": {
+      "queries": 2,
+      "nonemptyMatches": 1,
+      "emptyResponses": 1,
+      "interpretation": "Generic commit matching can work for indexed GIT ranges; it did not map the known incident commits tested above."
+    },
+    "reportedFixShaAsVersionProbe": {
+      "queries": 1,
+      "emptyResponses": 1,
+      "interpretation": "Exploratory representation only; no benignity or version mapping claim."
+    }
+  },
+  "convertedGitRecordObservation": {
+    "id": "CVE-2025-30066",
+    "aliases": [
+      "GHSA-mrrh-fwg8-r2c3"
+    ],
+    "affectedGitRepos": [
+      "https://github.com/tj-actions/changed-files"
+    ],
+    "enumeratedVersionCount": 326,
+    "independentlyAdjudicated": false
+  },
+  "recommendation": "Do not implement exact workflow-SHA clearance or current-artifact-compromise attribution from these probes. Preserve queried/no-known-match/unavailable separately; keep semantic REVIEW holds.",
+  "privateEvidenceSha256": {
+    "records-summary.json": "640d29bf2d5eee7bd7107e3950eb9ddbc46a8a2dbe5b380271d1cd6834e5bd8a",
+    "query-selection.json": "f878f0f0c1cae3bdd16848721508c7df4ebdb0afc11794e2a347242f6c0ea7fb",
+    "query-results.json": "ae78827f4add5955264617687fa6efa194f99a072d19191c1c7da1006dab44e8",
+    "variant-query-results.json": "661393b9545a4ef0bd6a10a294fdd5323b09831ee9abd8a36c9205d2f4530033",
+    "git-boundary-query-results.json": "835d9efe7793f7e59a90aecef7d586aed014422d3427a2cfa66febd0e20553fb",
+    "git-boundary-query-selection.json": "d0592805cf625a19dc2a7a889b962a23dab98db57f535731db9baf14258f6e78"
+  },
+  "queryTransportHelperSha256": "fa75c432994fad481fbb6ac6cdb0cb86f2ebfea5332e088cc89d7103dd2f7ea7",
+  "primaryDocumentation": [
+    "https://google.github.io/osv.dev/post-v1-query/",
+    "https://google.github.io/osv.dev/data/",
+    "https://ossf.github.io/osv-schema/",
+    "https://github.com/advisories/GHSA-qmg3-hpqr-gqvc",
+    "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3"
+  ]
+}

@@ -1,0 +1,9 @@
+# Unpublished 1.6.0 local release gates
+
+The current integration checkout retains the reviewed 1.6.0 candidate runtime. The 88-case calibration, 180 correlated adversarial and 20 previously inspected former-holdout synthetic regression gates passed with zero configured misses/false blocks. These are engineering fixtures, not independent malware-detection accuracy or new empirical cases.
+
+Documentation passed **10 tests with one optional online skip**. Website validation passed for eight HTML pages and four historical runs, without generated-file changes or deployment. Offline `npm pack --dry-run --ignore-scripts` matched the actual archive's 208-file listing. **All 208 regular archive files matched the frozen candidate source bytes**, with zero mismatches or unexpected paths under the declared package allowlist and npm automatic package metadata. No private validation data or labels were packaged.
+
+The exact retained archive passed `verify-release.js archive`: SHA-256 matched, the OSV check completed cleanly, and only the scanner's intentionally disabled self-source scan was permitted. This does not authenticate npm provenance, a GitHub tag or a publisher and does not authorize installation or publication. Synthetic inspected source was never executed, and no live Jev was used in these gates.
+
+[Aggregate](aggregate.json) records source/build/archive identity, fixed counters and private receipt hashes. The protected workflow dry-run/transfer, complete platform matrix, reviewed signed publication, downloaded registry bytes/provenance/signature, final-candidate operator update/rollback and independent empirical adequacy remain pending. The earlier full-suite and packed-runtime checkpoints remain separate snapshots. Published install commands stay at 1.5.3. Actions and Cargo remain **7/10**.

@@ -19,6 +19,7 @@ function printUsage() {
       "Usage: pkgxray <command> [options]",
       "",
       "Common commands — vet before you install or connect:",
+      "  pkgxray scan <actions|skills|rust-go|vsix> <local-path> [--jev-review-dry-run] # experimental",
       "  pkgxray guard npm:<name>@<version> --archive <file.tgz> --integrity <SRI> [--receipt-only]",
       "  pkgxray guard <npm-package|npm:name@version|github:owner/repo[#ref]|./path> [--promote-to dir] [--no-source-scan] [--deps] [--typosquat]",
       "                     # vet a package before install (static; no package code runs).",
@@ -48,6 +49,7 @@ function printUsage() {
       "  Add --jev-review to guard or evidence scans for optional hosted advisory text classification.",
       "  --jev-gate opts into live Jev review before approval: high scores or failures require REVIEW.",
       "  Lockfile audits require --deep-all with Jev flags.",
+      "  guard pypi:name@version --pypi-artifact wheel selects one wheel (auto prefers the sdist).",
       "  --jev-review-dry-run previews the upload without sending it; live requests use TYPESAFE_API_KEY.",
       "",
       "Advanced:",
@@ -86,6 +88,10 @@ function printUsage() {
 async function main() {
   // Subcommands with their own CLIs, and the stdio MCP server, are dispatched
   // before parseArgs so none of the audit machinery runs for them.
+  if (process.argv[2] === "scan") {
+    await require("./scan-surface").main(process.argv.slice(3));
+    return;
+  }
   if (process.argv[2] === "bundle") {
     await require("./bundle").main(process.argv.slice(3));
     return;

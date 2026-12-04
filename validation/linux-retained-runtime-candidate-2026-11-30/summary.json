@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped-linux-retained-runtime-checkpoint",
+  "candidateRevision": "73656012e60643163a165fcee72db68b636d95a3",
+  "packageVersion": "1.6.0",
+  "unpublishedCandidate": true,
+  "scope": "retained-archive-upstream-packed-runtime-only",
+  "sourceBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+  "packedBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+  "archiveSHA256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+  "archiveBytes": 676034,
+  "selectedProfiles": 2,
+  "fullPackedRunner": {
+    "attempted": 0,
+    "results": 0,
+    "errors": 0,
+    "notRun": 2,
+    "preflightBlocked": 2,
+    "reason": "missing-git-in-cached-images"
+  },
+  "supplementary": {
+    "attempted": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "profiles": [
+    {
+      "imageId": "sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392",
+      "node": "v22.23.3",
+      "platform": "linux",
+      "architecture": "arm64",
+      "fullPackedRunner": {
+        "status": "notrun",
+        "reason": "missing-git",
+        "gitSubstituted": false
+      },
+      "supplementary": {
+        "status": "passed",
+        "archiveHashVerified": true,
+        "sourceAndPackedBuildMatch": true,
+        "modularFilesMatched": 27,
+        "compose": "review-without-installation-approval",
+        "bundle": "help-ranges-and-missing-bundle-refusal",
+        "mcpLaunchers": 2,
+        "inertMcpVerdicts": [
+          "safe",
+          "block"
+        ]
+      },
+      "exitCode": 0,
+      "directChildClosed": true,
+      "containerCleanupConfirmed": true
+    },
+    {
+      "imageId": "sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20",
+      "node": "v24.21.0",
+      "platform": "linux",
+      "architecture": "arm64",
+      "fullPackedRunner": {
+        "status": "notrun",
+        "reason": "missing-git",
+        "gitSubstituted": false
+      },
+      "supplementary": {
+        "status": "passed",
+        "archiveHashVerified": true,
+        "sourceAndPackedBuildMatch": true,
+        "modularFilesMatched": 27,
+        "compose": "review-without-installation-approval",
+        "bundle": "help-ranges-and-missing-bundle-refusal",
+        "mcpLaunchers": 2,
+        "inertMcpVerdicts": [
+          "safe",
+          "block"
+        ]
+      },
+      "exitCode": 0,
+      "directChildClosed": true,
+      "containerCleanupConfirmed": true
+    }
+  ],
+  "boundaries": {
+    "pullAllowed": false,
+    "imagesDownloaded": 0,
+    "gitInstalled": false,
+    "gitSubstituted": false,
+    "donorToolsUsed": false,
+    "networkAllowed": false,
+    "sourceReadOnly": true,
+    "archiveReadOnly": true,
+    "containerRootReadOnly": true,
+    "capabilitiesDropped": "all",
+    "noNewPrivileges": true,
+    "cpuLimit": 2,
+    "memoryBytes": 1073741824,
+    "pidLimit": 256,
+    "tmpfsBytes": 268435456,
+    "hostDeadlineMs": 120000,
+    "boundedCleanupMs": 10000,
+    "installs": false,
+    "liveJev": false,
+    "externalCaseCalls": false,
+    "targetCodeExecution": false,
+    "fullCliSdkMatrixExecuted": false,
+    "artifactAcquisitionSdkTested": false,
+    "published": false
+  },
+  "platformUniversalClaim": false,
+  "empiricalEvidenceTransferred": false,
+  "maturityScoreChanged": false,
+  "accuracyClaim": false,
+  "limitations": [
+    "Both full packed-runner profiles remain not run because the cached images lack Git. Supplementary results are not substituted for the 30-module/23-CLI/SDK matrix.",
+    "Only retained archive extraction/hash/build/modular parity and the upstream Compose/bundle/MCP runtime checker were exercised inside these Linux containers.",
+    "No Cargo/Go/pinned-Action acquisition SDK, full test suite, live Jev, actual original case or installation was exercised inside these images.",
+    "Observed Linux arm64 containers on the existing local Docker daemon are not bare-metal, x86, Windows or universal Node/OS certification.",
+    "Image IDs bind the cached images used; no image download or new publisher/signature authentication was performed.",
+    "A container/resource boundary and fixture pass grant no installation, release, detection accuracy or maturity-point increase."
+  ]
+}

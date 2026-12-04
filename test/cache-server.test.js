@@ -780,11 +780,18 @@ for (const warm of [false, true]) {
     const payload = Buffer.alloc(16 * 1024 * 1024);
     const upstream = await startFakeUpstream({ __default: (_req, res) => res.end(payload) });
     const cacheDir = await makeTempDir('delivery-deadline');
+    if (warm) {
+      // Seed the HIT state without downloading a large warmup response through
+      // the same short deadline that this paused-client delivery test exercises.
+      const directory = path.join(cacheDir, 'github/tarballs/delivery/repo');
+      const refHash = crypto.createHash('sha256').update('main').digest('hex');
+      await fsp.mkdir(directory, { recursive: true });
+      await fsp.writeFile(path.join(directory, `${refHash}.tgz`), payload, { flag: 'wx', mode: 0o600 });
+    }
     const { server, address } = await start({ allowPrivateUpstream: true, port: 0, host: '127.0.0.1', cacheDir,
       upstreamGithubApi: upstream.url, upstreamCodeload: upstream.url, upstreamTarballTimeoutMs: 300, maxCacheBytes: 0 });
     t.after(async () => { await new Promise(r => server.close(r)); await upstream.close(); await fsp.rm(cacheDir, { recursive: true, force: true }); });
     const url = `http://127.0.0.1:${address.port}/github/tarball/delivery/repo/main`;
-    if (warm) assert.equal((await getBuffer(url)).statusCode, 200);
     let response, completion;
     const request = http.get(url, { agent: false }, incoming => {
       response = incoming;
@@ -802,6 +809,7 @@ for (const warm of [false, true]) {
     response.resume();
     await assert.rejects(completion, /aborted|reset|closed/i);
     assert.equal((await getJson(`http://127.0.0.1:${address.port}/healthz`)).statusCode, 200);
+    if (warm) assert.equal(upstream.counts.size, 0);
   });
 }
 

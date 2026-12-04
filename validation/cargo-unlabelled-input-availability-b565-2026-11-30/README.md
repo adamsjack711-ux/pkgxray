@@ -1,0 +1,11 @@
+# Cargo unlabelled input availability checkpoint
+
+Primary registry metadata supplied 13 exact-version whole-archive checksum anchors for one incident-associated lead. A separate protocol selected two anchors by observed version order, without assuming publish times, exact-version malice or independent families. Four additional metadata GETs verified the complete unsigned commit, three trees and index-blob path. This proves the metadata identity chain, not publisher authentication or source intent.
+
+The one canonical acquisition cohort is closed and failed for input availability. Its two fixed GETs each returned a complete HTTP 404 response with a retained 329-byte entity. Zero original archives matched the expected whole checksums. There were no unknown requests, retries, redirects or fallback requests. No archive/source was parsed, no preparation authority was created, and zero originals were prepared, judged or scanned. Both SDK cases remain not run; the two input-availability errors are not detector errors, benign negatives or detection results.
+
+The independent actual review matched the retained worker/capture receipts, current opaque hashes and reconstructed 1,560-file pin set. All children were recorded closed with their owned groups absent, and the controller reported passing before/after integrity checks. Historical continuity and group observations remain controller evidence; current-byte readback does not recreate past execution.
+
+A separate six-operation metadata search found no established public byte-identical whole-archive copy. Two retention/source-archive references remain unverified metadata leads. Neither those references nor report quotations may substitute for the original archive. The two canonical 404s do not establish global unavailability. The earlier seven-original availability denominator remains unchanged, and these two unlabelled leads are not replacements.
+
+Only aggregate counts, the own-scanner freeze and private evidence seals are public. Original identities, versions, routes, checksums, case maps, raw entities and reports remain private. Report quotations were exposed to operators; there is no untouched-operator claim. No source intent, independent family, accuracy, installation or release approval is claimed. The last formal Actions and Cargo scores remain 7/10; the score pointer is unchanged.

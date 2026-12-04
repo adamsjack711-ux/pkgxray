@@ -5,33 +5,26 @@ name: release
 # supply-chain guard. A security tool that can't prove its own supply chain has
 # no business vetting anyone else's.
 #
-# Trigger: publishing a GitHub Release (tag like v1.0.3). Also runnable via
-# workflow_dispatch with dry_run=true to exercise everything except the publish.
+# Trigger: publishing a GitHub Release (tag like v1.0.3). Manual
+# workflow_dispatch is validation-only; dry_run=false is rejected.
+# PR validation has its own entrypoint so this publishing workflow can stay held.
 #
 # Why the self-guard uses --no-source-scan: pkgxray's source *is* a catalogue of
 # attack signatures (injection phrases, `http://1.2.3.4`, `pastebin.com`, bidi
 # test characters live in the detector definitions), so a static source scan of
 # the scanner necessarily flags itself. That layer is instead exercised, against
-# controlled inputs, by `node --test` and `node benchmark/run.js` above. The
+# controlled inputs in the shared validation workflow. The
 # self-guard requires a completed clean OSV check. Post-publish verification
 # also binds the published archive to the exact validated digest. This does
 # not cryptographically verify npm provenance or prove source parity.
 
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/release.yml"
-      - "scripts/verify-release.js"
-      - "scripts/check-packed-runtime.js"
-      - "test/release-checks.test.js"
-      - "package.json"
-      - "server.json"
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Run every gate but skip npm publish"
+        description: "Must remain true: manual runs validate only and cannot publish"
         type: boolean
         default: true
 
@@ -42,74 +35,18 @@ jobs:
   validate:
     # Action-only releases use their own tags and do not republish the npm CLI.
     if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'action-')
-    runs-on: ubuntu-latest
-    outputs:
-      archive-sha256: ${{ steps.digest.outputs.sha256 }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: "22"
-      - name: Tests
-        run: |
-          npm run lint
-          npm test
-      - name: Documentation and website checks
-        run: |
-          npm run test:docs
-          npm run validate:website
-      - name: Calibration and adversarial regression gates
-        run: |
-          node benchmark/run.js
-          node benchmark/adversarial/run.js --check-baseline
-          node benchmark/adversarial/run.js --holdout --check-baseline
-      - name: Pack without lifecycle scripts
-        run: |
-          mkdir -p .pack
-          npm pack --ignore-scripts --pack-destination .pack
-          mv .pack/pkgxray-*.tgz .pack/package.tgz
-      - name: Self-guard (supply-chain layer)
-        run: node scripts/verify-release.js archive .pack/package.tgz
-      - name: Exercise the packed CLI, Compose and MCP launchers
-        run: |
-          candidate_unpack_dir="$(mktemp -d)"
-          trap 'rm -rf "$candidate_unpack_dir"' EXIT
-          tar -xzf .pack/package.tgz -C "$candidate_unpack_dir"
-          node scripts/check-packed-runtime.js "$candidate_unpack_dir/package"
-      - name: Record checked archive digest
-        id: digest
-        run: |
-          digest="$(sha256sum .pack/package.tgz | cut -d ' ' -f 1)"
-          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: npm-release
-          path: .pack/package.tgz
-          if-no-files-found: error
-          retention-days: 7
-
-  verify-transfer:
-    needs: validate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: npm-release
-          path: release
-      - name: Verify artifact transfer (including dry runs)
-        env:
-          EXPECTED_SHA256: ${{ needs.validate.outputs.archive-sha256 }}
-        run: |
-          set -euo pipefail
-          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
-          printf '%s  release/package.tgz\n' "$EXPECTED_SHA256" | sha256sum --check --strict
+    uses: ./.github/workflows/release-validation.yml
+    with:
+      dry_run: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
 
   publish:
-    needs: [validate, verify-transfer]
-    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
+    needs: [validate]
+    # A protected-ref signal is necessary, not proof of signed/reviewed policy.
+    # npm-release now has required review and an exact release-tag policy.
+    # Provision the distinct publishing secret only in that protected environment.
+    if: github.event_name == 'release' && github.ref_type == 'tag' && github.ref_protected && needs.validate.outputs.publish_allowed == 'true' && needs.validate.outputs.validation_complete == 'true'
     runs-on: ubuntu-latest
+    environment: npm-release
     permissions:
       contents: read
       id-token: write
@@ -126,9 +63,13 @@ jobs:
       - name: Verify and publish the checked archive
         env:
           EXPECTED_SHA256: ${{ needs.validate.outputs.archive-sha256 }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.PKGXRAY_NPM_PUBLISH_TOKEN }}
         run: |
           set -euo pipefail
+          if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
+            echo "::error::Protected environment publishing credential is unavailable." >&2
+            exit 1
+          fi
           [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
           printf '%s  release/package.tgz\n' "$EXPECTED_SHA256" | sha256sum --check --strict
           npm publish ./release/package.tgz --ignore-scripts --provenance --access public --registry=https://registry.npmjs.org

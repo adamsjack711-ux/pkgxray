@@ -5,6 +5,111 @@ is not a benign label: heuristic BLOCK results need manual review before they
 can be classified as false positives. Labelled-fixture evaluation lives in the
 [calibration benchmark](../benchmark/). Neither is a global accuracy estimate.
 
+## Actions/Cargo maturity and candidate evidence
+
+The [current maturity pointer](current-maturity.json) remains Actions **7/10**
+and Cargo/Rust **7/10**, tied to its assessed source snapshots and unchanged
+rubric. A newer build or synthetic test does not inherit an original-case result.
+
+- [Reviewed MCP transport fix](mcp-stdin-transport-fix-2026-11-30/README.md)
+  records current **db7fc43** runtime, awaited notification writes, fatal pipe
+  error handling and safe fixture teardown. The explicit host suite passed
+  1973 tests with five skips and no failures; lint passed. Its [exact packed
+  artifact](packed-db7-current-2026-11-30/README.md) passed 31 module checks,
+  24 CLI cases and five MCP flows. Its [five-profile Linux matrix](linux-full-suite-db7-2026-11-30/README.md)
+  passed 9760 tests, with zero failures and 130 explicit skips.
+- [Current retained Linux checks](linux-retained-db7-2026-11-30/README.md)
+  passed three profiles on the same 5bbd archive; the separate [Python reader
+  supplement](linux-python-readers-supplement-db7-2026-11-30/README.md) passed
+  five selected tests. Neither relabels full-matrix skips as passes.
+- [Current local maintainer gates](db7-local-release-gates-2026-11-30/README.md)
+  preserve 78/88 exact calibration verdicts with a passing baseline gate,
+  180 exposed adversarial cases, 20 exposed former holdout cases, docs
+  10 passes/one optional skip, lint and eight website pages. These are regression
+  results, with no independent accuracy or score increase.
+- [Published-version local restoration](published-153-db7-restoration-2026-11-30/README.md)
+  verified exact published 1.5.3 → db7 candidate → published 1.5.3 on common
+  CLI/MCP/policy interfaces. Complete restored reports matched; new adapter
+  availability was absent → present → absent. This performed no system install,
+  publication or production deployment and supplies no new empirical case.
+- [Clean revised Node 20 checks](linux-mcp-stdin-db7-2026-11-30/README.md)
+  retain a safe fixture-only control, two targeted passes and 84 related passes
+  with one sandbox skip, unchanged source and confirmed cleanup.
+- [Frozen 65c Linux full matrix](linux-full-suite-65c-2026-11-30/README.md)
+  preserves the genuine Node 20 pipe failure: 9754 passes, one failure and 130
+  skips across five profiles. Its [retained artifact checks](linux-retained-65c-2026-11-30/README.md)
+  and [Python supplement](linux-python-readers-supplement-65c-2026-11-30/README.md)
+  remain separate passing checks on that older snapshot.
+- [Earlier Node 20 attempt](linux-mcp-stdin-error-45a-2026-11-30/README.md)
+  remains overall not clean despite passing tests: an untracked core was
+  discarded, and its origin remains unknown. A later fixture diagnostic does
+  not retrospectively identify it.
+- [Additional original opaque acquisition](cargo-additional-original-acquisition-2026-11-30/README.md)
+  records one separately frozen derived cache HEAD and GET, with raw original
+  bytes matching the preselected primary-report hash. Manifest verification,
+  source preparation/adjudication and scanner evaluation are separate phases.
+- [Additional original archive availability](cargo-additional-original-availability-2026-11-30/README.md)
+  retains one HTTP 404 and one deadline with unknown mirror status. No archive
+  body, source analysis, label or scanner result was acquired in that phase.
+- [Cargo materialized namespace fix](cargo-materialized-namespace-fix-2026-11-30/README.md)
+  records the later **65c64e** runtime, pre-extraction implicit-directory/depth
+  limits, scoped independent review and merged host suite (1963 passes, zero
+  failures, five skips). Its [exact packed archive](packed-cargo-namespace-65c-2026-11-30/README.md)
+  passed 31 module, 24 CLI and five MCP checks, plus a checksum-bound namespace
+  rejection requiring one listing and zero extraction/permission commands.
+- [Workflow source identity fix](actions-workflow-source-links-fix-2026-11-30/README.md)
+  records the later **82464ff** runtime, scoped independent code review and
+  merged host suite (1954 passes, zero failures, five skips). It rejects linked
+  or replaced workflows before capture/Jev handoff; earlier ae7 artifact and
+  platform results do not transfer to this changed runtime.
+- [Packed workflow source exclusion](packed-workflow-source-boundary-824-2026-11-30/README.md)
+  retains the preceding 82464ff artifact's actual SDK and fifth keyless MCP
+  boundary checks. It remains a separate snapshot from the later 65c archive.
+- [Three frozen original workflow evaluations](actions-three-frozen-workflow-evaluation-2026-11-30/README.md)
+  retain exact capture, independent source-only labels and the observed workflow
+  coverage gap, without detection-accuracy claims.
+- [Conditional workflow secret templates](workflow-secret-request-templates-2026-11-30/README.md)
+  record the later implementation, independent code review, full-suite checks,
+  exact archive retention and actual keyless MCP/Jev parity. This is a different
+  runtime, with its platform and empirical requirements still pending.
+- [Installer-compatible Linux full suite](linux-full-suite-ae7-2026-11-30/README.md)
+  records five passing profiles for source 8453/build ae7, preserving the earlier
+  npm 10.8.2 failures and all 26 skips per profile.
+- [Exact retained ae7 packed matrix](retained-ae7-packed-candidate-2026-11-30/README.md)
+  records three passing Linux profiles using the same actual 209-file archive,
+  plus host checks and keyless original-only Jev preview parity.
+- [Ae7 local release gates](ae7-local-release-gates-2026-11-30/README.md)
+  retain synthetic regression, documentation and website results for that build,
+  with setup failures separate from the corrected rerun.
+- [First verified original Cargo evaluation](cargo-first-original-frozen-evaluation-2026-11-30/README.md)
+  records one checksum-bound original archive, independently sealed source
+  labels and a valid REVIEW result. All three Rust files abstained; it is not
+  a successful behavior detection or an accuracy estimate.
+- [Known workflow development replay](actions-known-workflow-development-replay-ae7-2026-11-30/README.md)
+  records three conditional template chains in one matched file and two
+  abstentions. All three cases were previously exposed; no independent cases,
+  label comparison, accuracy estimate or maturity points were added.
+- [Exact archive release precheck](ae7-release-archive-precheck-2026-11-30/README.md)
+  records a completed clean OSV check on the retained candidate bytes, with the
+  scanner self-source check intentionally disabled. This is not publication.
+- [Ae7 packed update and restoration](ae7-packed-transition-2026-11-30/README.md)
+  records five inert cases with identical complete reports and authorization
+  after restoring the prior unpublished candidate; no production update occurred.
+- [Python-enabled Linux reader supplement](linux-python-readers-supplement-ae7-2026-11-30/README.md)
+  records five selected passing security controls and four prospectively filtered
+  tests. The earlier full-suite matrix retains all its original skips.
+- [Release reconciliation](release-reconciliation-candidate-2026-11-30/README.md)
+  and [local release gates](candidate-160-local-release-gates-2026-11-30/README.md)
+  preserve the earlier candidate's upstream security fixes and artifact checks.
+- [Linux full packed matrix](linux-full-packed-candidate-2026-11-30/README.md)
+  records three earlier-runtime passes and its 211-file versus canonical
+  208-file archive difference. It is not a test of the later workflow reader.
+- [Cargo original-source metadata follow-up](cargo-original-git-metadata-followup-2026-11-30/README.md)
+  retains unavailable or unpinned leads without source substitutions.
+
+All are scoped snapshots. Private source, identities, labels and per-case
+outcomes remain outside Git; none establishes publication or installation approval.
+
 ## Current default: dated, version-pinned utility cohort
 
 The [2026-11-30 UTC snapshot](cohorts/npm-utility-popularity-2026-11-30/README.md)

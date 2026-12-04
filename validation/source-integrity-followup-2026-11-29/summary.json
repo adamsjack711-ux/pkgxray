@@ -1,0 +1,72 @@
+{
+  "schema": "pkgxray-source-integrity-checkpoint-v1",
+  "sourceRevision": "bd2ecdb9216efa7ab00b336d1c4dcd5f50a487cc",
+  "sourceBuildId": "3664741e78fdf9ba225a77a72dc95383e95824c505f2a6d62251b6690e30db1f",
+  "fullSuite": {
+    "total": 1514,
+    "passed": 1509,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lint": "passed",
+  "benchmark": {
+    "cases": 88,
+    "passed": true
+  },
+  "adversarial": {
+    "syntheticCases": 180,
+    "families": 30,
+    "misses": 0,
+    "falseBlocks": 0,
+    "review": 67,
+    "block": 35,
+    "clear": 78
+  },
+  "formerHoldout": {
+    "syntheticCases": 20,
+    "families": 10,
+    "misses": 0,
+    "falseBlocks": 0,
+    "review": 10,
+    "block": 0,
+    "clear": 10,
+    "independentHoldout": false
+  },
+  "packed": {
+    "passed": true,
+    "runtimeModules": 16,
+    "cliCases": 10,
+    "mcpJevPreview": true,
+    "liveJevDenied": true
+  },
+  "logReceipts": {
+    "fullSuite": {
+      "sha256": "6f522937b2009f7a40d98a5b52f193806c3ad27b36a68962b7f042d4db58d778"
+    },
+    "lint": {
+      "sha256": "093159b3fb6aa834b1473bd91c9f10a85da08060568f455be4547f0cf67857d4"
+    },
+    "benchmark": {
+      "sha256": "2bcdd168af7fea1840c6813bc7ade16d2721d52b9d36fb8081e583e26048ed2b"
+    },
+    "adversarial": {
+      "sha256": "fcd1fa06fc6b279d21f1b69cbee90df8c39b1734c9333c03555ae370d2413fca"
+    },
+    "formerHoldout": {
+      "sha256": "a5901dc64a5bac922e202c84457e20f44084e936d1db00c6d64f83f1a59f3c3b"
+    }
+  },
+  "boundaries": {
+    "targetCodeExecuted": false,
+    "compilerInvoked": false,
+    "liveJevRequests": 0,
+    "published": false
+  },
+  "limitations": [
+    "Synthetic gates do not estimate real-world detection accuracy.",
+    "REVIEW is not malicious BLOCK or installation approval.",
+    "Canonical path and inode checks are consistency checks, not an atomic snapshot or OS sandbox.",
+    "Existing external malicious coverage gaps and unavailable originals remain unchanged.",
+    "New Go grammar remains incomplete and does not prove compilation or executed behavior."
+  ]
+}

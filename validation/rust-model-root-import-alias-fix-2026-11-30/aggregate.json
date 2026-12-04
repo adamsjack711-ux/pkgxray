@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "Rust-model-special-import-alias-fix",
+  "baseRevision": "e0cd9ff3c34bf378885704a589e27906be5eaeb1",
+  "runtimeBuildId": "0e7ac66419aaef0950e3290244c5ba3aaaf20a480c947e45055ebdbc313c6346",
+  "runtimeChanged": true,
+  "focusedFiles": 4,
+  "tests": 41,
+  "passed": 41,
+  "failed": 0,
+  "skipped": 0,
+  "lintExitCode": 0,
+  "diffCheckExitCode": 0,
+  "guard": "Reject import aliases bool and proc_macro alongside the existing std collision guard. Primitive bool cannot hide an imported owned type; proc_macro root cannot be rebound in a verified macro profile.",
+  "neighbors": [
+    "Actual primitive bool remains Copy across repeated reads.",
+    "Non-conflicting OsString alias rejects duplicate moves and permits a single move.",
+    "A declared inert macro cannot replace its special root with a std module alias."
+  ],
+  "baselineInertRegressions": {
+    "primitiveAliasSelected": 1,
+    "primitiveAliasExpectedFailures": 1,
+    "macroRootAliasSelected": 1,
+    "macroRootAliasExpectedFailures": 1
+  },
+  "history": "Initial fixed-run genuine-bool neighbor put imports after a helper and failed conservatively; corrected inert fixture ordering, retained that39/40 run. The corrected bool slice passed40/40; final expanded guard passed41/41.",
+  "sourcePins": [
+    {
+      "path": "src/rust-flow-ir.js",
+      "sha256": "d7d49167f68a31e0c2e9ee2bf10cf87d39090d741fe08562177e1bdb7ed102a8"
+    },
+    {
+      "path": "test/rust-build-script-support.test.js",
+      "sha256": "22d34cec923c03398a7af810eb7cb8ec84dbed22199006601ab9aa69b58ca93d"
+    },
+    {
+      "path": "docs/experimental/rust-common-build-script-subset.md",
+      "sha256": "d84252081b3786b966fcdc53f2f7187bb46ad543dbe48771a4194eca8c54762b"
+    }
+  ],
+  "allResourceCapsUnchanged": true,
+  "originalSourceReads": 0,
+  "labelsRead": 0,
+  "reservedControlsRead": 0,
+  "originalSDKRuns": 0,
+  "packRuns": 0,
+  "targetExecution": false,
+  "compilerUsed": false,
+  "liveJev": false,
+  "scoresChanged": false,
+  "newEmpiricalCases": 0,
+  "accuracyClaim": false,
+  "privateEvidence": {
+    "receiptSHA256": "33d3e80561dc065f470d2f68734754ed9afb396b60f43a8702324a28e764dd28",
+    "manifestSHA256": "8c979f5755aeff50ea80a303f0b25e7919eb80d38229f2f81e15fec68a8a8b74",
+    "retainedFiles": 8
+  }
+}

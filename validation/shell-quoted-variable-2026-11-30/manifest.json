@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T15:23:09.841589+00:00",
+  "evidenceDirectoryDateBasis": "UTC",
+  "sourceRevision": "cbd86ba6013e97b4f31732248252be1a7cf95f7a",
+  "sourceClean": true,
+  "scannerBuildId": "fd080d463f1d54aeda1384831ecb42200448fd9b644ced1b11f6eb62c4d8301a",
+  "packedBuildId": "fd080d463f1d54aeda1384831ecb42200448fd9b644ced1b11f6eb62c4d8301a",
+  "archiveSha256": "3e6a1b1f703603cf42bb5f37f080ed60d9deba159fb9d86dc20de36da0d1b199",
+  "testResults": {
+    "total": 1608,
+    "passed": 1603,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lintPassed": true,
+  "regressionGates": {
+    "calibrationCases": 88,
+    "correlatedAdversarialSyntheticCases": 180,
+    "formerlyInspectedHoldoutCases": 20,
+    "allPassed": true,
+    "independentHoldoutClaimed": false
+  },
+  "packedResults": {
+    "modules": 19,
+    "cliCases": 15,
+    "libraryCases": 2,
+    "mcpFixtures": [
+      "skills",
+      "actions-literal-staged",
+      "actions-quoted-variable-staged"
+    ],
+    "literalQuotedVariableStages": 0,
+    "newQuotedVariableStages": 1,
+    "fullStaticReportAndAuthorizationPreserved": true,
+    "operatorLiveGateRetained": true
+  },
+  "logSha256": {
+    "full": "d0515e9f55c028d84af66c79e7768a3447e144f9c3988b999b8610eb8e4a80b8",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "benchmark": "77218f6357829b64784a3ef2c56bf8990964cd5527307f6f265559698542f3f3",
+    "adversarial": "197d42a4ead170408502dd279b4e56c6944c9c4dce8ef1cbef7a16d948d4e91d",
+    "holdout": "067ca06480f5ea3f2d7580f1e39e5be6943cf5a6a962095d6eb7096a9f0234e2",
+    "packed": "c1cabdc5a16862d65c21df91a4f79ec73e6d87d20567e9c2d072eef5d100abd1"
+  },
+  "packedReceiptSha256": "c1cabdc5a16862d65c21df91a4f79ec73e6d87d20567e9c2d072eef5d100abd1",
+  "engineeringAssessment": {
+    "previousScorecard": "validation/rust-shell-source-followup-2026-11-30/scorecard.json",
+    "previousScorecardSha256": "a678b31d0eb45aeea22b9051f82d14354246bf2ec711a0a85ebee51170752e51",
+    "scoresUnchanged": true,
+    "reason": "The quoted-parameter source envelope remains within existing partial behavior coverage. Synthetic and repeated regression checks do not establish accuracy or new independent empirical evidence."
+  },
+  "boundaries": {
+    "decodedSourceReturned": false,
+    "generatedDecodedSourceSentToJev": false,
+    "hostEnvironmentExpandedByRecognizer": false,
+    "stagedPathAccessedByRecognizer": false,
+    "runtimeVariableValueProven": false,
+    "physicalFileIdentityProven": false,
+    "targetCodeExecuted": false,
+    "liveJevRequests": 0,
+    "realSourceCorpusScanned": false,
+    "newOriginalArtifactsAcquired": 0,
+    "published": false
+  }
+}

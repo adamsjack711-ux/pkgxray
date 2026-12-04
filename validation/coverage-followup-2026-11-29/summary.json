@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "testedSourceRevision": "ca681a3cf8bfc760ff52a979c8c20080b9be629e",
+  "scannerBuildId": "be9c27114f67a7e5663cd869e0ed3e5be2aa1e8b84ff481ba477d875e31edcee",
+  "node": "v26.8.2",
+  "sourceContentReturned": false,
+  "targetsExecuted": false,
+  "jevLiveRequested": false,
+  "metrics": null,
+  "publicSourceCohort": {
+    "unchangedSnapshotPins": 9,
+    "summary": {
+      "cases": 9,
+      "scanned": 9,
+      "planned": 0,
+      "errors": 0,
+      "notRun": 0,
+      "observedVerdicts": {
+        "safe": 0,
+        "review": 9,
+        "block": 0
+      },
+      "byDeclaredLabel": {
+        "unlabelled": {
+          "safe": 0,
+          "review": 9,
+          "block": 0,
+          "error": 0,
+          "not-run": 0
+        },
+        "benign": {
+          "safe": 0,
+          "review": 0,
+          "block": 0,
+          "error": 0,
+          "not-run": 0
+        },
+        "malicious": {
+          "safe": 0,
+          "review": 0,
+          "block": 0,
+          "error": 0,
+          "not-run": 0
+        }
+      },
+      "metrics": null
+    },
+    "bySurface": {
+      "actions": {
+        "cases": 3,
+        "review": 3,
+        "beforeScannedFiles": 29,
+        "afterScannedFiles": 29,
+        "beforeSkippedCount": 7,
+        "afterSkippedCount": 7,
+        "rawCompleteFlagBefore": 0,
+        "rawCompleteFlagAfter": 0
+      },
+      "skills": {
+        "cases": 3,
+        "review": 3,
+        "beforeScannedFiles": 43,
+        "afterScannedFiles": 126,
+        "beforeSkippedCount": 83,
+        "afterSkippedCount": 0,
+        "rawCompleteFlagBefore": 1,
+        "rawCompleteFlagAfter": 3
+      },
+      "rust-go": {
+        "cases": 3,
+        "review": 3,
+        "beforeScannedFiles": 129,
+        "afterScannedFiles": 129,
+        "beforeSkippedCount": 0,
+        "afterSkippedCount": 0,
+        "rawCompleteFlagBefore": 3,
+        "rawCompleteFlagAfter": 3
+      }
+    },
+    "beforeResultSha256": "1650ba958276effd59c25e34b31669a141cfd5ada2f61e088d36828048c616bc",
+    "afterResultSha256": "46b93cb190e8655062b9a4b5b81d1abd3005bd6fcd78d265a937055d01395f2f"
+  },
+  "vsixCohort": {
+    "unchangedPairPins": 3,
+    "unchangedArchiveHashes": 6,
+    "summary": {
+      "cases": 3,
+      "scanned": 3,
+      "planned": 0,
+      "errors": 0,
+      "notRun": 0,
+      "observedVerdicts": {
+        "safe": 0,
+        "review": 3,
+        "block": 0
+      },
+      "byDeclaredLabel": {
+        "unlabelled": {
+          "safe": 0,
+          "review": 3,
+          "block": 0,
+          "error": 0,
+          "not-run": 0
+        },
+        "benign": {
+          "safe": 0,
+          "review": 0,
+          "block": 0,
+          "error": 0,
+          "not-run": 0
+        },
+        "malicious": {
+          "safe": 0,
+          "review": 0,
+          "block": 0,
+          "error": 0,
+          "not-run": 0
+        }
+      },
+      "metrics": null
+    },
+    "omissionCounts": {
+      "unsupported-executable-language": 7,
+      "content-hash-only": 172
+    },
+    "beforeResultSha256": "9e1851dd3e84e2f9f32995ce0875281a59dcc6b66ed0c9ee14cd59cf9489ff26",
+    "afterResultSha256": "b1e7f43f9dac546676742e7ce6314078b4abec6941e605b7042a2fcbf1399817"
+  },
+  "cargoCohort": {
+    "sameArchiveSha256Pins": 5,
+    "beforeVerifiedArtifacts": 4,
+    "afterSummary": {
+      "selected": 5,
+      "attempted": 5,
+      "scanned": 5,
+      "errors": 0,
+      "archiveChecksumsVerified": 5,
+      "verified": 5,
+      "artifactVerificationIncomplete": 0,
+      "artifactCollectionComplete": 5,
+      "verdicts": {
+        "review": 5,
+        "block": 0
+      },
+      "metrics": null
+    },
+    "beforeResultSha256": "fe632ba8d879384d467aabfb211e20d57125ebaa680aebec769431b1956246e8",
+    "afterResultSha256": "50b924c2bd4e8cb00078ce58acab976669f7eb8338438e1081824cab63065fa3",
+    "newCollectedSourceFiles": 116,
+    "newCollectedSourceBytes": 942355
+  },
+  "checks": {
+    "tests": {
+      "total": 1434,
+      "passed": 1429,
+      "failed": 0,
+      "skipped": 5
+    },
+    "lintPassed": true,
+    "calibrationCases": 88,
+    "calibrationGatePassed": true,
+    "surfaceFixtureSummary": {
+      "attempted": 30,
+      "outcomes": {
+        "CORRECT": 30,
+        "FALSE_BLOCK": 0,
+        "MISS": 0,
+        "UNDER_FLAG": 0,
+        "OVER_FLAG": 0,
+        "ERROR": 0
+      },
+      "confusion": {
+        "safe": {
+          "safe": 0,
+          "review": 0,
+          "block": 0
+        },
+        "review": {
+          "safe": 0,
+          "review": 16,
+          "block": 0
+        },
+        "block": {
+          "safe": 0,
+          "review": 0,
+          "block": 14
+        }
+      },
+      "declaredBlockTargets": {
+        "total": 14,
+        "blocked": 14,
+        "heldReview": 0,
+        "passedSafe": 0,
+        "errors": 0
+      },
+      "coverageHolds": 16,
+      "authorityViolations": 0,
+      "hardGatePassed": true,
+      "allExpectedVerdictsMatched": true
+    },
+    "surfaceFixtureResultSha256": "14dde131948c9bedcb8bbb1dbb6297eb7f3148b67579884326ca1f56264867c5",
+    "surfaceFixtureCorpusSha256": "a64428fda87c9a971e88f1262c7be1835118b1114476f4257202005002f71e2f",
+    "adversarialCases": 180,
+    "adversarialBaselineRetained": true,
+    "formerHoldoutCases": 20,
+    "formerHoldoutBaselineRetained": true,
+    "independentHoldout": false,
+    "packagedSmokePassed": true,
+    "verifiedRuntimeModules": 12,
+    "logDigests": {
+      "full-tests": "2c48c88416d99a38007d6dc65e782a20a8e7cb3037e0b049d1b04c7fe7d59a63",
+      "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+      "benchmark": "77218f6357829b64784a3ef2c56bf8990964cd5527307f6f265559698542f3f3",
+      "adversarial": "9906374c788017ed0ff18dde87499d11957d84ee218ab3e9239b6e6f64f1807c",
+      "holdout": "9369b3f49e78630a430a6995211735d9dc05096286934d4985ab3f92df179d71",
+      "focused": "a5d0639e251e0b21655ba88955712f3ae91511990fe83e0b782e17bb7ee8ed6f"
+    }
+  },
+  "interpretation": [
+    "Unlabelled public controls establish compatibility/collection observations, not malware accuracy.",
+    "Actions and VSIX complete flags include semantic limitations; skipped counts can count repeated references.",
+    "XML/XSD are bounded neutral text; no XML parsing, entity expansion or embedded-language semantics.",
+    "Cargo reader remains a conservative identity subset, not full TOML/Cargo evaluation.",
+    "Same-input before/after verification of known gaps is not an independent evaluation."
+  ]
+}

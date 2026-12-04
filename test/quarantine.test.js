@@ -475,3 +475,36 @@ test("normalizeTreePermissions makes a non-traversable dir readable so hidden co
   const fileMode = (await fs.stat(hidden)).mode;
   assert.ok((fileMode & 0o111) === 0, "u+rX must NOT make a regular file executable");
 });
+
+test("Python-only text patterns match exact names and only for PyPI artifacts", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "sca-pypatterns-"));
+  const files = {
+    "index.js": "module.exports = 1;\n",
+    "models/net.pth": "weights",
+    "src/recorder/icon.png": "png",
+    "metadata/logo.png": "png",
+    "wheel/data.bin": "bin",
+    "evil.pth": "import os\n",
+    "foo-1.0.dist-info/METADATA": "Name: foo\n",
+    "foo-1.0.dist-info/RECORD": "foo.py,,\n",
+    "foo-1.0.dist-info/WHEEL": "Wheel-Version: 1.0\n"
+  };
+  for (const [rel, body] of Object.entries(files)) {
+    await fs.mkdir(path.dirname(path.join(root, rel)), { recursive: true });
+    await fs.writeFile(path.join(root, rel), body);
+  }
+
+  const npm = Object.keys(await collectSourceFiles(root));
+  for (const rel of ["models/net.pth", "src/recorder/icon.png", "metadata/logo.png", "wheel/data.bin", "evil.pth",
+    "foo-1.0.dist-info/METADATA", "foo-1.0.dist-info/RECORD", "foo-1.0.dist-info/WHEEL"]) {
+    assert.ok(!npm.includes(rel), `npm scan must not read ${rel} as text`);
+  }
+
+  const pypi = Object.keys(await collectSourceFiles(root, { pythonArtifact: true }));
+  for (const rel of ["evil.pth", "models/net.pth", "foo-1.0.dist-info/METADATA", "foo-1.0.dist-info/RECORD", "foo-1.0.dist-info/WHEEL"]) {
+    assert.ok(pypi.includes(rel), `PyPI scan must read ${rel}`);
+  }
+  for (const rel of ["src/recorder/icon.png", "metadata/logo.png", "wheel/data.bin"]) {
+    assert.ok(!pypi.includes(rel), `PyPI scan must not read ${rel} as text`);
+  }
+});
