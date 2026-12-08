@@ -8,13 +8,17 @@ class BoundedQueue {
     this.tasks = []; this.running = 0; this.count = 0; this.bytes = 0; this.closed = false;
   }
   enqueue(fn, bytes = 0) {
-    if (this.closed || this.count >= this.maxTasks || bytes < 0 || this.bytes + bytes > this.maxBytes) return false;
+    if (this.closed || this.count >= this.maxTasks || !Number.isSafeInteger(bytes) || bytes < 0 ||
+        !Number.isSafeInteger(this.bytes + bytes) || this.bytes + bytes > this.maxBytes) return false;
     this.count++; this.bytes += bytes; this.tasks.push({ fn, bytes }); this.drain(); return true;
   }
   drain() {
     while (!this.closed && this.running < this.concurrency && this.tasks.length) {
       const task = this.tasks.shift(); this.running++;
-      Promise.resolve().then(task.fn).catch(error => this.onError(error)).finally(() => {
+      Promise.resolve().then(task.fn).catch(async error => {
+        // Reporting failure must not leak a rejection or strand queue capacity.
+        try { await this.onError(error); } catch { /* Preserve the original task failure. */ }
+      }).finally(() => {
         this.running--; this.count--; this.bytes -= task.bytes; this.drain();
       });
     }
