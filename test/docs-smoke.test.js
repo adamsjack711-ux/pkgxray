@@ -34,7 +34,7 @@ test("README leads with the pkg x-ray wordmark and one pinned command", () => {
   assert.match(pin, /^\d+\.\d+\.\d+$/);
   // Published npm versions can be ahead of a divergent checkout's manifest.
   // Revalidate this pin online; do not infer publication from PACKAGE.version.
-  assert.equal(pin, "1.5.2", "release verified against npm on 2026-11-29");
+  assert.equal(pin, "1.5.3", "release verified against npm on 2026-11-30");
   assert.equal(commands[0][2], "guard npm:ms@2.1.3");
 });
 
