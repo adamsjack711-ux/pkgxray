@@ -11212,7 +11212,7 @@ const { withoutBlockListData } = require("../ip-policy-data");
 
 // Hoisted out of findPublicIpInCode so the literal regexes aren't recompiled
 // every time the auditor inspects a file.
-const PUBLIC_URL_IP_REGEX = /\bhttps?:\/\/((?:\d{1,3}\.){3}\d{1,3})(?::\d+)?\b/;
+const PUBLIC_URL_IP_REGEX = /\bhttps?:\/\/((?:\d{1,3}\.){3}\d{1,3})(?::\d+)?\b/g;
 const QUOTED_IP_REGEX = /["'`]((?:\d{1,3}\.){3}\d{1,3})["'`]/g;
 // Dotted-quad IPv4 is only one of several ways to spell a host. A URL host can
 // also be a bare 32-bit DECIMAL dword (`http://2130706433/` == 127.0.0.1), a
@@ -11221,9 +11221,9 @@ const QUOTED_IP_REGEX = /["'`]((?:\d{1,3}\.){3}\d{1,3})["'`]/g;
 // exfil hosts that dotted-quad-only matching misses. We recognise the URL-host
 // forms and convert the numeric ones to a dotted quad for the private/loopback
 // check, so decimal 2130706433 correctly counts as loopback (not public).
-const URL_DECIMAL_HOST_REGEX = /\bhttps?:\/\/(\d{5,10})(?:[:/?#]|$)/;
-const URL_HEX_HOST_REGEX = /\bhttps?:\/\/(0[xX][0-9A-Fa-f]{5,8})(?:[:/?#]|$)/;
-const URL_IPV6_HOST_REGEX = /\bhttps?:\/\/\[([0-9A-Fa-f:]{2,45})\](?::\d+)?/;
+const URL_DECIMAL_HOST_REGEX = /\bhttps?:\/\/(\d{5,10})(?:[:/?#]|$)/g;
+const URL_HEX_HOST_REGEX = /\bhttps?:\/\/(0[xX][0-9A-Fa-f]{5,8})(?:[:/?#]|$)/g;
+const URL_IPV6_HOST_REGEX = /\bhttps?:\/\/\[([0-9A-Fa-f:]{2,45})\](?::\d+)?/g;
 
 // Convert a 32-bit integer to dotted-quad ("a.b.c.d"), or null if out of range.
 function dwordToDottedQuad(value) {
@@ -11239,24 +11239,24 @@ function dwordToDottedQuad(value) {
 function findPublicIpInCode(content) {
   content = withoutBlockListData(content);
   // (a) full URL form: http://1.2.3.4 or https://1.2.3.4
-  const urlIp = content.match(PUBLIC_URL_IP_REGEX);
-  if (urlIp && !isPrivateIp(urlIp[1])) return urlIp[0];
+  for (const urlIp of content.matchAll(PUBLIC_URL_IP_REGEX)) {
+    if (!isPrivateIp(urlIp[1])) return urlIp[0];
+  }
   // (b) decimal-dword URL host: http://2130706433/ (== 127.0.0.1).
-  const decHost = content.match(URL_DECIMAL_HOST_REGEX);
-  if (decHost) {
+  for (const decHost of content.matchAll(URL_DECIMAL_HOST_REGEX)) {
     const dotted = dwordToDottedQuad(Number(decHost[1]));
     if (dotted && !isPrivateIp(dotted)) return decHost[0];
   }
   // (c) hex-dword URL host: http://0x7f000001/ (== 127.0.0.1).
-  const hexHost = content.match(URL_HEX_HOST_REGEX);
-  if (hexHost) {
+  for (const hexHost of content.matchAll(URL_HEX_HOST_REGEX)) {
     const dotted = dwordToDottedQuad(parseInt(hexHost[1], 16));
     if (dotted && !isPrivateIp(dotted)) return hexHost[0];
   }
   // (d) bracketed IPv6 URL host: http://[2001:db8::1]/ — loopback/link-local/
   // unique-local are treated as private; anything else is a public exfil host.
-  const v6Host = content.match(URL_IPV6_HOST_REGEX);
-  if (v6Host && !isPrivateIpv6(v6Host[1])) return v6Host[0];
+  for (const v6Host of content.matchAll(URL_IPV6_HOST_REGEX)) {
+    if (!isPrivateIpv6(v6Host[1])) return v6Host[0];
+  }
   // (e) quoted-string IPv4 literals (hostname / host fields, sockets, etc.)
   QUOTED_IP_REGEX.lastIndex = 0;
   let m;
