@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "kind": "frozen-linux-python-readers-security-supplement",
+  "sourceRevision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+  "buildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "sourceBefore": {
+    "revision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+    "clean": true,
+    "trackedFiles": 1436,
+    "trackedManifestSHA256": "cc9c74d997a3461a3ecb9e0e6656f3ede3d4e966fec841ba29bb1053ebea0446"
+  },
+  "sourceAfter": {
+    "revision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+    "clean": true,
+    "trackedFiles": 1436,
+    "trackedManifestSHA256": "cc9c74d997a3461a3ecb9e0e6656f3ede3d4e966fec841ba29bb1053ebea0446"
+  },
+  "selectedTests": 5,
+  "selectedResults": 5,
+  "selectedPassed": 5,
+  "selectedFailed": 0,
+  "selectedSkipped": 0,
+  "selectedNotRun": 0,
+  "fileRunnerCounts": {
+    "tests": 9,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 4,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "otherTestsFilteredBeforeRun": 4,
+  "filteredTestsAreNotAdditionalSecuritySkips": true,
+  "testFile": "test/external-corpus.test.js",
+  "testNamePattern": "^(bounded ZIP reader|derived-tree reader)",
+  "selectedTestNames": [
+    "bounded ZIP reader emits only the selected TGZ to a controlled filename",
+    "bounded ZIP reader rejects traversal, links, duplicate tarballs and destination replacement",
+    "derived-tree reader materializes only one package subtree with non-executable files",
+    "derived-tree reader rejects ambiguous roots and preserves an existing destination",
+    "derived-tree reader refuses duplicate, case-collision, traversal and link members before materializing"
+  ],
+  "testImageId": "sha256:62737994e390a0c6186355fe85287786777f8f74c14fe0c9f49bfc4b560c11af",
+  "pythonBaseImageId": "sha256:9534e5a8e315485d4061ed659af0fd78a284c015f9b73661b41d6bab25604534",
+  "nodeSourceImageId": "sha256:f9ab18e354e6855ae56ef2b290dd225c1e51a564f87584b9bd21dd651838830e",
+  "node": {
+    "node": "v18.20.8",
+    "architecture": "arm64",
+    "sha256": "653a91f70459acd553b3bb1459c6480cca1e3658e5e0b006f98693bd3dbb8597"
+  },
+  "copiedNodeHashMatched": true,
+  "pythonAndBaseCppFilesUnchanged": true,
+  "additionalCppLibrariesCopied": 0,
+  "pythonBaseLayersVerified": true,
+  "dockerfileSHA256": "cee3f0e51ab18bd4844087bb73bc4e637db3594f92751ee78c6ef8c9762d059d",
+  "actualPythonGuardPassed": true,
+  "historicalFullSuiteSkipsUnchanged": true,
+  "freshOriginalCases": 0,
+  "originalCorpusMounted": false,
+  "labelsRead": false,
+  "targetExecuted": false,
+  "compilerInvoked": false,
+  "networkAllowed": false,
+  "liveJev": false,
+  "testsModified": false,
+  "runtimeModified": false,
+  "scoresChanged": false,
+  "published": false,
+  "containerCleanupConfirmed": true,
+  "limits": {
+    "cpus": 1,
+    "memoryBytes": 536870912,
+    "pids": 64,
+    "tmpfsBytes": 134217728,
+    "hostDeadlineMs": 90000,
+    "childDeadlineMs": 60000,
+    "pipeCapBytes": 4194304,
+    "cleanupDeadlineMs": 10000
+  },
+  "cachedToolingReused": true,
+  "newBuilds": 0,
+  "newDownloads": 0,
+  "setupErrors": 0,
+  "retries": 0,
+  "limitations": [
+    "Five inert bounded-reader regression tests only; not a full-suite rerun, original-corpus evaluation or independent security accuracy result.",
+    "Earlier five-profile matrices retain their actual26 skips per profile; this separate Python-enabled profile does not relabel historical results.",
+    "Node18 binary was copied from its exact cached official image; C++ and Python runtime libraries remain those of the pinned cached Python image.",
+    "Version/content hashes do not add publisher authentication or a universal sandbox guarantee."
+  ],
+  "python": {
+    "python": "3.11.16 (main, Aug 31 2026, 23:54:33) [GCC 14.2.0]",
+    "architecture": "aarch64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "posix": true,
+    "O_NOFOLLOW": 32768,
+    "files": {
+      "/usr/local/bin/python3": {
+        "realpath": "/usr/local/bin/python3.11",
+        "sha256": "4e19d11f7a2ee55a0247c6ab3326419413fadecf4b7a52d719739cc1a924711b"
+      },
+      "/usr/local/lib/libpython3.11.so.1.0": {
+        "realpath": "/usr/local/lib/libpython3.11.so.1.0",
+        "sha256": "6ae010aa8463df079a92180aad307ccc6b7d101e18e1e648cb8019f6e0d85c23"
+      },
+      "/usr/local/lib/python3.11/zipfile.py": {
+        "realpath": "/usr/local/lib/python3.11/zipfile.py",
+        "sha256": "c12a6c52d404229c95ca530a77fd2b2aec42f17648dbd5499a9cac784f6676bc"
+      },
+      "/lib/aarch64-linux-gnu/libstdc++.so.6": {
+        "realpath": "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+        "sha256": "fff1f0050a33ddf29c44634c7639ac16e2573a61e3daab4fcc4c007b432ccf19"
+      },
+      "/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+        "realpath": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+        "sha256": "9a146967dc38c3820c5dc21c3209812655f66b6551264072b187bd0e787947e0"
+      }
+    }
+  },
+  "execution": {
+    "exitCode": 0,
+    "failure": null,
+    "elapsedSeconds": 3.224,
+    "directChildClosed": true,
+    "stdoutSHA256": "20e580d8826cc8092d880bc8793af61cf2fc72244ab05464d08c7ad6c8d9b327",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

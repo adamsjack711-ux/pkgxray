@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "current-retained-archive-release-precheck",
+  "sourceRevision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+  "runtimeBuildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "archiveSHA256": "5bbd530aa09bbcc1107c857d908dd457ac4c2d701ad6bba8c8f716a955e38cd3",
+  "archiveBytes": 681745,
+  "archiveFiles": 209,
+  "passed": true,
+  "actualVerifierCommands": 1,
+  "osvQueries": 1,
+  "osvHTTPStatus": 200,
+  "osvObservedAcceptedEndBodyBytes": 66,
+  "osvObservedAcceptedEndBodySHA256": "c88ed03eaea74098ee91bf561aeadddcb78b3710eeb7d182f0fa544ef28eea1c",
+  "bodyProofScope": "Observed exact end(body) accepted before original end; not authenticated remote receipt.",
+  "osvResponseBodyRetained": false,
+  "actualVerifierResult": {
+    "verified": true,
+    "sha256": "5bbd530aa09bbcc1107c857d908dd457ac4c2d701ad6bba8c8f716a955e38cd3",
+    "vulnerabilities": "completed",
+    "source": "intentionally-disabled"
+  },
+  "externalControllerArchivePinBeforeAfter": true,
+  "productExpectedDigestSemantics": "Archive mode computes its own expected digest. Root-approved5bbd was enforced separately by controller stable-FD identity/hash checks before and after; no external product argument verification claim.",
+  "sourceScanIntentionallyDisabled": true,
+  "otherRemoteChecks": {
+    "npmRegistryMetadata": false,
+    "GitHubMetadata": false,
+    "GitHubDiff": false,
+    "provenance": false,
+    "liveJev": false
+  },
+  "trackedSourceFilesRehashed": 1436,
+  "afterChecks": {
+    "archive": {
+      "status": "passed"
+    },
+    "sourceAndRuntime": {
+      "status": "passed"
+    },
+    "bootstrapMetadata": {
+      "status": "passed"
+    }
+  },
+  "allFiveChildGroupsClosedAndGone": true,
+  "signalKillsAttempted": 0,
+  "signalPermissionErrors": 0,
+  "EPERMBranchExercised": false,
+  "outputTruncations": 0,
+  "rawOutputRetentionConfirmed": true,
+  "cleanupConfirmed": true,
+  "actualVerifier": {
+    "exitCode": 0,
+    "childStarted": true,
+    "error": null,
+    "diagnosticExceptionTypes": [],
+    "directChildClosed": true,
+    "processGroupGone": true,
+    "outputTruncated": false,
+    "capturedBytes": 175,
+    "elapsedSeconds": 0.477,
+    "partialOutputRetentionConfirmed": true,
+    "retentionErrors": [],
+    "childDeadlineRemainingWholeBound": true,
+    "singleTeardownWindowMs": 5000,
+    "signalAttempts": [
+      {
+        "signal": "SIGKILL",
+        "attempted": false,
+        "reason": "group-already-absent",
+        "observedDirectExitCode": 0
+      }
+    ],
+    "groupProbeAttempts": [
+      {
+        "signal": 0,
+        "outcome": "gone"
+      },
+      {
+        "signal": 0,
+        "outcome": "gone"
+      },
+      {
+        "signal": 0,
+        "outcome": "gone"
+      }
+    ],
+    "groupPermissionProbeCount": 0,
+    "nonEpermPermissionError": false,
+    "benignPermissionRaceProved": false,
+    "naturalZeroExitProved": true,
+    "pipeEOFChannels": [
+      "stderr",
+      "stdout"
+    ],
+    "stdoutSHA256": "e69b9d2d4a54bf98a8570930bad55b57fad3c50d75d57732c2682938f3edef5c",
+    "stdoutBytes": 175,
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrBytes": 0
+  },
+  "outerController": {
+    "exitCode": 0,
+    "timeout": false,
+    "elapsedSeconds": 1.129,
+    "stdoutSha256": "1525697f9a7bfae88686ca2ecb1b450c52622527f59085640b3ee8190485912d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authoritySha256": "515f3f6b92f7b70624e323046c31af9e40be8e14848a8266ce9cd62206281f2e"
+  },
+  "preservedV2Failure": {
+    "terminalSHA256": "6d7a45322f91d4c9c851348ae8b10003832456231746110a6d963d4e9c750085",
+    "overallPassed": false,
+    "archiveVerifierCommands": 0,
+    "osvQueries": 0,
+    "failedPhase": "Git metadata capture before archive verifier",
+    "error": "GROUP_KILL_ERROR / Darwin PermissionError",
+    "sourceChangeEstablished": false
+  },
+  "attemptAccounting": "One V2 controller attempt failed in Git metadata before archive verifier or OSV; one later separately reviewed V4 attempt passed. V1/V3 drafts not executed; V3 had one separate read-only Git capture diagnostic.",
+  "networkGuardScope": "Exact one HTTPS POST URL; whitelist only actual method/agent/headers keys and exact header values, then construct fixed routing options/public DNS. Deny request.write; accept and hash only observed exact end(body), explicitly not remote-delivery proof. Other HTTP/get/fetch entrypoints denied. Direct-network APIs are not exhaustively sandboxed; trusted pinned source only.",
+  "filesystemDeadlines": "Cooperative monotonic checks only; blocking kernel/filesystem calls are not forcibly interrupted.",
+  "privateEvidence": {
+    "terminalSHA256": "cd8c5e05c9650c32e9879cab3786750cc28fa4f4e2d26c96f8dbbad103a27316",
+    "inspectionSHA256": "75c44a1064dcc959aa1076354ab3a6d79db3cb237480272c1402f6aa7c390bd2",
+    "manifestSHA256": "4defa0e8875fa2efe7844033e1365d604031f3ab6f9b67f4a50e4575db62ad3e",
+    "retainedFiles": 28
+  },
+  "newEmpiricalCases": 0,
+  "scoresChanged": false,
+  "publisherAuthenticated": false,
+  "published": false,
+  "installed": false,
+  "fullReleaseClearance": false,
+  "limitations": [
+    "Archive self-source scanning deliberately disabled by existing release policy; this result is a release precheck, not a complete source scan or installation authorization.",
+    "Not published replica verification, Sigstore/provenance attestation, publisher authentication, OS sandbox certification or release approval.",
+    "No original corpus/labels, target package execution/install, live Jev, publication or score/accuracy change.",
+    "OSV clean/completed follows the unchanged release verifier result at the actual run time. It does not establish source-scan completeness, general harmlessness or installation authority.",
+    "No additional query or scanner execution was performed during independent inspection.",
+    "The successful run did not exercise the EPERM classification branch; the earlier normal-EOF diagnostic did not exercise it either."
+  ]
+}

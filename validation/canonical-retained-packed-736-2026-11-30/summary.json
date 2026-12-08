@@ -1,0 +1,283 @@
+{
+  "schema": "pkgxray-canonical-retained-packed-checkpoint-v1",
+  "scope": "engineering compatibility of frozen candidate; no empirical security label",
+  "runtimeCandidateRevision": "73656012e60643163a165fcee72db68b636d95a3",
+  "runtimeBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+  "harnessRevision": "d99e8f68c252f25548ae06ab225cd88deab65635",
+  "packageVersion": "1.6.0",
+  "archive": {
+    "sha256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+    "bytes": 676034,
+    "files": 208,
+    "allFilesGitTrackedAndSourceByteMatched": true,
+    "externallyPinned": true,
+    "publisherAuthenticated": false
+  },
+  "selection": {
+    "selected": 3,
+    "results": 3,
+    "errors": 0,
+    "notRun": 0
+  },
+  "normalFreshPackRegression": {
+    "passed": true,
+    "archiveSha256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+    "archiveBytes": 676034,
+    "sourceBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+    "packedBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+    "modules": 30,
+    "cli": 23,
+    "privateReceiptSha256": "0dabb385972b695aff27937cab545b48c8704d15067caf0ad332cacbdeb12da4"
+  },
+  "verification": {
+    "focusedTests": 23,
+    "focusedPassed": 23,
+    "lintPassed": true,
+    "independentReview": "limited engineering review clear before execution",
+    "actualCanonicalRunsAfterCleanHarnessCommit": true
+  },
+  "profiles": [
+    {
+      "node": "v18.20.8",
+      "platform": "linux",
+      "architecture": "arm64",
+      "imageId": "sha256:928c1e065ff0b64e9398017f5a07f3ac25b2ae12040957ee6ab6d1ec7b6d88a0",
+      "passed": true,
+      "error": null,
+      "hostStatus": {
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "directChildClosed": true,
+        "containerCleanupConfirmed": true
+      },
+      "archiveVerifiedBefore": true,
+      "archiveVerifiedAfter": true,
+      "counts": {
+        "modules": 30,
+        "cli": 23,
+        "mcp": 3,
+        "cargoLibrary": 2,
+        "pinnedActions": 1,
+        "declared": 3,
+        "rustCfg": 4,
+        "inputFlows": 6
+      },
+      "boundaries": {
+        "lifecycleScripts": false,
+        "targetCodeExecution": false,
+        "installs": false,
+        "externalNetwork": false,
+        "deniedExternalAttempts": 0,
+        "trustedCargoTarCommands": 4,
+        "trustedCargoPermissionCommands": 2,
+        "trustedActionsTarCommands": 2,
+        "trustedActionsPermissionCommands": 1,
+        "jevLive": false,
+        "published": false
+      },
+      "limits": {
+        "hostDeadlineMs": 180000,
+        "runnerDeadlineMs": 120000,
+        "cpus": 2,
+        "memoryBytes": 2147483648,
+        "pids": 512,
+        "tmpfsBytes": 536870912,
+        "hostPipeBytes": 4194304
+      },
+      "tools": {
+        "/usr/local/bin/node": {
+          "sha256": "653a91f70459acd553b3bb1459c6480cca1e3658e5e0b006f98693bd3dbb8597",
+          "realpath": "/usr/local/bin/node"
+        },
+        "/usr/bin/git": {
+          "sha256": "54af380ba6ca1b36305358e99427a31ae4b0af5dc5cb6d0198c6f2f16e97651d",
+          "realpath": "/usr/bin/git"
+        },
+        "/usr/bin/tar": {
+          "sha256": "fa2df5eddc2295398bf869b103818b45184cfaa99ec66ae1af7ed3bdf4c94423",
+          "realpath": "/usr/bin/tar"
+        },
+        "/bin/chmod": {
+          "sha256": "ca00b5e3f39f71555b48b45effd7be511d3e73d87a767579bc10aff81bf02bc6",
+          "realpath": "/usr/bin/chmod"
+        }
+      },
+      "git": "git version 2.39.5",
+      "networkAllowed": false,
+      "pullAllowed": false,
+      "sourceReadOnly": true,
+      "containerRootReadOnly": true,
+      "minimalEnvironment": true,
+      "receipts": {
+        "host-receipt.json": "cf0b0db6dd82f6008a14cd35d904d2d6aa9e145275c2609819689beb8a97b8f2",
+        "execution-receipt.json": "fc3b5ceee126bd226e2a1abfaa02277d43f8c4967876c7225aa6c97492931be2",
+        "retained-smoke.json": "6a12b66a49ddaacb8bf9d4fff764db9a00a16f2c2f21bfcadaaecef218b99abd"
+      }
+    },
+    {
+      "node": "v22.23.3",
+      "platform": "linux",
+      "architecture": "arm64",
+      "imageId": "sha256:f59ccf31a6e735df8b492c03e34f7bc943779ed46fa0d48372d524ae7288a6e4",
+      "passed": true,
+      "error": null,
+      "hostStatus": {
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "directChildClosed": true,
+        "containerCleanupConfirmed": true
+      },
+      "archiveVerifiedBefore": true,
+      "archiveVerifiedAfter": true,
+      "counts": {
+        "modules": 30,
+        "cli": 23,
+        "mcp": 3,
+        "cargoLibrary": 2,
+        "pinnedActions": 1,
+        "declared": 3,
+        "rustCfg": 4,
+        "inputFlows": 6
+      },
+      "boundaries": {
+        "lifecycleScripts": false,
+        "targetCodeExecution": false,
+        "installs": false,
+        "externalNetwork": false,
+        "deniedExternalAttempts": 0,
+        "trustedCargoTarCommands": 4,
+        "trustedCargoPermissionCommands": 2,
+        "trustedActionsTarCommands": 2,
+        "trustedActionsPermissionCommands": 1,
+        "jevLive": false,
+        "published": false
+      },
+      "limits": {
+        "hostDeadlineMs": 180000,
+        "runnerDeadlineMs": 120000,
+        "cpus": 2,
+        "memoryBytes": 2147483648,
+        "pids": 512,
+        "tmpfsBytes": 536870912,
+        "hostPipeBytes": 4194304
+      },
+      "tools": {
+        "/usr/local/bin/node": {
+          "sha256": "d09e299258c24f7cdf6f5d5ec185e3a56512b27a697113735dac909f1cac7b8d",
+          "realpath": "/usr/local/bin/node"
+        },
+        "/usr/bin/git": {
+          "sha256": "54af380ba6ca1b36305358e99427a31ae4b0af5dc5cb6d0198c6f2f16e97651d",
+          "realpath": "/usr/bin/git"
+        },
+        "/usr/bin/tar": {
+          "sha256": "fa2df5eddc2295398bf869b103818b45184cfaa99ec66ae1af7ed3bdf4c94423",
+          "realpath": "/usr/bin/tar"
+        },
+        "/bin/chmod": {
+          "sha256": "ca00b5e3f39f71555b48b45effd7be511d3e73d87a767579bc10aff81bf02bc6",
+          "realpath": "/usr/bin/chmod"
+        }
+      },
+      "git": "git version 2.39.5",
+      "networkAllowed": false,
+      "pullAllowed": false,
+      "sourceReadOnly": true,
+      "containerRootReadOnly": true,
+      "minimalEnvironment": true,
+      "receipts": {
+        "host-receipt.json": "6a279a903a1ff064512c9ea3a406a7fbd265767cad4b314a626fd9d7c5b83b40",
+        "execution-receipt.json": "1236935f4bf352adce73b746d19e42a51a71299d58bf944f6ebcaf20966fff9d",
+        "retained-smoke.json": "f81e0ea0ce0a5e35504f734f6f17fffc3b2735ad073dc50795ca50d8adb4b107"
+      }
+    },
+    {
+      "node": "v26.13.1",
+      "platform": "linux",
+      "architecture": "arm64",
+      "imageId": "sha256:ec70b79b44b12edc35f740d751c30f551d61eed11bbe4084b7f0139b568b92f8",
+      "passed": true,
+      "error": null,
+      "hostStatus": {
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "directChildClosed": true,
+        "containerCleanupConfirmed": true
+      },
+      "archiveVerifiedBefore": true,
+      "archiveVerifiedAfter": true,
+      "counts": {
+        "modules": 30,
+        "cli": 23,
+        "mcp": 3,
+        "cargoLibrary": 2,
+        "pinnedActions": 1,
+        "declared": 3,
+        "rustCfg": 4,
+        "inputFlows": 6
+      },
+      "boundaries": {
+        "lifecycleScripts": false,
+        "targetCodeExecution": false,
+        "installs": false,
+        "externalNetwork": false,
+        "deniedExternalAttempts": 0,
+        "trustedCargoTarCommands": 4,
+        "trustedCargoPermissionCommands": 2,
+        "trustedActionsTarCommands": 2,
+        "trustedActionsPermissionCommands": 1,
+        "jevLive": false,
+        "published": false
+      },
+      "limits": {
+        "hostDeadlineMs": 180000,
+        "runnerDeadlineMs": 120000,
+        "cpus": 2,
+        "memoryBytes": 2147483648,
+        "pids": 512,
+        "tmpfsBytes": 536870912,
+        "hostPipeBytes": 4194304
+      },
+      "tools": {
+        "/usr/local/bin/node": {
+          "sha256": "de21e5b6e081aa16f86413aeba8c77fac44670cb6fe2748cc7c00329e6e6aa3a",
+          "realpath": "/usr/local/bin/node"
+        },
+        "/usr/bin/git": {
+          "sha256": "54af380ba6ca1b36305358e99427a31ae4b0af5dc5cb6d0198c6f2f16e97651d",
+          "realpath": "/usr/bin/git"
+        },
+        "/usr/bin/tar": {
+          "sha256": "fa2df5eddc2295398bf869b103818b45184cfaa99ec66ae1af7ed3bdf4c94423",
+          "realpath": "/usr/bin/tar"
+        },
+        "/bin/chmod": {
+          "sha256": "ca00b5e3f39f71555b48b45effd7be511d3e73d87a767579bc10aff81bf02bc6",
+          "realpath": "/usr/bin/chmod"
+        }
+      },
+      "git": "git version 2.39.5",
+      "networkAllowed": false,
+      "pullAllowed": false,
+      "sourceReadOnly": true,
+      "containerRootReadOnly": true,
+      "minimalEnvironment": true,
+      "receipts": {
+        "host-receipt.json": "f5cc00bd3525ae9edf66f8593fc7535cf6ea31ab64b0192ccde7b5f474deeb36",
+        "execution-receipt.json": "3cd4819d63448e76c72466491685018bdfc8ad60fea3d8b967cb86a1c4fc618b",
+        "retained-smoke.json": "f5e060ee08fdeb8c6ac760061bf56fa971d301ff71861db224025f41ba517fa2"
+      }
+    }
+  ],
+  "limitations": [
+    "Frozen736/build00af only; no result transfer to later workflow-secret runtime or archive209.",
+    "Earlier 211-file full matrix and missing-Git blocked profiles remain separate, unchanged records.",
+    "Cached Git preparation base is operator-trusted local tooling; recorded hashes are not publisher authentication.",
+    "This batch reused already prepared images; no new downloads or installations. Earlier setup failures remain in the prior tooling checkpoint.",
+    "No macOS/Windows/all-platform support inference, security accuracy, maturity point, publication or release authorization.",
+    "No audited target program, actual source case, corpus label, live Jev or external network used."
+  ]
+}

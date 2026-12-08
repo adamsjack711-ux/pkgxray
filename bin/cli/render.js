@@ -157,7 +157,7 @@ function renderGuardMarkdown(result) {
   lines.push(...require("../../src/review-plan").renderReviewPlan(result.reviewPlan));
   if (result.assessment) {
     const checks = result.assessment.checks;
-    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}.`,
+    lines.push(`Checks: source ${checks.source}; vulnerabilities ${checks.vulnerabilities}; direct dependencies ${checks.directDependencies}${checks.wheelRecord ? `; wheel RECORD ${sanitizeForTerminal(checks.wheelRecord)}` : ""}.`,
       "A passing verdict means no blocking findings within these checks; it is not proof of harmlessness.", "");
   }
 

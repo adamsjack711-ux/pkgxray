@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T21:55:47.496270+00:00",
+  "candidateRevision": "8453a4da5988bc9c2d15bd79e0dab27e7db8a45c",
+  "buildId": "ae7d915cec2738e4aeadd0ed1570cb207bef03aa9e5994394774964d8ce3c678",
+  "packageVersion": "1.6.0",
+  "publishedCliVersion": "1.5.3",
+  "nodeVersion": "v26.8.2",
+  "npmVersion": "12.0.2",
+  "trackedFilesVerified": 1376,
+  "sourceUnchangedAcrossAllAttempts": true,
+  "initialDocs": {
+    "total": 11,
+    "passed": 9,
+    "failed": 1,
+    "skipped": 1,
+    "cause": "gate environment assigned same /dev/null path for npm user/global configs; npm refused duplicate configuration file"
+  },
+  "terminalChecks": {
+    "lint": {
+      "passed": true
+    },
+    "calibration": {
+      "syntheticCases": 88,
+      "passed": true,
+      "falseBlocks": 0,
+      "misses": 0,
+      "recallDrops": 0
+    },
+    "adversarial": {
+      "syntheticCorrelatedCases": 180,
+      "passed": true,
+      "summary": {
+        "MISS": 0,
+        "FALSE_BLOCK": 0,
+        "REVIEW": 67,
+        "BLOCK": 35,
+        "CLEAR": 78
+      },
+      "baselineRetained": true
+    },
+    "formerHoldout": {
+      "syntheticPreviouslyInspectedCases": 20,
+      "passed": true,
+      "summary": {
+        "MISS": 0,
+        "FALSE_BLOCK": 0,
+        "REVIEW": 10,
+        "BLOCK": 0,
+        "CLEAR": 10
+      },
+      "baselineRetained": true,
+      "untouched": false
+    },
+    "docs": {
+      "total": 11,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 1,
+      "skipScope": "optional-online-published-docs",
+      "attempts": 2,
+      "environmentOnlyCorrection": "distinct empty private user and global npm config paths",
+      "testsChanged": false
+    },
+    "website": {
+      "htmlPages": 8,
+      "historicalCalibrationRuns": 4,
+      "passed": true,
+      "generatedFilesChanged": false
+    }
+  },
+  "networkDeniedAttempts": 0,
+  "networkConfinement": "JavaScript preload guards only; no OS sandbox certificate",
+  "originalCasesEvaluated": 0,
+  "originalCorpusAccessed": false,
+  "labelsRead": false,
+  "liveJev": false,
+  "targetExecutionPerformed": false,
+  "installPerformed": false,
+  "accuracyClaim": false,
+  "scoresChanged": false,
+  "published": false,
+  "deployed": false,
+  "kind": "ae7-local-release-gates",
+  "privateTerminalReceiptSha256": "12d67d81dd825d3e1191a9359c0b669a95d1fbc21257c6709ac5624d3e8c75de",
+  "privateManifestSha256": "3fdb8865357887e151bd52b0fa834787b1317718f0970c2d38a33022d86aaa61",
+  "privateManifestEntries": 26,
+  "limitations": [
+    "synthetic calibration is a regression gate, not independent empirical accuracy",
+    "adversarial fixtures are correlated; former holdout has already been inspected",
+    "optional online documentation test skipped",
+    "JavaScript network-denial preload is not an OS sandbox certificate",
+    "docs temporary package walkthrough does not prove exact retained release archive parity",
+    "no protected-workflow dry-run, transfer, publication, provenance, signature or operator update/rollback exercised"
+  ]
+}

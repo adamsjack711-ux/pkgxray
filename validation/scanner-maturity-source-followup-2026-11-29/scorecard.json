@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "assessmentType": "provisional-engineering-maturity-source-followup",
+  "measurement": false,
+  "notDetectionAccuracy": true,
+  "notSafetyProbability": true,
+  "notIndependentSecurityAudit": true,
+  "assessedAt": "2026-11-30T02:36:52.641909+00:00",
+  "assessmentLocalDate": "2026-11-29",
+  "assessmentTimeZone": "America/Vancouver",
+  "sourceRevision": "68403d4aaecf3169319ec1d39355828d87aef104",
+  "scannerBuildId": "3048053b44c7a06e61c154fda782aa68379dad5d0d8dbd95058b11fd0b386360",
+  "testedRuntimeSourceRevision": "52d0123377afb90c67b09c4081c81c9cf69a52ff",
+  "node": "v26.8.2",
+  "sourceCleanBeforeReport": true,
+  "priorAssessment": {
+    "path": "validation/scanner-maturity-followup-2026-11-29/scorecard.json",
+    "sha256": "c1cd370e1348115a97b1cd400c76061e9c0effa292ca8b25e5ca0a99c3e476be",
+    "sourceRevision": "2487f14d61c325311428d86bcad1ae5a22cf5ff9",
+    "scannerBuildId": "1696134567c0dcb47c1e1f19de74f810c1669170c5b4ec2e1c78631334e55df8",
+    "originalFilesModified": false
+  },
+  "rubric": {
+    "weighting": "Five equally weighted 0\u20132 qualitative criteria; 0 absent/unevidenced, 1 partial/small evidence, 2 substantial within explicitly supported scope. Engineering 2 does not mean independently audited or bug-free.",
+    "criteria": [
+      {
+        "id": "inputIntegrity",
+        "label": "Supported-input identity and integrity",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "behaviorCoverage",
+        "label": "Executable/configuration behavior coverage",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "empiricalEvidence",
+        "label": "Recorded empirical validation",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "engineering",
+        "label": "Bounds, errors, tests and CLI/MCP integration",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "releaseMaturity",
+        "label": "Published/operational maturity of the assessed layer",
+        "range": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "decisionPolicy": [
+    "Use exactly the prior five equally weighted 0..2 criteria.",
+    "Real unlabelled acquisition/compatibility controls justify small empirical evidence 1, not independent accuracy or evidence 2.",
+    "No component increases solely for synthetic fixtures, passing regression gates, preserved REVIEW holds or live toy model labels.",
+    "Input integrity 2 refers to implemented expected-checksum/identity checks in the explicitly supported subset, not publisher trust or universal ecosystem coverage.",
+    "Engineering 2 retains the earlier bounded-integration assessment, not independent audit or absence of bugs.",
+    "All new surface/cross-surface layers remain unpublished at release 0; npm reference release 2 concerns its established baseline and does not mark this candidate released.",
+    "No overall average, safety percentage or detection rate is computed."
+  ],
+  "rows": [
+    {
+      "id": "npm-reference",
+      "name": "npm reference (established published baseline)",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 2
+      },
+      "score": 8,
+      "maximum": 10,
+      "previousScore": 8,
+      "scoreChange": 0,
+      "componentChanges": {}
+    },
+    {
+      "id": "python",
+      "name": "Python wheels/source checks",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 6,
+      "scoreChange": 0,
+      "componentChanges": {}
+    },
+    {
+      "id": "actions",
+      "name": "GitHub Actions",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {}
+    },
+    {
+      "id": "skills",
+      "name": "Agent skills/plugins",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {}
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo/Rust artifact path",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 0,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {}
+    },
+    {
+      "id": "go",
+      "name": "Go inventory, selected artifacts and narrow source linkage",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 1,
+      "componentChanges": {
+        "behaviorCoverage": {
+          "before": 0,
+          "after": 1
+        }
+      }
+    },
+    {
+      "id": "vsix",
+      "name": "VSIX update adapter",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {}
+    },
+    {
+      "id": "jev-cross-surface",
+      "name": "New cross-surface Jev layer",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {}
+    }
+  ],
+  "goChangeRationale": {
+    "basis": "Implemented bounded behavior pass, not synthetic case count or repeated controls.",
+    "supportedFact": "Exact standard-library imports/aliases and whole os.Environ values linked through strings.Join and strings.NewReader into literal http.Post body values in a supported whole-file straight-line subset.",
+    "abstentions": "Unsupported syntax/bindings, shadowing, mutation, partial data, invalid forms, truncation, budget limits and native/source-scope ambiguity do not earn the fact.",
+    "notFullSemantics": [
+      "valid compilation",
+      "build selection",
+      "reachability",
+      "cross-file execution",
+      "completed transport",
+      "native code",
+      "resolved dependency graph"
+    ],
+    "nativeBehaviorModeledRemains": false,
+    "empiricalScoreIncreased": false,
+    "independentReviewerRecommended": true
+  },
+  "historicalLimits": {
+    "npmMaliciousSource": {
+      "selected": 8,
+      "review": 7,
+      "block": 0,
+      "archiveErrors": 1,
+      "currentBuildReplay": false,
+      "report": "validation/external-static-2026-11-29/README.md"
+    },
+    "actionsMaliciousSource": {
+      "selected": 2,
+      "scanned": 1,
+      "review": 1,
+      "block": 0,
+      "notRun": 1,
+      "currentBuildReplay": false,
+      "report": "validation/composite-collection-followup-2026-11-29/README.md"
+    },
+    "cargoMetadataFeasibility": {
+      "candidates": 3,
+      "exactPins": 0,
+      "payloadScans": 0,
+      "notRun": 3
+    },
+    "retainedCargoControls": {
+      "selectedUnique": 5,
+      "replayIsNewIndependentControls": false,
+      "positiveDeclaredBuildReferences": 0
+    },
+    "knownCargoAdvisoryProbe": {
+      "inventoryCandidates": 1,
+      "enabledBlock": 1,
+      "advisoryRecords": 2,
+      "payloadDetectionEvaluated": false
+    },
+    "goPublicSourceControls": {
+      "selected": 3,
+      "newSourceSignalMatches": 0,
+      "independentBenignLabels": false
+    },
+    "jev": "No new live requests. Original19-case below-threshold/unscored observations and expanded8 correlated synthetic probes remain separate; threshold0.8 remains unvalidated."
+  },
+  "validation": {
+    "fullSuiteTotal": 1563,
+    "passed": 1558,
+    "failed": 0,
+    "skipped": 5,
+    "packedExpandedModules": 17,
+    "packedCliCases": 11,
+    "packedLibraryCases": 2,
+    "guardedRetainedReplayCases": 5,
+    "published": false
+  },
+  "evidenceDocumentSha256": {
+    "validation/cargo-artifact-parity-2026-11-29/summary.json": "89d04242ba009a4a92b8542006f56c7a9444536b28d8775b4107e3df9a011a5f",
+    "validation/cargo-artifact-parity-2026-11-29/packed-smoke.json": "c6e3cb9d48ebd1fe601d0944764a20fdcbb8d076da6e40b4b85616006cbeaa81",
+    "validation/cargo-artifact-parity-2026-11-29/retained-replay.json": "287a64afd546a305168b8ac7dda67d1571fe61b3420524c56ea5a46d7b7d0737",
+    "validation/cargo-known-advisory-2026-11-29/summary.json": "96c220d5ac44efea2e42d1b1e260f28a5a460273a93e82ab212b51199152a0b0",
+    "validation/cargo-malicious-feasibility-2026-11-29/summary.json": "e93945a03f16932fc0616400cec31e4dfab1e88e5dee1d14283768e57a6b96e3",
+    "validation/go-source-signals-2026-11-29/summary.json": "29394bc69eae451b03545b52ffbbccf2c5160e7c6331ca6731106796a17579e7",
+    "src/go-source-signals.js": "9f28b35ef0ebab840a513063d1b7c710cad5f112c3dce05ab11e26517491353a",
+    "test/go-source-signals.test.js": "0f9322c9ef6ad97e5c2235c7fff4f715ef6ba289b0c7cbfd93f516fc10d230cd"
+  },
+  "aggregateSafetyScore": null,
+  "accuracyMetrics": null
+}

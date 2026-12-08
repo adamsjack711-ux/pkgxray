@@ -1,0 +1,9 @@
+# Current db7 local maintainer gates
+
+All six required gate groups passed on clean frozen source `2fbb7cec17bc9aeb21c784cc6699bc2efc013a73`, runtime BUILD `db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1`. Seven commands ran once each with zero failed commands, retries or timeouts. All 1436 tracked files, revision and BUILD matched before/after; generated website files stayed unchanged.
+
+The existing calibration gate covered 88 exposed synthetic cases: 78 exact expected-verdict matches, zero hard failures and zero finding mismatches. The existing adversarial baseline gate covered 180 exposed cases across 30 families; the exposed former holdout covered 20 cases across ten families. Both passed with zero MISS/FALSE_BLOCK. REVIEW is distinct from BLOCK; paired filename variants are correlated. These are regression checks, with no new holdout, independent accuracy estimate or score update.
+
+Docs reported 11 tests: ten passed, zero failed and one optional published-network smoke skipped. Distinct empty private user/global npm configurations were used. The unchanged walkthrough internally creates a disposable packed CLI; it does not regenerate or replace the retained `5bbd530aa09bbcc1107c857d908dd457ac4c2d701ad6bba8c8f716a955e38cd3` candidate archive. Website stats rendered the same four historical inputs and validation passed eight HTML pages. Nothing was deployed.
+
+Raw outputs, terminal receipts, full tracked-source manifests and the controller are sealed privately. Independent groups ran concurrently with bounded process groups, capped output, private credential-free directories and offline npm settings. Zero recorded network API denials occurred; the preload guard is not an OS sandbox certificate. No full-suite repeat, original corpus, labels, target execution/install, live Jev, external archive self-guard, publication or release approval occurred. Earlier ae7 evidence and failures remain unchanged.

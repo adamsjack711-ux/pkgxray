@@ -7,7 +7,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates } = require("../src/pep440");
+const { parsePep440, comparePep440, gt, isPrerelease, newerPypiCandidates, canonicalPep440, samePep440Version } = require("../src/pep440");
 
 test("parses the core release + epoch", () => {
   assert.deepEqual(parsePep440("2.31.0").release, [2, 31, 0]);
@@ -122,4 +122,53 @@ test("newerPypiCandidates respects epochs when grouping latestInMajor", () => {
   const picked = newerPypiCandidates("1.0.0", ["1.0.0", "1.4.0", "1!1.0.0"]);
   assert.equal(picked.latest, "1!1.0.0", "the epoch-1 release is newest overall");
   assert.equal(picked.latestInMajor, "1.4.0", "in-major stays within the pinned epoch+major");
+});
+
+test("canonicalPep440 normalizes equivalent spellings and keeps distinct versions distinct", () => {
+  for (const [input, canonical] of [["2.0.0-rc1", "2.0.0rc1"], ["2.0.0.RC1", "2.0.0rc1"], ["1.0-1", "1.0.post1"],
+    ["1.0.post1", "1.0.post1"], ["v1.0", "1.0"], ["1.0alpha2", "1.0a2"], ["1!2.0", "1!2.0"], ["1.0.dev", "1.0.dev0"],
+    ["1.0+Ubuntu-1", "1.0+ubuntu.1"], ["01.02", "1.2"]]) assert.equal(canonicalPep440(input), canonical, input);
+  assert.equal(canonicalPep440("not a version"), null);
+  assert.ok(samePep440Version("2.0.0-rc1", "2.0.0rc1"));
+  assert.equal(canonicalPep440("1.0.0"), "1.0.0", "canonical spelling retains release length");
+  assert.ok(samePep440Version("1.0", "1.0.0"), "PEP 440 zero-pads release tuples for identity");
+  assert.ok(!samePep440Version("1.0rc1", "1.0rc2"));
+  assert.ok(!samePep440Version("weird", "WEIRD"), "unparseable strings only match exactly");
+});
+
+test("PEP 440 identity preserves distinct large integers in every numeric component", () => {
+  const formats = [n => n, n => `${n}!1`, n => `1rc${n}`, n => `1.post${n}`, n => `1.dev${n}`];
+  const neighbors = [
+    ["9007199254740991", "9007199254740992"],
+    ["9007199254740992", "9007199254740993"],
+    ["9".repeat(400), "8".repeat(400)]
+  ];
+  for (const format of formats) for (const [a, b] of neighbors) {
+    const av = format(a), bv = format(b);
+    assert.equal(canonicalPep440(av), av);
+    assert.equal(canonicalPep440(bv), bv);
+    assert.equal(samePep440Version(av, bv), false, `${av} must not name ${bv}`);
+    assert.equal(samePep440Version(bv, av), false);
+    assert.equal(samePep440Version(format(`00${a}`), av), true, "leading zero normalization stays lossless");
+  }
+});
+
+test("PEP 440 identity retains suffixes and local labels while normalizing numeric spellings", () => {
+  for (const [a, b] of [["01.00", "1"], ["00!1.0", "1.0.0"], ["1.0RC01", "1rc1"],
+    ["1.0-00", "1.post0"], ["1.0.dev", "1.dev00"], ["1.0+Ubuntu-001", "1+ubuntu.1"],
+    ["1.0+" + "9".repeat(400), "1+00" + "9".repeat(400)]]) assert.equal(samePep440Version(a, b), true, `${a} / ${b}`);
+  for (const [a, b] of [["1", "1rc0"], ["1", "1.post0"], ["1", "1.dev0"], ["1!1", "1"],
+    ["1+local", "1"], ["1+local.1", "1+local.2"], ["1+01a", "1+1a"],
+    ["1+9007199254740992", "1+9007199254740993"]]) assert.equal(samePep440Version(a, b), false, `${a} / ${b}`);
+  assert.equal(canonicalPep440("1+Ubuntu_001.02"), "1+ubuntu.1.2");
+  for (const value of [null, undefined, 1, {}, new String("1")]) assert.equal(samePep440Version(value, value), false);
+});
+
+test("PEP 440 identity canonicalization has explicit text and segment budgets", () => {
+  assert.equal(canonicalPep440("1".repeat(8192)), "1".repeat(8192));
+  assert.equal(canonicalPep440("1".repeat(8193)), null);
+  assert.equal(canonicalPep440(Array(129).fill("1").join(".")), null);
+  assert.equal(canonicalPep440("1+" + Array(129).fill("a").join(".")), null);
+  assert.equal(samePep440Version("1".repeat(8193), "0" + "1".repeat(8193)), false);
+  assert.equal(samePep440Version("1".repeat(8193), "1".repeat(8193)), true, "exact strings require no canonicalization");
 });

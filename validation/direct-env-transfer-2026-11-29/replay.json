@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "caseId": "known-dist-runtime-direct-env-body-regression",
+  "independentEvaluation": false,
+  "sourceSha256": "aa37d85eb97146335a7945d417cbb74cd4c952787841f752e3cced305b9ee719",
+  "sourceBytes": 307333,
+  "targetCodeExecuted": false,
+  "networkRequested": false,
+  "jevRequested": false,
+  "sourceContentReturned": false,
+  "startedAt": "2026-11-30T00:23:15.933Z",
+  "rows": [
+    {
+      "label": "before",
+      "path": "local/main.js",
+      "sourceRevision": "62d2565c72e26f4ad6e66e23ab36d692c4233054",
+      "sourceClean": true,
+      "scannerBuildId": "63ac58e0397bea5fb628ae82d4d7d7a0fe4d00f3d4c7f655fe766440152c0b76",
+      "verdict": "block",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 0,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "high:network-exfil-or-loader": 1,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1
+      }
+    },
+    {
+      "label": "after",
+      "path": "local/main.js",
+      "sourceRevision": "f6bf5829ea48e95347f6b0e8678c88a9dd6f6f89",
+      "sourceClean": true,
+      "scannerBuildId": "8a16626af9921c771cdcd6977a2ade9ffa3cebc50d17d9872f15b9cbbb4f7595",
+      "verdict": "block",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 1,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "high:network-exfil-or-loader": 2,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1
+      }
+    },
+    {
+      "label": "before",
+      "path": "local/dist/main.js",
+      "sourceRevision": "62d2565c72e26f4ad6e66e23ab36d692c4233054",
+      "sourceClean": true,
+      "scannerBuildId": "63ac58e0397bea5fb628ae82d4d7d7a0fe4d00f3d4c7f655fe766440152c0b76",
+      "verdict": "review",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 0,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1,
+        "medium:network-exfil-or-loader": 1
+      }
+    },
+    {
+      "label": "after",
+      "path": "local/dist/main.js",
+      "sourceRevision": "f6bf5829ea48e95347f6b0e8678c88a9dd6f6f89",
+      "sourceClean": true,
+      "scannerBuildId": "8a16626af9921c771cdcd6977a2ade9ffa3cebc50d17d9872f15b9cbbb4f7595",
+      "verdict": "block",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 1,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "high:network-exfil-or-loader": 1,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1,
+        "medium:network-exfil-or-loader": 1
+      }
+    },
+    {
+      "label": "before",
+      "path": "local/vendor/main.js",
+      "sourceRevision": "62d2565c72e26f4ad6e66e23ab36d692c4233054",
+      "sourceClean": true,
+      "scannerBuildId": "63ac58e0397bea5fb628ae82d4d7d7a0fe4d00f3d4c7f655fe766440152c0b76",
+      "verdict": "block",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 0,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "high:network-exfil-or-loader": 1,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1
+      }
+    },
+    {
+      "label": "after",
+      "path": "local/vendor/main.js",
+      "sourceRevision": "f6bf5829ea48e95347f6b0e8678c88a9dd6f6f89",
+      "sourceClean": true,
+      "scannerBuildId": "8a16626af9921c771cdcd6977a2ade9ffa3cebc50d17d9872f15b9cbbb4f7595",
+      "verdict": "block",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 1,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "high:network-exfil-or-loader": 2,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1
+      }
+    },
+    {
+      "label": "before",
+      "path": "local/examples/dist/main.js",
+      "sourceRevision": "62d2565c72e26f4ad6e66e23ab36d692c4233054",
+      "sourceClean": true,
+      "scannerBuildId": "63ac58e0397bea5fb628ae82d4d7d7a0fe4d00f3d4c7f655fe766440152c0b76",
+      "verdict": "review",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 0,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1,
+        "medium:network-exfil-or-loader": 1
+      }
+    },
+    {
+      "label": "after",
+      "path": "local/examples/dist/main.js",
+      "sourceRevision": "f6bf5829ea48e95347f6b0e8678c88a9dd6f6f89",
+      "sourceClean": true,
+      "scannerBuildId": "8a16626af9921c771cdcd6977a2ade9ffa3cebc50d17d9872f15b9cbbb4f7595",
+      "verdict": "block",
+      "allowed": false,
+      "wholeSourceInspected": true,
+      "sourceHashMatched": true,
+      "conditionalLinkedFindings": 1,
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1,
+        "high:network-exfil-or-loader": 1,
+        "medium:credential-export": 1,
+        "medium:environment-access": 1,
+        "medium:network-exfil-or-loader": 1
+      }
+    }
+  ],
+  "recipeSha256": "5cd9640da9cd979d8c8313db8aa32a5939ac8649bca5b2aba2539d65fd0e442d",
+  "completedAt": "2026-11-30T00:23:17.394Z"
+}

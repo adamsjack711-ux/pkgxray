@@ -39,6 +39,36 @@ function stdioTarget(mode) {
   return { command: process.execPath, args: [FIXTURE, ...(mode ? [mode] : [])] };
 }
 
+// libuv deliberately does not close Windows fd 0-2 via fs.closeSync, and
+// net.Socket's pipe handle duplicates those standard handles. Use a real fd 3
+// input pipe to test broken writes on every OS, without mocking I/O or errors.
+// The unchanged client implementation sees its normal child.stdin interface.
+// https://github.com/nodejs/node/blob/v22.23.5/deps/uv/src/win/fs.c#L633-L636
+// https://github.com/nodejs/node/blob/v22.23.5/deps/uv/src/win/pipe.c#L2263-L2280
+function clientWithClosableInputPipe() {
+  const filename = path.resolve(__dirname, "../src/mcp-client.js");
+  const load = require("node:module").createRequire(filename);
+  const childProcess = require("node:child_process");
+  const module = { exports: {} };
+  const compile = require("node:vm").compileFunction;
+  const entry = compile(fs.readFileSync(filename, "utf8"),
+    ["exports", "require", "module", "__filename", "__dirname"], { filename });
+  const spawn = (command, args, options) => {
+    assert.equal(command, process.execPath);
+    assert.deepEqual(args.slice(0, 2), [FIXTURE, "close-stdin"]);
+    assert.equal(args.length, 3);
+    assert.deepEqual(options.stdio, ["pipe", "pipe", "pipe"]);
+    const child = childProcess.spawn(command, [...args, "3"], {
+      ...options, stdio: ["ignore", "pipe", "pipe", "pipe"]
+    });
+    child.stdin = child.stdio[3];
+    return child;
+  };
+  entry(module.exports, name => name === "node:child_process"
+    ? { ...childProcess, spawn } : load(name), module, filename, path.dirname(filename));
+  return module.exports.enumerateMcpServer;
+}
+
 // ---------------------------------------------------------------------------
 // stdio transport
 // ---------------------------------------------------------------------------
@@ -117,6 +147,95 @@ test("stdio: early exit rejects with the stderr excerpt", async () => {
     enumerateMcpServer(stdioTarget("exit-early"), { timeoutMs: 10_000 }),
     /exited before enumeration.*crashing on purpose/s
   );
+});
+
+test("stdio: early exit fails fast even when an escaped grandchild holds the pipes open", { skip: process.platform === "win32" }, async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-orphan-"));
+  const pidFile = path.join(directory, "orphan.pid");
+  t.after(() => {
+    try { process.kill(Number(fs.readFileSync(pidFile, "utf8")), "SIGKILL"); } catch { /* already gone */ }
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const started = Date.now();
+  await assert.rejects(
+    enumerateMcpServer({ command: process.execPath, args: [FIXTURE, "exit-orphan", pidFile] }, { timeoutMs: 10_000 }),
+    error => {
+      assert.equal(error.phase, "transport");
+      assert.match(error.message, /exited before enumeration/);
+      return true;
+    }
+  );
+  assert.ok(Date.now() - started < 5_000, `early exit waited ${Date.now() - started}ms instead of failing fast`);
+});
+
+test("stdio: the enclosing client exits while an escaped pipe holder remains alive", async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-client-exit-"));
+  const pidFile = path.join(directory, "orphan.pid");
+  const clientFile = path.resolve(__dirname, "../src/mcp-client.js");
+  const code = `require(${JSON.stringify(clientFile)}).enumerateMcpServer({
+    command: process.execPath, args: [${JSON.stringify(FIXTURE)}, "exit-orphan", ${JSON.stringify(pidFile)}]
+  }, { timeoutMs: 10000 }).then(() => { process.exitCode = 1; }, error => {
+    process.stdout.write(JSON.stringify({phase:error.phase,message:error.message}) + "\\n");
+  });`;
+  const child = require("node:child_process").spawn(process.execPath, ["-e", code], {
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  let output = "", stderr = "", timer;
+  child.stdout.on("data", chunk => { output += chunk; });
+  child.stderr.on("data", chunk => { stderr += chunk; });
+  const closed = new Promise(resolve => {
+    child.once("error", error => resolve({error}));
+    child.once("close", (exitCode, signal) => resolve({exitCode, signal}));
+  });
+  try {
+    const outcome = await Promise.race([closed, new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), 5000);
+    })]);
+    assert.ok(outcome, "the failed client remained alive on inherited stdio pipes");
+    assert.equal(outcome.error, undefined);
+    assert.equal(outcome.exitCode, 0, stderr);
+    assert.equal(outcome.signal, null, stderr);
+    const failure = JSON.parse(output);
+    assert.equal(failure.phase, "transport");
+    assert.match(failure.message, /exited before enumeration.*crashing on purpose/s);
+    const orphan = Number(fs.readFileSync(pidFile, "utf8"));
+    assert.ok(Number.isSafeInteger(orphan) && orphan > 0);
+    // The independent harness has not killed it yet: process exit above must
+    // come from releasing the client's own handles, not killing this writer.
+    assert.doesNotThrow(() => process.kill(orphan, 0));
+  } finally {
+    clearTimeout(timer);
+    if (child.exitCode === null && child.signalCode === null) child.kill("SIGKILL");
+    await closed;
+    try {
+      const orphan = Number(fs.readFileSync(pidFile, "utf8"));
+      if (Number.isSafeInteger(orphan) && orphan > 0) process.kill(orphan, "SIGKILL");
+    } catch (error) { if (!["ENOENT", "ESRCH"].includes(error.code)) throw error; }
+    fs.rmSync(directory, {recursive:true, force:true});
+  }
+});
+
+test("stdio: closed stdin after initialize rejects with stderr and reaps the child", async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-closed-stdin-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const variants = [["fd3", clientWithClosableInputPipe()]];
+  // POSIX really closes the standard read descriptor; Windows intentionally
+  // keeps it open. Do not call the fd3 case proof of Windows fd0 closure.
+  if (process.platform !== "win32") variants.push(["fd0", enumerateMcpServer]);
+  for (const [label, enumerate] of variants) {
+    const pidFile = path.join(directory, `child-${label}.pid`);
+    await assert.rejects(
+      enumerate({ command: process.execPath, args: [FIXTURE, "close-stdin", pidFile] }, { timeoutMs: 2000 }),
+      error => {
+        assert.equal(error.phase, "transport");
+        assert.match(error.message, /exited before enumeration.*fixture: stdin closed on purpose/s);
+        return true;
+      }
+    );
+    const pid = Number(fs.readFileSync(pidFile, "utf8"));
+    assert.ok(Number.isSafeInteger(pid) && pid > 0);
+    assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+  }
 });
 
 test("stdio: output past the cap fails enumeration instead of OOMing", async () => {

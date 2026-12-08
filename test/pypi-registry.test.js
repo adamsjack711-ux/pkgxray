@@ -128,3 +128,12 @@ test("sha256ToSri produces a verifiable npm SRI string", () => {
   // Round-trips to the same base64 npm's integrity check would compare against.
   assert.equal(sri, "sha256-" + bytes.toString("base64"));
 });
+
+
+test("release selection supports explicit wheel/sdist and never substitutes unknown formats", () => {
+  assert.equal(releaseFileForVersion(fixture(), "1.2.3", "wheel").packagetype, "bdist_wheel");
+  assert.equal(releaseFileForVersion(fixture(), "1.2.3", "sdist").packagetype, "sdist");
+  const unsupported = fixture({ releases: { "1.2.3": [{ packagetype: "sdist", filename: "demo.zip", url: "u", digests: {sha256:"a"} }] } });
+  assert.equal(releaseFileForVersion(unsupported, "1.2.3"), null);
+  assert.throws(() => releaseFileForVersion(fixture(), "1.2.3", "anything"), /Invalid/);
+});

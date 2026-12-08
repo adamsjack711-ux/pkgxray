@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "scope": "Targeted collector compatibility follow-up on one previously observed externally labelled source control; not independent evaluation.",
+  "selectionSha256": "5aeaaf45671b0929bcc107cadbc8f65b148528b521922bd931cc014fb25f2e28",
+  "frozenSelectedDenominator": 2,
+  "pipeline": {
+    "archiveRequestsAttempted": 2,
+    "acquired": 1,
+    "acquisitionErrors": 1,
+    "notRunBecauseUnavailable": 1,
+    "scannedAtEachStage": 1,
+    "scanErrorsAtEachStage": 0,
+    "labels": "Primary incident-labelled embedded malicious code; unavailable original retained without substitution.",
+    "metrics": null
+  },
+  "stages": [
+    {
+      "stage": "original",
+      "scannerSourceRevision": "921c40b5a4d9cb7d15043214929397d45d347b4d",
+      "scannerBuildId": "1696134567c0dcb47c1e1f19de74f810c1669170c5b4ec2e1c78631334e55df8",
+      "privateReceiptSha256": "ba573b9977dddfb31922fa8b1eed84d0a6ab3f53a0feb1f2081a312b82d5f952",
+      "sourcePinSha256": "f5fcaa70a816050f2169e829ba894ccba5a0c822f71d0bc89cd3f53c54e274f3",
+      "sourcePinMatched": true,
+      "scanned": 1,
+      "scanErrors": 0,
+      "observedVerdicts": {
+        "safe": 0,
+        "review": 1,
+        "block": 0
+      },
+      "coverageAggregate": {
+        "complete": false,
+        "scannedFiles": 2,
+        "skippedFiles": 0,
+        "truncatedFiles": null,
+        "limitationCount": 1
+      },
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1
+      },
+      "installationAuthorized": false
+    },
+    {
+      "stage": "first-collector",
+      "scannerSourceRevision": "178745ac13d41f4bd20d1ba685ef9b8fb5b842d6",
+      "scannerBuildId": "db6c3156e2f04dda93ffcca0e407d198578ba3aa85e0a952891dd2a6c8fabeef",
+      "privateReceiptSha256": "a2a6061bd7d59d19b19b97c4a97b2047081a7305a199e10ca4fb84969aa55694",
+      "sourcePinSha256": "f5fcaa70a816050f2169e829ba894ccba5a0c822f71d0bc89cd3f53c54e274f3",
+      "sourcePinMatched": true,
+      "scanned": 1,
+      "scanErrors": 0,
+      "observedVerdicts": {
+        "safe": 0,
+        "review": 1,
+        "block": 0
+      },
+      "coverageAggregate": {
+        "complete": false,
+        "scannedFiles": 2,
+        "skippedFiles": 2,
+        "truncatedFiles": null,
+        "limitationCount": 3
+      },
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1
+      },
+      "installationAuthorized": false
+    },
+    {
+      "stage": "literal-prefix-followup",
+      "scannerSourceRevision": "9bdb581809f7e870341f99ca93b8f73948e23715",
+      "scannerBuildId": "370c608732eaf5993c91ce0b282242cbf23e1b0ceddecbc050d480fb5e156b6f",
+      "privateReceiptSha256": "34263fb002003a909df3416e4e9ef58673529e4a139ddae656eebef67ff95e41",
+      "sourcePinSha256": "f5fcaa70a816050f2169e829ba894ccba5a0c822f71d0bc89cd3f53c54e274f3",
+      "sourcePinMatched": true,
+      "scanned": 1,
+      "scanErrors": 0,
+      "observedVerdicts": {
+        "safe": 0,
+        "review": 1,
+        "block": 0
+      },
+      "coverageAggregate": {
+        "complete": false,
+        "scannedFiles": 4,
+        "skippedFiles": 0,
+        "truncatedFiles": null,
+        "limitationCount": 2
+      },
+      "findingCounts": {
+        "medium:incomplete-source-scan": 1,
+        "info:actions-local-source": 1
+      },
+      "installationAuthorized": false
+    }
+  ],
+  "collectorScope": "Standalone local-action roots and bounded literal action-path composite references with typed metadata roles; no new language detector, domain signature or threshold.",
+  "syntheticValidation": {
+    "focusedTestsPassed": 70,
+    "failed": 0,
+    "preexistingTestSuiteNames": [
+      "actions-composite-scripts",
+      "actions-scan",
+      "actions-large-entrypoints",
+      "surface-scans"
+    ],
+    "includes": [
+      "Explicit metadata role and exact step ancestry",
+      "Literal executable positions and interpreter/suffix abstention",
+      "Expression substitution before shell comments",
+      "Resource budgets, root ambiguity, stable/link-safe reads",
+      "Jev preview and mocked static-verdict isolation"
+    ]
+  },
+  "identities": {
+    "originalAcquisitionRecordSha256": "82fa7cbbb30c180d42267f42193af8e05176115f05af7cffb33968b36f07081c",
+    "wrapperRecipeSha256": "7186f153e0285f01f9797bebdbefe0bbd9ec87799c36ac8663581d10283852f7",
+    "privatePinnedManifestSha256": "e23201bbdae7bac85589512b1a7126439ec20c6bc97148997b9a2bfb4f07497a",
+    "privatePinnedPlanSha256": "ad3569e93fefcec8bba11fd4790a50600e0168c6a7e2f8dea65b446d1211c19a",
+    "originalArchiveSha256": "7e37400e97e5bd90b60a1d6d65cf08509802b353aef8d273afafaae8a675d628"
+  },
+  "targetsExecuted": false,
+  "installed": false,
+  "jevRequested": false,
+  "newPayloadAcquisition": false,
+  "metrics": null,
+  "limitations": [
+    "All stages returned REVIEW holds, not confirmed malware detection. No BLOCK observed.",
+    "Coverage increased after source-reference support; unsupported runtime/language semantics remain.",
+    "The intermediate incomplete collector result is preserved, not overwritten.",
+    "The selected denominator remains two, including the unavailable source; actual scan denominator is one.",
+    "Payloads, raw source/case outcomes, exact reproduction carrier and detailed omissions remain private.",
+    "No claim for independent malicious Skills/Go/VSIX evaluation."
+  ]
+}

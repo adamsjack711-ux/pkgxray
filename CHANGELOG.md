@@ -1,10 +1,59 @@
 # Changelog
 
-## Unreleased — integrated Jev review
+## Unreleased — 1.6.0 candidate: expanded static scan surfaces
 
-- Run explicitly requested Jev review inside the shared guard pipeline before decisions, receipts and promotion.
-- Add opt-in decision gating to evidence, guard and deep-all lockfile scans across CLI and local MCP. High scores or unavailable reviews require REVIEW; low scores never clear static findings.
-- Offer free maintainer-funded Jev review/gating in the public MCP with bounded source uploads, redacted responses and private daily request/token counters.
+This is an unpublished candidate, not a release or installation approval.
+Published installation examples remain pinned to verified npm 1.5.3. The minor
+version follows the additive-command/surface [release policy](docs/release.md).
+
+- Add bounded local Actions, skills/plugin, Rust/Go and before/after VSIX scans
+  across CLI and opt-in local MCP, plus wheel selection and RECORD verification.
+- Add exact Cargo/Go checksum-bound artifact inspection and a separate POSIX
+  root-Action SDK requiring an externally supplied archive digest and raw Git
+  proof. Local selected-source proof is SDK-only; it is not a CLI/MCP proof or
+  remote acquisition override. No publisher authentication is inferred.
+- Connect bounded Actions configuration/input flows, literal shell envelopes,
+  Go source patterns and typed Rust build/procedural-macro/CFG flows. Unknown
+  syntax, external/native behavior, unresolved dependencies and resource gaps
+  remain explicit; these are conditional source facts, not execution proofs.
+- Link supported workflow secret-context environment mappings and same-step
+  aliases to explicit curl body/header templates. Reserved bindings and unknown
+  shell syntax abstain; no runtime secret, grant or transmission is resolved.
+- Offer original-source-only advisory Jev review and keyless preview for the
+  experimental surfaces. Their complete static report and freshly calculated
+  authorization remain unchanged; no model response can authorize installation.
+- Preserve the published 1.5.2/1.5.3 modular auditor and CLI refactors, Jev guard
+  integration, credential/flow and lexer/bypass fixes, fail-closed policy and
+  recheck behavior, and npm archive paths containing spaces or punctuation.
+- Keep platform, CLI/MCP roots, source-JSON privacy and SDK-only boundaries in
+  the prospective [surface matrix](docs/scan-surfaces.md#candidate-platform-and-interface-matrix)
+  and [operator runbook](docs/experimental/actions-cargo-operations.md).
+- Make manual release runs validation-only, require matching protected-tag
+  context for release publication, and check the workflow's same packed archive
+  through the retained CLI/MCP/SDK harness before upload. Actual protection,
+  credential scoping, signed-tag review and a protected dry run remain pending.
+
+The [unchanged maturity rubric](docs/experimental/maturity-target.md) and
+[frozen evidence index](validation/README.md) remain scoped snapshots. A version
+bump, synthetic test, packed smoke or prior-source result grants no maturity
+point, malware-detection accuracy claim or publication status to this candidate.
+All expanded surfaces retain false installation authority and unsupported
+behavior/graph holds; blocking evidence remains blocking.
+
+## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
+
+In an OSV advisory replay, Package X-Ray 1.5.2 returned BLOCK for all 3,382 known Shai-Hulud versions tested.
+
+The published 1.5.2 scanner API replayed recorded OSV findings against synthetic manifests. It returned BLOCK for all 3,382 OSV-listed versions and for 0 of 1,083 neighbouring versions with no OSV finding. Those neighbours were not independently verified clean, and 132 listed versions had no eligible comparison. With package identity alone and no advisory evidence, all 3,382 returned SAFE in this replay. This verifies advisory matching; it did not test package contents, unknown-malware detection, or whether the install gate stopped a real install.
+
+The advisory replay is separate from the published 1.5.2 fail-closed regression failures (15 of 22 checks failed). Version 1.5.3 includes PR #139:
+
+- Keep unchecked vulnerability results at REVIEW and preserve guard decisions and mandatory holds across CLI and MCP scans.
+- Return nonzero for BLOCK without a baseline and fail closed when recheck evaluations are unavailable.
+- Pass the loaded policy to scans, warn when configuration weakens failure policy, and pin the Action scan-error policy to fail-closed.
+- Use npm file-path specs for approved local archives so spaces and literal percent characters survive npm resolution. Preserve integrity verification, lifecycle disabling and promotion checks.
+
+The published npm package, hosted MCP service and MCP Registry descriptor are verified; publication evidence is in `validation/release-1.5.3-2026-11-30/`. The separate Windows archive test remains unverified on Windows.
 
 ## 1.5.2 (2026-11-29) — detection engine refactor
 

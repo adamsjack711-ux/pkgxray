@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T19:05:25.755089+00:00",
+  "sourceRevision": "6179fa532d368943ef2918cacec541db0bbe86c2",
+  "sourceClean": true,
+  "scannerBuildId": "7f0b6cad67578e34431f81e0584b50469e0acc8c9ca1dd79a9a8770c1068b2bf",
+  "packedBuildId": "7f0b6cad67578e34431f81e0584b50469e0acc8c9ca1dd79a9a8770c1068b2bf",
+  "scannerPackageArchiveSha256": "576248e9d4d972f02d335e785bab3e453968d2d96b02403747bcef65bdc47364",
+  "testResults": {
+    "total": 1835,
+    "passed": 1830,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lintPassed": true,
+  "regressionGates": {
+    "calibrationCases": 88,
+    "correlatedAdversarialSyntheticCases": 180,
+    "formerlyInspectedHoldoutCases": 20,
+    "allPassed": true,
+    "independentHoldoutClaimed": false
+  },
+  "packedResults": {
+    "modules": 30,
+    "cliCases": 23,
+    "mcpFixtures": 3,
+    "cargoLibraryCases": 2,
+    "actionsProofLibraryCases": 1,
+    "pinnedActionsArtifactLibraryCases": 1,
+    "declaredFlowSdkCases": 3,
+    "rustControlFlowSdkCases": 4,
+    "actionsInputFlowSdkCases": 6,
+    "actionsInputSdkPlainPreviewMockedModes": 5,
+    "rejectedProofsBeforeJev": 3,
+    "sourceAndPackedBuildMatch": true
+  },
+  "scopeDesign": {
+    "path": "docs/experimental/actions-input-flow-design.md",
+    "initialCommit": "3a538a9442a93e0dcfaa4363ecb07726251fc7ec",
+    "initialSha256": "031face98d59d35baeb9115f953a86e7c43e238a35a5d07e8c6857e5253149d9",
+    "currentSha256": "437e5217b448777267a377e6a0bc9edaedece534035d13337e3c89df1a4f4083",
+    "frozenBeforeImplementation": true
+  },
+  "currentScores": {
+    "actions": 7,
+    "cargo": 7
+  },
+  "onlyComponentChange": "actions.behaviorCoverage:1to2",
+  "independentCodeAndRubricReview": {
+    "clear": true,
+    "namedExpressionFix": "040b798abe0a62578db9c89c6b8e0499dc08eea3",
+    "argumentsFix": "01ec1d5dd9e74122445b70b04773df10e91a19a7",
+    "method": "Separate agent code/rubric review; evidence infrastructure author, not Actions runtime author or blinded original-source adjudicator; no tests/scanner/corpus/model/compiler/target execution by reviewer."
+  },
+  "logSha256": {
+    "full": "76395f857f6fc93c7f9d53999df68704b8753c4b249931171e5c407ad42ef829",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "calibration": "2bcdd168af7fea1840c6813bc7ade16d2721d52b9d36fb8081e583e26048ed2b",
+    "adversarial": "4f421c6ce82802ed18f536e3809c71f944cafdb89e2fb978c3869da3d143ab54",
+    "formerlyInspectedHoldout": "9369b3f49e78630a430a6995211735d9dc05096286934d4985ab3f92df179d71",
+    "packed": "3b0b75995598fbe0a6d4028a6bd2f3f4c650f82a35e8081c1c6c2a5702b33cd2"
+  },
+  "publicFileSha256": {
+    "README.md": "6faaefe3cf1903d2995cb0e53b081bb45605086894fe5d2eaec458f65c2abe0e",
+    "scorecard.json": "0bad6f149c00c4c76dba92c7d32d32cabcf73114a9b567cf283e6efec26f4e67",
+    "packed-smoke.json": "3b0b75995598fbe0a6d4028a6bd2f3f4c650f82a35e8081c1c6c2a5702b33cd2",
+    "packed-transition.json": "815df3a12c868af22a59fc6693fad9d35956cbd661312e56311e3520af3fafa4"
+  },
+  "goalAchieved": false,
+  "boundaries": {
+    "newRealSourceScans": 0,
+    "liveJevRequests": 0,
+    "installationAuthorized": false,
+    "published": false,
+    "remoteCiExecuted": false
+  }
+}

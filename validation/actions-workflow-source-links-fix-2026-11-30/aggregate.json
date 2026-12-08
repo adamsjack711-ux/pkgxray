@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T22:18:13.151765+00:00",
+  "baseRevision": "35547306906b2828305d0e56c49d57ccce667c81",
+  "previousRuntimeBuildId": "ae7d915cec2738e4aeadd0ed1570cb207bef03aa9e5994394774964d8ce3c678",
+  "candidateRuntimeBuildId": "82464ff1a24b7bdb7765fbe8f1de685ccbb32077703d76379a9c11998b187145",
+  "reviewStatus": "independent-code-review-pending; broader release review incomplete",
+  "findings": [
+    {
+      "severity": "P2",
+      "file": "src/actions-scan.js",
+      "previousLines": [
+        523,
+        536
+      ],
+      "issue": "Workspace workflow collector admitted multiply linked files, including owned inert source linked from outside selected root into source capture and keyless Jev preview.",
+      "reproduced": true
+    },
+    {
+      "severity": "P2",
+      "file": "src/actions-scan.js",
+      "previousLines": [
+        533,
+        534
+      ],
+      "issue": "Final snapshot checked descriptor metadata and canonical string path without final named-path device/inode, accepting owned path replacement after final descriptor stat.",
+      "newRegressionFailsOldFrozenSource": true
+    }
+  ],
+  "implementation": "Require named, opened, immediately named and final descriptor/named snapshots to stay regular, single-link and identity/size/mtime/ctime consistent before capture; bounded64KiB signal-aware read chunks; visible omitted/change coverage reasons",
+  "sourceHashes": {
+    "previousActionsScanSha256": "2300702e5a6428e94b17f21959d1a498764fc43b607909e8c75ae9b96d731d56",
+    "candidateActionsScanSha256": "ecb29671502065135b337564cf01d0686f5f3c9c3b764563f882da1039f50eac",
+    "candidateTestsSha256": "d7eadda8301ba8bc30fc4ce2235bb0f48860a407ba86cab6946efb3ee031a4f6"
+  },
+  "checks": {
+    "preFixOwnedHardlinkProbe": {
+      "confirmed": true,
+      "linkedWorkflowCaptured": true,
+      "outsideMarkerInKeylessPreview": true,
+      "normalWorkflowCaptured": true,
+      "resultSha256": "81827b4e6d0a35b55a2cab5e28d4b8dde3978d2bbf3b6d38541bb2f2da933557"
+    },
+    "twoRegressionsAgainstUnchangedFrozenAe7": {
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "expectedFailure": true
+    },
+    "initialFocusedAfterFix": {
+      "total": 40,
+      "passed": 39,
+      "failed": 1,
+      "cause": "inert replacement injection compared noncanonical /var test path to canonical /private/var collector path; injection did not occur",
+      "fix": "test canonicalizes owned fixture root before interception; implementation unchanged"
+    },
+    "focusedActionsTerminal": {
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0
+    },
+    "relatedFocusedTerminal": {
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "test/actions-scan.test.js",
+        "test/actions-source-context.test.js",
+        "test/actions-git-proof.test.js",
+        "test/actions-artifact.test.js",
+        "test/actions-input-selection.test.js",
+        "test/surface-scans.test.js"
+      ]
+    },
+    "whitespace": true
+  },
+  "newOriginalCases": 0,
+  "originalCorpusAccessed": false,
+  "liveJev": false,
+  "targetCodeExecuted": false,
+  "installs": false,
+  "published": false,
+  "scoresChanged": false,
+  "accuracyClaim": false,
+  "priorEvidenceAutomaticallyTransferred": false,
+  "kind": "actions-workflow-source-links-fix",
+  "privateReceiptSha256": "447dbc6200626a3eb6e369184c84748a8e361c1ce9b69e5a0e66546737bb0f95",
+  "privateManifestSha256": "c209cccdc656d5ac6f6f30d7e3f6aeec6afd0f46bf494c08d958a4b2147c9087"
+}

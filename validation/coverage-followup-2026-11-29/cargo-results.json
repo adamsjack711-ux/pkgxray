@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "cargo-public-five-v1",
+  "cohortSha256": "d7bc4b16968a16bc1477652ad00a4ff14596b26ed68159b10b43aee88a0b228a",
+  "mode": "network-static-scan",
+  "recordedAt": "2026-11-29T23:58:36.639Z",
+  "selection": "Five exact-version established-package controls fixed before scanning; no replacement on failure.",
+  "labelPolicy": "Unlabelled controls, not independently certified benign; no recall, false-positive or safety estimate.",
+  "runnerSha256": "3ec5aae4425176d7b53d83af3088bc891c4191294a588ef1078776ec30a3c2c5",
+  "scannerBuildId": "be9c27114f67a7e5663cd869e0ed3e5be2aa1e8b84ff481ba477d875e31edcee",
+  "node": "v26.8.2",
+  "targetCodeExecuted": false,
+  "installed": false,
+  "jevRequested": false,
+  "sourceContentReturned": false,
+  "rows": [
+    {
+      "name": "itoa",
+      "version": "1.0.14",
+      "indexUrl": "https://index.crates.io/it/oa/itoa",
+      "indexBodySha256": "0997bac1899829d1597b4e7843de9ddf54d2a1c1059e99e78b1aa94350550cef",
+      "indexRecordSha256": "ade16351c26e2a58d587e7cdd274cf38a813efd89f0807ae80f6ecb7e72c1c5e",
+      "expectedArchiveSha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674",
+      "yankedAtObservation": false,
+      "status": "scanned",
+      "lockSha256": "6b39c92dc4ceeb702b664b73e69a90add8226c6e20221aea9277f8099f3d2dd8",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": true,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 10,
+          "sourceBytes": 24160,
+          "omitted": 0,
+          "goChecksumsVerified": false,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 0,
+          "reasonSha256": []
+        },
+        "artifacts": [
+          {
+            "name": "itoa",
+            "version": "1.0.14",
+            "status": "verified",
+            "checksumStatus": "verified",
+            "sourceStatus": "completed",
+            "identityStatus": "matched",
+            "expectedSha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674",
+            "sha256": "d75a2a4b1b190afb6f5425f10f6a8f959d2ea0b9c2b1d79553551850539e4674",
+            "archiveBytes": 11210,
+            "sourceCoverage": {
+              "complete": true,
+              "nativeBehaviorModeled": false,
+              "scannedFiles": 10,
+              "scannedBytes": 24160,
+              "skippedFiles": 0,
+              "inventoryEntries": 19,
+              "reasonCount": 0,
+              "reasonSha256": []
+            },
+            "publisherAuthenticated": false
+          }
+        ],
+        "findings": {
+          "info:missing-metadata": 2,
+          "medium:unsupported-behavior": 1,
+          "medium:incomplete-dependency-scan": 1
+        }
+      }
+    },
+    {
+      "name": "ryu",
+      "version": "1.0.19",
+      "indexUrl": "https://index.crates.io/3/r/ryu",
+      "indexBodySha256": "2d75021df0545cbef0c4d5565c60b0fe07134c11f6b5b014b9cfd99d112a3ed8",
+      "indexRecordSha256": "fe092c84bca8e904cd5fc958ba75bb7cc097d4fa75efcd66a9cc2b9294513025",
+      "expectedArchiveSha256": "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd",
+      "yankedAtObservation": false,
+      "status": "scanned",
+      "lockSha256": "5bb57db914698ae7452a6da120ad5ced866c70d591de446ab945341fe30f66eb",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": true,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 33,
+          "sourceBytes": 157180,
+          "omitted": 0,
+          "goChecksumsVerified": false,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 0,
+          "reasonSha256": []
+        },
+        "artifacts": [
+          {
+            "name": "ryu",
+            "version": "1.0.19",
+            "status": "verified",
+            "checksumStatus": "verified",
+            "sourceStatus": "completed",
+            "identityStatus": "matched",
+            "expectedSha256": "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd",
+            "sha256": "6ea1a2d0a644769cc99faa24c3ad26b379b786fe7c36fd3c546254801650e6dd",
+            "archiveBytes": 48770,
+            "sourceCoverage": {
+              "complete": true,
+              "nativeBehaviorModeled": false,
+              "scannedFiles": 33,
+              "scannedBytes": 157180,
+              "skippedFiles": 0,
+              "inventoryEntries": 46,
+              "reasonCount": 0,
+              "reasonSha256": []
+            },
+            "publisherAuthenticated": false
+          }
+        ],
+        "findings": {
+          "info:missing-metadata": 2,
+          "medium:unsupported-behavior": 1,
+          "medium:incomplete-dependency-scan": 1
+        }
+      }
+    },
+    {
+      "name": "memchr",
+      "version": "2.7.4",
+      "indexUrl": "https://index.crates.io/me/mc/memchr",
+      "indexBodySha256": "577209be17cbaaf1a862c0e01a84d515d91bcc229476fd34e67ffd44a5a84f27",
+      "indexRecordSha256": "c6783ad3a497ce34cfdc7067a66ba42d58bdacd3ff10383ef0a2980996f376d6",
+      "expectedArchiveSha256": "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3",
+      "yankedAtObservation": false,
+      "status": "scanned",
+      "lockSha256": "e668261a8c6211eca0d56aa999c9580a8729f353bf83d3f809a8ff855d588200",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": true,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 50,
+          "sourceBytes": 576596,
+          "omitted": 0,
+          "goChecksumsVerified": false,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 0,
+          "reasonSha256": []
+        },
+        "artifacts": [
+          {
+            "name": "memchr",
+            "version": "2.7.4",
+            "status": "verified",
+            "checksumStatus": "verified",
+            "sourceStatus": "completed",
+            "identityStatus": "matched",
+            "expectedSha256": "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3",
+            "sha256": "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3",
+            "archiveBytes": 96670,
+            "sourceCoverage": {
+              "complete": true,
+              "nativeBehaviorModeled": false,
+              "scannedFiles": 50,
+              "scannedBytes": 576596,
+              "skippedFiles": 0,
+              "inventoryEntries": 73,
+              "reasonCount": 0,
+              "reasonSha256": []
+            },
+            "publisherAuthenticated": false
+          }
+        ],
+        "findings": {
+          "info:missing-metadata": 2,
+          "medium:unsupported-behavior": 1,
+          "medium:incomplete-dependency-scan": 1
+        }
+      }
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.16",
+      "indexUrl": "https://index.crates.io/un/ic/unicode-ident",
+      "indexBodySha256": "4c12cadce7c0428aeaac8dc8f2f607bdc523b42be795c7fda601dd42a0f4cbeb",
+      "indexRecordSha256": "745dfef58e60686db4b4505dd5676e853a2ba6357a4dfed52be875cade375d6d",
+      "expectedArchiveSha256": "a210d160f08b701c8721ba1c726c11662f877ea6b7094007e1ca9a1041945034",
+      "yankedAtObservation": false,
+      "status": "scanned",
+      "lockSha256": "74c257eaa853cd2d34e69c1b3ae3a3e8a582c3beb989541a800dd961cfea2fa0",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": true,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 17,
+          "sourceBytes": 175212,
+          "omitted": 0,
+          "goChecksumsVerified": false,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 0,
+          "reasonSha256": []
+        },
+        "artifacts": [
+          {
+            "name": "unicode-ident",
+            "version": "1.0.16",
+            "status": "verified",
+            "checksumStatus": "verified",
+            "sourceStatus": "completed",
+            "identityStatus": "matched",
+            "expectedSha256": "a210d160f08b701c8721ba1c726c11662f877ea6b7094007e1ca9a1041945034",
+            "sha256": "a210d160f08b701c8721ba1c726c11662f877ea6b7094007e1ca9a1041945034",
+            "archiveBytes": 47684,
+            "sourceCoverage": {
+              "complete": true,
+              "nativeBehaviorModeled": false,
+              "scannedFiles": 17,
+              "scannedBytes": 175212,
+              "skippedFiles": 0,
+              "inventoryEntries": 35,
+              "reasonCount": 0,
+              "reasonSha256": []
+            },
+            "publisherAuthenticated": false
+          }
+        ],
+        "findings": {
+          "info:missing-metadata": 2,
+          "medium:unsupported-behavior": 1,
+          "medium:incomplete-dependency-scan": 1
+        }
+      }
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.0",
+      "indexUrl": "https://index.crates.io/cf/g-/cfg-if",
+      "indexBodySha256": "093922503d2239eb28afdcc1d3c334aac7abc9d9269f96907d5ff1144e841010",
+      "indexRecordSha256": "02f86964d66f3e46ffc6e851d42013339c479167370367eca970884fcaaf6f25",
+      "expectedArchiveSha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd",
+      "yankedAtObservation": false,
+      "status": "scanned",
+      "lockSha256": "7ca239b0eb17054932e39b25fda3bb73381f6505b091f671b352d7f0591001ed",
+      "result": {
+        "decision": "review",
+        "installationApproval": false,
+        "artifactCoverage": {
+          "requested": true,
+          "complete": true,
+          "candidates": 1,
+          "selected": 1,
+          "verified": 1,
+          "sourceFiles": 6,
+          "sourceBytes": 9207,
+          "omitted": 0,
+          "goChecksumsVerified": false,
+          "nativeBehaviorModeled": false,
+          "reasonCount": 0,
+          "reasonSha256": []
+        },
+        "artifacts": [
+          {
+            "name": "cfg-if",
+            "version": "1.0.0",
+            "status": "verified",
+            "checksumStatus": "verified",
+            "sourceStatus": "completed",
+            "identityStatus": "matched",
+            "expectedSha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd",
+            "sha256": "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd",
+            "archiveBytes": 7934,
+            "sourceCoverage": {
+              "complete": true,
+              "nativeBehaviorModeled": false,
+              "scannedFiles": 6,
+              "scannedBytes": 9207,
+              "skippedFiles": 0,
+              "inventoryEntries": 14,
+              "reasonCount": 0,
+              "reasonSha256": []
+            },
+            "publisherAuthenticated": false
+          }
+        ],
+        "findings": {
+          "info:missing-metadata": 2,
+          "medium:unsupported-behavior": 1,
+          "medium:incomplete-dependency-scan": 1
+        }
+      }
+    }
+  ],
+  "sourceRevision": "ca681a3cf8bfc760ff52a979c8c20080b9be629e",
+  "worktreeDirtyAtStart": false,
+  "summary": {
+    "selected": 5,
+    "attempted": 5,
+    "scanned": 5,
+    "errors": 0,
+    "archiveChecksumsVerified": 5,
+    "verified": 5,
+    "artifactVerificationIncomplete": 0,
+    "artifactCollectionComplete": 5,
+    "verdicts": {
+      "review": 5,
+      "block": 0
+    },
+    "metrics": null
+  },
+  "completedAt": "2026-11-29T23:58:38.258Z"
+}

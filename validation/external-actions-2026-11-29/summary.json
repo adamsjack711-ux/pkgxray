@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "stage": "fixed-primary-labelled-historical-actions-source-controls",
+  "selectionFixedBeforeScan": true,
+  "selectionSha256": "5aeaaf45671b0929bcc107cadbc8f65b148528b521922bd931cc014fb25f2e28",
+  "selectionPolicy": "Two historical compromised-commit inputs fixed before acquisition/scan; no substitution on unavailable original source.",
+  "labelPolicy": "Primary incident labels assert embedded malicious code at exact commits, not vulnerability-only advisory labels. No independent audit, representativeness or general accuracy claim.",
+  "primaryLabelSources": [
+    {
+      "repository": "reviewdog/action-setup",
+      "commit": "f0d342d24037bb11d26b9bd8496e0808ba32e9ec",
+      "advisoryId": "GHSA-qmg3-hpqr-gqvc",
+      "cve": "CVE-2025-30154",
+      "primarySources": [
+        "https://github.com/reviewdog/reviewdog/security/advisories/GHSA-qmg3-hpqr-gqvc",
+        "https://github.com/reviewdog/reviewdog/issues/2079"
+      ]
+    },
+    {
+      "repository": "tj-actions/changed-files",
+      "commit": "0e58ed8671d6b60d0890c21b07f8835ace038e67",
+      "advisoryId": "GHSA-mrrh-fwg8-r2c3",
+      "cve": "CVE-2025-30066",
+      "primarySources": [
+        "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3",
+        "https://www.cve.org/CVERecord?id=CVE-2025-30066"
+      ]
+    }
+  ],
+  "sourceContext": "Derived local-invocation project containing the original source tree and a separate minimal inert workflow carrier; not an original upstream workflow or registry artifact.",
+  "targetsExecuted": false,
+  "installed": false,
+  "jevRequested": false,
+  "vulnerabilityEnrichmentRequested": false,
+  "inspectLargeEntrypoints": false,
+  "metrics": null,
+  "scannerSourceRevision": "921c40b5a4d9cb7d15043214929397d45d347b4d",
+  "scannerBuildId": "1696134567c0dcb47c1e1f19de74f810c1669170c5b4ec2e1c78631334e55df8",
+  "nodeVersion": "v26.8.2",
+  "startedAt": "2026-11-30T00:29:00.541Z",
+  "completedAt": "2026-11-30T00:29:00.622Z",
+  "summary": {
+    "selected": 2,
+    "archiveGetAttempted": 2,
+    "acquired": 1,
+    "acquisitionErrors": 1,
+    "scanned": 1,
+    "scanErrors": 0,
+    "notRunBecauseAcquisitionUnavailable": 1,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 1,
+      "block": 0
+    },
+    "installationAuthorized": 0,
+    "confirmedMaliciousDetections": 0
+  },
+  "coverageAggregate": {
+    "scannerReportedComplete": false,
+    "scannedFiles": 2,
+    "skippedCount": 0,
+    "reportedLimitationCount": 1,
+    "findingCounts": {
+      "medium:incomplete-source-scan": 1,
+      "info:actions-local-source": 1
+    }
+  },
+  "identities": {
+    "acquiredArchiveSha256": "7e37400e97e5bd90b60a1d6d65cf08509802b353aef8d273afafaae8a675d628",
+    "acquiredArchiveBytes": 5321,
+    "originalTreeRecipeSha256": "7b7e0e770483589e646044b893a0da0806e1b29ca10f1c36c2eb6b9472d9c7b7",
+    "criticalSourceGitBlobIdentitiesMatched": true,
+    "derivedSnapshotSha256": "f5fcaa70a816050f2169e829ba894ccba5a0c822f71d0bc89cd3f53c54e274f3",
+    "wrapperRecipeSha256": "7186f153e0285f01f9797bebdbefe0bbd9ec87799c36ac8663581d10283852f7",
+    "wrapperBytes": 125,
+    "acquisitionRecipeSha256": "ab6ac94aaa337d62e835d2b2e67fbdf44855ff649a2437499d30ab12da807989",
+    "cohortRunnerSha256": "9e596c660d2bc2947414780dca16e4366d889b2bfce602e7f39ae8438b93c807",
+    "privateAcquisitionRecordSha256": "82fa7cbbb30c180d42267f42193af8e05176115f05af7cffb33968b36f07081c",
+    "privateInitialPlanSha256": "1a8c2c09c302d6c75a19598f745ef7c19dfc12d14b4104034e1a73c28e5ea502",
+    "privatePinnedManifestSha256": "e23201bbdae7bac85589512b1a7126439ec20c6bc97148997b9a2bfb4f07497a",
+    "privatePinnedPlanSha256": "ad3569e93fefcec8bba11fd4790a50600e0168c6a7e2f8dea65b446d1211c19a",
+    "privateScanResultSha256": "ba573b9977dddfb31922fa8b1eed84d0a6ab3f53a0feb1f2081a312b82d5f952"
+  },
+  "bounds": {
+    "archiveBytes": 8388608,
+    "expandedBytes": 33554432,
+    "memberBytes": 4194304,
+    "entries": 2000,
+    "socketTimeoutSeconds": 20,
+    "checkedAcquisitionDeadlineSeconds": 60,
+    "redirects": 0
+  },
+  "limitations": [
+    "The unavailable original remains in the selected denominator; scan-only denominator is one.",
+    "REVIEW is an installation hold, not confirmed malware detection or BLOCK.",
+    "The corpus is a tiny nonrepresentative source-derived context, not original registry binaries or historical Actions execution.",
+    "Selected source presence does not imply all malicious behavior or transitive runtime downloads were collected.",
+    "No independent labelled Skills/Go/VSIX cases are represented.",
+    "Per-case verdict/acquisition mapping, payloads, collector-gap details and reproduction carriers remain private under repository security policy."
+  ]
+}

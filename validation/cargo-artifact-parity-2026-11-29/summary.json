@@ -1,0 +1,77 @@
+{
+  "schema": "pkgxray-cargo-artifact-parity-checkpoint-v1",
+  "sourceRevision": "52d0123377afb90c67b09c4081c81c9cf69a52ff",
+  "sourceBuildId": "3048053b44c7a06e61c154fda782aa68379dad5d0d8dbd95058b11fd0b386360",
+  "fullSuite": {
+    "total": 1563,
+    "passed": 1558,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lint": "passed",
+  "benchmark": {
+    "cases": 88,
+    "passed": true
+  },
+  "adversarial": {
+    "syntheticCases": 180,
+    "misses": 0,
+    "falseBlocks": 0,
+    "review": 67,
+    "block": 35,
+    "clear": 78
+  },
+  "formerHoldout": {
+    "syntheticCases": 20,
+    "misses": 0,
+    "falseBlocks": 0,
+    "review": 10,
+    "block": 0,
+    "clear": 10,
+    "independentHoldout": false
+  },
+  "packed": {
+    "passed": true,
+    "runtimeModules": 17,
+    "cliCases": 11,
+    "libraryCases": 2,
+    "mcpJevBoundaries": true,
+    "trustedTarCommands": 4,
+    "trustedPermissionCommands": 2,
+    "deniedOperations": 0
+  },
+  "sameFiveRetainedReplay": {
+    "selected": 5,
+    "scanned": 5,
+    "errors": 0,
+    "review": 5,
+    "block": 0,
+    "originalArchivePinsMatched": 5,
+    "newAcquisition": false,
+    "networkAttempts": 0,
+    "projectedResultsIdenticalToOriginalCapture": true,
+    "positiveDeclaredBuildReferences": 0
+  },
+  "retainedEarlierFailure": true,
+  "supersededReplayPlan": {
+    "sourceRevision": "89e32bde9f92181c15232a20912b091164d86142",
+    "status": "not-run",
+    "reason": "Runtime changed before this planned replay; final source revision was used in a separate frozen plan."
+  },
+  "logSha256": {
+    "fullSuite": "6bb9b68dd2dfd6f46fbfe897ef6eff475f58d7d5e2b054f92232a7d6e5c466d7",
+    "lint": "093159b3fb6aa834b1473bd91c9f10a85da08060568f455be4547f0cf67857d4",
+    "benchmark": "2bcdd168af7fea1840c6813bc7ade16d2721d52b9d36fb8081e583e26048ed2b",
+    "adversarial": "fcd1fa06fc6b279d21f1b69cbee90df8c39b1734c9333c03555ae370d2413fca",
+    "formerHoldout": "a5901dc64a5bac922e202c84457e20f44084e936d1db00c6d64f83f1a59f3c3b",
+    "packed": "c6e3cb9d48ebd1fe601d0944764a20fdcbb8d076da6e40b4b85616006cbeaa81"
+  },
+  "boundaries": {
+    "targetCodeExecuted": false,
+    "compilerInvoked": false,
+    "newLiveJevRequests": 0,
+    "processTreeContainmentClaimed": false,
+    "published": false
+  },
+  "accuracyMetrics": null
+}

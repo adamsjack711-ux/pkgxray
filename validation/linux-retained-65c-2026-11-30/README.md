@@ -1,0 +1,9 @@
+# Exact retained 65c archive on Linux
+
+All three selected cached Linux arm64 Node18/22/26 profiles passed against the same retained archive `d05965d9fb8c8e125165a6bcc7158eba73138782004458bd4e8636ff112c4679` (681401 bytes, 209 files). No repack, archive substitution, image build or download occurred. Source/harness revision `0fd79953b768d51320ffe11d093fcaee82a19373` and runtime BUILD `65c64e2a72028368a6146e563840d717d4225a61f12093ff316eae24bf3b8d01` are bound separately.
+
+Before any Linux SDK import, all 209 archive members matched tracked frozen source bytes and the 46-file trusted harness closure matched the final Git snapshot. Every profile then ran the existing retained-artifact harness against those exact archive bytes: 31 module imports, 24 CLI checks, five MCP children, two positive Cargo library regressions, one pinned-Action library regression, four declared-flow, four Rust control-flow and six Action input-flow checks. The separate Cargo namespace rejection allowed exactly one trusted listing, zero extractions and zero permission commands. Keyless workflow-source SDK/MCP boundaries passed.
+
+All 1417 tracked files, source, BUILD and exact archive digest matched before and after each run. The aggregate records exact tools/images, log/result hashes, cleanup and bounds. The outer source and container root were read-only; private writable temporary standalone Git clones supported the unchanged harness. UID501, no network, pull-never, capability drops and no new privileges were enforced. CLI/MCP guards deny subprocess/network calls; the positive library fixtures permit bounded trusted system-tar and permission operations. This is not an OS sandbox.
+
+Raw fixture/source payloads, private paths and logs remain private. This inert engineering checkpoint supplies no original-corpus accuracy, score, publisher authentication or complete-release claim. The separate full-suite checkpoint retains its genuine Node20 MCP stdin failure.

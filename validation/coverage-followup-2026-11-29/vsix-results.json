@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "mode": "offline-snapshot-scan",
+  "manifestSha256": "44095a4da3cb99173cdca9dbb424ebf4543abdc79ece02260c8694f9f0b88edc",
+  "scannerBuildId": "be9c27114f67a7e5663cd869e0ed3e5be2aa1e8b84ff481ba477d875e31edcee",
+  "nodeVersion": "v26.8.2",
+  "sourceContentReturned": false,
+  "packageCodeExecuted": false,
+  "networkRequested": false,
+  "jevRequested": false,
+  "artifactVerificationRequested": false,
+  "limits": {
+    "maxCases": 1000,
+    "maxManifestBytes": 1048576,
+    "maxEntries": 5000,
+    "maxFiles": 1000,
+    "maxFileBytes": 33554432,
+    "maxTotalBytes": 67108864,
+    "maxDepth": 32,
+    "timeoutMs": 15000,
+    "maxTimeoutMs": 60000,
+    "maxTotalMs": 900000,
+    "totalMs": 900000
+  },
+  "labelPolicy": "Labels are manifest declarations, not independently verified ground truth. Unlabelled BLOCK is an observation, not a false positive. No accuracy metrics are inferred.",
+  "startedAt": "2026-11-29T23:58:51.469Z",
+  "rows": [
+    {
+      "id": "dracula-theme.theme-dracula",
+      "surface": "vsix",
+      "expectedLabel": "unlabelled",
+      "sourceIdentity": {
+        "kind": "archive"
+      },
+      "expectedSourceSha256": "217dace907b8eed7660214764fbc215e09c2536bf8776e5c4766032726735b59",
+      "observedSourceSha256": "217dace907b8eed7660214764fbc215e09c2536bf8776e5c4766032726735b59",
+      "snapshotFiles": 2,
+      "snapshotBytes": 946243,
+      "pinStatus": "matched",
+      "status": "scanned",
+      "verdict": "review",
+      "decision": "review",
+      "findingCounts": {
+        "info:missing-metadata": 2,
+        "medium:executable-file-changed": 1,
+        "info:file-changed": 11,
+        "info:extension-capabilities-changed": 1,
+        "medium:unsupported-behavior": 1
+      },
+      "coverage": {
+        "complete": false,
+        "scannedFiles": 4,
+        "skippedFiles": 23,
+        "truncatedFiles": 0,
+        "limitationCount": 24,
+        "omissionCounts": {
+          "unsupported-executable-language": 1,
+          "content-hash-only": 22
+        }
+      },
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "installationAuthorized": false,
+      "artifactIdentities": {
+        "before": {
+          "sha256": "814c102fc167805860483600515d781c601be1f6d09fc3e799b528877c0c34cb",
+          "size": 463159
+        },
+        "after": {
+          "sha256": "f4d8c28fc64874b1b959cc90dbd39c84d5d35c9cf203e32b7a758dc9abf5b1cb",
+          "size": 483084
+        }
+      }
+    },
+    {
+      "id": "sdras.night-owl",
+      "surface": "vsix",
+      "expectedLabel": "unlabelled",
+      "sourceIdentity": {
+        "kind": "archive"
+      },
+      "expectedSourceSha256": "dda702444e557186da39cfa5cc2d23e0789adc38817538ed45936c97697a8ec3",
+      "observedSourceSha256": "dda702444e557186da39cfa5cc2d23e0789adc38817538ed45936c97697a8ec3",
+      "snapshotFiles": 2,
+      "snapshotBytes": 2883152,
+      "pinStatus": "matched",
+      "status": "scanned",
+      "verdict": "review",
+      "decision": "review",
+      "findingCounts": {
+        "medium:flow-analysis-gap": 8,
+        "info:missing-metadata": 2,
+        "info:file-changed": 8,
+        "medium:unsupported-behavior": 1
+      },
+      "coverage": {
+        "complete": false,
+        "scannedFiles": 22,
+        "skippedFiles": 88,
+        "truncatedFiles": 0,
+        "limitationCount": 89,
+        "omissionCounts": {
+          "unsupported-executable-language": 6,
+          "content-hash-only": 82
+        }
+      },
+      "mandatoryHoldReasons": [
+        "flow-analysis-gap",
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "installationAuthorized": false,
+      "artifactIdentities": {
+        "before": {
+          "sha256": "25f687324809f3720924a2add20a0cc42e663548df8acdd8fcb8611188eedc4b",
+          "size": 1441588
+        },
+        "after": {
+          "sha256": "5ddeaad8d4afedbd1d6d514ed3641c92963270db558119401de5e1cc6f3bc1e3",
+          "size": 1441564
+        }
+      }
+    },
+    {
+      "id": "zhuangtongfa.material-theme",
+      "surface": "vsix",
+      "expectedLabel": "unlabelled",
+      "sourceIdentity": {
+        "kind": "archive"
+      },
+      "expectedSourceSha256": "3ea2d5bc7f6248627eafdc6aee1bff532f272b7223adad66c0ed6ad642feb726",
+      "observedSourceSha256": "3ea2d5bc7f6248627eafdc6aee1bff532f272b7223adad66c0ed6ad642feb726",
+      "snapshotFiles": 2,
+      "snapshotBytes": 687949,
+      "pinStatus": "matched",
+      "status": "scanned",
+      "verdict": "review",
+      "decision": "review",
+      "findingCounts": {
+        "medium:flow-analysis-gap": 14,
+        "info:network-access": 1,
+        "info:dynamic-require": 1,
+        "info:code-execution": 1,
+        "info:missing-metadata": 2,
+        "medium:executable-file-changed": 2,
+        "info:file-changed": 8,
+        "medium:unsupported-behavior": 1
+      },
+      "coverage": {
+        "complete": false,
+        "scannedFiles": 136,
+        "skippedFiles": 68,
+        "truncatedFiles": 0,
+        "limitationCount": 69,
+        "omissionCounts": {
+          "content-hash-only": 68
+        }
+      },
+      "mandatoryHoldReasons": [
+        "flow-analysis-gap",
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "installationAuthorized": false,
+      "artifactIdentities": {
+        "before": {
+          "sha256": "69551844e1d36eb94db9a5b6daabf01e9f7ec956e7bb8e8594767c6d4ff1dd47",
+          "size": 343700
+        },
+        "after": {
+          "sha256": "7d672be680049324c68b333065b370ecc001d0df0d233eba2b80fb301cdfbf05",
+          "size": 344249
+        }
+      }
+    }
+  ],
+  "sourceRevision": "ca681a3cf8bfc760ff52a979c8c20080b9be629e",
+  "summary": {
+    "cases": 3,
+    "scanned": 3,
+    "planned": 0,
+    "errors": 0,
+    "notRun": 0,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 3,
+      "block": 0
+    },
+    "byDeclaredLabel": {
+      "unlabelled": {
+        "safe": 0,
+        "review": 3,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "benign": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "malicious": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      }
+    },
+    "metrics": null
+  },
+  "completedAt": "2026-11-29T23:59:05.194Z"
+}
