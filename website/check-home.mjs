@@ -22,7 +22,7 @@ test('homepage keeps historical evidence distinct from the current published com
   assert.ok(html.includes(report.approval.artifactSha256));
   assert.match(publishedVersion, /^\d+\.\d+\.\d+$/);
   assert.ok(html.includes(publishedCommand));
-  assert.ok(html.includes(`Captured with published pkgxray ${report.assessment.engine.version}.`));
+  assert.ok(html.includes(`Recorded with pkgxray ${report.assessment.engine.version}<br>`));
   assert.ok(html.includes('https://github.com/adamsjack711-ux/pkgxray/blob/main/docs/README.md'));
   assert.ok(html.includes('Dependencies were not scanned'));
   assert.ok(html.includes('not a live browser scan'));

@@ -120,10 +120,10 @@ pre { margin: 0; padding: 18px 14px; overflow-x: auto; font-size: 12px; line-hei
 .checks > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
 .checks > div > span:last-child { color: var(--muted); text-align: right; }
 .scan-foot { display: flex; justify-content: space-between; gap: 16px; padding: 14px 28px; border-top: 1px solid var(--line); color: var(--dim); font: 10px/1.6 var(--mono); }
-.scan-context { display: grid; grid-template-columns: 18px 1fr; gap: 12px; margin-top: 20px; font-size: 12px; line-height: 1.8; }
+.scan-context { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 20px; font-size: 12px; line-height: 1.8; }
 .context-mark { color: var(--dim); font-family: var(--mono); }
 .scan-context strong { color: #ddd; font-weight: 500; }
-.scan-context details { grid-column: 2; color: var(--muted); }
+.scan-context details { color: var(--muted); }
 summary { cursor: pointer; width: fit-content; padding: 4px 0; font: 11px/1.7 var(--mono); }
 details p { margin-top: 12px; }
 .artifact-hash { display: block; overflow-wrap: anywhere; font-size: 11px; margin-top: 5px; }
@@ -142,6 +142,9 @@ details p { margin-top: 12px; }
 .start-notes p { max-width: 580px; font-size: 12px; line-height: 1.8; }
 .integration-links { display: flex; gap: 24px; align-items: center; margin-top: 28px; font: 11px/1.8 var(--mono); }
 .integration-links > span { color: var(--dim); }
+.site-disclosure { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 11px; line-height: 1.8; }
+.site-disclosure a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.scan-evidence .text-link + .text-link { margin-left: 20px; }
 .site-footer { margin-top: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0 36px; border-top: 1px solid var(--line); }
 .site-footer > span { font: 10px var(--mono); color: var(--dim); }
 .site-footer nav { font-size: 11px; gap: 24px; }
@@ -158,7 +161,8 @@ details p { margin-top: 12px; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
   .site-header { min-height: 72px; justify-content: center; }
-  .site-header nav { width: 100%; justify-content: space-between; gap: 12px; font-size: 11px; }
+  .site-header nav { width: 100%; justify-content: space-between; gap: 6px; font-size: 10px; flex-wrap: nowrap; }
+  .site-header nav a { white-space: nowrap; }
   .intro { padding-top: 8px; }
   .hero-viewport { height: 220px; }
   /* Keep the original glyph grid above its minimum useful resolution, then
@@ -191,7 +195,8 @@ details p { margin-top: 12px; }
   pre { font-size: 11px; padding-inline: 10px; }
   .checks { font-size: 9px; }
   .scan-foot { flex-wrap: wrap; padding: 14px 20px; gap: 3px 20px; font-size: 9px; }
-  .scan-context { grid-template-columns: 12px 1fr; gap: 8px; font-size: 11px; }
+  .scan-context { font-size: 11px; }
+  .scan-evidence .text-link + .text-link { display: block; margin: 6px 0 0; }
   .scope-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
   .scope-row p { font-size: 12px; }
   .scope-links { gap: 14px 20px; }
@@ -208,3 +213,12 @@ details p { margin-top: 12px; }
   .site-footer nav { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Why-it-exists story */
+.story-lead { max-width: 680px; margin: 8px 0 32px; font-size: 15px; line-height: 1.8; color: #ddd; }
+.story-lead code { font: 13px var(--mono); color: #fff; }
+.story-steps { list-style: none; padding: 0; margin: 0; }
+.story-steps h3 span { display: inline-block; width: 22px; color: var(--dim); }
+.cold-scan-limits summary { color: var(--muted); }
+.cold-scan-limits p { margin-top: 6px; }
+@media (max-width: 600px) { .story-lead { font-size: 14px; } }
