@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased — integrated Jev review
-
-- Run explicitly requested Jev review inside the shared guard pipeline before decisions, receipts and promotion.
-- Add opt-in decision gating to evidence, guard and deep-all lockfile scans across CLI and local MCP. High scores or unavailable reviews require REVIEW; low scores never clear static findings.
-- Offer free maintainer-funded Jev review/gating in the public MCP with bounded source uploads, redacted responses and private daily request/token counters.
-
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 
 In an OSV advisory replay, Package X-Ray 1.5.2 returned BLOCK for all 3,382 known Shai-Hulud versions tested.
@@ -18,6 +12,12 @@ The advisory replay is separate from the published 1.5.2 fail-closed regression 
 - Return nonzero for BLOCK without a baseline and fail closed when recheck evaluations are unavailable.
 - Pass the loaded policy to scans, warn when configuration weakens failure policy, and pin the Action scan-error policy to fail-closed.
 - Use npm file-path specs for approved local archives so spaces and literal percent characters survive npm resolution. Preserve integrity verification, lifecycle disabling and promotion checks.
+
+Version 1.5.3 also ships the integrated Jev review from PR #135:
+
+- Run explicitly requested Jev review inside the shared guard pipeline before decisions, receipts and promotion.
+- Add opt-in decision gating to evidence, guard and deep-all lockfile scans across CLI and local MCP. High scores or unavailable reviews require REVIEW; low scores never clear static findings.
+- Offer free maintainer-funded Jev review/gating in the public MCP with bounded source uploads, redacted responses and private daily request/token counters.
 
 The published npm package, hosted MCP service and MCP Registry descriptor are verified; publication evidence is in `validation/release-1.5.3-2026-11-30/`. The separate Windows archive test remains unverified on Windows.
 

@@ -19,10 +19,10 @@ For complete package scans, use the [local MCP server](docs/mcp.md).
 
 ## Try Jev free — live now
 
-**Jev is live on the public MCP and free during public testing.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
+Jev is an optional AI code review from TypeSafe that runs alongside pkgxray's static checks. **Jev is live on the public MCP and free during public testing.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
 Connect to **`https://mcp.pkgxray.ca/mcp`** and request `audit_agent_extension_supply_chain` with `sourceFiles` and `jevReview: "live"` or `jevGate: true`. [Setup and example](services/public-mcp/README.md).
 Jev is optional and experimental. Selected source excerpts and file names go to TypeSafe; remove secrets and share only permitted material. With the gate, high scores or unavailable reviews require REVIEW; low scores never clear static findings. Hosted scans do not approve installation.
-The endpoint is ready now. The new CLI gate is in [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135), pending an npm release.
+The CLI gate (`--jev-gate`) ships in published 1.5.3 as well.
 
 ## First scan
 
@@ -57,7 +57,7 @@ Default CLI source analysis runs locally; acquisition and advisory checks contac
 Static analysis cannot see runtime-fetched payloads.
 MCP discovery and the runtime proxy can start the target server.
 
-The published CLI's optional [Jev review](docs/integrations/jev.md) is experimental, off by default, requires your own TypeSafe key, uploads selected source excerpts, and is advisory.
+The published CLI's optional [Jev review](docs/integrations/jev.md) is experimental, off by default, requires your own TypeSafe key and uploads selected source excerpts. It is advisory unless you request its gate, which can only raise a verdict to REVIEW.
 The public MCP also offers the free hosted review and opt-in gate described above.
 The maintainer has no commercial relationship with TypeSafe.
 
