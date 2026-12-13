@@ -181,7 +181,7 @@ test("Markdown contains citations and cannot emit raw terminal controls or sourc
   const rendered = renderJevReview(result);
   assert.doesNotMatch(rendered, /\x1b|\u202e|<script>/);
   assert.match(rendered, /SHA-256:/);
-  assert.match(rendered, /advisory only/);
+  assert.match(rendered, /no decision gate/);
 });
 
 test("CLI live/dry-run/failed advisory leaves evidence and guard decisions and exit codes unchanged", t => {
