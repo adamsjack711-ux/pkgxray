@@ -1,9 +1,13 @@
-# Optional Jev review
+# Jev review
 
-**Experimental and off by default.** Jev is advisory unless you explicitly
-request the decision gate. Jev never authorizes an install. It requires a third-party TypeSafe API key and uploads
-selected source excerpts and file names to TypeSafe when explicitly enabled.
-Preview the upload with `--jev-review-dry-run` first.
+**On by default in `pkgxray guard`, on signal.** Guard first looks for
+instruction hints aimed at AI agents or reviewers, locally. Only when one is
+found, and a TypeSafe key is configured (`~/.config/pkgxray/typesafe.key`,
+mode 0600, or `TYPESAFE_API_KEY`), are selected source excerpts and file names
+sent to TypeSafe. A score of 0.9 or more, or a failed review, holds approval
+for REVIEW. With no hint nothing is uploaded; with a hint but no key the
+report says so and nothing is held. `--no-jev` turns it off. Jev never
+authorizes an install. Preview an upload with `--jev-review-dry-run`.
 
 pkgxray’s maintainer uses Jev and has no employment, investment, sponsorship,
 referral, or other commercial relationship with TypeSafe.
@@ -39,7 +43,10 @@ remain static measurements; `jevGate` identifies the separate decision floor.
 The normal CLI `failOn` exit threshold still applies; inspect the decision and
 `jevGate.status` when using a nondefault exit policy.
 
-For local MCP, set both operator settings `PKGXRAY_JEV_REVIEW=1` and
+Local and hosted MCP scans run the same on-signal default with the operator's
+key; callers cannot turn it off. Operators can: `PKGXRAY_JEV=0` for local MCP,
+`JEV_DEFAULT=0` for the hosted Worker. To gate every scan rather than only hits,
+for local MCP, set both operator settings `PKGXRAY_JEV_REVIEW=1` and
 `PKGXRAY_JEV_GATE=1`, keep the key in the trusted server environment, and restart
 the server. Calls explicitly pass `jevGate: true`. `jevReview: "live"` without
 the gate stays advisory. Preview cannot be combined with gating. Lockfile

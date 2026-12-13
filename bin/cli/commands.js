@@ -288,7 +288,7 @@ async function evidenceAudit(options, config) {
     sha256: evidence.sha256 || (evidence.dist && evidence.dist.sha256) || null,
     evidence
   });
-  await require("../../src/jev-integration").integrateJev(evidence, adjusted, { ...options, jevIncludeSource: true });
+  await require("../../src/jev-integration").integrateJev(evidence, adjusted, { ...require("../../src/jev-integration").withJevDefault(options), jevIncludeSource: true });
   const finalVerdict = cfg.guardDecision(adjusted, {
     policy: config.policy, config, sourceCoverage: evidence.sourceCoverage,
     dependencyAudit: evidence.dependencyAudit, vulnerabilityScanError: evidence.vulnerabilityScanError

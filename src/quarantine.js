@@ -112,7 +112,9 @@ function looksPythonTextLike(normalized) {
 }
 
 async function guardExtension(reference, options = {}) {
+  options = require("./jev-integration").withJevDefault(options);
   require("./jev-integration").reviewOptions(options);
+  const jevPolicy = require("./jev-integration").gatePolicy(options);
   options.signal?.throwIfAborted();
   if (options.pypiArtifact !== undefined && (!["auto", "sdist", "wheel"].includes(options.pypiArtifact) || !String(reference).startsWith("pypi:"))) {
     throw new Error("pypiArtifact requires a pypi: reference and auto, sdist or wheel");
@@ -356,12 +358,12 @@ async function guardExtension(reference, options = {}) {
       artifact: { name: resolved.packageName || null, version: resolved.version || null,
         origin: resolved.type, resolved: resolved.tarballUrl || null, integrity: resolved.integrity || null, sha256: resolved.sha256 || null },
       effectivePolicy: options.policy || config.policy,
-      policySha256: artifact.fingerprint({ ...config, policy: options.policy || config.policy, ...(options.jevGate ? { jevGate: require("./jev-integration").GATE } : {}) }),
+      policySha256: artifact.fingerprint({ ...config, policy: options.policy || config.policy, ...(jevPolicy && !jevPolicy.trigger ? { jevGate: jevPolicy } : {}) }),
       checks: {
         source: options.sourceScan === false ? "disabled" : vulnerabilities.length ? "skipped" : sourceCoverage.complete ? "completed" : "partial",
         vulnerabilities: options.vulnerabilityCheck === false ? "disabled" : vulnerabilityScanError ? "failed" : "completed",
         directDependencies: !options.scanDependencies ? "not-requested" : !dependencyAudit ? "skipped" : dependencyAudit.error ? "failed" : dependencyAudit.complete ? "completed" : "partial",
-        ...(options.jevGate ? { jev: jevReview.status } : {}),
+        ...(jevPolicy ? { jev: jevReview.status } : {}),
         ...(resolved.archiveFormat === "wheel" ? { wheelRecord: resolved.wheelRecordIntegrity?.status || "not-completed" } : {}),
 
         provenance: provenanceAttestation?.verification?.status || "not-requested"
@@ -396,7 +398,7 @@ async function guardExtension(reference, options = {}) {
     result.approval = { schemaVersion: 2, artifactSha256: resolved.sha256,
       name: resolved.packageName, version: resolved.version,
       scannerBuildId: artifact.BUILD_ID, policySha256: result.assessment.policySha256,
-      analysisSha256: artifact.fingerprint({ typosquat: options.typosquat || false, ...(options.jevGate ? { jevGate: require("./jev-integration").GATE } : {}) }), evidenceSha256: artifact.fingerprint(options.jevGate ? { staticReport: rawReport, jevGate: report.jevGate, jevReview: require("./jev-integration").receiptEvidence(jevReview) } : rawReport),
+      analysisSha256: artifact.fingerprint({ typosquat: options.typosquat || false, ...(jevPolicy ? { jevGate: jevPolicy } : {}) }), evidenceSha256: artifact.fingerprint(jevPolicy ? { staticReport: rawReport, jevGate: report.jevGate, jevReview: require("./jev-integration").receiptEvidence(jevReview) } : rawReport),
       checks: result.assessment.checks, sourceComplete: sourceCoverage.complete,
       authorization: result.assessment.authorization,
       decision, issuedAt: new Date().toISOString() };

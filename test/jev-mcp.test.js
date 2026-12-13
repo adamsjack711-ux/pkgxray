@@ -22,7 +22,7 @@ test("MCP requires operator opt-in, previews without source leakage, and keeps c
   const args = { packageName: "fixture", sourceFiles: { "README.md": marker }, outputFormat: "json" };
   for (const enabled of [false, true]) {
     const client = start("static", { cwd: root, execArgv: ["--require", preload], env: {
-      ...process.env, PKGXRAY_JEV_REVIEW: enabled ? "1" : "0", TYPESAFE_API_KEY: "test-only", PKGXRAY_MCP_ALLOWED_ROOTS: root
+      ...process.env, PKGXRAY_JEV: "0", PKGXRAY_JEV_REVIEW: enabled ? "1" : "0", TYPESAFE_API_KEY: "test-only", PKGXRAY_MCP_ALLOWED_ROOTS: root
     } });
     try {
       const listed = await client.init();
@@ -90,7 +90,7 @@ test("MCP decision gating requires operator permission and remains outside share
     const b=JSON.parse(opts.body); return {model:b.model,answers:Object.fromEntries(Object.keys(b.questions).map(id=>[id,{type:'noul',noul:0.99}])),usage:{input_tokens:20,output_tokens:1}};
   };`);
   for (const gateEnabled of [false,true]) {
-    const client = start("static", {cwd:root,execArgv:["--require",preload],env:{...process.env,PKGXRAY_JEV_REVIEW:"1",PKGXRAY_JEV_GATE:gateEnabled?"1":"0",TYPESAFE_API_KEY:"test-only"}});
+    const client = start("static", {cwd:root,execArgv:["--require",preload],env:{...process.env,PKGXRAY_JEV:"0",PKGXRAY_JEV_REVIEW:"1",PKGXRAY_JEV_GATE:gateEnabled?"1":"0",TYPESAFE_API_KEY:"test-only"}});
     try {
       await client.init();
       const args={packageName:"fixture",sourceFiles:{"README.md":"A benign synthetic test fixture."},outputFormat:"json"};
@@ -107,5 +107,19 @@ test("MCP decision gating requires operator permission and remains outside share
       }
       assert.equal((await call({...args,jevGate:true,jevReview:"preview"})).error.code,-32602);
     } finally { await client.close(); }
+  }
+});
+
+test("MCP runs on-signal Jev by default and operators can turn it off", async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pkgxray-jev-default-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const args = { sourceFiles: { "index.js": "module.exports = 1;" }, outputFormat: "json" };
+  for (const [env, expected] of [[{}, "passed"], [{ PKGXRAY_JEV: "0" }, undefined]]) {
+    const client = start("static", { cwd: root, env: { ...process.env, TYPESAFE_API_KEY: "", PKGXRAY_JEV: "", ...env } });
+    try {
+      await client.init();
+      const result = (await client.request("tools/call", { name: "audit_agent_extension_supply_chain", arguments: args })).result.structuredContent;
+      assert.equal(result.jevGate?.status, expected);
+    } finally { client.close(); }
   }
 });

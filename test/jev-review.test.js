@@ -181,7 +181,7 @@ test("Markdown contains citations and cannot emit raw terminal controls or sourc
   const rendered = renderJevReview(result);
   assert.doesNotMatch(rendered, /\x1b|\u202e|<script>/);
   assert.match(rendered, /SHA-256:/);
-  assert.match(rendered, /advisory only/);
+  assert.match(rendered, /no decision gate/);
 });
 
 test("CLI live/dry-run/failed advisory leaves evidence and guard decisions and exit codes unchanged", t => {
@@ -212,7 +212,7 @@ test("CLI live/dry-run/failed advisory leaves evidence and guard decisions and e
     [[], { sourceFiles: { "index.js": "module.exports = 1;", "package.json": '{"name":"example","version":"1.0.0"}' }, npmMetadata: { name: "example", version: "1.0.0" } }],
     [["guard", project, "--no-vulnerability-check", "--no-github", "--quarantine-root", path.join(temp, "quarantine")], undefined]
   ]) {
-    const baseline = cli(args, input);
+    const baseline = cli([...args, "--no-jev"], input);
     assert.equal(baseline.report.jevReview, undefined);
     for (const probability of ["0", "1"]) {
       const live = cli([...args, "--jev-review"], input, { JEV_TEST_ENABLED: "1", JEV_TEST_PROBABILITY: probability });

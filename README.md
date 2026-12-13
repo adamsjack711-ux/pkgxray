@@ -19,10 +19,10 @@ For complete package scans, use the [local MCP server](docs/mcp.md).
 
 ## Try Jev free — live now
 
-**Jev is live on the public MCP and free during public testing.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
+**Jev is live on the public MCP and free.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
 Connect to **`https://mcp.pkgxray.ca/mcp`** and request `audit_agent_extension_supply_chain` with `sourceFiles` and `jevReview: "live"` or `jevGate: true`. [Setup and example](services/public-mcp/README.md).
-Jev is optional and experimental. Selected source excerpts and file names go to TypeSafe; remove secrets and share only permitted material. With the gate, high scores or unavailable reviews require REVIEW; low scores never clear static findings. Hosted scans do not approve installation.
-The CLI gate from [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135) is included in verified published 1.5.3. Experimental local-surface Jev review remains advisory and never authorizes installation.
+Selected source excerpts and file names go to TypeSafe; remove secrets and share only permitted material. With the gate, high scores or unavailable reviews require REVIEW; low scores never clear static findings. Hosted scans do not approve installation.
+The CLI gate from [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135) is included in verified published 1.5.3. Local-surface Jev review (actions, skills, rust-go, vsix) is advisory and never authorizes installation.
 
 ## First scan
 
@@ -59,7 +59,7 @@ Default CLI source analysis runs locally; acquisition and advisory checks contac
 Static analysis cannot see runtime-fetched payloads.
 MCP discovery and the runtime proxy can start the target server.
 
-The published CLI's optional [Jev review](docs/integrations/jev.md) is experimental, off by default, requires your own TypeSafe key, uploads selected source excerpts, and is advisory.
+`pkgxray guard` runs [Jev](docs/integrations/jev.md) by default, on signal: excerpts go to TypeSafe only when a local instruction hint is found and a key is configured, and a high score or failed review holds approval. `--no-jev` turns it off.
 The public MCP also offers the free hosted review and opt-in gate described above.
 The maintainer has no commercial relationship with TypeSafe.
 

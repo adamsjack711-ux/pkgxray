@@ -87,6 +87,7 @@ const SHARED_FLAGS = new Map([
   ["--file", value("file")],
   ["--jev-gate", (options) => { options.jevGate = true; options.jevReview = true; }],
   ["--jev-review", set("jevReview", true)],
+  ["--no-jev", set("jev", false)],
   ["--jev-review-dry-run", (options) => { options.jevReview = true; options.jevReviewDryRun = true; }],
   ["--pypi-artifact", (options, take) => {
     options.pypiArtifact = take();

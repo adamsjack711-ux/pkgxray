@@ -33,9 +33,12 @@ const VM_ENABLED = process.env.PKGXRAY_VM_TESTS === "1";
 // Only the operator may enable source uploads; tool arguments alone cannot.
 const JEV_LIVE_ENABLED = process.env.PKGXRAY_JEV_REVIEW === "1";
 const JEV_GATE_ENABLED = process.env.PKGXRAY_JEV_GATE === "1";
+// Default on-signal Jev (local hint first, upload only with an operator key).
+// Operators turn it off with PKGXRAY_JEV=0; callers cannot.
+const JEV_DEFAULT_ENABLED = process.env.PKGXRAY_JEV !== "0";
 const JEV_GATE_SCHEMA = { type: "boolean", description: "Explicit opt-in Jev decision gate: high scores or unavailable reviews require REVIEW. Requires operator PKGXRAY_JEV_GATE=1 and PKGXRAY_JEV_REVIEW=1. Implies live review." };
 const JEV_SCHEMA = { type: "string", enum: ["preview", "live"], description:
-  "Optional experimental Jev shadow review. Preview returns excerpt references without upload or source text. Live sends sampled source to TypeSafe only when the operator enabled PKGXRAY_JEV_REVIEW=1. Advisory unless jevGate is also requested." };
+  "Optional Jev review. Preview returns excerpt references without upload or source text. Live sends sampled source to TypeSafe only when the operator enabled PKGXRAY_JEV_REVIEW=1. Advisory unless jevGate is also requested." };
 let vmBusy = false;
 
 // Always the published package version — a hardcoded string here drifted to
@@ -787,7 +790,7 @@ async function handleRequest(request, signal) {
       if (guardOpts.sourceScan === undefined) guardOpts.sourceScan = currentMcpConfig.packageScanFirst !== false;
       // MCP staging is ephemeral and this surface never promotes package files.
       return guardAdmission.get(Symbol('caller-owned-guard'), jobSignal =>
-        guardExtension(args.reference, { ...guardOpts, signal: jobSignal }),
+        guardExtension(args.reference, { ...guardOpts, ...(JEV_DEFAULT_ENABLED ? {} : { jev: false }), signal: jobSignal }),
         { signal, bytes: Buffer.byteLength(JSON.stringify(args)), cache: false }).then(async ({ evidence: guardResult }) => {
         // Apply shared config to the resolved artifact: mutes, and — since guard
         // resolved a real sha256 — a pinned allowlist that can force `safe`.
@@ -885,7 +888,8 @@ async function handleRequest(request, signal) {
     signal?.throwIfAborted();
     const report = { ...cfg.applyConfig(shared.evidence, { config: currentConfig, packageName: evidence.packageName,
       evidence: { sourceFiles: Object.keys(evidence.sourceFiles || {}) } }), scanSource: shared.source };
-    await require("../src/jev-integration").integrateJev(evidence, report, { jevReview, jevGate, signal });
+    const jevIntegration = require("../src/jev-integration");
+    await jevIntegration.integrateJev(evidence, report, jevIntegration.withJevDefault({ jevReview, jevGate, signal, ...(JEV_DEFAULT_ENABLED ? {} : { jev: false }) }));
     const text =
       args.outputFormat === "json"
         ? JSON.stringify(report, null, 2)
