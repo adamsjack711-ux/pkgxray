@@ -10,9 +10,10 @@
 - Pin the hosted Worker's development lockfile to patched `ws@8.23.0` so the
   repository supply-chain audit does not retain the vulnerable transitive
   `ws@8.21.0` resolution. This does not deploy a hosted Worker update.
-- Stage verified archives under simple local filenames during enforced installs
-  so npm on supported older Node versions accepts project paths with spaces,
-  `#`, or `?`.
+- Run enforced npm installs from an isolated system temp path and stage verified
+  archives under simple filenames. Recheck the installed tree after copying it
+  to the project filesystem, preserving atomic promotion for project paths with
+  spaces, `#`, or `?` on supported older Node versions.
 
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 
