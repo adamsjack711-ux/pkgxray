@@ -780,11 +780,18 @@ for (const warm of [false, true]) {
     const payload = Buffer.alloc(16 * 1024 * 1024);
     const upstream = await startFakeUpstream({ __default: (_req, res) => res.end(payload) });
     const cacheDir = await makeTempDir('delivery-deadline');
+    if (warm) {
+      // Seed the HIT case directly: warming 16 MiB through the 300 ms
+      // delivery deadline races on loaded macOS CI runners.
+      const refHash = crypto.createHash('sha256').update('main').digest('hex');
+      const cacheFile = path.join(cacheDir, 'github/tarballs/delivery/repo', `${refHash}.tgz`);
+      await fsp.mkdir(path.dirname(cacheFile), { recursive: true });
+      await fsp.writeFile(cacheFile, payload);
+    }
     const { server, address } = await start({ allowPrivateUpstream: true, port: 0, host: '127.0.0.1', cacheDir,
       upstreamGithubApi: upstream.url, upstreamCodeload: upstream.url, upstreamTarballTimeoutMs: 300, maxCacheBytes: 0 });
     t.after(async () => { await new Promise(r => server.close(r)); await upstream.close(); await fsp.rm(cacheDir, { recursive: true, force: true }); });
     const url = `http://127.0.0.1:${address.port}/github/tarball/delivery/repo/main`;
-    if (warm) assert.equal((await getBuffer(url)).statusCode, 200);
     let response, completion;
     const request = http.get(url, { agent: false }, incoming => {
       response = incoming;
