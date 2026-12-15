@@ -158,7 +158,7 @@ test("npm cannot fall back to a registry when a snapshot disappears", async t =>
     for (const [location, entry] of Object.entries(lock.packages)) {
       if (location) {
         assert.ok(entry.resolved.startsWith("file:"));
-        await fs.rm(entry.resolved.slice("file:".length));
+        await fs.rm(path.resolve(opts.spawnOptions.cwd, entry.resolved.slice("file:".length)));
       }
     }
     assert.ok(args.includes("--offline"));

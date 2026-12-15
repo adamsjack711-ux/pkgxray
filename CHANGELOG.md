@@ -10,6 +10,8 @@
 - Pin the hosted Worker's development lockfile to patched `ws@8.23.0` so the
   repository supply-chain audit does not retain the vulnerable transitive
   `ws@8.21.0` resolution. This does not deploy a hosted Worker update.
+- Use relative verified archive paths during enforced installs so npm on
+  supported older Node versions accepts project paths with spaces or `#`.
 
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 

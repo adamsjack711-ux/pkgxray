@@ -242,9 +242,11 @@ async function installProject(project = ".", options = {}, deps = {}) {
       pkg.files = await inventory(scan.stagedPath, budget);
       if (pkg.files.has("npm-shrinkwrap.json")) throw new Error("Package-local shrinkwrap is not supported by enforced install");
       const bin = typeof packageManifest.bin === "string" ? { [pkg.name.split("/").at(-1)]: packageManifest.bin } : packageManifest.bin;
-      // npm file specs take filesystem paths; URL encoding would be encoded again
-      // by npm-package-arg (for example, a space would become a literal %20).
-      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:${archive}`,
+      // The archive is in this isolated workspace, beside `stage`. A relative
+      // file spec avoids older npm versions parsing a space or # in the
+      // project root as the end of an absolute file URL. npm resolves it from
+      // the temporary project, and the verified digest still binds the bytes.
+      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:${path.relative(stage, archive)}`,
         integrity: `sha256-${Buffer.from(verified.sha256, "hex").toString("base64")}` };
       approvals.push({ path: pkg.location, ...a });
     }
