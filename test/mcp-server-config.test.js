@@ -26,10 +26,11 @@ const SERVER_PATH = path.join(__dirname, "..", "bin", "mcp-server.js");
 // Minimal JSON-RPC-over-stdio client, spawned with a controllable cwd so the
 // server picks up the temp .pkgxray.json we planted (config find-up walks from
 // process.cwd()).
-function startServer(cwd) {
+function startServer(cwd, { triageWrite = false } = {}) {
   const child = spawn(process.execPath, [SERVER_PATH], {
     stdio: ["pipe", "pipe", "pipe"],
-    cwd
+    cwd,
+    env: { ...process.env, PKGXRAY_MCP_TRIAGE_WRITE: triageWrite ? "1" : "0" }
   });
   let stdoutBuf = "";
   let stderrBuf = "";
@@ -110,11 +111,10 @@ test("mcp.tools restricts tools/list to the permitted tools (guard dropped)", as
       !names.includes("guard_agent_extension_install"),
       `guard should be filtered out, got: ${names.join(", ")}`
     );
-    // audit maps to both audit tools; recheck maps to triage.
+    // Audit maps to both audit tools. Recheck still needs operator opt-in.
     assert.deepEqual(names, [
       "audit_agent_extension_supply_chain",
-      "audit_lockfile_supply_chain",
-      "triage_lockfile_supply_chain"
+      "audit_lockfile_supply_chain"
     ]);
   } finally {
     await server.stop();
@@ -140,7 +140,7 @@ test("calling a config-filtered tool returns an error instead of running it", as
   }
 });
 
-test("with no mcp.tools, all four tools are still exposed", async () => {
+test("with no mcp.tools, only read-only tools are exposed by default", async () => {
   const dir = await tmpDir();
   await writeConfig(dir, { mcp: { policy: "safe-only" } }); // tools omitted -> all
 
@@ -152,8 +152,7 @@ test("with no mcp.tools, all four tools are still exposed", async () => {
     assert.deepEqual(names, [
       "audit_agent_extension_supply_chain",
       "audit_lockfile_supply_chain",
-      "guard_agent_extension_install",
-      "triage_lockfile_supply_chain"
+      "guard_agent_extension_install"
     ]);
   } finally {
     await server.stop();

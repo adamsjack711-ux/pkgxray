@@ -22,6 +22,8 @@ const LOCKFILE_AUDIT_TOOL_NAME = "audit_lockfile_supply_chain";
 const LOCKFILE_TRIAGE_TOOL_NAME = "triage_lockfile_supply_chain";
 const COMPOSE_TOOL_NAME = "analyze_package_composition";
 const COMPOSE_ENABLED = process.env.PKGXRAY_COMPOSE === "1";
+// A connected agent cannot authorize persistent policy writes for the operator.
+const TRIAGE_WRITE_ENABLED = process.env.PKGXRAY_MCP_TRIAGE_WRITE === "1";
 let composeBusy = false;
 const VM_TOOL_NAME = "scan_npm_package_in_vm";
 // Read once from the trusted operator environment; callers cannot enable it.
@@ -54,7 +56,7 @@ const SERVER_VERSION = require("../package.json").version;
 //   audit   -> audit_agent_extension_supply_chain + audit_lockfile_supply_chain
 //   recheck -> triage_lockfile_supply_chain   (recheck == re-triage a lockfile)
 // A tool is exposed only when mcpToolAllowed(config, <shortName>) is true
-// (mcp.tools null/omitted = all tools exposed).
+// (mcp.tools null/omitted = tools permitted by config and operator startup).
 // ---------------------------------------------------------------------------
 const CONFIG_TOOL_KEY = Object.freeze({
   [GUARD_TOOL_NAME]: "guard",
@@ -74,6 +76,7 @@ for (const w of CONFIG_WARNINGS) {
 function toolExposed(mcpToolName) {
   if (mcpToolName === COMPOSE_TOOL_NAME && !COMPOSE_ENABLED) return false;
   if (mcpToolName === VM_TOOL_NAME && !VM_ENABLED) return false;
+  if (mcpToolName === LOCKFILE_TRIAGE_TOOL_NAME && !TRIAGE_WRITE_ENABLED) return false;
   const key = CONFIG_TOOL_KEY[mcpToolName];
   if (!key) return true; // unmapped tools are never hidden by config
   return cfg.mcpToolAllowed(CONFIG, key);

@@ -58,11 +58,14 @@ Registry entry uses.
 | `guard_agent_extension_install` | exact package reference; optional policy and eligible review choice | downloads and stages a real package, queries npm/OSV/GitHub, and returns findings, coverage, decision and advisory review guidance; no promotion or installation |
 | `audit_agent_extension_supply_chain` | caller-supplied source and metadata | pure static structured verdict; no local file read, network, install, or execution |
 | `audit_lockfile_supply_chain` | manifest path under an approved root | reads the manifest, queries OSV, and returns one verdict per resolved package |
-| `triage_lockfile_supply_chain` | manifest path plus bulk `allow` or `block` | writes a sibling `.pkgxray.lock`; `allow` suppresses selected findings in later audits |
+| `triage_lockfile_supply_chain` | manifest path plus bulk `allow` or `block` | hidden and denied by default; operator startup `PKGXRAY_MCP_TRIAGE_WRITE=1` exposes it. It writes a sibling `.pkgxray.lock`; `allow` suppresses selected findings in later audits |
 
 The server honors the same `.pkgxray.json` policy file as the CLI — including
 the `mcp` block (`tools`, `packageScanFirst`, `timeoutMs`); see
 [configuration.md](configuration.md).
+The `mcp.tools` setting cannot enable triage on its own. Enable the startup
+variable only when connected agents are trusted to make persistent bulk policy
+decisions for the approved project root.
 
 ### Filesystem boundary
 

@@ -25,7 +25,7 @@ function driveServer(input, { timeoutMs = 6000, env } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [SERVER_PATH], {
       stdio: ["pipe", "pipe", "pipe"],
-      env: { ...process.env, ...(env || {}) }
+      env: { ...process.env, PKGXRAY_MCP_TRIAGE_WRITE: "0", ...(env || {}) }
     });
     let stdout = "";
     let stderr = "";
@@ -553,11 +553,11 @@ test("sanity: initialize still works", async () => {
   assert.equal(reply.result.serverInfo.name, "pkgxray");
 });
 
-test("sanity: tools/list still works and returns all 4 tools", async () => {
+test("sanity: tools/list still works and hides policy-writing triage", async () => {
   const { lines } = await driveServer(rpc(1, "tools/list", {}));
   const reply = lines.map((l) => JSON.parse(l)).find((r) => r.id === 1);
   assert.ok(reply && reply.result);
-  assert.equal(reply.result.tools.length, 4);
+  assert.equal(reply.result.tools.length, 3);
 });
 
 test("sanity: audit happy path still returns a report", async () => {

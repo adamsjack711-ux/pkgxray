@@ -87,7 +87,9 @@ http.requestJson = async (url, options) => {
   return { results: JSON.parse(options.body).queries.map(() => ({ vulns: [] })) };
 };
 `);
-    const client = start('static', { cwd: triageDir, execArgv: ['--require', preload], env: { ...process.env, PKGXRAY_MCP_ALLOWED_ROOTS: triageDir } });
+    const client = start('static', { cwd: triageDir, execArgv: ['--require', preload], env: {
+      ...process.env, PKGXRAY_MCP_ALLOWED_ROOTS: triageDir, PKGXRAY_MCP_TRIAGE_WRITE: '1'
+    } });
     try {
       await client.init();
       const started = new Promise((resolve, reject) => {

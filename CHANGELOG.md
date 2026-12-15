@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased security maintenance
+
+- Require an operator startup opt-in before the local MCP server advertises or
+  accepts bulk lockfile triage, which writes persistent allow/block policy.
+  The ordinary CLI triage command remains available to the local operator.
+
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 
 In an OSV advisory replay, Package X-Ray 1.5.2 returned BLOCK for all 3,382 known Shai-Hulud versions tested.

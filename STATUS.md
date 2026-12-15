@@ -1,5 +1,12 @@
 # pkgxray status
 
+## MCP maintenance candidate, 2026-12-14
+
+- Branch `security/1.5.4-mcp-triage-opt-in` is based on `404f180cd` (`origin/chore/1.5.3-bookkeeping`, which already merged the current `origin/main` at `5399ca35f`). This branch prepares a supported 1.x maintenance fix; it is not published or deployed. The package and Registry descriptor still identify the last published `1.5.3` while the candidate is reviewed.
+- The exact npm `pkgxray@1.5.3` tarball was fetched from the local npm cache and its SHA-1 matched registry metadata (`e8ab8b8b731e68f9070245e7cbe7e0c6f9b0ba26`). An isolated, offline MCP fixture confirmed the shipped local server advertises policy-writing triage by default and can replace a stored BLOCK with ALLOW. The detailed reproduction is retained outside the public checkout.
+- The maintenance candidate hides and denies that MCP tool unless the operator starts the server with `PKGXRAY_MCP_TRIAGE_WRITE=1`. The same fixture now receives JSON-RPC `-32602` and preserves the existing BLOCK; the explicit opt-in path still works. Both entrypoints in a fresh packed archive pass the packed-runtime smoke, including direct-call denial.
+- Focused MCP tests passed 20/20, the MCP security file passed 23/23, the cancellation reproduction passed, lint passed, docs smoke passed 10 with one skip, and the full local suite passed 1,286 with five skips and zero failures under the required macOS sandbox/loopback permissions. The release version bump, review, publication, registry/hosted coordination and live smoke are pending. No push or publication occurred.
+
 npm, hosted MCP and the MCP Registry **1.5.3 are published and verified** ([publication evidence](validation/release-1.5.3-2026-11-30/publication.json)). Source is pushed to `release/1.5.3`; no new Git tag or GitHub Release was created. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
 feedback from 5–10 human users before another feature announcement.
 
