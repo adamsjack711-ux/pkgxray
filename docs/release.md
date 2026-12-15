@@ -101,6 +101,10 @@ differ while preparing a release. A version bump is not evidence of publication.
 1. Finish the candidate checks, record its source/build identity and archive
    SHA-256, and review the complete diff. Keep the changelog entry unreleased
    until publication and retain the existing published installation command.
+   When preparing a newer package version, `package.json` may temporarily set
+   `publishedCliVersion` to the verified npm version so lint and setup tests
+   keep public examples pinned to an available package. Advance that field
+   with the post-publication documentation update.
 2. Publish the reviewed archive through the release workflow. Verify downloaded
    bytes, npm version/provenance and a fresh installed-package scan before
    advancing installation examples.

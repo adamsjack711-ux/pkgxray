@@ -547,10 +547,24 @@ test("MEDIUM: error messages do not leak absolute filesystem paths", async () =>
 // Sanity: existing happy paths still work after the fixes.
 // ---------------------------------------------------------------------------
 test("sanity: initialize still works", async () => {
-  const { lines } = await driveServer(rpc(1, "initialize", {}));
+  const { lines } = await driveServer(rpc(1, "initialize", { protocolVersion: "2024-11-05" }));
   const reply = lines.map((l) => JSON.parse(l)).find((r) => r.id === 1);
   assert.ok(reply && reply.result);
   assert.equal(reply.result.serverInfo.name, "pkgxray");
+});
+
+test("MCP initialize negotiates only supported legacy versions", async () => {
+  for (const [requested, expected] of [
+    ["2024-11-05", "2024-11-05"], ["2025-03-26", "2025-03-26"],
+    ["2025-06-18", "2025-06-18"], ["2025-11-25", "2025-11-25"],
+    ["2026-07-28", "2025-11-25"], ["2099-01-01", "2025-11-25"]
+  ]) {
+    const { lines } = await driveServer(rpc(1, "initialize", { protocolVersion: requested }));
+    const reply = lines.map(JSON.parse).find(r => r.id === 1);
+    assert.equal(reply.result?.protocolVersion, expected, requested);
+  }
+  const { lines } = await driveServer(rpc(1, "initialize", { protocolVersion: 12 }));
+  assert.equal(lines.map(JSON.parse).find(r => r.id === 1)?.error?.code, -32602);
 });
 
 test("sanity: tools/list still works and hides policy-writing triage", async () => {

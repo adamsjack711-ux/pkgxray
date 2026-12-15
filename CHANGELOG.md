@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased security maintenance
+## 1.5.4 (unreleased security maintenance)
 
 - Require an operator startup opt-in before the local MCP server advertises or
   accepts bulk lockfile triage, which writes persistent allow/block policy.
   The ordinary CLI triage command remains available to the local operator.
+- Negotiate only supported legacy MCP protocol versions instead of echoing any
+  client-supplied version, including revisions with a different lifecycle.
 
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 

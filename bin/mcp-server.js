@@ -40,6 +40,8 @@ let vmBusy = false;
 // 0.12.0 while the package shipped 0.17.0, so hosts (and pkgxray's own
 // manifest pins) recorded a phantom version.
 const SERVER_VERSION = require("../package.json").version;
+const LEGACY_PROTOCOL_VERSIONS = new Set(["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"]);
+const LATEST_LEGACY_PROTOCOL_VERSION = "2025-11-25";
 
 // ---------------------------------------------------------------------------
 // Shared config (`.pkgxray.json`) — loaded ONCE at startup. The MCP server is
@@ -614,11 +616,13 @@ async function handleRequest(request, signal) {
   const { id, method, params } = request;
 
   if (method === "initialize") {
+    if (typeof params?.protocolVersion !== "string") return invalidParams(id, "protocolVersion must be a string");
     return {
       jsonrpc: "2.0",
       id,
       result: {
-        protocolVersion: params && params.protocolVersion ? params.protocolVersion : "2024-11-05",
+        protocolVersion: LEGACY_PROTOCOL_VERSIONS.has(params.protocolVersion)
+          ? params.protocolVersion : LATEST_LEGACY_PROTOCOL_VERSION,
         capabilities: { tools: {} },
         serverInfo: {
           name: "pkgxray",

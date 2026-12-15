@@ -66,6 +66,10 @@ the `mcp` block (`tools`, `packageScanFirst`, `timeoutMs`); see
 The `mcp.tools` setting cannot enable triage on its own. Enable the startup
 variable only when connected agents are trusted to make persistent bulk policy
 decisions for the approved project root.
+The local stdio server negotiates legacy MCP versions from `2024-11-05` through
+`2025-11-25`. An unsupported `initialize` version is counter-offered
+`2025-11-25`. The stateless `2026-07-28` protocol is not implemented by this
+server; modern-only clients must use a legacy fallback or report incompatibility.
 
 ### Filesystem boundary
 
