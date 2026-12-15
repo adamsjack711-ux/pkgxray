@@ -51,7 +51,12 @@ fixtures, a benchmark review, and release notes.
    survive from a previous check and conceal a packaging regression.
 6. Run the release workflow in dry-run mode, and read the result of its
    self-guard on the packed artifact. Supply the reviewed local archive SHA-256
-   as `expected_sha256`; the workflow stops if its Linux pack differs.
+   as `expected_sha256` when the pack is byte-identical on the runner. If npm
+   versions produce different archives, first run a non-publishing dry run
+   without that input, download its `npm-release` artifact, and inspect its
+   contents and SHA-256 against the reviewed source and local pack. Then repeat
+   the dry run with the exact reviewed runner archive SHA-256. The workflow
+   must pass archive matching and transfer verification before publication.
 7. Create a release tag that is signed and reviewed. Put exactly one
    `Archive-SHA256: <reviewed-lowercase-sha256>` line in the GitHub Release body.
    The protected workflow checks that value before uploading or publishing the

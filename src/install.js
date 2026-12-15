@@ -1,6 +1,7 @@
 "use strict";
 
 const fs = require("node:fs/promises");
+const { constants: fsConstants } = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const artifact = require("./artifact");
@@ -242,11 +243,17 @@ async function installProject(project = ".", options = {}, deps = {}) {
       pkg.files = await inventory(scan.stagedPath, budget);
       if (pkg.files.has("npm-shrinkwrap.json")) throw new Error("Package-local shrinkwrap is not supported by enforced install");
       const bin = typeof packageManifest.bin === "string" ? { [pkg.name.split("/").at(-1)]: packageManifest.bin } : packageManifest.bin;
-      // The archive is in this isolated workspace, beside `stage`. A relative
-      // file spec avoids older npm versions parsing a space or # in the
-      // project root as the end of an absolute file URL. npm resolves it from
-      // the temporary project, and the verified digest still binds the bytes.
-      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:${path.relative(stage, archive)}`,
+      // Older npm versions parse the project root's space, # or ? as URL
+      // syntax even when a relative spec climbs out of `stage`. Copy the
+      // verified archive inside the isolated staging project and use a simple
+      // filename. Recheck the copy before giving it to npm.
+      const localArchiveName = `pkgxray-archive-${approvals.length}-${verified.sha256}.tgz`;
+      const localArchive = path.join(stage, localArchiveName);
+      await fs.copyFile(archive, localArchive, fsConstants.COPYFILE_EXCL);
+      if ((await artifact.verifyFile(localArchive, pkg.entry.integrity)).sha256 !== verified.sha256) {
+        throw new Error("Approved archive changed while staging");
+      }
+      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:./${localArchiveName}`,
         integrity: `sha256-${Buffer.from(verified.sha256, "hex").toString("base64")}` };
       approvals.push({ path: pkg.location, ...a });
     }
