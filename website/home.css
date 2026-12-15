@@ -213,3 +213,12 @@ details p { margin-top: 12px; }
   .site-footer nav { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Why-it-exists story */
+.story-lead { max-width: 680px; margin: 8px 0 32px; font-size: 15px; line-height: 1.8; color: #ddd; }
+.story-lead code { font: 13px var(--mono); color: #fff; }
+.story-steps { list-style: none; padding: 0; margin: 0; }
+.story-steps h3 span { display: inline-block; width: 22px; color: var(--dim); }
+.cold-scan-limits summary { color: var(--muted); }
+.cold-scan-limits p { margin-top: 6px; }
+@media (max-width: 600px) { .story-lead { font-size: 14px; } }
