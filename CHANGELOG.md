@@ -7,6 +7,9 @@
   The ordinary CLI triage command remains available to the local operator.
 - Negotiate only supported legacy MCP protocol versions instead of echoing any
   client-supplied version, including revisions with a different lifecycle.
+- Pin the hosted Worker's development lockfile to patched `ws@8.23.0` so the
+  repository supply-chain audit does not retain the vulnerable transitive
+  `ws@8.21.0` resolution. This does not deploy a hosted Worker update.
 
 ## 1.5.3 (2026-11-30) — fail-closed checks and npm archive paths
 
