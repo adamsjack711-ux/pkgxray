@@ -1,6 +1,6 @@
 # pkgxray × hookshot — guard installs before they run
 
-These commands target CLI 1.5.2; use them after npm publication completes.
+These commands target CLI 1.5.3; use them after npm publication completes.
 
 The hook uses the local CLI; the hosted MCP service is deployed separately.
 
@@ -138,7 +138,7 @@ cd examples/pkgxray-guard
 go build -o pkgxray-guard .
 
 # 3. Install an exact pkgxray version for the long-lived hook process.
-npm install --global pkgxray@1.5.2
+npm install --global pkgxray@1.5.3
 pkgxray --version
 
 # 4. From the Hookshot repository root, build its installer and merge hooks.

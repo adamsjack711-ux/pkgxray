@@ -24,7 +24,7 @@ you submit is processed on Cloudflare; do not submit secrets. See the
 For the full local MCP, use the configuration below. The official Registry
 descriptor advertises both the hosted URL and the local npm package.
 
-The configuration below pins CLI 1.5.2, verified on npm on 2026-11-29.
+The configuration below pins CLI 1.5.3, verified on npm on 2026-11-29.
 The hosted endpoint is deployed separately; publishing the CLI does not upgrade that service.
 
 Use an exact npm version from any MCP-capable agent:
@@ -37,7 +37,7 @@ Use an exact npm version from any MCP-capable agent:
       "args": [
         "--yes",
         "--package",
-        "pkgxray@1.5.2",
+        "pkgxray@1.5.3",
         "pkgxray-mcp"
       ],
       "env": {
@@ -49,7 +49,7 @@ Use an exact npm version from any MCP-capable agent:
 ```
 
 If pkgxray is already installed, `"command": "pkgxray-mcp"` also works. The
-`pkgxray@1.5.2` package also exposes `pkgxray mcp-server` — the same
+`pkgxray@1.5.3` package also exposes `pkgxray mcp-server` — the same
 stdio server, launched as a subcommand — which is the entry point the MCP
 Registry entry uses.
 
@@ -58,11 +58,18 @@ Registry entry uses.
 | `guard_agent_extension_install` | exact package reference; optional policy and eligible review choice | downloads and stages a real package, queries npm/OSV/GitHub, and returns findings, coverage, decision and advisory review guidance; no promotion or installation |
 | `audit_agent_extension_supply_chain` | caller-supplied source and metadata | pure static structured verdict; no local file read, network, install, or execution |
 | `audit_lockfile_supply_chain` | manifest path under an approved root | reads the manifest, queries OSV, and returns one verdict per resolved package |
-| `triage_lockfile_supply_chain` | manifest path plus bulk `allow` or `block` | writes a sibling `.pkgxray.lock`; `allow` suppresses selected findings in later audits |
+| `triage_lockfile_supply_chain` | manifest path plus bulk `allow` or `block` | hidden and denied by default; operator startup `PKGXRAY_MCP_TRIAGE_WRITE=1` exposes it. It writes a sibling `.pkgxray.lock`; `allow` suppresses selected findings in later audits |
 
 The server honors the same `.pkgxray.json` policy file as the CLI — including
 the `mcp` block (`tools`, `packageScanFirst`, `timeoutMs`); see
 [configuration.md](configuration.md).
+The `mcp.tools` setting cannot enable triage on its own. Enable the startup
+variable only when connected agents are trusted to make persistent bulk policy
+decisions for the approved project root.
+The local stdio server negotiates legacy MCP versions from `2024-11-05` through
+`2025-11-25`. An unsupported `initialize` version is counter-offered
+`2025-11-25`. The stateless `2026-07-28` protocol is not implemented by this
+server; modern-only clients must use a legacy fallback or report incompatibility.
 
 ### Filesystem boundary
 

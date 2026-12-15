@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { verifyReleaseScan, verifyReleaseMetadata } = require('../scripts/verify-release');
+const { reviewedDigest, verifyReviewedArchive } = require('../scripts/verify-reviewed-archive');
 test('release refuses a mismatched tag or registry package before checking the archive', () => {
   const pkg = { name: 'pkgxray', version: '1.3.0' };
   const registry = { packages: [{ registryType: 'npm', identifier: 'pkgxray', version: '1.3.0' }] };
@@ -73,4 +74,27 @@ test('published verification never retries mismatched bytes or incomplete requir
   }
   let calls=0;
   await assert.rejects(verifyPublishedWithRetry(async()=>{calls++;throw new Error('Version not found for npm package: inert-fixture@1.0.0');},digest,{attempts:2,delayMs:0,wait:async()=>{}}));assert.equal(calls,2);
+});
+
+test('release publication requires the reviewed archive digest before upload', async t => {
+  const fs = require('node:fs/promises'), path = require('node:path'), crypto = require('node:crypto');
+  const dir = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'pkgxray-review-digest-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const archive = path.join(dir, 'archive.tgz');
+  await fs.writeFile(archive, 'inert archive bytes');
+  const expected = crypto.createHash('sha256').update('inert archive bytes').digest('hex');
+  assert.equal(reviewedDigest('workflow_dispatch', { dryRun: 'false', inputDigest: expected }), expected);
+  assert.deepEqual(await verifyReviewedArchive(archive, 'workflow_dispatch', { dryRun: 'false', inputDigest: expected }),
+    { checked: true, sha256: expected });
+  await assert.rejects(verifyReviewedArchive(archive, 'workflow_dispatch', {
+    dryRun: 'false', inputDigest: 'a'.repeat(64)
+  }), /differs/);
+  assert.throws(() => reviewedDigest('workflow_dispatch', { dryRun: 'false' }), /requires/);
+  assert.throws(() => reviewedDigest('workflow_dispatch', { dryRun: 'false', inputDigest: 'bad' }), /64 lowercase/);
+  assert.equal(reviewedDigest('release', { releaseBody: `Patch notes\nArchive-SHA256: ${expected}\n` }), expected);
+  assert.throws(() => reviewedDigest('release', {
+    releaseBody: `Archive-SHA256: ${expected}\nArchive-SHA256: ${expected}`
+  }), /one Archive/);
+  assert.throws(() => reviewedDigest('release', { releaseBody: 'Patch notes without digest' }), /one Archive/);
+  assert.deepEqual(await verifyReviewedArchive(archive, 'pull_request'), { checked: false });
 });

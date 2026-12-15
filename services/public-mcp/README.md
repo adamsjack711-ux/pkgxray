@@ -112,8 +112,8 @@ The service package version must match the repository's scanner package version.
 The build generates protocol, health and upstream user-agent version information
 from it. `publishedCliVersion` in this service's `package.json` independently
 controls the suggested local install command; advance it only after verifying
-the npm release. Scanner and published CLI versions are 1.5.2; the deployed
-Worker reports 1.5.2, verified on 2026-11-29. A future candidate may advance the
+the npm release. Scanner and verified published CLI versions are 1.5.3. Deployment and live
+verification are recorded separately for this release. A future candidate may advance the
 scanner while retaining the last independently verified published CLI. Building
 locally changes no deployed service.
 

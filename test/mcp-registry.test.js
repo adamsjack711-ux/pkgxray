@@ -73,7 +73,7 @@ test("public setup keeps the README scan and MCP launcher examples current", () 
   assert.match(readme, /npx --yes pkgxray@\d+\.\d+\.\d+ guard /);
 
   const mcpGuide = readFileSync(resolve(ROOT, "docs", "mcp.md"), "utf8");
-  assert.ok(mcpGuide.includes(`pkgxray@${pkg.version}`));
+  assert.ok(mcpGuide.includes(`pkgxray@${pkg.publishedCliVersion || pkg.version}`));
   assert.match(mcpGuide, /pkgxray-mcp/);
   assert.doesNotMatch(mcpGuide, /pkgxray@1\.0\.4[\s\S]{0,80}serve-mcp/);
 });

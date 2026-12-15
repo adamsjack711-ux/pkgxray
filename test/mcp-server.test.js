@@ -16,12 +16,13 @@ const SERVER_PATH = path.join(__dirname, "..", "bin", "mcp-server.js");
 // to wind down.
 // ---------------------------------------------------------------------------
 
-function startServer() {
+function startServer({ triageWrite = false } = {}) {
   const child = spawn(process.execPath, [SERVER_PATH], {
     stdio: ["pipe", "pipe", "pipe"],
     env: {
       ...process.env,
-      PKGXRAY_MCP_ALLOWED_ROOTS: os.tmpdir()
+      PKGXRAY_MCP_ALLOWED_ROOTS: os.tmpdir(),
+      PKGXRAY_MCP_TRIAGE_WRITE: triageWrite ? "1" : "0"
     }
   });
   const responses = [];
@@ -123,7 +124,7 @@ test("MCP initialize reports the published package version", async () => {
 // tools/list returns the lockfile audit tool with the correct schema
 // ---------------------------------------------------------------------------
 
-test("MCP tools/list exposes all 4 tools", async () => {
+test("MCP tools/list hides policy-writing triage by default", async () => {
   const server = startServer();
   try {
     await server.call("initialize", { protocolVersion: "2024-11-05" });
@@ -133,8 +134,7 @@ test("MCP tools/list exposes all 4 tools", async () => {
     assert.deepEqual(names, [
       "audit_agent_extension_supply_chain",
       "audit_lockfile_supply_chain",
-      "guard_agent_extension_install",
-      "triage_lockfile_supply_chain"
+      "guard_agent_extension_install"
     ]);
 
     for (const t of tools) {
@@ -173,10 +173,6 @@ test("MCP tools/list exposes all 4 tools", async () => {
     assert.equal(guardTool.inputSchema.properties.force, undefined);
     assert.match(guardTool.description, /operator-approved roots/);
 
-    // triage tool requires both lockfilePath and auto with strict enum.
-    const triageTool = tools.find((t) => t.name === "triage_lockfile_supply_chain");
-    assert.deepEqual(triageTool.inputSchema.required.sort(), ["auto", "lockfilePath"]);
-    assert.deepEqual(triageTool.inputSchema.properties.auto.enum, ["allow", "block"]);
   } finally {
     await server.stop();
   }
@@ -242,16 +238,41 @@ test("MCP returns invalid-params error for missing lockfilePath", async () => {
 // triage_lockfile_supply_chain auto:"block" writes a .pkgxray.lock
 // ---------------------------------------------------------------------------
 
-test("MCP triage_lockfile_supply_chain writes .pkgxray.lock with auto:\"block\"", async () => {
+test("MCP triage refuses writes without operator startup opt-in", async () => {
+  const dir = await tmpDir();
+  const lockfilePath = await writeLockfile(dir, [{ name: "inert-package", version: "1.0.0" }]);
+  const lockPath = path.join(dir, ".pkgxray.lock");
+  const original = JSON.stringify({ schemaVersion: 1, decisions: [{
+    name: "inert-package", version: "1.0.0", decision: "block",
+    reason: "operator rejection", decided_at: "2026-12-14T00:00:00.000Z"
+  }] });
+  await fs.writeFile(lockPath, original);
+  const server = startServer();
+  try {
+    await server.call("initialize", { protocolVersion: "2024-11-05" });
+    const res = await server.call("tools/call", { name: "triage_lockfile_supply_chain",
+      arguments: { lockfilePath, auto: "allow", includeSafe: true, vulnerabilityCheck: false } });
+    assert.equal(res.error.code, -32602);
+    assert.equal(await fs.readFile(lockPath, "utf8"), original);
+  } finally {
+    await server.stop();
+  }
+});
+
+test("MCP triage_lockfile_supply_chain writes .pkgxray.lock with operator opt-in", async () => {
   const dir = await tmpDir();
   const lockfilePath = await writeLockfile(dir, [
     { name: "lodash", version: "4.17.21" },
     { name: "react", version: "19.0.0" }
   ]);
 
-  const server = startServer();
+  const server = startServer({ triageWrite: true });
   try {
     await server.call("initialize", { protocolVersion: "2024-11-05" });
+    const list = await server.call("tools/list", {});
+    const triageTool = list.result.tools.find(t => t.name === "triage_lockfile_supply_chain");
+    assert.deepEqual(triageTool.inputSchema.required.sort(), ["auto", "lockfilePath"]);
+    assert.deepEqual(triageTool.inputSchema.properties.auto.enum, ["allow", "block"]);
     const res = await server.call("tools/call", {
       name: "triage_lockfile_supply_chain",
       arguments: {
@@ -281,7 +302,7 @@ test("MCP returns invalid-params error for triage without auto", async () => {
   const dir = await tmpDir();
   const lockfilePath = await writeLockfile(dir, [{ name: "lodash", version: "4.17.21" }]);
 
-  const server = startServer();
+  const server = startServer({ triageWrite: true });
   try {
     await server.call("initialize", { protocolVersion: "2024-11-05" });
     const res = await server.call("tools/call", {

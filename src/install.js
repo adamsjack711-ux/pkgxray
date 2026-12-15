@@ -1,9 +1,9 @@
 "use strict";
 
 const fs = require("node:fs/promises");
+const { constants: fsConstants } = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { pathToFileURL } = require("node:url");
 const artifact = require("./artifact");
 const cfg = require("./config");
 const npmRange = require("./npm-range");
@@ -195,6 +195,7 @@ async function installProject(project = ".", options = {}, deps = {}) {
   const mutex = path.join(project, ".pkgxray-install.lock");
   await fs.mkdir(mutex, { mode: 0o700 }); // Exclusive; concurrent installs must fail.
   let workspace;
+  let npmWorkspace;
   try {
     for (const name of ["npm-shrinkwrap.json"]) {
       try { await fs.lstat(path.join(project, name)); }
@@ -209,7 +210,12 @@ async function installProject(project = ".", options = {}, deps = {}) {
     const initialFilePolicy = artifact.fingerprint(cfg.loadConfig({ cwd: project }).config);
     const config = options.config || cfg.loadConfig({ cwd: project }).config;
     workspace = await fs.mkdtemp(path.join(project, ".pkgxray-install-"));
-    const stage = path.join(workspace, "project");
+    // npm 9/10 parse # and ? in an ancestor of their working directory as
+    // URL syntax, even for file:./archive.tgz. Keep npm's private workspace
+    // under a simple system path; copy its verified output back to the project
+    // filesystem before the atomic promotion.
+    npmWorkspace = await fs.realpath(await fs.mkdtemp("/tmp/pkgxray-install-"));
+    const stage = path.join(npmWorkspace, "project");
     await fs.mkdir(stage);
     const guard = deps.guard || guardExtension;
     const budget = { bytes: 0, files: 0 };
@@ -243,13 +249,23 @@ async function installProject(project = ".", options = {}, deps = {}) {
       pkg.files = await inventory(scan.stagedPath, budget);
       if (pkg.files.has("npm-shrinkwrap.json")) throw new Error("Package-local shrinkwrap is not supported by enforced install");
       const bin = typeof packageManifest.bin === "string" ? { [pkg.name.split("/").at(-1)]: packageManifest.bin } : packageManifest.bin;
-      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: pathToFileURL(archive).href,
+      // Older npm versions parse the project root's space, # or ? as URL
+      // syntax even when a relative spec climbs out of `stage`. Copy the
+      // verified archive inside the isolated staging project and use a simple
+      // filename. Recheck the copy before giving it to npm.
+      const localArchiveName = `pkgxray-archive-${approvals.length}-${verified.sha256}.tgz`;
+      const localArchive = path.join(stage, localArchiveName);
+      await fs.copyFile(archive, localArchive, fsConstants.COPYFILE_EXCL);
+      if ((await artifact.verifyFile(localArchive, pkg.entry.integrity)).sha256 !== verified.sha256) {
+        throw new Error("Approved archive changed while staging");
+      }
+      rewritten.packages[pkg.location] = { ...pkg.entry, bin, resolved: `file:./${localArchiveName}`,
         integrity: `sha256-${Buffer.from(verified.sha256, "hex").toString("base64")}` };
       approvals.push({ path: pkg.location, ...a });
     }
     await fs.writeFile(path.join(stage, "package.json"), manifestBytes);
     await fs.writeFile(path.join(stage, "package-lock.json"), JSON.stringify(rewritten));
-    const home = path.join(workspace, "home");
+    const home = path.join(npmWorkspace, "home");
     await fs.mkdir(home);
     const userconfig = path.join(home, "user.npmrc");
     const globalconfig = path.join(home, "global.npmrc");
@@ -260,22 +276,27 @@ async function installProject(project = ".", options = {}, deps = {}) {
     const npmCli = await resolveTrustedNpmCli(project, { explicit: deps.npmCli });
     await (deps.run || runCapture)(process.execPath, [npmCli, "ci", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "--no-update-notifier",
       "--include=dev", "--include=optional", "--include=peer", "--registry=http://127.0.0.1:9",
-      `--cache=${path.join(workspace, "cache")}`, `--userconfig=${userconfig}`, `--globalconfig=${globalconfig}`],
+      `--cache=${path.join(npmWorkspace, "cache")}`, `--userconfig=${userconfig}`, `--globalconfig=${globalconfig}`],
     { timeoutMs: 300000, maxBytes: 4 * 1024 * 1024, spawnOptions: { cwd: stage, env: installEnvironment(home) } });
     await fs.mkdir(path.join(stage, "node_modules"), { recursive: true });
     const checked = await verifyInstalled(stage, packages);
+    // npm's hidden lock contains temporary file URLs that will no longer exist.
+    await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
+    const localNodeModules = path.join(workspace, "node_modules");
+    await fs.cp(path.join(stage, "node_modules"), localNodeModules, {
+      recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false
+    });
+    await verifyInstalled(workspace, packages);
     if (!(await readRegular(path.join(project, "package.json"))).equals(manifestBytes) ||
         !(await readRegular(path.join(project, "package-lock.json"))).equals(lockBytes)) throw new Error("Project manifest or lockfile changed during installation");
     if (artifact.fingerprint(cfg.loadConfig({ cwd: project }).config) !== initialFilePolicy) throw new Error("Project policy changed during installation");
     // A trusted caller may revalidate independently managed trust/policy and
     // durable audit availability immediately before promotion.
     await deps.beforePromote?.();
-    // npm's hidden lock contains temporary file URLs that will no longer exist.
-    await fs.rm(path.join(stage, "node_modules/.package-lock.json"), { force: true });
     const receipt = { schemaVersion: 1, command: "install", manifestSha256: hash(manifestBytes), lockfileSha256: hash(lockBytes),
       scannerBuildId: artifact.BUILD_ID, policySha256: artifact.fingerprint(config), lifecycleScripts: "disabled", acquisition: "approved-local-archives",
       ...checked, approvals, installedAt: new Date().toISOString() };
-    await fs.writeFile(path.join(stage, "node_modules/.pkgxray-install.json"), JSON.stringify(receipt, null, 2), { mode: 0o600 });
+    await fs.writeFile(path.join(localNodeModules, ".pkgxray-install.json"), JSON.stringify(receipt, null, 2), { mode: 0o600 });
     const target = path.join(project, "node_modules");
     let backupPath = null;
     try {
@@ -284,11 +305,12 @@ async function installProject(project = ".", options = {}, deps = {}) {
       backupPath = path.join(project, `.pkgxray-previous-node_modules-${crypto.randomUUID()}`);
       await fs.rename(target, backupPath);
     } catch (error) { if (error.code !== "ENOENT") throw error; }
-    try { await fs.rename(path.join(stage, "node_modules"), target); }
+    try { await fs.rename(localNodeModules, target); }
     catch (error) { if (backupPath) await fs.rename(backupPath, target); throw error; }
     return { decision: "allow", installed: checked.installed.length, skipped: checked.skipped, project,
       receiptPath: path.join(target, ".pkgxray-install.json"), backupPath, lifecycleScripts: "disabled" };
   } finally {
+    if (npmWorkspace) await fs.rm(npmWorkspace, { recursive: true, force: true });
     if (workspace) await fs.rm(workspace, { recursive: true, force: true });
     await fs.rmdir(mutex);
   }

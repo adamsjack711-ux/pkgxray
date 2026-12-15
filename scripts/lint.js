@@ -54,7 +54,7 @@ for (const relative of activeVersionFiles) {
   const text = fs.readFileSync(path.join(ROOT, relative), "utf8");
   const stale = [...text.matchAll(/pkgxray@(\d+\.\d+\.\d+)/g)]
     .map((match) => match[1])
-    .filter((version) => version !== pkg.version);
+    .filter((version) => version !== (pkg.publishedCliVersion || pkg.version));
   if (stale.length) failures.push(`${relative} contains stale pkgxray example version(s): ${[...new Set(stale)].join(", ")}`);
 }
 

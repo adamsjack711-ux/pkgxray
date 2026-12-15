@@ -50,9 +50,18 @@ fixtures, a benchmark review, and release notes.
    Always extract into a new directory so files removed from the archive cannot
    survive from a previous check and conceal a packaging regression.
 6. Run the release workflow in dry-run mode, and read the result of its
-   self-guard on the packed artifact.
-7. Create a release tag that is signed and reviewed. Publish only through the
-   protected release workflow.
+   self-guard on the packed artifact. Supply the reviewed local archive SHA-256
+   as `expected_sha256` when the pack is byte-identical on the runner. If npm
+   versions produce different archives, first run a non-publishing dry run
+   without that input, download its `npm-release` artifact, and inspect its
+   contents and SHA-256 against the reviewed source and local pack. Then repeat
+   the dry run with the exact reviewed runner archive SHA-256. The workflow
+   must pass archive matching and transfer verification before publication.
+7. Create a release tag that is signed and reviewed. Put exactly one
+   `Archive-SHA256: <reviewed-lowercase-sha256>` line in the GitHub Release body.
+   The protected workflow checks that value before uploading or publishing the
+   archive. A manual publication dispatch must supply the same digest as
+   `expected_sha256`.
 8. Check the npm package version, the provenance attestation, the registry
    signature, the CLI `--version`, and a fresh `npx` scan of a safe package.
 9. If the release includes MCP registry metadata, work through its own checklist
@@ -101,6 +110,10 @@ differ while preparing a release. A version bump is not evidence of publication.
 1. Finish the candidate checks, record its source/build identity and archive
    SHA-256, and review the complete diff. Keep the changelog entry unreleased
    until publication and retain the existing published installation command.
+   When preparing a newer package version, `package.json` may temporarily set
+   `publishedCliVersion` to the verified npm version so lint and setup tests
+   keep public examples pinned to an available package. Advance that field
+   with the post-publication documentation update.
 2. Publish the reviewed archive through the release workflow. Verify downloaded
    bytes, npm version/provenance and a fresh installed-package scan before
    advancing installation examples.
