@@ -22,6 +22,7 @@ on:
     paths:
       - ".github/workflows/release.yml"
       - "scripts/verify-release.js"
+      - "scripts/verify-reviewed-archive.js"
       - "scripts/check-packed-runtime.js"
       - "test/release-checks.test.js"
       - "package.json"
@@ -34,6 +35,10 @@ on:
         description: "Run every gate but skip npm publish"
         type: boolean
         default: true
+      expected_sha256:
+        description: "SHA-256 of the reviewed local archive (required to publish)"
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -78,6 +83,11 @@ jobs:
           trap 'rm -rf "$candidate_unpack_dir"' EXIT
           tar -xzf .pack/package.tgz -C "$candidate_unpack_dir"
           node scripts/check-packed-runtime.js "$candidate_unpack_dir/package"
+      - name: Match the reviewed archive before artifact upload
+        env:
+          RELEASE_DRY_RUN: ${{ inputs.dry_run }}
+          REVIEWED_SHA256: ${{ inputs.expected_sha256 }}
+        run: node scripts/verify-reviewed-archive.js .pack/package.tgz
       - name: Record checked archive digest
         id: digest
         run: |
