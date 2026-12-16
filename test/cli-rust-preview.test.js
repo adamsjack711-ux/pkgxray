@@ -21,6 +21,7 @@ const fs = require("node:fs");
 const { auditEvidence } = require(${JSON.stringify(auditor)});
 const args = process.argv.slice(2);
 fs.appendFileSync(${JSON.stringify(calls)}, JSON.stringify(args) + "\\n");
+if ("TYPESAFE_API_KEY" in process.env || "PKGXRAY_JEV_KEY_FILE" in process.env) process.exit(8);
 const report = auditEvidence(JSON.parse(fs.readFileSync(0, "utf8")), { typosquat: args.includes("--typosquat") });
 const mode = ${JSON.stringify(mode)};
 if (mode === "fail") process.exit(7);
@@ -30,12 +31,13 @@ process.stdout.write(mode === "invalid" ? "invalid JSON" : JSON.stringify(report
   const input = JSON.stringify({ packageName: "test-package", sourceCoverage: { complete: false } });
   fs.writeFileSync(path.join(cwd, "evidence.json"), input);
 
-  function run({ engine, rustBin = binary, args = ["--format", "json"], stdin = input } = {}) {
-    const env = { ...process.env, HOME: cwd, USERPROFILE: cwd, TYPESAFE_API_KEY: "", PKGXRAY_RUST_BIN: rustBin,
+  function run({ engine, rustBin = binary, args = ["--format", "json"], stdin = input, preload, apiKey = "" } = {}) {
+    const env = { ...process.env, HOME: cwd, USERPROFILE: cwd, TYPESAFE_API_KEY: apiKey, PKGXRAY_RUST_BIN: rustBin,
+      PKGXRAY_JEV_KEY_FILE: path.join(cwd, "unused-jev-key"),
       PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH || ""}` };
     delete env.PKGXRAY_ENGINE;
     if (engine) env.PKGXRAY_ENGINE = engine;
-    const result = spawnSync(process.execPath, [cli, ...args], { cwd, env, input: stdin, encoding: "utf8", timeout: 20000 });
+    const result = spawnSync(process.execPath, [...(preload ? ["--require", preload] : []), cli, ...args], { cwd, env, input: stdin, encoding: "utf8", timeout: 20000 });
     assert.ifError(result.error);
     return { code: result.status, stdout: result.stdout, stderr: result.stderr };
   }
@@ -103,4 +105,41 @@ test("project-specific typosquat tuning stays on JavaScript", { skip: !supported
   assert.equal(preview.stdout, baseline.stdout);
   assert.match(preview.stderr, /custom typosquat settings/);
   assert.deepEqual(invocations(), []);
+});
+
+test("Jev gates a matching Rust preview report with one hosted request", { skip: !supported }, t => {
+  const { cwd, run, invocations } = fixture(t);
+  const preload = path.join(cwd, "mock-jev.cjs");
+  const networkCalls = path.join(cwd, "network-calls.jsonl");
+  const http = path.join(__dirname, "../src/http-client.js");
+  fs.writeFileSync(preload, `
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+require(${JSON.stringify(http)}).requestJson = async (_url, options) => {
+  assert.equal(options.headers.Authorization, "Bearer test-only");
+  const { model, state, questions } = JSON.parse(options.body);
+  fs.appendFileSync(${JSON.stringify(networkCalls)}, JSON.stringify(state.excerpts.map(excerpt => excerpt.file)) + "\\n");
+  return { model, answers: Object.fromEntries(Object.keys(questions).map(id => [id, { type: "noul", noul: 0.99 }])),
+    usage: { input_tokens: 20, output_tokens: 1 } };
+};
+`);
+  const options = {
+    engine: "rust", preload, apiKey: "test-only",
+    stdin: JSON.stringify({ sourceFiles: { "index.js": "module.exports = 42;" } }),
+  };
+  const dryRun = run({ ...options, args: ["--jev-review-dry-run", "--format", "json"] });
+  const preview = JSON.parse(dryRun.stdout);
+  assert.equal(preview.jevReview.status, "preview");
+  assert.equal(fs.existsSync(networkCalls), false);
+  assert.doesNotMatch(dryRun.stderr, /using the JavaScript engine/);
+
+  const live = run({ ...options, args: ["--jev-gate", "--format", "json"] });
+  const result = JSON.parse(live.stdout);
+  assert.equal(live.code, 3);
+  assert.equal(result.jevGate.status, "held");
+  assert.equal(result.jevGate.staticVerdict, preview.verdict);
+  assert.equal(result.jevReview.apiRequests, 1);
+  assert.doesNotMatch(live.stderr, /using the JavaScript engine/);
+  assert.deepEqual(fs.readFileSync(networkCalls, "utf8").trim().split("\n").map(JSON.parse), [["index.js"]]);
+  assert.deepEqual(invocations(), Array.from({ length: 2 }, () => ["engine", "--file", "-", "--format", "json"]));
 });

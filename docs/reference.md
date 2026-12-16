@@ -238,6 +238,13 @@ JavaScript still applies project policy, advisory review, formatting, and the
 exit code. Custom typosquat settings and other commands, including `guard`,
 `install`, and MCP, use their existing JavaScript path.
 
+For a Jev preview, add `--jev-review-dry-run` to the same command. The
+JavaScript CLI applies Jev once after it selects the static report and applies
+project policy. The Rust subprocess only builds the static report and does
+not inherit the Jev key or key-file setting. Preview shows the proposed
+excerpts locally. The explicit `--jev-review` and `--jev-gate` modes send the
+selected excerpts to TypeSafe. See the [Jev integration guide](integrations/jev.md).
+
 ---
 
 ## Browser extension

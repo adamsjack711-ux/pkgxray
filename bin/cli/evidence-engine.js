@@ -7,8 +7,12 @@ const { auditEvidence } = require("../../src/auditor");
 function rustEvidence(binary, raw, typosquat) {
   const args = ["engine", "--file", "-", "--format", "json"];
   if (typosquat) args.push("--typosquat");
+  // Hosted review is handled by the parent after the static report is selected.
+  const env = { ...process.env };
+  delete env.TYPESAFE_API_KEY;
+  delete env.PKGXRAY_JEV_KEY_FILE;
   return new Promise((resolve) => {
-    const child = execFile(binary, args, { timeout: 10000, killSignal: "SIGKILL", maxBuffer: 16 * 1024 * 1024 },
+    const child = execFile(binary, args, { env, timeout: 10000, killSignal: "SIGKILL", maxBuffer: 16 * 1024 * 1024 },
       (error, stdout) => {
         if (error) return resolve({ reason: "Rust engine could not finish the evidence audit" });
         try {
