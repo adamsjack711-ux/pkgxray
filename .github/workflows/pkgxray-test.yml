@@ -99,7 +99,8 @@ jobs:
   # returned full "C:\Users\...\Temp\..." paths — user profile included — to a
   # possibly-hostile caller, defeating the box-mapping defense it exists for.
   test-cross-platform:
-    runs-on: ${{ matrix.os }}
+    # Keep the existing job names while pinning macOS to the tested runner image.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15' || matrix.os }}
     # A hung job must not sit on a runner for the 360-minute default. The first
     # Windows run did exactly that: the suite stopped emitting after the last
     # recheck test and produced nothing for nine minutes until it was cancelled
@@ -140,7 +141,8 @@ jobs:
     # Exercise the extracted package, not only checkout imports. The archive
     # utilities used by the explicit Actions/Cargo SDK cases are POSIX-only;
     # Windows rejection remains covered by the regular cross-platform suite.
-    runs-on: ${{ matrix.os }}
+    # Keep the existing job names while pinning macOS to the tested runner image.
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15' || matrix.os }}
     timeout-minutes: 5
     strategy:
       fail-fast: false
