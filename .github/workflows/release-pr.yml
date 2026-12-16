@@ -1,0 +1,44 @@
+name: release PR validation
+
+# Independent workflow ID: can run while the old publishing file stays disabled.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ./.github/workflows/release-validation.yml
+    with:
+      dry_run: true
+
+  # This is a prospective required check context. Configure it only after a
+  # reviewed hosted run; a skipped prerequisite must never satisfy this gate.
+  pr-release-required:
+    name: pkgxray PR release required
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: [validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require every mandatory job to succeed
+        env:
+          REQUIRED_JOB_RESULTS: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          "use strict";
+          const expected = ["validate"];
+          const results = JSON.parse(process.env.REQUIRED_JOB_RESULTS || "null");
+          if (!results || typeof results !== "object" || Array.isArray(results) ||
+              Object.keys(results).length !== expected.length ||
+              !expected.every(name => Object.hasOwn(results, name) && results[name]?.result === "success") ||
+              results.validate.outputs?.validation_complete !== "true" ||
+              results.validate.outputs?.publish_allowed !== "false") {
+            console.error("Mandatory PR jobs did not all succeed (missing, skipped, cancelled or failed).");
+            process.exit(1);
+          }
+          console.log("All mandatory PR jobs succeeded.");
+          NODE

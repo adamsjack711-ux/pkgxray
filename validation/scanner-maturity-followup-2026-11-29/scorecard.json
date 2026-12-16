@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "assessmentType": "provisional-engineering-maturity-followup",
+  "measurement": false,
+  "notDetectionAccuracy": true,
+  "notSafetyProbability": true,
+  "notIndependentSecurityAudit": true,
+  "assessedAt": "2026-11-30T00:36:36.595258Z",
+  "assessmentLocalDate": "2026-11-29",
+  "assessmentTimeZone": "America/Vancouver",
+  "sourceRevision": "2487f14d61c325311428d86bcad1ae5a22cf5ff9",
+  "scannerBuildId": "1696134567c0dcb47c1e1f19de74f810c1669170c5b4ec2e1c78631334e55df8",
+  "node": "v26.8.2",
+  "sourceCleanBeforeReport": true,
+  "assessmentScope": "Dated snapshot before subsequent collector work; component values are manual qualitative judgments within declared supported inputs. No new scans or live requests were run for this reassessment.",
+  "priorAssessment": {
+    "path": "validation/scanner-maturity-2026-11-29/scorecard.json",
+    "scorecardSha256": "aa2892f6a10575e196577a11444dbd2d1ffabe51001ff8a56fa7fa7236cdca26",
+    "readmeSha256": "97fd4193ecfbf72b44bd9057e0f5f8810c3fc7b87b045adef31f2cf1c89e4cc5",
+    "sourceRevision": "50b374d1511c9871e7b5d46f8049509264f5ab50",
+    "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+    "originalFilesModified": false
+  },
+  "rubric": {
+    "weighting": "Five equally weighted 0\u20132 qualitative criteria; 0 absent/unevidenced, 1 partial/small evidence, 2 substantial within explicitly supported scope. Engineering 2 does not mean independently audited or bug-free.",
+    "criteria": [
+      {
+        "id": "inputIntegrity",
+        "label": "Supported-input identity and integrity",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "behaviorCoverage",
+        "label": "Executable/configuration behavior coverage",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "empiricalEvidence",
+        "label": "Recorded empirical validation",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "engineering",
+        "label": "Bounds, errors, tests and CLI/MCP integration",
+        "range": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "releaseMaturity",
+        "label": "Published/operational maturity of the assessed layer",
+        "range": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "decisionPolicy": [
+    "Use exactly the prior five equally weighted 0..2 criteria.",
+    "Real unlabelled acquisition/compatibility controls justify small empirical evidence 1, not independent accuracy or evidence 2.",
+    "No component increases solely for synthetic fixtures, passing regression gates, preserved REVIEW holds or live toy model labels.",
+    "Input integrity 2 refers to implemented expected-checksum/identity checks in the explicitly supported subset, not publisher trust or universal ecosystem coverage.",
+    "Engineering 2 retains the earlier bounded-integration assessment, not independent audit or absence of bugs.",
+    "All new surface/cross-surface layers remain unpublished at release 0; npm reference release 2 concerns its established baseline and does not mark this candidate released.",
+    "No overall average, safety percentage or detection rate is computed."
+  ],
+  "negativeAndLimitedEvidence": {
+    "historicalNpmSource": {
+      "evidence": "validation/external-static-2026-11-29/README.md",
+      "selectedMaliciousLabelled": 8,
+      "review": 7,
+      "block": 0,
+      "acquisitionOrExtractionErrors": 1,
+      "earlierBuildObservation": true,
+      "currentBuildClosureEstablished": false
+    },
+    "historicalActionsSource": {
+      "evidence": "validation/external-actions-2026-11-29/README.md",
+      "selectedPrimaryLabelled": 2,
+      "acquiredAndScanned": 1,
+      "review": 1,
+      "block": 0,
+      "acquisitionUnavailable": 1,
+      "unavailableRetainedInSelectedDenominator": true,
+      "sameRuntimeBuildAsAssessment": true,
+      "confirmedMaliciousDetections": 0
+    },
+    "originalJevSynthetic": {
+      "evidence": "validation/jev-surfaces-2026-11-29/README.md",
+      "selected": 19,
+      "apiRequests": 31,
+      "sampledTargets": 16,
+      "sampledTruePositive": 7,
+      "sampledTrueNegative": 8,
+      "sampledFalseNegative": 1,
+      "unscoredTargets": 3,
+      "threshold": 0.8,
+      "thresholdValidated": false,
+      "independentHoldout": false,
+      "packageMalwareLabels": false
+    },
+    "expandedJevSynthetic": {
+      "evidence": "validation/jev-expanded-2026-11-29/README.md",
+      "selected": 8,
+      "apiRequests": 20,
+      "sampledTargets": 8,
+      "toyTruePositive": 4,
+      "toyTrueNegative": 4,
+      "threshold": 0.8,
+      "thresholdValidated": false,
+      "independentHoldout": false,
+      "packageMalwareLabels": false
+    },
+    "goArtifacts": {
+      "selectedUnlabelledControls": 3,
+      "archiveH1Matched": 3,
+      "goModH1Matched": 3,
+      "allCollectionPartial": true,
+      "lookupSignaturesVerified": false,
+      "publisherAuthenticated": false,
+      "graphResolved": false,
+      "nativeBehaviorModeled": false
+    },
+    "vsixArtifacts": {
+      "unlabelledThemePairs": 3,
+      "archives": 6,
+      "broaderExtensionHostCompatibilityEstablished": false,
+      "publisherAuthenticated": false,
+      "fullScriptSemanticsModeled": false
+    }
+  },
+  "rows": [
+    {
+      "id": "npm-reference",
+      "name": "npm reference (established published baseline)",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 2
+      },
+      "score": 8,
+      "maximum": 10,
+      "previousScore": 8,
+      "scoreChange": 0,
+      "componentChanges": {},
+      "rationale": "Implementation/delivery reference remains 8; published baseline maturity is not a claim that this candidate or new detector changes were released. The retained historical source-only sample has seven malicious-labelled REVIEW holds, no BLOCK and one extraction error; its results do not establish current-build malware recall.",
+      "evidence": [
+        "validation/external-static-2026-11-29/README.md",
+        "validation/testing-cohorts-2026-11-29/README.md",
+        "docs/benchmark.md"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python wheels/source checks",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6,
+      "maximum": 10,
+      "previousScore": 6,
+      "scoreChange": 0,
+      "componentChanges": {},
+      "rationale": "Wheel registry/RECORD identity checks, narrow source signals and metadata correction are exercised on exact public controls. They remain unlabelled, native/full Python execution is unmodeled and a source-analysis bound remains. More controls do not justify evidence 2 or behavior 2.",
+      "evidence": [
+        "validation/testing-cohorts-2026-11-29/README.md",
+        "validation/python-metadata-followup-2026-11-29/README.md",
+        "docs/experimental/python-behavior-signals.md"
+      ]
+    },
+    {
+      "id": "actions",
+      "name": "GitHub Actions",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 4,
+      "scoreChange": 1,
+      "componentChanges": {
+        "empiricalEvidence": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "rationale": "Pinned real public Actions captures, explicit large-entrypoint worker checks and a primary-labelled historical control add small empirical evidence. One acquired historical malicious context remained REVIEW, none BLOCK, and one selected original was unavailable. Local source hashes are not remote action/transitive identity authentication; YAML/JS/runtime semantics remain partial.",
+      "evidence": [
+        "validation/public-surfaces-2026-11-29/README.md",
+        "validation/actions-large-mode-2026-11-29/README.md",
+        "validation/direct-env-transfer-2026-11-29/README.md",
+        "validation/external-actions-2026-11-29/README.md",
+        "docs/actions-scan.md"
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Agent skills/plugins",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 4,
+      "scoreChange": 1,
+      "componentChanges": {
+        "empiricalEvidence": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "rationale": "Three pinned public skill directories and same-input XML/XSD collection follow-up add real source/compatibility evidence. The three share one repository commit; they are not independent benign ground truth. Neutral text/command-reference checks do not model host execution, XML entities or external tools.",
+      "evidence": [
+        "validation/public-surfaces-2026-11-29/README.md",
+        "validation/skills-xml-followup-2026-11-29/README.md",
+        "docs/experimental/skill-command-references.md"
+      ]
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo/Rust artifact path",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 0,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {},
+      "rationale": "Five exact public archive/checksum/manifest inspections and the multiline-TOML correction strengthen existing narrow artifact evidence without widening the qualitative component. Native Rust execution and the complete dependency graph remain unmodeled; operator/registry checksum consistency is not publisher authentication.",
+      "evidence": [
+        "validation/cargo-public-2026-11-29/README.md",
+        "validation/coverage-followup-2026-11-29/README.md",
+        "docs/experimental/rust-go-scans.md"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Selected public Go module artifact path",
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 0,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 3,
+      "scoreChange": 2,
+      "componentChanges": {
+        "inputIntegrity": {
+          "before": 1,
+          "after": 2
+        },
+        "empiricalEvidence": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "rationale": "Opt-in canonical module-zip h1 and separate go.mod h1/identity checks now verify expected assertions before text admission in a bounded public-proxy subset. Three exact public controls establish small compatibility evidence. Input 2 is scoped checksum/identity consistency, not signature/sumdb/publisher authentication. Selected graph, replacements and native Go execution remain unresolved.",
+      "evidence": [
+        "validation/go-artifact-2026-11-29/README.md",
+        "validation/go-artifact-2026-11-29/summary.json",
+        "docs/experimental/rust-go-scans.md"
+      ]
+    },
+    {
+      "id": "vsix",
+      "name": "VSIX update adapter",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 4,
+      "scoreChange": 1,
+      "componentChanges": {
+        "empiricalEvidence": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "rationale": "Three pinned public theme update pairs and six newly selected script-text files establish limited real archive/collection evidence. The adapter compares local archive hashes and declared pair identity but does not itself authenticate publishers or enforce an externally asserted registry checksum. Script text checks do not model extension-host, interpreter or native behavior.",
+      "evidence": [
+        "validation/vsix-public-2026-11-29/README.md",
+        "validation/vsix-script-text-followup-2026-11-29/README.md",
+        "docs/experimental/vsix-jev-adapter.md"
+      ]
+    },
+    {
+      "id": "jev-cross-surface",
+      "name": "New cross-surface Jev layer",
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5,
+      "maximum": 10,
+      "previousScore": 5,
+      "scoreChange": 0,
+      "componentChanges": {},
+      "rationale": "The original live 19-case synthetic observation retains one sampled injection below the unvalidated threshold and three unscored probes. A separate expanded eight-case/20-request toy probe yielded four above-threshold injection labels and four below-threshold benign labels. These correlated prompt-injection development probes are not independent package-malware evaluation or calibrated safety estimates.",
+      "evidence": [
+        "validation/jev-surfaces-2026-11-29/README.md",
+        "validation/jev-expanded-2026-11-29/README.md",
+        "validation/jev-expanded-2026-11-29/manifest.json",
+        "docs/integrations/jev.md"
+      ]
+    }
+  ],
+  "evidenceDocumentSha256": {
+    "docs/actions-scan.md": "6a27bafaf62a283f116f3d1ea8449ca87b51db92e690aebc8573250d6b952e17",
+    "docs/benchmark.md": "dd773c6999df18b3a4b3bf8aa87bde72116cba561193d4e5e7deeb9400810adf",
+    "docs/experimental/python-behavior-signals.md": "87d59423601965f5d84ee0aa248684d34b065d3ee9ce7c953042cdf194681502",
+    "docs/experimental/rust-go-scans.md": "edb17dce5d860ce76f9065d8c7159651f6af0b7278bc9d0a430d202f86d85068",
+    "docs/experimental/skill-command-references.md": "2c527cba6fafcdc40a1f20de6e24892665f0e5af8442859bf77352e6b1267c74",
+    "docs/experimental/vsix-jev-adapter.md": "01b9ff12b57f5dc43e220ce60443c0e204913f4be5f27ee56886cfc039f1ae94",
+    "docs/integrations/jev.md": "eb1765caa3eb8bc2a48cddff6d12259e48876e69c12c580a8e78fb63754d1420",
+    "validation/actions-large-mode-2026-11-29/README.md": "bebbdb11924cf858a9906a6eaeb8712dd5ae7b6c59417d47879f78987a6ee10f",
+    "validation/cargo-public-2026-11-29/README.md": "1053cf6f0308291e256d0f0c41521bf8d51d93b07af37fe74e60d5a349afd8dc",
+    "validation/coverage-followup-2026-11-29/README.md": "912542fe92fb960b432daa55d539332403535d669aadacb9a8a62026cebf5911",
+    "validation/direct-env-transfer-2026-11-29/README.md": "89e6accfbfa3ea320cd3e647462d7afddfdcf6e2d93e324155d653b4b4d4e14e",
+    "validation/external-actions-2026-11-29/README.md": "ed9c64834004701f0e82ee544db8178f35208e54d895fc599ac991c2aeecab94",
+    "validation/external-static-2026-11-29/README.md": "77f5d67995daa7b53377b19f06081d54228feffdc9d3002426f3278ec14b67e1",
+    "validation/go-artifact-2026-11-29/README.md": "2df904d1ae1d31e1697de8b6bcb23f33f4cad6f1a0208241fb5d94583e702715",
+    "validation/go-artifact-2026-11-29/summary.json": "3ddfc08cdbaf89169439eec87d86a8539ad4a125f631e52731d20a94cd2fc6c9",
+    "validation/jev-expanded-2026-11-29/README.md": "3fc148d92527474f1dcb2e4ecc3bc0d59a198decbde62d705c368f0d66a06b2c",
+    "validation/jev-expanded-2026-11-29/manifest.json": "e57532e2f04198ab76ef26d58e019b08750710e46565c3415e6b86ce387dabb1",
+    "validation/jev-surfaces-2026-11-29/README.md": "06855293cd0bb09e1e0becc6ee32e1a7724a26fedb99b7c3e1559eec8786e208",
+    "validation/public-surfaces-2026-11-29/README.md": "1b450855d27cb8f9a9b6478f5360daabb85add7b9541f405a084852238f55ae3",
+    "validation/python-metadata-followup-2026-11-29/README.md": "91683050f807523fe771b32fb0ad0235e5566ecd007a5b02510f1549e17da2ed",
+    "validation/skills-xml-followup-2026-11-29/README.md": "7d986f1f52053e884b6119e5de0415dacf4db05d1141c64dde0d247c6ebf05f1",
+    "validation/testing-cohorts-2026-11-29/README.md": "5d8654b7ccd0cb0c46aee7f84127ffc6a15b6272aebfe7fdb302a9372bd591d5",
+    "validation/vsix-public-2026-11-29/README.md": "b20d3d38bbcb484d6a0dabf7f6ee450198b1e8f95a2097dacbd6a514f947fe80",
+    "validation/vsix-script-text-followup-2026-11-29/README.md": "f57f93e1d5945670613669249503ee8edaf4ebb9edd18145f77fb584e16a90ba"
+  }
+}

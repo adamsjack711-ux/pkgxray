@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "phase": "managed-stdin-close-and-awaited-notification-followup",
+  "previousCommit": "248d07bd026c766308df7a154576c9309c1f8ccb",
+  "runtime": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "codeSha256": {
+    "src/mcp-client.js": "0b44ee8e570cf3421fbbe7b412a19773a5a388ae30bfc7c03ff85e4dde5a47f8",
+    "test/fixtures/mcp-stdio-server.js": "dd2041036fe8ea3243a07869940c8a82a3bb4ccb3b0402a5a3e704e03e0b7304",
+    "test/mcp-client.test.js": "e5243126173c75d997cef63df8e516b0018dede056b5727330649ac75dad32ac"
+  },
+  "relatedTests": {
+    "total": 72,
+    "pass": 72,
+    "fail": 0,
+    "skip": 0,
+    "logSha256": "29a8eb76fc5da8518943473c77c61057a52568ca70721b86b96a25b2ea882710"
+  },
+  "priorNode20Attempt": "Tests passed but overall source cleanliness failed due to an untracked core; origin of that discarded core remains unknown.",
+  "controlledDiagnostic": "A separate fixture-only Node20 diagnostic proved raw descriptor closure while libuv owns stdin can cause SIGABRT; this does not identify the earlier core.",
+  "fixtureCorrection": "Destroy managed stdin first, then close standard descriptor after stream close, ignoring only EBADF.",
+  "earlierExplanationCorrection": "The destroy-only fixture timed out; the earlier claim that initialize was not acknowledged was unsupported. Controlled inspection showed destroy can leave descriptor 0 open.",
+  "runtimeCorrection": "Await initialized-notification write completion and disregard successful stdout frames after fatal stdin failure.",
+  "node20Verification": "pending-new-immutable-source",
+  "independentReview": "pending",
+  "scoresChanged": false,
+  "liveJev": false,
+  "originalCorpusRead": false
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "pkgxray-packed-smoke-v1",
+  "mode": "executed",
+  "passed": true,
+  "recordedAt": "2026-11-29T23:49:26.473Z",
+  "sourceRevision": "f8571e18b7865ed78872cde5bec8d079d05145d8",
+  "sourceClean": true,
+  "packageVersion": "1.5.1",
+  "sourceBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+  "packedBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+  "archiveSHA256": "9cc6096399d2f194e2a978061a6d99384d65380b029fa48c6cc04f7a7061d397",
+  "archiveBytes": 571251,
+  "verifiedRuntimeModules": [
+    "src/vsix-scan.js",
+    "src/cargo-artifacts.js",
+    "src/vsix/archive.js",
+    "src/vsix/compare.js",
+    "src/vsix/worker.js",
+    "src/vsix/metadata.js",
+    "src/vsix/diff.js",
+    "src/vsix/surfaces.js",
+    "src/vsix/graph.js",
+    "src/vsix/offline.js",
+    "src/vsix/jobs.js"
+  ],
+  "cli": [
+    {
+      "id": "actions-unpinned",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "skills-hook",
+      "surface": "skills",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "skills-inert-credential-pattern",
+      "surface": "skills",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "cargo-missing-checksum",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "go-missing-sum",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "python-inert-decoding-pattern",
+      "surface": "python-evidence",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "vsix-theme-pair",
+      "surface": "vsix",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    }
+  ],
+  "mcp": {
+    "entrypoint": "bin/mcp-server.js",
+    "listedTool": "audit_local_supply_chain_surface",
+    "surface": "skills",
+    "verdict": "review",
+    "contentReturned": false,
+    "markerAbsent": true,
+    "jevPreview": "preview",
+    "previewVerdictUnchanged": true,
+    "jevLiveDenied": true
+  },
+  "boundaries": {
+    "lifecycleScripts": false,
+    "targetCodeExecution": false,
+    "installs": false,
+    "externalNetwork": false,
+    "deniedExternalAttempts": 0,
+    "jevLive": false,
+    "published": false
+  },
+  "limitations": [
+    "Synthetic regression smoke; no detection accuracy or benignity estimate.",
+    "No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.",
+    "VSIX fixture builder runs from trusted checkout; all scanner entrypoints run from its extracted package.",
+    "Network guard covers fetch/http/https/net/tls/DNS and subprocess creation in scanner children; not an OS sandbox."
+  ]
+}

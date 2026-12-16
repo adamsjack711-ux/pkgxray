@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "testedSourceRevision": "f8571e18b7865ed78872cde5bec8d079d05145d8",
+  "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+  "tests": {
+    "total": 1424,
+    "passed": 1419,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lintPassed": true,
+  "calibrationCases": 88,
+  "calibrationHardGatePassed": true,
+  "surfaceFixtureSummary": {
+    "attempted": 30,
+    "outcomes": {
+      "CORRECT": 30,
+      "FALSE_BLOCK": 0,
+      "MISS": 0,
+      "UNDER_FLAG": 0,
+      "OVER_FLAG": 0,
+      "ERROR": 0
+    },
+    "confusion": {
+      "safe": {
+        "safe": 0,
+        "review": 0,
+        "block": 0
+      },
+      "review": {
+        "safe": 0,
+        "review": 16,
+        "block": 0
+      },
+      "block": {
+        "safe": 0,
+        "review": 0,
+        "block": 14
+      }
+    },
+    "declaredBlockTargets": {
+      "total": 14,
+      "blocked": 14,
+      "heldReview": 0,
+      "passedSafe": 0,
+      "errors": 0
+    },
+    "coverageHolds": 16,
+    "authorityViolations": 0,
+    "hardGatePassed": true,
+    "allExpectedVerdictsMatched": true
+  },
+  "surfaceFixtureResultSha256": "0369ed1399dd1899923c7a32a710f747f66d596a31676c45ab8da600cae5ffee",
+  "surfaceFixtureCorpusSha256": "a64428fda87c9a971e88f1262c7be1835118b1114476f4257202005002f71e2f",
+  "surfaceFixtureRunnerSha256": "820937d2b1c9403fc2ab9f6a15e6f4fa66c56bd46b57643f5ec4ce01255895ba",
+  "logsSha256": {
+    "full-tests": "8e70d07e871632e9cf44477679ba8e9fd3c00ae3502c007df60422ed721b2979",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "benchmark": "77218f6357829b64784a3ef2c56bf8990964cd5527307f6f265559698542f3f3"
+  },
+  "limitations": [
+    "Source cohorts and Cargo baseline preceded the Python metadata runtime change; their original build IDs are preserved.",
+    "New external controls are unlabelled, not malware accuracy evidence.",
+    "No live Jev rerun; prior live synthetic evidence remains unchanged."
+  ]
+}

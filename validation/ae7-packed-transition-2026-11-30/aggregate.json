@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "kind": "ae7-packed-candidate-update-restoration",
+  "recordedAt": "2026-11-30T22:08:38.521Z",
+  "host": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v26.8.2"
+  },
+  "previousArtifactStatus": "unpublished-1.6.0-candidate-not-published-1.5.3",
+  "candidateArtifactStatus": "unpublished-1.6.0-candidate",
+  "archives": [
+    {
+      "role": "previous",
+      "sourceRevision": "73656012e60643163a165fcee72db68b636d95a3",
+      "buildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+      "archiveSha256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+      "archiveBytes": 676034,
+      "files": 208,
+      "allArchiveMembersGitTrackedSourceByteMatched": true,
+      "extractedBuildMatched": true,
+      "archiveVerifiedBefore": true,
+      "archiveVerifiedAfter": true,
+      "extractedMembersVerifiedAfter": true,
+      "sourceIdentityVerifiedBefore": true,
+      "sourceIdentityVerifiedAfter": true
+    },
+    {
+      "role": "candidate",
+      "sourceRevision": "8453a4da5988bc9c2d15bd79e0dab27e7db8a45c",
+      "buildId": "ae7d915cec2738e4aeadd0ed1570cb207bef03aa9e5994394774964d8ce3c678",
+      "archiveSha256": "b4349d0c2a69d5b4c28d03048ecb7d90b900ad0b907d6e7fd72e41b4ae3f8255",
+      "archiveBytes": 680636,
+      "files": 209,
+      "allArchiveMembersGitTrackedSourceByteMatched": true,
+      "extractedBuildMatched": true,
+      "archiveVerifiedBefore": true,
+      "archiveVerifiedAfter": true,
+      "extractedMembersVerifiedAfter": true,
+      "sourceIdentityVerifiedBefore": true,
+      "sourceIdentityVerifiedAfter": true
+    }
+  ],
+  "actualTransition": {
+    "selectedStages": 3,
+    "returnedStages": 3,
+    "stageChecksPassed": 3,
+    "globallyValidStages": 3,
+    "errors": 0,
+    "notRun": 0,
+    "unknown": 0,
+    "fixedInertCasesPerStage": 5,
+    "originalFixtureFilesUnchanged": 9,
+    "completeRestoredReportsAndAuthorizationMatched": 5,
+    "candidateStaticReportsChanged": 0,
+    "caseOutcomes": [
+      {
+        "id": "actions-root",
+        "previousVerdict": "review",
+        "candidateVerdict": "review",
+        "staticReportChanged": false,
+        "rollbackFullReportAndAuthorizationMatched": true,
+        "installationAuthorized": false
+      },
+      {
+        "id": "actions-interpolation",
+        "previousVerdict": "block",
+        "candidateVerdict": "block",
+        "staticReportChanged": false,
+        "rollbackFullReportAndAuthorizationMatched": true,
+        "installationAuthorized": false
+      },
+      {
+        "id": "cargo-stdout",
+        "previousVerdict": "review",
+        "candidateVerdict": "review",
+        "staticReportChanged": false,
+        "rollbackFullReportAndAuthorizationMatched": true,
+        "installationAuthorized": false
+      },
+      {
+        "id": "cargo-write",
+        "previousVerdict": "review",
+        "candidateVerdict": "review",
+        "staticReportChanged": false,
+        "rollbackFullReportAndAuthorizationMatched": true,
+        "installationAuthorized": false
+      },
+      {
+        "id": "cargo-command",
+        "previousVerdict": "review",
+        "candidateVerdict": "review",
+        "staticReportChanged": false,
+        "rollbackFullReportAndAuthorizationMatched": true,
+        "installationAuthorized": false
+      }
+    ],
+    "withinStageFullStaticReportAndFreshAuthorizationJevPreviewParity": true,
+    "originalOnlyPreview": true,
+    "credentialEnvironmentAbsent": true,
+    "installationAuthorized": false,
+    "explicitOverride": false,
+    "mandatoryHoldsPreserved": true
+  },
+  "boundaries": {
+    "deniedAttempts": 0,
+    "trustedWorkerConstructorApprovals": 18,
+    "trustedWorkerExceptionCount": 2,
+    "trustedWorkerOptionsRestricted": true,
+    "trustedGitCommands": 18,
+    "rawOutputRetentionConfirmed": true,
+    "allDirectChildrenClosedAndProcessGroupsGone": true,
+    "cleanupConfirmed": true,
+    "workspacePreserved": false,
+    "bootstrapAndTransitiveClosureVerifiedAfter": true,
+    "harnessIdentityVerifiedBeforeAndAfter": true,
+    "noOriginalCorpusAccess": true,
+    "liveJev": false,
+    "targetCodeExecuted": false,
+    "installs": false,
+    "externalNetwork": false,
+    "published": false
+  },
+  "trustedGuardProbe": {
+    "passed": true,
+    "bootstrapLoaded": true,
+    "standardApiDenialChecksPassed": 15,
+    "actualNetworkRequests": 0,
+    "sdkInvoked": false,
+    "targetCodeExecuted": false,
+    "allowedWorkerExecuted": false,
+    "eventSource": "absent-on-host-not-exercised"
+  },
+  "reviewAndSetupHistory": {
+    "earlierDrafts": [
+      "v1: raw-retention/helper-closure/guard/global-validity fixes required; no SDK run",
+      "v2: trusted scanner Worker exception and DNS Resolver prototype coverage fixes required; no SDK run"
+    ],
+    "v3": "root and independent code review plus actual trusted guard probes before hash-bound execution authority",
+    "controllerPrelaunchFailure": {
+      "nodeInvoked": false,
+      "sdkInvoked": false,
+      "cause": "outer controller compared access time in full stat_result; stable identity comparison corrected before actual launch",
+      "reviewedDriverChanged": false
+    },
+    "actualSdkTransitionRuns": 1
+  },
+  "limits": {
+    "wholeRunMs": 120000,
+    "outerControllerMs": 180000,
+    "perChildMs": 20000,
+    "perChildCombinedOutputBytes": 4194304,
+    "archiveLimits": {
+      "archiveBytes": 33554432,
+      "expandedBytes": 67108864,
+      "fileBytes": 8388608,
+      "totalBytes": 33554432,
+      "entries": 2000,
+      "pathBytes": 1024,
+      "pathDepth": 32,
+      "namespaceEntries": 16000
+    },
+    "perChildTeardownMs": 5000,
+    "retentionDeadlineMs": 30000,
+    "bootstrapMetadataBytes": 262144,
+    "trustedHelperBytes": 8388608
+  },
+  "limitations": [
+    "Five inert SDK compatibility cases on this macOS host only; no fresh empirical or ecosystem accuracy claim.",
+    "Previous is an unpublished retained 1.6.0 candidate, not the published 1.5.3 release.",
+    "Trusted JavaScript standard API denial and process-group bounds are not an OS sandbox certificate.",
+    "No installation, production replacement, publication, registry provenance/signature or artifact transfer was exercised.",
+    "EventSource was absent on this Node host and was not part of the actual guard probe denominator.",
+    "This compatibility set does not exercise every newly added workflow-secret flow or npm installation path; separate current packed and full-suite evidence covers those scopes."
+  ],
+  "privatePins": {
+    "terminalReceiptSha256": "ed2100cced7cd78c9efb9c53b1f9e76bd36ee26699602b32466aa95f852b12bb",
+    "outerReceiptSha256": "7db4069f14eb3abbf345c59e020698ed2a71b9f1906a8dba2fe4d467d602d68f",
+    "guardProbeReceiptSha256": "ed50bf678f04e6b463596833cc807ff7ae8b365e422c94c726349c436cf19c1e",
+    "reviewedDesignSha256": "78f3350707b865f595f74285e090c51f754893fd6360d01df4f72a13d32cb43a",
+    "reviewedDriverSha256": "190f919a8b0a7eeec4f6791afc64f80a0053a68e38b3b7d34cbda4a85983aac7",
+    "executionAuthoritySha256": "fa9200041fc1f560b5e0a9b923bd007bc1bada7cdf4c21143e492baff8dd02d2",
+    "privateManifestSha256": "d86e42d87cad4a31ec904be66232ea9e3d73d85ea1579be501c1e133398dc684",
+    "privateManifestEntries": 66
+  },
+  "accuracyClaim": false,
+  "newEmpiricalCases": 0,
+  "scoresChanged": false,
+  "releaseMaturityChanged": false
+}

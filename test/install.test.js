@@ -16,7 +16,8 @@ const { runCapture } = require("../src/bounded-process");
 const artifact = require("../src/artifact");
 
 async function fixture(t, { scripts = false, bins = false } = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-install-test-"));
+  // Exercise npm file-spec handling under spaces, URL punctuation and literal escapes.
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "pkgxray-install-test space %20 #?-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const project = path.join(root, "project");
   await fs.mkdir(project);
@@ -57,13 +58,42 @@ test("enforced install uses real approved archives for direct and transitive dep
   const before = await fs.readFile(path.join(f.project, "package-lock.json"));
   await fs.mkdir(path.join(f.project, "node_modules"));
   await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "keep me");
-  const result = await installProject(f.project, { config: DEFAULTS }, { guard: f.guard });
+  const archiveHashes = new Map();
+  for (const [name, archive] of f.archives) {
+    archiveHashes.set(name, (await artifact.verifyFile(archive, f.lock.packages[`node_modules/${name}`].integrity)).sha256);
+  }
+  t.diagnostic(`Approved archive SHA-256: ${JSON.stringify(Object.fromEntries(archiveHashes))}`);
+  let npmRoot;
+  const result = await installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+    const stage = opts.spawnOptions.cwd;
+    npmRoot = path.dirname(stage);
+    assert.match(stage, /^[a-zA-Z0-9_./-]+$/);
+    assert.equal((await fs.stat(npmRoot)).mode & 0o777, 0o700);
+    for (const option of ["--cache=", "--userconfig=", "--globalconfig="]) {
+      assert.ok(args.find(arg => arg.startsWith(option)).slice(option.length).startsWith(`${npmRoot}${path.sep}`));
+    }
+    assert.ok(opts.spawnOptions.env.HOME.startsWith(`${npmRoot}${path.sep}`));
+    const lock = JSON.parse(await fs.readFile(path.join(stage, "package-lock.json")));
+    for (const [location, entry] of Object.entries(lock.packages)) {
+      if (!location) continue;
+      const name = location.slice("node_modules/".length);
+      const digest = archiveHashes.get(name);
+      assert.equal(entry.resolved, `file:.pkgxray-archives/${digest}.tgz`);
+      assert.equal((await artifact.verifyFile(path.resolve(stage, entry.resolved.slice(5)), entry.integrity)).sha256, digest);
+    }
+    await runCapture(cmd, args, opts);
+  } });
   assert.equal(result.installed, 2);
+  for (const [name, archive] of f.archives) {
+    assert.equal((await artifact.verifyFile(archive, f.lock.packages[`node_modules/${name}`].integrity)).sha256, archiveHashes.get(name));
+  }
+  await assert.rejects(fs.stat(npmRoot), { code: "ENOENT" });
   for (const name of ["demo", "transitive"]) assert.equal(await fs.readFile(path.join(f.project, `node_modules/${name}/index.js`), "utf8"), "module.exports = 42;\n");
   assert.equal(await fs.readFile(path.join(result.backupPath, "old.txt"), "utf8"), "keep me");
   assert.deepEqual(await fs.readFile(path.join(f.project, "package-lock.json")), before);
   const receipt = JSON.parse(await fs.readFile(result.receiptPath));
   assert.equal(receipt.approvals.length, 2);
+  for (const approval of receipt.approvals) assert.equal(approval.artifactSha256, archiveHashes.get(approval.name));
   assert.equal(receipt.lifecycleScripts, "disabled");
   assert.ok(!(await fs.readdir(f.project)).some(n => n.startsWith(".pkgxray-install-")));
 });
@@ -155,7 +185,10 @@ test("npm cannot fall back to a registry when a snapshot disappears", async t =>
   await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
     const lock = JSON.parse(await fs.readFile(path.join(opts.spawnOptions.cwd, "package-lock.json")));
     for (const [location, entry] of Object.entries(lock.packages)) {
-      if (location) await fs.rm(require("node:url").fileURLToPath(entry.resolved));
+      if (location) {
+        assert.ok(entry.resolved.startsWith("file:"));
+        await fs.rm(path.resolve(opts.spawnOptions.cwd, entry.resolved.slice("file:".length)));
+      }
     }
     assert.ok(args.includes("--offline"));
     assert.ok(args.includes("--ignore-scripts"));
@@ -164,6 +197,258 @@ test("npm cannot fall back to a registry when a snapshot disappears", async t =>
   } }));
   assert.match(output, /ENOENT|ENOTCACHED|not found/i);
   await assert.rejects(fs.stat(path.join(f.project, "node_modules")), { code: "ENOENT" });
+});
+
+test("URL punctuation in the configured temporary directory uses a safe private npm workspace", async t => {
+  const f = await fixture(t);
+  const previous = process.env.TMPDIR;
+  process.env.TMPDIR = f.root;
+  t.after(() => { if (previous === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = previous; });
+  const result = await installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+    assert.match(opts.spawnOptions.cwd, /^[a-zA-Z0-9_./-]+$/);
+    await runCapture(cmd, args, opts);
+  } });
+  assert.equal(result.installed, 2);
+});
+
+test("an unsupported temporary layout refuses installation before npm and preserves the old tree", async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, "node_modules"));
+  await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "original");
+  const previous = process.env.TMPDIR;
+  const realpath = fs.realpath;
+  process.env.TMPDIR = f.root;
+  // Simulate a system whose /tmp alias also resolves into URL punctuation.
+  fs.realpath = (file, ...args) => realpath(file === "/tmp" ? f.root : file, ...args);
+  t.after(() => {
+    fs.realpath = realpath;
+    if (previous === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = previous;
+  });
+  let ran = false;
+  await assert.rejects(installProject(f.project, { config: DEFAULTS }, {
+    guard: f.guard, run: async () => { ran = true; }
+  }), /temporary directory with a URL-safe path/);
+  assert.equal(ran, false);
+  assert.equal(await fs.readFile(path.join(f.project, "node_modules/old.txt"), "utf8"), "original");
+  assert.ok(!(await fs.readdir(f.project)).some(name => name.startsWith(".pkgxray-install-")));
+});
+
+test("changed copied bytes and copy failures cannot replace the existing tree", async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, "node_modules"));
+  await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "original");
+  const originalCopy = fs.cp;
+  t.after(() => { fs.cp = originalCopy; });
+  for (const failure of ["copy", "bytes", "link"]) {
+    let npmRoot;
+    await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+      npmRoot = path.dirname(opts.spawnOptions.cwd);
+      await runCapture(cmd, args, opts);
+      fs.cp = async (source, destination, options) => {
+        fs.cp = originalCopy;
+        await assert.rejects(fs.lstat(path.join(source, ".package-lock.json")), { code: "ENOENT" });
+        if (failure === "copy") throw Object.assign(new Error("test copy failure"), { code: "EIO" });
+        await originalCopy(source, destination, options);
+        if (failure === "bytes") await fs.writeFile(path.join(destination, "demo/index.js"), "unapproved");
+        else await fs.symlink(path.join(f.root, "demo/index.js"), path.join(destination, "unapproved-link"));
+      };
+    } }), /test copy failure|Unapproved installed bytes|Unapproved installed link/);
+    assert.equal(await fs.readFile(path.join(f.project, "node_modules/old.txt"), "utf8"), "original");
+    await assert.rejects(fs.stat(npmRoot), { code: "ENOENT" });
+    assert.ok(!(await fs.readdir(f.project)).some(name => name.startsWith(".pkgxray-install-")));
+  }
+});
+
+test("unapproved npm output roots and oversized files stop before copying", async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, "node_modules"));
+  await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "original");
+  const originalCopy = fs.cp;
+  t.after(() => { fs.cp = originalCopy; });
+  for (const failure of ["root-link", "oversized-file"]) {
+    let copied = false;
+    let outside;
+    await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+      await runCapture(cmd, args, opts);
+      const modules = path.join(opts.spawnOptions.cwd, "node_modules");
+      if (failure === "root-link") {
+        outside = path.join(f.root, "external-modules");
+        await fs.rename(modules, outside);
+        await fs.writeFile(path.join(outside, ".package-lock.json"), "external metadata");
+        await fs.symlink(outside, modules);
+      } else await fs.truncate(path.join(modules, "demo/index.js"), 512 * 1024 * 1024 + 1);
+      fs.cp = async () => { copied = true; throw new Error("Unapproved output reached copying"); };
+    } }), /node_modules must be a real directory|Install output byte budget exceeded/);
+    fs.cp = originalCopy;
+    assert.equal(copied, false);
+    if (outside) assert.equal(await fs.readFile(path.join(outside, ".package-lock.json"), "utf8"), "external metadata");
+    assert.equal(await fs.readFile(path.join(f.project, "node_modules/old.txt"), "utf8"), "original");
+  }
+});
+
+test("npm rejects changed approved snapshot bytes before promotion", async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, "node_modules"));
+  await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "original");
+  await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+    const stage = opts.spawnOptions.cwd;
+    const lock = JSON.parse(await fs.readFile(path.join(stage, "package-lock.json")));
+    const snapshot = path.resolve(stage, lock.packages["node_modules/demo"].resolved.slice(5));
+    await fs.copyFile(f.archives.get("transitive"), snapshot);
+    await runCapture(cmd, args, opts);
+  } }), /EINTEGRITY|integrity/i);
+  assert.equal(await fs.readFile(path.join(f.project, "node_modules/old.txt"), "utf8"), "original");
+});
+
+test("non-sticky temporary parents and ancestors are not used for npm execution", async t => {
+  const f = await fixture(t);
+  const shared = await fs.mkdtemp(path.join(await fs.realpath("/tmp"), "pkgxray-shared-temp-"));
+  t.after(() => fs.rm(shared, { recursive: true, force: true }));
+  await fs.chmod(shared, 0o777);
+  const previous = process.env.TMPDIR;
+  const nested = path.join(shared, "owned-private");
+  await fs.mkdir(nested, { mode: 0o700 });
+  t.after(() => { if (previous === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = previous; });
+  for (const temporary of [shared, nested]) {
+    process.env.TMPDIR = temporary;
+    const result = await installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+      assert.ok(!opts.spawnOptions.cwd.startsWith(`${shared}${path.sep}`));
+      await runCapture(cmd, args, opts);
+    } });
+    assert.equal(result.installed, 2);
+  }
+});
+
+test("cleanup failures after promotion are reported without hiding the completed install", async t => {
+  const f = await fixture(t);
+  await fs.mkdir(path.join(f.project, "node_modules"));
+  await fs.writeFile(path.join(f.project, "node_modules/old.txt"), "original");
+  const originalRemove = fs.rm;
+  let npmRoot;
+  t.after(async () => {
+    fs.rm = originalRemove;
+    if (npmRoot) await originalRemove(npmRoot, { recursive: true, force: true });
+  });
+  const result = await installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+    npmRoot = path.dirname(opts.spawnOptions.cwd);
+    await runCapture(cmd, args, opts);
+    fs.rm = async (target, options) => {
+      if (target === npmRoot) throw Object.assign(new Error("test cleanup failure"), { code: "EACCES" });
+      return originalRemove(target, options);
+    };
+  } });
+  assert.equal(result.decision, "allow");
+  assert.ok(result.backupPath, "the caller must still learn where the previous node_modules went");
+  assert.match(result.cleanupIncomplete.message, /cleanup incomplete/);
+  assert.deepEqual(result.cleanupIncomplete.errors, ["EACCES"]);
+  assert.equal(result.cleanupIncomplete.failedOperations, 1);
+  fs.rm = originalRemove;
+  assert.equal(await fs.readFile(path.join(f.project, "node_modules/demo/index.js"), "utf8"), "module.exports = 42;\n");
+  const names = await fs.readdir(f.project);
+  assert.ok(!names.some(name => name.startsWith(".pkgxray-install-")));
+  await assert.rejects(fs.stat(path.join(f.project, ".pkgxray-install.lock")), { code: "ENOENT" });
+  const backup = names.find(name => name.startsWith(".pkgxray-previous-node_modules-"));
+  assert.equal(await fs.readFile(path.join(f.project, backup, "old.txt"), "utf8"), "original");
+});
+
+test("a cleanup failure never replaces the real installation error", async t => {
+  const f = await fixture(t);
+  const originalRemove = fs.rm;
+  const primary = new Error("npm ci failed for the real reason");
+  let npmRoot;
+  t.after(async () => {
+    fs.rm = originalRemove;
+    if (npmRoot) await originalRemove(npmRoot, { recursive: true, force: true });
+  });
+  await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+    npmRoot = path.dirname(opts.spawnOptions.cwd);
+    fs.rm = async (target, options) => {
+      if (target === npmRoot) throw Object.assign(new Error("test cleanup failure"), { code: "EACCES" });
+      return originalRemove(target, options);
+    };
+    throw primary;
+  } }), error => {
+    assert.equal(error, primary);
+    assert.match(error.message, /npm ci failed for the real reason/);
+    assert.equal(error.cleanupErrors[0].code, "EACCES");
+    return true;
+  });
+});
+
+test("immutable, predecorated and primitive installation failures retain their cause and cleanup errors", async t => {
+  const oldMetadata = ["earlier cleanup context"];
+  const readOnly = new Error("read-only primary reason");
+  Object.defineProperty(readOnly, "cleanupErrors", { value: oldMetadata });
+  for (const [name, primary] of [
+    ["frozen", Object.freeze(new Error("frozen primary reason"))],
+    ["sealed", Object.seal(new Error("sealed primary reason"))],
+    ["read-only metadata", readOnly],
+    ["string", "primitive primary reason"],
+    ["number", 17], ["null", null], ["undefined", undefined]
+  ]) await t.test(name, async t => {
+    const f = await fixture(t), originalRemove = fs.rm;
+    const cleanupError = Object.assign(new Error("PRIVATE_CLEANUP_PATH/stack-marker"), { code: "EACCES" });
+    let npmRoot;
+    t.after(async () => {
+      fs.rm = originalRemove;
+      if (npmRoot) await originalRemove(npmRoot, { recursive: true, force: true });
+    });
+    await assert.rejects(installProject(f.project, { config: DEFAULTS }, { guard: f.guard, run: async (cmd, args, opts) => {
+      npmRoot = path.dirname(opts.spawnOptions.cwd);
+      fs.rm = async (target, options) => {
+        if (target === npmRoot) throw cleanupError;
+        return originalRemove(target, options);
+      };
+      throw primary;
+    } }), error => {
+      assert.ok(error instanceof AggregateError);
+      assert.equal(error.cause, primary);
+      assert.equal(Object.hasOwn(error, "cause"), true);
+      assert.deepEqual(error.cleanupErrors, [cleanupError]);
+      assert.deepEqual(error.errors, [cleanupError]);
+      const summary = require("../src/install").cleanupFailureSummary(error);
+      assert.deepEqual(summary.errors, ["EACCES"]);
+      assert.equal(summary.failedOperations, 1);
+      assert.ok(!JSON.stringify(summary).includes("PRIVATE_CLEANUP_PATH"));
+      return true;
+    });
+  });
+  assert.equal(readOnly.cleanupErrors, oldMetadata, "existing metadata is never replaced");
+});
+
+nodeTest("cleanup diagnostics are bounded codes and never invoke error getters", () => {
+  const { cleanupFailureSummary, installationErrorMessage } = require("../src/install");
+  let touched = false;
+  const accessor = Object.defineProperty({}, "message", { get() { touched = true; throw Error("PRIVATE"); } });
+  Object.defineProperty(accessor, "cleanupErrors", { get() { touched = true; throw Error("PRIVATE"); } });
+  assert.equal(installationErrorMessage(accessor), "Installation failed");
+  assert.equal(cleanupFailureSummary(accessor), null);
+  assert.equal(touched, false);
+  const failures = [Object.assign(new Error("PRIVATE_PATH"), { code: "EIO" }), { code: "PRIVATE/path" }];
+  assert.deepEqual(cleanupFailureSummary({ cleanupErrors: failures }).errors, ["EIO", "UNKNOWN"]);
+  assert.equal(cleanupFailureSummary({ cleanupErrors: Array(1000) }), null);
+  assert.ok(!JSON.stringify(cleanupFailureSummary({ cleanupErrors: failures })).includes("PRIVATE"));
+});
+
+nodeTest("install CLI reports primary failure and source-free cleanup warning together", async () => {
+  const installer = require("../src/install"), commands = require("../bin/cli/commands");
+  const originalInstall = installer.installProject, originalWrite = process.stderr.write, oldExitCode = process.exitCode;
+  const error = new Error("real install failure");
+  Object.defineProperty(error, "cleanupErrors", { value: [Object.assign(new Error("PRIVATE_PATH/secret"), { code: "EACCES" })] });
+  let output = "";
+  installer.installProject = async () => { throw error; };
+  process.stderr.write = chunk => { output += chunk; return true; };
+  try {
+    await commands.CONFIGURED_COMMANDS.get("install")({ project: ".", format: "text" });
+    assert.equal(process.exitCode, 3);
+    assert.match(output, /Installation refused: real install failure/);
+    assert.match(output, /Warning: Installation cleanup incomplete/);
+    assert.match(output, /EACCES/);
+    assert.ok(!output.includes("PRIVATE_PATH"));
+    assert.ok(!output.includes(error.stack));
+  } finally {
+    installer.installProject = originalInstall; process.stderr.write = originalWrite; process.exitCode = oldExitCode;
+  }
 });
 
 test("inconsistent dependency locks cannot install an unapproved missing package", async t => {

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "candidate160-local-release-gates",
+  "recordedAt": "2026-11-30T20:11:19.242832+00:00",
+  "sourceRevision": "ff916acee0f678a4428412300c51829da5361a54",
+  "candidateRevision": "73656012e60643163a165fcee72db68b636d95a3",
+  "buildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+  "archiveSha256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+  "packageVersion": "1.6.0",
+  "publishedCliVersion": "1.5.3",
+  "checks": {
+    "calibration": {
+      "syntheticCases": 88,
+      "passed": true,
+      "falseBlocks": 0,
+      "fullMisses": 0,
+      "recallDrops": 0
+    },
+    "adversarial": {
+      "syntheticCorrelatedCases": 180,
+      "passed": true,
+      "misses": 0,
+      "falseBlocks": 0
+    },
+    "formerHoldout": {
+      "syntheticPreviouslyInspectedCases": 20,
+      "passed": true,
+      "misses": 0,
+      "falseBlocks": 0,
+      "untouched": false
+    },
+    "docs": {
+      "total": 11,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 1,
+      "skipScope": "optional-online-published-docs"
+    },
+    "website": {
+      "htmlPages": 8,
+      "historicalCalibrationRuns": 4,
+      "passed": true,
+      "generatedFilesChanged": false
+    },
+    "packDryRun": {
+      "passed": true,
+      "files": 208,
+      "lifecycleScripts": false,
+      "offline": true,
+      "sameFileListAsActualArchive": true
+    },
+    "actualArchiveFullFileParity": {
+      "files": 208,
+      "matched": 208,
+      "mismatches": 0,
+      "allRegular": true,
+      "allowlisted": true
+    },
+    "releaseArchivePrecheck": {
+      "verified": true,
+      "sha256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+      "vulnerabilities": "completed",
+      "source": "intentionally-disabled"
+    }
+  },
+  "pending": [
+    "complete-supported-platform-matrix",
+    "protected-workflow-dry-run-and-artifact-transfer",
+    "reviewed-signed-tag-and-publication",
+    "downloaded-published-bytes-provenance-signature-and-entrypoints",
+    "observed-operator-update-rollback-for-final-candidate",
+    "independent-empirical-adequacy"
+  ],
+  "originalCasesEvaluatedInTheseGates": 0,
+  "labelsRead": false,
+  "accuracyClaim": false,
+  "scoresChanged": false,
+  "published": false,
+  "privateReceiptSha256": "a21f1de002a03f02cf1c4968c1eb1f9c3497c636a4269dd1c5fb989776553367",
+  "fullFileParityReceiptSha256": "5fe1b3e8c4fb2a126ac98f395cd7a72aca16be213c636930078a029e053c6739",
+  "releasePrecheckReceiptSha256": "2445a00795f04c06fe25b3f42d668a82d1118146978118bba38f39ff561a0082"
+}

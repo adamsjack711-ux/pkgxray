@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "049650c970821c0d7acadca6c7fa3d3688936f98",
+  "scannerBuildId": "7fa3c9faa29bc833e27899fc177ac62b33251169f4733843a6237e80983d0016",
+  "dataset": {
+    "repository": "DataDog/malicious-software-packages-dataset",
+    "commit": "df32a361b27b78c5de4cdb4b4c549b666accaa40",
+    "selection": "Malicious: at pinned revision, one lexicographically first pre-2025 discovery ZIP per distinct npm package, ZIP <= 4 MiB; rank paths by SHA256 and take four per category. Benign: four declared exact-version registry controls with pinned SHA256. No replacement on errors and no selection by scanner verdict."
+  },
+  "mode": "static-only; source heuristics with network enrichment disabled; extracted package trees where original TGZ is absent",
+  "startedAt": "2026-11-29T23:12:11.472Z",
+  "counts": {
+    "malicious": {
+      "safe": 0,
+      "review": 7,
+      "block": 0,
+      "errors": 1
+    },
+    "benign": {
+      "safe": 3,
+      "review": 1,
+      "block": 0,
+      "errors": 0
+    }
+  },
+  "bounds": {
+    "zipBytes": 4194304,
+    "zipExpandedBytes": 16777216,
+    "zipEntries": 512,
+    "tarballExpandedBytes": 67108864
+  },
+  "payloadsRetained": false,
+  "privateCaseRecordSha256": "45faa292d1075552467a338f6b4196f6173ff96c4d7b54861a784d0536ebbee3",
+  "caseDetailsCommitted": false,
+  "errorKinds": [
+    "ZIP expanded-byte limit exceeded"
+  ],
+  "limitations": "Small third-party labeled malicious sample plus four project-selected benign controls; neither is independently certified accuracy or representative prevalence data. Dataset selection bias remains and no package code is executed. Original ZIP hashes bind corpus archives; derived tree hashes do not establish original npm tarball identity. REVIEW is a hold requiring human review, not a confirmed malware detection. Acquisition/scan errors are retained and not replaced.",
+  "interpretation": "Seven scanned dataset-labeled malicious cases were REVIEW holds, not confirmed malware detections; none was BLOCK. One selected case was rejected by the archive expansion bound and was not substituted. Four project-selected benign controls are assumptions, not certified ground truth."
+}

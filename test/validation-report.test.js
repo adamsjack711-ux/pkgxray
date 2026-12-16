@@ -26,3 +26,14 @@ test('validation review reasons count affected packages rather than per-file fin
   assert.doesNotMatch(report, /\| flow-analysis-gap \| 4 \|/);
   assert.doesNotMatch(report, /\| info-only \|/);
 });
+
+test('scale testing requests wheel mode explicitly and omits source bodies from guard output', () => {
+  const {guardArguments}=require('../scripts/validate-at-scale');
+  const wheel=guardArguments('six@1.17.0','pypi','wheel');
+  assert.ok(wheel.includes('--receipt-only'));
+  assert.equal(wheel[wheel.indexOf('--pypi-artifact')+1],'wheel');
+  const npm=guardArguments('ms@2.1.3','npm');
+  assert.ok(npm.includes('--receipt-only'));
+  assert.ok(!npm.includes('--pypi-artifact'));
+  assert.throws(()=>guardArguments('ms@2.1.3','npm','wheel'),/Invalid/);
+});

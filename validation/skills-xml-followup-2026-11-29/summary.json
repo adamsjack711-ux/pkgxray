@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "assessmentType": "targeted-fixed-capture-collection-followup",
+  "metrics": null,
+  "beforeSourceRevision": "115b236948c147ba62396d145264a66c019ab90a",
+  "beforeScannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "afterSourceRevision": "4ce6510c61e987a2fcae7031399bca6ccee14223",
+  "afterScannerBuildId": "04432b860be5b8b425c94c888cb2ddcda17c8c01f4733c7dc4c6529f55448e9a",
+  "sourceCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "sourceControls": [
+    "skills/pdf",
+    "skills/docx",
+    "skills/xlsx"
+  ],
+  "labels": "unlabelled; three correlated captures from one source commit, not independently certified benign",
+  "networkRequested": false,
+  "jevRequested": false,
+  "targetCodeExecuted": false,
+  "installationAuthorized": false,
+  "selected": 3,
+  "unchangedSourcePins": 3,
+  "before": {
+    "scannedFiles": 43,
+    "skippedFiles": 83,
+    "collectionComplete": 1,
+    "review": 3
+  },
+  "after": {
+    "scannedFiles": 126,
+    "skippedFiles": 0,
+    "collectionComplete": 3,
+    "review": 3,
+    "errors": 0,
+    "notRun": 0
+  },
+  "omissionDiagnosis": {
+    "category": "text-extension-not-selected",
+    "xmlFiles": 5,
+    "xsdFiles": 78,
+    "combinedPreviouslyOmittedBytes": 1964481,
+    "binaryFiles": 0,
+    "credentialFiles": 0,
+    "nativeArtifacts": 0,
+    "resourceBudgetsRaised": false
+  },
+  "behavioralLimitations": [
+    "Full text collection is not instruction execution modeling.",
+    "XML is neutral text unless explicitly runtime-referenced; no parsing, entity expansion, imports, schemas, embedded scripts or XSLT semantics are modeled.",
+    "Mandatory unsupported-behavior holds remain; no accuracy, recall or safety estimate."
+  ],
+  "privateArtifactSha256": {
+    "scan-results.json": "1650ba958276effd59c25e34b31669a141cfd5ada2f61e088d36828048c616bc",
+    "manifest-skills-xml-followup.json": "700ad75895fd2744493c719c2a19d334823b8a666676ead38bdbd968fcee0d67",
+    "skills-xml-followup-plan.json": "e21bc6e1d45b05d8d457b07c308db7b605c5778e8486e6aa7dca41e8eb698eee",
+    "skills-xml-followup-results.json": "1b5b6f65d1bfd6730e558b6f8dab8f9624952938d82830a0ab4d4d9a7b862067"
+  },
+  "tests": {
+    "focused": 142,
+    "passed": 142,
+    "failed": 0,
+    "lintPassed": true,
+    "calibrationCases": 88,
+    "calibrationGatePassed": true
+  },
+  "logSha256": {
+    "tests": "4d75c2eefc0f759aba62dfbf9b8ead794ff427fb30dd52b25b66e7c0e2f07272",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "benchmark": "2bcdd168af7fea1840c6813bc7ade16d2721d52b9d36fb8081e583e26048ed2b"
+  },
+  "sourcePins": [
+    {
+      "id": "skills-pdf",
+      "sha256": "7313ca8db9075af059f241ecb4d9f1bfc56485417ebece339cced1bd41e931c1"
+    },
+    {
+      "id": "skills-docx",
+      "sha256": "da4b107cc7b7abbc7ea34e99bc4c2721e9dc7702fae1fd7f5e26f759388402d7"
+    },
+    {
+      "id": "skills-xlsx",
+      "sha256": "f3dbb91209a3082e4179ee18c30e0e068b71159a358369bf28147dc084387b94"
+    }
+  ]
+}

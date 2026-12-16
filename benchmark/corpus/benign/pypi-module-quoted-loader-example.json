@@ -1,0 +1,14 @@
+{
+  "name": "pypi-module-quoted-loader-example",
+  "expect": "review",
+  "cohort": "pypi",
+  "note": "Quoted source examples are text, including prefixed triple strings. The generic Python behavior hold remains.",
+  "evidence": {
+    "packageName": "inert-python-module",
+    "ecosystem": "PyPI",
+    "sourceFiles": {
+      "pyproject.toml": "[project]\nname=\"inert-python-module\"\nversion=\"1.0.0\"\n",
+      "demo/module.py": "DOC = RF'''Example only: exec(base64.b64decode(\"aW5lcnQ=\"))'''\nVALUE = 1\n"
+    }
+  }
+}

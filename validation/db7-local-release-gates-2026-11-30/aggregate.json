@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "kind": "current-local-maintainer-regression-gates",
+  "sourceRevision": "2fbb7cec17bc9aeb21c784cc6699bc2efc013a73",
+  "runtimeBuildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "nodeVersion": "v26.8.2",
+  "allSelectedGatesPassed": true,
+  "gateGroups": 6,
+  "commands": 7,
+  "attemptsPerCommand": 1,
+  "failedCommands": 0,
+  "retries": 0,
+  "timeouts": 0,
+  "trackedFilesVerified": 1436,
+  "sourceUnchanged": true,
+  "beforeSourceManifestSHA256": "2ce885843d56d4d3283609fad0737dfb573a74eb38f61784be8e47d0ce453425",
+  "afterSourceManifestSHA256": "2ce885843d56d4d3283609fad0737dfb573a74eb38f61784be8e47d0ce453425",
+  "lint": {
+    "exitCode": 0
+  },
+  "exposedSyntheticCalibration": {
+    "cases": 88,
+    "expectedVerdictsMatched": 78,
+    "hardFailures": 0,
+    "findingMismatches": 0,
+    "falseBlocks": 0,
+    "misses": 0,
+    "recallFloorMet": true
+  },
+  "exposedSyntheticAdversarial": {
+    "cases": 180,
+    "families": 30,
+    "summary": {
+      "MISS": 0,
+      "FALSE_BLOCK": 0,
+      "REVIEW": 67,
+      "BLOCK": 35,
+      "CLEAR": 78
+    },
+    "baselineGatePassed": true,
+    "variantsCorrelated": true
+  },
+  "exposedFormerHoldout": {
+    "cases": 20,
+    "families": 10,
+    "summary": {
+      "MISS": 0,
+      "FALSE_BLOCK": 0,
+      "REVIEW": 10,
+      "BLOCK": 0,
+      "CLEAR": 10
+    },
+    "baselineGatePassed": true,
+    "reservedOrBlind": false,
+    "variantsCorrelated": true
+  },
+  "docs": {
+    "tests": 11,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0,
+    "skipReason": "Published README/reference network smoke is operator opt-in; disabled for this run.",
+    "distinctEmptyUserAndGlobalNpmConfig": true,
+    "unchangedTestCreatesDisposablePackedCli": true,
+    "retainedCandidateArchiveRepacked": false
+  },
+  "website": {
+    "htmlPages": 8,
+    "historicalCalibrationInputs": 4,
+    "existingStatsBuildExitCode": 0,
+    "validatorExitCode": 0,
+    "generatedTrackedFilesUnchanged": true,
+    "deployed": false
+  },
+  "checks": {
+    "lint": [
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 27.011,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "093159b3fb6aa834b1473bd91c9f10a85da08060568f455be4547f0cf67857d4",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "calibration": [
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 0.157,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "a322eec2ef8bc6a8686ed6981d49a569f9b4047b29258b5c1532128940e1400b",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "adversarial": [
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 0.162,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "7bcd6f68503f75f8312018042243374bacad3ca0d06a315c7c82d374fce99a2b",
+        "stderrSha256": "2a3430d42b2d6843b3e1707265eeae58f4dd23e7dae16336588f25b2b564213b"
+      }
+    ],
+    "former-holdout": [
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 0.118,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "f5fe4380d9235bf619bbd9135a985d8874b48e1a90b8ac1fd8ef3dda72fc0973",
+        "stderrSha256": "2a3430d42b2d6843b3e1707265eeae58f4dd23e7dae16336588f25b2b564213b"
+      }
+    ],
+    "docs": [
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 1.391,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "0d56ef2cdc45c3bbdad93cbeacae82766f587349f8d83eacd57d1957b882ca70",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "website": [
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 0.084,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "e7e8b0cef22e4c2ec31d98872a2a0ed31337040a70d76c422a88f6958f7b8dfe",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exitCode": 0,
+        "error": null,
+        "elapsedSeconds": 0.088,
+        "directChildClosed": true,
+        "processGroupGone": true,
+        "outputTruncated": false,
+        "stdoutSha256": "97b939446bd079dba6dc3af12e0544ba3c3790bdd1f5876eeed2a27ae87973a4",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "networkDeniedAttempts": 0,
+  "networkConfinement": "Recorded JavaScript network API preload only; no OS sandbox certificate",
+  "retainedCandidateArchiveSHA256": "5bbd530aa09bbcc1107c857d908dd457ac4c2d701ad6bba8c8f716a955e38cd3",
+  "privateEvidence": {
+    "receiptSHA256": "4d0ca34226f341d354e6bb7a11b67ae6fb5521cc4eb5fd03698ee019f5970846",
+    "manifestSHA256": "54dd099ad7565ac2403a947298be9fdbc5eb917c55465cc20cb3a0c14243f658",
+    "retainedFiles": 28
+  },
+  "originalCorpusAccessed": false,
+  "liveJev": false,
+  "targetExecutionPerformed": false,
+  "targetInstallPerformed": false,
+  "newEmpiricalCases": 0,
+  "independentAccuracyClaim": false,
+  "scoresChanged": false,
+  "published": false,
+  "limitations": [
+    "All88/180/20 inputs are exposed synthetic regression cases; none is a new holdout or independent accuracy evidence. REVIEW remains distinct from BLOCK and correlated variants are not independent observations.",
+    "Calibration expected-verdict matches were78/88; the existing required gate passed with zero hard failures and finding mismatches. Passing the gate does not mean88/88 exact verdict matches.",
+    "The unchanged docs walkthrough internally creates a disposable packed CLI. It does not replace or regenerate the exact retained candidate archive.",
+    "Website output derives from four unchanged historical inputs; validation does not make those historical observations current empirical results.",
+    "The network API preload is a JavaScript guard only, not an OS sandbox or complete release certificate. No external archive self-guard was performed in this checkpoint.",
+    "Prior ae7 gates and prior failures remain immutable; these results bind2fbb/db7 only."
+  ]
+}

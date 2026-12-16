@@ -9,6 +9,9 @@
 //   paginate  — tools/list answers in 2 pages via nextCursor
 //   hang      — accepts initialize, never answers tools/list
 //   exit-early— exits after initialize with a stderr message
+//   exit-orphan — like exit-early, but first leaves a detached grandchild
+//                 holding the inherited stdout/stderr pipes open (argv[3] = pid file)
+//   close-stdin — closes its read descriptor before initialize acknowledgement
 //   huge      — answers tools/list with a single frame larger than the cap
 //   env-echo  — tool description reports which env var names are visible
 
@@ -62,22 +65,48 @@ if (mode === "banner") {
   process.stdout.write("mcp-fixture starting up...\n");
 }
 
-let buffer = "";
-process.stdin.setEncoding("utf8");
-process.stdin.on("data", (chunk) => {
-  buffer += chunk;
-  let newline;
-  while ((newline = buffer.indexOf("\n")) !== -1) {
-    const line = buffer.slice(0, newline);
-    buffer = buffer.slice(newline + 1);
-    if (!line.trim()) continue;
-    handle(JSON.parse(line));
+// Only this authored mode accepts fd 3 from the test's real-pipe adapter.
+// libuv Windows fs__close deliberately leaves standard fd 0-2 open; fd 3 is
+// actually closable. POSIX additionally exercises the genuine fd 0 route.
+// Read numerically before creating any managed stream/duplicate pipe handle.
+if (mode === "close-stdin") {
+  const inputFd = process.argv[4] === "3" ? 3 : 0;
+  if (process.argv[4] !== undefined && process.argv[4] !== "3") throw new Error("fixture: unsupported input fd");
+  const fs = require("node:fs"), byte = Buffer.alloc(1), chunks = [];
+  while (chunks.length < 65536) {
+    const count = fs.readSync(inputFd, byte, 0, 1, null);
+    if (!count) throw new Error("fixture: initialize missing");
+    if (byte[0] === 10) break;
+    chunks.push(byte[0]);
   }
-});
+  const message = JSON.parse(Buffer.from(chunks).toString("utf8"));
+  if (message.method !== "initialize") throw new Error("fixture: expected initialize");
+  fs.closeSync(inputFd);
+  process.stderr.write("fixture: stdin closed on purpose\n");
+  send({ jsonrpc: "2.0", id: message.id, result: {
+    protocolVersion: "2025-06-18", capabilities: { tools: {} },
+    serverInfo: { name: "fixture-server", version: "1.2.3" }
+  } });
+  setInterval(() => {}, 1000);
+} else {
+  let buffer = "";
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (chunk) => {
+    buffer += chunk;
+    let newline;
+    while ((newline = buffer.indexOf("\n")) !== -1) {
+      const line = buffer.slice(0, newline);
+      buffer = buffer.slice(newline + 1);
+      if (!line.trim()) continue;
+      handle(JSON.parse(line));
+    }
+  });
+
+}
 
 function handle(message) {
   if (message.method === "initialize") {
-    send({
+    const response = {
       jsonrpc: "2.0",
       id: message.id,
       result: {
@@ -85,7 +114,16 @@ function handle(message) {
         capabilities: { tools: {} },
         serverInfo: { name: "fixture-server", version: "1.2.3" }
       }
-    });
+    };
+    send(response);
+    if (mode === "exit-orphan") {
+      const orphan = require("node:child_process").spawn(process.execPath, ["-e", "setTimeout(() => {}, 30000)"],
+        { detached: true, stdio: ["ignore", "inherit", "inherit"] });
+      require("node:fs").writeFileSync(process.argv[3], String(orphan.pid));
+      orphan.unref();
+      process.stderr.write("fixture: crashing on purpose\n");
+      process.exit(7);
+    }
     if (mode === "exit-early") {
       process.stderr.write("fixture: crashing on purpose\n");
       process.exit(7);

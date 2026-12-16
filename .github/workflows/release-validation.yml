@@ -1,0 +1,186 @@
+name: release validation
+
+# Uncredentialed shared pipeline. Local callers resolve this file at the same
+# commit. No caller-supplied refs, artifacts, secrets or credential inheritance.
+on:
+  workflow_call:
+    inputs:
+      dry_run:
+        description: "Manual callers must keep true; publication is release-event-only"
+        type: boolean
+        required: true
+    outputs:
+      archive-sha256:
+        description: "Verified transfer archive-sha256"
+        value: ${{ jobs.verify-transfer.outputs.archive-sha256 }}
+      publish_allowed:
+        description: "Verified transfer publish_allowed"
+        value: ${{ jobs.verify-transfer.outputs.publish_allowed }}
+      package-version:
+        description: "Verified transfer package-version"
+        value: ${{ jobs.verify-transfer.outputs.package-version }}
+      source-revision:
+        description: "Verified transfer source-revision"
+        value: ${{ jobs.verify-transfer.outputs.source-revision }}
+      source-build-id:
+        description: "Verified transfer source-build-id"
+        value: ${{ jobs.verify-transfer.outputs.source-build-id }}
+      validation_complete:
+        description: "Verified transfer validation_complete"
+        value: ${{ jobs.verify-transfer.outputs.validation_complete }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      PKGXRAY_RELEASE_DRY_RUN: ${{ inputs.dry_run }}
+    outputs:
+      archive-sha256: ${{ steps.digest.outputs.sha256 }}
+      publish_allowed: ${{ steps.release-policy.outputs.publish_allowed }}
+      package-version: ${{ steps.identity.outputs.package-version }}
+      source-revision: ${{ github.sha }}
+      source-build-id: ${{ steps.identity.outputs.source-build-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+      - name: Check supported calling workflow context
+        env:
+          CALLER_EVENT_NAME: ${{ github.event_name }}
+          CALLER_WORKFLOW_REF: ${{ github.workflow_ref }}
+          CALLER_REPOSITORY: ${{ github.repository }}
+        run: |
+          node <<'NODE'
+          "use strict";
+          const event = process.env.CALLER_EVENT_NAME;
+          const file = event === "pull_request" ? "release-pr.yml" : "release.yml";
+          if (!["pull_request", "release", "workflow_dispatch"].includes(event) ||
+              event !== process.env.GITHUB_EVENT_NAME ||
+              process.env.CALLER_WORKFLOW_REF !== `${process.env.CALLER_REPOSITORY}/.github/workflows/${file}@${process.env.GITHUB_REF}` ||
+              (event === "pull_request" && process.env.PKGXRAY_RELEASE_DRY_RUN !== "true")) {
+            throw new Error("Unsupported release-validation caller context");
+          }
+          NODE
+      - name: Check release event and protected ref before validation
+        id: release-policy
+        run: node scripts/verify-release.js policy
+      - name: Record validated package and source identity
+        id: identity
+        run: |
+          node <<'NODE'
+          "use strict";
+          const fs = require("node:fs");
+          const version = require("./package.json").version;
+          const build = require("./src/artifact").BUILD_ID;
+          if (!/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?(?:\+[A-Za-z0-9.-]+)?$/.test(version) ||
+              !/^[a-f0-9]{64}$/.test(build)) throw new Error("Invalid release identity");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `package-version=${version}\nsource-build-id=${build}\n`);
+          NODE
+      - name: Tests
+        run: |
+          npm run lint
+          npm test
+      - name: Documentation and website checks
+        run: |
+          npm run test:docs
+          npm run validate:website
+          node --test website/check-home.mjs website/test/*.test.mjs
+          node scripts/build-website-scanner.mjs --check
+          git diff --exit-code -- website/stats
+      - name: Calibration and adversarial regression gates
+        run: |
+          node benchmark/run.js
+          node benchmark/adversarial/run.js --check-baseline
+          node benchmark/adversarial/run.js --holdout --check-baseline
+      - name: Pack without lifecycle scripts
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p .pack
+          npm pack --ignore-scripts --pack-destination .pack
+          mv .pack/pkgxray-*.tgz .pack/package.tgz
+          chmod 600 .pack/package.tgz
+      - name: Record the one packed archive digest
+        id: digest
+        run: |
+          set -euo pipefail
+          digest="$(sha256sum .pack/package.tgz | cut -d ' ' -f 1)"
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+      - name: Self-guard (supply-chain layer)
+        run: node scripts/verify-release.js archive .pack/package.tgz
+      - name: Verify that same retained archive through expanded CLI, MCP and SDK checks
+        env:
+          EXPECTED_SHA256: ${{ steps.digest.outputs.sha256 }}
+          EXPECTED_SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          umask 077
+          output_parent="$(mktemp -d "$(realpath "$RUNNER_TEMP")/pkgxray-retained-release.XXXXXX")"
+          source_root="$(pwd -P)"
+          source_build="$(node -p "require('./src/artifact').BUILD_ID")"
+          if ! node scripts/validate-retained-scanner-package.js --run \
+            --archive "$(realpath .pack/package.tgz)" \
+            --archive-sha256 "$EXPECTED_SHA256" \
+            --source-root "$source_root" --source-revision "$EXPECTED_SOURCE_REVISION" \
+            --source-build-id "$source_build" --output "$output_parent/result.json" \
+            > "$output_parent/stdout.json" 2> "$output_parent/stderr.json"; then
+            echo "::error::Retained archive checks failed; raw details stay in private RUNNER_TEMP."
+            exit 1
+          fi
+          echo "Expanded retained checks passed for archive $EXPECTED_SHA256"
+      - name: Exercise the checked packed CLI, Compose and MCP launchers
+        env:
+          EXPECTED_SHA256: ${{ steps.digest.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          printf '%s  .pack/package.tgz\n' "$EXPECTED_SHA256" | sha256sum --check --strict
+          candidate_unpack_dir="$(mktemp -d)"
+          trap 'rm -rf "$candidate_unpack_dir"' EXIT
+          tar -xzf .pack/package.tgz -C "$candidate_unpack_dir"
+          node scripts/check-packed-runtime.js "$candidate_unpack_dir/package"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: npm-release
+          path: .pack/package.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  verify-transfer:
+    needs: validate
+    outputs:
+      archive-sha256: ${{ steps.transfer.outputs.archive-sha256 }}
+      publish_allowed: ${{ steps.transfer.outputs.publish_allowed }}
+      package-version: ${{ steps.transfer.outputs.package-version }}
+      source-revision: ${{ steps.transfer.outputs.source-revision }}
+      source-build-id: ${{ steps.transfer.outputs.source-build-id }}
+      validation_complete: ${{ steps.transfer.outputs.validation_complete }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: npm-release
+          path: release
+      - name: Verify artifact transfer (including dry runs)
+        id: transfer
+        env:
+          EXPECTED_SHA256: ${{ needs.validate.outputs.archive-sha256 }}
+          PUBLISH_ALLOWED: ${{ needs.validate.outputs.publish_allowed }}
+          PACKAGE_VERSION: ${{ needs.validate.outputs.package-version }}
+          SOURCE_REVISION: ${{ needs.validate.outputs.source-revision }}
+          SOURCE_BUILD_ID: ${{ needs.validate.outputs.source-build-id }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  release/package.tgz\n' "$EXPECTED_SHA256" | sha256sum --check --strict
+          [[ "$PUBLISH_ALLOWED" =~ ^(true|false)$ ]]
+          [[ "$PACKAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][A-Za-z0-9.+-]+)?$ ]]
+          [[ "$SOURCE_REVISION" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$SOURCE_BUILD_ID" =~ ^[a-f0-9]{64}$ ]]
+          printf 'archive-sha256=%s\npublish_allowed=%s\npackage-version=%s\nsource-revision=%s\nsource-build-id=%s\nvalidation_complete=true\n' \
+            "$EXPECTED_SHA256" "$PUBLISH_ALLOWED" "$PACKAGE_VERSION" "$SOURCE_REVISION" "$SOURCE_BUILD_ID" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "evaluationType": "same-input-targeted-coverage-verification-not-independent-evaluation",
+  "sourceRevision": "a77d6716475777a7305bff15e9ec3502f219e012",
+  "scannerBuildId": "4b1c6e8333aae1514d5a4908bd7104f29f7620560dc143b401025867661d0528",
+  "nodeVersion": "v26.8.2",
+  "sourceContentReturned": false,
+  "targetCodeExecuted": false,
+  "networkRequested": false,
+  "jevRequested": false,
+  "metrics": null,
+  "unchangedPairPins": 3,
+  "unchangedArchiveHashes": 6,
+  "summary": {
+    "cases": 3,
+    "scanned": 3,
+    "planned": 0,
+    "errors": 0,
+    "notRun": 0,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 3,
+      "block": 0
+    },
+    "byDeclaredLabel": {
+      "unlabelled": {
+        "safe": 0,
+        "review": 3,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "benign": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "malicious": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      }
+    },
+    "metrics": null
+  },
+  "beforeResultPath": "validation/coverage-followup-2026-11-29/vsix-results.json",
+  "beforeResultSha256": "b1e7f43f9dac546676742e7ce6314078b4abec6941e605b7042a2fcbf1399817",
+  "afterResultSha256": "b45d547fb9b8498a992b7752ce8758575ac4765a8e4aa3a72404aa3f735abb5e",
+  "manifestSha256": "44095a4da3cb99173cdca9dbb424ebf4543abdc79ece02260c8694f9f0b88edc",
+  "beforeScannedFiles": 162,
+  "afterScannedFiles": 168,
+  "beforeSkippedCount": 179,
+  "afterSkippedCount": 173,
+  "newScriptTextFiles": 6,
+  "scriptSuffixCountsByArchiveSide": {
+    ".py": 2,
+    ".rb": 2,
+    ".ps1": 2
+  },
+  "opaqueExecutableAssetCount": 1,
+  "opaqueAssetKind": "NUL-bearing executable-bit binary lockfile, not script text",
+  "omissionCounts": {
+    "opaque-executable-inventory-only": 1,
+    "content-hash-only": 172
+  },
+  "highCriticalFindings": 0,
+  "limitsChanged": false,
+  "originalJsManifestDocumentBudgetPriorityPreserved": true,
+  "scriptRuntimeSemanticsModeled": false,
+  "focusedTests": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0
+  },
+  "lintPassed": true,
+  "checksSha256": {
+    "focused": "d92254ce35871361d399536c858eb70034dbceccc9949bc8f72ab1364ab5c0a4",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea"
+  },
+  "commands": [
+    "node --test test/vsix-scan.test.js test/surface-scans.test.js test/surface-cohort.test.js test/scanner-package-smoke.test.js",
+    "npm run lint",
+    "node scripts/validate-surface-cohort.js --manifest <private-capture>/manifest.json --run --output <private-capture>/script-text-followup.json"
+  ],
+  "limitations": [
+    "Public theme controls remain unlabelled; no detection accuracy or benignity claim.",
+    "Selected scripts receive neutral text/comment checks and existing narrow Python signals; runtime, imports, shell expansion, external commands and extension activation remain unmodeled.",
+    "172 hash-only files and one opaque executable-bit binary asset remain uninspected as source.",
+    "These are known-gap same-input comparisons, not held-out observations."
+  ]
+}

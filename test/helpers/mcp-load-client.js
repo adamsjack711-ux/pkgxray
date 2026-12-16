@@ -4,6 +4,9 @@ const path = require('node:path');
 function start(mode = 'static', options = {}) {
   const child = fork(path.join(__dirname, '../fixtures/mcp-load-host.js'), [mode], {
     stdio: ['pipe', 'pipe', 'pipe', 'ipc'], ...options });
+  // Register before any shutdown request: exit precedes pipe/IPC closure.
+  const closed = new Promise(resolve => child.once('close', resolve));
+  let closing;
   let next = 0, buffer = '', stderr = '';
   const pending = new Map(), metrics = new Map();
   child.stderr.on('data', data => { stderr = (stderr + data).slice(-10000); });
@@ -18,7 +21,7 @@ function start(mode = 'static', options = {}) {
     }
   });
   child.on('message', data => { metrics.get(data.id)?.(data); metrics.delete(data.id); });
-  child.on('exit', () => {
+  child.on('close', () => {
     for (const p of pending.values()) { clearTimeout(p.timer); p.reject(new Error(`MCP host exited: ${stderr}`)); }
     pending.clear();
   });
@@ -35,13 +38,16 @@ function start(mode = 'static', options = {}) {
     stats() { return new Promise(resolve => { const id = ++next; metrics.set(id, resolve); child.send({ type: 'stats', id }); }); },
     async init() { await request('initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'local-load-harness', version: '1' } }); return request('tools/list'); },
     async close() {
-      if (child.exitCode !== null || child.signalCode !== null) return;
-      const exited = new Promise(resolve => child.once('exit', resolve));
-      const fallback = setTimeout(() => child.kill('SIGKILL'), 2000);
-      try {
-        if (child.connected) child.send({ type: 'stop' }); else child.kill();
-        await exited;
-      } finally { clearTimeout(fallback); }
+      if (!closing) closing = (async () => {
+        const fallback = setTimeout(() => child.kill('SIGKILL'), 2000);
+        try {
+          if (child.exitCode === null && child.signalCode === null) {
+            if (child.connected) child.send({ type: 'stop' }); else child.kill();
+          }
+          await closed;
+        } finally { clearTimeout(fallback); }
+      })();
+      await closing;
     }
   };
 }

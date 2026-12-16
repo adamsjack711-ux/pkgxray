@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "reviewed-mcp-transport-integration",
+  "runtimeBuildId": "db7fc43abcd959090cdbd5673cad65a708840694159ed3d6cf2db4e4cccc3ef1",
+  "authorRevisions": [
+    "248d07bd026c766308df7a154576c9309c1f8ccb",
+    "36407c38876124839b1e3c9078e86d523a2f3785",
+    "f87b3e8b3"
+  ],
+  "integratedThroughRevision": "2fbb7cec1",
+  "independentCodeReview": "scoped clear; transport changes and safe fixture, not original detection accuracy",
+  "hostVerification": {
+    "source": "f87b3e8b3 author worktree, same integrated runtime and tests",
+    "command": "node scripts/run-tests.js",
+    "tests": 1978,
+    "pass": 1973,
+    "fail": 0,
+    "skip": 5,
+    "durationMs": 32442.71475,
+    "lintExitCode": 0,
+    "relatedTestsPass": 72,
+    "worktreeCleanAfter": true
+  },
+  "invalidSetupAttempt": {
+    "command": "node --test",
+    "validFullSuite": false,
+    "reason": "Selected fixture scripts; root stopped exact owned process tree and confirmed all owned PIDs gone.",
+    "replacedBy": "Repository explicit test runner, separately retained execution."
+  },
+  "privateLogSha256": {
+    "managed-close-and-notification-focused.log": "29a8eb76fc5da8518943473c77c61057a52568ca70721b86b96a25b2ea882710",
+    "managed-close-explicit-full-suite.log": "6719a96fda8ad226631b40421cfe58728abaf2eb7fdcb27c4bcfbd3cc4c7bba8",
+    "managed-close-lint.log": "093159b3fb6aa834b1473bd91c9f10a85da08060568f455be4547f0cf67857d4",
+    "managed-close-full-suite.log": "9c15c71db1ade8b8cc4dc68cba0b695150760832e7fd5abbf1a20b5e080464a0",
+    "unscoped-full-invocation-controller-private.json": "619092ae07f406198ba0635b30862f2b15633f421d2086ff11a358d25db22364"
+  },
+  "priorEvidencePreserved": {
+    "frozen65Node20FullFailure": true,
+    "prior45OverallUnclean": true,
+    "discardedCoreOrigin": "unknown",
+    "laterUnsafeFixtureDiagnostic": "separate; not retrospective attribution"
+  },
+  "scoresChanged": false,
+  "originalCorpusRead": false,
+  "liveJev": false,
+  "releaseClearance": false,
+  "limitations": [
+    "Host full suite is not Linux full matrix, packed smoke, release provenance or empirical adequacy.",
+    "Node20 safe-fixture and related-test evidence is separately sealed; current full matrix and packed artifact checks pending."
+  ]
+}

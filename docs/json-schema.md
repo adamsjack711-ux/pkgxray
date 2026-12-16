@@ -226,7 +226,7 @@ A **diff** against the stored `.pkgxray.lock` baseline, not a full report.
 
 Guard results include `sourceCoverage`: `complete`, `scannedFiles`, `skippedFiles`,
 `truncatedFiles`, `reasons`, and `behavioralScope` (`npm-static-heuristics` or
-`python-manifests-and-text`). `complete` concerns supported source-file collection,
+`python-manifests-text-and-limited-source-signals`). `complete` concerns supported source-file collection,
 not proof that all behavior is understood. Incomplete collection adds an
 `incomplete-source-scan` finding and normally prevents promotion.
 

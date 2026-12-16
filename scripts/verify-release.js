@@ -1,12 +1,30 @@
 "use strict";
 
+// GitHub's protected-ref flag describes configured protections/rulesets for
+// this triggering ref. It does not attest a signature, review or environment
+// approval. Those remain separate release requirements.
+function releaseEventPolicy(pkg, env = {}) {
+  if (env.GITHUB_EVENT_NAME === "workflow_dispatch") {
+    if (env.PKGXRAY_RELEASE_DRY_RUN !== "true") {
+      throw new Error("Manual release runs are validation-only; dry_run must be true");
+    }
+    return { publishAllowed: false };
+  }
+  if (env.GITHUB_EVENT_NAME !== "release") return { publishAllowed: false };
+  const tag = `v${pkg.version}`;
+  if (env.GITHUB_REF_TYPE !== "tag" || env.GITHUB_REF_NAME !== tag || env.GITHUB_REF !== `refs/tags/${tag}`) {
+    throw new Error("Release tag must match the checked package version and full tag ref");
+  }
+  if (env.GITHUB_REF_PROTECTED !== "true") {
+    throw new Error("Release requires GitHub protected-tag/ref context; missing or unprotected refs cannot publish");
+  }
+  return { publishAllowed: true };
+}
+
 function verifyReleaseMetadata(pkg, registry, env = {}) {
   const entry = registry.packages?.find(p => p.registryType === "npm" && p.identifier === pkg.name);
   if (!entry || entry.version !== pkg.version) throw new Error("Release package and MCP registry package versions differ");
-  if (env.GITHUB_EVENT_NAME === "release" &&
-      (env.GITHUB_REF_TYPE !== "tag" || env.GITHUB_REF_NAME !== `v${pkg.version}`)) {
-    throw new Error("Release tag must match the checked package version");
-  }
+  return releaseEventPolicy(pkg, env);
 }
 
 // Release verification permits exactly one deliberate omission: source scanning
@@ -51,11 +69,16 @@ async function verifyPublishedWithRetry(scan, expectedSha256, {
 
 async function main() {
   const [mode, target, expectedArgument] = process.argv.slice(2);
-  if (!["archive", "published"].includes(mode) || !target) throw new Error("Usage: verify-release.js archive <file.tgz> | published <sha256>");
+  if (!["policy", "archive", "published"].includes(mode) || (mode !== "policy" && !target)) throw new Error("Usage: verify-release.js policy | archive <file.tgz> | published <sha256>");
+  const pkg = require("../package.json");
+  const policy = verifyReleaseMetadata(pkg, require("../server.json"), process.env);
+  if (mode === "policy") {
+    if (process.env.GITHUB_OUTPUT) require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT, `publish_allowed=${policy.publishAllowed}\n`);
+    process.stdout.write(`${JSON.stringify(policy)}\n`);
+    return;
+  }
   const { guardExtension } = require("../src/quarantine");
   const { DEFAULTS } = require("../src/config");
-  const pkg = require("../package.json");
-  verifyReleaseMetadata(pkg, require("../server.json"), process.env);
   const { name, version } = pkg;
   let expected = mode === "published" ? target : expectedArgument;
   let artifact;
@@ -75,4 +98,4 @@ async function main() {
   process.stdout.write(`${JSON.stringify(verified, null, 2)}\n`);
 }
 if (require.main === module) main().catch(error => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
-module.exports = { verifyReleaseScan, verifyReleaseMetadata, verifyPublishedWithRetry };
+module.exports = { releaseEventPolicy, verifyReleaseScan, verifyReleaseMetadata, verifyPublishedWithRetry };

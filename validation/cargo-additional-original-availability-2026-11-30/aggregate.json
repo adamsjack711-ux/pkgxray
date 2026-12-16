@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-original-archive-availability-metadata",
+  "candidateRevision": "0fd79953b768d51320ffe11d093fcaee82a19373",
+  "candidateRuntime": "65c64e2a72028368a6146e563840d717d4225a61f12093ff316eae24bf3b8d01",
+  "candidateCleanBeforeAndAfter": true,
+  "runIntegrityVerified": true,
+  "counts": {
+    "selectedRoutes": 2,
+    "headAttempts": 2,
+    "http200": 0,
+    "http3xx": 0,
+    "http404": 1,
+    "otherHttp": 0,
+    "errors": 1,
+    "notRun": 0,
+    "unknownStatus": 1,
+    "bodyGET": 0,
+    "redirects": 0,
+    "retries": 0
+  },
+  "outcomes": {
+    "canonicalRoute": "HTTP 404",
+    "documentedMirrorApi": "deadline, status unknown"
+  },
+  "sourceArchiveBodiesRead": 0,
+  "verifiedOriginalArchives": 0,
+  "scannerInvoked": false,
+  "modelRequests": 0,
+  "compilerOrTargetExecution": false,
+  "strictUnseen": false,
+  "reportQuotedCodeExposure": true,
+  "scoresChanged": false,
+  "privateReceiptSha256": "fe0ac36639a4358651135e1d9dd5d8d93d8a3b4c6474576db599144c0af142de",
+  "controllerReceiptSha256": "e73e9774f632ca174ad71c1aa3d935d5a68f6878325b11fe81eb12725cadcbc1",
+  "limitations": [
+    "Availability observations only; no body acquisition, labels or scanner evaluation.",
+    "The deadline does not establish absence at the mirror.",
+    "One prospectively selected primary-report lead; no new independent family or untouched holdout claimed.",
+    "Earlier candidate freezes were superseded before requests and remain in private history."
+  ]
+}

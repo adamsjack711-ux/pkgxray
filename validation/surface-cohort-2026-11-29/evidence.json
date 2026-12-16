@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "synthetic-captured-local-workflow-verification",
+  "date": "2026-11-29",
+  "sourceRevision": "86adea1b5c927ae9bf1a098e8d95774013e9e398",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "nodeVersion": "v26.8.2",
+  "fixtureRecipe": {
+    "source": "test/surface-cohort.test.js",
+    "function": "fixture(t)",
+    "archiveBuilder": "test/helpers/vsix-fixture.js:fixtures()",
+    "sourceFileSha256": {
+      "test/surface-cohort.test.js": "fcbcc3758d3512c3d7d1753ef90b1e439992b5f05c61f3eab07cf9ff1336fead",
+      "test/helpers/vsix-fixture.js": "872dae2de372be589d8be0d9057def8b64a374d7d45f886ba1e64687ede3dd1e",
+      "scripts/validate-surface-cohort.js": "620f5642d6b827a44bab24c05d5ec6e0a17e468396c2d370d4fbbf7e4ae659c9"
+    }
+  },
+  "commands": [
+    [
+      "node",
+      "scripts/validate-surface-cohort.js",
+      "--manifest",
+      "$PRIVATE_CAPTURE_ROOT/cohort.json"
+    ],
+    [
+      "node",
+      "scripts/validate-surface-cohort.js",
+      "--manifest",
+      "$PRIVATE_CAPTURE_ROOT/cohort.json",
+      "--run"
+    ]
+  ],
+  "pinning": "Initial observed hashes were copied into sourceSha256 only for these known inert repository fixtures. Pinned plan and scan share the exact saved manifest bytes.",
+  "payloadsCommitted": false,
+  "captureRemovedAfterRun": true,
+  "networkRequested": false,
+  "jevRequested": false,
+  "packageCodeExecuted": false,
+  "accuracyClaim": null,
+  "manifestSha256": "eecf75f97c84a725016d89f18fbc587d29dd0b2597bb1a8c46824ba12134b060",
+  "summary": {
+    "cases": 4,
+    "scanned": 4,
+    "planned": 0,
+    "errors": 0,
+    "notRun": 0,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 4,
+      "block": 0
+    },
+    "byDeclaredLabel": {
+      "unlabelled": {
+        "safe": 0,
+        "review": 4,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "benign": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "malicious": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      }
+    },
+    "metrics": null
+  },
+  "artifactSha256": {
+    "initial-plan.json": "a7444a1e466fa64ed227dab0b060802699d73b2ed0bbf32bae691232ee3ce2a7",
+    "pinned-plan.json": "36d7131987b9c942112e95a943b90d3890a9c11d05244066961ccdadc320fedd",
+    "manifest.json": "eecf75f97c84a725016d89f18fbc587d29dd0b2597bb1a8c46824ba12134b060",
+    "scan-results.json": "418223b1e26212318e54903d0977b46300b8ea24b8fadbcde0788772445c2873"
+  }
+}

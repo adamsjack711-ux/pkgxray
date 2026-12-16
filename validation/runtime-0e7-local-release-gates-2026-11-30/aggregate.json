@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-release-compatibility-gates-with-explicit-wrapper-failures",
+  "candidateSourceRevision": "18ace5734261bfeeffd90b04cb12b3e94b3585c4",
+  "runtimeBuildId": "0e7ac66419aaef0950e3290244c5ba3aaaf20a480c947e45055ebdbc313c6346",
+  "retainedArchiveSHA256": "417baa524729688a8bf8d220414b0443973a23f0090b421e9cf3abd239ff4416",
+  "retainedArchiveUsedForTheseCommands": false,
+  "nodeVersion": "26.8.2",
+  "attempts": [
+    {
+      "id": 1,
+      "strictWrapperPassed": false,
+      "phase": "preflight",
+      "error": "The single-link reader rejected the system Git executable, whose link count is 78.",
+      "selectedGates": 7,
+      "commandsRun": 0,
+      "notRun": 7
+    },
+    {
+      "id": 2,
+      "strictWrapperPassed": false,
+      "phase": "after-check",
+      "selectedGates": 7,
+      "commandsRun": 7,
+      "commandsPassed": 7,
+      "notRun": 0,
+      "commandErrors": 0,
+      "commandTimeouts": 0,
+      "outputTruncations": 0,
+      "ownedChildAndGroupCleanupConfirmed": true,
+      "rawOutputRetentionConfirmed": true,
+      "allTrackedSourceByteHashesMatchedBeforeAndAfter": 1487,
+      "otherSourceAndToolIdentitiesChanged": false,
+      "identicalByteGeneratedWebsiteOutputsRewritten": 11,
+      "error": "Strict source identity equality failed for generated website outputs; byte equality passed."
+    }
+  ],
+  "calibration": {
+    "status": "exposed regression corpus",
+    "cases": 88,
+    "exactVerdictMatches": 78,
+    "hardFailures": 0,
+    "findingMismatches": 0
+  },
+  "adversarial": {
+    "status": "exposed synthetic regression corpus",
+    "cases": 180,
+    "misses": 0,
+    "falseBlocks": 0
+  },
+  "formerHoldout": {
+    "status": "already exposed synthetic corpus; no new blind evaluation",
+    "cases": 20,
+    "misses": 0,
+    "falseBlocks": 0
+  },
+  "docs": {
+    "passed": 10,
+    "failed": 0,
+    "optionalPublishedReadmeNetworkCheckSkipped": 1
+  },
+  "website": {
+    "htmlPagesValidated": 8,
+    "calibrationRuns": 4,
+    "deployed": false
+  },
+  "lintPassed": true,
+  "networkDeniedAttempts": 0,
+  "networkConfinement": "JavaScript standard API preload; no OS sandbox claim",
+  "originalCorpusAccessed": false,
+  "newEmpiricalCases": 0,
+  "liveJev": false,
+  "productionPublication": false,
+  "accuracyClaim": false,
+  "scoresChanged": false,
+  "scores": {
+    "actions": 7,
+    "cargoRust": 7
+  }
+}

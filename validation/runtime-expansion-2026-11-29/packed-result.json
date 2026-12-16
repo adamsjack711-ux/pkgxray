@@ -1,0 +1,113 @@
+{
+  "schema": "pkgxray-packed-smoke-v1",
+  "mode": "executed",
+  "passed": true,
+  "recordedAt": "2026-11-30T00:23:18.345Z",
+  "sourceRevision": "262b873386f0a9e1380927bd8ab36c0b8f2ff311",
+  "sourceClean": true,
+  "packageVersion": "1.5.1",
+  "sourceBuildId": "1696134567c0dcb47c1e1f19de74f810c1669170c5b4ec2e1c78631334e55df8",
+  "packedBuildId": "1696134567c0dcb47c1e1f19de74f810c1669170c5b4ec2e1c78631334e55df8",
+  "archiveSHA256": "aa598f7edbb9a44f08a6e1f4421d39735e60fe75448e7b885d7eba00551ea88a",
+  "archiveBytes": 584499,
+  "verifiedRuntimeModules": [
+    "src/vsix-scan.js",
+    "src/cargo-artifacts.js",
+    "src/cargo-toml-identity.js",
+    "src/go-artifacts.js",
+    "src/actions-large-entrypoints.js",
+    "src/vsix/archive.js",
+    "src/vsix/compare.js",
+    "src/vsix/worker.js",
+    "src/vsix/metadata.js",
+    "src/vsix/diff.js",
+    "src/vsix/surfaces.js",
+    "src/vsix/graph.js",
+    "src/vsix/offline.js",
+    "src/vsix/jobs.js"
+  ],
+  "cli": [
+    {
+      "id": "actions-unpinned",
+      "surface": "actions",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "actions-large-runtime",
+      "surface": "actions",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "skills-hook",
+      "surface": "skills",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "skills-inert-credential-pattern",
+      "surface": "skills",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "cargo-missing-checksum",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "go-missing-sum",
+      "surface": "rust-go",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    },
+    {
+      "id": "python-inert-decoding-pattern",
+      "surface": "python-evidence",
+      "expected": "block",
+      "actual": "block",
+      "exitCode": 2
+    },
+    {
+      "id": "vsix-theme-pair",
+      "surface": "vsix",
+      "expected": "review",
+      "actual": "review",
+      "exitCode": 3
+    }
+  ],
+  "mcp": {
+    "entrypoint": "bin/mcp-server.js",
+    "listedTool": "audit_local_supply_chain_surface",
+    "surface": "skills",
+    "verdict": "review",
+    "contentReturned": false,
+    "markerAbsent": true,
+    "jevPreview": "preview",
+    "previewVerdictUnchanged": true,
+    "jevLiveDenied": true
+  },
+  "boundaries": {
+    "lifecycleScripts": false,
+    "targetCodeExecution": false,
+    "installs": false,
+    "externalNetwork": false,
+    "deniedExternalAttempts": 0,
+    "jevLive": false,
+    "published": false
+  },
+  "limitations": [
+    "Synthetic regression smoke; no detection accuracy or benignity estimate.",
+    "No external malicious corpus, wheel archive, Go proxy, vulnerability service, live Jev, or published release exercised.",
+    "VSIX fixture builder runs from trusted checkout; all scanner entrypoints run from its extracted package.",
+    "Network guard covers fetch/http/https/net/tls/DNS and subprocess creation in scanner children; not an OS sandbox."
+  ]
+}

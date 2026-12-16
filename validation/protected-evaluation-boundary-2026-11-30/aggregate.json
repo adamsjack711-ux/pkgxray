@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "protected-logging-and-frozen-evaluation-infrastructure-checkpoint",
+  "runtimeUnchanged": true,
+  "scannerBuildId": "7f0b6cad67578e34431f81e0584b50469e0acc8c9ca1dd79a9a8770c1068b2bf",
+  "archiveSha256": "576248e9d4d972f02d335e785bab3e453968d2d96b02403747bcef65bdc47364",
+  "hardenedPackedSourceRevision": "e4134c3f2baa07b29368311fa4ebf91583193a24",
+  "hardenedPackedReceiptSha256": "e6f31441ae63f262186533c8856ab1a8e08b4542642dd59eb86e84de29e18dca",
+  "packedGate": {
+    "passed": true,
+    "modules": 30,
+    "cliCases": 23,
+    "actionsInputSdkCases": 6,
+    "observedDeniedAttempts": 0
+  },
+  "workerOverwriteRegression": {
+    "actualSdkOfflineInitializerUsed": true,
+    "caughtFetchProcessDnsAttemptsLogged": 3,
+    "targetSourceExecuted": false
+  },
+  "focusedChecks": {
+    "packedGuardAndSdk": 10,
+    "gitEvaluatorPreparationAndProof": 60,
+    "failed": 0
+  },
+  "fullSuite": {
+    "total": 1857,
+    "passed": 1852,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lintPassed": true,
+  "logSha256": {
+    "guardFocused": "23291cbb3064a034628d8cff6bfe86c08008f240dbbfdeb5c34b15825f863f08",
+    "evaluatorAndInputFocused": "003444eccacaaee5669b38554ae120c7eb7b2bc77298c3e58840848e44cd9b30",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "full": "87a9a89ac472129809cf0f0bc998255c25b90affa509877b6c4badfc61471960"
+  },
+  "evaluationHelperReviewedCommits": [
+    "57b839f71d79c75dc45ff9460bcf326a60c05035",
+    "7ef3b4d4e5a6c6f3e5a2bef22e08f00d181d2f84"
+  ],
+  "scoresChanged": false,
+  "liveJevExercised": false,
+  "published": false,
+  "limitations": [
+    "Engineering regression evidence only, not accuracy or a security audit.",
+    "Node-side denial instrumentation is not an operating-system sandbox.",
+    "Earlier receipts remain tied to their original guard revision and observed results."
+  ]
+}

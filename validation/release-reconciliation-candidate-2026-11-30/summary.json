@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "release-reconciliation-candidate-checkpoint",
+  "status": "unpublished-candidate",
+  "observedEnvironment": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "node": "v26.8.2"
+  },
+  "reconciliation": {
+    "sourceRevision": "656d8543e487674956ac0d0e23f64d99991b59e7",
+    "packageVersion": "1.5.3",
+    "unpublishedLocalCandidate": true,
+    "sourceBuildId": "e5f002c862b8526b4d5c926f0caf017d19c33a827940de6c41c78a2fcd6ef4a8",
+    "packedBuildId": "e5f002c862b8526b4d5c926f0caf017d19c33a827940de6c41c78a2fcd6ef4a8",
+    "archiveSHA256": "ddedef17bb6b0f915f877417060112fd448e8dd4197cfbd241719f37d7c42447",
+    "archiveBytes": 675920,
+    "archiveFiles": 208,
+    "sourceAndPackedBuildMatch": true,
+    "retainedArchiveMatchesPrimarySmoke": true,
+    "verifiedRuntimeModules": 30,
+    "modularRuntimeFilesMatched": 27,
+    "modularAuditFilesMatched": 23,
+    "modularCliFilesMatched": 4,
+    "cliChecks": 23,
+    "primaryMcpChildren": 3,
+    "cargoLibraryChecks": 2,
+    "pinnedActionLibraryChecks": 1,
+    "declaredFlowSdkChecks": 3,
+    "rustControlFlowSdkChecks": 4,
+    "actionInputFlowSdkChecks": 6,
+    "upstreamPackedRuntime": {
+      "passed": true,
+      "compose": "review-without-installation-approval",
+      "bundle": "help-ranges-and-missing-bundle-refusal",
+      "mcpLaunchers": 2
+    },
+    "boundaries": {
+      "lifecycleScripts": false,
+      "targetCodeExecution": false,
+      "installs": false,
+      "externalNetwork": false,
+      "deniedExternalAttempts": 0,
+      "liveJev": false,
+      "published": false
+    },
+    "checks": {
+      "fullSuite": {
+        "total": 1918,
+        "passed": 1913,
+        "failed": 0,
+        "skipped": 5
+      },
+      "focusedCoreAndArtifacts": {
+        "passed": 108,
+        "failed": 0
+      },
+      "focusedJevAndExpanded": {
+        "passed": 177,
+        "failed": 0
+      },
+      "separateCliPort": {
+        "passed": 36,
+        "failed": 0
+      },
+      "lintPassed": true,
+      "syntheticRegressionGates": {
+        "calibrationCases": 88,
+        "adversarialCases": 180,
+        "formerHoldoutCases": 20,
+        "passed": true
+      },
+      "supplementalAttempts": {
+        "selectedArchiveCount": 1,
+        "attemptCount": 2,
+        "first": {
+          "status": "error-before-extraction",
+          "category": "trusted-driver-npm-json-shape",
+          "scannerInvoked": false,
+          "retained": true
+        },
+        "second": {
+          "status": "passed",
+          "sameSourceCandidate": true,
+          "sameArchive": true
+        }
+      }
+    }
+  },
+  "candidate": {
+    "sourceRevision": "73656012e60643163a165fcee72db68b636d95a3",
+    "packageVersion": "1.6.0",
+    "unpublishedLocalCandidate": true,
+    "sourceBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+    "packedBuildId": "00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b",
+    "archiveSHA256": "313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77",
+    "archiveBytes": 676034,
+    "archiveFiles": 208,
+    "sourceAndPackedBuildMatch": true,
+    "retainedArchiveMatchesPrimarySmoke": true,
+    "verifiedRuntimeModules": 30,
+    "modularRuntimeFilesMatched": 27,
+    "modularAuditFilesMatched": 23,
+    "modularCliFilesMatched": 4,
+    "cliChecks": 23,
+    "primaryMcpChildren": 3,
+    "cargoLibraryChecks": 2,
+    "pinnedActionLibraryChecks": 1,
+    "declaredFlowSdkChecks": 3,
+    "rustControlFlowSdkChecks": 4,
+    "actionInputFlowSdkChecks": 6,
+    "upstreamPackedRuntime": {
+      "passed": true,
+      "compose": "review-without-installation-approval",
+      "bundle": "help-ranges-and-missing-bundle-refusal",
+      "mcpLaunchers": 2
+    },
+    "boundaries": {
+      "lifecycleScripts": false,
+      "targetCodeExecution": false,
+      "installs": false,
+      "externalNetwork": false,
+      "deniedExternalAttempts": 0,
+      "liveJev": false,
+      "published": false
+    },
+    "publishedCliVersion": "1.5.3",
+    "checks": {
+      "focusedSuite": {
+        "total": 42,
+        "passed": 41,
+        "failed": 0,
+        "skipped": 1,
+        "skipScope": "optional-online-published-docs"
+      },
+      "versionPolicyRegressionTests": 4,
+      "lintPassed": true,
+      "publicMcpBuildPassed": true,
+      "fullSuiteRerun": false
+    }
+  },
+  "actualCasesScanned": false,
+  "labelsOpened": false,
+  "sourceOrLabelUploads": false,
+  "publicationPerformed": false,
+  "platformUniversalClaim": false,
+  "empiricalEvidenceTransferred": false,
+  "historicalEvidenceRewritten": false,
+  "maturityScoreChanged": false,
+  "accuracyClaim": false,
+  "limitations": [
+    "Reconciliation full-suite and synthetic-gate results belong to source revision 656d8543e; they were not relabelled as full-suite results for candidate 73656012e.",
+    "The local reconciled artifact retains 1.5.3 metadata but differs from the published npm 1.5.3 artifact; no registry replacement or publication occurred.",
+    "All source-bearing pack fixtures are inert synthetic controls; no independent detection accuracy or original malicious/benign evaluation is established.",
+    "Observed checks used darwin/arm64 and Node v26.8.2; configured CI and POSIX archive scope are not universal platform certification.",
+    "This checkpoint authorizes no install, publication, tag, deployment or maturity-point increase.",
+    "The first merged-main full run retained three legacy documentation-version assertion failures; a separate documentation-test-only correction then passed the full run. Runtime and packed candidate bytes did not change."
+  ],
+  "mergedMainAttempt": {
+    "sourceRevision": "eaf71cbb55495e8239bf6afecca7e90fdc3191c1",
+    "status": "failed-legacy-documentation-version-assertions",
+    "fullSuite": {
+      "total": 1922,
+      "passed": 1914,
+      "failed": 3,
+      "skipped": 5
+    },
+    "failureScope": "Three legacy documentation assertions compare published installation pins with the candidate package version.",
+    "runtimeChangeRequired": false,
+    "finalFullSuitePending": false
+  },
+  "mergedMainFinal": {
+    "sourceRevision": "6bddad9d20898db838c43053227080400b74e9e8",
+    "status": "passed",
+    "fullSuite": {
+      "total": 1922,
+      "passed": 1917,
+      "failed": 0,
+      "skipped": 5,
+      "durationMs": 32534
+    },
+    "focusedDocumentationTests": {
+      "passed": 14,
+      "failed": 0
+    },
+    "lintPassed": true,
+    "correctionScope": "Two documentation test files now assert the separately verified published CLI version.",
+    "runtimeChangedFromCandidate": false,
+    "packedArtifactChangedFromCandidate": false,
+    "priorFailedAttemptRetained": true
+  }
+}

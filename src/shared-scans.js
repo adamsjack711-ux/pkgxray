@@ -22,7 +22,18 @@ function runtimeStamp() {
     else if (stat.isFile()) entries.push([relative, stat.size, stat.mtimeMs, stat.ctimeMs, stat.ino]);
     else throw failure('SCANNER_CHANGED', 'Non-regular scanner runtime; restart with a verified build');
   }
-  for (const relative of ['src', 'bin', 'package.json']) walk(relative);
+  const inputs = ['src', 'bin', 'package.json'];
+  // Watch the bundled Compose runtime covered by computeBuildId as well.
+  if (fs.existsSync(path.join(root, 'components/compose'))) {
+    for (const directory of ['components', 'components/compose']) {
+      if (!fs.lstatSync(path.join(root, directory)).isDirectory()) {
+        throw failure('SCANNER_CHANGED', `Non-regular runtime entry: ${directory}`);
+      }
+    }
+    inputs.push('components/compose/src', 'components/compose/bin',
+      'components/compose/package.json', 'components/compose/LICENSE');
+  }
+  for (const relative of inputs) walk(relative);
   return JSON.stringify(entries);
 }
 let loadedStamp = runtimeStamp();

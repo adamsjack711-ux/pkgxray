@@ -1,0 +1,30 @@
+{
+  "schema": "pkgxray-inert-packed-harness-failure-receipt-v1",
+  "initialPackedAttempt": {
+    "sourceRevision": "89e32bde9f92181c15232a20912b091164d86142",
+    "scannerBuildId": "dcc08c3c318279101656d92218564acce1e03d666c70c229417300230188acc6",
+    "passed": false,
+    "errorCategory": "smoke-failed",
+    "logSha256": "56aee0f3e2226f8bcd4f5682eb217b12e2ab426ad3045b103a9a7bdc2747e1b8"
+  },
+  "subsequentSourceHarnessDiagnosis": {
+    "errorCategory": "cargo-library-identity",
+    "tarInvocationsLogged": 2,
+    "deniedOperations": 1,
+    "cause": "Permission normalization follows tar extraction and was not included in the initial positive-library subprocess allowlist."
+  },
+  "remediation": {
+    "systemPermissionUtilityPin": "9ff780af",
+    "harnessThreeCommandScope": "41812007"
+  },
+  "additionalTrustedResourceProbe": {
+    "sourceRevision": "9ff780af",
+    "requestedTimeoutMs": 80,
+    "observedSettleMs": 586,
+    "descendant": "Trusted inert self-exiting fixture inherited output pipes; no target code.",
+    "followup": "Destroy failed capture streams while retaining direct-child close/reap settlement."
+  },
+  "published": false,
+  "targetCodeExecuted": false,
+  "jevRequested": false
+}

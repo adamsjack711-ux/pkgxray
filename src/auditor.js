@@ -12,8 +12,10 @@ function auditEvidence(input, options = {}) {
   const evidence = normalizeEvidence(input);
   const findings = [];
 
-  auditMetadata(evidence, findings);
-  auditFiles(evidence.sourceFiles, findings, evidence);
+  // Collector-owned context only; raw evidence cannot grant neutral-only scope.
+  const textOnlySourceFiles = options.textOnlySourceFiles instanceof Set ? new Set(options.textOnlySourceFiles) : new Set();
+  auditMetadata({ ...evidence, sourceFiles: evidence.sourceFiles.filter(file => !textOnlySourceFiles.has(file.path)) }, findings);
+  auditFiles(evidence.sourceFiles, findings, evidence, textOnlySourceFiles);
 
   // Opt-in typosquat heuristic. Enablement threads from config/CLI through
   // `options.typosquat` (true, or an object carrying maxDistance/minLen tuning —

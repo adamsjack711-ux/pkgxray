@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-rust-result-and-shared-borrow-engineering-checkpoint",
+  "implementationRevision": "419d8b3f984e85e792945591fa8d94d10c182b2e",
+  "integratedImplementationRevision": "5f09ca693c788b0bb7df0d4a5e3a29269f3a68d0",
+  "fixtureRevision": "774938720",
+  "runtimeBuildId": "b565af95942a94b794f9222c062ae786763b5f44a6c9e590b1302ca79186b52c",
+  "implementationScope": [
+    "Exact literal-key std::env::var Result<String,VarError>, is_ok/is_err control predicates and unwrap/expect success correlation",
+    "Immediate readonly String/OsString borrows and typed nonescaping &str/&String/&OsString helper parameters",
+    "Borrow frames cover later argument evaluation and the callee; conflicting moves/assignments/mutation rejected",
+    "Executable identity, explicit argument payload, file destination/content and control-only origins remain distinct"
+  ],
+  "unsupportedPreserved": [
+    "Stored or escaping references, &mut, lifetimes, custom coercions and arbitrary borrowed temporaries",
+    "Generic Result combinators, closures, question-mark propagation, match/if-let, native execution and full dependency graph"
+  ],
+  "newBorrowLimits": {
+    "maxBorrowFrames": 32,
+    "maxBorrowOwnersPerFrame": 128
+  },
+  "otherLimitsRaised": false,
+  "finalImplementationFocused": {
+    "passed": 116,
+    "failed": 0,
+    "skipped": 0,
+    "newFeatureTests": 24,
+    "lintPassed": true
+  },
+  "implementationOnlyFullSuite": {
+    "runtimeBuildId": "b565af95942a94b794f9222c062ae786763b5f44a6c9e590b1302ca79186b52c",
+    "total": 2031,
+    "passed": 2025,
+    "failed": 1,
+    "skipped": 5,
+    "passedGate": false,
+    "failedArea": "Unchanged inherited-pipe test completion assertion",
+    "actualCompletionReason": "unknown; not logged in the old test",
+    "causeEstablished": false
+  },
+  "fixtureChange": {
+    "productChanged": false,
+    "readinessNonceAndBothLivePidsBeforeFailure": true,
+    "completionAbsentBeforeAbort": true,
+    "failureKind": "AbortError requested after readiness",
+    "atomicCompletionIdentityAndReason": true,
+    "boundedFallbackMustNotSatisfyPass": true,
+    "containmentClaim": false,
+    "focused": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "observedCompletionReason": "EPIPE"
+    },
+    "oldFailureRelabelled": false
+  },
+  "composedHost": {
+    "sourceRevision": "5f09ca693c788b0bb7df0d4a5e3a29269f3a68d0",
+    "nodeVersion": "26.8.2",
+    "total": 2038,
+    "passed": 2033,
+    "failed": 0,
+    "skipped": 5,
+    "cancelled": 0,
+    "lintPassed": true,
+    "trackedFilesMatchedGitBeforeAfter": 1515,
+    "runtimeVerifiedBeforeTests": true,
+    "ownedDirectChildrenClosedAndGroupsGone": true,
+    "timeouts": 0,
+    "outputTruncations": 0,
+    "rawOutputRetentionConfirmed": true,
+    "coreDumpsDisabledForOwnedChildren": true
+  },
+  "inertSdkPreviewInvariants": {
+    "originalSourcePreserved": true,
+    "fullReportAndCoverageUnchanged": true,
+    "actualAuthorizationUnchanged": true,
+    "installationAuthorized": false,
+    "explicitOverride": false,
+    "nativeBehaviorModeled": false,
+    "graphResolved": false,
+    "mandatoryHoldReasons": [
+      "incomplete-dependency-scan",
+      "unsupported-behavior"
+    ],
+    "liveJev": false
+  },
+  "independentProductReview": {
+    "scopedClear": true,
+    "additionalAuthoredInertTextProbes": 6,
+    "compilerOrTargetExecuted": false
+  },
+  "newOriginalEvaluations": 0,
+  "originalSdkReplay": false,
+  "accuracyClaim": false,
+  "packagedNewRuntimeValidated": false,
+  "linuxMatrixForNewRuntimeCompleted": false,
+  "publicationPerformed": false,
+  "scoresChanged": false,
+  "scores": {
+    "actions": 7,
+    "cargoRust": 7
+  }
+}

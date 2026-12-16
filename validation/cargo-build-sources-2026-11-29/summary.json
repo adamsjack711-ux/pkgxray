@@ -1,0 +1,63 @@
+{
+  "schema": "pkgxray-cargo-build-source-checkpoint-v1",
+  "sourceRevision": "73261ce82b81ef75059a5e01080dc2bd0589056c",
+  "sourceBuildId": "98a792ed9a37e36fd4fc38c50da75dfe5def7a25c364b5cbf5bdfcb3db3e730f",
+  "fullSuite": {
+    "total": 1532,
+    "passed": 1527,
+    "failed": 0,
+    "skipped": 5
+  },
+  "focusedIntegration": {
+    "passed": 43,
+    "failed": 0
+  },
+  "lint": "passed",
+  "benchmark": {
+    "cases": 88,
+    "passed": true
+  },
+  "adversarial": {
+    "syntheticCases": 180,
+    "misses": 0,
+    "falseBlocks": 0,
+    "review": 67,
+    "block": 35,
+    "clear": 78
+  },
+  "formerHoldout": {
+    "syntheticCases": 20,
+    "misses": 0,
+    "falseBlocks": 0,
+    "review": 10,
+    "block": 0,
+    "clear": 10,
+    "independentHoldout": false
+  },
+  "packed": {
+    "passed": true,
+    "runtimeModules": 17,
+    "cliCases": 11,
+    "mcpRedactionAndJevBoundaries": true
+  },
+  "logSha256": {
+    "fullSuite": "284ee59471a685c73d8193491ade59b3c8f2babb95da3ef1006163a8bf3a3457",
+    "lint": "093159b3fb6aa834b1473bd91c9f10a85da08060568f455be4547f0cf67857d4",
+    "benchmark": "2bcdd168af7fea1840c6813bc7ade16d2721d52b9d36fb8081e583e26048ed2b",
+    "adversarial": "fcd1fa06fc6b279d21f1b69cbee90df8c39b1734c9333c03555ae370d2413fca",
+    "formerHoldout": "a5901dc64a5bac922e202c84457e20f44084e936d1db00c6d64f83f1a59f3c3b",
+    "focused": "92d4cd08b5aef3f88421ed8f551a994a7cd940fedaff4dc82e6e1405478a50cc"
+  },
+  "originalCargoFive": {
+    "rerun": false,
+    "reason": "Original staging captures were not retained; prior exact identities and receipts are preserved.",
+    "newAcquisition": false
+  },
+  "boundaries": {
+    "targetCodeExecuted": false,
+    "compilerInvoked": false,
+    "newLiveJevRequests": 0,
+    "published": false
+  },
+  "accuracyMetrics": null
+}

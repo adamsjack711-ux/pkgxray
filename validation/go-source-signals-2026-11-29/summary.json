@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-11-29",
+  "purpose": "Fixed-source control observations after narrow conditional Go source linkage; no accuracy inference",
+  "scannerRevision": "881de4804bb94a6e9748e30f18c4456448215091",
+  "scannerBuildId": "42cd201788aecbd4e3681f700cdaafd098bb56c3e0f5a3f1e360de071cd3adf0",
+  "nodeVersion": "v26.8.2",
+  "selectionManifestSha256": "d1baba587ce6ee8030c7346235888eaffd751448cad7f5175e5dd4029fe93c92",
+  "privateResultSha256": "a2981a057fc0fcdf94e200110f607999c2e32fdd35f06a919225d4fe90d13dfb",
+  "protocol": {
+    "previouslyCapturedSources": true,
+    "newAcquisitions": 0,
+    "planThenMatchingPinsThenScan": true,
+    "defaultScanScope": true,
+    "vulnerabilityRequests": false,
+    "artifactVerification": false,
+    "jevRequested": false,
+    "networkRequested": false,
+    "targetCodeExecuted": false,
+    "compilerInvoked": false
+  },
+  "selection": {
+    "fixedCases": 3,
+    "declaredUnlabelled": 3,
+    "declaredBenign": 0,
+    "declaredMalicious": 0,
+    "matchedPins": 3
+  },
+  "observations": {
+    "scanned": 3,
+    "errors": 0,
+    "notRun": 0,
+    "verdicts": {
+      "safe": 0,
+      "review": 3,
+      "block": 0
+    },
+    "goEnvironmentHttpPostFindings": 0,
+    "collectedFiles": 129,
+    "skippedFiles": 0,
+    "truncatedFiles": 0
+  },
+  "limits": [
+    "These sources are unlabelled controls, not independently labelled benign or malicious ground truth.",
+    "REVIEW is a coverage hold and is not confirmed malware detection.",
+    "Collection file totals are not Go semantic coverage. The cohort projection does not include the separate source-signal grammar coverage.",
+    "The new finding is conditional source linkage under ordinary standard-library bindings; compilation, selected build, execution, network delivery and other-file effects remain unproven.",
+    "No malicious sample was used to develop or validate this reader. No sensitivity, specificity or false-positive rate is inferred."
+  ],
+  "sourceContentPublished": false
+}

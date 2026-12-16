@@ -8,7 +8,7 @@ corpus gates it against regressions.
 
 ## Published release
 
-npm, GitHub, hosted MCP and the MCP Registry **1.5.2** are published (verified 2026-11-29), including the modular detection engine with unchanged report behavior. Version 1.5 introduced experimental signed npm dependency bundles. The historical 1.4.0 GitHub release is now complete.
+npm, hosted MCP and the MCP Registry **1.5.3** are published (verified 2026-11-30), including the fail-closed corrections in PR #139 and the npm archive-path fix. [Publication evidence](../validation/release-1.5.3-2026-11-30/publication.json) records exact source commits and checks. Version 1.5 introduced experimental signed npm dependency bundles. The historical 1.4.0 GitHub release is now complete.
 Default source analysis remains local; optional hosted Jev never changes verdicts.
 The website and public MCP endpoint were deployed and verified on 2026-11-29.
 The hosted MCP reports 1.5.0 and suggests the verified npm 1.5.0 CLI;
@@ -41,6 +41,11 @@ optional/platform skips), 33 website checks, 23 hosted MCP unit checks and
 record for source identity and separate npm release evidence.
 
 ## Experimental or opt-in
+
+- Development [Python wheel, Actions, skill/plugin, Rust/Go and VSIX update scans](scan-surfaces.md)
+  include optional Jev review and opt-in Cargo artifact verification. They retain
+  mandatory behavioral holds and are not in the verified published 1.5.3 archive. The
+  original VSIX UI remains separate; its core is reused by the new adapter.
 
 - [Jev review](integrations/jev.md) is an opt-in hosted advisory for CLI guard
   and evidence scans; it does not affect verdicts or installation authorization.

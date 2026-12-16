@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "kind": "mcp-stdin-transport-fix-private-receipt",
+  "recordedAt": "2026-11-30T23:14:43.092776+00:00",
+  "baseRevision": "0fd79953b768d51320ffe11d093fcaee82a19373",
+  "baseRuntime": "65c64e2a72028368a6146e563840d717d4225a61f12093ff316eae24bf3b8d01",
+  "newRuntime": "45a3205b5b5ca5a948ca2f74d8dca679b46359276c9157544ef4add8a09021ec",
+  "codeSha256": {
+    "src/mcp-client.js": "63342869d3730584a326181e297520551ec9dddd8b5cf3574541a073aa1d8757",
+    "test/mcp-client.test.js": "e5243126173c75d997cef63df8e516b0018dede056b5727330649ac75dad32ac",
+    "test/fixtures/mcp-stdio-server.js": "f954613af532d65f12497a9f07bfa06bcc60a549a045ba37c16f9bc8c6fe7f42"
+  },
+  "diagnosis": "Asynchronous Writable EPIPE from initialized notification lacked stream error listener; synchronous try/catch could not consume it.",
+  "attemptHistory": [
+    {
+      "phase": "initial-reproduction-fixture",
+      "pass": 0,
+      "fail": 1,
+      "reason": "stdin.destroy close event did not acknowledge initialize; timeout was fixture setup, not the EPIPE proof."
+    },
+    {
+      "phase": "corrected-owned-fd-reproduction-old-source",
+      "pass": 0,
+      "fail": 1,
+      "reason": "Actual write EPIPE at notify, matching frozen Linux Node20 failure."
+    },
+    {
+      "phase": "fixed-targeted-regressions",
+      "pass": 2,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "phase": "fixed-related-client-audit-proxy",
+      "tests": 72,
+      "pass": 72,
+      "fail": 0,
+      "skip": 0
+    }
+  ],
+  "behavior": "Consume asynchronous stdin errors and callbacks, stop the owned process group on fatal channel failure, reject at close after stderr drains, and reject writes after transport closure.",
+  "originalNode20FailureSeals": {
+    "stdout": "58a94ffb925233affe9f30abc63a219e03dbc0823b64d0385ab0f3d1f80bf354",
+    "stderr": "f439d92c64bf30d5d864a6d3fd4e5c5dea6bee1bd635dc89115b546131250e26",
+    "execution": "d925a65e25263d2c825df6c52fcf0f53ef512fa131376e22852508e4ab6f443d"
+  },
+  "reviewStatus": "pending-independent-review",
+  "originalCorpusRead": false,
+  "auditedTargetExecuted": false,
+  "trustedFixtureProcessesExecuted": true,
+  "liveJev": false,
+  "installationPerformed": false,
+  "accuracyComputed": false,
+  "scoresChanged": false,
+  "limits": "Existing whole enumeration timeout, stream output caps and residual setsid/OS sandbox limitations remain. Related tests include ordinary local/public-URL transport guards; no blanket no-network claim.",
+  "privateReceiptSha256": "3a1538c18e1d51fe5bdc53eb436e2618420adc0cb9bb5fc7d9c999c384b360d2",
+  "privateLogSha256": {
+    "old-source-regression.log": "053dee336cf036342f9a251a89611280f845c3d728bad4255f5e12c45f5ffbb0",
+    "old-source-regression-fd-close.log": "3af13314c5071a40e64e97ea4384850c64881a0ba7b56374adefbf5849b84766",
+    "fixed-source-regressions.log": "1fb4b50c3bdd95dad421b43cc8ca8de08a9aaacde3c937475ed264796344e673",
+    "focused-related.log": "6daf29973919d5a13fd4ba3f5ba45d208a0eff5ddd35657571c1678b86b8575f"
+  }
+}

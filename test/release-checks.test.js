@@ -5,7 +5,8 @@ const { verifyReleaseScan, verifyReleaseMetadata } = require('../scripts/verify-
 test('release refuses a mismatched tag or registry package before checking the archive', () => {
   const pkg = { name: 'pkgxray', version: '1.3.0' };
   const registry = { packages: [{ registryType: 'npm', identifier: 'pkgxray', version: '1.3.0' }] };
-  const release = { GITHUB_EVENT_NAME: 'release', GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: 'v1.3.0' };
+  const release = { GITHUB_EVENT_NAME: 'release', GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: 'v1.3.0',
+    GITHUB_REF: 'refs/tags/v1.3.0', GITHUB_REF_PROTECTED: 'true' };
   assert.doesNotThrow(() => verifyReleaseMetadata(pkg, registry, release));
   assert.doesNotThrow(() => verifyReleaseMetadata(pkg, registry));
   assert.throws(() => verifyReleaseMetadata(pkg, registry, { ...release, GITHUB_REF_NAME: 'v1.2.1' }), /tag/);

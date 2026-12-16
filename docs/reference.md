@@ -17,7 +17,7 @@ immutable commit, then run the published scanner:
 ```bash
 curl --fail --location --output pkgxray-onboarding.json \
   https://raw.githubusercontent.com/adamsjack711-ux/pkgxray/751ff97332650f983fdc39a013dfcec855a8b4de/examples/onboarding-malicious.json
-npx --yes pkgxray@1.5.2 --file ./pkgxray-onboarding.json --format markdown
+npx --yes pkgxray@1.5.3 --file ./pkgxray-onboarding.json --format markdown
 ```
 
 Expected exit code: **`2`** (`BLOCK`). The excerpt below is from the published
@@ -38,7 +38,7 @@ real package stole credentials.
 
 ```bash
 pkgxray guard npm:some-package@1.2.3 [--format json]   # vet a package before install
-pkgxray guard pypi:some-package@1.2.3                  # same, for a PyPI package (sdist staged + scanned)
+pkgxray guard pypi:some-package@1.2.3                  # PyPI source archive, or wheel fallback
 pkgxray mcp --package npm:some-mcp-server@1.4.2 npx some-mcp-server   # vet an MCP server; --recheck catches the rug-pull
 pkgxray audit package-lock.json [--deep-all]               # also: yarn.lock, pnpm-lock.yaml, package.json
 pkgxray audit requirements.txt [--deep]                # PyPI: also poetry.lock, Pipfile.lock, pyproject.toml
@@ -53,7 +53,8 @@ are checked, with ranges and other unresolved sources left at REVIEW. Guard outp
 lists completed, partial, disabled and failed checks so a passing verdict does not
 imply checks that never ran.
 PyPI scans cover source-distribution manifests, vulnerability metadata, and text-level
-injection checks; they do not provide full Python module behavioral analysis or wheel inspection.
+injection checks. Development wheel inspection is available with `--pypi-artifact wheel`;
+full Python module behavioral analysis remains unsupported. See [experimental scan surfaces](scan-surfaces.md).
 Python source adds an `unsupported-behavior` REVIEW finding. Behavioral coverage gaps
 cannot be muted or promoted with `allow-review`; a pinned artifact approval remains
 an explicit operator override. Archives containing links or special files are rejected.

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T07:18:51.108617+00:00",
+  "evidenceDirectoryDateBasis": "UTC",
+  "sourceRevision": "3f2af7b5197d5c7ae794091dae3b2affd0b80272",
+  "sourceClean": true,
+  "scannerBuildId": "0727a6f68ac812ab21f6ef750bb8fcedcedce058cfec25ef82336c652de404c0",
+  "packedBuildId": "0727a6f68ac812ab21f6ef750bb8fcedcedce058cfec25ef82336c652de404c0",
+  "archiveSha256": "65e2c304c0f4522a45f9dca8ab5fa746502dcb7a54803a954157699c01dae262",
+  "testResults": {
+    "total": 1601,
+    "passed": 1596,
+    "failed": 0,
+    "skipped": 5
+  },
+  "lintPassed": true,
+  "regressionGates": {
+    "calibrationCases": 88,
+    "correlatedAdversarialSyntheticCases": 180,
+    "formerlyInspectedHoldoutCases": 20,
+    "allPassed": true,
+    "independentHoldoutClaimed": false
+  },
+  "packedResults": {
+    "modules": 19,
+    "cliCases": 14,
+    "libraryCases": 2,
+    "mcpSurfaces": [
+      "skills",
+      "actions"
+    ],
+    "fullStaticReportAndAuthorizationPreserved": true,
+    "fileStagedEnvelopeMatched": true,
+    "publicEncodedAndDecodedMarkersAbsent": true,
+    "publicStagedPathAbsent": true,
+    "liveJevDenied": true
+  },
+  "logSha256": {
+    "full": "aac040d73e0f96e2741c2878f0bfb7dcb83430f5b8abc8cb0a3c4977f0193574",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "benchmark": "77218f6357829b64784a3ef2c56bf8990964cd5527307f6f265559698542f3f3",
+    "adversarial": "197d42a4ead170408502dd279b4e56c6944c9c4dce8ef1cbef7a16d948d4e91d",
+    "holdout": "067ca06480f5ea3f2d7580f1e39e5be6943cf5a6a962095d6eb7096a9f0234e2",
+    "packed": "9810d7da3305378e3f503926396a780d333305231db0686a57cd8f76536cb59b"
+  },
+  "packedReceiptSha256": "9810d7da3305378e3f503926396a780d333305231db0686a57cd8f76536cb59b",
+  "engineeringAssessment": {
+    "previousScorecard": "validation/rust-shell-source-followup-2026-11-30/scorecard.json",
+    "previousScorecardSha256": "a678b31d0eb45aeea22b9051f82d14354246bf2ec711a0a85ebee51170752e51",
+    "scoresUnchanged": true,
+    "reason": "Broader literal source-envelope metadata remains within existing partial behavior scope; synthetic regressions and repeated gates are not new accuracy evidence."
+  },
+  "boundaries": {
+    "decodedSourceReturned": false,
+    "generatedDecodedSourceSentToJev": false,
+    "stagedPathAccessedByRecognizer": false,
+    "physicalFileIdentityProven": false,
+    "targetCodeExecuted": false,
+    "liveJevRequests": 0,
+    "realSourceCorpusScanned": false,
+    "newOriginalArtifactsAcquired": 0,
+    "published": false
+  }
+}

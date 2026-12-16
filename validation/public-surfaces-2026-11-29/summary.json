@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "public-unlabelled-fixed-convenience-cohort",
+  "selectionCommittedBeforeScan": true,
+  "selectionRevision": "115b236948c147ba62396d145264a66c019ab90a",
+  "selectionSha256": "b023659d83ce1e0902d17f0bddd9dcc5a946049b925b339063588ea4801130a5",
+  "scannerSourceRevision": "115b236948c147ba62396d145264a66c019ab90a",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "nodeVersion": "v26.8.2",
+  "acquisitionPythonVersion": "3.15.0",
+  "startedAt": "2026-11-29T23:48:05.699Z",
+  "completedAt": "2026-11-29T23:48:06.796Z",
+  "labels": "All unlabelled controls; no benign or malicious ground truth asserted.",
+  "metrics": null,
+  "summary": {
+    "cases": 9,
+    "scanned": 9,
+    "planned": 0,
+    "errors": 0,
+    "notRun": 0,
+    "observedVerdicts": {
+      "safe": 0,
+      "review": 9,
+      "block": 0
+    },
+    "byDeclaredLabel": {
+      "unlabelled": {
+        "safe": 0,
+        "review": 9,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "benign": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      },
+      "malicious": {
+        "safe": 0,
+        "review": 0,
+        "block": 0,
+        "error": 0,
+        "not-run": 0
+      }
+    },
+    "metrics": null
+  },
+  "bySurface": {
+    "actions": {
+      "selected": 3,
+      "scanned": 3,
+      "errors": 0,
+      "notRun": 0,
+      "observedVerdicts": {
+        "review": 3
+      },
+      "sourceCollection": {
+        "complete": 0,
+        "incomplete": 3,
+        "scannedFiles": 29,
+        "skippedFiles": 7,
+        "reportedLimitationCount": 112
+      },
+      "findingOccurrences": {
+        "info:actions-local-source": 47,
+        "medium:actions-oidc-permission": 3,
+        "medium:actions-unpinned-reference": 71,
+        "medium:actions-write-permission": 10,
+        "medium:incomplete-source-scan": 3
+      },
+      "rowsWithFindingCategory": {
+        "info:actions-local-source": 3,
+        "medium:actions-oidc-permission": 3,
+        "medium:actions-unpinned-reference": 3,
+        "medium:actions-write-permission": 3,
+        "medium:incomplete-source-scan": 3
+      }
+    },
+    "skills": {
+      "selected": 3,
+      "scanned": 3,
+      "errors": 0,
+      "notRun": 0,
+      "observedVerdicts": {
+        "review": 3
+      },
+      "sourceCollection": {
+        "complete": 1,
+        "incomplete": 2,
+        "scannedFiles": 43,
+        "skippedFiles": 83,
+        "reportedLimitationCount": 83
+      },
+      "findingOccurrences": {
+        "info:missing-metadata": 6,
+        "medium:incomplete-source-scan": 2,
+        "medium:unsupported-behavior": 6
+      },
+      "rowsWithFindingCategory": {
+        "info:missing-metadata": 3,
+        "medium:incomplete-source-scan": 2,
+        "medium:unsupported-behavior": 3
+      }
+    },
+    "rust-go": {
+      "selected": 3,
+      "scanned": 3,
+      "errors": 0,
+      "notRun": 0,
+      "observedVerdicts": {
+        "review": 3
+      },
+      "sourceCollection": {
+        "complete": 3,
+        "incomplete": 0,
+        "scannedFiles": 129,
+        "skippedFiles": 0,
+        "reportedLimitationCount": 0
+      },
+      "findingOccurrences": {
+        "info:missing-metadata": 6,
+        "medium:incomplete-dependency-scan": 3,
+        "medium:unsupported-behavior": 3
+      },
+      "rowsWithFindingCategory": {
+        "info:missing-metadata": 3,
+        "medium:incomplete-dependency-scan": 3,
+        "medium:unsupported-behavior": 3
+      }
+    }
+  },
+  "acquisition": {
+    "selected": 9,
+    "acquired": 9,
+    "errors": 0,
+    "uniqueRepositories": 7,
+    "uniqueArchives": 7,
+    "snapshotFiles": 681,
+    "snapshotBytes": 26516977,
+    "bounds": {
+      "compressedBytes": 33554432,
+      "selectedMemberBytes": 33554432,
+      "captureBytes": 67108864,
+      "captureFiles": 1000,
+      "archiveEntries": 20000,
+      "downloadSeconds": 60,
+      "acquisitionSeconds": 90,
+      "concurrency": 2
+    },
+    "recipeSha256": "f10b6ad4417b388ca721743cfd6585fed3f3cbe1f87e73099d057bfeda3f691b",
+    "transport": "TLS codeload.github.com tar.gz URLs at exact connector-resolved public GitHub commit IDs; selected paths validated, links/special files refused and regular-file bytes copied; no tarfile.extract/extractall or target program invoked."
+  },
+  "identities": [
+    {
+      "id": "actions-checkout",
+      "surface": "actions",
+      "repository": "actions/checkout",
+      "revision": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "url": "https://github.com/actions/checkout/commit/11bd71901bbe5b1630ceea73d27597364c9af683",
+      "archiveUrl": "https://codeload.github.com/actions/checkout/tar.gz/11bd71901bbe5b1630ceea73d27597364c9af683",
+      "archiveSha256": "d208694f0c6bafcc85c43bf998637d17c10ff2a09d807325ed8f31a1d86e299d",
+      "archiveBytes": 424625,
+      "captureSelector": ".",
+      "captureFiles": 102,
+      "captureBytes": 1888321,
+      "sourceSha256": "a135deb8a46ec00b62edefdb4265f78636f8ca45e17f7f42509cdb849d5e86ad"
+    },
+    {
+      "id": "actions-setup-node",
+      "surface": "actions",
+      "repository": "actions/setup-node",
+      "revision": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "url": "https://github.com/actions/setup-node/commit/49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "archiveUrl": "https://codeload.github.com/actions/setup-node/tar.gz/49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "archiveSha256": "8897425776cbef7ddfca2275e536ecc0c26b313161de2235c5aa9fda8ce961fc",
+      "archiveBytes": 1902516,
+      "captureSelector": ".",
+      "captureFiles": 165,
+      "captureBytes": 8884588,
+      "sourceSha256": "ee5ffb7e4d08004f499c0ecf86dc9e567f365b893b719067bae9462a5f238e75"
+    },
+    {
+      "id": "actions-cache",
+      "surface": "actions",
+      "repository": "actions/cache",
+      "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
+      "url": "https://github.com/actions/cache/commit/5a3ec84eff668545956fd18022155c47e93e2684",
+      "archiveUrl": "https://codeload.github.com/actions/cache/tar.gz/5a3ec84eff668545956fd18022155c47e93e2684",
+      "archiveSha256": "4e2bd20486651fdbe4021d83068ed3c7b6b08c1e3d46e96de84dd930df297a51",
+      "archiveBytes": 2180062,
+      "captureSelector": ".",
+      "captureFiles": 137,
+      "captureBytes": 12684608,
+      "sourceSha256": "78e4b6625b65fe2cab56082a93a91f498f625252fd5a10f75a5134e80a26e41a"
+    },
+    {
+      "id": "skills-pdf",
+      "surface": "skills",
+      "repository": "anthropics/skills",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "url": "https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "archiveUrl": "https://codeload.github.com/anthropics/skills/tar.gz/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "archiveSha256": "287d5d39770a929db26f35fd13833b53f1ac3db58b96c76602b3487f8f573e19",
+      "archiveBytes": 4152169,
+      "captureSelector": "skills/pdf",
+      "captureFiles": 12,
+      "captureBytes": 68603,
+      "sourceSha256": "7313ca8db9075af059f241ecb4d9f1bfc56485417ebece339cced1bd41e931c1"
+    },
+    {
+      "id": "skills-docx",
+      "surface": "skills",
+      "repository": "anthropics/skills",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "url": "https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "archiveUrl": "https://codeload.github.com/anthropics/skills/tar.gz/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "archiveSha256": "287d5d39770a929db26f35fd13833b53f1ac3db58b96c76602b3487f8f573e19",
+      "archiveBytes": 4152169,
+      "captureSelector": "skills/docx",
+      "captureFiles": 61,
+      "captureBytes": 1166158,
+      "sourceSha256": "da4b107cc7b7abbc7ea34e99bc4c2721e9dc7702fae1fd7f5e26f759388402d7"
+    },
+    {
+      "id": "skills-xlsx",
+      "surface": "skills",
+      "repository": "anthropics/skills",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "url": "https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "archiveUrl": "https://codeload.github.com/anthropics/skills/tar.gz/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "archiveSha256": "287d5d39770a929db26f35fd13833b53f1ac3db58b96c76602b3487f8f573e19",
+      "archiveBytes": 4152169,
+      "captureSelector": "skills/xlsx",
+      "captureFiles": 53,
+      "captureBytes": 1164621,
+      "sourceSha256": "f3dbb91209a3082e4179ee18c30e0e068b71159a358369bf28147dc084387b94"
+    },
+    {
+      "id": "go-chi",
+      "surface": "rust-go",
+      "repository": "go-chi/chi",
+      "revision": "71307f9b7e4e9527638bc951c42b782cd1560331",
+      "url": "https://github.com/go-chi/chi/commit/71307f9b7e4e9527638bc951c42b782cd1560331",
+      "archiveUrl": "https://codeload.github.com/go-chi/chi/tar.gz/71307f9b7e4e9527638bc951c42b782cd1560331",
+      "archiveSha256": "dfbe62775dd6208bc8a54bbc17bed6becd127d624d329a9c56517770f499d6a6",
+      "archiveBytes": 87051,
+      "captureSelector": ".",
+      "captureFiles": 94,
+      "captureBytes": 343654,
+      "sourceSha256": "100714768047fed50fa60ececeaa7530e38444e56e81ed9b2494c05263474e06"
+    },
+    {
+      "id": "go-mux",
+      "surface": "rust-go",
+      "repository": "gorilla/mux",
+      "revision": "b4617d0b9670ad14039b2739167fd35a60f557c5",
+      "url": "https://github.com/gorilla/mux/commit/b4617d0b9670ad14039b2739167fd35a60f557c5",
+      "archiveUrl": "https://codeload.github.com/gorilla/mux/tar.gz/b4617d0b9670ad14039b2739167fd35a60f557c5",
+      "archiveSha256": "250aef39862b44cbd82e219a474195c8681dad842dbeb599be9a482a65b3db1a",
+      "archiveBytes": 47072,
+      "captureSelector": ".",
+      "captureFiles": 26,
+      "captureBytes": 238180,
+      "sourceSha256": "4605e1e900846e407c09c60643342943ff14d1b03212582dd1888599c12185f9"
+    },
+    {
+      "id": "go-uuid",
+      "surface": "rust-go",
+      "repository": "google/uuid",
+      "revision": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "url": "https://github.com/google/uuid/commit/0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "archiveUrl": "https://codeload.github.com/google/uuid/tar.gz/0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "archiveSha256": "595d6a4236593d6789df89c6c10f7cad2b3d4e154e00a78588469c1b7e6d196c",
+      "archiveBytes": 20896,
+      "captureSelector": ".",
+      "captureFiles": 31,
+      "captureBytes": 78244,
+      "sourceSha256": "f35fe9d67c1bb8646e2917906fff8b8a1cdd49bdbfa872df9fff05a77df43dd5"
+    }
+  ],
+  "boundaries": {
+    "acquisitionNetworkRequested": true,
+    "scanNetworkRequested": false,
+    "vulnerabilityEnrichmentRequested": false,
+    "artifactVerificationRequested": false,
+    "jevRequested": false,
+    "packageCodeExecuted": false,
+    "sourceContentReturned": false,
+    "publishedSourcePayloads": false
+  },
+  "scannerTimeoutMs": 60000,
+  "scannerOverallBudgetMs": 600000,
+  "privateArtifactDigests": {
+    "acquire.py": {
+      "sha256": "f10b6ad4417b388ca721743cfd6585fed3f3cbe1f87e73099d057bfeda3f691b",
+      "bytes": 6150
+    },
+    "acquisition.json": {
+      "sha256": "4bed302d3549ffbc94cec7d7afe72e662de319d8249120e297092d10eab031fb",
+      "bytes": 4800
+    },
+    "manifest-unpinned.json": {
+      "sha256": "81d57e51c8a9af9d3b046531f82ef3eaa8f2b554123957952bfa165d372fb8b9",
+      "bytes": 3309
+    },
+    "initial-plan.json": {
+      "sha256": "edb758ee13c950da991207ed6c0c7d37f4f9e5dd4de3c613671f5018459872e5",
+      "bytes": 6803
+    },
+    "manifest-pinned.json": {
+      "sha256": "dcc3ca93e3e6facc9b21a2016c2dcce6698d537f78fc10376946833dfce90195",
+      "bytes": 4119
+    },
+    "pinned-plan.json": {
+      "sha256": "b80d9259a915884948b7c719030dffa0e8297d51237063790c13252f6d4f5ae6",
+      "bytes": 7361
+    },
+    "scan-results.json": {
+      "sha256": "1650ba958276effd59c25e34b31669a141cfd5ada2f61e088d36828048c616bc",
+      "bytes": 12255
+    }
+  },
+  "runnerSha256": "620f5642d6b827a44bab24c05d5ec6e0a17e468396c2d370d4fbbf7e4ae659c9",
+  "limitations": [
+    "Convenience historical release selections are not current popularity ranking or representative independent samples.",
+    "Three skill captures share one repository and revision and are correlated.",
+    "No malicious labelled examples or accuracy/FPR/recall metrics.",
+    "Collection-complete is confined to declared scanner source scope and does not establish full behavior coverage.",
+    "Actions local sources and YAML subset, Skills external/reference execution and Go native/graph/artifact semantics remain incomplete.",
+    "All scanner work used existing mandatory holds with no detector or threshold tuning.",
+    "Private raw receipts and snapshots remain outside repository; only aggregate findings and public input identities are published."
+  ]
+}

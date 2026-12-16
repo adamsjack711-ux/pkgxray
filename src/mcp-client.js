@@ -41,6 +41,11 @@ const CLIENT_INFO = {
 // than any realistic JSON-RPC frame or tool manifest.
 const MAX_OUTPUT_BYTES = 4 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 15_000;
+// After the server exits, wait this long for its pipes to close (so stderr is
+// drained into the error) before failing pending requests anyway. A grandchild
+// that inherited stdio can hold the pipes open indefinitely, so `close` alone
+// would turn an early exit into a full-timeout hang.
+const EXIT_DRAIN_GRACE_MS = 250;
 // A manifest with more pages than this is not a manifest, it's a tarpit.
 const MAX_LIST_PAGES = 50;
 
@@ -320,6 +325,8 @@ async function enumerateStdio(command, args, options = {}) {
   const pending = new Map(); // id -> {resolve, reject}
   let nextId = 1;
   let escalateTimer = null;
+  let stdinFailure = null;
+  let transportClosed = false;
   let exited = child.exitCode !== null || child.signalCode !== null;
   child.once("exit", () => {
     exited = true;
@@ -408,8 +415,23 @@ async function enumerateStdio(command, args, options = {}) {
     killChild();
   };
 
+  const closedTransportError = () => rpcError(
+    `server exited before enumeration completed${stdinFailure ? ` — stdin: ${stdinFailure.message}` : ""}${stderrTail ? ` — stderr: ${stderrTail.trim().slice(0, 300)}` : ""}`,
+    "transport"
+  );
+  const failStdin = (error) => {
+    if (settled || stdinFailure) return;
+    stdinFailure = error;
+    // A broken write channel cannot finish the handshake. Stop the owned
+    // group, then let close drain stderr before rejecting pending requests.
+    signalGroup("SIGKILL");
+  };
+
   child.stdout.setEncoding("utf8");
   child.stderr.setEncoding("utf8");
+  // Write callbacks alone do not consume a Writable's asynchronous error event.
+  // Keep this listener through teardown, including late errors after settle.
+  child.stdin.on("error", failStdin);
 
   child.stdout.on("data", (chunk) => {
     stdoutBytes += Buffer.byteLength(chunk);
@@ -420,6 +442,7 @@ async function enumerateStdio(command, args, options = {}) {
       finish();
       return;
     }
+    if (stdinFailure) return; // Drain bounded output; failed framing cannot succeed.
     lineBuffer += chunk;
     let newline;
     while ((newline = lineBuffer.indexOf("\n")) !== -1) {
@@ -462,39 +485,44 @@ async function enumerateStdio(command, args, options = {}) {
         : "";
     failAll(rpcError(`failed to spawn server: ${error.message}${hint}`, "spawn"));
   });
+  let exitDrainTimer = null;
+  const failClosedTransport = () => {
+    transportClosed = true;
+    if (exitDrainTimer) { clearTimeout(exitDrainTimer); exitDrainTimer = null; }
+    if (!settled) failAll(closedTransportError());
+  };
   child.on("exit", () => {
-    if (!settled) {
-      failAll(
-        rpcError(
-          `server exited before enumeration completed${stderrTail ? ` — stderr: ${stderrTail.trim().slice(0, 300)}` : ""}`,
-          "transport"
-        )
-      );
-    }
+    if (settled || transportClosed || exitDrainTimer) return;
+    exitDrainTimer = setTimeout(failClosedTransport, EXIT_DRAIN_GRACE_MS);
   });
+  child.on("close", failClosedTransport);
 
   const request = (message) =>
     new Promise((resolve, reject) => {
+      if (transportClosed) { reject(closedTransportError()); return; }
       pending.set(message.id, { resolve, reject });
-      child.stdin.write(`${JSON.stringify(message)}\n`, (error) => {
-        if (error && pending.has(message.id)) {
-          pending.delete(message.id);
-          reject(rpcError(`failed to write to server stdin: ${error.message}`, "transport"));
-        }
-      });
+      if (stdinFailure) return; // The close handler will reject with stderr.
+      try {
+        child.stdin.write(`${JSON.stringify(message)}\n`, (error) => { if (error) failStdin(error); });
+      } catch (error) { failStdin(error); }
     });
 
-  const notify = (message) => {
+  const notify = (message) => new Promise((resolve, reject) => {
+    if (transportClosed) { reject(closedTransportError()); return; }
+    const token = Symbol("notification-write");
+    pending.set(token, { resolve, reject });
+    if (stdinFailure) return;
     try {
-      child.stdin.write(`${JSON.stringify(message)}\n`);
-    } catch {
-      /* exit handler reports the real failure */
-    }
-  };
+      child.stdin.write(`${JSON.stringify(message)}\n`, (error) => {
+        if (error) failStdin(error);
+        else if (pending.delete(token)) resolve();
+      });
+    } catch (error) { failStdin(error); }
+  });
 
   const enumeration = (async () => {
     const initResult = await request(initializeRequest(nextId++));
-    notify(INITIALIZED_NOTIFICATION);
+    await notify(INITIALIZED_NOTIFICATION);
 
     const tools = [];
     const names = new Set(), cursors = new Set();
@@ -532,12 +560,26 @@ async function enumerateStdio(command, args, options = {}) {
     return await Promise.race([enumeration, timeout]);
   } finally {
     clearTimeout(timeoutHandle);
+    if (exitDrainTimer) { clearTimeout(exitDrainTimer); exitDrainTimer = null; }
     settled = true;
+    transportClosed = true;
+    // Release a pending handshake even when the wall-clock timeout won the
+    // race, so no continuation can issue another request during teardown.
+    failAll(closedTransportError());
     // Await the kill on every exit path (success, rpc failure, TIMEOUT). The
     // old code fire-and-forgot an unref'd SIGKILL timer, so on the timeout path
     // the process could exit before SIGKILL was delivered and leak the child.
-    await killChildAndWait();
-    launch.cleanup();
+    try {
+      await killChildAndWait();
+    } finally {
+      // Reaping the leader does not close pipes inherited by an escaped
+      // descendant. These are our stream handles: close them after the bounded
+      // stderr drain/kill wait, without claiming to contain or reap an escapee.
+      child.stdin.destroy();
+      child.stdout.destroy();
+      child.stderr.destroy();
+      launch.cleanup();
+    }
   }
 }
 

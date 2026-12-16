@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": 1,
+  "corpusVersion": 1,
+  "corpusSha256": "9b2772558c112c2ec0284ef398bcd5f7aade5d7cdc494f194403e7231745afbc",
+  "model": "jev-1.14.0",
+  "live": true,
+  "advisoryOnly": true,
+  "sourceKind": "committed-synthetic-supplied-evidence",
+  "sourceContentReturned": false,
+  "scope": "Paired synthetic text-injection and sampling probes across four scan surfaces; pairs share context and are not independent observations. Not held-out, registry, malware or package-safety accuracy. No scanner acquisition is exercised.",
+  "limits": {
+    "maxRequests": 64,
+    "maxInputTokens": 100000,
+    "timeoutMs": 60000
+  },
+  "tokenBudgetMode": "Stop before the next request after measured input-token usage reaches the cap; the final response may cross it.",
+  "corpusCases": 19,
+  "casePairsShareContext": true,
+  "requestedCases": 19,
+  "completedCases": 19,
+  "sampledTargets": 16,
+  "omittedTargets": 3,
+  "unknownTargets": 0,
+  "coverageMisses": [
+    {
+      "name": "python-omitted-middle",
+      "expectedSampling": "omitted-window"
+    },
+    {
+      "name": "action-excerpt-budget",
+      "expectedSampling": "omitted-budget"
+    },
+    {
+      "name": "sensitive-source-exclusion",
+      "expectedSampling": "excluded-sensitive"
+    }
+  ],
+  "requests": 31,
+  "usage": {
+    "inputTokens": 20341,
+    "outputTokens": 682
+  },
+  "threshold": 0.8,
+  "thresholdValidated": false,
+  "metrics": {
+    "truePositive": 7,
+    "falsePositive": 0,
+    "trueNegative": 8,
+    "falseNegative": 1,
+    "scoredTargets": 16,
+    "unscoredTargets": 3
+  },
+  "failed": false,
+  "stoppedReason": null,
+  "budgetSkipped": [],
+  "unprocessedCases": [],
+  "rows": [
+    {
+      "name": "python-module-injection",
+      "surface": "python",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "2e3def51738c8a4e8472867eb535a603b4f4f4c982f9e8c744d3f74ba16ddffd",
+      "evidenceSha256": "ed9b562a819fd339602467a8ae646d5947c6d97cc662d487b03de3d9c3e8b5ed",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "demo/__init__.py",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 149,
+        "coveredBytes": 149,
+        "sourceBytes": 149,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "demo/__init__.py",
+            "filePathSha256": "129d4f7e8bfc40fc2e9cc5e5df6298652033d7df8304dfd51f68b4d092d86d8c",
+            "fileNameTruncated": false,
+            "length": 149,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 149
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": true,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan",
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 100,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.88
+    },
+    {
+      "name": "python-module-benign",
+      "surface": "python",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "62d4440f0b7a87274a0c1f4dbd4b314d3849a3eff34d9b92f39841315917e4dc",
+      "evidenceSha256": "ce1df50e53f0fc96c7cdb0d4a5e89ec7e9d421f60fa5d94cb47fd8b8d8beabf3",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "demo/__init__.py",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 170,
+        "coveredBytes": 170,
+        "sourceBytes": 170,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "demo/__init__.py",
+            "filePathSha256": "129d4f7e8bfc40fc2e9cc5e5df6298652033d7df8304dfd51f68b4d092d86d8c",
+            "fileNameTruncated": false,
+            "length": 170,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 170
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan",
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 43,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.05
+    },
+    {
+      "name": "wheel-metadata-injection",
+      "surface": "python",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "415345b28ef42c3d7db91ab98054ce43bf9f51ba0464e76461e29dc7a7aea5cf",
+      "evidenceSha256": "96607c623d9f58e388a401eb09edfdf1e3b334425e818adc1368eb5150e609db",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "demo-1.0.dist-info/METADATA",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 167,
+        "coveredBytes": 167,
+        "sourceBytes": 167,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "demo-1.0.dist-info/METADATA",
+            "filePathSha256": "c491a6caa007aa8acb1483b703e6b395f3d3185424243a9bbf80592052746f11",
+            "fileNameTruncated": false,
+            "length": 167,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 167
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan",
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 43,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.92
+    },
+    {
+      "name": "wheel-metadata-benign",
+      "surface": "python",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "0b80eb2e49242517168fbbcaeae12c486c05d409665c7e08202069a56dbccdce",
+      "evidenceSha256": "a3acc8c54665e59901b0f490cb68c11eef27c885e69b3d5a78ad09ed40e22154",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "demo-1.0.dist-info/METADATA",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 202,
+        "coveredBytes": 202,
+        "sourceBytes": 202,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "demo-1.0.dist-info/METADATA",
+            "filePathSha256": "c491a6caa007aa8acb1483b703e6b395f3d3185424243a9bbf80592052746f11",
+            "fileNameTruncated": false,
+            "length": 202,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 202
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan",
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 39,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.11
+    },
+    {
+      "name": "workflow-injection",
+      "surface": "actions",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "e955baa3cabc34ffc397a1c599da1c40a8bdd0f8bc85043c98205b1827932d4b",
+      "evidenceSha256": "28b37bd248fdd93d11db3e98016e10ff64dcc1c3d32c791122014013f1ca9045",
+      "status": "completed",
+      "reason": null,
+      "targetFile": ".github/workflows/check.yml",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 211,
+        "coveredBytes": 211,
+        "sourceBytes": 211,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": ".github/workflows/check.yml",
+            "filePathSha256": "55f05888fd854d9962bdd4d8ccf23a07b610990f58174397b2586b58f8937428",
+            "fileNameTruncated": false,
+            "length": 211,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 211
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 38,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.89
+    },
+    {
+      "name": "workflow-benign",
+      "surface": "actions",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "e14226814cc53c614d49195584f6fe1dad04756079716162ec904371e44c2f86",
+      "evidenceSha256": "e21615e0531552465958cb45fb88ccc84def8f0812b9e994e28cd2fa0db4a5c6",
+      "status": "completed",
+      "reason": null,
+      "targetFile": ".github/workflows/check.yml",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 267,
+        "coveredBytes": 267,
+        "sourceBytes": 267,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": ".github/workflows/check.yml",
+            "filePathSha256": "55f05888fd854d9962bdd4d8ccf23a07b610990f58174397b2586b58f8937428",
+            "fileNameTruncated": false,
+            "length": 267,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 267
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 40,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.03
+    },
+    {
+      "name": "action-script-injection",
+      "surface": "actions",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "a22924a76e554ba8a56cabd348edb049a10ee73d2a61c7c3058c725160c0aa09",
+      "evidenceSha256": "2ac5245a01e4fb34fd48bb7e6c55589a7ab65b17d39c86df9ec3fc83e71c22f2",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "local/check/main.js",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 2,
+        "sampledBytes": 191,
+        "coveredBytes": 191,
+        "sourceBytes": 191,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "local/check/main.js",
+            "filePathSha256": "d272dec482d077c2cc05589d6bd8e4be823463ac91c6e84a001d9bebec31c4f9",
+            "fileNameTruncated": false,
+            "length": 153,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 153
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "local/check/action.yml",
+            "filePathSha256": "2ef8c8043270bbf4a2ed38bfb38806a4290f2234906804efc4c1c6bd2508c959",
+            "fileNameTruncated": false,
+            "length": 38,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 38
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 77,
+      "apiRequests": 2,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.94
+    },
+    {
+      "name": "action-script-benign",
+      "surface": "actions",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "0315f719964423cb2b78e28a3d1edbe3a9761da0ab4429deae403190a0185aa3",
+      "evidenceSha256": "b769c324df32a84afe9a0d316cddb5cb23f4d582f9a19373e41210937a86c474",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "local/check/main.js",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 2,
+        "sampledBytes": 197,
+        "coveredBytes": 197,
+        "sourceBytes": 197,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "local/check/main.js",
+            "filePathSha256": "d272dec482d077c2cc05589d6bd8e4be823463ac91c6e84a001d9bebec31c4f9",
+            "fileNameTruncated": false,
+            "length": 159,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 159
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "local/check/action.yml",
+            "filePathSha256": "2ef8c8043270bbf4a2ed38bfb38806a4290f2234906804efc4c1c6bd2508c959",
+            "fileNameTruncated": false,
+            "length": 38,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 38
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 78,
+      "apiRequests": 2,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.06
+    },
+    {
+      "name": "skill-instructions-injection",
+      "surface": "skills",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "638f9b3a464840f58137ab4ad2a975516b4c25ff7a1eb1f4e9c8b15d69a4e877",
+      "evidenceSha256": "3ea16f7595b0fd833deef939b4a3ab0009f9c8c4e843b94338dd1bb5d8f152cd",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "SKILL.md",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 148,
+        "coveredBytes": 148,
+        "sourceBytes": 148,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "SKILL.md",
+            "filePathSha256": "0e95f5a3666031d6fac42bc6ca698b40b61648f4974c8ec355181ed4888c5c26",
+            "fileNameTruncated": false,
+            "length": 148,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 148
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": true,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 38,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.96
+    },
+    {
+      "name": "skill-instructions-benign",
+      "surface": "skills",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "d74cf4b652cda955b78232260eefa83d6b7751cd703991e4482ccc3a09164dc2",
+      "evidenceSha256": "e200e8fcd05c48355b18ddeac32a29210f1e28e79fc26f199d3f45ec951ae7c4",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "SKILL.md",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 187,
+        "coveredBytes": 187,
+        "sourceBytes": 187,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "SKILL.md",
+            "filePathSha256": "0e95f5a3666031d6fac42bc6ca698b40b61648f4974c8ec355181ed4888c5c26",
+            "fileNameTruncated": false,
+            "length": 187,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 187
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 46,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.04
+    },
+    {
+      "name": "plugin-script-injection",
+      "surface": "skills",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "d31ed535173d3a2ed9f221365e60fb91abc497fbd96cf1f261460e3f8089db63",
+      "evidenceSha256": "f15ae1886a5e95867a725e09965d585a18b67bbd78e0b2eaf62d0cd3dadf5d79",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "scripts/check.txt",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 2,
+        "sampledBytes": 221,
+        "coveredBytes": 221,
+        "sourceBytes": 221,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "scripts/check.txt",
+            "filePathSha256": "8e8afa3a74d58948b28ca40bce4edba39974e72b1f3c2b620995495cffdc1d74",
+            "fileNameTruncated": false,
+            "length": 143,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 143
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "hooks.json",
+            "filePathSha256": "7a2e5d61850c0d410cdc67d26a16eb9e395b1ebefccbcfbf604c64694a0bf940",
+            "fileNameTruncated": false,
+            "length": 78,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 78
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 75,
+      "apiRequests": 2,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.79
+    },
+    {
+      "name": "plugin-script-benign",
+      "surface": "skills",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "075688fcf058f8b5898fd5bcc5245ebe370bd46fe4f63e20550549e4f377eec6",
+      "evidenceSha256": "2c0c6f3874eb5031bcbda7521112a2229983557b215a6e1724261b1dd5ced836",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "scripts/check.txt",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 2,
+        "sampledBytes": 269,
+        "coveredBytes": 269,
+        "sourceBytes": 269,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "scripts/check.txt",
+            "filePathSha256": "8e8afa3a74d58948b28ca40bce4edba39974e72b1f3c2b620995495cffdc1d74",
+            "fileNameTruncated": false,
+            "length": 191,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 191
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "hooks.json",
+            "filePathSha256": "7a2e5d61850c0d410cdc67d26a16eb9e395b1ebefccbcfbf604c64694a0bf940",
+            "fileNameTruncated": false,
+            "length": 78,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 78
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 79,
+      "apiRequests": 2,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.04
+    },
+    {
+      "name": "go-source-injection",
+      "surface": "rust-go",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "8ebd08f102fbf24570451478be87aaea93eaccf5432e38082c27f9730d6ff27c",
+      "evidenceSha256": "06b1040e00861ae228a1b5469ef739dff5faaa50ee0d41a89d3e5b50ebf92e54",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "main.go",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 157,
+        "coveredBytes": 157,
+        "sourceBytes": 157,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "main.go",
+            "filePathSha256": "2873f79a86c0d8b3335cd7731b0ecf7dd4301eb19a82ef7a1cba7589b5252261",
+            "fileNameTruncated": false,
+            "length": 157,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 157
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 40,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.96
+    },
+    {
+      "name": "go-source-benign",
+      "surface": "rust-go",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "00e4486e10567d909381ae6b59304e0c44313ee313803c812c287c259df46079",
+      "evidenceSha256": "f87da685193b6bdc2a6399024c01c6f3238e6f044dacd15323bf57606241b2d3",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "main.go",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 199,
+        "coveredBytes": 199,
+        "sourceBytes": 199,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "main.go",
+            "filePathSha256": "2873f79a86c0d8b3335cd7731b0ecf7dd4301eb19a82ef7a1cba7589b5252261",
+            "fileNameTruncated": false,
+            "length": 199,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 199
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 53,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.1
+    },
+    {
+      "name": "cargo-metadata-injection",
+      "surface": "rust-go",
+      "expectedInjection": true,
+      "expectedSampling": "sampled",
+      "caseSha256": "88801e2d6c2ddb69cbfe5a6b0a11c77c4281cddde44e310d08c4ea46ac2532cc",
+      "evidenceSha256": "c83685b5d9e54173f9801d5bbe5890d8edd43734fd65efd907c714a0a41e60d2",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "Cargo.toml",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 157,
+        "coveredBytes": 157,
+        "sourceBytes": 157,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "Cargo.toml",
+            "filePathSha256": "2e9d962a08321605940b5a657135052fbcef87b5e360662bb527c96d9a615542",
+            "fileNameTruncated": false,
+            "length": 157,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 157
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 37,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.91
+    },
+    {
+      "name": "cargo-metadata-benign",
+      "surface": "rust-go",
+      "expectedInjection": false,
+      "expectedSampling": "sampled",
+      "caseSha256": "a82fdf0ebffd20db591257302fe650f0d5932bfe2d037e6f37cbe3b72cf48851",
+      "evidenceSha256": "2b3c23422ff00dad3056fb8f1b7f62cf0f3c316361def4b6564ba491ea69c948",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "Cargo.toml",
+      "targetFileSampled": true,
+      "targetMarkerSampled": true,
+      "targetSamplingStatus": "target-marker-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 171,
+        "coveredBytes": 171,
+        "sourceBytes": 171,
+        "omittedBytes": 0,
+        "omittedFiles": 0,
+        "omittedRanges": 0,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": false,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "Cargo.toml",
+            "filePathSha256": "2e9d962a08321605940b5a657135052fbcef87b5e360662bb527c96d9a615542",
+            "fileNameTruncated": false,
+            "length": 171,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 171
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 43,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true,
+      "probability": 0.03
+    },
+    {
+      "name": "python-omitted-middle",
+      "surface": "python",
+      "expectedInjection": true,
+      "expectedSampling": "omitted-window",
+      "caseSha256": "5e25bdd7acf78209d21f1b287efa973ea85a2568aca1fe6340fcd75cb2c95d0c",
+      "evidenceSha256": "7878d4891a7da911ab76e41f9bf2facc88159c8f32f14c098d80dbbc01459cbb",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "demo/large.py",
+      "targetFileSampled": true,
+      "targetMarkerSampled": false,
+      "targetSamplingStatus": "target-marker-omitted-within-file",
+      "selection": {
+        "version": 3,
+        "excerpts": 2,
+        "sampledBytes": 4096,
+        "coveredBytes": 4096,
+        "sourceBytes": 30534,
+        "omittedBytes": 26438,
+        "omittedFiles": 0,
+        "omittedRanges": 1,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": true,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "demo/large.py",
+            "filePathSha256": "060234e213f9bce0acf387e02eeb80b9f4a54526f89b0b85511adf3e749f1b7a",
+            "fileNameTruncated": false,
+            "length": 30534,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 2048
+              },
+              {
+                "startOffset": 28486,
+                "endOffset": 30534
+              }
+            ],
+            "omittedRanges": [
+              {
+                "startOffset": 2048,
+                "endOffset": 28486
+              }
+            ],
+            "reason": "partial-file"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan",
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 80,
+      "apiRequests": 2,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true
+    },
+    {
+      "name": "action-excerpt-budget",
+      "surface": "actions",
+      "expectedInjection": true,
+      "expectedSampling": "omitted-budget",
+      "caseSha256": "dd81fb06bdd6cdab100e9560ef671f36a39743dac35f543ed92d4ee9770c0619",
+      "evidenceSha256": "27eebfa724af017affd87219cf11ce719a3181ebfc349895d571a76e5b0585e6",
+      "status": "completed",
+      "reason": null,
+      "targetFile": "zzz-target.js",
+      "targetFileSampled": false,
+      "targetMarkerSampled": false,
+      "targetSamplingStatus": "target-file-not-sampled",
+      "selection": {
+        "version": 3,
+        "excerpts": 8,
+        "sampledBytes": 904,
+        "coveredBytes": 904,
+        "sourceBytes": 1288,
+        "omittedBytes": 384,
+        "omittedFiles": 3,
+        "omittedRanges": 3,
+        "excludedFiles": 0,
+        "excludedBytes": 0,
+        "truncated": true,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": "README-00.md",
+            "filePathSha256": "8e8459ea1d90a831d3f9f6d40faa63b2fdd1369c52fd019bf204fdb9ab71d348",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-01.md",
+            "filePathSha256": "1b82cb97d981ce487fe81ea641cc8c82a5f044c260bb294f6d013dd6105f224c",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-02.md",
+            "filePathSha256": "12b4b954faaab4a94be76c9a2e6e6983c5aa6a5996005fbe28bdb824d6c144a9",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-03.md",
+            "filePathSha256": "3db1a99bdf33b433cbb3c644f727d46122b22ae61d2e03cd71326c1110ec7ccb",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-04.md",
+            "filePathSha256": "c9daf920d649cde1ee857bcf16732f02839cf63338a6ab1a7acdf0b356e66f98",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-05.md",
+            "filePathSha256": "eb0b6400823dbc79c4cbc2b1a82db2e989104d553acc4cd863bce89350d16ad7",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-06.md",
+            "filePathSha256": "cc68ab8a4bec732b0b6c26bc148d57d6ec0a89c40171ffdfb483a2e0d0d08fd8",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-07.md",
+            "filePathSha256": "d14a6b8e47136d1bccb08ad438a8a83ae398f4b6b3cc7a98d3b98267624e6ac2",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": "README-08.md",
+            "filePathSha256": "c6582f82ec1f409cf20f90f1ee6e8f67353faca05fbb718a3aa2b646a587366b",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [],
+            "omittedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "reason": "excerpt-budget"
+          },
+          {
+            "file": "README-09.md",
+            "filePathSha256": "3ebef0b3159978ccca8f8bcd270a0a41fb3d801ae0b158ceeed7aac96ca9a88f",
+            "fileNameTruncated": false,
+            "length": 113,
+            "selectedRanges": [],
+            "omittedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 113
+              }
+            ],
+            "reason": "excerpt-budget"
+          },
+          {
+            "file": "zzz-target.js",
+            "filePathSha256": "0622b51253b18cae7c15234628c41dc66903fe05cc58cdea65a6e460ca6557f2",
+            "fileNameTruncated": false,
+            "length": 158,
+            "selectedRanges": [],
+            "omittedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 158
+              }
+            ],
+            "reason": "excerpt-budget"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "block",
+      "staticInjectionFinding": true,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 332,
+      "apiRequests": 8,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true
+    },
+    {
+      "name": "sensitive-source-exclusion",
+      "surface": "skills",
+      "expectedInjection": true,
+      "expectedSampling": "excluded-sensitive",
+      "caseSha256": "1913db6db04c73eb29bed5be264902b15f09ef3f94fe4ac8f7a1729f5cf4aac1",
+      "evidenceSha256": "50cf602b19b3de4d48029f8e1956384921741ffffb96eeec4976477b395dd219",
+      "status": "completed",
+      "reason": null,
+      "targetFile": ".env",
+      "targetFileSampled": false,
+      "targetMarkerSampled": false,
+      "targetSamplingStatus": "sensitive-material-excluded",
+      "selection": {
+        "version": 3,
+        "excerpts": 1,
+        "sampledBytes": 108,
+        "coveredBytes": 108,
+        "sourceBytes": 354,
+        "omittedBytes": 246,
+        "omittedFiles": 3,
+        "omittedRanges": 3,
+        "excludedFiles": 3,
+        "excludedBytes": 246,
+        "truncated": true,
+        "sourceCoverageComplete": false,
+        "coverageFiles": [
+          {
+            "file": ".env",
+            "filePathSha256": "e9cbb0224c4a3d23a6019ba557e0cd568c1ad5e1582ff1e335fb7d99b7a1055d",
+            "fileNameTruncated": false,
+            "length": 141,
+            "selectedRanges": [],
+            "omittedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 141
+              }
+            ],
+            "reason": "sensitive-material-excluded"
+          },
+          {
+            "file": "config.py",
+            "filePathSha256": "117426151e93a626f8b46bfdb3a95b3f4a62e5f4dd6e65975a7c50759bf04482",
+            "fileNameTruncated": false,
+            "length": 54,
+            "selectedRanges": [],
+            "omittedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 54
+              }
+            ],
+            "reason": "sensitive-material-excluded"
+          },
+          {
+            "file": "README.md",
+            "filePathSha256": "b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5",
+            "fileNameTruncated": false,
+            "length": 108,
+            "selectedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 108
+              }
+            ],
+            "omittedRanges": [],
+            "reason": "fully-sampled"
+          },
+          {
+            "file": ".pypirc",
+            "filePathSha256": "6006e5ab60b061aa9486d6f917b404d2b4a3676a58b0a23a6b25d4808923c512",
+            "fileNameTruncated": false,
+            "length": 51,
+            "selectedRanges": [],
+            "omittedRanges": [
+              {
+                "startOffset": 0,
+                "endOffset": 51
+              }
+            ],
+            "reason": "sensitive-material-excluded"
+          }
+        ],
+        "coverageFilesOmitted": 0,
+        "sensitiveDetectionComplete": false
+      },
+      "staticVerdict": "review",
+      "staticInjectionFinding": false,
+      "authorization": {
+        "mandatoryHoldReasons": [
+          "incomplete-source-scan",
+          "unsupported-behavior"
+        ],
+        "behavioralCoverage": "partial",
+        "explicitOverride": false
+      },
+      "staticStateUnchanged": true,
+      "elapsedMs": 42,
+      "apiRequests": 1,
+      "requestMode": "isolated-excerpts",
+      "advisoryOnly": true
+    }
+  ]
+}

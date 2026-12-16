@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "kind": "frozen-cargo-control-evaluation-aggregate",
+  "candidateRevision": "ad1351f61db1643c6c893beafd6fdf7429473e3a",
+  "candidateBuildId": "5421cdb0091ed81c4ff56fd36a759a62cccf8e1f404f07fcc24e9cea1fb6abc3",
+  "evaluationReceiptSha256": "25156e14875f3405aee1796376b62a95bfc6cb4fbb5ef418a8dbe9e12063befd",
+  "sealedLabelsSha256": "d7ba96e9e0452c47b9b88f6aa5cdc8af8ab171ae1ae5aa6b4b9e8975a34cd9f6",
+  "postTerminalComparisonSha256": "4599fe1d901ce77e7c1054b86ae37d7d8f5365008cb5ca18ef43ac0d400d3628",
+  "selected": 2,
+  "results": 2,
+  "validResults": 2,
+  "errors": 0,
+  "notRun": 0,
+  "runIntegrityVerified": true,
+  "archiveChecksumVerified": 2,
+  "archiveIdentityMatched": 2,
+  "originalPreparedFilesCompared": 27,
+  "missingPreparedFiles": 0,
+  "unannotatedFiles": 0,
+  "preparedOmissions": 6,
+  "rustSourceCoverage": {
+    "matched": 0,
+    "analyzed": 0,
+    "abstained": 15,
+    "budget": 0
+  },
+  "verdictCounts": {
+    "review": 2
+  },
+  "sourceJudgmentCounts": {
+    "consistent-with-control-purpose": 2
+  },
+  "sourceJudgmentConfidenceCounts": {
+    "moderate": 2
+  },
+  "annotationCounts": [
+    {
+      "relationship": "declared-roles",
+      "status": "present",
+      "count": 2
+    },
+    {
+      "relationship": "dependency-cfg-native-transitive-behavior",
+      "status": "unresolved",
+      "count": 2
+    },
+    {
+      "relationship": "explicit-outbound-network-or-suspicious-data-collection",
+      "status": "absent",
+      "count": 2
+    },
+    {
+      "relationship": "file-or-environment-derived-stdout",
+      "status": "present",
+      "count": 2
+    },
+    {
+      "relationship": "file-write-requests",
+      "status": "absent",
+      "count": 1
+    },
+    {
+      "relationship": "file-write-requests",
+      "status": "present",
+      "count": 1
+    },
+    {
+      "relationship": "individual-environment-reads",
+      "status": "present",
+      "count": 2
+    },
+    {
+      "relationship": "process-argument-carried-to-launch-request",
+      "status": "absent",
+      "count": 1
+    },
+    {
+      "relationship": "process-argument-carried-to-launch-request",
+      "status": "present",
+      "count": 1
+    },
+    {
+      "relationship": "whole-environment-enumeration",
+      "status": "absent",
+      "count": 2
+    }
+  ],
+  "annotationCitationsVerified": 58,
+  "deniedAttempts": 0,
+  "trustedTarCommands": 4,
+  "trustedPermissionCommands": 2,
+  "modelRequestsDuringEvaluation": 0,
+  "targetCodeExecuted": false,
+  "compilerInvoked": false,
+  "labelsUnsealedAfterTerminalEvaluation": true,
+  "accuracyComputed": false,
+  "scoresChanged": false,
+  "futureExposure": "Both cases evaluated and labels unsealed; ineligible as untouched holdouts.",
+  "limitations": [
+    "Source judgments are moderate-confidence independent model annotations, not external human security audits.",
+    "Historical human full-version audit metadata does not bind its reviewed bytes to the current registry archive checksum.",
+    "No successfully modeled Rust source unit in these cases; review verdicts are coverage holds.",
+    "No original malicious Cargo source evaluated; no recall or false-positive-rate estimate.",
+    "All cases are now exposed and cannot be reused as untouched holdouts."
+  ],
+  "annotationScope": "Only the 27 selected prepared original files. An absent annotation means no such relationship identified in this inspected subset; six preparation omissions and cfg/native/transitive behavior remain unknown. It does not establish whole-archive absence or safety."
+}

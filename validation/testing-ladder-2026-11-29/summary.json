@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "8e619ff4f643988f7f55877fb4170247a5fd6e4e",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "node": "v26.8.2",
+  "tests": {
+    "total": 1418,
+    "passed": 1413,
+    "failed": 0,
+    "skipped": 5
+  },
+  "calibration": {
+    "cases": 88,
+    "declaredMalicious": 38,
+    "declaredBenign": 50,
+    "hardGatePassed": true
+  },
+  "adversarial": {
+    "cases": 180,
+    "families": 30,
+    "review": 69,
+    "block": 33,
+    "clear": 78,
+    "safeMisses": 0,
+    "falseBlocks": 0,
+    "baselineRetained": true,
+    "heldOut": false
+  },
+  "formerHoldout": {
+    "cases": 20,
+    "families": 10,
+    "review": 10,
+    "block": 0,
+    "clear": 10,
+    "safeMisses": 0,
+    "falseBlocks": 0,
+    "baselineRetained": true,
+    "independentHoldout": false
+  },
+  "lintPassed": true,
+  "sourceContentReturned": false,
+  "logSha256": {
+    "fullTests": "f8bb31b57efe68c81d83f193876b0d3614f7ec1fc5dbe9cfd55d10a78a1d97b8",
+    "lint": "b80e8f4b8ee7a9e90f1e13fb05323635befa4d4f0ffd7328a66edf05336c61ea",
+    "calibration": "77218f6357829b64784a3ef2c56bf8990964cd5527307f6f265559698542f3f3",
+    "adversarial": "9906374c788017ed0ff18dde87499d11957d84ee218ab3e9239b6e6f64f1807c",
+    "formerHoldout": "9369b3f49e78630a430a6995211735d9dc05096286934d4985ab3f92df179d71",
+    "toolingTests": "f513456f32cb1ee8fc665df837f70802ab971064009f60179b52c81d2bba9df2"
+  },
+  "limitations": [
+    "Synthetic regression fixtures are correlated and used in development, not independent accuracy evidence.",
+    "REVIEW is a hold, not a confirmed malicious detection.",
+    "No new detector or threshold tuning was done for this testing stage.",
+    "Real registry cohorts and prior live Jev are recorded separately."
+  ]
+}

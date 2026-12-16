@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T15:30:18.887920+00:00",
+  "assessmentType": "target-exit-criteria-not-a-score-increase",
+  "goal": "Defensible existing-rubric 10/10 for Actions and Cargo/Rust",
+  "startingRevision": "5b2bd3f9f99b6923e9fb9c5984cf7f3b081ef108",
+  "startingBuildId": "fd080d463f1d54aeda1384831ecb42200448fd9b644ced1b11f6eb62c4d8301a",
+  "rubricUnchanged": true,
+  "scopeMayNotBeNarrowedAfterEvaluationToAwardPoints": true,
+  "currentScores": {
+    "actions": {
+      "components": {
+        "inputIntegrity": 1,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 5
+    },
+    "cargo": {
+      "components": {
+        "inputIntegrity": 2,
+        "behaviorCoverage": 1,
+        "empiricalEvidence": 1,
+        "engineering": 2,
+        "releaseMaturity": 0
+      },
+      "score": 6
+    }
+  },
+  "targetComponents": {
+    "inputIntegrity": 2,
+    "behaviorCoverage": 2,
+    "empiricalEvidence": 2,
+    "engineering": 2,
+    "releaseMaturity": 2
+  },
+  "maximumBeforePublication": 8,
+  "scoresChanged": false,
+  "accuracyClaimed": false,
+  "priorScorecard": {
+    "path": "validation/rust-shell-source-followup-2026-11-30/scorecard.json",
+    "sha256": "a678b31d0eb45aeea22b9051f82d14354246bf2ec711a0a85ebee51170752e51"
+  },
+  "criteriaDocument": {
+    "path": "docs/experimental/maturity-target.md",
+    "sha256": "627a0a84b143eddcb4cd49bf5f3c3278768f25632080b07de60c3c86a20774dc"
+  },
+  "currentWork": [
+    "bounded typed Rust source-to-stdout data flow",
+    "pure bounded Git commit/tree/blob proof primitive; full Actions adapter remains separate"
+  ],
+  "blockedEvidence": [
+    "Seven existing Cargo original-source candidates remain unavailable or original-byte-unverified. This is not a scan error or detection outcome."
+  ],
+  "releaseStatus": "unpublished; concrete release review and operational evidence remain required"
+}

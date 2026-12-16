@@ -1,0 +1,15 @@
+# Exact retained candidate archive: Linux packed checks
+
+The full maintainer packed harness passed on Linux aarch64 with Node 18.20.8, 22.23.3 and 26.13.1 against the exact retained 208-file candidate archive. This closes the artifact-specific gap left by the [earlier 211-file matrix](../linux-full-packed-candidate-2026-11-30/README.md); that earlier result and the [missing-Git blocked profiles](../linux-retained-runtime-candidate-2026-11-30/README.md) remain unchanged.
+
+Runtime candidate `73656012e60643163a165fcee72db68b636d95a3` and build `00afba6f3ed115e02a44faa622c95e865b3918034801e7e02407883b2c46597b` are distinct from the scripts-only harness revision `d99e8f68c252f25548ae06ab225cd88deab65635`. Archive SHA-256 is `313843426eebe8986affb919d8b40b04dc39d41aa6263ffacaaa38d835687b77` (676,034 bytes). No repacking or substitute source was used in the retained runs. A separate normal fresh-pack regression reproduced this same archive and passed.
+
+Each profile verified all 208 members against clean, Git-tracked frozen source bytes before importing the extracted SDK. The strict bounded archive route verified the externally supplied hash before inflation, rejected unsupported archive records, and materialized private regular files only after complete source-byte parity. Source identity and archive bytes were checked again after the tests.
+
+Each of the three runs passed 30 runtime-module checks, 23 CLI cases, three MCP children, two Cargo library cases, one pinned Actions library case, three declared-flow SDK cases, four Rust control-flow SDK cases and six Actions input-flow SDK cases. Selected/results/errors/not-run are 3/3/0/0. The source-only harness changes passed 23 inert focused tests, lint and independent limited review before these runs.
+
+The recorded derived images reused genuine Git and exact official Node binary copies from the [previous tooling batch](../linux-full-packed-candidate-2026-11-30/README.md). This batch downloaded or installed nothing. The cached preparation base is an operator-trusted tooling input; its identity hash does not authenticate a publisher. Prior APT/setup failures remain in the previous checkpoint.
+
+Execution used read-only source and container roots, a minimal environment, disabled container networking and pulls, bounded CPU/memory/PIDs/output/deadlines, and confirmed child/container cleanup. Archive bytes were copied into an owned private input directory without changes. All runs reported zero external or denied network attempts, no live Jev, installations, lifecycle scripts or target-code execution. Trusted archive utilities and the scanner itself ran on inert fixtures.
+
+These are engineering compatibility results for this frozen candidate, not security accuracy measurements, an empirical label, a maturity increase, publication approval or universal platform support. They do not transfer to the later workflow-secret runtime or its 209-file archive. No real source cases, labels or private payloads were read. Public receipts contain only aggregate counters, tool identities and hashes; detailed reports and logs remain private.

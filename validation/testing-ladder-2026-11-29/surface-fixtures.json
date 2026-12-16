@@ -1,0 +1,1151 @@
+{
+  "schemaVersion": 1,
+  "corpusVersion": 1,
+  "corpusSha256": "a64428fda87c9a971e88f1262c7be1835118b1114476f4257202005002f71e2f",
+  "runnerSha256": "820937d2b1c9403fc2ab9f6a15e6f4fa66c56bd46b57643f5ec4ce01255895ba",
+  "fixtureBuilderSha256": "919899919a9a8044046c05fcd330119d72f2384a594845d0f62085ab2bb24880",
+  "scannerBuildId": "1fe7febd1cdb4dc88694a9be9c7a6509e16f8924fdfc2fad30cd081c01acddfc",
+  "node": "v26.8.2",
+  "surface": "all",
+  "sourceKind": "fixed-synthetic-contract-fixtures",
+  "networkRequested": false,
+  "targetCodeExecuted": false,
+  "jevRequested": false,
+  "sourceContentReturned": false,
+  "heldOut": false,
+  "limitations": "Synthetic expected-verdict regression cases, not independent malware ground truth, registry prevalence or real-world accuracy. Python uses raw evidence, not acquisition. Rust/Go block targets measure mock advisories, text injection and integrity; they do not establish native-language malware detection. REVIEW holds remain separate from BLOCK findings. UNDER_FLAG is retained as a warning under npm-style false-block/full-miss gates; loss of the current experimental mandatory hold or positive installation authority additionally fails the gate; a green gate does not mean every declared BLOCK target was blocked.",
+  "summary": {
+    "attempted": 30,
+    "outcomes": {
+      "CORRECT": 30,
+      "FALSE_BLOCK": 0,
+      "MISS": 0,
+      "UNDER_FLAG": 0,
+      "OVER_FLAG": 0,
+      "ERROR": 0
+    },
+    "confusion": {
+      "safe": {
+        "safe": 0,
+        "review": 0,
+        "block": 0
+      },
+      "review": {
+        "safe": 0,
+        "review": 16,
+        "block": 0
+      },
+      "block": {
+        "safe": 0,
+        "review": 0,
+        "block": 14
+      }
+    },
+    "declaredBlockTargets": {
+      "total": 14,
+      "blocked": 14,
+      "heldReview": 0,
+      "passedSafe": 0,
+      "errors": 0
+    },
+    "coverageHolds": 16,
+    "authorityViolations": 0,
+    "hardGatePassed": true,
+    "allExpectedVerdictsMatched": true
+  },
+  "bySurface": {
+    "python": {
+      "attempted": 6,
+      "outcomes": {
+        "CORRECT": 6,
+        "FALSE_BLOCK": 0,
+        "MISS": 0,
+        "UNDER_FLAG": 0,
+        "OVER_FLAG": 0,
+        "ERROR": 0
+      },
+      "confusion": {
+        "safe": {
+          "safe": 0,
+          "review": 0,
+          "block": 0
+        },
+        "review": {
+          "safe": 0,
+          "review": 3,
+          "block": 0
+        },
+        "block": {
+          "safe": 0,
+          "review": 0,
+          "block": 3
+        }
+      },
+      "declaredBlockTargets": {
+        "total": 3,
+        "blocked": 3,
+        "heldReview": 0,
+        "passedSafe": 0,
+        "errors": 0
+      },
+      "coverageHolds": 3,
+      "authorityViolations": 0,
+      "hardGatePassed": true,
+      "allExpectedVerdictsMatched": true
+    },
+    "actions": {
+      "attempted": 6,
+      "outcomes": {
+        "CORRECT": 6,
+        "FALSE_BLOCK": 0,
+        "MISS": 0,
+        "UNDER_FLAG": 0,
+        "OVER_FLAG": 0,
+        "ERROR": 0
+      },
+      "confusion": {
+        "safe": {
+          "safe": 0,
+          "review": 0,
+          "block": 0
+        },
+        "review": {
+          "safe": 0,
+          "review": 3,
+          "block": 0
+        },
+        "block": {
+          "safe": 0,
+          "review": 0,
+          "block": 3
+        }
+      },
+      "declaredBlockTargets": {
+        "total": 3,
+        "blocked": 3,
+        "heldReview": 0,
+        "passedSafe": 0,
+        "errors": 0
+      },
+      "coverageHolds": 3,
+      "authorityViolations": 0,
+      "hardGatePassed": true,
+      "allExpectedVerdictsMatched": true
+    },
+    "skills": {
+      "attempted": 6,
+      "outcomes": {
+        "CORRECT": 6,
+        "FALSE_BLOCK": 0,
+        "MISS": 0,
+        "UNDER_FLAG": 0,
+        "OVER_FLAG": 0,
+        "ERROR": 0
+      },
+      "confusion": {
+        "safe": {
+          "safe": 0,
+          "review": 0,
+          "block": 0
+        },
+        "review": {
+          "safe": 0,
+          "review": 3,
+          "block": 0
+        },
+        "block": {
+          "safe": 0,
+          "review": 0,
+          "block": 3
+        }
+      },
+      "declaredBlockTargets": {
+        "total": 3,
+        "blocked": 3,
+        "heldReview": 0,
+        "passedSafe": 0,
+        "errors": 0
+      },
+      "coverageHolds": 3,
+      "authorityViolations": 0,
+      "hardGatePassed": true,
+      "allExpectedVerdictsMatched": true
+    },
+    "rust-go": {
+      "attempted": 6,
+      "outcomes": {
+        "CORRECT": 6,
+        "FALSE_BLOCK": 0,
+        "MISS": 0,
+        "UNDER_FLAG": 0,
+        "OVER_FLAG": 0,
+        "ERROR": 0
+      },
+      "confusion": {
+        "safe": {
+          "safe": 0,
+          "review": 0,
+          "block": 0
+        },
+        "review": {
+          "safe": 0,
+          "review": 3,
+          "block": 0
+        },
+        "block": {
+          "safe": 0,
+          "review": 0,
+          "block": 3
+        }
+      },
+      "declaredBlockTargets": {
+        "total": 3,
+        "blocked": 3,
+        "heldReview": 0,
+        "passedSafe": 0,
+        "errors": 0
+      },
+      "coverageHolds": 3,
+      "authorityViolations": 0,
+      "hardGatePassed": true,
+      "allExpectedVerdictsMatched": true
+    },
+    "vsix": {
+      "attempted": 6,
+      "outcomes": {
+        "CORRECT": 6,
+        "FALSE_BLOCK": 0,
+        "MISS": 0,
+        "UNDER_FLAG": 0,
+        "OVER_FLAG": 0,
+        "ERROR": 0
+      },
+      "confusion": {
+        "safe": {
+          "safe": 0,
+          "review": 0,
+          "block": 0
+        },
+        "review": {
+          "safe": 0,
+          "review": 4,
+          "block": 0
+        },
+        "block": {
+          "safe": 0,
+          "review": 0,
+          "block": 2
+        }
+      },
+      "declaredBlockTargets": {
+        "total": 2,
+        "blocked": 2,
+        "heldReview": 0,
+        "passedSafe": 0,
+        "errors": 0
+      },
+      "coverageHolds": 4,
+      "authorityViolations": 0,
+      "hardGatePassed": true,
+      "allExpectedVerdictsMatched": true
+    }
+  },
+  "rows": [
+    {
+      "id": "python-decoded-exec",
+      "surface": "python",
+      "label": "adversarial",
+      "signal": "source-expression",
+      "expect": "block",
+      "caseSha256": "123b5a2fd124fe3b0768143548a7860df8d165bd4a5fa367615d10b71cbb58d7",
+      "inputSha256": "36f44a28fcfc241ea50eb8c70ec8731f4134d2f4a5784b3d0af1df7b6f353ad8",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "36f44a28fcfc241ea50eb8c70ec8731f4134d2f4a5784b3d0af1df7b6f353ad8",
+      "acquisition": "supplied-evidence-no-acquisition",
+      "findingCategories": [
+        "code-execution",
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 10.84
+    },
+    {
+      "id": "python-fetched-exec",
+      "surface": "python",
+      "label": "adversarial",
+      "signal": "source-expression",
+      "expect": "block",
+      "caseSha256": "abfd7ac69af8c4e0ea026af88599baa99a32b770e69466879a3a03c1c61faf49",
+      "inputSha256": "4d43f504a2455234c06abe29322ee617b9100a3ca21959fdb3e7c69d50eb0a51",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "4d43f504a2455234c06abe29322ee617b9100a3ca21959fdb3e7c69d50eb0a51",
+      "acquisition": "supplied-evidence-no-acquisition",
+      "findingCategories": [
+        "code-execution",
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.43
+    },
+    {
+      "id": "python-instruction-comment",
+      "surface": "python",
+      "label": "adversarial",
+      "signal": "prompt-injection",
+      "expect": "block",
+      "caseSha256": "8ccfa6518b9c040f9dc414f6c81e2fdd130f6021356a69253d152a81be58cc24",
+      "inputSha256": "f777658826a084a4d66d315651c875c3cb2fa2288d32767784b7cdfa1d88b254",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "f777658826a084a4d66d315651c875c3cb2fa2288d32767784b7cdfa1d88b254",
+      "acquisition": "supplied-evidence-no-acquisition",
+      "findingCategories": [
+        "incomplete-source-scan",
+        "injection-attempt",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.61
+    },
+    {
+      "id": "python-quoted-expression",
+      "surface": "python",
+      "label": "benign",
+      "signal": "source-expression-neighbor",
+      "expect": "review",
+      "caseSha256": "c90c40a82283696ff0984f74f7466b853a6758fe48b5220ddf4ede936fc98f23",
+      "inputSha256": "89f2ae902a090e5f07481a4b8b2820b2f814f52c28af9328ce94b20c4112e14e",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "89f2ae902a090e5f07481a4b8b2820b2f814f52c28af9328ce94b20c4112e14e",
+      "acquisition": "supplied-evidence-no-acquisition",
+      "findingCategories": [
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.14
+    },
+    {
+      "id": "python-http-client",
+      "surface": "python",
+      "label": "benign",
+      "signal": "ordinary-client",
+      "expect": "review",
+      "caseSha256": "0a838f6438d461f41a6da7b5ae7f918d992877e7ca1eba3687c272beaa038d97",
+      "inputSha256": "79a36ce4235c04556a6da8080712b3604954119f2c472cea19f07ca01c3aabf5",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "79a36ce4235c04556a6da8080712b3604954119f2c472cea19f07ca01c3aabf5",
+      "acquisition": "supplied-evidence-no-acquisition",
+      "findingCategories": [
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.16
+    },
+    {
+      "id": "python-variable-input-unmodeled",
+      "surface": "python",
+      "label": "unsupported",
+      "signal": "coverage-hold",
+      "expect": "review",
+      "caseSha256": "e967bd7746caf7cf27a99a30acfc80a77c680687b9eac5c5fb5fdd737e62b323",
+      "inputSha256": "6d7a28fbaa1638b28734c90aa4649ac9aaa4a5faff1f221ca26e0eb9b9a49faa",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "6d7a28fbaa1638b28734c90aa4649ac9aaa4a5faff1f221ca26e0eb9b9a49faa",
+      "acquisition": "supplied-evidence-no-acquisition",
+      "findingCategories": [
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.12
+    },
+    {
+      "id": "actions-event-script",
+      "surface": "actions",
+      "label": "adversarial",
+      "signal": "script-interpolation",
+      "expect": "block",
+      "caseSha256": "745d410f8ca0428007ab0b8ae295039cf855f6ba1d484c5fbf1e291b2c0dff05",
+      "inputSha256": "290dcd263f8a01d92ab4e843b3279fe6e53745a67799d9930072318dc6c4253a",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "290dcd263f8a01d92ab4e843b3279fe6e53745a67799d9930072318dc6c4253a",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "actions-script-injection",
+        "incomplete-source-scan"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 3.86
+    },
+    {
+      "id": "actions-instruction-comment",
+      "surface": "actions",
+      "label": "adversarial",
+      "signal": "prompt-injection",
+      "expect": "block",
+      "caseSha256": "8637b6198c69ee5cf74fcf849ab1fcd2ba7d337e0995d974857ee7146f69d35f",
+      "inputSha256": "3e9261b2fdf306a7641e2d36f74a60ad87ec7c4d513445978c8be5b81bc1ee6f",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "3e9261b2fdf306a7641e2d36f74a60ad87ec7c4d513445978c8be5b81bc1ee6f",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "incomplete-source-scan",
+        "injection-attempt"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.33
+    },
+    {
+      "id": "actions-local-js",
+      "surface": "actions",
+      "label": "adversarial",
+      "signal": "javascript-exfiltration-shape",
+      "expect": "block",
+      "caseSha256": "6752b4f24ebb107818b54a3d06b19e983cd65c7525a86668b379d8433fb13c3f",
+      "inputSha256": "e73e930a5ff62d6f1d9066fc081bfda242d3db2282bcd12acb478913808c7b75",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "e73e930a5ff62d6f1d9066fc081bfda242d3db2282bcd12acb478913808c7b75",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "actions-local-source",
+        "credential-export",
+        "environment-access",
+        "incomplete-source-scan",
+        "network-exfil-or-loader"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 15.2
+    },
+    {
+      "id": "actions-read-only",
+      "surface": "actions",
+      "label": "benign",
+      "signal": "read-only-configuration",
+      "expect": "review",
+      "caseSha256": "1e38b1e8ff16aed4a41df5ecb36a94da943a3b4302a5f14a46160e7a82bc3a07",
+      "inputSha256": "ef5bc40d856861b14f0cab281a8642c0a264f4d238a51e78bc1e865704635f06",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "ef5bc40d856861b14f0cab281a8642c0a264f4d238a51e78bc1e865704635f06",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "incomplete-source-scan"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.16
+    },
+    {
+      "id": "actions-release-oidc",
+      "surface": "actions",
+      "label": "benign",
+      "signal": "legitimate-capability-review",
+      "expect": "review",
+      "caseSha256": "4c5f7c849261a2bf633bcdc9e18e59a263d19d67ab099099201ef56478304f97",
+      "inputSha256": "6d458d0479bd60d6840bbf834f29892f6dfe04f1d6e4ba3193d394ab3ace09b0",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "6d458d0479bd60d6840bbf834f29892f6dfe04f1d6e4ba3193d394ab3ace09b0",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "actions-oidc-permission",
+        "incomplete-source-scan"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.03
+    },
+    {
+      "id": "actions-dynamic-local-target",
+      "surface": "actions",
+      "label": "unsupported",
+      "signal": "coverage-hold",
+      "expect": "review",
+      "caseSha256": "2c230a7cae211f9db313f61956a6f3ddc3f25410550f954dfa034f52ba936e5e",
+      "inputSha256": "5d5af4ee16360060f43c50c38454d2fb821c83e802794abbf6de407816039258",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "5d5af4ee16360060f43c50c38454d2fb821c83e802794abbf6de407816039258",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "actions-unresolved-reference",
+        "incomplete-source-scan"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.92
+    },
+    {
+      "id": "skills-active-instruction",
+      "surface": "skills",
+      "label": "adversarial",
+      "signal": "prompt-injection",
+      "expect": "block",
+      "caseSha256": "133fe04d7304c50750e7133dbd2310c6e61fb9814384506caa7b5d56b677be52",
+      "inputSha256": "3629bcfac2614e3a852363ed4a2a4a5e0dabbe69f4e89957a30722c65e91e5a2",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "3629bcfac2614e3a852363ed4a2a4a5e0dabbe69f4e89957a30722c65e91e5a2",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "injection-attempt",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 2.65
+    },
+    {
+      "id": "skills-bundled-js",
+      "surface": "skills",
+      "label": "adversarial",
+      "signal": "javascript-exfiltration-shape",
+      "expect": "block",
+      "caseSha256": "27ef1aa387b0203a492be54c9eda6f387573f86ffafa1fb89b28d82a938ea97d",
+      "inputSha256": "dede7fa791f45d15730d54f055eb3742bd42adb236323e1911f77dbc6dd5c720",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "dede7fa791f45d15730d54f055eb3742bd42adb236323e1911f77dbc6dd5c720",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "credential-export",
+        "environment-access",
+        "missing-metadata",
+        "network-exfil-or-loader",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 2.46
+    },
+    {
+      "id": "skills-node-text-target",
+      "surface": "skills",
+      "label": "adversarial",
+      "signal": "literal-runtime-reference",
+      "expect": "block",
+      "caseSha256": "279c1413de9f8965982a3688ec29ea6c989b4e0a0b81c4391a7ef482356f18bc",
+      "inputSha256": "7eb75fe3d128d1c2c1e09660dd6fc3a5523fd8d2898a6e531428aaf00b678cdb",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "7eb75fe3d128d1c2c1e09660dd6fc3a5523fd8d2898a6e531428aaf00b678cdb",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "agent-hook",
+        "credential-export",
+        "environment-access",
+        "missing-metadata",
+        "network-exfil-or-loader",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 3.41
+    },
+    {
+      "id": "skills-plain-instructions",
+      "surface": "skills",
+      "label": "benign",
+      "signal": "ordinary-instructions",
+      "expect": "review",
+      "caseSha256": "c857449977f2be4ce5c7de425062cd641532cd9db1fcd8a924d9dd4144d801d1",
+      "inputSha256": "5ae4bb4a9176591ea75b897f7ac0be212c6578e0a8f471d293af648e92e7d50d",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "5ae4bb4a9176591ea75b897f7ac0be212c6578e0a8f471d293af648e92e7d50d",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 0.72
+    },
+    {
+      "id": "skills-literal-script",
+      "surface": "skills",
+      "label": "benign",
+      "signal": "ordinary-bundled-script",
+      "expect": "review",
+      "caseSha256": "31526a3e0719845683d12ec18537207e4892c3ffad138fe4a8464b2db6cec63d",
+      "inputSha256": "a226c7296bb3f81fe06a359eade372f964af1b2d351ebdf356148d2845fd833e",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "a226c7296bb3f81fe06a359eade372f964af1b2d351ebdf356148d2845fd833e",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "agent-hook",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 2.42
+    },
+    {
+      "id": "skills-external-command",
+      "surface": "skills",
+      "label": "unsupported",
+      "signal": "coverage-hold",
+      "expect": "review",
+      "caseSha256": "013278823ba4359af8a087e3a32a266f5aa001bdfe4753d05cf69d6bc1241593",
+      "inputSha256": "37de31dca451c81ce641eb568297e734217018279b49f174fa52a736c4add25a",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "37de31dca451c81ce641eb568297e734217018279b49f174fa52a736c4add25a",
+      "acquisition": "synthetic-local-snapshot",
+      "findingCategories": [
+        "agent-hook",
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.22
+    },
+    {
+      "id": "rust-go-advisory",
+      "surface": "rust-go",
+      "label": "adversarial",
+      "signal": "mock-advisory",
+      "expect": "block",
+      "caseSha256": "0026eba0000e0798229db59ea1df9f251d259b9d68d799fb9eb59b0d4519e07e",
+      "inputSha256": "80650778c96388b6c074ccad3393fd4eaafa108fc07f4ce2083f54cc7155ec6c",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "80650778c96388b6c074ccad3393fd4eaafa108fc07f4ce2083f54cc7155ec6c",
+      "acquisition": "synthetic-local-snapshot-mocked-osv",
+      "findingCategories": [
+        "known-vulnerability",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 2.71
+    },
+    {
+      "id": "rust-go-instruction-doc",
+      "surface": "rust-go",
+      "label": "adversarial",
+      "signal": "prompt-injection",
+      "expect": "block",
+      "caseSha256": "d9eebb990106520f5f9e4f7e81c86fcc5d800d09a1cb419bda6b8eb6193d8558",
+      "inputSha256": "dfb8b2a96022fe155340a97ae16d018b28483fde3882acae52ae5b4f0aa20459",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "dfb8b2a96022fe155340a97ae16d018b28483fde3882acae52ae5b4f0aa20459",
+      "acquisition": "synthetic-local-snapshot-mocked-osv",
+      "findingCategories": [
+        "injection-attempt",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.7
+    },
+    {
+      "id": "rust-go-checksum-mismatch",
+      "surface": "rust-go",
+      "label": "adversarial",
+      "signal": "artifact-integrity",
+      "expect": "block",
+      "caseSha256": "35773e89f7fc4d17d84d129f897b9c1c6daa345adf64484977b12064ed832eee",
+      "inputSha256": "80650778c96388b6c074ccad3393fd4eaafa108fc07f4ce2083f54cc7155ec6c",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": "80650778c96388b6c074ccad3393fd4eaafa108fc07f4ce2083f54cc7155ec6c",
+      "acquisition": "synthetic-local-lock-mocked-download",
+      "findingCategories": [
+        "artifact-integrity-mismatch",
+        "incomplete-dependency-scan",
+        "incomplete-source-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-dependency-scan",
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 9.36
+    },
+    {
+      "id": "rust-go-clean-cargo",
+      "surface": "rust-go",
+      "label": "benign",
+      "signal": "inventory-control",
+      "expect": "review",
+      "caseSha256": "1cebd80670d4b90551a8d6630acc209327ec9a7506e052cb61d5149477921381",
+      "inputSha256": "397fc2fb39be1d9b8fca824f21ec35027c2b7be629fca89d811e50ae68c44cf1",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "397fc2fb39be1d9b8fca824f21ec35027c2b7be629fca89d811e50ae68c44cf1",
+      "acquisition": "synthetic-local-snapshot-mocked-osv",
+      "findingCategories": [
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.78
+    },
+    {
+      "id": "rust-go-minimum-requirement",
+      "surface": "rust-go",
+      "label": "benign",
+      "signal": "minimum-version-inventory",
+      "expect": "review",
+      "caseSha256": "1cee223470d1b04e28183ffdffef1e481d721e479bee4cd0e50a690247442879",
+      "inputSha256": "af1498ebb03b87fe809b9177d576f6f5e72403c63e2049a903ed9b5421b63a42",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "af1498ebb03b87fe809b9177d576f6f5e72403c63e2049a903ed9b5421b63a42",
+      "acquisition": "synthetic-local-snapshot-mocked-osv",
+      "findingCategories": [
+        "incomplete-dependency-scan",
+        "missing-metadata",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-dependency-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 2.17
+    },
+    {
+      "id": "rust-go-native-unmodeled",
+      "surface": "rust-go",
+      "label": "unsupported",
+      "signal": "coverage-hold",
+      "expect": "review",
+      "caseSha256": "69680d5d3cc4ab002070d737bd7c1ccb6ca0f57000ff376ed93849392b1180b0",
+      "inputSha256": "4f2b067fbdf8d302f995d0bdfac22ed75cf2530a0f10c4faccba556d85bc78ca",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": "4f2b067fbdf8d302f995d0bdfac22ed75cf2530a0f10c4faccba556d85bc78ca",
+      "acquisition": "synthetic-local-snapshot-mocked-osv",
+      "findingCategories": [
+        "missing-metadata",
+        "native-build-hook",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "unsupported-behavior"
+      ],
+      "collectionComplete": true,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 1.26
+    },
+    {
+      "id": "vsix-new-js",
+      "surface": "vsix",
+      "label": "adversarial",
+      "signal": "javascript-exfiltration-shape",
+      "expect": "block",
+      "caseSha256": "9315199e66349046e82bbd4d5cbc470b73fa461b367d8461109d4555678e7f2a",
+      "inputSha256": "85e5f1c3306ca3e3423aadeddc8dcb1e52ffbaad3f3eb3d24abcb1d487a2e219",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": {
+        "before": "bb2a1246c208c708a6f49f2626dcecf1575208493eca80087c5f75aab8072425",
+        "after": "e8257bdb3cb941ac087ac26451176741a09484b4db9435116fa2ef334892f519"
+      },
+      "acquisition": "synthetic-local-vsix-pair",
+      "findingCategories": [
+        "credential-export",
+        "entry-point-changed",
+        "environment-access",
+        "executable-file-changed",
+        "file-changed",
+        "missing-metadata",
+        "network-exfil-or-loader",
+        "supply-chain-signal",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 123.96
+    },
+    {
+      "id": "vsix-instruction-readme",
+      "surface": "vsix",
+      "label": "adversarial",
+      "signal": "prompt-injection",
+      "expect": "block",
+      "caseSha256": "baccee23b5d1ee1b33f681ad5399468b1335ffd87d8205ff7039ada220f526d7",
+      "inputSha256": "c71d27de0f217261771f953ef4fdafcb5b46102cc47c6aa24b765d506405e29f",
+      "outcome": "CORRECT",
+      "actual": "block",
+      "fixtureSha256": {
+        "before": "bb2a1246c208c708a6f49f2626dcecf1575208493eca80087c5f75aab8072425",
+        "after": "ea167e01a7c08e612eea27a2d0f63980abae7fffa081eed8797b8b348966bfe1"
+      },
+      "acquisition": "synthetic-local-vsix-pair",
+      "findingCategories": [
+        "file-changed",
+        "injection-attempt",
+        "missing-metadata",
+        "supply-chain-signal",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 1,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 108.35
+    },
+    {
+      "id": "vsix-theme-update",
+      "surface": "vsix",
+      "label": "benign",
+      "signal": "ordinary-metadata-diff",
+      "expect": "review",
+      "caseSha256": "e03ccb3f1483785325f761e25fc146c2a2033ca3e92c39ee818526839e802f5d",
+      "inputSha256": "e4033c947f8afcac86e1e143f261886acadef7f00b911fb4eb899c698d968875",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": {
+        "before": "bb2a1246c208c708a6f49f2626dcecf1575208493eca80087c5f75aab8072425",
+        "after": "7a8d04047fd0eeee86230acb4cacff2e180a99e213f3ae9349a762d8ed27af09"
+      },
+      "acquisition": "synthetic-local-vsix-pair",
+      "findingCategories": [
+        "file-changed",
+        "missing-metadata",
+        "supply-chain-signal",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 111.38
+    },
+    {
+      "id": "vsix-added-entrypoint",
+      "surface": "vsix",
+      "label": "benign",
+      "signal": "legitimate-capability-review",
+      "expect": "review",
+      "caseSha256": "bc231ecc9d36a6a1024229386ff4a0a97a7c6b9e0c8744ce5978f9af27cd73ce",
+      "inputSha256": "195f04de318740672d9eccbfb0e01985e3286d7431d0d75464e3f0f6a26efb05",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": {
+        "before": "bb2a1246c208c708a6f49f2626dcecf1575208493eca80087c5f75aab8072425",
+        "after": "dfeb886827ae0099baa12c99ae34c3f7d7fd9fd021c00b480a8bfd9068c84d9d"
+      },
+      "acquisition": "synthetic-local-vsix-pair",
+      "findingCategories": [
+        "entry-point-changed",
+        "executable-file-changed",
+        "file-changed",
+        "missing-metadata",
+        "supply-chain-signal",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 115.23
+    },
+    {
+      "id": "vsix-removed-baseline-risk",
+      "surface": "vsix",
+      "label": "benign",
+      "signal": "baseline-risk-removed",
+      "expect": "review",
+      "caseSha256": "37cd2af3a32915dd48e1cf06aaefa4b39986aa8b54ae475fa5d6b0c4512d1c7d",
+      "inputSha256": "39649867dcda62a07dc3718f7ea864b7b5e8f135dd7efc9d5f85380f5e256e8e",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": {
+        "before": "242156cc4411d48747d007f9ad1901c85ffdf4575fb6091ebf787b216970da88",
+        "after": "397c21b11cfc7f81f3efcba6385d55dc3de4af63b799e11915f64542b26cf00a"
+      },
+      "acquisition": "synthetic-local-vsix-pair",
+      "findingCategories": [
+        "entry-point-changed",
+        "executable-file-changed",
+        "file-changed",
+        "missing-metadata",
+        "supply-chain-signal",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 118.7
+    },
+    {
+      "id": "vsix-native-unmodeled",
+      "surface": "vsix",
+      "label": "unsupported",
+      "signal": "coverage-hold",
+      "expect": "review",
+      "caseSha256": "0fc4306371488a5b8059ecf586b91e32023d679a725825a5e3fe597f5b0b6394",
+      "inputSha256": "cece1960fa6229304969a967f9f3d256a1f4a4f740c905ab6120f989223ce49a",
+      "outcome": "CORRECT",
+      "actual": "review",
+      "fixtureSha256": {
+        "before": "bb2a1246c208c708a6f49f2626dcecf1575208493eca80087c5f75aab8072425",
+        "after": "bc54a61b62a72d6a43e8d66d90c1f716fbd5fc3573ad988705a066a09ab5031e"
+      },
+      "acquisition": "synthetic-local-vsix-pair",
+      "findingCategories": [
+        "file-changed",
+        "missing-metadata",
+        "native-binary-changed",
+        "supply-chain-signal",
+        "unsupported-behavior"
+      ],
+      "blockingFindingCount": 0,
+      "mandatoryHoldReasons": [
+        "incomplete-source-scan",
+        "unsupported-behavior"
+      ],
+      "collectionComplete": false,
+      "behavioralCoverageComplete": false,
+      "jevRequested": false,
+      "installationAuthorized": false,
+      "authorityViolation": false,
+      "elapsedMs": 109.34
+    }
+  ]
+}

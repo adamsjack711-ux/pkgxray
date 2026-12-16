@@ -1,0 +1,9 @@
+# Original Git workflow preparation and label seal
+
+One reserved workflow file passed exact Git blob and selected commit/tree consistency checks after the clean reviewed candidate was frozen. The single bounded opaque API capture returned 200; offline preparation preserved all 13,103 original UTF-8 bytes, including line endings and any BOM. This is selected Git object identity under legacy SHA-1, not archive, repository-origin, publisher or whole-repository authentication. The earlier opaque archive remains a separate unchanged receipt.
+
+A fresh source-only model context independently inspected the selected original file and sealed its annotations before any SDK evaluation. It saw no detector implementation, developer history or scanner results. It is not an external human security audit; the primary reported incident attribution and independently annotated selected-source relationships remain separate. Family independence is not established. Operator/code authors have not viewed the selected source or decoded the labels.
+
+The [aggregate](aggregate.json) records the candidate/build and private payload/label/seal receipt hashes without exposing source, identities, judgments or per-case outcomes. External request counts concern network/tool calls; the source-only model adjudication itself is explicitly disclosed. Source commands, target code, compilers, live Jev and the scanner were not invoked. This historical checkpoint records **zero scanner evaluations** and sealed labels. A later evaluation requires its own approved contract and reviewed harness; this seal authorizes neither evaluation nor label unsealing.
+
+No accuracy estimate or score increase follows. Actions and Cargo remain **7/10**, with empirical evidence 1/2 and release maturity 0/2. This stage does not establish that the selected workflow is safe, malicious or correctly classified by the scanner.

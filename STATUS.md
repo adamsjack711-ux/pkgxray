@@ -1,6 +1,6 @@
 # pkgxray status
 
-npm, GitHub, hosted MCP and the MCP Registry **1.5.2 are published and verified**. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
+npm, hosted MCP and the MCP Registry **1.5.3 are published and verified** ([publication evidence](validation/release-1.5.3-2026-11-30/publication.json)). Source is pushed to `release/1.5.3`; no new Git tag or GitHub Release was created. The missing 1.4.0 tag/release has also been backfilled. The immediate priority is a clear first run and
 feedback from 5–10 human users before another feature announcement.
 
 ## Current work

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T23:54:42.011Z",
+  "kind": "bounded-source-coverage-diagnosis-not-accuracy-evaluation",
+  "sourceRevision": "40bce62297f26bc6dc8df05ee5c9beb3e2b23c7e",
+  "scannerBuildId": "f120f1d1e97ccf4378d7fd2558cbb4cdfe7dae500544e0a14db995e8aad4248e",
+  "node": "v26.8.2",
+  "sourceModuleSha256": "4d9caf603cf950cb59db76b6e6a1d3bea8743acdfe1841556f318c211500f152",
+  "originalManifestSha256": "dcc3ca93e3e6facc9b21a2016c2dcce6698d537f78fc10376946833dfce90195",
+  "originalResultSha256": "1650ba958276effd59c25e34b31669a141cfd5ada2f61e088d36828048c616bc",
+  "diagnosticPlanSha256": "9ac23834a02e555794bf876b2e6cfaecbe61341ad74a872bd51fec21e474e87d",
+  "inputPinsMatched": 3,
+  "rows": [
+    {
+      "id": "actions-checkout",
+      "expectedSourceSha256": "a135deb8a46ec00b62edefdb4265f78636f8ca45e17f7f42509cdb849d5e86ad",
+      "sourceIdentity": {
+        "kind": "git",
+        "revision": "11bd71901bbe5b1630ceea73d27597364c9af683",
+        "originSha256": "d208694f0c6bafcc85c43bf998637d17c10ff2a09d807325ed8f31a1d86e299d"
+      },
+      "scannedFiles": 8,
+      "reportedSkippedFiles": 3,
+      "reportedCoverageComplete": false
+    },
+    {
+      "id": "actions-setup-node",
+      "expectedSourceSha256": "ee5ffb7e4d08004f499c0ecf86dc9e567f365b893b719067bae9462a5f238e75",
+      "sourceIdentity": {
+        "kind": "git",
+        "revision": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "originSha256": "8897425776cbef7ddfca2275e536ecc0c26b313161de2235c5aa9fda8ce961fc"
+      },
+      "scannedFiles": 11,
+      "reportedSkippedFiles": 2,
+      "reportedCoverageComplete": false
+    },
+    {
+      "id": "actions-cache",
+      "expectedSourceSha256": "78e4b6625b65fe2cab56082a93a91f498f625252fd5a10f75a5134e80a26e41a",
+      "sourceIdentity": {
+        "kind": "git",
+        "revision": "5a3ec84eff668545956fd18022155c47e93e2684",
+        "originSha256": "4e2bd20486651fdbe4021d83068ed3c7b6b08c1e3d46e96de84dd930df297a51"
+      },
+      "scannedFiles": 10,
+      "reportedSkippedFiles": 2,
+      "reportedCoverageComplete": false
+    }
+  ],
+  "summary": {
+    "selected": 3,
+    "scannedFiles": 29,
+    "reportedSkippedFiles": 7,
+    "omittedReferenceAttempts": 7,
+    "omissionCategories": {
+      "absent-runtime-checkout-directory": 1,
+      "oversized-local-javascript-entrypoint": 6
+    },
+    "uniqueOversizedTargets": 5,
+    "oversizedTargetSizes": [
+      {
+        "targetSha256": "3d2b59189eeedc2d428ddd632e97658fe310f587f7cb63b01f9b98ffc11c0197",
+        "bytes": 1348912
+      },
+      {
+        "targetSha256": "8164d45a0a98040cbf5161c5b6e696920163460bea5f24100a7a01720c4a9a91",
+        "bytes": 3932728
+      },
+      {
+        "targetSha256": "a379c78cfaaf58cfb78a676b1d4e4fc89d0ee6a6304b02f3290a66cb29a60e1a",
+        "bytes": 3590848
+      },
+      {
+        "targetSha256": "e4241bf1b97518be47ff28808442ef3d654480854f8362a330e694770bbdb485",
+        "bytes": 2720693
+      },
+      {
+        "targetSha256": "1b0b83ce4337b3d75ee5a90f5882cc03179e8890e26bf8116f820aeafe4a9f93",
+        "bytes": 2720609
+      }
+    ],
+    "perFileByteLimit": 262144,
+    "reportedCoverageComplete": 0,
+    "reportedCoverageIncomplete": 3,
+    "semanticCoverageAlwaysIncomplete": true,
+    "coverageCompleteIsCollectionOnly": false,
+    "installationAuthorized": false,
+    "detectorOrCollectorChanged": false,
+    "sourceBoundsChanged": false,
+    "metrics": null
+  },
+  "boundaries": {
+    "newRemoteAcquisition": false,
+    "targetCodeExecuted": false,
+    "builds": false,
+    "installs": false,
+    "jevRequested": false,
+    "sourceContentReturned": false
+  },
+  "limitations": [
+    "Diagnostic static reads of the same pinned public captures, not an independent held-out evaluation.",
+    "sourceCoverage.complete is intentionally false for Actions semantic limitations and is not a collection-only success flag.",
+    "skippedFiles counts omission attempts: checkout main/post repeat the same oversized target.",
+    "Five unique oversized JavaScript bundles were not scanned or uploaded; one referenced runtime checkout directory is absent from the capture."
+  ]
+}

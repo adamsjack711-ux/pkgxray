@@ -102,9 +102,21 @@ const TEXT_FILE_PATTERNS = [
   ".gypi"
 ];
 
+// Python-only surfaces. Matched by exact suffix/basename and only for PyPI
+// artifacts: a substring match let `src/recorder/icon.png`,
+// `metadata/logo.png` and PyTorch `model.pth` weights in npm packages be read
+// as text source.
+function looksPythonTextLike(normalized) {
+  if (/\.(?:pth|start)$/.test(normalized)) return true;
+  return /(?:^|\/)[^/]+\.dist-info\/(?:metadata|wheel|record)$/.test(normalized);
+}
+
 async function guardExtension(reference, options = {}) {
   require("./jev-integration").reviewOptions(options);
   options.signal?.throwIfAborted();
+  if (options.pypiArtifact !== undefined && (!["auto", "sdist", "wheel"].includes(options.pypiArtifact) || !String(reference).startsWith("pypi:"))) {
+    throw new Error("pypiArtifact requires a pypi: reference and auto, sdist or wheel");
+  }
   if (!reference) {
     throw new Error("Missing extension reference");
   }
@@ -114,9 +126,8 @@ async function guardExtension(reference, options = {}) {
   );
   await fsp.mkdir(quarantineRoot, { recursive: true, mode: 0o700 });
 
-  const workspace = await fsp.mkdtemp(path.join(quarantineRoot, "stage-"));
-  await fsp.chmod(workspace, 0o700);
-  const stagedPath = path.join(workspace, "package");
+  const createdWorkspace = await fsp.mkdtemp(path.join(quarantineRoot, "stage-"));
+  let workspace = createdWorkspace, workspaceIdentity;
   const timings = {};
 
   // The per-audit staging tree is scratch space — extract, scan, decide, done.
@@ -127,6 +138,22 @@ async function guardExtension(reference, options = {}) {
   // out to promoteTo, so removing the workspace never destroys a kept artifact.
   const keepStaging = options.keepStaging === true;
   try {
+  // mkdtemp may retain a Windows 8.3 parent spelling. Bind its newly-created
+  // directory identity before deriving any archive/output paths. Canonicalizing
+  // is not permission to follow a replacement, link or different staging tree.
+  const created = await fsp.lstat(createdWorkspace);
+  if (!created.isDirectory() || created.isSymbolicLink()) throw new Error("Quarantine workspace is not an owned directory");
+  workspaceIdentity = {dev:created.dev,ino:created.ino};
+  const canonical = await fsp.realpath(createdWorkspace);
+  const named = await fsp.lstat(createdWorkspace), canonicalStat = await fsp.lstat(canonical);
+  const owned = stat => stat.isDirectory() && !stat.isSymbolicLink() && stat.dev===created.dev && stat.ino===created.ino;
+  if (!owned(named) || !owned(canonicalStat) || await fsp.realpath(canonical)!==canonical || await fsp.realpath(createdWorkspace)!==canonical) {
+    throw new Error("Quarantine workspace changed during canonicalization");
+  }
+  workspace = canonical;
+  await fsp.chmod(workspace, 0o700);
+  if (!owned(await fsp.lstat(workspace)) || await fsp.realpath(workspace)!==workspace) throw new Error("Quarantine workspace changed before staging");
+  const stagedPath = path.join(workspace, "package");
 
   const stageStart = now();
   const resolved = await stageReference(reference, stagedPath, options);
@@ -200,7 +227,7 @@ async function guardExtension(reference, options = {}) {
   };
   if (vulnerabilities.length === 0 && !resolved.skipSourceScan && options.sourceScan !== false) {
     const scanStart = now();
-    const collected = await collectSourceEvidence(stagedPath, options);
+    const collected = await collectSourceEvidence(stagedPath, { ...options, pythonArtifact: resolved.ecosystem === "PyPI" });
     sourceFiles = collected.sourceFiles;
     sourceCoverage = collected.coverage;
     timings.sourceCollectionMs = elapsed(scanStart);
@@ -253,7 +280,8 @@ async function guardExtension(reference, options = {}) {
   }
 
   sourceCoverage.behavioralScope = resolved.ecosystem === "PyPI"
-    ? "python-manifests-and-text" : "npm-static-heuristics";
+    ? "python-manifests-text-and-limited-source-signals" : "npm-static-heuristics";
+  if (resolved.archiveFormat === "wheel") sourceCoverage.artifactScope = "single-wheel";
 
   // Finish every requested check before analysis, policy or promotion.
   let dependencyAudit = null;
@@ -334,6 +362,8 @@ async function guardExtension(reference, options = {}) {
         vulnerabilities: options.vulnerabilityCheck === false ? "disabled" : vulnerabilityScanError ? "failed" : "completed",
         directDependencies: !options.scanDependencies ? "not-requested" : !dependencyAudit ? "skipped" : dependencyAudit.error ? "failed" : dependencyAudit.complete ? "completed" : "partial",
         ...(options.jevGate ? { jev: jevReview.status } : {}),
+        ...(resolved.archiveFormat === "wheel" ? { wheelRecord: resolved.wheelRecordIntegrity?.status || "not-completed" } : {}),
+
         provenance: provenanceAttestation?.verification?.status || "not-requested"
       },
       rawVerdict: rawReport.verdict,
@@ -403,8 +433,14 @@ async function guardExtension(reference, options = {}) {
 
   return result;
   } finally {
-    if (!keepStaging) {
-      await fsp.rm(workspace, { recursive: true, force: true }).catch(() => {});
+    if (!keepStaging && workspaceIdentity) {
+      // Never remove a replacement directory or link after setup/scan failure.
+      await (async()=>{
+        const current=await fsp.lstat(workspace);
+        if(current.isDirectory() && !current.isSymbolicLink() && current.dev===workspaceIdentity.dev && current.ino===workspaceIdentity.ino) {
+          await fsp.rm(workspace, { recursive: true, force: true });
+        }
+      })().catch(() => {});
     }
   }
 }
@@ -865,8 +901,8 @@ async function resolveNpmPackage(specifier, options) {
 // downloadable sdist (a .tar.gz — the same format the npm download/extract path
 // already handles) so the whole acquisition + extraction pipeline is reused.
 // A 404 is the slopsquat/hallucination signal: a name PyPI never published.
-// Wheel-only or fileless versions fall back to a metadata-only audit (existence
-// + maintainers + repo cross-check + OSV) — wheel (ZIP) source inspection is v2.
+// Wheel-only releases use the bounded ZIP reader; fileless releases remain
+// metadata-only. The default still prefers sdists and scans one artifact only.
 async function resolvePyPIPackage(specifier, options) {
   const pypi = require("./pypi");
   const { name, version } = pypi.parsePypiSpecifier(specifier);
@@ -886,13 +922,19 @@ async function resolvePyPIPackage(specifier, options) {
   }
 
   const info = (json && json.info) || {};
-  const resolvedVersion = version || info.version || null;
+  const { samePep440Version } = require("./pep440");
+  if ((info.name && require("./lockfile").normalizePypiName(info.name) !== name) || (version && info.version && !samePep440Version(info.version, version))) {
+    throw new Error("PyPI metadata identity does not match requested name/version");
+  }
+  // Equivalent PEP 440 spellings (`2.0.0-rc1` vs `2.0.0rc1`) are one release;
+  // continue with PyPI's own spelling so release-file and METADATA lookups match.
+  const resolvedVersion = info.version || version || null;
   const evidenceMeta = pypi.pypiMetadataForEvidence(json);
-  const file = pypi.releaseFileForVersion(json, resolvedVersion);
+  const file = pypi.releaseFileForVersion(json, resolvedVersion, options.pypiArtifact);
 
-  // Only sdists are a .tar.gz we can extract and scan. Prefer them; wheel-only
-  // or fileless versions get a metadata-only audit.
-  if (file && file.packagetype === "sdist") {
+  if (!file && options.pypiArtifact && options.pypiArtifact !== "auto") throw new Error(`No supported ${options.pypiArtifact} artifact available for ${name}`);
+  if (file && ["sdist", "bdist_wheel"].includes(file.packagetype)) {
+    if (!/^[a-f0-9]{64}$/i.test(file.sha256)) throw new Error("PyPI artifact requires a valid SHA-256 digest");
     // Pin the download to PyPI's file host. Do NOT trust the URL's own host
     // (poisoned metadata could point it at an attacker) — mirror how the npm
     // path pins to the registry origin. Private indexes: PKGXRAY_TARBALL_HOSTS.
@@ -900,7 +942,7 @@ async function resolvePyPIPackage(specifier, options) {
     try {
       assertDownloadHostAllowed(new URL(file.url), { allowedHosts, strictHosts: true, originalUrl: file.url });
     } catch (err) {
-      throw new Error(`Unsafe PyPI sdist URL for ${name}: ${err.message}`);
+      throw new Error(`Unsafe PyPI artifact URL for ${name}: ${err.message}`);
     }
     return {
       type: "pypi",
@@ -909,6 +951,8 @@ async function resolvePyPIPackage(specifier, options) {
       version: resolvedVersion,
       needsDownload: true,
       tarballUrl: file.url,
+      archiveFormat: file.packagetype === "bdist_wheel" ? "wheel" : "tar",
+      artifactFilename: file.filename,
       allowedHosts,
       strictHosts: true,
       // PyPI publishes a hex sha256; sha256ToSri makes it the npm SRI form the
@@ -927,9 +971,7 @@ async function resolvePyPIPackage(specifier, options) {
     needsDownload: false,
     skipSourceScan: true,
     npmMetadata: evidenceMeta,
-    noSourceReason: file
-      ? "only a wheel is published for this version; sdist source inspection lands in v1, wheel unzip in v2"
-      : "no downloadable sdist/wheel for this version (yanked or fileless)"
+    noSourceReason: "no supported downloadable sdist/wheel for this version (yanked, unsupported or fileless)"
   };
 }
 
@@ -1049,9 +1091,46 @@ async function downloadResolvedPackage(resolved, stagedPath) {
     }
   }
 
-  await fsp.mkdir(stagedPath, { recursive: true, mode: 0o700 });
-  await extractTarball(archivePath, stagedPath);
+  if (resolved.archiveFormat === "wheel") {
+    const inspection = await require("./wheel").extractWheel(archivePath, stagedPath, { verifyRecord: true });
+    resolved.wheelRecordIntegrity = inspection.recordIntegrity;
+    await verifyWheelIdentity(resolved, stagedPath);
+  } else {
+    await fsp.mkdir(stagedPath, { recursive: true, mode: 0o700 });
+    await extractTarball(archivePath, stagedPath);
+  }
   await verifyStagedIdentity(resolved, stagedPath);
+}
+
+async function verifyWheelIdentity(resolved, stagedPath) {
+  const dirs = (await fsp.readdir(stagedPath, { withFileTypes: true }))
+    .filter(e => e.isDirectory() && e.name.endsWith(".dist-info"));
+  if (dirs.length !== 1) throw new Error("Wheel must contain one top-level .dist-info directory");
+  const root = path.join(stagedPath, dirs[0].name);
+  const metadata = await safeReadFile(path.join(root, "METADATA"));
+  const header = metadata.split(/\r?\n\r?\n/, 1)[0];
+  const values = (text, key) => {
+    // Core metadata uses email-style, case-insensitive headers. Refuse folded
+    // identities rather than accepting a different name than Python reads.
+    const lines = text.split(/\r?\n/);
+    let identity = false;
+    const found = [];
+    for (const line of lines) {
+      if (identity && /^[ \t]/.test(line)) throw new Error("Folded wheel identity headers are unsupported");
+      const match = line.match(new RegExp(`^${key}:([^\\r\\n]*)$`, "i"));
+      identity = Boolean(match);
+      if (match) found.push(match[1].trim());
+    }
+    return found;
+  };
+  const names = values(header, "Name"), versions = values(header, "Version");
+  const normalize = require("./lockfile").normalizePypiName;
+  if (names.length !== 1 || versions.length !== 1 || normalize(names[0]) !== normalize(resolved.packageName) || !require("./pep440").samePep440Version(versions[0], resolved.version)) {
+    throw new Error("Wheel metadata identity does not match requested name/version");
+  }
+  const wheel = await safeReadFile(path.join(root, "WHEEL"));
+  const wheelVersions = values(wheel.split(/\r?\n\r?\n/, 1)[0], "Wheel-Version");
+  if (wheelVersions.length !== 1 || wheelVersions[0] !== "1.0") throw new Error("Unsupported or missing Wheel-Version");
 }
 
 async function verifyStagedIdentity(resolved, stagedPath) {
@@ -1421,8 +1500,60 @@ async function validateExtractedTree(root) {
 // makes a regular file executable — `chmod -R` applies +X to a directory before
 // it recurses, so a non-traversable dir gets fixed then descended into), so the
 // file-mode signals we derive from the tar listing are unaffected.
-async function normalizeTreePermissions(root) {
-  await run("chmod", ["-R", "u+rX", root]);
+async function normalizeTreePermissions(root,{timeoutMs=30000,signal}={}) {
+  if (process.platform === "win32") return validateWindowsTreeAccess(root,{timeoutMs,signal});
+  await runCapture("chmod", ["-R", "u+rX", root],{timeoutMs,...(signal?{spawnOptions:{signal}}:{})});
+}
+
+// Windows has no POSIX owner read/traverse normalization. Do not invoke a PATH
+// chmod or broaden ACLs: actually enumerate directories and open regular files
+// for reading, failing on denied access. fs.access is insufficient for Windows
+// ACLs. This validates this private copy; it is not process-tree containment or
+// an ACL/private-mode certificate. Filesystem deadlines are cooperative between
+// native operations, unlike the hard child deadline on the POSIX chmod route.
+async function validateWindowsTreeAccess(root,{timeoutMs,signal}) {
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000) throw new Error("Invalid archive access deadline");
+  const deadline=Date.now()+timeoutMs;
+  const check=()=>{signal?.throwIfAborted();if(Date.now()>=deadline)throw new Error("Archive access validation timed out");};
+  const same=(a,b)=>["dev","ino","mode","nlink","size","mtimeMs","ctimeMs"].every(key=>a[key]===b[key]);
+  const inspect=async full=>{
+    check();const value=await fsp.lstat(full);check();
+    if ((!value.isDirectory() && (!value.isFile() || value.nlink!==1)) || value.isSymbolicLink() || await fsp.realpath(full)!==full) {
+      throw new Error("Tarball rejected: extracted links, aliases and special files are unsupported");
+    }
+    check();return value;
+  };
+  if (typeof root!=="string" || path.resolve(root)!==root) throw new Error("Archive access root must be canonical and absolute");
+  const initial=await inspect(root);
+  if(!initial.isDirectory())throw new Error("Archive access root is not a directory");
+  const pending=[{full:root,before:initial}];let entries=0;
+  for(let cursor=0;cursor<pending.length;cursor++) {
+    const {full,before}=pending[cursor];
+    if(!same(before,await inspect(full)))throw new Error("Archive directory changed before access validation");
+    check();const directory=await fsp.opendir(full);
+    // The async iterator closes its handle on normal, error and bounded exits.
+    for await(const entry of directory) {
+      check();if(++entries>DEFAULT_TARBALL_MAX_ENTRIES)throw new Error("Tarball rejected: extracted entry limit exceeded");
+      assertNoControlChars(entry.name,"extracted entry name");
+      if(entry.name==="."||entry.name===".."||/[\\/]/.test(entry.name))throw new Error("Tarball rejected: invalid extracted entry name");
+      const child=path.join(full,entry.name),stat=await inspect(child);
+      if(stat.isDirectory())pending.push({full:child,before:stat});
+      else {
+        check();const handle=await fsp.open(child,fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW||0) | (fs.constants.O_NONBLOCK||0));
+        try {
+          check();const opened=await handle.stat();
+          if(!opened.isFile()||!same(stat,opened)||!same(opened,await inspect(child)))throw new Error("Archive file changed during access validation");
+          // Opening is an actual ACL check. A bounded read also retains read
+          // failures rather than relying on Windows' advisory access flags.
+          const {bytesRead}=await handle.read(Buffer.alloc(1),0,1,0);check();
+          if(bytesRead!==Math.min(1,opened.size))throw new Error("Archive file changed during access validation");
+          if(!same(opened,await handle.stat())||!same(opened,await inspect(child)))throw new Error("Archive file changed during access validation");
+        } finally {await handle.close();}
+      }
+    }
+    if(!same(before,await inspect(full)))throw new Error("Archive directory changed during access validation");
+  }
+  check();
 }
 
 // Validate a `tar -tvzf` listing (array of non-empty lines). Throws
@@ -1616,12 +1747,19 @@ async function collectSourceEvidence(root, options = {}) {
         break;
       }
       const full = path.join(directories[cursor], entry.name);
-      if (entry.isDirectory() && !SKIP_DIRS.has(entry.name)) directories.push(full);
+      if (entry.isDirectory() && (options.pythonArtifact || !SKIP_DIRS.has(entry.name))) directories.push(full);
       if (entry.isFile()) inventory.set(path.relative(root, full).replace(/\\/g, "/"), full);
     }
     if (entriesSeen > DEFAULT_TARBALL_MAX_ENTRIES) break;
   }
   coverage.inventoryFiles = inventory.size;
+  if (options.pythonArtifact) {
+    for (const file of inventory.keys()) {
+      if (/\.(?:so|pyd|dll|dylib|pyc|pyo|exe|wasm)$/i.test(file)) gaps.add(`unsupported Python binary runtime file: ${file}`);
+      if (/\.data\/scripts\//i.test(file)) gaps.add(`wheel script behavior requires review: ${file}`);
+      if (/\.(?:pth|start)$/i.test(file)) gaps.add(`Python path/startup configuration requires review: ${file}`);
+    }
+  }
   const plan = require("./source-plan").createSourcePlan(inventory);
   const sourceFiles = Object.create(null);
   const visited = new Set();
@@ -1644,7 +1782,9 @@ async function collectSourceEvidence(root, options = {}) {
     const relative = runtime || pending[cursor++];
     if (!relative || visited.has(relative)) continue;
     const full = inventory.get(relative);
-    const eligible = Boolean(runtime) || looksTextLike(relative) ||
+    if (options.pythonArtifact && /\.(?:so|pyd|dll|dylib|pyc|pyo|exe|wasm)$/i.test(relative)) { visited.add(relative); continue; }
+    const eligible = Boolean(runtime) || looksTextLike(relative, options) ||
+      (options.pythonArtifact && /\.data\/scripts\//i.test(relative)) ||
       (!path.basename(relative).includes(".") && await startsWithShebang(full));
     // Optional non-source files remain available if a later import requires them.
     if (!eligible) continue;
@@ -1678,8 +1818,9 @@ async function collectSourceEvidence(root, options = {}) {
   return { sourceFiles, coverage };
 }
 
-function looksTextLike(filePath) {
+function looksTextLike(filePath, options = {}) {
   const normalized = filePath.replace(/\\/g, "/").toLowerCase();
+  if (options.pythonArtifact && looksPythonTextLike(normalized)) return true;
   return TEXT_FILE_PATTERNS.some((pattern) => normalized.endsWith(pattern) || normalized.includes(pattern));
 }
 

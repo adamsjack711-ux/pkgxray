@@ -1,0 +1,14 @@
+{
+  "name": "pypi-module-decoded-data-unrelated-exec",
+  "expect": "review",
+  "cohort": "pypi",
+  "note": "Decoder and exec are unrelated source expressions. Python semantics remain incomplete, but co-occurrence alone must not block.",
+  "evidence": {
+    "packageName": "inert-python-module",
+    "ecosystem": "PyPI",
+    "sourceFiles": {
+      "pyproject.toml": "[project]\nname=\"inert-python-module\"\nversion=\"1.0.0\"\n",
+      "demo/module.py": "import base64\nraw = base64.b64decode(\"aW5lcnQ=\")\nexec(\"VALUE = 1\")\n"
+    }
+  }
+}

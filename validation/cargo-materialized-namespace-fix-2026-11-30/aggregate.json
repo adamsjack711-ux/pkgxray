@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-30T22:35:20.224259+00:00",
+  "baseRevision": "b720fc313f77fdd333c2a845f6fcdff6946334ec",
+  "previousRuntimeBuildId": "82464ff1a24b7bdb7765fbe8f1de685ccbb32077703d76379a9c11998b187145",
+  "candidateRuntimeBuildId": "65c64e2a72028368a6146e563840d717d4225a61f12093ff316eae24bf3b8d01",
+  "reviewStatus": "independent-code-review-pending; broader release review incomplete",
+  "issue": {
+    "severity": "P2",
+    "file": "src/cargo-artifacts.js",
+    "previousLines": [
+      85,
+      119
+    ],
+    "finding": "Pre-extraction cap counted explicit listing records but omitted implicit directories, and path depth was not bounded. Alias/file-parent collisions in implicit namespace were not refused before extraction.",
+    "tinyOwnedReproduction": {
+      "explicitListingEntries": 2,
+      "configuredMaxEntries": 2,
+      "materializedRelativeNamespaceEntries": 5,
+      "extractionCommandsBeforeFix": 1,
+      "finalCollectionComplete": false,
+      "pathBeyond32AcceptedBeforeFix": true,
+      "largeTreeCreated": false
+    }
+  },
+  "implementation": {
+    "maxPathDepth": 32,
+    "depthScope": "components beneath stripped package root",
+    "maxEntries": 2000,
+    "entryScope": "both explicit listing records and materialized namespace of files/explicit/implicit directories are separately capped",
+    "beforeExtraction": [
+      "path depth",
+      "implicit/explicit namespace count",
+      "case/NFC implicit/explicit aliases",
+      "file-parent conflicts"
+    ],
+    "sameDirectoryImplicitExplicitDeduplicated": true,
+    "checksumMismatchBlockAndPartialErrorSemanticsPreserved": true
+  },
+  "sourceHashes": {
+    "previousCargoArtifactsSha256": "c5570f2565b56a911eb1de0b05b237e92364de0432435306f20e9145ba2a10f5",
+    "candidateCargoArtifactsSha256": "4d9b15f05a8b0f567f895d943851b88fd8818eb5dd4888c477e0aa44778e8a45",
+    "candidateTestsSha256": "29f28e4c77b581e8adfefb99579c7d9ec0d599819fddfb99ef606123dc6c8a03",
+    "candidateDocumentationSha256": "86f5b94d514190c0eb2ca7dcd0acdb89db66c4bc7d6e37389eb7a3d3d1ba3a3a"
+  },
+  "checks": {
+    "initialFocused": {
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "cause": "Unicode alias archive safely refused before extraction with generic unsupported listing diagnostic under C-locale tar, while test expected specific namespace diagnostic",
+      "correction": "split portability refusal test from specific raw ASCII namespace diagnostics; runtime unchanged"
+    },
+    "focusedTerminal": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0
+    },
+    "newGroupsAgainstUnchangedOld824": {
+      "total": 5,
+      "expectedNegativeFailures": 3,
+      "ordinaryAndPortabilityControlsPassed": 2,
+      "unexpectedFailures": 0
+    },
+    "relatedFocusedTerminal": {
+      "total": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "includesFocused21": true,
+      "files": [
+        "test/cargo-artifacts.test.js",
+        "test/cargo-artifact-build-sources.test.js",
+        "test/cargo-source-references.test.js",
+        "test/cargo-source-roles.test.js",
+        "test/rust-go-scan.test.js",
+        "test/packed-cargo-library-smoke.test.js"
+      ]
+    },
+    "negativeSdkTestsVerifyExtractionCommands": 0,
+    "ordinaryNestedNeighborExtractionCommands": 1,
+    "ordinaryNestedNeighborNamespaceEntries": 4,
+    "whitespacePassed": true
+  },
+  "newOriginalCases": 0,
+  "originalCorpusAccessed": false,
+  "originalLabelsAccessed": false,
+  "liveJev": false,
+  "network": false,
+  "targetCodeExecuted": false,
+  "installs": false,
+  "published": false,
+  "scoresChanged": false,
+  "accuracyClaim": false,
+  "priorEvidenceAutomaticallyTransferred": false,
+  "kind": "cargo-materialized-namespace-fix",
+  "privateReceiptSha256": "a66e036a668051149cc81258a38008d3d9a26a286fc40539ce58acf7ceaa3f09",
+  "privateManifestSha256": "46784e32d60860fcbd997d548e6c6dfd2daa64c084319ae72e2aa3cda4e7279f"
+}

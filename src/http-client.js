@@ -65,13 +65,14 @@ function requestText(url, options = {}) {
 
 // One deadline and destination across all redirect hops. Caller-supplied policy
 // returns the validated URL and socket lookup; redirects never skip it.
-async function downloadFile(url, destination, { validate, timeoutMs = 30000, maxBytes = 64 * 1024 * 1024, maxRedirects = 5, headers = {}, transport } = {}) {
+async function downloadFile(url, destination, { validate, timeoutMs = 30000, maxBytes = 64 * 1024 * 1024, maxRedirects = 5, headers = {}, transport, signal } = {}) {
   const fs = require("node:fs");
   const fsp = require("node:fs/promises");
   const deadline = Date.now() + timeoutMs;
   let current = url, file, created = false;
   try {
     for (let hop = 0; hop <= maxRedirects; hop++) {
+      signal?.throwIfAborted();
       const checked = validate(current);
       if (!file) {
         file = fs.createWriteStream(destination, { mode: 0o600, flags: "wx" });
@@ -79,7 +80,7 @@ async function downloadFile(url, destination, { validate, timeoutMs = 30000, max
       }
       const response = await requestText(checked.url, {
         transport: transport || (checked.url.protocol === "http:" ? require("node:http") : https),
-        lookup: checked.lookup, agent: false, headers, writable: file, timeoutMs, deadline, maxBytes
+        lookup: checked.lookup, agent: false, headers, writable: file, timeoutMs, deadline, maxBytes, signal
       });
       if ([301, 302, 303, 307, 308].includes(response.statusCode) && response.headers?.location) {
         current = new URL(response.headers.location, checked.url).href;
