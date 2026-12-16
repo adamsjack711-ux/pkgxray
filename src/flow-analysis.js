@@ -5,9 +5,44 @@ const { parseModule } = require("./js-parse");
 // Bounded abstract interpretation. These values describe source; they never
 // execute it. REVIEW means a modeled sensitive value reaches an outbound sink.
 const SECRET = 1, REMOTE = 2, ENV = 4;
-const clean = () => ({ bits: 0 });
-const tagged = kind => ({ bits: 0, kind });
-const literal = value => ({ bits: 0, value });
+// Experimental journaled evaluation (PKGXRAY_FLOW_JOURNAL=1). Branches, loops,
+// try and switch run on the live heap instead of copying it. The first write
+// to each heap object that existed when a journal opened saves its contents;
+// arm A's writes are set aside and undone before arm B runs, then only the
+// objects either arm wrote are joined in place. Objects made while a journal
+// is open carry a birth serial (S); an object without one is older than every
+// open journal. Default mode never opens a journal.
+const JOURNAL = process.env.PKGXRAY_FLOW_JOURNAL === '1';
+const journals = [];
+const born = new WeakMap(), jstamp = new WeakMap();
+let serial = 0, jserial = 0;
+const S = o => { if (journals.length) born.set(o, ++serial); return o; };
+const shapeOf = o => o instanceof Map ? 'map' : Array.isArray(o) ? 'arr' : o instanceof Scope ? 'scope' : 'obj';
+function snap(o) {
+  const shape = shapeOf(o);
+  return { shape, content: shape === 'map' ? new Map(o) : shape === 'arr' ? o.slice() : { ...o } };
+}
+function restore(o, { shape, content }) {
+  if (shape === 'map') { o.clear(); for (const [k, v] of content) o.set(k, v); }
+  else if (shape === 'arr') { o.length = 0; o.length = content.length; for (let i = 0; i < content.length; i++) if (i in content) o[i] = content[i]; }
+  else { for (const k of Object.keys(o)) delete o[k]; Object.assign(o, content); }
+}
+// Write barrier: call before mutating a heap object.
+function w(o) {
+  if (!journals.length) return;
+  const stamp = jstamp.get(o) || 0, inner = journals[journals.length - 1].serial;
+  if (stamp >= inner) return;
+  const b = born.get(o) || 0;
+  for (let j = journals.length - 1; j >= 0; j--) {
+    if (stamp >= journals[j].serial) break;
+    if (b < journals[j].start) journals[j].log.push([o, snap(o)]);
+  }
+  jstamp.set(o, inner);
+}
+function openJournal(start = serial + 1) { journals.push({ start, serial: ++jserial, log: [] }); }
+const clean = () => S({ bits: 0 });
+const tagged = kind => S({ bits: 0, kind });
+const literal = value => S({ bits: 0, value });
 const { SECRET_ENV_NAME_RE } = require("./credential-targets");
 const secretKey = key => SECRET_ENV_NAME_RE.test(key);
 function stateContext() { return { copies: new Map(), joins: new Map(), work: 0 }; }
@@ -22,7 +57,7 @@ function copyState(value, context = stateContext(), depth = 0) {
   if (previous !== undefined) return previous;
   stateTick(context, depth);
   if (value instanceof Map) {
-    const out = new Map();
+    const out = S(new Map());
     context.copies.set(value, out);
     for (const [key, item] of value) out.set(key, item && typeof item === 'object' ? copyState(item, context, depth + 1) : item);
     return out;
@@ -33,17 +68,17 @@ function copyState(value, context = stateContext(), depth = 0) {
   // Most nodes in a captured scope are unbound closures or scalar flow
   // values. Copy those records directly, retaining the shared memo for cycles.
   if (value.kind === 'function' && value.node && value.scope && keys.length === 4) {
-    const out = { bits: value.bits, kind: 'function', node: value.node, scope: null };
+    const out = S({ bits: value.bits, kind: 'function', node: value.node, scope: null });
     context.copies.set(value, out);
     out.scope = copyState(value.scope, context, depth + 1);
     return out;
   }
   if (value.bits !== undefined && keys.length === 1) {
-    const out = { bits: value.bits };
+    const out = S({ bits: value.bits });
     context.copies.set(value, out);
     return out;
   }
-  const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? [] : {};
+  const out = value instanceof Scope ? new Scope() : Array.isArray(value) ? S([]) : S({});
   context.copies.set(value, out);
   // Primitive fields (bits, kind, value) are returned unchanged by copyState
   // without counting work, so they are assigned directly.
@@ -64,7 +99,7 @@ function copyStatePair(value, context, depth) {
   if (previous !== undefined) return previous;
   stateTick(context, depth);
   if (value instanceof Map) {
-    const pair = { a: new Map(), b: new Map() };
+    const pair = { a: S(new Map()), b: S(new Map()) };
     context.copies.set(value, pair);
     for (const [key, item] of value) {
       if (item && typeof item === 'object') {
@@ -79,8 +114,8 @@ function copyStatePair(value, context, depth) {
   const keys = Object.keys(value);
   if (value.kind === 'function' && value.node && value.scope && keys.length === 4) {
     const pair = {
-      a: { bits: value.bits, kind: 'function', node: value.node, scope: null },
-      b: { bits: value.bits, kind: 'function', node: value.node, scope: null }
+      a: S({ bits: value.bits, kind: 'function', node: value.node, scope: null }),
+      b: S({ bits: value.bits, kind: 'function', node: value.node, scope: null })
     };
     context.copies.set(value, pair);
     const scopes = copyStatePair(value.scope, context, depth + 1);
@@ -88,12 +123,12 @@ function copyStatePair(value, context, depth) {
     return pair;
   }
   if (value.bits !== undefined && keys.length === 1) {
-    const pair = { a: { bits: value.bits }, b: { bits: value.bits } };
+    const pair = { a: S({ bits: value.bits }), b: S({ bits: value.bits }) };
     context.copies.set(value, pair);
     return pair;
   }
   const pair = value instanceof Scope ? { a: new Scope(), b: new Scope() }
-    : Array.isArray(value) ? { a: [], b: [] } : { a: {}, b: {} };
+    : Array.isArray(value) ? { a: S([]), b: S([]) } : { a: S({}), b: S({}) };
   context.copies.set(value, pair);
   for (const key of keys) {
     const item = value[key];
@@ -144,7 +179,7 @@ function joinValues(values, context, depth = 0) {
   }
   if (identical) return first;
   stateTick(context, depth);
-  const out = joinMemo(present, context, () => ({ bits }));
+  const out = joinMemo(present, context, () => (S({ bits })));
   if (joinMemo.seen) return out;
   if (functions) {
     out.kind = 'function'; out.node = first.node;
@@ -165,7 +200,7 @@ function joinValues(values, context, depth = 0) {
     }
     const alternatives = [...unique];
     out.kind = 'alternatives';
-    out.alternatives = alternatives.slice(0, 16);
+    out.alternatives = S(alternatives.slice(0, 16));
     out.overflow = alternatives.length > 16 || overflow;
     return out;
   }
@@ -180,12 +215,12 @@ function joinValues(values, context, depth = 0) {
       for (const v of present) items.push(v.props?.get(k) || clean());
       entries.push([k, joinValues(items, context, depth + 1)]);
     }
-    out.props = new Map(entries);
+    out.props = S(new Map(entries));
   }
   if (hasElements) {
     let length = 0;
     for (const v of present) length = Math.max(length, v.elements?.length || 0);
-    const elements = new Array(length);
+    const elements = S(new Array(length));
     for (let i = 0; i < length; i++) {
       const items = [];
       for (const v of present) items.push(v.elements?.[i] || clean());
@@ -194,6 +229,64 @@ function joinValues(values, context, depth = 0) {
     out.elements = elements;
   }
   return out;
+}
+// Journal mode: the in-place join of one object's contents after arm A (a) and
+// arm B (b). Mirrors merge_ent in the Rust port exactly.
+function mergeContent(shape, a, b, context) {
+  if (shape === 'map') {
+    const keys = [...a.keys()];
+    for (const k of b.keys()) if (!a.has(k)) keys.push(k);
+    const out = new Map();
+    for (const k of keys) {
+      const x = a.get(k) || clean();
+      const y = b.get(k) || clean();
+      out.set(k, joinValues([x, y], context, 1));
+    }
+    return out;
+  }
+  if (shape === 'arr') {
+    const length = Math.max(a.length, b.length), out = [];
+    out.length = length;
+    for (let i = 0; i < length; i++) {
+      let x = a[i], y = b[i];
+      if (x === undefined && y === undefined) continue;
+      x ||= clean(); y ||= clean();
+      out[i] = joinValues([x, y], context, 1);
+    }
+    return out;
+  }
+  if (shape === 'obj') {
+    const keys = Object.keys(a);
+    for (const k of Object.keys(b)) if (!Object.hasOwn(a, k)) keys.push(k);
+    const out = {};
+    const isRef = (k, v) => k !== 'node' && v !== null && typeof v === 'object';
+    for (const k of keys) {
+      const hasA = Object.hasOwn(a, k), hasB = Object.hasOwn(b, k), x = a[k], y = b[k];
+      if (hasA && hasB) {
+        if (x === y) out[k] = x;
+        else if (k === 'bits') out[k] = (typeof x === 'number' ? x : 0) | (typeof y === 'number' ? y : 0);
+        else if (isRef(k, x) && isRef(k, y)) out[k] = mergeRefs(x, y, context);
+      } else if (k === 'bits' || k === 'props' || k === 'elements') out[k] = hasA ? x : y;
+    }
+    return out;
+  }
+  return b;
+}
+// Two different values of one field: two maps or two arrays merge entry-wise
+// into a new container; anything else is joined as a value.
+function mergeRefs(x, y, context) {
+  if (x instanceof Map && y instanceof Map) return S(mergeContent('map', x, y, context));
+  if (Array.isArray(x) && Array.isArray(y)) return S(mergeContent('arr', x, y, context));
+  return joinValues([x, y], context, 1);
+}
+// Join, in place, every object in `log` (pairs of object and saved contents):
+// its saved contents (A) with its contents now (B).
+function journalMerge(log, context, count = log.length) {
+  for (let i = 0; i < count; i++) {
+    const [o, old] = log[i];
+    const merged = mergeContent(old.shape, old.content, snap(o).content, context);
+    w(o); restore(o, { shape: old.shape, content: merged });
+  }
 }
 function joinStates(dest, scopes, context = stateContext(), depth = 0) {
   let any = false;
@@ -204,7 +297,8 @@ function joinStates(dest, scopes, context = stateContext(), depth = 0) {
   if (joinMemo.seen) return out;
   const parents = [];
   for (const s of scopes) parents.push(s?.parent);
-  out.parent = joinStates(out.parent, parents, context, depth + 1);
+  const parent = joinStates(out.parent, parents, context, depth + 1);
+  w(out); out.parent = parent;
   const keys = new Set();
   for (const s of scopes) if (s) for (const key of s.vars.keys()) keys.add(key);
   // Read all branches before changing a destination that might be one of them.
@@ -214,17 +308,17 @@ function joinStates(dest, scopes, context = stateContext(), depth = 0) {
     for (const s of scopes) values.push(s?.get(key) || clean());
     entries.push([key, values]);
   }
-  for (const [key, values] of entries) out.vars.set(key, joinValues(values, context, depth + 1));
+  for (const [key, values] of entries) { const joined = joinValues(values, context, depth + 1); w(out.vars); out.vars.set(key, joined); }
   return out;
 }
 function property(object, key) {
   if (object.kind === 'alternatives') return merge(...object.alternatives.map(v => property(v, key)));
   if (object.kind === 'function' && key === 'prototype') {
-    object.props ||= new Map();
-    if (!object.props.has(key)) object.props.set(key, {bits:0,props:new Map()});
+    if (!object.props) { w(object); object.props = S(new Map()); }
+    if (!object.props.has(key)) { const proto = S({bits:0,props:S(new Map())}); w(object.props); object.props.set(key, proto); }
   }
   if (object.kind === 'global' && ['process', 'Bun', 'fetch', 'WebSocket', 'Function', 'Proxy', 'Reflect', 'Map', 'Object', 'Array', 'Promise', 'setTimeout', 'setInterval', 'setImmediate'].includes(key)) return tagged(key);
-  if (['process', 'Bun'].includes(object.kind) && key === 'env') return { bits: ENV, kind: 'env' };
+  if (['process', 'Bun'].includes(object.kind) && key === 'env') return S({ bits: ENV, kind: 'env' });
   if (object.kind === 'process' && key === 'getBuiltinModule') return tagged('builtin-loader');
   if (object.kind === 'process' && key === 'mainModule') return tagged('module');
   if (object.kind === 'process' && key === 'nextTick') return tagged('setImmediate');
@@ -235,23 +329,23 @@ function property(object, key) {
     // Preserve the receiver for ordinary method calls. Without it, a
     // constructor could store a credential on `this` and a later method would
     // be analyzed against a fresh empty object instead of that instance.
-    return value?.kind === 'function' ? { ...value, boundThis: object } : value;
+    return value?.kind === 'function' ? S({ ...value, boundThis: object }) : value;
   }
   if (object.elements && /^\d+$/.test(String(key)) && Number(key) < object.elements.length) return object.elements[Number(key)] || clean();
   if (object.elements && ['at', 'pop', 'shift', 'push', 'unshift', 'slice', 'filter', 'map', 'forEach', 'find', 'join', 'reverse'].includes(key)) {
-    return { bits: object.bits, kind: 'array-method', method: key, target: object };
+    return S({ bits: object.bits, kind: 'array-method', method: key, target: object });
   }
   if (typeof object.value === 'string' && key === 'concat') {
-    return { bits: object.bits, kind: 'string-concat', target: object };
+    return S({ bits: object.bits, kind: 'string-concat', target: object });
   }
   if (typeof object.value === 'string' && ['toLowerCase', 'toUpperCase'].includes(key)) {
-    return { bits: object.bits, kind: 'string-method', method: key, target: object };
+    return S({ bits: object.bits, kind: 'string-method', method: key, target: object });
   }
-  if (object.kind === 'env') return key === undefined || secretKey(String(key)) ? { bits: SECRET } : clean();
-  if (object.kind === 'map' && ['get', 'set'].includes(key)) return { bits: object.bits, kind: `map-${key}`, target: object };
+  if (object.kind === 'env') return key === undefined || secretKey(String(key)) ? S({ bits: SECRET }) : clean();
+  if (object.kind === 'map' && ['get', 'set'].includes(key)) return S({ bits: object.bits, kind: `map-${key}`, target: object });
   if (object.kind === 'Object' && ['values', 'entries'].includes(key)) return tagged(`object-${key}`);
   if (object.kind === 'Array' && ['of', 'from'].includes(key)) return tagged(`array-${key}`);
-  if ((object.kind === 'promise-chain' || object.bits) && ['then', 'catch', 'finally'].includes(key)) return { bits: object.bits, kind: 'promise-chain', target: object.target || object };
+  if ((object.kind === 'promise-chain' || object.bits) && ['then', 'catch', 'finally'].includes(key)) return S({ bits: object.bits, kind: 'promise-chain', target: object.target || object });
   // `value.constructor.constructor` reaches the Function constructor without
   // spelling Function or eval. Preserve that intrinsic chain for remote-code
   // flow checks while leaving ordinary single `.constructor` reads inert.
@@ -272,26 +366,26 @@ function property(object, key) {
   if (object.kind === 'ws' && ['WebSocket', 'default'].includes(key)) return tagged('WebSocket');
   if (object.kind === 'Promise' && ['resolve', 'reject', 'all', 'allSettled', 'race', 'any'].includes(key)) return tagged('promise-static');
   if (object.kind === 'events' && key === 'EventEmitter') return tagged('event-emitter-constructor');
-  if (object.kind === 'event-emitter' && ['on', 'once', 'addListener'].includes(key)) return { bits: 0, kind: 'event-on', target: object };
-  if (object.kind === 'event-emitter' && key === 'emit') return { bits: 0, kind: 'event-emit', target: object };
+  if (object.kind === 'event-emitter' && ['on', 'once', 'addListener'].includes(key)) return S({ bits: 0, kind: 'event-on', target: object });
+  if (object.kind === 'event-emitter' && key === 'emit') return S({ bits: 0, kind: 'event-emit', target: object });
   if (object.kind === 'dns' && ['resolve', 'resolve4', 'resolveTxt', 'lookup'].includes(key)) return tagged('sink');
   if (object.kind === 'child_process' && ['exec', 'execSync', 'execFile', 'execFileSync', 'spawn', 'spawnSync', 'fork'].includes(key)) return tagged('shell');
   if (['net', 'tls'].includes(object.kind) && ['connect', 'createConnection', 'Socket', 'TLSSocket'].includes(key)) return tagged('socket-create');
   if (object.kind === 'socket' && ['write', 'end', 'send'].includes(key)) return tagged('sink');
   if (object.kind === 'socket' && ['connect', 'on', 'once'].includes(key)) return tagged('socket-create');
   if (object.kind === 'Reflect' && ['get', 'apply', 'construct'].includes(key)) return tagged(`reflect-${key}`);
-  if (['call', 'apply', 'bind'].includes(key) && object.kind) return { bits: object.bits, kind: `invoke-${key}`, target: object };
+  if (['call', 'apply', 'bind'].includes(key) && object.kind) return S({ bits: object.bits, kind: `invoke-${key}`, target: object });
   if (object.kind === 'vm' && ['runInNewContext', 'runInThisContext', 'runInContext'].includes(key)) return tagged('vm');
   if (object.kind === 'request-stream' && ['end', 'write'].includes(key)) return tagged('sink');
   if (object.kind === 'websocket' && key === 'send') return tagged('sink');
   if (key === 'sendBeacon') return tagged('sink');
-  return { bits: object.bits & ~ENV };
+  return S({ bits: object.bits & ~ENV });
 }
 class Scope {
-  constructor(parent = null) { this.parent = parent; this.vars = new Map(); }
+  constructor(parent = null) { this.parent = parent; this.vars = S(new Map()); S(this); }
   get(name) { return this.vars.has(name) ? this.vars.get(name) : this.parent?.get(name); }
   set(name, value, declare = false) {
-    if (declare || this.vars.has(name) || !this.parent) this.vars.set(name, value);
+    if (declare || this.vars.has(name) || !this.parent) { w(this.vars); this.vars.set(name, value); }
     else this.parent.set(name, value);
   }
   clone(context) { return copyState(this, context); }
@@ -429,7 +523,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
     // Keep default and named ESM exports in one namespace. A default value
     // must not replace named exports (or inherit their properties).
     if (ast.body.some(n => n.type.startsWith('Export'))) {
-      result.exports = { bits: 0, kind: 'module-namespace', props: new Map() };
+      result.exports = S({ bits: 0, kind: 'module-namespace', props: S(new Map()) });
     }
     active.add(file);
     const seen = new Set();
@@ -483,7 +577,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       const isolateWrites = isolated && (fn.node.params.some(p => mayWrite(p)) || mayWrite(fn.node.body, true));
       const local = new Scope(isolateWrites ? fn.scope.clone(context) : fn.scope);
       if (isolateWrites) result.exports = copyState(result.exports, context);
-      local.set('this', thisValue || {bits:0,props:new Map()}, true);
+      local.set('this', thisValue || S({bits:0,props:S(new Map())}), true);
       fn.node.params.forEach((p, i) => bind(p, args[i] || clean(), local));
       try { return fn.node.body.type === 'BlockStatement' ? stmt(fn.node.body, local) : expr(fn.node.body, local); }
       finally { active.delete(signature); if (isolated) result.exports = savedExports; }
@@ -502,7 +596,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       // every argument object. Keeping this shallow prevents framework APIs
       // such as setPrototypeOf(req, app.request) from recursively copying an
       // application-sized graph before we even classify the callee.
-      const value = { bits: args.reduce((bits, arg) => bits | (arg?.bits || 0), 0) };
+      const value = S({ bits: args.reduce((bits, arg) => bits | (arg?.bits || 0), 0) });
       if (callee.kind === 'alternatives') {
         if (callee.overflow) gap('callable alternatives limit', node,
           Boolean((callee.bits | value.bits) & (SECRET | ENV | REMOTE)));
@@ -522,13 +616,13 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
         if (!args[1]?.elements) { gap('unresolved apply argument list', node, Boolean(value.bits & (SECRET | ENV | REMOTE))); return value; }
         return callValue(node, callee.target, args[1].elements);
       }
-      if (callee.kind === 'invoke-bind') return { bits: 0, kind: 'bound', target: callee.target, args: args.slice(1) };
+      if (callee.kind === 'invoke-bind') return S({ bits: 0, kind: 'bound', target: callee.target, args: S(args.slice(1)) });
       if (callee.kind === 'bound') return callValue(node, callee.target, [...callee.args, ...args]);
       if (callee.kind === 'string-concat') {
         const parts = [callee.target, ...args];
         const combined = merge(...parts);
         if (parts.every(part => typeof part.value === 'string')) {
-          return { ...combined, value: parts.map(part => part.value).join('') };
+          return S({ ...combined, value: parts.map(part => part.value).join('') });
         }
         return combined;
       }
@@ -547,42 +641,43 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       if (callee.kind === 'map-get') return callee.target.props?.get(args[0]?.value) || clean();
       if (callee.kind === 'map-set') {
         if (args[0]?.value === undefined) { gap(); return callee.target; }
-        callee.target.props.set(args[0].value, args[1] || clean());
-        callee.target.bits |= (args[1]?.bits || 0);
+        const entry = args[1] || clean();
+        w(callee.target.props); callee.target.props.set(args[0].value, entry);
+        w(callee.target); callee.target.bits |= (args[1]?.bits || 0);
         return callee.target;
       }
       if (callee.kind === 'Map') {
-        const props = new Map();
+        const props = S(new Map());
         for (const pair of args[0]?.elements || []) {
           if (pair?.elements?.length >= 2 && pair.elements[0]?.value !== undefined) props.set(pair.elements[0].value, pair.elements[1]);
           else gap();
         }
-        return { bits: merge(...props.values()).bits, kind: 'map', props };
+        return S({ bits: merge(...props.values()).bits, kind: 'map', props });
       }
       if (callee.kind === 'object-values' || callee.kind === 'object-entries') {
         const entries = [...(args[0]?.props || new Map()).entries()];
-        const elements = callee.kind === 'object-values'
+        const elements = S(callee.kind === 'object-values'
           ? entries.map(([, entry]) => entry)
-          : entries.map(([key, entry]) => ({ ...merge(literal(key), entry), elements: [literal(key), entry] }));
-        return { ...merge(args[0] || clean(), ...elements), elements };
+          : entries.map(([key, entry]) => (S({ ...merge(literal(key), entry), elements: S([literal(key), entry]) }))));
+        return S({ ...merge(args[0] || clean(), ...elements), elements });
       }
-      if (callee.kind === 'array-of') return { ...merge(...args), elements: args };
-      if (callee.kind === 'Array') return { bits: value.bits, elements: [] };
+      if (callee.kind === 'array-of') return S({ ...merge(...args), elements: S(args.slice()) });
+      if (callee.kind === 'Array') return S({ bits: value.bits, elements: S([]) });
       if (callee.kind === 'array-from') {
         if (!args[0]?.elements) { gap(); return value; }
-        return { ...args[0], elements: [...args[0].elements] };
+        return S({ ...args[0], elements: S([...args[0].elements]) });
       }
       if (callee.kind === 'array-method') {
         const elements = callee.target.elements;
         if (callee.method === 'reverse') {
-          elements.reverse();
+          w(elements); elements.reverse();
           return callee.target;
         }
         if (callee.method === 'join') {
           const separator = args.length === 0 ? ',' : args[0]?.value;
           if ((typeof separator === 'string' || separator === undefined) &&
               elements.every(element => Object.hasOwn(element, 'value'))) {
-            return { ...merge(callee.target, ...args), value: elements.map(element => element.value).join(separator) };
+            return S({ ...merge(callee.target, ...args), value: elements.map(element => element.value).join(separator) });
           }
           return merge(callee.target, ...args);
         }
@@ -590,18 +685,18 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
           const index = Number(args[0]?.value || 0);
           return elements[index < 0 ? elements.length + index : index] || clean();
         }
-        if (callee.method === 'pop') return elements.pop() || clean();
-        if (callee.method === 'shift') return elements.shift() || clean();
+        if (callee.method === 'pop') { w(elements); return elements.pop() || clean(); }
+        if (callee.method === 'shift') { w(elements); return elements.shift() || clean(); }
         if (callee.method === 'push' || callee.method === 'unshift') {
-          elements[callee.method === 'push' ? 'push' : 'unshift'](...args);
-          callee.target.bits |= value.bits;
+          w(elements); elements[callee.method === 'push' ? 'push' : 'unshift'](...args);
+          w(callee.target); callee.target.bits |= value.bits;
           return literal(elements.length);
         }
         const callback = args.find(arg => arg.kind === 'function');
         if (callback) invoke(callback, [merge(...elements)]);
         if (callee.method === 'find') return merge(...elements);
         if (callee.method === 'forEach') return clean();
-        return { ...callee.target, elements: [...elements] };
+        return S({ ...callee.target, elements: S([...elements]) });
       }
       if (callee.kind === 'promise-chain') {
         const callback = args.find(arg => arg.kind === 'function');
@@ -609,13 +704,13 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
         return merge(callee.target, invoke(callback, [callee.target]));
       }
       if (callee.kind === 'promise-resolve') {
-        callee.target.bits |= value.bits;
+        w(callee.target); callee.target.bits |= value.bits;
         return clean();
       }
       if (callee.kind === 'event-on') {
         if (args[0]?.value === undefined || args[1]?.kind !== 'function') { gap(); return callee.target; }
-        callee.target.listeners ||= new Map();
-        callee.target.listeners.set(args[0].value, args[1]);
+        if (!callee.target.listeners) { w(callee.target); callee.target.listeners = S(new Map()); }
+        w(callee.target.listeners); callee.target.listeners.set(args[0].value, args[1]);
         return callee.target;
       }
       if (callee.kind === 'event-emit') {
@@ -625,10 +720,10 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
         return clean();
       }
       if (['fetch', 'request', 'sink', 'shell', 'socket-create', 'outbound-call', 'outbound-client-constructor', 'http2-connect', 'WebSocket', 'ws', 'node-fetch', 'axios', 'got', 'ky', 'superagent'].includes(callee.kind) && value.bits & (SECRET | ENV)) hint(node, 'credential-export');
-      if (callee.kind === 'fetch') return { bits: REMOTE };
-      if (callee.kind === 'outbound-call') return { bits: REMOTE, kind: 'outbound-request' };
+      if (callee.kind === 'fetch') return S({ bits: REMOTE });
+      if (callee.kind === 'outbound-call') return S({ bits: REMOTE, kind: 'outbound-request' });
       if (callee.kind === 'outbound-client-constructor') return tagged('outbound-client');
-      if (['node-fetch', 'axios', 'got', 'ky', 'superagent'].includes(callee.kind)) return { bits: REMOTE };
+      if (['node-fetch', 'axios', 'got', 'ky', 'superagent'].includes(callee.kind)) return S({ bits: REMOTE });
       if (callee.kind === 'request') return tagged('request-stream');
       if (callee.kind === 'http2-connect') return tagged('http2-client');
       if (callee.kind === 'socket-create') {
@@ -637,22 +732,22 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       }
       if (callee.kind === 'WebSocket') return tagged('websocket');
       if (callee.kind === 'ws') return tagged('websocket');
-      if (callee.kind === 'promise-static') return { ...value, kind: 'promise-chain', target: value };
+      if (callee.kind === 'promise-static') return S({ ...value, kind: 'promise-chain', target: value });
       if (callee.kind === 'Promise') {
-        const promise = { bits: 0, kind: 'promise-chain' };
+        const promise = S({ bits: 0, kind: 'promise-chain' });
         promise.target = promise;
         const executor = args.find(arg => arg.kind === 'function');
         if (executor) invoke(executor, [
-          { bits: 0, kind: 'promise-resolve', target: promise },
-          { bits: 0, kind: 'promise-resolve', target: promise }
+          S({ bits: 0, kind: 'promise-resolve', target: promise }),
+          S({ bits: 0, kind: 'promise-resolve', target: promise })
         ]);
         return promise;
       }
-      if (['events', 'event-emitter-constructor'].includes(callee.kind)) return { bits: 0, kind: 'event-emitter', listeners: new Map() };
+      if (['events', 'event-emitter-constructor'].includes(callee.kind)) return S({ bits: 0, kind: 'event-emitter', listeners: S(new Map()) });
       if (callee.kind === 'vm' && value.bits & REMOTE) hint(node, 'remote-vm-code');
       if (callee.kind === 'function') return invoke(callee, args, false, callee.boundThis);
       if (callee.kind === 'class') {
-        const instance = { bits: callee.bits, kind: 'instance', props: new Map(callee.props || []) };
+        const instance = S({ bits: callee.bits, kind: 'instance', props: S(new Map(callee.props || [])) });
         const constructor = callee.props?.get('constructor');
         if (constructor?.kind === 'function') invoke(constructor, args, false, instance);
         return instance;
@@ -684,12 +779,12 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       // full object graphs. Nested properties already contribute to `bits` at
       // construction time; copying them here caused benign callback/object
       // frameworks to exhaust the state budget without adding flow evidence.
-      return { bits: value.bits | callee.bits };
+      return S({ bits: value.bits | callee.bits });
     }
     function classValue(node, scope) {
       expr(node.superClass, scope);
       if (node.superClass) gap(); // inheritance and constructor effects need review
-      const value = { bits: 0, kind: 'class', props: new Map() };
+      const value = S({ bits: 0, kind: 'class', props: S(new Map()) });
       const local = new Scope(scope);
       if (node.id) local.set(node.id.name, value, true);
       local.set('this', value, true);
@@ -697,8 +792,8 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
         if (member.type === 'StaticBlock') { statements(member.body, local); continue; }
         const key = member.computed ? expr(member.key, local).value : member.key.name ?? member.key.value;
         const v = expr(member.value, local);
-        value.props.set(key, v);
-        value.bits |= v.bits;
+        w(value.props); value.props.set(key, v);
+        w(value); value.bits |= v.bits;
         // Constructor bodies are inspected above and invoked with the real
         // arguments/receiver when the class is instantiated. Accessors still
         // need a property-read/write model before their effects can be cleared.
@@ -749,7 +844,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
               for (let i = 0; i < values.length; i += 1) {
                 text += String(values[i].value) + (node.quasis[i + 1]?.value?.cooked ?? '');
               }
-              return { ...combined, value: text };
+              return S({ ...combined, value: text });
             }
             return combined;
           }
@@ -761,14 +856,14 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
           }
           case 'MemberExpression': return property(expr(node.object, scope), node.computed ? expr(node.property, scope).value : node.property.name);
           case 'ObjectExpression': {
-            const props = new Map(); let bits = 0, env = false;
+            const props = S(new Map()); let bits = 0, env = false;
             for (const p of node.properties) {
               if (p.type === 'SpreadElement') { const v = expr(p.argument, scope); bits |= v.bits; env ||= v.kind === 'env'; for (const [k, x] of v.props || []) props.set(k, x); }
               else { if (p.kind === 'get' || p.kind === 'set') gap(); const v = expr(p.value, scope); props.set(p.computed ? expr(p.key, scope).value : p.key.name ?? p.key.value, v); bits |= v.bits; }
             }
-            return { bits, props, kind: env ? 'env' : undefined };
+            return S({ bits, props, kind: env ? 'env' : undefined });
           }
-          case 'ArrayExpression': { const elements = node.elements.map(n => expr(n, scope)); return { ...merge(...elements), elements }; }
+          case 'ArrayExpression': { const elements = S(node.elements.map(n => expr(n, scope))); return S({ ...merge(...elements), elements }); }
           case 'SpreadElement': return expr(node.argument, scope);
           case 'UnaryExpression': case 'UpdateExpression': return expr(node.argument, scope);
           case 'LogicalExpression': {
@@ -795,18 +890,20 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
               if (obj.type === 'Identifier' && obj.name === 'module' && key === 'exports' && !scope.get('module')) result.exports = v;
               else if ((obj.type === 'Identifier' && obj.name === 'exports' && !scope.get('exports')) ||
                 (obj.type === 'MemberExpression' && obj.object.name === 'module' && obj.property.name === 'exports' && !scope.get('module'))) {
-                result.exports.props ||= new Map(); result.exports.props.set(key, v); result.exports.bits |= v.bits;
+                if (!result.exports.props) { w(result.exports); result.exports.props = S(new Map()); }
+                w(result.exports.props); result.exports.props.set(key, v); w(result.exports); result.exports.bits |= v.bits;
               } else if (obj.type === 'Identifier') {
                 const old = scope.get(obj.name) || clean();
-                old.props ||= new Map(); old.props.set(key, v); old.bits |= v.bits;
+                if (!old.props) { w(old); old.props = S(new Map()); }
+                w(old.props); old.props.set(key, v); w(old); old.bits |= v.bits;
                 if (old.elements && /^\d+$/.test(String(key))) {
                   if (Number(key) > 4096) gap('array index limit', node);
-                  else old.elements[Number(key)] = v;
+                  else { w(old.elements); old.elements[Number(key)] = v; }
                 }
                 scope.set(obj.name, old);
               } else {
                 const target = expr(obj, scope);
-                if (target.props) { target.props.set(key, v); target.bits |= v.bits; }
+                if (target.props) { w(target.props); target.props.set(key, v); w(target); target.bits |= v.bits; }
                 else gap('unresolved object assignment', node, Boolean(v.bits || v.kind));
               }
             } else bind(node.left, v, scope, false);
@@ -814,7 +911,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
           }
           case 'FunctionDeclaration': case 'FunctionExpression': case 'ArrowFunctionExpression': {
             const fn = node.type === 'FunctionDeclaration' && node.id && scope.get(node.id.name) ||
-              { bits: 0, kind: 'function', node, scope };
+              S({ bits: 0, kind: 'function', node, scope });
             invoke(fn, [], true);
             return fn;
           }
@@ -823,10 +920,10 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
             if (value.bits & REMOTE) hint(node, 'remote-code-import');
             if (typeof value.value === 'string') {
               const loaded = load(value.value);
-              return { bits: loaded.bits, kind: 'promise-chain', target: loaded };
+              return S({ bits: loaded.bits, kind: 'promise-chain', target: loaded });
             }
             if (!(value.bits & REMOTE)) gap('dynamic module load', node);
-            return { bits: value.bits, kind: 'promise-chain', target: value };
+            return S({ bits: value.bits, kind: 'promise-chain', target: value });
           }
           case 'CallExpression': case 'NewExpression': {
             const callee = expr(node.callee, scope), args = node.arguments.map(n => expr(n, scope));
@@ -852,7 +949,33 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       const exports = exported && typeof exported === 'object' ? copyStatePair(exported, context, 0) : { a: exported, b: exported };
       return [{ scope: scopes.a, exports: exports.a }, { scope: scopes.b, exports: exports.b }];
     }
+    function branchesJournal(scope, left, right) {
+      const e0 = result.exports;
+      openJournal();
+      const start = journals[journals.length - 1].start;
+      let va;
+      try { va = left(scope); } catch (error) { journals.pop(); throw error; }
+      const ja = journals.pop(), ea = result.exports;
+      const aside = new Map(), order = [];
+      for (const [o, old] of ja.log) { w(o); aside.set(o, snap(o)); restore(o, old); order.push(o); }
+      result.exports = e0;
+      openJournal(start);
+      let vb;
+      try { vb = right(scope); } catch (error) { journals.pop(); throw error; }
+      const jb = journals.pop(), eb = result.exports;
+      const bOld = new Map();
+      for (const [o, old] of jb.log) { if (!aside.has(o)) order.push(o); bOld.set(o, old); }
+      const context = stateContext();
+      for (const o of order) {
+        const av = aside.has(o) ? aside.get(o) : bOld.get(o);
+        const merged = mergeContent(av.shape, av.content, snap(o).content, context);
+        w(o); restore(o, { shape: av.shape, content: merged });
+      }
+      result.exports = joinValues([ea, eb], context);
+      return joinValues([va, vb], context);
+    }
     function branches(scope, left, right) {
+      if (JOURNAL) return branchesJournal(scope, left, right);
       const [a, b] = snapshotPair(scope);
       result.exports = a.exports;
       const va = left(a.scope); a.exports = result.exports;
@@ -869,7 +992,7 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
       for (const n of nodes) {
         if (n.type === 'VariableDeclaration') for (const d of n.declarations) bind(d.id, clean(), scope);
         const fn = ['ExportNamedDeclaration', 'ExportDefaultDeclaration'].includes(n.type) ? n.declaration : n;
-        if (fn?.type === 'FunctionDeclaration' && fn.id) scope.set(fn.id.name, { bits: 0, kind: 'function', node: fn, scope }, true);
+        if (fn?.type === 'FunctionDeclaration' && fn.id) scope.set(fn.id.name, S({ bits: 0, kind: 'function', node: fn, scope }), true);
       }
       // Only return-bearing statements contribute a function's result. A
       // prototype assignment is a side effect, not another possible return.
@@ -901,7 +1024,23 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
             if (!mayWrite(node.consequent) && !mayWrite(node.alternate)) return merge(stmt(node.consequent, scope), stmt(node.alternate, scope));
             return branches(scope, s => stmt(node.consequent, s), s => stmt(node.alternate, s));
           }
-          case 'SwitchStatement': {
+          case 'SwitchStatement': if (JOURNAL) {
+            expr(node.discriminant, scope);
+            const exported = result.exports, values = [];
+            openJournal();
+            try {
+              for (const branch of node.cases) {
+                // Fall-through state joined with the state before the switch.
+                const journal = journals[journals.length - 1];
+                journalMerge(journal.log, stateContext(), journal.log.length);
+                expr(branch.test, scope);
+                values.push(statements(branch.consequent, scope));
+                result.exports = merge(exported, result.exports);
+              }
+            } catch (error) { journals.pop(); throw error; }
+            journalMerge(journals.pop().log, stateContext());
+            return merge(...values);
+          } else {
             expr(node.discriminant, scope);
             // Each case may be the entry point, or may receive state from a
             // preceding fallthrough. Keep the no-match path and join each
@@ -919,7 +1058,19 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
             return merge(...values);
           }
           case 'ForStatement': case 'ForOfStatement': case 'ForInStatement':
-          case 'WhileStatement': case 'DoWhileStatement': {
+          case 'WhileStatement': case 'DoWhileStatement': if (JOURNAL) {
+            const exported = result.exports;
+            openJournal();
+            try {
+              if (node.init?.type === 'VariableDeclaration') stmt(node.init, scope); else expr(node.init, scope);
+              expr(node.right, scope); expr(node.test, scope);
+              for (let pass = 0; pass < 2; pass++) { stmt(node.body, scope); expr(node.update, scope); }
+            } catch (error) { journals.pop(); throw error; }
+            const context = stateContext();
+            journalMerge(journals.pop().log, context);
+            result.exports = joinValues([exported, result.exports], context);
+            break;
+          } else {
             const initial = snapshot(scope), before = initial.scope, exported = initial.exports;
             if (node.init?.type === 'VariableDeclaration') stmt(node.init, scope); else expr(node.init, scope);
             expr(node.right, scope); expr(node.test, scope);
@@ -930,7 +1081,22 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
             result.exports = merge(exported, result.exports);
             break;
           }
-          case 'TryStatement': {
+          case 'TryStatement': if (JOURNAL) {
+            const before = result.exports;
+            openJournal();
+            let normal;
+            try { normal = stmt(node.block, scope); } catch (error) { journals.pop(); throw error; }
+            const journal = journals.pop();
+            let caught = clean();
+            if (node.handler) {
+              const context = stateContext();
+              journalMerge(journal.log, context);
+              result.exports = joinValues([before, result.exports], context);
+              caught = branches(scope, s => stmt(node.handler, s), () => clean());
+            }
+            const final = stmt(node.finalizer, scope);
+            return merge(normal, caught, final);
+          } else {
             const before = snapshot(scope);
             const normal = stmt(node.block, scope);
             let caught = clean();
@@ -956,35 +1122,35 @@ function createFlowAnalysis(files, { parse = parseModule } = {}) {
           case 'ExportDefaultDeclaration': {
             const value = expr(node.declaration, scope);
             if (node.declaration.type === 'ClassDeclaration' && node.declaration.id) scope.set(node.declaration.id.name, value, true);
-            result.exports.props.set('default', value);
-            result.exports.bits |= value.bits;
+            w(result.exports.props); result.exports.props.set('default', value);
+            w(result.exports); result.exports.bits |= value.bits;
             break;
           }
           case 'ExportNamedDeclaration': {
             if (node.declaration) stmt(node.declaration, scope);
             const value = node.source ? load(node.source.value) : null;
-            const props = result.exports.props || new Map();
+            const props = result.exports.props || S(new Map());
             let bits = result.exports.bits || 0;
             for (const s of node.specifiers) {
               const exported = value ? property(value, s.local.name ?? s.local.value) : scope.get(s.local.name) || clean();
-              props.set(s.exported.name ?? s.exported.value, exported);
+              w(props); props.set(s.exported.name ?? s.exported.value, exported);
               bits |= exported.bits || 0;
             }
             if (node.declaration?.type === 'VariableDeclaration') for (const d of node.declaration.declarations) if (d.id.name) {
               const exported = scope.get(d.id.name) || clean();
-              props.set(d.id.name, exported);
+              w(props); props.set(d.id.name, exported);
               bits |= exported.bits || 0;
             }
             if (['FunctionDeclaration', 'ClassDeclaration'].includes(node.declaration?.type)) {
               const exported = scope.get(node.declaration.id.name) || clean();
-              props.set(node.declaration.id.name, exported);
+              w(props); props.set(node.declaration.id.name, exported);
               bits |= exported.bits || 0;
             }
             // Do not structurally re-merge the complete namespace after every
             // declaration. Generated barrels can contain thousands of exports;
             // repeated whole-map joins are quadratic and previously exhausted a
             // multi-gigabyte heap on Font Awesome's icon package.
-            result.exports = { bits, kind: 'module-namespace', props };
+            result.exports = S({ bits, kind: 'module-namespace', props });
             break;
           }
           default: gap(); break;
