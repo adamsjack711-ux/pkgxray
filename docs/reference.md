@@ -219,6 +219,25 @@ any command with `--format json`. Top-level fields:
 - **audit `<lockfile>`** — `file`, `format`, `totalDeps`, `uniqueDeps`,
   `summary`, `worstDecision`, `results[]`
 
+### Native Rust evidence preview
+
+On macOS and Linux, the CLI can compare a local Rust build with the JavaScript
+engine for evidence provided through `--file` or stdin. Build
+[pkgxray-rs](https://github.com/adamsjack711-ux/pkgxray-rs) with
+`cargo build --release`, then pass the absolute path to the trusted binary.
+
+```sh
+PKGXRAY_ENGINE=rust PKGXRAY_RUST_BIN=/absolute/path/to/pkgxray-rs \
+  pkgxray --file evidence.json --format json
+```
+
+This preview runs both engines and uses the Rust report when their serialized
+JSON matches exactly. If the binary is unavailable, fails, or produces a
+different report, the CLI emits a diagnostic and uses the JavaScript report.
+JavaScript still applies project policy, advisory review, formatting, and the
+exit code. Custom typosquat settings and other commands, including `guard`,
+`install`, and MCP, use their existing JavaScript path.
+
 ---
 
 ## Browser extension
