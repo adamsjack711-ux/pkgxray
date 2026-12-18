@@ -158,6 +158,14 @@ Omit the variable for the JavaScript build. The build fails if the variable
 points to missing bindings. The HTTP tools, Jev adapter, and attribution of
 usage remain in the Worker.
 
+The December 18 Rust production rollout used pkgxray-rs source `cf17507`.
+The Worker version is `a049326e-e5b9-4c93-8c1b-556a3d803e82` and the
+WASM SHA-256 is `31be03d419455ddae9be9ffd2fb62edf4fe6ffde6573fca2e9a8bdc114ed5ea5`.
+The previous JavaScript version is `8388186b-14ae-4928-a3e5-8310919bc05a`.
+If a rollback is needed, select that version explicitly and rerun the public
+MCP smoke checks. The staging Worker used separate rate limits and no
+production Jev credentials or usage database.
+
 ## Jev deployment and usage
 
 Set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
