@@ -7,7 +7,8 @@
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { auditEvidence, renderMarkdown } = require("../../src/auditor");
+const { renderMarkdown } = require("../../src/auditor");
+const { auditCliEvidence } = require("./evidence-engine");
 const { guardExtension } = require("../../src/quarantine");
 const { auditLockfile, renderLockfileMarkdown, sanitizeForTerminal } = require("../../src/lockfile");
 const { triageLockfile } = require("../../src/triage");
@@ -273,7 +274,7 @@ async function evidenceAudit(options, config) {
     process.exitCode = cfg.exitCodeForVerdict(verdict, config);
     return;
   }
-  const report = auditEvidence(evidence, { typosquat: options.typosquat });
+  const report = await auditCliEvidence(evidence, raw, { typosquat: options.typosquat });
 
   // Apply the shared policy: this path has full identity (packageName/version)
   // from the evidence, and an optional sha256 the caller may pass so a pinned
