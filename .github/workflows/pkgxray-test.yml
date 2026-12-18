@@ -96,7 +96,7 @@ jobs:
   # returned full "C:\Users\...\Temp\..." paths — user profile included — to a
   # possibly-hostile caller, defeating the box-mapping defense it exists for.
   test-cross-platform:
-    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     # A hung job must not sit on a runner for the 360-minute default. The first
     # Windows run did exactly that: the suite stopped emitting after the last
     # recheck test and produced nothing for nine minutes until it was cancelled
@@ -108,7 +108,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, macos-15]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -133,13 +133,44 @@ jobs:
       - name: Calibration benchmark
         run: node ./benchmark/run.js
 
+      # Run all macOS package checks on the same runner to avoid queueing three
+      # more macOS jobs after the full suite has already acquired a runner.
+      - name: Verify packed runtime on Node 22
+        if: matrix.os == 'macos-15'
+        shell: bash
+        run: &check-packed-runtime |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          trap 'rm -r "$stage"' EXIT
+          mkdir "$stage/unpacked"
+          npm pack --ignore-scripts --pack-destination "$stage"
+          tar -xzf "$stage"/pkgxray-*.tgz -C "$stage/unpacked"
+          node scripts/check-packed-runtime.js "$stage/unpacked/package"
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: matrix.os == 'macos-15'
+        with:
+          node-version: "18"
+      - name: Verify packed runtime on Node 18
+        if: matrix.os == 'macos-15'
+        shell: bash
+        run: *check-packed-runtime
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: matrix.os == 'macos-15'
+        with:
+          node-version: "26"
+      - name: Verify packed runtime on Node 26
+        if: matrix.os == 'macos-15'
+        shell: bash
+        run: *check-packed-runtime
+
   packed-runtime:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
         node: ["18", "22", "26"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -150,14 +181,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Verify the packed CLI, Compose and MCP launchers
         shell: bash
-        run: |
-          set -euo pipefail
-          stage="$(mktemp -d)"
-          trap 'rm -r "$stage"' EXIT
-          mkdir "$stage/unpacked"
-          npm pack --ignore-scripts --pack-destination "$stage"
-          tar -xzf "$stage"/pkgxray-*.tgz -C "$stage/unpacked"
-          node scripts/check-packed-runtime.js "$stage/unpacked/package"
+        run: *check-packed-runtime
 
   sandbox-linux:
     # Ubuntu 24.04's hosted AppArmor policy blocks bubblewrap's network
