@@ -1,6 +1,6 @@
 import jevIntegration from '../../../src/jev-integration.js';
 import { auditEvidence } from '../dist/auditor.mjs';
-import { SCANNER_VERSION, PUBLISHED_CLI_VERSION } from '../dist/build-info.mjs';
+import { SCANNER_VERSION, PUBLISHED_CLI_VERSION, STATIC_ENGINE } from '../dist/build-info.mjs';
 
 const VERSIONS = ['2025-03-26', '2025-06-18', '2025-11-25'];
 const MAX_REQUEST = 24 * 1024;
@@ -227,6 +227,7 @@ export default {
       if (url.search) throw new RequestError('Query parameters are not supported');
       if (request.method === 'GET' && ['/', '/health'].includes(url.pathname)) {
         out = response({ name: 'pkgxray', version: SCANNER_VERSION, status: 'ok', transport: 'streamable-http', endpoint: '/mcp',
+          ...(STATIC_ENGINE ? { staticEngine: STATIC_ENGINE } : {}),
           tools: tools.map(t => t.name), executionEnabled: false, authentication: 'none (public static tools)',
           jev: { available: Boolean(env.TYPESAFE_API_KEY), funding: 'maintainer-funded', optInRequired: false, default: 'on-signal' },
           privacy: 'Source is sent to Cloudflare for processing. When a local instruction hint is found, or on explicit Jev live/gate requests, sampled source goes to TypeSafe. No source bodies are intentionally stored or logged. Cloudflare may retain request metadata.',

@@ -141,6 +141,23 @@ Rollback uses `wrangler rollback <previous-version-id>` after inspecting
 `wrangler versions list`. The npm release and official Registry descriptor
 have their own release and publication procedures.
 
+## Rust static engine
+
+The Worker can load the Rust scanner as a WebAssembly module. Build the
+`engine-wasm` crate from the intended pkgxray-rs revision with
+`cargo build --locked --release -p engine-wasm --target wasm32-unknown-unknown`.
+Use the matching `wasm-bindgen` CLI with `--target web --no-typescript` to write
+`engine_wasm.js` and `engine_wasm_bg.wasm` to one directory.
+
+Set `PKGXRAY_HOSTED_WASM_DIR` to that directory for the build and Wrangler
+commands. Run `npm run test:integration` against the local Worker before
+uploading. The Worker reports `staticEngine.name` and the WASM SHA-256 at
+`/health` so a deployment can be checked against the tested binary.
+
+Omit the variable for the JavaScript build. The build fails if the variable
+points to missing bindings. The HTTP tools, Jev adapter, and attribution of
+usage remain in the Worker.
+
 ## Jev deployment and usage
 
 Set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
