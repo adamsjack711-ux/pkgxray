@@ -50,11 +50,18 @@ const activeVersionFiles = [
   "docs/mcp.md",
   "examples/hookshot/README.md"
 ];
+// The local MCP guides also document the published Rust release and its
+// explicit Windows/rollback pin. Other examples follow this checkout.
+const localMcpPins = {
+  "docs/integrations/coding-agents.md": ["1.6.0", "1.5.3"],
+  "docs/mcp.md": ["1.6.0", "1.5.3"]
+};
 for (const relative of activeVersionFiles) {
   const text = fs.readFileSync(path.join(ROOT, relative), "utf8");
+  const allowedVersions = new Set([pkg.version, ...(localMcpPins[relative] || [])]);
   const stale = [...text.matchAll(/pkgxray@(\d+\.\d+\.\d+)/g)]
     .map((match) => match[1])
-    .filter((version) => version !== pkg.version);
+    .filter((version) => !allowedVersions.has(version));
   if (stale.length) failures.push(`${relative} contains stale pkgxray example version(s): ${[...new Set(stale)].join(", ")}`);
 }
 
