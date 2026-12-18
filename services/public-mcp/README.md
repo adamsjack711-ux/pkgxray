@@ -117,7 +117,9 @@ verification are recorded separately for this release. A future candidate may ad
 scanner while retaining the last independently verified published CLI. Building
 locally changes no deployed service.
 
-Deploy with `npm run deploy`, then run:
+Use `npm run deploy` from the rollout branch to upload a verified Rust Worker
+version. Verify and promote the reported version ID through Wrangler's
+version deployment command. Run the public check after promotion:
 
 ```sh
 node test/smoke.mjs https://mcp.pkgxray.ca/mcp
@@ -154,9 +156,12 @@ commands. Run `npm run test:integration` against the local Worker before
 uploading. The Worker reports `staticEngine.name` and the WASM SHA-256 at
 `/health` so a deployment can be checked against the tested binary.
 
-Omit the variable for the JavaScript build. The build fails if the variable
-points to missing bindings. The HTTP tools, Jev adapter, and attribution of
-usage remain in the Worker.
+The upload command requires both binding files to match
+[`production-engine.json`](production-engine.json), which records the Rust
+source revision and generator version used for review. Use
+`npm run deploy -- --dry-run` for a local bundle check. A normal upload creates
+a Worker version without assigning it traffic. A JavaScript build remains
+available for local development by omitting the variable.
 
 The December 18 Rust production rollout used pkgxray-rs source `cf17507`.
 The Worker version is `a049326e-e5b9-4c93-8c1b-556a3d803e82` and the
@@ -173,7 +178,6 @@ Set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
 ```sh
 wrangler secret put TYPESAFE_API_KEY
 wrangler d1 migrations apply pkgxray-jev-usage --remote
-wrangler deploy
 ```
 
 The `JEV_USAGE` D1 binding stores daily model-level counters only. Read them
