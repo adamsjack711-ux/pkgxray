@@ -19,9 +19,11 @@ Configuration checked against [Claude Code docs](https://code.claude.com/docs/en
 and [Cursor docs](https://cursor.com/docs/mcp) on 2026-11-29; human setup sessions
 remain an open usability gate.
 
-The local commands below pin CLI 1.5.2, verified on npm on 2026-11-29.
-
-The hosted MCP service is deployed separately; see its guide for the deployed version and limits.
+The local Codex and Claude Code examples use the Rust MCP from
+[`pkgxray@1.6.0`](https://www.npmjs.com/package/pkgxray/v/1.6.0). They require
+Node.js 18 or newer and macOS or Linux on arm64 or x64. On Windows or to
+roll back, change the package pin to `pkgxray@1.5.3` and restart the MCP server.
+See the [hosted service guide](../../services/public-mcp/README.md) for remote setup and limits.
 
 pkgxray can be exposed as an MCP tool or called as a command. Those integrations
 are **advisory unless the host has an execution hook**: an instruction can ask
@@ -29,8 +31,7 @@ an agent to scan first, but cannot prove that every install was intercepted.
 For an actual pre-execution gate, use the experimental
 [Hookshot integration](../../examples/hookshot/).
 
-All examples pin `pkgxray@1.5.2`. Advance that version only through a reviewed
-release update.
+Keep an exact package version in local MCP configurations.
 
 ## Shared agent policy
 
@@ -67,7 +68,7 @@ trusted projects:
 enabled = true
 required = true
 command = "npx"
-args = ["--yes", "--package", "pkgxray@1.5.2", "pkgxray", "mcp-server"]
+args = ["--yes", "--ignore-scripts", "--package=pkgxray@1.6.0", "--", "pkgxray-mcp"]
 env = { PKGXRAY_MCP_ALLOWED_ROOTS = "/absolute/path/to/project" }
 ```
 
@@ -92,8 +93,8 @@ has no interactive hook approval response.
 - Remove the `[mcp_servers.pkgxray]` table and pkgxray lines from `AGENTS.md`.
 - Run `codex mcp list` or `/mcp verbose` if tools are absent.
 - Project `.codex/config.toml` loads only for a trusted project.
-- Test `npx --yes --package pkgxray@1.5.2 pkgxray mcp-server` directly if startup
-  fails.
+- Test `npx --yes --ignore-scripts --package=pkgxray@1.6.0 -- pkgxray-mcp`
+  directly if startup fails.
 - Codex controls tool selection; MCP availability alone is not enforcement.
 
 Security assumption: the user controls `.codex/config.toml`, `AGENTS.md`, the
@@ -117,21 +118,22 @@ Add a project-scoped `.mcp.json`:
       "command": "npx",
       "args": [
         "--yes",
-        "--package",
-        "pkgxray@1.5.2",
-        "pkgxray",
-        "mcp-server"
+        "--ignore-scripts",
+        "--package=pkgxray@1.6.0",
+        "--",
+        "pkgxray-mcp"
       ],
       "env": {
-        "PKGXRAY_MCP_ALLOWED_ROOTS": "${CLAUDE_PROJECT_DIR:-.}"
+        "PKGXRAY_MCP_ALLOWED_ROOTS": "/absolute/path/to/project"
       }
     }
   }
 }
 ```
 
-Put the [shared policy](#shared-agent-policy) in `CLAUDE.md`. Claude Code asks
-the user to approve project-scoped MCP servers before first use.
+Set `PKGXRAY_MCP_ALLOWED_ROOTS` to the absolute path of the project. Put the
+[shared policy](#shared-agent-policy) in `CLAUDE.md`. Claude Code asks the
+user to approve project-scoped MCP servers before first use.
 
 ### Minimal working example
 

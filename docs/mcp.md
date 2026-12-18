@@ -21,13 +21,12 @@ files, complete artifact scans, installation approval, or VM execution. Source
 you submit is processed on Cloudflare; do not submit secrets. See the
 [hosted service guide](../services/public-mcp/README.md) for limits and privacy.
 
-For the full local MCP, use the configuration below. The official Registry
-descriptor advertises both the hosted URL and the local npm package.
-
-The configuration below pins CLI 1.5.2, verified on npm on 2026-11-29.
-The hosted endpoint is deployed separately; publishing the CLI does not upgrade that service.
-
-Use an exact npm version from any MCP-capable agent:
+For local package scans on macOS and Linux (arm64 and x64), use the Rust MCP
+released as [`pkgxray@1.6.0`](https://www.npmjs.com/package/pkgxray/v/1.6.0).
+Install Node.js 18 or newer. The example pins the release and npm selects the
+binary for your platform. On Windows, use `pkgxray@1.5.3` in the same configuration.
+Use that pin to roll back an existing local MCP session, then restart the server.
+The hosted endpoint and MCP Registry descriptor have their own release schedules.
 
 ```json
 {
@@ -36,8 +35,9 @@ Use an exact npm version from any MCP-capable agent:
       "command": "npx",
       "args": [
         "--yes",
-        "--package",
-        "pkgxray@1.5.2",
+        "--ignore-scripts",
+        "--package=pkgxray@1.6.0",
+        "--",
         "pkgxray-mcp"
       ],
       "env": {
@@ -48,10 +48,10 @@ Use an exact npm version from any MCP-capable agent:
 }
 ```
 
-If pkgxray is already installed, `"command": "pkgxray-mcp"` also works. The
-`pkgxray@1.5.2` package also exposes `pkgxray mcp-server` — the same
-stdio server, launched as a subcommand — which is the entry point the MCP
-Registry entry uses.
+Set `PKGXRAY_MCP_ALLOWED_ROOTS` to the absolute path of a project you want
+the server to access. If the release is already installed and on the client's
+PATH, use `"command": "pkgxray-mcp"`. See the
+[Codex and Claude Code examples](integrations/coding-agents.md) for client setup.
 
 | Tool | Inputs | Output and security consequence |
 |---|---|---|
