@@ -42,7 +42,7 @@ async function exchange(url, options, fetcher, timeoutMs) {
   } finally { clearTimeout(timer); controller.abort(); }
 }
 
-export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, metadata = true, website } = {}) {
+export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, metadata = true, website, expectedEngine } = {}) {
   const url = checkedUrl(endpoint);
   const site = website ? checkedUrl(website) : null;
   const started = performance.now();
@@ -72,6 +72,7 @@ export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, m
       const response = await request({}, new URL('/health', url)); assert.equal(response.status, 200);
       const health = JSON.parse(response.text);
       assert.equal(health.status, 'ok'); assert.equal(health.executionEnabled, false); assert.deepEqual(health.tools, tools);
+      if (expectedEngine) assert.equal(health.staticEngine?.name, expectedEngine, 'Unexpected hosted static engine');
     });
     await check('initialize', async () => {
       const init = await rpc('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'pkgxray-automated-smoke', version: '1' } });
@@ -110,9 +111,11 @@ export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, m
     await check('standalone GET rejected', async () => assert.equal((await request({})).status, 405));
     if (site) await check('website publishes the working MCP connection URL', async () => {
       const response = await request({}, site); assert.equal(response.status, 200);
-      assert.ok(response.text.includes('<code id="mcp-url">https://mcp.pkgxray.ca/mcp</code>'));
+      const connection = response.text.match(/<code id="mcp-url">([\s\S]*?)<\/code>/)?.[1];
+      assert.equal(connection, 'https://mcp.pkgxray.ca/mcp');
       assert.ok(response.text.includes('data-copy-target="mcp-url"'));
-      assert.ok(!response.text.includes('__cf_email__'), 'Cloudflare must not rewrite package commands');
+      const scan = response.text.match(/<code id="scan-command">([\s\S]*?)<\/code>/)?.[1];
+      assert.match(scan || '', /^npx --yes pkgxray@\d+\.\d+\.\d+ guard npm:[^\s<>]+$/);
     });
     report.passed = true;
   } catch { /* Retain the failed check and partial progress in the report. */ }
@@ -132,6 +135,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     if (args[i] === '--skip-metadata') options.metadata = false;
     else if (args[i] === '--report' && args[i + 1]) output = args[++i];
     else if (args[i] === '--website' && args[i + 1]) options.website = args[++i];
+    else if (args[i] === '--expected-engine' && args[i + 1]) options.expectedEngine = args[++i];
     else throw new Error(`Unsupported smoke option: ${args[i]}`);
   }
   const report = await runSmoke(endpoint, options);

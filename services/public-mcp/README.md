@@ -117,10 +117,14 @@ Worker reports 1.5.2, verified on 2026-11-29. A future candidate may advance the
 scanner while retaining the last independently verified published CLI. Building
 locally changes no deployed service.
 
-Deploy with `npm run deploy`, then run:
+Production uses the Rust static engine. Follow the
+[hosted Rust build and rollout instructions](https://github.com/adamsjack711-ux/pkgxray/tree/codex/hosted-rust-staging/services/public-mcp#rust-static-engine)
+from the deployment source branch. This checkout supports local JavaScript
+development and CI. Its deploy command points operators to the production source.
+Verify the public endpoint after promotion:
 
 ```sh
-node test/smoke.mjs https://mcp.pkgxray.ca/mcp
+node test/smoke.mjs https://mcp.pkgxray.ca/mcp --expected-engine rust-wasm
 ```
 
 The smoke test uses inert supplied source and public package metadata. It never
@@ -148,7 +152,6 @@ Set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
 ```sh
 wrangler secret put TYPESAFE_API_KEY
 wrangler d1 migrations apply pkgxray-jev-usage --remote
-wrangler deploy
 ```
 
 The `JEV_USAGE` D1 binding stores daily model-level counters only. Read them
