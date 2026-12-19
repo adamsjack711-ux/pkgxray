@@ -85,8 +85,11 @@ supported. Only configured browser origins are accepted; native MCP clients
 normally omit Origin. Tool annotations are descriptive, not security controls.
 
 Cloudflare rate limit bindings apply 60 requests/minute and 10 valid scans/minute
-per client IP, per Cloudflare location. They are approximate abuse controls, not
-global quotas; shared IPs share limits. Limits failing to initialize deny scans.
+per client IP, per Cloudflare location. They are approximate abuse controls;
+shared IPs share limits. Jev also has a global daily provider-request limit
+stored in D1. A review that cannot reserve a request does not contact TypeSafe;
+an explicit Jev gate stays at REVIEW. Static scanning and Jev preview remain
+available. Limits failing to initialize deny the corresponding operation.
 Free Workers account limits may also interrupt or reject expensive analysis;
 an interrupted request is never a safety result. This deployment does not create
 a paid plan, containers, persistent storage or a VM service.
@@ -173,18 +176,36 @@ production Jev credentials or usage database.
 
 ## Jev deployment and usage
 
-Set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
+Apply D1 migrations before uploading a Worker version with the Jev request
+budget. If the migration or D1 binding is unavailable, paid reviews fail closed.
+Then set `TYPESAFE_API_KEY` as a Worker secret, never as a checked-in variable:
 
 ```sh
-wrangler secret put TYPESAFE_API_KEY
 wrangler d1 migrations apply pkgxray-jev-usage --remote
+wrangler secret put TYPESAFE_API_KEY
 ```
 
-The `JEV_USAGE` D1 binding stores daily model-level counters only. Read them
+`JEV_DAILY_REQUEST_LIMIT` defaults to 100 and is set explicitly in
+`wrangler.jsonc`. It limits reservations across all callers and Worker instances
+per UTC day. Each provider request reserves one slot before upload, including
+requests that later time out or fail. A D1 error, missing migration or malformed
+limit refuses the upload. This is a request count ceiling, not a dollar budget;
+maintainers should also keep a provider-side spending cap.
+
+On December 19, the additive migration was applied before Worker version
+`dd8f96a2-1cb2-4f4a-86ee-285b98df5e69` was promoted. The version retains the
+verified Rust WASM digest in `production-engine.json`. A pinned live review
+completed and recorded one reservation; the 15-check public canary smoke
+passed. The prior Rust Worker version `a049326e-e5b9-4c93-8c1b-556a3d803e82`
+remains the explicit rollback target.
+
+The `JEV_USAGE` D1 binding stores daily model-level counters and the global
+reservation count. Read them
 with the maintainer's authenticated Wrangler login:
 
 ```sh
 wrangler d1 execute pkgxray-jev-usage --remote --json --command 'SELECT * FROM jev_usage_daily ORDER BY day DESC'
+wrangler d1 execute pkgxray-jev-usage --remote --json --command 'SELECT * FROM jev_request_budget ORDER BY day DESC'
 ```
 
 No source, file names, package labels, IPs or keys are stored in the ledger.

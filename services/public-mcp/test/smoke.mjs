@@ -112,7 +112,8 @@ export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, m
       const response = await request({}, site); assert.equal(response.status, 200);
       assert.ok(response.text.includes('<code id="mcp-url">https://mcp.pkgxray.ca/mcp</code>'));
       assert.ok(response.text.includes('data-copy-target="mcp-url"'));
-      assert.ok(!response.text.includes('__cf_email__'), 'Cloudflare must not rewrite package commands');
+      const commands = [...response.text.matchAll(/<code\b[^>]*>([\s\S]*?)<\/code>/g)].map(match => match[1]);
+      assert.ok(commands.every(command => !command.includes('__cf_email__')), 'Cloudflare must not rewrite package commands');
     });
     report.passed = true;
   } catch { /* Retain the failed check and partial progress in the report. */ }

@@ -8,7 +8,7 @@
   "preview_urls": false,
   "build": { "command": "npm run build" },
   "routes": [{ "pattern": "mcp.pkgxray.ca", "custom_domain": true }],
-  "vars": { "PUBLIC_ORIGIN": "https://mcp.pkgxray.ca" },
+  "vars": { "PUBLIC_ORIGIN": "https://mcp.pkgxray.ca", "JEV_DAILY_REQUEST_LIMIT": "100" },
   "ratelimits": [
     { "name": "MCP_RATE_LIMITER", "namespace_id": "731903", "simple": { "limit": 60, "period": 60 } },
     { "name": "SCAN_RATE_LIMITER", "namespace_id": "731904", "simple": { "limit": 10, "period": 60 } }

@@ -1,4 +1,5 @@
 import jevIntegration from '../../../src/jev-integration.js';
+import { reserveJevRequest } from './jev-budget.mjs';
 import { auditEvidence } from '../dist/auditor.mjs';
 import { SCANNER_VERSION, PUBLISHED_CLI_VERSION, STATIC_ENGINE } from '../dist/build-info.mjs';
 
@@ -150,9 +151,14 @@ export async function reviewHosted(evidence, report, args, env, fetcher = fetch)
   if (onSignal && env.JEV_DEFAULT === '0') return report;
   // The key comes only from the Worker secret. Explicit empty value prevents
   // fallback to a process environment or filesystem credential.
+  let budgetRefused = false;
   await jevIntegration.integrateJev(evidence, report, {
     ...(onSignal ? { jevOnSignal: true } : { jevReview: args.jevReview, jevGate: args.jevGate }),
     jevOptions: { apiKey: env.TYPESAFE_API_KEY || '', request: async (url, options) => {
+      if (!(await reserveJevRequest(env))) {
+        budgetRefused = true;
+        throw new Error('Jev request budget unavailable');
+      }
       const remaining = Math.max(1, options.deadline - Date.now());
       const res = await fetcher(url, { method: 'POST', headers: options.headers, body: options.body,
         redirect: 'manual', signal: AbortSignal.timeout(remaining) });
@@ -160,6 +166,10 @@ export async function reviewHosted(evidence, report, args, env, fetcher = fetch)
       return readJson(res.body, options.maxBytes, Math.max(1, options.deadline - Date.now()));
     } }
   });
+  if (budgetRefused && report.jevReview?.reason === 'request-failed') {
+    report.jevReview.reason = 'request-budget-unavailable';
+    report.jevReview.apiRequests = Math.max(0, (report.jevReview.apiRequests || 0) - 1);
+  }
   // A default review that uploaded nothing is not a TypeSafe call to account for.
   if (report.jevReview.status !== 'preview' && report.jevReview.status !== 'skipped') {
     const review = report.jevReview;
