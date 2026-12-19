@@ -192,6 +192,13 @@ requests that later time out or fail. A D1 error, missing migration or malformed
 limit refuses the upload. This is a request count ceiling, not a dollar budget;
 maintainers should also keep a provider-side spending cap.
 
+On December 19, the additive migration was applied before Worker version
+`dd8f96a2-1cb2-4f4a-86ee-285b98df5e69` was promoted. The version retains the
+verified Rust WASM digest in `production-engine.json`. A pinned live review
+completed and recorded one reservation; the 15-check public canary smoke
+passed. The prior Rust Worker version `a049326e-e5b9-4c93-8c1b-556a3d803e82`
+remains the explicit rollback target.
+
 The `JEV_USAGE` D1 binding stores daily model-level counters and the global
 reservation count. Read them
 with the maintainer's authenticated Wrangler login:
