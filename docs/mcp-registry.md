@@ -1,9 +1,9 @@
 # MCP Registry
 
-The [official listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.adamsjack711-ux%2Fpkgxray/versions/1.6.3)
-installs `pkgxray@1.6.3` for local use and advertises
-`https://mcp.pkgxray.ca/mcp` for Streamable HTTP. For the current npm default,
-run `npx --yes pkgxray mcp-server`.
+The [official listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.adamsjack711-ux%2Fpkgxray/versions/latest)
+pins an npm version for local use and advertises `https://mcp.pkgxray.ca/mcp`
+for Streamable HTTP. To use npm's current default, run
+`npx --yes pkgxray mcp-server`.
 The hosted endpoint provides bounded static source-evidence analysis and npm
 metadata/advisory checks; it does not expose the complete local toolset or VM execution.
 The Registry is still in
@@ -22,7 +22,7 @@ repository is tied to the legacy JavaScript package build.
 - transports: local stdio and hosted Streamable HTTP
 - hosted endpoint: `https://mcp.pkgxray.ca/mcp`
 - launch contract: `pkgxray mcp-server`
-- published metadata: [Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.adamsjack711-ux%2Fpkgxray/versions/1.6.3)
+- published metadata: [Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.adamsjack711-ux%2Fpkgxray/versions/latest)
 - npm ownership marker: `package.json#mcpName`
 
 The Registry package entry pins the exact npm artifact that carries the
