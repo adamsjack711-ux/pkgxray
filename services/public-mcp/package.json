@@ -8,7 +8,7 @@
     "build": "node build.mjs",
     "test": "npm run build && node --test test/*.test.mjs",
     "test:integration": "npm run build && node test/integration.mjs",
-    "test:live": "node test/smoke.mjs https://mcp.pkgxray.ca/mcp --website https://pkgxray.ca/ --expected-engine rust-wasm --report reports/live.json",
+    "test:live": "node test/smoke.mjs https://mcp.pkgxray.ca/mcp --website https://pkgxray.ca/ --expected-engine rust-wasm --registry --report reports/live.json",
     "types": "wrangler types",
     "dry-run": "wrangler deploy --dry-run --outdir dist/worker",
     "dev": "wrangler dev",

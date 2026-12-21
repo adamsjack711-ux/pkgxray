@@ -5,6 +5,9 @@ import { pathToFileURL } from 'node:url';
 
 const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-11-25' };
 const tools = ['audit_agent_extension_supply_chain', 'check_npm_package_metadata'];
+const registryName = 'io.github.adamsjack711-ux/pkgxray';
+const registryRecord = new URL(`https://registry.modelcontextprotocol.io/v0.1/servers/${encodeURIComponent(registryName)}/versions/latest`);
+const npmBase = 'https://registry.npmjs.org';
 function checkedUrl(value) {
   const url = new URL(value);
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw new Error('Use an HTTP(S) endpoint without credentials, query parameters, or fragments');
@@ -42,7 +45,7 @@ async function exchange(url, options, fetcher, timeoutMs) {
   } finally { clearTimeout(timer); controller.abort(); }
 }
 
-export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, metadata = true, website, expectedEngine } = {}) {
+export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, metadata = true, website, expectedEngine, registry = false } = {}) {
   const url = checkedUrl(endpoint);
   const site = website ? checkedUrl(website) : null;
   const started = performance.now();
@@ -114,8 +117,36 @@ export async function runSmoke(endpoint, { fetcher = fetch, timeoutMs = 15000, m
       const connection = response.text.match(/<code id="mcp-url">([\s\S]*?)<\/code>/)?.[1];
       assert.equal(connection, 'https://mcp.pkgxray.ca/mcp');
       assert.ok(response.text.includes('data-copy-target="mcp-url"'));
+      const local = response.text.match(/<code id="mcp-local-command">([^<]+)<\/code>/)?.[1];
+      assert.equal(local, 'npx --yes pkgxray mcp-server');
+      assert.ok(response.text.includes('data-copy-target="mcp-local-command"'));
       const scan = response.text.match(/<code id="scan-command">([\s\S]*?)<\/code>/)?.[1];
       assert.match(scan || '', /^npx --yes pkgxray@\d+\.\d+\.\d+ guard npm:[^\s<>]+$/);
+    });
+    if (registry) await check('MCP Registry advertises working npm and hosted entries', async () => {
+      const response = await request({}, registryRecord);
+      assert.equal(response.status, 200, 'Official MCP Registry lookup failed');
+      const { server, _meta } = JSON.parse(response.text);
+      assert.equal(server?.name, registryName);
+      assert.equal(_meta?.['io.modelcontextprotocol.registry/official']?.isLatest, true);
+      assert.ok(server.remotes?.some(remote => remote.type === 'streamable-http' && remote.url === url.href),
+        'Registry does not point to the monitored hosted endpoint');
+
+      const npm = server.packages?.find(entry => entry.registryType === 'npm' && entry.identifier === 'pkgxray');
+      assert.equal(npm?.transport?.type, 'stdio');
+      assert.equal(npm.registryBaseUrl, npmBase);
+      assert.equal(npm.runtimeHint, 'npx');
+      assert.deepEqual(npm.packageArguments?.map(({ type, value }) => ({ type, value })), [
+        { type: 'positional', value: 'mcp-server' },
+      ]);
+      assert.match(npm.version || '', /^\d+\.\d+\.\d+$/);
+      const artifactResponse = await request({}, new URL(`/pkgxray/${npm.version}`, npmBase));
+      assert.equal(artifactResponse.status, 200, 'Registry pin does not resolve on npm');
+      const artifact = JSON.parse(artifactResponse.text);
+      assert.equal(artifact.name, 'pkgxray');
+      assert.equal(artifact.version, npm.version);
+      assert.equal(artifact.mcpName, registryName);
+      assert.ok(artifact.bin?.pkgxray, 'Published package has no pkgxray launcher');
     });
     report.passed = true;
   } catch { /* Retain the failed check and partial progress in the report. */ }
@@ -133,6 +164,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   let output;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--skip-metadata') options.metadata = false;
+    else if (args[i] === '--registry') options.registry = true;
     else if (args[i] === '--report' && args[i + 1]) output = args[++i];
     else if (args[i] === '--website' && args[i + 1]) options.website = args[++i];
     else if (args[i] === '--expected-engine' && args[i + 1]) options.expectedEngine = args[++i];
