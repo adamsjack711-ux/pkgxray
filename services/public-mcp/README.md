@@ -132,8 +132,11 @@ executes those package samples. Rate-limit tests should be run sparingly and
 separately from normal availability tests.
 
 CI runs offline protocol tests and a real local Wrangler HTTP integration test.
-The `public MCP live smoke` workflow checks the deployed endpoint and website
-every six hours and can be dispatched manually. It sends four bounded scans
+The `public MCP live smoke` workflow checks the deployed endpoint, the website's
+copyable MCP setup, and the official MCP Registry record every six hours.
+It verifies that the Registry's exact package pin resolves on npm. A separate
+job launches the npm default from a clean cache and completes an inert scan.
+The workflow can be dispatched manually. The hosted job sends four bounded scans
 (two inert source fixtures and two public npm metadata queries), never executes
 package code, and records check durations and failures in the Actions summary
 and a JSON artifact retained for 14 days. Each exchange has a 15-second deadline
