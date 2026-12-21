@@ -144,6 +144,12 @@ and a 256 KiB response cap. GitHub schedules are best effort, not an uptime SLA;
 failures are surfaced through normal Actions status/notifications. Run it locally
 with `npm run test:live`. Reports under `reports/` are ignored by git.
 
+For an on-demand check of the hosted REVIEW handoff, run
+`node test/review-cohort.mjs` from this directory. It follows exact npm package
+references into the pinned local guard, records the resulting decisions, and
+tests a known advisory block, a missing version, supplied snippets, and incomplete
+local checks. The cohort uses public package data and runs no package code.
+
 Rollback uses `wrangler rollback <previous-version-id>` after inspecting
 `wrangler versions list`. The npm release and official Registry descriptor
 have their own release and publication procedures.
