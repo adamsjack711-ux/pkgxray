@@ -8,28 +8,25 @@ archives; adding an MCP tool alone does not intercept every install.
 
 ## Connect your agent
 
-Public MCP: **`https://mcp.pkgxray.ca/mcp`**. Streamable HTTP, no API key.
-Add the URL as a remote MCP server in Claude Code or Cursor.
-[Client setup and local enforcement](docs/integrations/coding-agents.md).
-
-The hosted endpoint checks supplied snippets and npm metadata/advisories on
-Cloudflare. It does not scan a complete archive or approve installation.
-Submitted snippets leave your machine; do not send secrets.
-For complete package scans, use the [local MCP server](docs/mcp.md).
+- **Hosted MCP** uses `https://mcp.pkgxray.ca/mcp` for quick checks of supplied
+  snippets and npm metadata. Add it as a Streamable HTTP server. It needs no
+  API key. Submitted snippets leave your machine.
+- **Local MCP** uses `npx --yes pkgxray mcp-server` for package guard and
+  lockfile scans. npm installs the launcher, which selects the runtime
+  automatically. [Client setup and local enforcement](docs/integrations/coding-agents.md)
 
 ## Try Jev free — live now
 
 **Jev is live on the public MCP and free during public testing.** The maintainer covers the TypeSafe credits; no account, API key, payment details or paywall.
 Connect to **`https://mcp.pkgxray.ca/mcp`** and request `audit_agent_extension_supply_chain` with `sourceFiles` and `jevReview: "live"` or `jevGate: true`. [Setup and example](services/public-mcp/README.md).
 Jev is optional and experimental. Selected source excerpts and file names go to TypeSafe; remove secrets and share only permitted material. With the gate, high scores or unavailable reviews require REVIEW; low scores never clear static findings. Hosted scans do not approve installation.
-The endpoint is ready now. The new CLI gate is in [PR #135](https://github.com/adamsjack711-ux/pkgxray/pull/135), pending an npm release.
 
 ## First scan
 
-Published CLI **1.5.2**, Node.js 18+ and network access:
+Use Node.js 18+ and network access:
 
 ```bash
-npx --yes pkgxray@1.5.2 guard npm:ms@2.1.3
+npx --yes pkgxray@1.6.3 guard npm:ms@2.1.3
 ```
 
 ## See it catch credential theft
