@@ -50,11 +50,11 @@ const activeVersionFiles = [
   "docs/mcp.md",
   "examples/hookshot/README.md"
 ];
-// The local MCP guides also document the published Rust release and its
-// explicit Windows/rollback pin. Other examples follow this checkout.
+// The MCP guides pin the independently published Rust npm launcher.
+// Other examples follow this checkout's JavaScript package version.
 const localMcpPins = {
-  "docs/integrations/coding-agents.md": ["1.6.0", "1.5.3"],
-  "docs/mcp.md": ["1.6.0", "1.5.3"]
+  "docs/integrations/coding-agents.md": ["1.6.3"],
+  "docs/mcp.md": ["1.6.3"]
 };
 for (const relative of activeVersionFiles) {
   const text = fs.readFileSync(path.join(ROOT, relative), "utf8");
