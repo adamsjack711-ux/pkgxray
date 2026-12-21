@@ -1,0 +1,38 @@
+name: Submit the reviewed MCP Registry 1.6.3 descriptor
+
+on:
+  push:
+    branches: [codex/registry-submit-1.6.3]
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.repository == 'adamsjack711-ux/pkgxray' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Verify the descriptor and npm package
+        run: |
+          set -euo pipefail
+          printf '%s  validation/registry-1.6.3/server.json\n' '300d5c2a4ce3127f9e5087c25749bb1aec3a0613b0b02ef1cd880396dd92ddd1' | sha256sum --check --strict
+          curl --fail --silent --show-error https://registry.npmjs.org/pkgxray/1.6.3 |
+            jq -e '.version == "1.6.3" and .mcpName == "io.github.adamsjack711-ux/pkgxray"
+                   and .dist.integrity == "sha512-IHe1vxtoMTVVsX9+louh8mQ5VMxt7SUqoQVhvKC0pZXzCOqdRwxCEdn1SjjYF3rtavJEZQ93QwSsGF/0L/KoxQ=="'
+      - name: Publish through the official Registry
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          curl --proto '=https' --fail --silent --show-error --location \
+            --output "$stage/publisher.tgz" \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.37/mcp-publisher_linux_amd64.tar.gz
+          printf '%s  %s\n' 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4' "$stage/publisher.tgz" | sha256sum --check --strict
+          tar -xzf "$stage/publisher.tgz" -C "$stage" mcp-publisher
+          "$stage/mcp-publisher" login github-oidc --registry=https://registry.modelcontextprotocol.io
+          "$stage/mcp-publisher" publish validation/registry-1.6.3/server.json
