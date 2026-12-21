@@ -132,7 +132,7 @@ export async function checkMetadata(args, fetcher = fetch) {
   const advisories = osvComplete ? (osv.vulns || []).filter(v => !v.withdrawn).slice(0, 100).map(v => ({
     id: v.id.slice(0, 160), url: `https://osv.dev/vulnerability/${encodeURIComponent(v.id)}`
   })) : [];
-  return { schemaVersion: 1, packageName: args.name, version: args.version, verdict: advisories.length ? 'block' : 'review',
+  const report = { schemaVersion: 1, packageName: args.name, version: args.version, verdict: advisories.length ? 'block' : 'review',
     summary: advisories.length ? 'Known vulnerability advisories require review before installation.' :
       'Metadata checks cannot establish package safety. Complete a source/artifact scan before installation.',
     checks: { registry: registryComplete ? 'completed' : 'unavailable', vulnerabilities: osvComplete ? 'completed' : 'unavailable',
@@ -142,6 +142,33 @@ export async function checkMetadata(args, fetcher = fetch) {
       integrity: typeof registry.dist?.integrity === 'string' ? registry.dist.integrity.slice(0, 256) : null } : null,
     advisories, advisoriesTruncated: (osv?.vulns?.length || 0) > 100,
     sources: [registryUrl, 'https://osv.dev/'], installationApproved: false };
+  if (report.verdict === 'review') {
+    report.nextCheck = registryComplete ? {
+      kind: 'scan-exact-npm-artifact',
+      reason: osvComplete ? 'artifact-source-not-scanned' : 'artifact-source-and-advisories-unchecked',
+      guidance: 'Run the local guard on this exact version to inspect the package artifact. Review its findings and coverage before making an install decision.',
+      mcp: { tool: 'guard_agent_extension_install', arguments: { reference: `npm:${args.name}@${args.version}` } },
+    } : {
+      kind: 'confirm-npm-identity',
+      reason: 'registry-identity-unverified',
+      guidance: 'Confirm the exact package name and version with the requester or the npm registry before choosing an artifact to scan.',
+    };
+  }
+  return report;
+}
+
+function sourceNextCheck(report) {
+  if (report.jevGate?.status === 'held') return {
+    kind: 'inspect-jev-review',
+    reason: report.jevGate.reason,
+    guidance: 'Review the Jev evidence or resolve the reported review failure. Keep this hold visible during any follow-up artifact scan.',
+  };
+  return {
+    kind: 'identify-artifact',
+    reason: 'supplied-source-is-not-a-verified-artifact',
+    guidance: 'For a public npm package, obtain its exact name and version from the requester or lockfile. Check that identity before running a local artifact scan.',
+    mcp: { tool: 'check_npm_package_metadata', requiredArguments: ['name', 'version'] },
+  };
 }
 
 export async function reviewHosted(evidence, report, args, env, fetcher = fetch) {
@@ -218,6 +245,7 @@ async function dispatch(message, env, key) {
       report.coverage = { scope: 'caller-supplied-source', artifactVerified: false, vulnerabilitiesChecked: false, executed: false };
       report.installationApproved = false;
       report.summary = `Supplied-evidence analysis only; installation is not approved. ${report.summary}`;
+      if (report.verdict === 'review') report.nextCheck = sourceNextCheck(report);
     } else report = await checkMetadata(args);
     return result({ content: [{ type: 'text', text: JSON.stringify(report) }], structuredContent: report });
   } catch {
