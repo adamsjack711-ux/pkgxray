@@ -133,6 +133,8 @@ test('public MCP URL is copyable with client-specific feedback', async () => {
   const url = html.match(/<code id="mcp-url">([^<]+)<\/code>/)?.[1];
   assert.equal(url, 'https://mcp.pkgxray.ca/mcp');
   assert.match(html, /data-copy-target="mcp-url"/);
+  assert.match(html, /<code id="mcp-local-command">npx --yes pkgxray mcp-server<\/code>/);
+  assert.match(html, /data-copy-target="mcp-local-command"/);
   const a = scene();
   a.command.textContent = url;
   a.copy.dataset.copyMessage = 'MCP URL copied. Add it as a remote server in your MCP client.';

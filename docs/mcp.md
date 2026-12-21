@@ -21,25 +21,17 @@ files, complete artifact scans, installation approval, or VM execution. Source
 you submit is processed on Cloudflare; do not submit secrets. See the
 [hosted service guide](../services/public-mcp/README.md) for limits and privacy.
 
-For local package scans on macOS and Linux (arm64 and x64), use the Rust MCP
-released as [`pkgxray@1.6.0`](https://www.npmjs.com/package/pkgxray/v/1.6.0).
-Install Node.js 18 or newer. The example pins the release and npm selects the
-binary for your platform. On Windows, use `pkgxray@1.5.3` in the same configuration.
-Use that pin to roll back an existing local MCP session, then restart the server.
-The hosted endpoint and MCP Registry descriptor have their own release schedules.
+For local package guard and lockfile scans, install Node.js 18 or newer and
+configure the client to run `npx --yes pkgxray mcp-server`. The npm launcher
+selects the Rust binary when available and includes a local JavaScript runtime
+elsewhere. Pin `pkgxray@1.6.3` to reproduce this release.
 
 ```json
 {
   "mcpServers": {
     "pkgxray": {
       "command": "npx",
-      "args": [
-        "--yes",
-        "--ignore-scripts",
-        "--package=pkgxray@1.6.0",
-        "--",
-        "pkgxray-mcp"
-      ],
+      "args": ["--yes", "pkgxray", "mcp-server"],
       "env": {
         "PKGXRAY_MCP_ALLOWED_ROOTS": "/absolute/path/to/project"
       }
@@ -58,7 +50,7 @@ PATH, use `"command": "pkgxray-mcp"`. See the
 | `guard_agent_extension_install` | exact package reference; optional policy and eligible review choice | downloads and stages a real package, queries npm/OSV/GitHub, and returns findings, coverage, decision and advisory review guidance; no promotion or installation |
 | `audit_agent_extension_supply_chain` | caller-supplied source and metadata | pure static structured verdict; no local file read, network, install, or execution |
 | `audit_lockfile_supply_chain` | manifest path under an approved root | reads the manifest, queries OSV, and returns one verdict per resolved package |
-| `triage_lockfile_supply_chain` | manifest path plus bulk `allow` or `block` | writes a sibling `.pkgxray.lock`; `allow` suppresses selected findings in later audits |
+| `triage_lockfile_supply_chain` | manifest path plus bulk `allow` or `block`; requires `recheck` in operator `mcp.tools` | writes a sibling `.pkgxray.lock`; unchecked dependencies still require review |
 
 The server honors the same `.pkgxray.json` policy file as the CLI — including
 the `mcp` block (`tools`, `packageScanFirst`, `timeoutMs`); see

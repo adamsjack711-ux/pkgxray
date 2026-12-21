@@ -63,12 +63,12 @@ test("registry checklist states the launcher ships in the published release", ()
   assert.match(guide, /resets its data/i);
   assert.match(guide, /live lookup can come\s+back empty/i);
   assert.match(guide, /submit the entry again/i);
-  assert.match(guide, /Published `pkgxray@\d+\.\d+\.\d+` already carries `mcpName`/);
+  assert.match(guide, /pins the exact npm artifact that carries the\s+`mcpName` ownership marker/);
   assert.match(guide, /mcp-publisher login github/);
   assert.match(guide, /mcp-publisher publish/);
 });
 
-test("public setup keeps a pinned README scan and configures the released Rust MCP", () => {
+test("public setup keeps a pinned README scan and uses the npm default for local MCP", () => {
   const readme = readFileSync(resolve(ROOT, "README.md"), "utf8");
   assert.match(readme, /npx --yes pkgxray@\d+\.\d+\.\d+ guard /);
 
@@ -77,9 +77,8 @@ test("public setup keeps a pinned README scan and configures the released Rust M
   assert.ok(example, "The MCP guide must include a JSON configuration example");
   const localMcp = JSON.parse(example[1]).mcpServers.pkgxray;
   assert.equal(localMcp.command, "npx");
-  assert.deepEqual(localMcp.args, ["--yes", "--ignore-scripts", "--package=pkgxray@1.6.0", "--", "pkgxray-mcp"]);
+  assert.deepEqual(localMcp.args, ["--yes", "pkgxray", "mcp-server"]);
   assert.equal(localMcp.env.PKGXRAY_MCP_ALLOWED_ROOTS, "/absolute/path/to/project");
-  assert.match(mcpGuide, /On Windows, use `pkgxray@1\.5\.3`/);
 });
 
 test("registry advertises the deployed public Streamable HTTP endpoint", () => {

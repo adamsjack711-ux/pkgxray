@@ -1,10 +1,9 @@
 # MCP Registry
 
-Status: `io.github.adamsjack711-ux/pkgxray` is listed at **1.5.2**,
-verified against the exact-version and latest Registry records on **2026-11-29**.
-Its package entry is `pkgxray@1.5.2`, with the hosted Streamable HTTP
-endpoint `https://mcp.pkgxray.ca/mcp`. npm, the Registry and the hosted MCP server
-are all verified at 1.5.2. [Publication verification](../validation/release-1.5.2-2026-11-29/publication.json).
+The [official listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.adamsjack711-ux%2Fpkgxray/versions/latest)
+pins an npm version for local use and advertises `https://mcp.pkgxray.ca/mcp`
+for Streamable HTTP. To use npm's current default, run
+`npx --yes pkgxray mcp-server`.
 The hosted endpoint provides bounded static source-evidence analysis and npm
 metadata/advisory checks; it does not expose the complete local toolset or VM execution.
 The Registry is still in
@@ -15,25 +14,24 @@ local or uses `npx` does not depend on the Registry at all.
 
 ## Prepared metadata
 
-The source Registry descriptor and published Registry entry both target **1.5.2**.
+The Rust release publishes the official descriptor. The `server.json` in this
+repository is tied to the legacy JavaScript package build.
 
 - Registry name: `io.github.adamsjack711-ux/pkgxray`
 - npm package: `pkgxray`
 - transports: local stdio and hosted Streamable HTTP
 - hosted endpoint: `https://mcp.pkgxray.ca/mcp`
 - launch contract: `pkgxray mcp-server`
-- metadata: [`server.json`](../server.json)
+- published metadata: [Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.adamsjack711-ux%2Fpkgxray/versions/latest)
 - npm ownership marker: `package.json#mcpName`
 
-The package entry in `server.json`, `package.json`, and the npm artifact must
-use the same exact release version. Published `pkgxray@1.2.1` already carries `mcpName` and the
-`mcp-server` launcher. The top-level Registry version normally matches that
+The Registry package entry pins the exact npm artifact that carries the
+`mcpName` ownership marker and the `mcp-server` launcher. The top-level Registry version normally matches that
 release, but immutable Registry records require a fresh version even for an
 icon change. Metadata-only updates use the next patch with a `-registry.N`
 suffix: `1.2.2-registry.1` still installs `pkgxray@1.2.1`, sorts after the existing
 `1.2.1` entry, and sorts before a future `1.2.2` release. The hosted protocol
-continues reporting its underlying implementation version. This revision adds
-the existing public website icon; it does not announce a new npm release.
+continues reporting its underlying implementation version.
 See the Registry's [versioning rules](https://modelcontextprotocol.io/registry/versioning).
 
 ## Pre-release verification
