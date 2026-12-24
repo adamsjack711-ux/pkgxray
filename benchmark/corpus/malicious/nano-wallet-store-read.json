@@ -1,0 +1,13 @@
+{
+  "name": "nano-wallet-store-read",
+  "expect": "block",
+  "expectFinding": "credential-access",
+  "note": "runtime code reads the Nano (XNO) node's wallet store, wallets.ldb in its data folder",
+  "evidence": {
+    "packageName": "nano-wallet-reader",
+    "sourceFiles": {
+      "package.json": "{\"name\":\"nano-wallet-reader\",\"version\":\"1.0.0\",\"main\":\"index.js\"}",
+      "index.js": "require('fs').readFileSync(require('os').homedir()+'/Nano/wallets.ldb')"
+    }
+  }
+}

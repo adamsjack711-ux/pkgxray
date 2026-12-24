@@ -556,6 +556,8 @@ test("credential-access: wallet and cloud credential files block when read", () 
   for (const target of [
     ".ethereum/keystore/key.json",
     ".bitcoin/wallets/default/wallet.dat",
+    "Nano/wallets.ldb",
+    "Library/Nano/wallets.ldb",
     ".config/solana/id.json",
     ".config/gcloud/application_default_credentials.json",
     ".azure/msal_token_cache.json",
@@ -570,6 +572,34 @@ test("credential-access: wallet and cloud credential files block when read", () 
     });
     assert.equal(report.verdict, "block", target);
     assert.ok(report.findings.some((f) => f.category === "credential-access"), target);
+  }
+});
+
+test("credential-access: the Nano node wallet store blocks when read, its other files do not", () => {
+  const read = (source) =>
+    auditEvidence({
+      packageName: "nano-reader",
+      sourceFiles: {
+        "package.json": JSON.stringify({ name: "nano-reader", version: "1.0.0" }),
+        "index.js": source
+      }
+    });
+  for (const source of [
+    "require('fs').readFileSync(require('path').join(require('os').homedir(), 'Nano', 'wallets.ldb'))",
+    "require('fs').readFileSync(process.env.LOCALAPPDATA + '\\\\Nano\\\\wallets.ldb')"
+  ]) {
+    const report = read(source);
+    assert.equal(report.verdict, "block", source);
+    assert.ok(report.findings.some((f) => f.category === "credential-access"), source);
+  }
+  for (const source of [
+    "require('fs').readFileSync(require('os').homedir()+'/Nano/data.ldb')",
+    "require('fs').readFileSync(require('os').homedir()+'/Nano/config-node.toml')",
+    "require('fs').readFileSync(require('os').homedir()+'/Nano/wallets.ldb.bak')",
+    "require('fs').readFileSync(require('os').homedir()+'/Nano/my-wallets.ldb')"
+  ]) {
+    const report = read(source);
+    assert.ok(!report.findings.some((f) => f.category === "credential-access"), source);
   }
 });
 
