@@ -20,6 +20,9 @@ const SUSPICIOUS_READ_TARGETS = [
   { re: /\b(?:electrum|exodus|ledger live|atomic wallet)\b/i, label: "crypto wallet" },
   { re: /['"`\/\\]\.ethereum[\/\\]keystore(?:[\/\\]|['"`]|\s|$)/i, label: "Ethereum keystore" },
   { re: /['"`\/\\]\.bitcoin[\/\\](?:wallets?|bitcoin\.conf)(?:[\/\\]|['"`]|\s|$)/i, label: "Bitcoin wallet/config" },
+  // The Nano (XNO) node keeps its wallets' encrypted seeds in wallets.ldb inside its data folder:
+  // ~/Nano on Linux, ~/Library/Nano on macOS, %LOCALAPPDATA%\Nano on Windows (nano-node working_path).
+  { re: /['"`\/\\]Nano[\/\\]+wallets\.ldb(?:['"`]|\s|$)|['"`]wallets\.ldb['"`]/i, label: "Nano wallet store" },
   { re: /['"`\/\\]\.config[\/\\]solana[\/\\](?:id\.json|cli[\/\\]config\.yml)(?:['"`]|\s|$)/i, label: "Solana keypair/config" },
   { re: /['"`\/\\]\.config[\/\\]gcloud[\/\\](?:credentials\.db|application_default_credentials\.json)(?:['"`]|\s|$)/i, label: "Google Cloud credentials" },
   { re: /['"`\/\\]\.azure[\/\\](?:accessTokens\.json|azureProfile\.json|msal_token_cache\.json)(?:['"`]|\s|$)/i, label: "Azure credentials" },

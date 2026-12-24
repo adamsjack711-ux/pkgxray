@@ -1,0 +1,12 @@
+{
+  "name": "nano-node-config-read",
+  "expect": "safe",
+  "note": "reading the Nano node's config file next to its wallet store is not a credential read",
+  "evidence": {
+    "packageName": "nano-node-config",
+    "sourceFiles": {
+      "package.json": "{\"name\":\"nano-node-config\",\"version\":\"1.0.0\",\"main\":\"index.js\",\"repository\":\"https://github.com/x/nano-node-config\"}",
+      "index.js": "module.exports = () => require('fs').readFileSync(require('path').join(require('os').homedir(), 'Nano', 'config-node.toml'), 'utf8');"
+    }
+  }
+}

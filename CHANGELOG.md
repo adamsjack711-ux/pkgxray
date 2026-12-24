@@ -5,6 +5,7 @@
 - Run explicitly requested Jev review inside the shared guard pipeline before decisions, receipts and promotion.
 - Add opt-in decision gating to evidence, guard and deep-all lockfile scans across CLI and local MCP. High scores or unavailable reviews require REVIEW; low scores never clear static findings.
 - Offer free maintainer-funded Jev review/gating in the public MCP with bounded source uploads, redacted responses and private daily request/token counters.
+- Treat reading the Nano (XNO) node's wallet store (`wallets.ldb` in `~/Nano`, `~/Library/Nano` or `%LOCALAPPDATA%\Nano`) as credential access, like the Bitcoin, Ethereum and Solana wallet files.
 
 ## 1.5.2 (2026-11-29) — detection engine refactor
 
